@@ -106,7 +106,7 @@ section.kap{position:relative;overflow-x:clip;padding:clamp(60px,9vw,130px) 0}
 
 /* ---- Kapitel 1: ein Ablauf wie in Make.com – Blasen in einer Kette, auf der Bühne darüber, was gerade passiert ---- */
 .szen{position:relative;margin-top:30px;border-radius:30px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.06);overflow:hidden}
-.szen-zeit{position:absolute;left:0;top:0;z-index:2;height:4px;width:100%;background:var(--f1);transform-origin:0 50%;animation:sz-zeit 7s linear both}
+.szen-zeit{position:absolute;left:0;top:0;z-index:2;height:4px;width:100%;background:var(--f1);transform-origin:0 50%;animation:sz-zeit 11s linear both}
 .szen.ruht .szen-zeit{animation-play-state:paused}
 @media (hover:hover){.szen:hover .szen-zeit{animation-play-state:paused}}
 @keyframes sz-zeit{from{scale:0 1}to{scale:1 1}}
@@ -173,71 +173,87 @@ section.kap{position:relative;overflow-x:clip;padding:clamp(60px,9vw,130px) 0}
 .tab div{display:grid;grid-template-columns:1.6fr 3fr 1.2fr;gap:5px}.tab u{border-radius:5px;background:#fff}
 .tab div:first-child u{background:color-mix(in srgb,var(--tinte) 80%,transparent)}
 .tab .frisch u{background:var(--f2)}.tab .frisch{animation:frisch 6s cubic-bezier(.2,1.2,.3,1) infinite}
+.tab.voll{inset:10px;grid-template-rows:repeat(6,1fr);gap:4px}.tab.voll div{grid-template-columns:1.5fr 3.2fr .9fr;gap:4px}
+.tab.voll u{display:block;padding:0 6px;font:600 8.5px/21px var(--sans);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--tinte)}
+.tab.voll div:first-child u{color:#fff;font-size:7.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 @keyframes frisch{0%,12%{translate:-110% 0;opacity:0}26%,86%{translate:0 0;opacity:1}100%{translate:0 0;opacity:0}}
 
-/* ---- Kapitel 1: das Ganze als Plan ---- */
-.plan-rahmen{margin-top:28px;border-radius:30px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.06);overflow-x:auto;-webkit-overflow-scrolling:touch}
-.plan{display:block;width:100%;min-width:940px;height:auto;padding:22px}
-.plan text{font:600 13px var(--sans);fill:var(--tinte)}
-.plan .pille rect{fill:var(--hell);transition:fill 1.2s}.plan .pille circle{fill:var(--f1)}
-.plan .weg{fill:none;stroke:color-mix(in srgb,var(--tinte) 16%,transparent);stroke-width:1.4}
-.plan .puls{fill:none;stroke:var(--f1);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:7 93;animation:puls var(--d,3s) linear var(--w,0s) infinite}
-.plan .puls.b{stroke:var(--f2)}.plan .puls.c{stroke:var(--f3)}
-.plan .dick{stroke-width:2}.plan .viel{stroke-dasharray:3 9;--d:1.6s}.plan .wenig{stroke-dasharray:4 46;--d:2.6s}
-@keyframes puls{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
-.plan .kasten rect{fill:var(--pap);stroke:var(--tinte);stroke-width:1.6}
-.plan .kasten .klein{font:700 10.5px var(--sans);letter-spacing:.14em;fill:var(--f1)}
-.plan .kasten .gross{font:460 25px "Fraunces",serif;letter-spacing:-.03em}
-.plan .kasten .sub{font:500 12px var(--sans);opacity:.66}
-.plan .brief{transform-box:fill-box;transform-origin:50% 50%;animation:brief 3s ease-in-out infinite}
-@keyframes brief{0%,100%{translate:0 0;rotate:-4deg}50%{translate:6px -10px;rotate:6deg}}
+/* Jeden Morgen: Der Rahmen (DeepSeek) wandert durch die Tabelle, Passendes wandert in die Mail-Vorlage */
+.frueh{--zh:38px;display:grid;grid-template-columns:minmax(0,7fr) 64px minmax(0,5fr);gap:12px;align-items:center;margin-top:26px;padding:clamp(16px,2.4vw,30px);border-radius:30px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.frueh small{display:block;margin-bottom:10px;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--f1)}
+.fr-tab ol{position:relative;list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.fr-tab li{display:grid;grid-template-columns:128px minmax(0,1fr) 20px;gap:10px;align-items:center;height:var(--zh);padding:0 12px;border-radius:10px;background:var(--hell);font-size:14.5px;transition:opacity .5s,background .5s}
+.fr-tab li b{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fr-tab li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fr-tab li::after{content:"";display:grid;place-items:center;width:18px;height:18px;border-radius:50%;font-size:11px;color:#fff}
+.fr-tab li.nein{opacity:.36}.fr-tab li.ja{background:color-mix(in srgb,var(--f2) 55%,#fff)}.fr-tab li.ja::after{content:"✓";background:#3d9a55}
+.fr-lupe{position:absolute;left:-6px;right:-6px;top:calc(var(--z,0) * (var(--zh) + 4px) - 5px);height:calc(var(--zh) + 10px);border:2.5px solid #4d6bfe;border-radius:14px;box-shadow:0 8px 18px -8px rgba(77,107,254,.6);opacity:0;pointer-events:none;transition:top .5s cubic-bezier(.5,0,.2,1),opacity .4s}
+.fr-lupe b{position:absolute;right:10px;top:-11px;padding:2px 10px;border-radius:99px;background:#4d6bfe;color:#fff;font:700 11.5px/1.5 var(--sans)}
+.frueh.sucht .fr-lupe{opacity:1}
+.fr-pfeil i{display:block;height:10px;background:radial-gradient(circle,color-mix(in srgb,var(--tinte) 30%,transparent) 2.6px,transparent 3.2px) 0 50%/13px 10px repeat-x}
+.frueh.sucht .fr-pfeil i{background-image:radial-gradient(circle,var(--f1) 2.6px,transparent 3.2px);animation:fr-zug .6s linear infinite}
+@keyframes fr-zug{to{background-position:13px 50%}}
+.fr-mail{position:relative;padding:14px 14px 16px;border-radius:18px;background:#eef2f7;font-family:Calibri,"Segoe UI",system-ui,sans-serif;color:#1d2733;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.fr-mail small{color:#55606c}.fr-mail p{margin:0 0 4px!important;text-align:center;font-size:15px;font-weight:700;color:#24415f;max-width:none!important}
+.fr-platz{height:54px;margin-top:8px;border-radius:9px;border:1.5px dashed #b4c1d1;overflow:hidden}
+.fr-platz.voll{border:0;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12);animation:fr-rein .6s var(--feder)}
+@keyframes fr-rein{from{opacity:0;translate:-26px 0;scale:.9}}
+.fr-platz b{display:block;padding:4px 10px;background:var(--k);color:#fff;font-size:10.5px}.fr-platz span{display:block;padding:7px 10px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fr-mail em{position:absolute;right:10px;top:9px;padding:4px 12px;border-radius:99px;background:#3d9a55;color:#fff;font:700 12px/1.5 var(--sans);font-style:normal;scale:0;rotate:-6deg;transition:scale .5s var(--feder)}
+.fr-mail.raus em{scale:1}
 .wisch{display:none;margin:8px 0 0!important;font-size:13px;opacity:.6}
 
-/* ---- Kapitel 2: viele Bausteine werden ein Blatt ---- */
-.haufen{position:relative;height:min(62vw,460px)}
-.haufen i{position:absolute;left:50%;top:50%;width:74px;height:50px;margin:-25px 0 0 -37px;border-radius:10px;background:var(--b,var(--f1));border:2px solid rgba(255,255,255,.2);
-  transform:translate(var(--x),var(--y)) rotate(var(--r));transition:transform 1.5s cubic-bezier(.6,0,.2,1) calc(var(--n) * 28ms),opacity .6s ease calc(var(--n) * 28ms + .9s);animation:zittern 3s ease-in-out calc(var(--n) * -.3s) infinite alternate}
-@keyframes zittern{to{margin-top:-31px}}
-.haufen.eins i{transform:translate(0,0) rotate(calc(var(--n) * .6deg - 9deg));opacity:0}
-.haufen .blatt{position:absolute;left:50%;top:50%;width:min(78%,360px);translate:-50% -50%;padding:26px 24px;border-radius:26px;background:#f6f1e6;color:var(--tinte);text-align:center;scale:.2;opacity:0;rotate:-14deg;transition:scale 1s var(--feder) 1.5s,opacity .5s ease 1.5s,rotate 1s var(--feder) 1.5s}
-.haufen.eins .blatt{scale:1;opacity:1;rotate:-3deg}
-.haufen .blatt img{width:64px;height:64px}.haufen .blatt b{display:block;font:640 30px/1 "Fraunces",serif;letter-spacing:-.04em;margin-top:6px}.haufen .blatt small{display:block;margin-top:8px;font-size:13.5px;opacity:.7}
-.zahlen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:34px}
-.zahlen div{padding:18px 16px;border-radius:20px;background:rgba(255,255,255,.07)}
-.zahlen b{display:block;font:460 clamp(38px,5vw,66px)/.9 "Fraunces",serif;letter-spacing:-.04em;color:var(--f2)}.zahlen span{font-size:13.5px;opacity:.75}
+/* ---- Zäsur zwischen Kapitel 1 und 2 als kleine Kinoszene. Ohne Skript (oder bei „weniger Bewegung“) stehen die drei Bilder einfach
+   untereinander. Mit Skript (.kino) ist der Abschnitt mehrere Bildschirme hoch, sein Inhalt bleibt stehen, und der Scrollstand schaltet
+   die Bilder weiter (data-st 1–3: „Doch.“, der Satz, der Schluss). Dahinter lösen sich Baustein-Ketten auf und ziehen sich am Ende zu einem Punkt zusammen. ---- */
+.bruch{position:relative;background:var(--tinte);color:#f6f1e6}
+.bruch::before{content:"";position:absolute;z-index:2;left:0;right:0;top:0;height:clamp(110px,22vh,240px);background:linear-gradient(180deg,var(--pap),transparent);pointer-events:none}
+.br-fest{display:grid;gap:16vh;padding:34vh 0 14vh}
+.br-s{width:100%;max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
+.br-s p{margin:0}
+#br-staub{display:none}
+.br-doch{font:460 clamp(130px,31vw,470px)/.82 "Fraunces",serif;font-variation-settings:"SOFT" 100,"WONK" 0,"opsz" 144;letter-spacing:-.06em;margin-left:-.04em!important}.br-doch em{font-style:normal;color:var(--f2);transition:color 1.2s}
+.bruch.kino .br-doch{scale:1.3;transform-origin:8% 60%;transition:scale 1.6s cubic-bezier(.2,1,.3,1)}.bruch.kino[data-st="1"] .br-doch{scale:1}
+.br-vor{max-width:21em;font:460 clamp(24px,3.5vw,52px)/1.12 "Fraunces",serif;letter-spacing:-.03em}.br-vor em{font-weight:320;color:var(--f2);transition:color 1.2s}
+.br-wort{margin:.06em 0 .02em -.03em!important;font:340 clamp(84px,18.5vw,290px)/.9 "Fraunces",serif;font-variation-settings:"SOFT" 100,"WONK" 0,"opsz" 144;letter-spacing:-.055em;white-space:nowrap}
+.br-wort span{display:inline-block;translate:0 var(--dy);rotate:var(--dr);color:#b5ac9d}
+.br-nach{font:460 clamp(24px,3.5vw,52px)/1 "Fraunces",serif;letter-spacing:-.03em}
+.br-leise{max-width:24em;font:320 clamp(20px,2.6vw,36px)/1.25 "Fraunces",serif;letter-spacing:-.02em;opacity:.85}
+.br-schluss{margin-top:clamp(18px,3vw,36px)!important;max-width:13em;font:460 clamp(42px,7.4vw,118px)/.96 "Fraunces",serif;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;letter-spacing:-.04em}
+.br-schluss em{font-weight:320;color:var(--f2);transition:color 1.2s}
+.bruch.kino{height:350vh}
+.bruch.kino .br-fest{position:sticky;top:0;display:block;height:100vh;height:100svh;padding:0;overflow:hidden}
+.bruch.kino #br-staub{display:block;position:absolute;inset:0;width:100%;height:100%}
+.bruch.kino .br-s{position:absolute;z-index:1;inset:0;align-content:center;display:grid;opacity:0;filter:blur(16px);scale:.95;transition:opacity .8s ease,filter .8s ease,scale 1.3s cubic-bezier(.2,1,.3,1)}
+.bruch.kino[data-st="1"] .br-s0,.bruch.kino[data-st="2"] .br-s1,.bruch.kino[data-st="3"] .br-s3{opacity:1;filter:blur(0);scale:1}
+.bruch.kino .br-wort span{opacity:0;translate:0 .32em;rotate:0deg;color:#f6f1e6;filter:blur(12px);transition:opacity .8s ease,translate 1s cubic-bezier(.2,1,.3,1),filter .8s ease,rotate 3s ease,color 3s ease}
+.bruch.kino[data-st="2"] .br-wort span{opacity:1;translate:0 var(--dy);rotate:var(--dr);color:#b5ac9d;filter:blur(0);transition-delay:calc(.45s + var(--i) * 70ms),calc(.45s + var(--i) * 70ms),calc(.45s + var(--i) * 70ms),2.2s,2.2s}
 
-/* ---- Kapitel 3: ein Morgen in vier Schritten (30 Sekunden = eine Nacht bis zum Vormittag) ---- */
-.morgen{--dauer:30s;margin-top:34px}
-.himmel{position:relative;height:clamp(150px,20vw,230px);border-radius:30px 30px 0 0;overflow:hidden;background:#172038;animation:himmel var(--dauer) linear infinite}
-@keyframes himmel{0%,14%{background:#172038}32%{background:#4a3a66}46%{background:#e79a78}62%{background:#f6d9a8}80%,100%{background:#bfe0f2}}
-.himmel .sterne{position:absolute;inset:0;background:radial-gradient(1.5px 1.5px at 8% 30%,#fff 50%,transparent),radial-gradient(1.5px 1.5px at 19% 62%,#fff 50%,transparent),radial-gradient(2px 2px at 31% 18%,#fff 50%,transparent),radial-gradient(1.5px 1.5px at 44% 44%,#fff 50%,transparent),radial-gradient(1.5px 1.5px at 57% 22%,#fff 50%,transparent),radial-gradient(2px 2px at 68% 52%,#fff 50%,transparent),radial-gradient(1.5px 1.5px at 81% 28%,#fff 50%,transparent),radial-gradient(1.5px 1.5px at 92% 58%,#fff 50%,transparent);animation:sterne var(--dauer) linear infinite}
-@keyframes sterne{0%,20%{opacity:.9}42%,100%{opacity:0}}
-.himmel .sonne{position:absolute;left:0;bottom:0;width:clamp(44px,6vw,70px);aspect-ratio:1;margin:0 0 0 -3%;border-radius:50%;background:#ffd54a;box-shadow:0 0 0 14px rgba(255,213,74,.25),0 0 60px 20px rgba(255,200,60,.5);animation:sonne-x var(--dauer) linear infinite,sonne-y var(--dauer) cubic-bezier(.3,0,.4,1) infinite}
-@keyframes sonne-x{from{left:2%}to{left:98%}}@keyframes sonne-y{0%,24%{bottom:-45%}100%{bottom:58%}}
-.himmel .stadt{position:absolute;left:0;right:0;bottom:-2px;display:flex;justify-content:space-around;align-items:flex-end;height:62%}
-.himmel .stadt i{flex:0 1 13%;height:100%;background:var(--tinte);-webkit-mask:var(--m) center bottom/contain no-repeat;mask:var(--m) center bottom/contain no-repeat}
-.schritte{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:0 0 30px 30px;overflow:hidden;background:#fff}
-.schritte li{position:relative;padding:22px 20px 26px;border-left:1px solid rgba(0,0,0,.08);animation:schritt var(--dauer) linear calc(var(--n) * var(--dauer) / 4 - var(--dauer)) infinite}
-.schritte li:first-child{border-left:0}
-.schritte li::before{content:"";position:absolute;left:0;top:0;height:5px;width:0;background:var(--f1);animation:balken var(--dauer) linear calc(var(--n) * var(--dauer) / 4 - var(--dauer)) infinite}
-@keyframes schritt{0%,24.9%{background:color-mix(in srgb,var(--f2) 22%,#fff)}25%,100%{background:#fff}}
-@keyframes balken{0%{width:0}24.9%{width:100%}25%,100%{width:0}}
-.schritte small{display:block;font-size:13px;font-weight:700;color:var(--f1)}
-.schritte strong{display:block;margin:2px 0 6px;font:460 clamp(28px,3.2vw,44px)/1 "Fraunces",serif;letter-spacing:-.035em}
-.schritte span{display:block;font-size:15px;line-height:1.4}
-.zeichen{display:flex;align-items:flex-end;gap:5px;height:46px;margin-bottom:14px}
-.zeichen.punkte{display:grid;grid-template-columns:repeat(7,8px);align-content:end}.zeichen.punkte i{width:8px;height:8px;border-radius:50%;background:var(--f1);animation:pk 2.1s ease-in-out calc(var(--k) * 90ms) infinite alternate}
-@keyframes pk{from{scale:.25;opacity:.35}to{scale:1;opacity:1}}
-.zeichen.sieb{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:5px}.zeichen.sieb i{height:7px;border-radius:4px;background:color-mix(in srgb,var(--tinte) 22%,transparent);animation:sieb 4s ease-in-out infinite}
-.zeichen.sieb i:nth-child(1){width:74px}.zeichen.sieb i:nth-child(2){width:92px;animation-name:sieb-an}.zeichen.sieb i:nth-child(3){width:60px}.zeichen.sieb i:nth-child(4){width:84px;animation-name:sieb-an}
-@keyframes sieb{0%,15%{opacity:1}45%,85%{opacity:.18}100%{opacity:1}}
-@keyframes sieb-an{0%,15%{background:color-mix(in srgb,var(--tinte) 22%,transparent)}45%,85%{background:var(--f1)}100%{background:color-mix(in srgb,var(--tinte) 22%,transparent)}}
-.zeichen.seite{align-items:stretch;gap:4px;width:66px;padding:6px;border-radius:7px;background:var(--tinte)}.zeichen.seite i{flex:1;border-radius:3px;background:var(--f2);transform-origin:50% 100%;animation:kachel 4s var(--feder) calc(var(--k) * .25s) infinite}
-@keyframes kachel{0%,10%{scale:1 0}30%,90%{scale:1 1}100%{scale:1 0}}
-.zeichen.ton i{width:7px;border-radius:4px;background:var(--f1);height:100%;transform-origin:50% 100%;animation:ton 1.1s ease-in-out calc(var(--k) * -.17s) infinite alternate}
-@keyframes ton{from{scale:1 .18}to{scale:1 1}}
+/* ---- Kapitel 2: ein Auftrag statt vieler Blasen – der Auftrag tippt sich, die Arbeit hakt sich von selbst ab ---- */
+.auftrag{display:grid;gap:16px;padding:clamp(16px,2.4vw,26px);border-radius:30px;background:rgba(255,255,255,.06)}
+.af-prompt{padding:16px 20px 18px;border-radius:22px 22px 22px 6px;background:#f6f1e6;color:var(--tinte)}
+.af-prompt small{display:block;margin-bottom:6px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--f1)}
+.af-prompt p{margin:0!important;max-width:none!important;min-height:3.9em;font:460 clamp(19px,1.95vw,24px)/1.3 "Fraunces",serif;letter-spacing:-.015em}
+.af-strich{display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-.16em;background:var(--f1);animation:af-blink 1s steps(1) infinite}
+@keyframes af-blink{50%{opacity:0}}
+.af-kern{display:flex;align-items:center;gap:16px;padding:15px 18px;border-radius:20px;background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);transition:background .6s,box-shadow .6s}
+.auftrag.laeuft .af-kern{background:color-mix(in srgb,var(--f2) 15%,transparent);box-shadow:inset 0 0 0 1.5px var(--f2)}
+.af-kern i{flex:none;width:46px;height:46px;border-radius:50%;background:conic-gradient(var(--f2),var(--f1),var(--f4),var(--f3),var(--f2));-webkit-mask:radial-gradient(circle,#0000 13px,#000 14px);mask:radial-gradient(circle,#0000 13px,#000 14px);animation:drehe 1.8s linear infinite paused}
+.af-kern p{display:grid;gap:4px;min-width:0;margin:0!important;max-width:none!important}
+.af-kern small{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--f2);transition:color 1.2s}
+.af-kern span{min-height:2.3em;font:460 clamp(20px,2.05vw,26px)/1.15 "Fraunces",serif;letter-spacing:-.02em}
+.af-kern span b{display:inline-block;font-weight:inherit;animation:sz-ein .5s ease both}
+.auftrag.laeuft .af-kern i{animation-play-state:running}
+.af-liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.af-liste li{position:relative;padding:10px 10px 10px 31px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);font-size:13.5px;font-weight:600;line-height:1.2;color:rgba(246,241,230,.42);transition:background .45s,color .45s,box-shadow .45s,translate .45s var(--feder)}
+.af-liste li::before{content:"";position:absolute;left:10px;top:50%;display:grid;place-items:center;width:13px;height:13px;margin-top:-6.5px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.3);font-size:9px;line-height:1;color:#fff}
+.af-liste li.dran{color:#f6f1e6;box-shadow:inset 0 0 0 1.5px var(--f2);translate:0 -2px}.af-liste li.dran::before{box-shadow:inset 0 0 0 2px var(--f2);animation:af-puls .45s ease infinite alternate}
+@keyframes af-puls{to{scale:.55}}
+.af-liste li.fertig{background:#f6f1e6;color:var(--tinte);box-shadow:none}.af-liste li.fertig::before{content:"✓";background:#3d9a55;box-shadow:none}
+.af-blatt{justify-self:start;display:flex;align-items:center;gap:12px;padding:10px 20px 10px 12px;border-radius:99px;background:var(--f2);color:var(--tinte);font:640 clamp(20px,2.2vw,27px)/1 "Fraunces",serif;letter-spacing:-.04em;scale:.5;opacity:0;rotate:-8deg;transform-origin:0 50%;transition:scale .8s var(--feder),opacity .4s,rotate .8s var(--feder),background 1.2s}
+.af-blatt img{width:44px;height:44px}
+.auftrag.fertig .af-blatt{scale:1;opacity:1;rotate:-2deg}
 
-/* ---- Kapitel 4: das Startbild ---- */
+/* ---- Kapitel 3: das Startbild ---- *//* ---- Kapitel 4: das Startbild ---- */
 .farbig{background:var(--hell);transition:background 1.2s}
 .schalter{display:flex;flex-wrap:wrap;gap:6px;margin-top:26px}
 .schalter button{padding:10px 17px;border:0;border-radius:99px;background:rgba(0,0,0,.08);color:inherit;font:600 15px var(--sans);cursor:pointer;transition:background .4s,color .4s,translate .3s var(--feder)}
@@ -274,10 +290,10 @@ section.kap{position:relative;overflow-x:clip;padding:clamp(60px,9vw,130px) 0}
 .links a{padding:10px 17px;border-radius:99px;background:rgba(255,255,255,.1);font-weight:600;font-size:14.5px;text-decoration:none;transition:background .3s,color .3s,translate .3s var(--feder)}
 .links a:hover{background:var(--f2);color:var(--tinte);translate:0 -3px}
 .klein{margin-top:26px!important;font-size:14px;opacity:.65;max-width:44em}
-@media (max-width:980px){.schritte{grid-template-columns:repeat(2,minmax(0,1fr))}.schritte li:nth-child(3){border-left:0}.schritte li:nth-child(n+3){border-top:1px solid rgba(0,0,0,.08)}}
-@media (max-width:860px){.szen-buehne{grid-template-columns:minmax(0,1fr)}.sb .bild{zoom:1.25}.szen-bild{min-height:213px}.vierzig{min-height:213px;padding:14px;gap:12px}.sk{flex:0 0 92px}.tuftel{grid-template-columns:minmax(0,1fr)}.zwei{grid-template-columns:minmax(0,1fr)}.zahlen{grid-template-columns:repeat(2,minmax(0,1fr))}.wer{grid-template-columns:minmax(0,1fr)}.wer .ring{width:170px}.wisch{display:block}.buehne{aspect-ratio:3/4}.post{rotate:1deg}}
-@media (max-width:560px){.notiz{font-size:23px;margin-left:2px}.notiz svg{width:34px}.schalter button{padding:9px 13px;font-size:14px}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-ein],.akt b{opacity:1;translate:none}.akt span,.notiz span{clip-path:none}.akt i{scale:1 1}.notiz path{stroke-dashoffset:0}.haufen i{opacity:0}.haufen .blatt{scale:1;opacity:1}.quellen span{opacity:1;scale:1}.code.tippt span{clip-path:none}}
+
+@media (max-width:860px){.frueh{grid-template-columns:minmax(0,1fr);--zh:36px}.fr-pfeil{display:none}.fr-tab li{grid-template-columns:84px minmax(0,1fr) 20px;font-size:13.5px}.szen-buehne{grid-template-columns:minmax(0,1fr)}.sb .bild{zoom:1.25}.szen-bild{min-height:213px}.vierzig{min-height:213px;padding:14px;gap:12px}.sk{flex:0 0 92px}.tuftel{grid-template-columns:minmax(0,1fr)}.zwei{grid-template-columns:minmax(0,1fr)}.zahlen{grid-template-columns:repeat(2,minmax(0,1fr))}.wer{grid-template-columns:minmax(0,1fr)}.wer .ring{width:170px}.wisch{display:block}.buehne{aspect-ratio:3/4}.post{rotate:1deg}}
+@media (max-width:560px){.af-liste{grid-template-columns:repeat(2,minmax(0,1fr))}.notiz{font-size:23px;margin-left:2px}.notiz svg{width:34px}.schalter button{padding:9px 13px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-ein],.akt b{opacity:1;translate:none}.akt span,.notiz span{clip-path:none}.akt i{scale:1 1}.notiz path{stroke-dashoffset:0}.af-blatt{scale:1;opacity:1}.quellen span{opacity:1;scale:1}.code.tippt span{clip-path:none}}
 </style>
 </head>
 <body>
@@ -313,50 +329,50 @@ section.kap{position:relative;overflow-x:clip;padding:clamp(60px,9vw,130px) 0}
   </div>
 
   <h3 data-ein>Ein Beispiel: <i>die Seite des ISM</i></h3>
-  <p data-ein>So sah ein Ablauf in Make.com aus – Blase für Blase, hier für das Institut für Sozialpädagogische Forschung Mainz. Tipp auf eine Blase, um dort zu bleiben.</p>
+  <p data-ein>So sah ein Ablauf in Make.com aus – Baustein für Baustein, hier für das Institut für Sozialpädagogische Forschung Mainz. Tipp auf einen Baustein, um dorthin zu springen.</p>
   <div class="szen" id="szen" data-ein>
     <div class="szen-zeit"></div>
-    <div class="szen-buehne"><div class="szen-text" aria-live="polite"></div><div class="szen-bild"><div class="sb" data-s="0"><div class="bild"><div class="fen"><p><i></i><i></i><i></i><b>ISM · Aktuelles</b></p><u style="--n:0"></u><u style="--n:1"></u><u style="--n:2"></u><u style="--n:3"></u><u style="--n:4"></u></div><em class="marke3">alle 3 Tage</em></div></div><div class="sb" data-s="1"><div class="bild"><pre class="code tippt" aria-hidden="true"><span style="--n:0">&lt;html&gt;</span><span style="--n:1"> &lt;nav&gt; Start · Über uns · … &lt;/nav&gt;</span><span style="--n:2"> &lt;div class="aktuelles"&gt;</span><span style="--n:3">  &lt;article&gt; Beitrag 1 … &lt;/article&gt;</span><span style="--n:4">  &lt;article&gt; Beitrag 2 … &lt;/article&gt;</span><span style="--n:5">  &lt;article&gt; Beitrag 3 … &lt;/article&gt;</span><span style="--n:6"> &lt;/div&gt;</span><span style="--n:7"> &lt;footer&gt; Kontakt · … &lt;/footer&gt;</span><span style="--n:8">&lt;/html&gt;</span></pre></div></div><div class="sb" data-s="2"><div class="bild"><pre class="code schnitt" aria-hidden="true"><span class="weg">&lt;html&gt;</span><span class="weg"> &lt;nav&gt; Start · Über uns · … &lt;/nav&gt;</span><span class="weg"> &lt;div class="aktuelles"&gt;</span><span class="bleibt">  &lt;article&gt; Beitrag 1 … &lt;/article&gt;</span><span class="bleibt">  &lt;article&gt; Beitrag 2 … &lt;/article&gt;</span><span class="bleibt">  &lt;article&gt; Beitrag 3 … &lt;/article&gt;</span><span class="weg"> &lt;/div&gt;</span><span class="weg"> &lt;footer&gt; Kontakt · … &lt;/footer&gt;</span><span class="weg">&lt;/html&gt;</span></pre><s class="schere a"></s><s class="schere b"></s></div></div><div class="sb" data-s="3"><div class="bild abgl" aria-hidden="true"><div><small>auf der Seite</small><i class="neu" style="--n:0">Beitrag 4</i><i class="alt" style="--n:1">Beitrag 3</i><i class="alt" style="--n:2">Beitrag 2</i></div><div><small>in der Tabelle</small><i>Beitrag 3</i><i>Beitrag 2</i><i>Beitrag 1</i></div></div></div><div class="sb" data-s="4"><div class="bild"><pre class="code tippt" aria-hidden="true"><span style="--n:0">{</span><span style="--n:1">  "titel":  "Beitrag 4 …",</span><span style="--n:2">  "link":   "https://…",</span><span style="--n:3">  "datum":  "15.10.2026",</span><span style="--n:4">  "quelle": "ISM"</span><span style="--n:5">}</span></pre></div></div><div class="sb" data-s="5"><div class="bild" aria-hidden="true"><div class="tab"><div><u></u><u></u><u></u></div><div class="frisch"><u></u><u></u><u></u></div><div><u></u><u></u><u></u></div><div><u></u><u></u><u></u></div><div><u></u><u></u><u></u></div></div></div></div><div class="sb" data-s="6"><div class="vierzig" aria-hidden="true"><div class="minis" id="minis"></div><div class="gt"><small>Große Tabelle</small><u></u><u></u><u></u><u></u><u></u><u></u><u></u></div></div></div></div></div>
+    <div class="szen-buehne"><div class="szen-text" aria-live="polite"></div><div class="szen-bild"><div class="sb" data-s="0"><div class="bild"><div class="fen"><p><i></i><i></i><i></i><b>ISM · Aktuelles</b></p><u style="--n:0"></u><u style="--n:1"></u><u style="--n:2"></u><u style="--n:3"></u><u style="--n:4"></u></div><em class="marke3">alle 3 Tage</em></div></div><div class="sb" data-s="1"><div class="bild"><pre class="code tippt" aria-hidden="true"><span style="--n:0">&lt;html&gt;</span><span style="--n:1"> &lt;nav&gt; Start · Über uns · … &lt;/nav&gt;</span><span style="--n:2"> &lt;div class="aktuelles"&gt;</span><span style="--n:3">  &lt;article&gt; Beitrag 1 … &lt;/article&gt;</span><span style="--n:4">  &lt;article&gt; Beitrag 2 … &lt;/article&gt;</span><span style="--n:5">  &lt;article&gt; Beitrag 3 … &lt;/article&gt;</span><span style="--n:6"> &lt;/div&gt;</span><span style="--n:7"> &lt;footer&gt; Kontakt · … &lt;/footer&gt;</span><span style="--n:8">&lt;/html&gt;</span></pre></div></div><div class="sb" data-s="2"><div class="bild"><pre class="code schnitt" aria-hidden="true"><span class="weg">&lt;html&gt;</span><span class="weg"> &lt;nav&gt; Start · Über uns · … &lt;/nav&gt;</span><span class="weg"> &lt;div class="aktuelles"&gt;</span><span class="bleibt">  &lt;article&gt; Beitrag 1 … &lt;/article&gt;</span><span class="bleibt">  &lt;article&gt; Beitrag 2 … &lt;/article&gt;</span><span class="bleibt">  &lt;article&gt; Beitrag 3 … &lt;/article&gt;</span><span class="weg"> &lt;/div&gt;</span><span class="weg"> &lt;footer&gt; Kontakt · … &lt;/footer&gt;</span><span class="weg">&lt;/html&gt;</span></pre><s class="schere a"></s><s class="schere b"></s></div></div><div class="sb" data-s="3"><div class="bild abgl" aria-hidden="true"><div><small>auf der Seite</small><i class="neu" style="--n:0">Beitrag 4</i><i class="alt" style="--n:1">Beitrag 3</i><i class="alt" style="--n:2">Beitrag 2</i></div><div><small>in der Tabelle</small><i>Beitrag 3</i><i>Beitrag 2</i><i>Beitrag 1</i></div></div></div><div class="sb" data-s="4"><div class="bild"><pre class="code tippt" aria-hidden="true"><span style="--n:0">{</span><span style="--n:1">  "titel":  "Beitrag 4 …",</span><span style="--n:2">  "link":   "https://…",</span><span style="--n:3">  "datum":  "15.10.2026",</span><span style="--n:4">  "quelle": "ISM"</span><span style="--n:5">}</span></pre></div></div><div class="sb" data-s="5"><div class="bild" aria-hidden="true"><div class="tab voll"><div><u>Quelle</u><u>Titel</u><u>Datum</u></div><div class="frisch"><u>ISM</u><u>Beitrag 4 …</u><u>15.10.</u></div><div><u>Allg. Zeitung</u><u>Baustelle in der Innenstadt</u><u>15.10.</u></div><div><u>Bundestag</u><u>Debatte zum Verkehrshaushalt</u><u>14.10.</u></div><div><u>Allg. Zeitung</u><u>Heimspiel am Samstag</u><u>14.10.</u></div><div><u>SPIEGEL</u><u>Kinderarmut: Wenn der Staat …</u><u>14.10.</u></div></div></div></div><div class="sb" data-s="6"><div class="vierzig" aria-hidden="true"><div class="minis" id="minis"></div><div class="gt"><small>Große Tabelle</small><u></u><u></u><u></u><u></u><u></u><u></u><u></u></div></div></div></div></div>
     <div class="szen-kette" role="group" aria-label="Die Schritte des Ablaufs"><button type="button" class="sk" data-s="0" style="--k:var(--f3)" aria-pressed="false"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></i><span>Seite abrufen</span></button><button type="button" class="sk" data-s="1" style="--k:var(--f2)" aria-pressed="false"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg></i><span>HTML holen</span></button><button type="button" class="sk" data-s="2" style="--k:var(--f1)" aria-pressed="false"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2.6"/><circle cx="6" cy="17" r="2.6"/><path d="M8.2 8.4L20 17M8.2 15.6L20 7"/></svg></i><span>Zuschneiden</span></button><button type="button" class="sk" data-s="3" style="--k:#2b2926" aria-pressed="false"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L21 21M8 9.3h5M8 11.9h5"/></svg></i><span>Abgleichen</span></button><button type="button" class="sk" data-s="4" style="--k:#4d6bfe" aria-pressed="false"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15.5v5M16.5 18h5"/></svg></i><span>DeepSeek</span></button><button type="button" class="sk" data-s="5" style="--k:#2b2926" aria-pressed="false"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M3.5 10h17M9.5 5v14"/></svg></i><span>Eintragen</span></button><button type="button" class="sk" data-s="6" style="--k:var(--f4)" aria-pressed="false"><i><b>×40</b></i><span>… und alle anderen</span></button></div>
   </div>
 
-  <h3 data-ein>… und das <i>rund vierzigmal</i></h3>
-  <p data-ein>Vom Bundestag über den Bundesrat bis zur Allgemeinen Zeitung: jede Quelle mit eigenem Ablauf, alle in dieselbe große Tabelle. Jeden Morgen wachte dann eine weitere Automation auf, sah in der Tabelle an die hundert neue Artikel durch, ließ DeepSeek entscheiden, was hineingehört, setzte die Auswahl in eine feste Mail-Vorlage – und Outlook verschickte den Newsletter.</p>
-  <div class="plan-rahmen" data-ein><svg class="plan" id="plan" viewBox="0 0 1180 400" role="img" aria-label="Der ganze Weg: rund vierzig Quellen, je ein Ablauf in Make.com, eine große Tabelle in Notion, DeepSeek filtert, Outlook verschickt den Newsletter"></svg></div>
-  <p class="wisch">← zur Seite wischen →</p>
+  <h3 data-ein>Jeden Morgen: <i>auswählen, einfüllen, verschicken</i></h3>
+  <p data-ein>DeepSeek sieht die neuen Zeilen der Tabelle durch und pickt heraus, was mit Jugendhilfeplanung zu tun hat. Outlook gießt die Auswahl in die immer gleiche Form – und schickt sie los.</p>
+  <div class="frueh" id="frueh" data-ein aria-hidden="true">
+    <div class="fr-tab"><small>Die große Tabelle · alles, ungefiltert</small><ol id="fr-zeilen"></ol></div>
+    <div class="fr-pfeil"><i></i></div>
+    <div class="fr-mail"><small>Outlook · feste Vorlage</small><p>🌞 Guten Morgen liebe:r Kolleg:in ☕</p><div class="fr-platz"></div><div class="fr-platz"></div><div class="fr-platz"></div><em>verschickt an drei ✓</em></div>
+  </div>
   <div class="tuftel" data-ein><strong>Echte <i>Tüftelarbeit.</i></strong><p>Dutzende Bausteine, Quelle für Quelle einzeln zusammengesteckt und am Laufen gehalten. Ohne den JHP-Newsletter gäbe es das Boniblatt nicht.</p></div>
 </div></section>
+
+<section class="bruch" id="bruch" data-st="0">
+  <div class="br-fest">
+    <canvas id="br-staub" aria-hidden="true"></canvas>
+    <div class="br-s br-s0"><p class="br-doch">Doch<em>.</em></p></div>
+    <div class="br-s br-s1"><p class="br-vor">Was sich vor drei Jahren wie eine <em>große Innovation</em> anfühlte, fühlt sich heute auf einmal</p><p class="br-wort" id="br-wort" aria-label="veraltet">veraltet</p><p class="br-nach">an.</p></div>
+    <div class="br-s br-s3"><p class="br-leise">Man muss nicht einmal mehr überlegen, wie die Automation laufen soll und welche Bausteine sie braucht.</p><p class="br-schluss">Die KI baut ihre Automatisierung selbst – <em>per Auftrag.</em></p></div>
+  </div>
+</section>
 
 <section class="kap dunkel" id="warum"><div class="innen">
   <div class="akt" data-ein><b aria-hidden="true">2</b><span>Der Wechsel</span><i></i></div>
   <div class="zwei">
-    <div class="haufen" id="haufen"><div class="blatt"><img src="bilder/zeichen.svg" alt="" width="64" height="64"><b>Mainzer Boniblatt.</b><small>eine Seite statt vieler Abläufe</small></div></div>
+    <div class="auftrag" id="auftrag" data-ein aria-hidden="true">
+      <div class="af-prompt"><small>Der Auftrag, sinngemäß</small><p><span id="af-text"></span><i class="af-strich"></i></p></div>
+      <div class="af-kern"><i></i><p><small>Was die KI gerade tut</small><span id="af-status">Wartet auf den Auftrag</span></p></div>
+      <ul class="af-liste" id="af-liste"></ul>
+      <div class="af-blatt"><img src="bilder/zeichen.svg" alt="" width="44" height="44"><b>Mainzer Boniblatt.</b></div>
+    </div>
     <div>
-      <h2 data-ein>Aus vielen Abläufen wird <i>ein Blatt</i></h2>
-      <p data-ein style="--v:1">Seit dem 20. November 2026 ersetzt das Boniblatt den JHP-Newsletter und die Make-Automationen. Ein einziges Skript ruft alle Quellen ab, eine KI-Redaktion sichtet nach festen Regeln, und die Seite baut sich selbst. Kommt eine Quelle dazu, ist das eine Zeile in einer Liste – kein neuer Ablauf.</p>
-      <p data-ein style="--v:2">Statt im Postfach liegt alles offen im Netz: mit Archiv, Suche, Hörfassung, Gremien und Wetter – und nicht mehr nur für die Jugendhilfeplanung.</p>
-      <div class="zahlen" data-ein style="--v:3"><div><b data-zahl="1">0</b><span>Skript statt vieler Abläufe</span></div><div><b data-zahl="50" data-plus="+">0</b><span>öffentliche Quellen</span></div><div><b data-zahl="3">0</b><span>Fachbereiche</span></div><div><b data-zahl="0">0</b><span>E-Mails</span></div></div>
+      <h2 data-ein>Aus Bausteinen wird <i>ein Auftrag</i></h2>
+      <p data-ein style="--v:1">Seit dem 20. November 2026 ersetzt das Boniblatt den JHP-Newsletter. Agentische KI ist so stark geworden, dass man die ganze Aufgabe in Auftrag geben kann: Claude Fable 5.2 baut, testet und pflegt die Automationen selbst.</p>
     </div>
   </div>
 </div></section>
 
-<section class="kap" id="tag"><div class="innen">
-  <div class="akt" data-ein><b aria-hidden="true">3</b><span>Heute</span><i></i></div>
-  <h2 data-ein>Ein Morgen, <i>vier Schritte</i></h2>
-  <div class="morgen" data-ein style="--v:1">
-    <div class="himmel" aria-hidden="true"><div class="sterne"></div><div class="sonne"></div>
-      <div class="stadt"><i style="--m:url(bilder/motive/kirschgarten.webp)"></i><i style="--m:url(bilder/motive/christuskirche.webp)"></i><i style="--m:url(bilder/motive/holzturm.webp)"></i><i style="--m:url(bilder/motive/dom.webp)"></i><i style="--m:url(bilder/motive/staatstheater.webp)"></i><i style="--m:url(bilder/motive/bonituerme.webp)"></i><i style="--m:url(bilder/motive/bruecke.webp)"></i></div></div>
-    <ol class="schritte">
-      <li style="--n:0"><div class="zeichen punkte" id="pk" aria-hidden="true"></div><small>auch über Nacht</small><strong>Sammeln</strong><span>Sieben Mal am Tag holt ein Skript Neues aus allen Quellen.</span></li>
-      <li style="--n:1"><div class="zeichen sieb" aria-hidden="true"><i></i><i></i><i></i><i></i></div><small>werktags, ganz früh</small><strong>Sichten</strong><span>Claude wählt aus und gewichtet – nach festen Regeln der Fachbereiche.</span></li>
-      <li style="--n:2"><div class="zeichen seite" aria-hidden="true"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i></div><small>gegen 6 Uhr</small><strong>Erscheinen</strong><span>Die Ausgabe steht online – montags mit dem ganzen Wochenende.</span></li>
-      <li style="--n:3"><div class="zeichen ton" aria-hidden="true"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i></div><small>kurz danach</small><strong>Vorlesen</strong><span>Eine Stimme liest jeden Bereich vor. Fertig zum Anhören.</span></li>
-    </ol>
-  </div>
-</div></section>
-
 <section class="kap farbig" id="schau"><div class="innen">
-  <div class="akt" data-ein><b aria-hidden="true">4</b><span>Das Startbild</span><i></i></div>
+  <div class="akt" data-ein><b aria-hidden="true">3</b><span>Das Startbild</span><i></i></div>
   <h2 data-ein>Jeden Tag <i>ein anderes Mainz</i></h2>
   <p data-ein style="--v:1">Wer das Boniblatt öffnet, sieht zuerst die Stadt am Rhein – und nie zweimal dieselbe. Das Bild richtet sich nach Jahreszeit und echtem Wetter, an jedem Werktag taucht irgendwo ein neues Fundstück auf, und an manchen Tagen passiert etwas Besonderes. Probier es aus:</p>
   <div class="schalter" data-ein style="--v:2" role="group" aria-label="Startbild umschalten">
@@ -364,12 +380,12 @@ section.kap{position:relative;overflow-x:clip;padding:clamp(60px,9vw,130px) 0}
   <div class="buehne laedt" data-ein style="--v:3"><iframe id="schaubild" title="Das Startbild des Boniblatts" loading="lazy" tabindex="-1" src="./?intro"></iframe></div>
   <p class="geheim" data-ein>Den Rest verraten wir nicht – der zeigt sich an seinem Tag.</p>
   <h3 data-ein>Entstanden <i>Wunsch für Wunsch</i></h3>
-  <p data-ein>Kein Entwurf am Stück, sondern ein langes Gespräch: zeigen, anschauen, nachschärfen. Ein paar der Anweisungen, die hineingeflossen sind:</p>
+  <p data-ein>Das war kein einzelner Prompt, und dann stand die Seite. Es war ein langer Prozess: zeigen, anschauen, nachschärfen – Runde für Runde, bis alles so saß wie jetzt. Ein paar der Anweisungen, die dabei gefallen sind:</p>
   <div class="wuensche" aria-hidden="true"><div id="w1"></div><div id="w2"></div></div>
 </div></section>
 
 <section class="kap" id="quellen"><div class="innen">
-  <div class="akt" data-ein><b aria-hidden="true">5</b><span>Die Quellen</span><i></i></div>
+  <div class="akt" data-ein><b aria-hidden="true">4</b><span>Die Quellen</span><i></i></div>
   <h2 data-ein>Woher die <i>Meldungen kommen</i></h2>
   <p id="quellen-stand" data-ein>Wird geladen …</p>
   <p class="legende" data-ein><span><i></i>beim letzten Abruf erreichbar</span><span><i class="rot"></i>zuletzt nicht erreichbar</span></p>
@@ -381,7 +397,7 @@ section.kap{position:relative;overflow-x:clip;padding:clamp(60px,9vw,130px) 0}
     <p>Keine Cookies, kein Tracking: Die Seite speichert nichts auf deinem Gerät. Wer sich beim Spiel in die Bestenliste einträgt, hinterlässt dort nur den gewählten Namen und die Punktzahl.</p>
     <p>Das Wetter stammt von <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0), die Sitzungen aus dem Ratsinformationssystem der Stadt. „Anhören“ spielt eine Aufnahme mit einer Azure-Stimme (Microsoft).</p>
     <p>„Was geht ab?“ nennt Termine der nächsten sieben Tage aus der Region und ausgewählte Fußballspiele, jeweils mit Quelle und ohne Gewähr.</p>
-    <p>Gestaltung, Zeichnungen und Code stammen von Claude Fable 5.2, entstanden im Gespräch mit Ahmed Imam. Der <a href="https://github.com/ahmadmimam10/mainzer-fachbrief" target="_blank" rel="noopener">Quellcode</a> ist offen.</p>
+    <p>Gestaltung, Zeichnungen und Code stammen von Claude Fable 5.2 – entstanden in einem langen Gespräch, Wunsch für Wunsch. Der <a href="https://github.com/ahmadmimam10/mainzer-fachbrief" target="_blank" rel="noopener">Quellcode</a> ist offen.</p>
   </div>
 </div></section>
 
@@ -409,6 +425,29 @@ section.kap{position:relative;overflow-x:clip;padding:clamp(60px,9vw,130px) 0}
   held.addEventListener("pointermove", e => { const b = held.getBoundingClientRect(); held.style.setProperty("--mx", (e.clientX - b.left) + "px"); held.style.setProperty("--my", (e.clientY - b.top) + "px");
     if (e.pointerType === "mouse") { zeigt = { x: e.clientX, y: e.clientY }; if (!wartet) { wartet = true; requestAnimationFrame(buchstaben); } } });
   held.addEventListener("pointerleave", () => { zeigt = null; buchstaben(); });
+  // Zäsur als kleine Kinoszene: Der Abschnitt ist mehrere Bildschirme hoch, sein Inhalt bleibt stehen; der Scrollstand schaltet drei Bilder
+  // weiter. Dahinter lösen sich Baustein-Ketten auf, treiben davon und ziehen sich am Ende zu einem einzigen leuchtenden Punkt zusammen.
+  { const br = $("#bruch"), wort = $("#br-wort"), DY = [0, .03, .06, .01, .07, .03, .08, .04], DR = [-1, 1.5, -2.5, 1, -1.5, 3, -2, 2.5];
+    wort.innerHTML = [...wort.textContent].map((b, i) => `<span style="--i:${i};--dy:${DY[i % 8]}em;--dr:${DR[i % 8]}deg" aria-hidden="true">${b}</span>`).join("");
+    if (!matchMedia("(prefers-reduced-motion:reduce)").matches) { br.classList.add("kino");
+      const cv = $("#br-staub"), cx = cv.getContext("2d"), zf = zufall(41); let W = 0, H = 0, P = [], K = [], stand = 0, schub = 0, letztY = scrollY, sichtbar = false, laeuft = false, wartet = false;
+      const stufe = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+      const bauen = () => { const d = Math.min(2, devicePixelRatio || 1), b = cv.getBoundingClientRect(); W = b.width; H = b.height; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
+        const stil = getComputedStyle(document.documentElement), farben = ["--f1", "--f2", "--f3", "--f4"].map(n => stil.getPropertyValue(n).trim()).concat("#f6f1e6"), klein = W < 700, ketten = klein ? 11 : 22, ab = klein ? 19 : 26; P = []; K = [];
+        for (let k = 0; k < ketten; k++) { const kp = zf() * 6.283, n = 4 + Math.floor(zf() * 3), x0 = zf() * Math.max(10, W - ab * n), y0 = 40 + zf() * (H - 80), w = (zf() - .5) * .5;
+          for (let i = 0; i < n; i++) { const wi = zf() * 6.283, weit = 70 + zf() * 190; P.push({ hx: x0 + Math.cos(w) * ab * i, hy: y0 + Math.sin(w) * ab * i, dx: Math.cos(wi) * weit, dy: Math.sin(wi) * weit - 60, ph: zf() * 6.283, r: (klein ? 4.5 : 6.5) * (.8 + zf() * .5), f: farben[Math.floor(zf() * 5)], dreh: (zf() - .5) * 3, kp, tief: .25 + zf() * .75, kreis: 12 + zf() * 26, um: (zf() < .5 ? -1 : 1) * (.45 + zf() * .7) }); if (i) K.push([P.length - 2, P.length - 1]); } } };
+      const bild = t => { if (!sichtbar) { laeuft = false; return; } const a = stufe(.3, .58, stand), b = stufe(.62, .88, stand), zx = W / 2, zy = H / 2, s = t / 1000; schub *= .9; cx.clearRect(0, 0, W, H);
+        // Ruhebewegung: jede Kette wiegt sich als Ganzes, jeder Punkt atmet dazu; aufgelöst treiben die Punkte freier. Scrollen schiebt sie je nach Tiefe mit (schub).
+        const pos = P.map(q => { let x = q.hx + Math.sin(s * .3 + q.kp) * 13 + Math.sin(s * .52 + q.ph) * (3 + a * 15) + q.dx * a, y = q.hy + Math.cos(s * .24 + q.kp * 1.7) * 10 + Math.cos(s * .43 + q.ph) * (3 + a * 13) + q.dy * a - schub * q.tief;
+          if (b > 0) { const vx = x - zx, vy = y - zy, w = q.dreh * b * (1 - b) * 2, c = Math.cos(w), d = Math.sin(w), k = 1 - b, um = s * q.um + q.ph; x = zx + (vx * c - vy * d) * k + Math.cos(um) * q.kreis * b; y = zy + (vx * d + vy * c) * k + Math.sin(um) * q.kreis * b; } return [x, y]; });
+        if (a < 1) { cx.lineWidth = 1.5; cx.strokeStyle = `rgba(246,241,230,${(.2 * (1 - a)).toFixed(3)})`; cx.beginPath(); for (const [i, j] of K) { cx.moveTo(pos[i][0], pos[i][1]); cx.lineTo(pos[j][0], pos[j][1]); } cx.stroke(); }
+        P.forEach((q, i) => { cx.globalAlpha = .42 - a * .08 + b * .4; cx.fillStyle = q.f; cx.beginPath(); cx.arc(pos[i][0], pos[i][1], q.r * (1 - b * .5), 0, 7); cx.fill(); }); cx.globalAlpha = 1;
+        if (b > .5) { const g = (b - .5) * 2, r = 46 + Math.sin(s * 2) * 5, licht = cx.createRadialGradient(zx, zy, 0, zx, zy, r * 5); licht.addColorStop(0, `rgba(219,166,63,${(.5 * g).toFixed(3)})`); licht.addColorStop(1, "rgba(219,166,63,0)"); cx.fillStyle = licht; cx.fillRect(zx - r * 5, zy - r * 5, r * 10, r * 10); }
+        requestAnimationFrame(bild); };
+      const messen = () => { wartet = false; const r = br.getBoundingClientRect(); stand = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight))); schub = Math.max(-140, Math.min(140, schub + (scrollY - letztY) * .4)); letztY = scrollY; const st = r.top > innerHeight * .45 ? 0 : stand < .22 ? 1 : stand < .62 ? 2 : 3; if (br.dataset.st !== String(st)) br.dataset.st = st; };
+      addEventListener("scroll", () => { if (sichtbar && !wartet) { wartet = true; requestAnimationFrame(messen); } }, { passive: true });
+      new IntersectionObserver(es => { sichtbar = es[0].isIntersecting; if (sichtbar) { if (!W) bauen(); messen(); if (!laeuft) { laeuft = true; requestAnimationFrame(bild); } } }).observe(br);
+      addEventListener("resize", () => { if (sichtbar) { bauen(); messen(); } }); } }
   // Laufbänder: die Quellen, die der alte Newsletter in seiner Fußzeile nannte
   const worte = w => { const s = w.map(x => esc(x) + "<b>✺</b>").join(""); return s + s; };
   $("#s1").innerHTML = worte(["Bundestag", "Allgemeine Zeitung", "ISM", "Landtag", "DIJuF", "Deutscher Verein", "Jugendhilfeportal", "Merkurist Mainz", "Bildungsserver", "SPIEGEL"]);
@@ -418,9 +457,8 @@ section.kap{position:relative;overflow-x:clip;padding:clamp(60px,9vw,130px) 0}
   addEventListener("scroll", () => { if (offen) return; offen = true; requestAnimationFrame(() => { offen = false; balken.style.scale = (scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)).toFixed(4) + " 1"; }); }, { passive: true });
   // Einblenden
   const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add("da"); io.unobserve(e.target);
-    if (e.target.id === "haufen") setTimeout(() => e.target.classList.add("eins"), 900);
     e.target.querySelectorAll?.("[data-zahl]").forEach(z => { const ziel = +z.dataset.zahl; let n = 0; const t = setInterval(() => { n = Math.min(ziel, n + Math.max(1, Math.ceil(ziel / 30))); z.textContent = n + (n === ziel ? z.dataset.plus || "" : ""); if (n >= ziel) clearInterval(t); }, 40); }); }), { rootMargin: "0px 0px -12% 0px" });
-  document.querySelectorAll("[data-ein],#haufen,.quellen").forEach(el => io.observe(el));
+  document.querySelectorAll("[data-ein],.quellen").forEach(el => io.observe(el));
 
   // Kapitel 1: der Newsletter, nachgebaut nach der Ausgabe vom 15.10.2026
   const ARTIKEL = [["Allgemeine Zeitung", "#2c477c", "Ebersheimer Eltern haben Fragen zur Ganztagsbetreuung"], ["Allgemeine Zeitung", "#2c477c", "Schulumzug zum Lerchenberg: Ausschuss gibt 850.000 Euro frei"], ["Allgemeine Zeitung", "#2c477c", "Kulturminister sorgen sich um Jungen und junge Männer"],
@@ -434,7 +472,7 @@ section.kap{position:relative;overflow-x:clip;padding:clamp(60px,9vw,130px) 0}
   // er ruht, solange der Zeiger auf dem Ablauf steht oder der Ablauf nicht zu sehen ist. Ein Tipp auf eine Blase springt dorthin.
   { const SCHRITTE = [["Seite abrufen", "Alle drei Tage ruft der Ablauf die Nachrichtenseite des ISM auf."], ["Quelltext holen", "Er nimmt nicht das Bild der Seite, sondern ihr HTML-Gerüst – mit allem Drumherum."],
       ["Zuschneiden", "Vorher von Hand nachgesehen, wo die Beiträge stehen. Alles davor und danach fliegt raus."], ["Abgleichen", "Ein Blick in die große Tabelle: Was steht vom ISM schon drin? Doppeltes bleibt draußen."],
-      ["DeepSeek ordnet", "Die KI macht aus dem HTML-Schnipsel saubere Angaben: Titel, Link, Datum."], ["Eintragen", "Nur das Neue kommt in die große Tabelle in Notion, wo alle Quellen zusammenlaufen."],
+      ["DeepSeek ordnet", "Die KI macht aus dem HTML-Schnipsel saubere Angaben: Titel, Link, Datum."], ["Eintragen", "Nur das Neue kommt in die große Tabelle in Notion. Dort landet alles – ungefiltert, von jeder Quelle, zu jedem Thema."],
       ["Jetzt mal vierzig", "Für jede Quelle so ein Ablauf, jeder ein wenig anders gebaut. Alle füllen dieselbe Tabelle."]];
     const sz = $("#szen"), blasen = [...sz.querySelectorAll(".sk")], bilder = [...sz.querySelectorAll(".sb")], text = sz.querySelector(".szen-text"), zeit = sz.querySelector(".szen-zeit"), kette = sz.querySelector(".szen-kette"); let jetzt = -1;
     $("#minis").innerHTML = Array.from({ length: 40 }, (_, n) => `<i style="--n:${n};--s:${n % 5}"></i>`).join("");
@@ -459,33 +497,47 @@ section.kap{position:relative;overflow-x:clip;padding:clamp(60px,9vw,130px) 0}
         cv.width = Math.round((l + r) * d); cv.height = Math.round((o + u) * d); cx = cv.getContext("2d", { willReadFrequently: true }); cx.scale(d, d); cx.font = schrift; cx.fillText(b.dataset.z, l, o);
         b.textContent = ""; b.style.width = l + r + "px"; b.style.height = o + u + "px"; b.style.marginBottom = -(u - 2) + "px"; b.style.setProperty("--m", `url(${cv.toDataURL()})`); b.classList.add("maske"); } };
     let warten = 0; const neuZeichnen = () => { clearTimeout(warten); warten = setTimeout(zeichnen, 200); };
-    document.fonts.load('italic 300 100px Fraunces', "12345").then(zeichnen).catch(() => {}); addEventListener("resize", neuZeichnen); }
+    document.fonts.load('italic 300 100px Fraunces', "1234").then(zeichnen).catch(() => {}); addEventListener("resize", neuZeichnen); }
 
-  // Kapitel 1: der ganze Weg als Plan – jede Quelle eine Leitung, auf der Pakete laufen
-  { const namen = ["Bundestag", "Bundesrat", "Landtag", "Allgemeine Zeitung", "ISM", "DIJuF", "Deutscher Verein", "SPIEGEL", "… und rund 30 weitere"], kl = ["", " b", " c"]; let s = "";
-    namen.forEach((n, i) => { const y = 22 + i * 44.5, z = 200 + (i - 4) * 9, d = `M190 ${y}C262 ${y} 250 ${z} 322 ${z}`;
-      s += `<path class="weg" d="${d}"/><path class="puls${kl[i % 3]}" pathLength="100" d="${d}" style="--d:${(2.4 + r() * 2).toFixed(1)}s;--w:${(-r() * 4).toFixed(1)}s"/><g class="pille"><rect x="0" y="${y - 16}" width="190" height="32" rx="16"/><circle cx="16" cy="${y}" r="4.5"/><text x="30" y="${y + 4.5}">${esc(n)}</text></g>`; });
-    const kasten = (x, w, klein, gross, sub) => `<g class="kasten"><rect x="${x}" y="140" width="${w}" height="120" rx="22"/><text class="klein" x="${x + 20}" y="172">${klein}</text><text class="gross" x="${x + 20}" y="207">${gross}</text><text class="sub" x="${x + 20}" y="233">${sub}</text></g>`;
-    const leitung = (x1, x2, art) => `<path class="weg dick" d="M${x1} 200H${x2}"/><path class="puls dick ${art}" pathLength="100" d="M${x1} 200H${x2}"/>`;
-    s += leitung(492, 548, "viel") + leitung(738, 794, "viel b") + leitung(974, 1030, "wenig c")
-      + kasten(322, 170, "AUTOMATION", "Make.com", "je Quelle ein Ablauf") + kasten(548, 190, "SAMMELSTELLE", "Große Tabelle", "Notion · alles an einem Ort")
-      + kasten(794, 180, "JEDEN MORGEN", "DeepSeek", "wählt aus, was rausgeht") + kasten(1030, 146, "VERSAND", "Outlook", "feste Vorlage, Mail an drei")
-      + `<path class="weg" d="M1103 140C1103 112 1112 96 1126 82"/><g class="brief"><rect x="1108" y="34" width="60" height="42" rx="7" fill="#fff" stroke="#1b1917" stroke-width="1.8"/><path d="M1108 39L1138 60L1168 39" fill="none" stroke="#1b1917" stroke-width="1.8"/></g>`;
-    $("#plan").innerHTML = s; }
+  // Kapitel 2: ein Auftrag statt vieler Blasen – der Auftrag tippt sich, die Arbeit hakt sich nacheinander ab, am Ende steht das Blatt.
+  // Läuft nur, solange der Kasten zu sehen ist, und beginnt dann wieder von vorn.
+  { const af = $("#auftrag"), txt = $("#af-text"), status = $("#af-status"), liste = $("#af-liste"), SCHLUSS = "Fertig – und läuft seitdem von selbst", sag = x => { status.innerHTML = `<b>${esc(x)}</b>`; };
+    const AUFTRAG = "Mach aus dem JHP-Newsletter eine Seite, die sich jeden Morgen selbst füllt. Nimm dir alle Quellen vor.";
+    const AUFGABEN = [["Bundestag", "bindet den Bundestag an"], ["Landtag", "bindet den Landtag an"], ["Allgemeine Zeitung", "bindet die Allgemeine Zeitung an"], ["ISM", "bindet das ISM an"], ["Ratsinfo Mainz", "bindet das Ratsinformationssystem an"], ["… rund 50 weitere", "bindet rund 50 weitere Quellen an"],
+      ["Abruf geschrieben", "schreibt den Abruf"], ["Getestet", "testet"], ["Fehler behoben", "repariert, was hakt"], ["Redaktionsregeln", "übernimmt die Redaktionsregeln"], ["Seite gebaut", "baut die Seite"], ["Startbild gezeichnet", "zeichnet das Startbild"]];
+    liste.innerHTML = AUFGABEN.map(a => `<li>${esc(a[0])}</li>`).join(""); const punkte = [...liste.children], pause = ms => new Promise(r => setTimeout(r, ms)); let sichtbar = false, aktiv = false;
+    const ablauf = async () => { if (aktiv) return; aktiv = true;
+      while (sichtbar) { af.classList.remove("laeuft", "fertig"); punkte.forEach(x => { x.className = ""; }); txt.textContent = ""; sag("Wartet auf den Auftrag"); await pause(800);
+        for (let i = 1; i <= AUFTRAG.length && sichtbar; i++) { txt.textContent = AUFTRAG.slice(0, i); await pause(28); }
+        await pause(600); af.classList.add("laeuft");
+        for (let i = 0; i < punkte.length && sichtbar; i++) { sag("Claude " + AUFGABEN[i][1] + " …"); punkte[i].className = "dran"; await pause(i < 6 ? 1150 : 1750); punkte[i].className = "fertig"; }
+        if (!sichtbar) break; af.classList.remove("laeuft"); af.classList.add("fertig"); sag(SCHLUSS); await pause(7000); }
+      aktiv = false; };
+    if (matchMedia("(prefers-reduced-motion:reduce)").matches) { txt.textContent = AUFTRAG; punkte.forEach(x => { x.className = "fertig"; }); af.classList.add("fertig"); sag(SCHLUSS); }
+    else new IntersectionObserver(es => { sichtbar = es[0].isIntersecting; if (sichtbar) ablauf(); }, { rootMargin: "-8% 0px" }).observe(af); }
+  // Kapitel 1, jeden Morgen: Der DeepSeek-Rahmen wandert durch die Tabelle; was zur Jugendhilfeplanung gehört, landet in der Mail-Vorlage.
+  { const fr = $("#frueh"), ol = $("#fr-zeilen"), mail = fr.querySelector(".fr-mail"), plaetze = [...fr.querySelectorAll(".fr-platz")], pause = ms => new Promise(r => setTimeout(r, ms));
+    const ZEILEN = [["Allg. Zeitung", "Ebersheimer Eltern haben Fragen zur Ganztagsbetreuung", "#2c477c"], ["Allg. Zeitung", "Baustelle in der Innenstadt"], ["Bundestag", "Debatte zum Verkehrshaushalt"], ["SPIEGEL", "Kinderarmut: Wenn der Staat Kinder fördert, profitiert er später", "#0f47a0"],
+      ["Allg. Zeitung", "Heimspiel am Samstag"], ["DIJuF", "Recht.Hilfe.Jugend., Folge 2: Kindeswohlgefährdung", "#5f8fb4"], ["Landtag", "Anfrage zum Straßenbau"], ["Sensor Mainz", "Konzerttipps fürs Wochenende"]];
+    ol.innerHTML = ZEILEN.map(z => `<li><b>${esc(z[0])}</b><span>${esc(z[1])}</span></li>`).join("") + '<i class="fr-lupe"><b>DeepSeek</b></i>';
+    const zeilen = [...ol.querySelectorAll("li")], lupe = ol.querySelector(".fr-lupe"); let sichtbar = false, aktiv = false;
+    const fuelle = (platz, z) => { platz.style.setProperty("--k", z[2]); platz.innerHTML = `<b>● ${esc(z[0])}</b><span>${esc(z[1])}</span>`; platz.classList.add("voll"); };
+    const ablauf = async () => { if (aktiv) return; aktiv = true;
+      while (sichtbar) { zeilen.forEach(z => { z.className = ""; }); plaetze.forEach(x => { x.className = "fr-platz"; x.innerHTML = ""; }); mail.classList.remove("raus"); lupe.style.setProperty("--z", 0); await pause(900); fr.classList.add("sucht"); let n = 0;
+        for (let i = 0; i < ZEILEN.length && sichtbar; i++) { lupe.style.setProperty("--z", i); await pause(950); if (ZEILEN[i][2]) { zeilen[i].className = "ja"; await pause(350); fuelle(plaetze[n++], ZEILEN[i]); await pause(500); } else { zeilen[i].className = "nein"; await pause(150); } }
+        fr.classList.remove("sucht"); if (!sichtbar) break; await pause(600); mail.classList.add("raus"); await pause(6500); }
+      aktiv = false; };
+    if (matchMedia("(prefers-reduced-motion:reduce)").matches) { let n = 0; ZEILEN.forEach((z, i) => { zeilen[i].className = z[2] ? "ja" : "nein"; if (z[2]) fuelle(plaetze[n++], z); }); mail.classList.add("raus"); }
+    else new IntersectionObserver(es => { sichtbar = es[0].isIntersecting; if (sichtbar) ablauf(); }, { rootMargin: "-8% 0px" }).observe(fr); }
 
-  // Kapitel 2: Bausteine
-  const haufen = $("#haufen"), farben = ["var(--f1)", "var(--f2)", "var(--f3)", "var(--f4)", "#f6f1e6"];
-  haufen.insertAdjacentHTML("afterbegin", Array.from({ length: 34 }, (_, n) => `<i style="--n:${n};--x:${((r() - .5) * 480).toFixed(0)}%;--y:${((r() - .5) * 760).toFixed(0)}%;--r:${((r() - .5) * 70).toFixed(0)}deg;--b:${farben[n % 5]}"></i>`).join(""));
-  // Kapitel 3: Punktefeld beim Sammeln
-  $("#pk").innerHTML = Array.from({ length: 28 }, (_, n) => `<i style="--k:${(n % 7) + Math.floor(n / 7)}"></i>`).join("");
-  // Kapitel 4: Startbild umschalten (lädt die echte Startseite mit Testangaben), Seite färbt sich mit
+  // Kapitel 3: Startbild umschalten  // Kapitel 4: Startbild umschalten (lädt die echte Startseite mit Testangaben), Seite färbt sich mit
   const schau = $("#schaubild"), buehne = schau.parentElement, jetzt = document.documentElement.dataset.zeit = (m => m >= 3 && m <= 5 ? "fruehling" : m >= 6 && m <= 8 ? "sommer" : m >= 9 && m <= 11 ? "herbst" : "winter")(new Date().getMonth() + 1);
   schau.addEventListener("load", () => { try { schau.contentDocument.documentElement.style.scrollbarWidth = "none"; } catch (e) { /* fremde Herkunft: dann eben mit Leiste */ } buehne.classList.remove("laedt"); });
   document.querySelectorAll(".schalter button").forEach(b => b.addEventListener("click", () => { document.querySelectorAll(".schalter button").forEach(x => x.setAttribute("aria-pressed", x === b));
     document.documentElement.dataset.zeit = b.dataset.z || jetzt; buehne.classList.add("laedt"); setTimeout(() => { schau.src = "./?intro" + (b.dataset.q ? "&" + b.dataset.q : ""); }, 300); }));
   const chips = w => { const s = w.map(x => `<span>${esc(x)}</span>`).join(""); return s + s; };
-  $("#w1").innerHTML = chips(["Das Ufer und alles dahinter etwas näher ran", "Die Kuppel feiner zeichnen", "Komplex, aber dezent", "Weniger fallende Blätter", "Die Brücke wirkt abgeschnitten", "So smooth wie es geht", "Die Fundstücke leicht größer"]);
-  $("#w2").innerHTML = chips(["Jeden Werktag ein Fundstück – nur eins", "Kein Rattern beim Wechsel", "Das soll ernst wirken, nicht verspielt", "Die Unterzeile bricht am Handy um", "Ressourcenschonend bitte", "Bilder in die Kacheln, keine leeren Flächen", "Ein Kalender für das ganze Jahr"]);
+  $("#w1").innerHTML = chips(["Erst nur der Zeitungsname und das Logo, groß", "Ein Parallax-Effekt: weit und nah", "Nicht zu episch – es ist eine Tageszeitung", "Das Logo kommt in Teilen: Dom, Sonne, Zeitung", "Zwölf Varianten, drei je Jahreszeit", "Das Ufer und alles dahinter etwas näher ran", "Die Kuppel feiner zeichnen", "Komplex, aber dezent"]);
+  $("#w2").innerHTML = chips(["Regen, Blüten, Schnee und Laub auch unten – nur dezenter", "Ein Bilderset für die Motive in den Kacheln", "Jeden Werktag ein Fundstück – nur eins", "So smooth wie es geht", "Ressourcenschonend bitte", "Das Logo landet neben dem Titel", "Das soll ernst wirken, nicht verspielt", "Ein Kalender für das ganze Jahr"]);
 
   // Quellenliste (aus dem Abrufstatus) mit Ampelpunkt
   const EBENEN = { mainz: "Mainz", land: "Rheinland-Pfalz", bund: "Bund und überregional", fach: "Fachwelt" }, holen = u => fetch(u, { cache: "no-cache" }).then(a => { if (!a.ok) throw new Error(u); return a.json(); });
