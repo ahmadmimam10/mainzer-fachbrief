@@ -306,6 +306,35 @@ Woran er anknüpfen kann, in dieser Reihenfolge der Vorliebe:
 | Advent | `Noch drei Sitzungen bis Weihnachten` |
 | Fastnacht | `Helau! Auch im Jugendhilfeausschuss` |
 
+## „Was geht ab?“ – Termine der nächsten 7 Tage
+
+Unten auf der Seite steht eine Reihe kleiner Karten mit dem, was vom Erscheinungstag an in den nächsten 7 Tagen los ist –
+ausdrücklich auch für Feierabend und Wochenende gedacht. Das Feld `termine` der Ausgabe ist eine Liste mit 8 bis 14
+Terminen, jeder mit seinem Tag. Die Seite zeigt daraus immer nur, was noch nicht vorbei ist. Gibt es nichts Belegtes,
+fehlt das Feld; die Kachel erscheint dann nicht.
+
+**Fußball – nur diese vier Mannschaften:** FC Barcelona, Real Madrid, die spanische und die ägyptische
+Nationalmannschaft (Männer). Ihre Pflicht- und Länderspiele der 7 Tage eintragen; die Seite zeigt je Mannschaft nur das
+nächste Spiel, damit es nicht zu viel wird. Keine anderen Vereine, auch nicht Mainz 05, und keine weiteren
+Champions-League-Spiele. Der Mannschaftsname muss im `titel` genau so stehen: „FC Barcelona“, „Real Madrid“, „Spanien“,
+„Ägypten“. Anstoß immer in deutscher Zeit (Europe/Berlin); `ort` nennt den Wettbewerb.
+
+**Dazu aus dem Rhein-Main-Gebiet** – Mainz zuerst, dann Wiesbaden, Frankfurt, Ingelheim und Umgebung: Feste, Märkte,
+Konzerte, Kino- und Theaterabende mit breitem Publikum, Neueröffnungen, Angebote
+für Familien. Nichts Nischiges, keine abseitigen Kunst-Veranstaltungen, keine Werbung, keine Dauerangebote ohne Anlass.
+
+Nur Termine mit verlässlicher Quelle (Veranstalter, Stadt, Verein, Verband, seriöse Medien) – nichts erfinden und nichts
+aus dem Gedächtnis schreiben. Lässt sich ein Termin nicht belegen, bleibt er weg.
+
+| Feld | Inhalt |
+| --- | --- |
+| `art` | bestimmt das Bild: `fussball`, `sport`, `markt`, `flohmarkt`, `fest`, `musik`, `party`, `kino`, `theater`, `ausstellung`, `neu` (Neueröffnung), `familie`, `wein`, `essen`, `fastnacht` |
+| `tag` | Datum des Termins, `JJJJ-MM-TT`, vom Erscheinungstag bis 7 Tage danach |
+| `wann` | kurz, höchstens 16 Zeichen: „21 Uhr“, „ab 16 Uhr“; ganztägig: leer |
+| `titel` | 4–52 Zeichen: „Real Madrid – FC Barcelona“, „Weihnachtsmarkt eröffnet“ |
+| `ort` | 2–34 Zeichen: „La Liga“, „Champions League“, „Mainz, Domplätze“ |
+| `url` | die Quelle (https://…) |
+
 ## Gremien-Notizen (Ratsinformationssystem)
 
 `docs/daten/gremien.json` enthält die Sitzungen der Mainzer Gremien (letzte 14 Tage, nächste 60 Tage) mit
@@ -360,6 +389,10 @@ Gremien), die für dieses Ressort etwas Relevantes hatten.
 {
   "datum": "2026-11-23",
   "flieger": "Wie viel kostet HzE? Ja.",
+  "termine": [
+    { "art": "fussball", "tag": "2026-11-25", "wann": "21 Uhr", "titel": "Real Madrid – FC Barcelona", "ort": "La Liga", "url": "https://…" },
+    { "art": "markt", "tag": "2026-11-26", "wann": "ab 16 Uhr", "titel": "Feierabendmarkt", "ort": "Mainz, Altstadt", "url": "https://…" }
+  ],
   "ressorts": {
     "jugendhilfeplanung": { "meldungen": [
       { "id": "4b8006a55f", "stufe": "aufmacher", "thema": "Haushalt 2027", "icon": "haushalt",
