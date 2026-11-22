@@ -9,7 +9,7 @@ on:
     - cron: "47 2,5,8,11,14,17,20 * * *"
     # stündlicher Zwischenabruf (05:17 bis 23:17 Uhr Winterzeit): nur die wenigen Feeds, die sich schneller drehen, als der
     # volle Abruf kommt – in quellen.json unter "stuendlich" eingetragen. Welche das sind, prüft die Qualitätssicherung
-    # einmal pro Woche mit werkzeuge/abruf-takt.mjs und passt die Liste selbst an (QUALITAET.md, Punkt 9).
+    # einmal pro Woche mit werkzeuge/abruf-takt.mjs und passt die Liste selbst an (QUALITAET.md, Schritt 6).
     - cron: "17 4-22 * * *"
   workflow_dispatch:
 
@@ -36,10 +36,12 @@ jobs:
         run: |
           git config user.name "Boniblatt-Abruf"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add daten/pool daten/gesehen.json daten/abruf-takt.json
+          set +e                      # dokumentiert nur – dieser Lauf schlägt nie „rot“ fehl und verschickt keine Mails
+          git add daten               # der Zwischenabruf ändert nur Pool, bekannte Links und Abruftakt (alles unter daten/)
           if git diff --cached --quiet; then echo "Nichts Neues."; exit 0; fi
           git commit -q -m "Zwischenabruf $(date -u +'%Y-%m-%d %H:%M') UTC"
           git push -q origin HEAD:main || { git pull -q --rebase origin main && git push -q origin HEAD:main; } || echo "::warning::Speichern nicht möglich – der nächste Lauf holt es nach."
+          exit 0
 
   abrufen:
     if: github.event.schedule != '17 4-22 * * *'
@@ -63,6 +65,8 @@ jobs:
           code=${PIPESTATUS[0]}
           node werkzeuge/protokoll.mjs "$code" abruf.log
           node werkzeuge/sammeln.mjs --zustand
+          node werkzeuge/schnappschuss.mjs || true                          # vom Qualitätsmanager bestellte Seiten holen (daten/diagnose/)
+          node werkzeuge/quellen-kontrolle.mjs --nur-auffaellige || true   # Ampel je Quelle für die Verwaltung (daten/quellen-kontrolle.json)
           node werkzeuge/wetter.mjs          # Wetterlage für Mainz (wählt die Intro-Variante), scheitert nie
           rm -f abruf.log
           exit 0
