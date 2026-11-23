@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-23T18:36:35.063Z",
+ "stand": "2026-11-24T15:45:22.418Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -77,9 +77,9 @@
    "kurz": "SWR Aktuell",
    "ebene": "land",
    "ok": true,
-   "treffer": 49,
+   "treffer": 44,
    "zustand": "ok",
-   "hinweis": "unauffällig – 44 Treffer"
+   "hinweis": "unauffällig – 39 Treffer"
   },
   {
    "id": "landtag",
@@ -199,7 +199,7 @@
    "ok": false,
    "treffer": 0,
    "zustand": "auffaellig",
-   "hinweis": "Abruffehler (1. Lauf in Folge): www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
+   "hinweis": "Abruffehler (2. Lauf in Folge): www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
   },
   {
    "id": "spiegel",
@@ -297,9 +297,9 @@
    "kurz": "Difu",
    "ebene": "fach",
    "ok": true,
-   "treffer": 124,
+   "treffer": 125,
    "zustand": "ok",
-   "hinweis": "unauffällig – 124 Treffer"
+   "hinweis": "unauffällig – 125 Treffer"
   },
   {
    "id": "nzfh",
@@ -367,9 +367,9 @@
    "kurz": "Deutscher Verein",
    "ebene": "fach",
    "ok": true,
-   "treffer": 52,
-   "zustand": "ok",
-   "hinweis": "unauffällig – 52 Treffer"
+   "treffer": 10,
+   "zustand": "auffaellig",
+   "hinweis": "Abruffehler (2. Lauf in Folge): www.deutscher-verein.de: Zeitüberschreitung; nur 10 brauchbare Treffer statt üblicherweise 52"
   },
   {
    "id": "dbjr",
@@ -417,9 +417,9 @@
    "kurz": "Bildungsserver",
    "ebene": "fach",
    "ok": true,
-   "treffer": 13,
+   "treffer": 14,
    "zustand": "ok",
-   "hinweis": "unauffällig – 13 Treffer, 1 neuer Kandidat verworfen (Zeitüberschreitung (10 s))"
+   "hinweis": "unauffällig – 14 Treffer"
   },
   {
    "id": "sozial-de",
