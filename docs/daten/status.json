@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-24T18:36:28.117Z",
+ "stand": "2026-11-27T01:10:08.188Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -37,9 +37,9 @@
    "kurz": "Merkurist",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 6,
+   "treffer": 10,
    "zustand": "ok",
-   "hinweis": "unauffällig – 6 Treffer"
+   "hinweis": "unauffällig – 10 Treffer"
   },
   {
    "id": "sensor",
@@ -77,9 +77,9 @@
    "kurz": "SWR Aktuell",
    "ebene": "land",
    "ok": true,
-   "treffer": 47,
+   "treffer": 49,
    "zustand": "ok",
-   "hinweis": "unauffällig – 42 Treffer"
+   "hinweis": "unauffällig – 44 Treffer"
   },
   {
    "id": "landtag",
@@ -196,10 +196,10 @@
    "name": "BundesratKompakt",
    "kurz": "Bundesrat",
    "ebene": "bund",
-   "ok": false,
-   "treffer": 0,
-   "zustand": "gestoert",
-   "hinweis": "Abruf seit 3 Läufen fehlerhaft: www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
+   "ok": true,
+   "treffer": 30,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 30 Treffer"
   },
   {
    "id": "spiegel",
@@ -286,10 +286,10 @@
    "name": "Deutsches Jugendinstitut",
    "kurz": "DJI",
    "ebene": "fach",
-   "ok": true,
-   "treffer": 30,
-   "zustand": "ok",
-   "hinweis": "unauffällig – 30 Treffer"
+   "ok": false,
+   "treffer": 0,
+   "zustand": "auffaellig",
+   "hinweis": "Abruffehler (1. Lauf in Folge): www.dji.de: HTTP 415"
   },
   {
    "id": "difu",
@@ -297,9 +297,9 @@
    "kurz": "Difu",
    "ebene": "fach",
    "ok": true,
-   "treffer": 125,
+   "treffer": 118,
    "zustand": "ok",
-   "hinweis": "unauffällig – 125 Treffer"
+   "hinweis": "unauffällig – 118 Treffer"
   },
   {
    "id": "nzfh",
@@ -367,9 +367,9 @@
    "kurz": "Deutscher Verein",
    "ebene": "fach",
    "ok": true,
-   "treffer": 50,
+   "treffer": 47,
    "zustand": "ok",
-   "hinweis": "unauffällig – 50 Treffer"
+   "hinweis": "unauffällig – 47 Treffer"
   },
   {
    "id": "dbjr",
@@ -416,10 +416,10 @@
    "name": "Deutscher Bildungsserver",
    "kurz": "Bildungsserver",
    "ebene": "fach",
-   "ok": true,
-   "treffer": 14,
-   "zustand": "ok",
-   "hinweis": "unauffällig – 14 Treffer"
+   "ok": false,
+   "treffer": 0,
+   "zustand": "auffaellig",
+   "hinweis": "Abruffehler (1. Lauf in Folge): www.bildungsserver.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
   },
   {
    "id": "sozial-de",
@@ -427,9 +427,9 @@
    "kurz": "sozial.de",
    "ebene": "fach",
    "ok": true,
-   "treffer": 20,
+   "treffer": 21,
    "zustand": "ok",
-   "hinweis": "unauffällig – 20 Treffer"
+   "hinweis": "unauffällig – 21 Treffer"
   },
   {
    "id": "jadigital",
@@ -457,9 +457,9 @@
    "kurz": "DStGB",
    "ebene": "fach",
    "ok": true,
-   "treffer": 14,
+   "treffer": 13,
    "zustand": "ok",
-   "hinweis": "unauffällig – 14 Treffer"
+   "hinweis": "unauffällig – 13 Treffer"
   },
   {
    "id": "bagljae",

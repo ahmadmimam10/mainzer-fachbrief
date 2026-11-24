@@ -1,13 +1,13 @@
 {
- "stand": "2026-11-24T18:36:28.117Z",
+ "stand": "2026-11-27T01:10:08.188Z",
  "info": "Vom Quellenabruf (werkzeuge/sammeln.mjs) geschrieben, nicht von Hand ändern. zustand: ok | auffaellig | gestoert; trefferVerlauf: brauchbare Treffer der letzten 14 Läufe (null = Abruf fehlgeschlagen); verworfen: neue Kandidaten des letzten Laufs, die an Titel-, Link- oder Linkprüfung scheiterten. Reparatur: REDAKTION.md, Abschnitt „Quellenpflege“.",
  "quellen": {
   "ratsinfo": {
    "zustand": "ok",
    "hinweis": "unauffällig – 6 Treffer",
    "seit": "2026-11-21T15:28:12.445Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -32,105 +32,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
-   "fehlerInFolge": 0,
-   "nullTrefferInFolge": 0,
-   "linkStoerungInFolge": 0,
-   "gefunden": 10,
-   "brauchbar": 10,
-   "neu": 2,
-   "verworfen": 0,
-   "verworfenNach": {
-    "titel": 0,
-    "link": 0,
-    "linkpruefung": 0
-   },
-   "beispiele": [],
-   "trefferVerlauf": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10],
-   "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-11-24",
-   "letzteNeu": {
-    "am": "2026-11-24T18:36:28.117Z",
-    "titel": "Mainz bekommt eine Hundewiese im Stadtteil Bretzenheim"
-   },
-   "neuTage": {
-    "2026-11-23": 3,
-    "2026-11-24": 2
-   },
-   "fehler": []
-  },
-  "az": {
-   "zustand": "ok",
-   "hinweis": "unauffällig – 100 Treffer",
-   "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
-   "fehlerInFolge": 0,
-   "nullTrefferInFolge": 0,
-   "linkStoerungInFolge": 0,
-   "gefunden": 100,
-   "brauchbar": 100,
-   "neu": 4,
-   "verworfen": 0,
-   "verworfenNach": {
-    "titel": 0,
-    "link": 0,
-    "linkpruefung": 0
-   },
-   "beispiele": [],
-   "trefferVerlauf": [80, 80, 80, 80, 80, 80, 100, 100, 100, 100, 100, 100, 100, 100],
-   "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-11-24",
-   "letzteNeu": {
-    "am": "2026-11-24T18:36:28.117Z",
-    "titel": "Mainzer Defizit wird schon 2026 deutlich höher als erwartet"
-   },
-   "neuTage": {
-    "2026-11-22": 3,
-    "2026-11-23": 32,
-    "2026-11-24": 28
-   },
-   "fehler": []
-  },
-  "merkurist": {
-   "zustand": "ok",
-   "hinweis": "unauffällig – 6 Treffer",
-   "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
-   "fehlerInFolge": 0,
-   "nullTrefferInFolge": 0,
-   "linkStoerungInFolge": 0,
-   "gefunden": 6,
-   "brauchbar": 6,
-   "neu": 1,
-   "verworfen": 0,
-   "verworfenNach": {
-    "titel": 0,
-    "link": 0,
-    "linkpruefung": 0
-   },
-   "beispiele": [],
-   "trefferVerlauf": [6, 5, 5, 6, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6],
-   "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-11-24",
-   "letzteNeu": {
-    "am": "2026-11-24T18:36:28.117Z",
-    "titel": "Mainzer Verlagsgruppe VRM druckt neue „Nius“-Zeitung"
-   },
-   "neuTage": {
-    "2026-11-23": 1,
-    "2026-11-24": 3
-   },
-   "fehler": []
-  },
-  "sensor": {
-   "zustand": "ok",
-   "hinweis": "unauffällig – 10 Treffer",
-   "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -146,13 +49,119 @@
    "beispiele": [],
    "trefferVerlauf": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-11-23",
+   "juengstes": "2026-11-26",
    "letzteNeu": {
-    "am": "2026-11-23T12:45:45.766Z",
-    "titel": "Was lange währt"
+    "am": "2026-11-26T15:49:36.178Z",
+    "titel": "Stadtrat beschließt Leitbild Mobilität 2035+"
    },
    "neuTage": {
-    "2026-11-23": 2
+    "2026-11-23": 3,
+    "2026-11-24": 2,
+    "2026-11-25": 5,
+    "2026-11-26": 1
+   },
+   "fehler": []
+  },
+  "az": {
+   "zustand": "ok",
+   "hinweis": "unauffällig – 100 Treffer",
+   "seit": "2026-11-25T11:45:04.405Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
+   "fehlerInFolge": 0,
+   "nullTrefferInFolge": 0,
+   "linkStoerungInFolge": 0,
+   "gefunden": 100,
+   "brauchbar": 100,
+   "neu": 8,
+   "verworfen": 0,
+   "verworfenNach": {
+    "titel": 0,
+    "link": 0,
+    "linkpruefung": 0
+   },
+   "beispiele": [],
+   "trefferVerlauf": [100, 100, 100, 100, 100, 100, 100, 100, null, 100, 100, 100, 100, 100],
+   "seitBeobachtung": "2026-11-20T11:48:20.171Z",
+   "juengstes": "2026-11-26",
+   "letzteNeu": {
+    "am": "2026-11-27T01:10:08.188Z",
+    "titel": "Erster Spatenstich für die „BUGA29“ auf Burg Rheinfels"
+   },
+   "neuTage": {
+    "2026-11-22": 3,
+    "2026-11-23": 32,
+    "2026-11-24": 30,
+    "2026-11-25": 34,
+    "2026-11-26": 17,
+    "2026-11-27": 8
+   },
+   "fehler": []
+  },
+  "merkurist": {
+   "zustand": "ok",
+   "hinweis": "unauffällig – 10 Treffer",
+   "seit": "2026-11-20T11:48:20.171Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
+   "fehlerInFolge": 0,
+   "nullTrefferInFolge": 0,
+   "linkStoerungInFolge": 0,
+   "gefunden": 10,
+   "brauchbar": 10,
+   "neu": 1,
+   "verworfen": 0,
+   "verworfenNach": {
+    "titel": 0,
+    "link": 0,
+    "linkpruefung": 0
+   },
+   "beispiele": [],
+   "trefferVerlauf": [5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 8, 8, 9, 10],
+   "seitBeobachtung": "2026-11-20T11:48:20.171Z",
+   "juengstes": "2026-11-26",
+   "letzteNeu": {
+    "am": "2026-11-27T01:10:08.188Z",
+    "titel": "„Christmas Lights“: Neue Lichtskulpturen in Mainzer Altstadt"
+   },
+   "neuTage": {
+    "2026-11-23": 1,
+    "2026-11-24": 3,
+    "2026-11-25": 4,
+    "2026-11-26": 5,
+    "2026-11-27": 1
+   },
+   "fehler": []
+  },
+  "sensor": {
+   "zustand": "ok",
+   "hinweis": "unauffällig – 10 Treffer",
+   "seit": "2026-11-20T11:48:20.171Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
+   "fehlerInFolge": 0,
+   "nullTrefferInFolge": 0,
+   "linkStoerungInFolge": 0,
+   "gefunden": 10,
+   "brauchbar": 10,
+   "neu": 0,
+   "verworfen": 0,
+   "verworfenNach": {
+    "titel": 0,
+    "link": 0,
+    "linkpruefung": 0
+   },
+   "beispiele": [],
+   "trefferVerlauf": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10],
+   "seitBeobachtung": "2026-11-20T11:48:20.171Z",
+   "juengstes": "2026-11-26",
+   "letzteNeu": {
+    "am": "2026-11-26T15:49:36.178Z",
+    "titel": "Events in Mainz: Kabinettausstellung zum Geburtstag von Daniel Nikolaus Chodowiecki"
+   },
+   "neuTage": {
+    "2026-11-23": 2,
+    "2026-11-26": 1
    },
    "fehler": []
   },
@@ -160,8 +169,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 9 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -186,8 +195,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 20 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -203,29 +212,32 @@
    "beispiele": [],
    "trefferVerlauf": [20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-11-24",
+   "juengstes": "2026-11-26",
    "letzteNeu": {
-    "am": "2026-11-24T18:36:28.117Z",
-    "titel": "Mainz bewahrt sein römisches Erbe: Das Römische Theater, die Römersteine und die historische Bastion Albani – sie alle …"
+    "am": "2026-11-27T01:10:08.188Z",
+    "titel": "In Mainz weihnachtet es sehr! 🎄💫⭐ Die Mainzer WinterZeit-Märkte, der Neuwintermarkt und der historische …"
    },
    "neuTage": {
     "2026-11-23": 3,
-    "2026-11-24": 2
+    "2026-11-24": 2,
+    "2026-11-25": 5,
+    "2026-11-26": 3,
+    "2026-11-27": 1
    },
    "fehler": []
   },
   "swr": {
    "zustand": "ok",
-   "hinweis": "unauffällig – 42 Treffer",
-   "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "hinweis": "unauffällig – 44 Treffer",
+   "seit": "2026-11-25T11:45:04.405Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
-   "gefunden": 47,
-   "brauchbar": 42,
-   "neu": 7,
+   "gefunden": 49,
+   "brauchbar": 44,
+   "neu": 9,
    "verworfen": 0,
    "verworfenNach": {
     "titel": 0,
@@ -249,17 +261,20 @@
      "url": "https://www.instagram.com/swraktuell/"
     }
    ],
-   "trefferVerlauf": [40, 40, 42, 44, 45, 46, 44, 46, 46, 43, 39, 40, 39, 42],
+   "trefferVerlauf": [46, 46, 43, 39, 40, 39, 42, 42, null, 42, 43, 41, 41, 44],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-11-24",
+   "juengstes": "2026-11-27",
    "letzteNeu": {
-    "am": "2026-11-24T18:36:28.117Z",
-    "titel": "Kitaplätze fehlen - trotz weniger Geburten"
+    "am": "2026-11-27T01:10:08.188Z",
+    "titel": "Bewegt sich die Koalition beim Thema Rente?"
    },
    "neuTage": {
     "2026-11-22": 8,
     "2026-11-23": 36,
-    "2026-11-24": 34
+    "2026-11-24": 36,
+    "2026-11-25": 25,
+    "2026-11-26": 19,
+    "2026-11-27": 9
    },
    "fehler": []
   },
@@ -267,8 +282,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -284,13 +299,15 @@
    "beispiele": [],
    "trefferVerlauf": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-11-24",
+   "juengstes": "2026-11-26",
    "letzteNeu": {
-    "am": "2026-11-24T15:45:22.418Z",
-    "titel": "Soonwald-Tannen für den Landtag"
+    "am": "2026-11-26T15:49:36.178Z",
+    "titel": "Gewalt gegen Frauen: Landtag setzt deutliche Zeichen"
    },
    "neuTage": {
-    "2026-11-24": 4
+    "2026-11-24": 4,
+    "2026-11-25": 2,
+    "2026-11-26": 2
    },
    "fehler": []
   },
@@ -298,8 +315,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -329,8 +346,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -346,13 +363,14 @@
    "beispiele": [],
    "trefferVerlauf": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-11-23",
+   "juengstes": "2026-11-26",
    "letzteNeu": {
-    "am": "2026-11-23T15:45:08.843Z",
-    "titel": "Berliner Runde III: Bätzing-Lichtenthäler fordert verlässliche Finanzierung und gerechte Chancen für junge Menschen"
+    "am": "2026-11-26T15:49:36.178Z",
+    "titel": "Rheinland-Pfalz treibt Umsetzung des Gewalthilfegesetzes voran – Frauenministerin Bätzing-Lichtenthäler: „Gewalt gegen …"
    },
    "neuTage": {
-    "2026-11-23": 1
+    "2026-11-23": 1,
+    "2026-11-26": 3
    },
    "fehler": []
   },
@@ -360,8 +378,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -377,13 +395,14 @@
    "beispiele": [],
    "trefferVerlauf": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-11-23",
+   "juengstes": "2026-11-25",
    "letzteNeu": {
-    "am": "2026-11-23T15:45:08.843Z",
-    "titel": "Licht- und Soundinstallation zum Ausklang des Festjahres „40 Jahre Welterbe Trier“"
+    "am": "2026-11-25T20:40:59.610Z",
+    "titel": "BUGA29: Erster Spatenstich auf Burg Rheinfels"
    },
    "neuTage": {
-    "2026-11-23": 1
+    "2026-11-23": 1,
+    "2026-11-25": 1
    },
    "fehler": []
   },
@@ -391,8 +410,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 5 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -417,8 +436,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 20 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -434,17 +453,22 @@
    "beispiele": [],
    "trefferVerlauf": [20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-11-18",
-   "letzteNeu": null,
-   "neuTage": {},
+   "juengstes": "2026-11-26",
+   "letzteNeu": {
+    "am": "2026-11-26T15:49:36.178Z",
+    "titel": "XI. KiTa-Kongress am 26.02.2027"
+   },
+   "neuTage": {
+    "2026-11-26": 1
+   },
    "fehler": []
   },
   "statistik-rlp": {
    "zustand": "ok",
    "hinweis": "unauffällig – 100 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -460,17 +484,22 @@
    "beispiele": [],
    "trefferVerlauf": [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-11-24",
-   "letzteNeu": null,
-   "neuTage": {},
+   "juengstes": "2026-11-26",
+   "letzteNeu": {
+    "am": "2026-11-26T15:49:36.178Z",
+    "titel": "Mehr als eine Millionen Menschen in Rheinland-Pfalz hat eine Einwanderungsgeschichte"
+   },
+   "neuTage": {
+    "2026-11-26": 1
+   },
    "fehler": []
   },
   "staedtetag-rlp": {
    "zustand": "ok",
    "hinweis": "unauffällig – 9 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -495,8 +524,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 8 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -521,8 +550,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 40 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -538,13 +567,15 @@
    "beispiele": [],
    "trefferVerlauf": [40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-11-24",
+   "juengstes": "2026-11-26",
    "letzteNeu": {
-    "am": "2026-11-24T12:46:20.908Z",
-    "titel": "Gewalt gegen Frauen und Mädchen nimmt weiter zu"
+    "am": "2026-11-26T15:49:36.178Z",
+    "titel": "Bund-Länder-Kommission spricht mit Aufarbeitungskommission"
    },
    "neuTage": {
-    "2026-11-24": 5
+    "2026-11-24": 5,
+    "2026-11-25": 2,
+    "2026-11-26": 1
    },
    "fehler": []
   },
@@ -552,8 +583,42 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 30 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
+   "fehlerInFolge": 0,
+   "nullTrefferInFolge": 0,
+   "linkStoerungInFolge": 0,
+   "gefunden": 30,
+   "brauchbar": 30,
+   "neu": 1,
+   "verworfen": 0,
+   "verworfenNach": {
+    "titel": 0,
+    "link": 0,
+    "linkpruefung": 0
+   },
+   "beispiele": [],
+   "trefferVerlauf": [30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30],
+   "seitBeobachtung": "2026-11-20T11:48:20.171Z",
+   "juengstes": "",
+   "letzteNeu": {
+    "am": "2026-11-27T01:10:08.188Z",
+    "titel": "TOP Epl 17 Bildung, Familie, Senioren, Frauen und Jugend"
+   },
+   "neuTage": {
+    "2026-11-23": 2,
+    "2026-11-24": 1,
+    "2026-11-26": 3,
+    "2026-11-27": 1
+   },
+   "fehler": []
+  },
+  "bundesrat": {
+   "zustand": "ok",
+   "hinweis": "unauffällig – 30 Treffer",
+   "seit": "2026-11-27T01:10:08.188Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -567,59 +632,25 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30],
-   "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "",
-   "letzteNeu": {
-    "am": "2026-11-24T12:46:20.908Z",
-    "titel": "Vermittlungsausschuss zum Startchancengesetz"
-   },
-   "neuTage": {
-    "2026-11-23": 2,
-    "2026-11-24": 1
-   },
-   "fehler": []
-  },
-  "bundesrat": {
-   "zustand": "gestoert",
-   "hinweis": "Abruf seit 3 Läufen fehlerhaft: www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-   "seit": "2026-11-24T18:36:28.117Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T09:49:15.292Z",
-   "fehlerInFolge": 3,
-   "nullTrefferInFolge": 0,
-   "linkStoerungInFolge": 0,
-   "gefunden": 0,
-   "brauchbar": 0,
-   "neu": 0,
-   "verworfen": 0,
-   "verworfenNach": {
-    "titel": 0,
-    "link": 0,
-    "linkpruefung": 0
-   },
-   "beispiele": [],
-   "trefferVerlauf": [null, null, 30, null, null, 30, null, 30, null, 30, 30, null, null, null],
+   "trefferVerlauf": [30, null, 30, 30, null, null, null, 30, 30, null, 30, 30, null, 30],
    "seitBeobachtung": "2026-11-22T15:27:47.331Z",
    "juengstes": "2026-11-20",
    "letzteNeu": null,
    "neuTage": {},
-   "fehler": [
-    "www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
-   ]
+   "fehler": []
   },
   "spiegel": {
    "zustand": "ok",
    "hinweis": "unauffällig – 60 Treffer",
-   "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "seit": "2026-11-25T11:45:04.405Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
    "gefunden": 60,
    "brauchbar": 60,
-   "neu": 4,
+   "neu": 7,
    "verworfen": 0,
    "verworfenNach": {
     "titel": 0,
@@ -627,17 +658,20 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [40, 40, 40, 40, 40, 40, 60, 60, 60, 60, 60, 60, 60, 60],
+   "trefferVerlauf": [60, 60, 60, 60, 60, 60, 60, 60, null, 60, 60, 60, 60, 60],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-11-24",
+   "juengstes": "2026-11-26",
    "letzteNeu": {
-    "am": "2026-11-24T18:36:28.117Z",
-    "titel": "Ukraine-Hilfe: Mehrheit in Deutschland lehnt militärische Unterstützung ab"
+    "am": "2026-11-27T01:10:08.188Z",
+    "titel": "USA unter Donald Trump: Wie die Tech-Elite immer mächtiger wird"
    },
    "neuTage": {
     "2026-11-22": 2,
     "2026-11-23": 12,
-    "2026-11-24": 13
+    "2026-11-24": 13,
+    "2026-11-25": 15,
+    "2026-11-26": 16,
+    "2026-11-27": 7
    },
    "fehler": []
   },
@@ -645,8 +679,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -662,7 +696,7 @@
    "beispiele": [],
    "trefferVerlauf": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-11-24",
+   "juengstes": "2026-11-26",
    "letzteNeu": null,
    "neuTage": {},
    "fehler": []
@@ -671,8 +705,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 20 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -697,8 +731,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -723,8 +757,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 40 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -749,8 +783,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -775,8 +809,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 5 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -801,8 +835,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 30 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -820,26 +854,28 @@
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
    "juengstes": "",
    "letzteNeu": {
-    "am": "2026-11-24T12:46:20.908Z",
-    "titel": "Sinus-Studie: Reformwille trifft auf Reformzweifel"
+    "am": "2026-11-26T15:49:36.178Z",
+    "titel": "„Gleiche Bildungschancen dürfen kein leeres Versprechen bleiben“"
    },
    "neuTage": {
     "2026-11-23": 5,
-    "2026-11-24": 7
+    "2026-11-24": 7,
+    "2026-11-25": 6,
+    "2026-11-26": 6
    },
    "fehler": []
   },
   "dji": {
-   "zustand": "ok",
-   "hinweis": "unauffällig – 30 Treffer",
-   "seit": "2026-11-24T03:39:28.032Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
-   "fehlerInFolge": 0,
+   "zustand": "auffaellig",
+   "hinweis": "Abruffehler (1. Lauf in Folge): www.dji.de: HTTP 415",
+   "seit": "2026-11-27T01:10:08.188Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-26T15:49:36.178Z",
+   "fehlerInFolge": 1,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
-   "gefunden": 30,
-   "brauchbar": 30,
+   "gefunden": 0,
+   "brauchbar": 0,
    "neu": 0,
    "verworfen": 0,
    "verworfenNach": {
@@ -848,29 +884,32 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [30, 30, 30, 30, 30, 30, 30, null, 30, 30, 30, 30, 30, 30],
+   "trefferVerlauf": [null, 30, 30, 30, 30, 30, 30, 30, 30, 30, null, 30, 30, null],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-11-23",
+   "juengstes": "2026-11-25",
    "letzteNeu": {
-    "am": "2026-11-23T15:45:08.843Z",
-    "titel": "Partizipation von Kindern und Jugendlichen in Trennungssituationen"
+    "am": "2026-11-26T03:09:59.854Z",
+    "titel": "Gewalt gegen Frauen: Wie Prävention wirksamer werden kann"
    },
    "neuTage": {
-    "2026-11-23": 1
+    "2026-11-23": 1,
+    "2026-11-26": 1
    },
-   "fehler": []
+   "fehler": [
+    "www.dji.de: HTTP 415"
+   ]
   },
   "difu": {
    "zustand": "ok",
-   "hinweis": "unauffällig – 125 Treffer",
-   "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "hinweis": "unauffällig – 118 Treffer",
+   "seit": "2026-11-25T11:45:04.405Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
-   "gefunden": 125,
-   "brauchbar": 125,
+   "gefunden": 118,
+   "brauchbar": 118,
    "neu": 0,
    "verworfen": 0,
    "verworfenNach": {
@@ -879,15 +918,17 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [124, 124, 124, 124, 124, 124, 124, 124, 123, 123, 123, 125, 125, 125],
+   "trefferVerlauf": [124, 123, 123, 123, 125, 125, 125, 125, null, 122, 122, 122, 121, 118],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-11-24",
+   "juengstes": "2026-11-26",
    "letzteNeu": {
-    "am": "2026-11-24T12:46:20.908Z",
-    "titel": "Werkzeuge für die treibhausgasneutrale Kommune: Treibhausgas-Bilanzierungstools"
+    "am": "2026-11-26T15:49:36.178Z",
+    "titel": "Prüfung des Fortschreibungsbedarfs des Stadtentwicklungsplans Klima 2.0 Berlin"
    },
    "neuTage": {
-    "2026-11-24": 2
+    "2026-11-24": 2,
+    "2026-11-25": 1,
+    "2026-11-26": 1
    },
    "fehler": []
   },
@@ -895,8 +936,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 28 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -926,8 +967,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -957,8 +998,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 25 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -983,8 +1024,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 4 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1009,8 +1050,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 4 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1026,7 +1067,7 @@
    "beispiele": [],
    "trefferVerlauf": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-09-16",
+   "juengstes": "2026-11-18",
    "letzteNeu": null,
    "neuTage": {},
    "fehler": []
@@ -1035,8 +1076,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 80 Treffer",
    "seit": "2026-11-23T18:36:35.063Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1050,9 +1091,9 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [80, 80, 80, 80, 80, 80, 80, 80],
+   "trefferVerlauf": [80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80],
    "seitBeobachtung": "2026-11-23T18:36:35.063Z",
-   "juengstes": "2026-11-24",
+   "juengstes": "2026-11-26",
    "letzteNeu": {
     "am": "2026-11-23T18:36:35.063Z",
     "titel": "Beratung neu denken, Zukunft gestalten. KI und Digitalisierung in Beratungsstellen - Digitaler Fachtag von AFET und …"
@@ -1064,15 +1105,15 @@
   },
   "dv": {
    "zustand": "ok",
-   "hinweis": "unauffällig – 50 Treffer",
-   "seit": "2026-11-24T18:36:28.117Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "hinweis": "unauffällig – 47 Treffer",
+   "seit": "2026-11-27T01:10:08.188Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
-   "gefunden": 50,
-   "brauchbar": 50,
+   "gefunden": 47,
+   "brauchbar": 47,
    "neu": 1,
    "verworfen": 0,
    "verworfenNach": {
@@ -1081,16 +1122,18 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [52, 52, 52, 52, 12, 52, 52, 52, 52, 52, 50, 10, 10, 50],
+   "trefferVerlauf": [52, 52, 52, 50, 10, 10, 50, 50, 50, 50, 50, 50, 8, 47],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-11-25",
+   "juengstes": "2026-11-26",
    "letzteNeu": {
-    "am": "2026-11-24T18:36:28.117Z",
-    "titel": "Veranstaltung: Umsetzung der Altenhilfe – Teil 1 „Wohnungsanpassung und Wohnberatung als Schlüssel für ein …"
+    "am": "2026-11-27T01:10:08.188Z",
+    "titel": "Besuchen Sie uns bei der Bundesfachtagung des Berufs- und Fachverband Heilpädagogik (BHP) in Stuttgart"
    },
    "neuTage": {
     "2026-11-23": 1,
-    "2026-11-24": 2
+    "2026-11-24": 2,
+    "2026-11-25": 1,
+    "2026-11-27": 1
    },
    "fehler": []
   },
@@ -1098,14 +1141,14 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 30 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
    "gefunden": 30,
    "brauchbar": 30,
-   "neu": 1,
+   "neu": 0,
    "verworfen": 0,
    "verworfenNach": {
     "titel": 0,
@@ -1115,14 +1158,16 @@
    "beispiele": [],
    "trefferVerlauf": [30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-11-24",
+   "juengstes": "2026-11-26",
    "letzteNeu": {
-    "am": "2026-11-24T18:36:28.117Z",
-    "titel": "Digitale Teilhabe und KI: Bundesjugendring bringt Jugendperspektive ein"
+    "am": "2026-11-26T15:49:36.178Z",
+    "titel": "Ausschreibung: Jugendvertreter*innen zum Y7-Summit 2027 in den USA"
    },
    "neuTage": {
     "2026-11-23": 1,
-    "2026-11-24": 1
+    "2026-11-24": 1,
+    "2026-11-25": 1,
+    "2026-11-26": 3
    },
    "fehler": []
   },
@@ -1130,8 +1175,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 40 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1147,7 +1192,7 @@
    "beispiele": [],
    "trefferVerlauf": [40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-11-05",
+   "juengstes": "2026-11-12",
    "letzteNeu": null,
    "neuTage": {},
    "fehler": []
@@ -1156,8 +1201,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 9 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1171,19 +1216,24 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9],
+   "trefferVerlauf": [9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-10-06",
-   "letzteNeu": null,
-   "neuTage": {},
+   "juengstes": "2026-11-25",
+   "letzteNeu": {
+    "am": "2026-11-25T20:40:59.610Z",
+    "titel": "Knappe Mittel, klare Prioritäten: Wie Frankfurt Wirkung in die Planung bringt"
+   },
+   "neuTage": {
+    "2026-11-25": 1
+   },
    "fehler": []
   },
   "kosmo": {
    "zustand": "ok",
    "hinweis": "unauffällig – 8 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1205,16 +1255,16 @@
    "fehler": []
   },
   "bildungsserver": {
-   "zustand": "ok",
-   "hinweis": "unauffällig – 14 Treffer",
-   "seit": "2026-11-24T06:39:36.777Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
-   "fehlerInFolge": 0,
+   "zustand": "auffaellig",
+   "hinweis": "Abruffehler (1. Lauf in Folge): www.bildungsserver.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "seit": "2026-11-27T01:10:08.188Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-26T15:49:36.178Z",
+   "fehlerInFolge": 1,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
-   "gefunden": 14,
-   "brauchbar": 14,
+   "gefunden": 0,
+   "brauchbar": 0,
    "neu": 0,
    "verworfen": 0,
    "verworfenNach": {
@@ -1223,29 +1273,32 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [null, 13, 13, 14, 14, 14, 13, 13, null, 14, 14, 14, 14, 14],
+   "trefferVerlauf": [13, null, 14, 14, 14, 14, 14, null, null, 14, null, null, 15, null],
    "seitBeobachtung": "2026-11-22T15:27:47.331Z",
-   "juengstes": "2026-11-24",
+   "juengstes": "2026-11-26",
    "letzteNeu": {
-    "am": "2026-11-23T21:34:05.284Z",
-    "titel": "Klimabildung in der Schule: Warum die Themen Klimawandel und Klimaschutz in den Unterricht gehören"
+    "am": "2026-11-26T15:49:36.178Z",
+    "titel": "Mitmachen und gewinnen! Das Klima im Wettbewerb"
    },
    "neuTage": {
-    "2026-11-23": 7
+    "2026-11-23": 7,
+    "2026-11-26": 5
    },
-   "fehler": []
+   "fehler": [
+    "www.bildungsserver.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
+   ]
   },
   "sozial-de": {
    "zustand": "ok",
-   "hinweis": "unauffällig – 20 Treffer",
+   "hinweis": "unauffällig – 21 Treffer",
    "seit": "2026-11-21T03:33:52.449Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
-   "gefunden": 20,
-   "brauchbar": 20,
+   "gefunden": 21,
+   "brauchbar": 21,
    "neu": 0,
    "verworfen": 0,
    "verworfenNach": {
@@ -1254,15 +1307,17 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20],
+   "trefferVerlauf": [20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 21, 21, 21, 21],
    "seitBeobachtung": "2026-11-21T03:33:52.449Z",
-   "juengstes": "2026-11-24",
+   "juengstes": "2026-11-26",
    "letzteNeu": {
-    "am": "2026-11-24T15:45:22.418Z",
-    "titel": "Wenn der erste Eindruck täuscht: Wie Kooperationsspiele zum Abbau von Vorurteilen beitragen können"
+    "am": "2026-11-26T15:49:36.178Z",
+    "titel": "Der Paritätische protestiert: Koalition friert die Regelsätze ein"
    },
    "neuTage": {
-    "2026-11-24": 2
+    "2026-11-24": 2,
+    "2026-11-25": 2,
+    "2026-11-26": 2
    },
    "fehler": []
   },
@@ -1270,8 +1325,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 1 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1296,8 +1351,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 30 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1313,27 +1368,28 @@
    "beispiele": [],
    "trefferVerlauf": [30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-11-23",
+   "juengstes": "2026-11-25",
    "letzteNeu": {
-    "am": "2026-11-23T18:36:35.063Z",
-    "titel": "Kommunale Finanzkrise \"Gespräche müssen Durchbruch bringen, der uns wirklich entlastet\""
+    "am": "2026-11-25T20:40:59.610Z",
+    "titel": "Kommunale Finanzkrise Bundeshaushalt ist enttäuschend für die Städte"
    },
    "neuTage": {
-    "2026-11-23": 1
+    "2026-11-23": 1,
+    "2026-11-25": 2
    },
    "fehler": []
   },
   "dstgb": {
    "zustand": "ok",
-   "hinweis": "unauffällig – 14 Treffer",
+   "hinweis": "unauffällig – 13 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
-   "gefunden": 14,
-   "brauchbar": 14,
+   "gefunden": 13,
+   "brauchbar": 13,
    "neu": 0,
    "verworfen": 0,
    "verworfenNach": {
@@ -1342,19 +1398,24 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14],
+   "trefferVerlauf": [14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 13, 13],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-11-20",
-   "letzteNeu": null,
-   "neuTage": {},
+   "juengstes": "2026-11-26",
+   "letzteNeu": {
+    "am": "2026-11-26T15:49:36.178Z",
+    "titel": "DStGB-Dokumentation Kommunale Infrastruktur stärken: Neue DStGB-Dokumentation zeigt Wege zu effizienten Vergaben"
+   },
+   "neuTage": {
+    "2026-11-26": 1
+   },
    "fehler": []
   },
   "bagljae": {
    "zustand": "ok",
    "hinweis": "unauffällig – 37 Treffer",
    "seit": "2026-11-21T21:21:38.649Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1379,8 +1440,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1405,8 +1466,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 5 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1422,17 +1483,22 @@
    "beispiele": [],
    "trefferVerlauf": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-11-20",
-   "letzteNeu": null,
-   "neuTage": {},
+   "juengstes": "2026-11-25",
+   "letzteNeu": {
+    "am": "2026-11-25T20:40:59.610Z",
+    "titel": "Clarissa Corrêa da Silva neue Botschafterin des Deutschen Kinderhilfswerkes"
+   },
+   "neuTage": {
+    "2026-11-25": 1
+   },
    "fehler": []
   },
   "liga-kind": {
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1457,8 +1523,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1483,8 +1549,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 40 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1508,9 +1574,9 @@
   "paritaet": {
    "zustand": "ok",
    "hinweis": "unauffällig – 30 Treffer",
-   "seit": "2026-11-23T06:50:34.333Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "seit": "2026-11-25T11:45:04.405Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1524,9 +1590,9 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [30, null, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30],
+   "trefferVerlauf": [30, 30, 30, 30, 30, 30, 30, null, null, 30, 30, 30, 30, 30],
    "seitBeobachtung": "2026-11-20T18:38:46.227Z",
-   "juengstes": "2026-11-24",
+   "juengstes": "2026-11-26",
    "letzteNeu": {
     "am": "2026-11-24T12:46:20.908Z",
     "titel": "Erste Einschätzung von FHK zur Kindschaftsrechtsreform: Gesetzentwurf der Bundesregierung stärkt Gewaltschutz, lässt …"
@@ -1541,8 +1607,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 18 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1578,8 +1644,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 18 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1604,8 +1670,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 9 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-24T18:36:28.117Z",
-   "letzterErfolg": "2026-11-24T18:36:28.117Z",
+   "letzterLauf": "2026-11-27T01:10:08.188Z",
+   "letzterErfolg": "2026-11-27T01:10:08.188Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,

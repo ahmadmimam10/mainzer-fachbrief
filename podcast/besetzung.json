@@ -1,0 +1,47 @@
+{
+  "_hinweis": "Besetzung von „Zwischen den Zeilen“: Jonas ist immer da und holt sich je nach Thema einen Gast. Schlüssel = Sprechername im Skript. Beschreibung der Figuren: podcast/LEITFADEN.md, Abschnitt 2. Stimmen bewusst natürlich, mit Charakter – keine Werbe- oder Hörbuchstimmen. veroeffentlichen.mjs schreibt eine öffentliche Fassung nach docs/daten/podcast-besetzung.json (ohne Stimmen-IDs).",
+  "gastgeber": "JONAS",
+  "figuren": {
+    "JONAS": {
+      "name": "Jonas", "rolle": "Jugendhilfeplanung", "ort": "oben im Turm",
+      "stimme": "z1EhmmPwF0ENGYE8dBE6", "stimmeName": "Christian Plasa – Soft and Mild", "tempo": 1.0,
+      "kurz": "Gastgeber – denkt in Strukturen, Zahlen und Zuständigkeiten"
+    },
+    "MIRA": {
+      "name": "Mira", "rolle": "Allgemeiner Sozialer Dienst", "ort": "drüben im Stadthaus",
+      "stimme": "zKHQdbB8oaQ7roNTiDTK", "stimmeName": "Laura – Sharp and Professional", "tempo": 1.02,
+      "kurz": "will wissen, was das für Familien und das Fachteam heißt",
+      "themen": ["Kinderschutz", "Hilfen zur Erziehung", "Inobhutnahme", "Familien", "Pflegekinder"]
+    },
+    "BEN": {
+      "name": "Ben", "rolle": "Schulsozialarbeit", "ort": "an einer Realschule plus",
+      "stimme": "K5ZVtkkBnuPY6YqXs70E", "stimmeName": "Simon – Relatable and Normal", "tempo": 1.0,
+      "kurz": "kennt Schule von innen: Schülerinnen und Schüler, Eltern, Lehrkräfte",
+      "themen": ["Schule", "Ganztag", "Bildungsassistenz", "Jugendsozialarbeit", "Fehlzeiten", "Startchancen", "psychische Gesundheit Jugendlicher"]
+    },
+    "LEONIE": {
+      "name": "Leonie", "rolle": "Kita-Leitung", "ort": "in einer städtischen Kita",
+      "stimme": "1iF3vHdwHKuVKSPDK23Z", "stimmeName": "Louisa – Warm and Hopeful", "tempo": 1.0,
+      "kurz": "organisiert eine Kita zwischen Personalmangel, Eltern und Warteliste",
+      "themen": ["Kindertagesbetreuung", "Frühe Hilfen", "Familienbildung", "Kitaplätze", "Fachkräfte", "Sprachförderung", "Infrastruktur"]
+    },
+    "RAINER": {
+      "name": "Rainer", "rolle": "Wirtschaftliche Jugendhilfe", "ort": "im Stadthaus",
+      "stimme": "czb8zR3V35utWZxvKd9a", "stimmeName": "Leo Liest – Dark & Smoky", "tempo": 1.0,
+      "kurz": "seit vielen Jahren dabei, weiß, was jede Hilfe kostet und wer sie bezahlt",
+      "themen": ["Kosten", "Kostenbeiträge der Eltern", "Kostenerstattung", "Zuständigkeit", "Entgelte", "Haushalt"]
+    },
+    "ELIF": {
+      "name": "Elif", "rolle": "Eingliederungshilfe", "ort": "im Team Eingliederungshilfe des Jugendamts",
+      "stimme": "M39iqBUcu1jyiwM5PfSy", "stimmeName": "Lea – Genuine and Soothing", "tempo": 1.0,
+      "kurz": "prüft Teilhabe bei seelischer Behinderung und organisiert Hilfen",
+      "themen": ["Paragraf 35a", "Inklusion", "Schulbegleitung", "Teilhabe", "inklusive Lösung", "Verfahrenslotsen", "Autismus", "Lese-Rechtschreib-Schwäche"]
+    },
+    "SABINE": {
+      "name": "Sabine", "rolle": "Amtsleitung", "ort": "leitet das Jugendamt",
+      "stimme": "6BJSwM3QRbAChpMT6OLF", "stimmeName": "Irene – Wise & Confident", "tempo": 1.0,
+      "kurz": "vermittelt zwischen Politik, Verwaltung und Fachdiensten",
+      "themen": ["Jugendhilfeausschuss", "Haushalt und Stellen", "Fachkräftemangel", "Organisation des Jugendamts", "Reformen umsetzen", "Steuerung", "Zusammenarbeit mit Schule und Gesundheit"]
+    }
+  }
+}

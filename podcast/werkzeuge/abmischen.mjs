@@ -274,7 +274,7 @@ async function main() {
   const ln = `loudnorm=I=-16:TP=-1.5:LRA=11:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`;
 
   const laengeFertig = gesamt;
-  const META = { title: `Folge ${meta.nummer}: ${meta.titel}`, artist: 'Zwischen den Zeilen – der Podcast vom Boniblatt', album: 'Zwischen den Zeilen', date: meta.datum.slice(0, 4), genre: 'Podcast', language: 'deu', comment: `Stimmen ${meta.stimmen}. Faktenstand: ${meta.stand}. Quellen: boniblatt-mainz.de/podcast.html` };
+  const META = { title: `Folge ${meta.nummer}: ${meta.titel}`, artist: 'Zwischen den Zeilen – der KI-Podcast vom Boniblatt', album: 'Zwischen den Zeilen', date: meta.datum.slice(0, 4), genre: 'Podcast', language: 'deu', comment: `Stimmen ${meta.stimmen}. Faktenstand: ${meta.stand}. Quellen: boniblatt-mainz.de/podcast.html` };
   const esc = (s) => String(s).replace(/([=;#\\\n])/g, '\\$1');
   const kapitelDatei = join(AUDIO, '_kapitel.txt');
   await writeFile(kapitelDatei, [';FFMETADATA1', ...Object.entries(META).map(([k, v]) => `${k}=${esc(v)}`),
@@ -300,9 +300,17 @@ async function main() {
   await unlink(kapitelDatei).catch(() => {});
   for (const t of teile) if (t.temp) await unlink(t.mp3).catch(() => {});
 
+  // Gast der Folge (folge.json → "gast", Schlüssel aus podcast/besetzung.json) für die Webseite
+  let gastInfo = null;
+  if (meta.gast) {
+    const besetzung = await readFile(join(WERKSTATT, 'besetzung.json'), 'utf8').then(JSON.parse, () => ({ figuren: {} }));
+    const f = (besetzung.figuren || {})[meta.gast];
+    gastInfo = f ? { key: meta.gast, name: f.name, rolle: f.rolle } : { key: meta.gast, name: meta.gast, rolle: '' };
+  }
   const daten = {
     nummer: meta.nummer, id: meta.id, titel: meta.titel, beschreibung: meta.beschreibung, datum: meta.datum, stand: meta.stand,
-    stimmen: meta.stimmen, datei: meta.datei, fassung: meta.fassung || 1, ...(meta.themaId ? { themaId: meta.themaId } : {}), dauer: Math.round(laengeFertig),
+    stimmen: meta.stimmen, datei: meta.datei, fassung: meta.fassung || 1, ...(meta.themaId ? { themaId: meta.themaId } : {}),
+    ...(gastInfo ? { gast: gastInfo } : {}), dauer: Math.round(laengeFertig),
     kapitel: kapitel.map((k) => ({ t: +k.start.toFixed(1), titel: k.titel })),
     quellen, welle: welle.map((v) => +Math.pow(v / max, 0.7).toFixed(2)),
   };

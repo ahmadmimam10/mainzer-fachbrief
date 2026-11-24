@@ -48,7 +48,7 @@
     buehne.dataset.zustand = "aus";
     buehne.innerHTML = `<div class="pc-glut" aria-hidden="true"></div>
       <div class="pc-zeile"><span class="etikett">Folge ${f.nummer} · ${datumLang(f.datum)} · ${Math.round(f.dauer / 60)} Min.</span>${neu ? '<span class="etikett pc-neu">Neu</span>' : ""}
-        <span class="pc-ki" title="Die Stimmen von Mira und Jonas sind KI-generiert (${esc(f.stimmen || "ElevenLabs")}). Die Inhalte sind recherchiert, Faktenstand ${esc(f.stand)}.">${INFO}KI-generiert</span></div>
+        <span class="pc-ki" title="Ein KI-Podcast: Stimmen und Gespräche sind KI-generiert (${esc(String(f.stimmen || "ElevenLabs").replace(/^KI-generiert\s*/, "").replace(/^\(|\)$/g, ""))}). Die Inhalte sind recherchiert, Faktenstand ${esc(f.stand)}.">${INFO}KI-generiert</span></div>
       <h2><small>Zwischen den Zeilen</small>${esc(f.titel)}</h2>
       <p class="pc-text">${esc(f.beschreibung)}</p>
       <div class="pc-spieler">
@@ -76,7 +76,7 @@
     stand();
     liste.querySelectorAll(".pc-folge").forEach((k) => k.classList.toggle("laeuft", k.dataset.id === f.id));
     if ("mediaSession" in navigator) {
-      navigator.mediaSession.metadata = new MediaMetadata({ title: f.titel, artist: "Zwischen den Zeilen – Boniblatt", album: `Folge ${f.nummer}`,
+      navigator.mediaSession.metadata = new MediaMetadata({ title: f.titel, artist: "Zwischen den Zeilen – KI-Podcast vom Boniblatt", album: `Folge ${f.nummer}`,
         artwork: [{ src: new URL("bilder/zeichen.svg", location.href).href, sizes: "512x512", type: "image/svg+xml" }] });
     }
     if (abspielen) spielen();
@@ -86,7 +86,7 @@
         <span class="pc-nr"><span>Folge ${f.nummer} · ${datumKurz(f.datum)}</span><span>${Math.round(f.dauer / 60)} Min.</span></span>
         <h4>${esc(f.titel)}</h4><p>${esc(f.beschreibung)}</p>
         <div class="unten"><span>${istNeu(f) ? "Neu · " : ""}Anhören</span><span class="pfeil">${SPIEL}</span></div></article>`).join("")
-      + `<div class="k da pc-folge pc-bald" aria-hidden="true"><strong>Die nächste Folge</strong><p>erscheint in etwa zwei Wochen.</p></div>`;
+      + `<div class="k da pc-folge pc-bald" aria-hidden="true"><strong>Die nächste Folge</strong><p>erscheint nächsten Montag.</p></div>`;
     document.getElementById("pc-anzahl").textContent = folgen.length === 1 ? "1 Folge" : `${folgen.length} Folgen`;
     liste.querySelectorAll(".pc-folge[data-id]").forEach((k) => {
       const los = () => { const f = folgen.find((x) => x.id === k.dataset.id); if (f && f !== aktiv) zeigeFolge(f, true); else if (f) spielen(); buehne.scrollIntoView({ behavior: "smooth", block: "start" }); };
@@ -199,7 +199,7 @@
         const aussage = eigen ? x.aussage.replace(/^eigene lesart:\s*/i, "") : x.aussage;
         return `<div class="pc-q"><button type="button" data-t="${x.t}" aria-label="Zur Stelle ${fmt(x.t)} springen">${fmt(x.t)}</button>
           <strong>${esc(aussage)}${eigen ? " <em>eigene Lesart</em>" : ""}</strong>
-          <span>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.quelle)}</a>` : esc(x.quelle)} · gesagt von ${x.sprecher === "MIRA" ? "Mira" : "Jonas"}</span></div>`;
+          <span>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.quelle)}</a>` : esc(x.quelle)} · gesagt von ${esc(String(x.sprecher || "").charAt(0) + String(x.sprecher || "").slice(1).toLowerCase())}</span></div>`;
       }).join("");
     }).join("");
     ql.querySelectorAll("button[data-t]").forEach((b) => b.addEventListener("click", () => { fenster.close(); springe(+b.dataset.t - 0.4); spielen(); }));
