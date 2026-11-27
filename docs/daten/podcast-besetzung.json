@@ -4,15 +4,15 @@
   "JONAS": {
    "name": "Jonas",
    "rolle": "Jugendhilfeplanung",
-   "ort": "oben im Turm",
-   "kurz": "Gastgeber – denkt in Strukturen, Zahlen und Zuständigkeiten",
+   "ort": "oben im Boniturm",
+   "kurz": "Hauptmoderator – wägt beide Seiten ab, prüft logisch und fragt, wozu eine Regel am Ende gut sein soll",
    "themen": []
   },
   "MIRA": {
    "name": "Mira",
    "rolle": "Allgemeiner Sozialer Dienst",
-   "ort": "drüben im Stadthaus",
-   "kurz": "will wissen, was das für Familien und das Fachteam heißt",
+   "ort": "",
+   "kurz": "denkt vom Einzelfall und vom Schutzauftrag her – und fragt, wer das im Dienst am Ende macht",
    "themen": [
     "Kinderschutz",
     "Hilfen zur Erziehung",
@@ -25,7 +25,7 @@
    "name": "Ben",
    "rolle": "Schulsozialarbeit",
    "ort": "an einer Realschule plus",
-   "kurz": "kennt Schule von innen: Schülerinnen und Schüler, Eltern, Lehrkräfte",
+   "kurz": "jüngste Stimme – sieht alles aus Sicht der Jugendlichen und fragt nach, was er noch nicht kennt",
    "themen": [
     "Schule",
     "Ganztag",
@@ -40,7 +40,7 @@
    "name": "Leonie",
    "rolle": "Kita-Leitung",
    "ort": "in einer städtischen Kita",
-   "kurz": "organisiert eine Kita zwischen Personalmangel, Eltern und Warteliste",
+   "kurz": "organisiert eine Kita zwischen Personalmangel, Eltern und Warteliste – und argumentiert pädagogisch",
    "themen": [
     "Kindertagesbetreuung",
     "Frühe Hilfen",
@@ -54,8 +54,8 @@
   "RAINER": {
    "name": "Rainer",
    "rolle": "Wirtschaftliche Jugendhilfe",
-   "ort": "im Stadthaus",
-   "kurz": "seit vielen Jahren dabei, weiß, was jede Hilfe kostet und wer sie bezahlt",
+   "ort": "",
+   "kurz": "seit vielen Jahren dabei, weiß, was jede Hilfe kostet und wer sie bezahlt – und bleibt dabei gelassen",
    "themen": [
     "Kosten",
     "Kostenbeiträge der Eltern",
@@ -69,7 +69,7 @@
    "name": "Elif",
    "rolle": "Eingliederungshilfe",
    "ort": "im Team Eingliederungshilfe des Jugendamts",
-   "kurz": "prüft Teilhabe bei seelischer Behinderung und organisiert Hilfen",
+   "kurz": "prüft Teilhabe rechtlich genau und achtet darauf, dass kein Kind zwischen zwei Systemen verloren geht",
    "themen": [
     "Paragraf 35a",
     "Inklusion",
@@ -85,7 +85,7 @@
    "name": "Sabine",
    "rolle": "Amtsleitung",
    "ort": "leitet das Jugendamt",
-   "kurz": "vermittelt zwischen Politik, Verwaltung und Fachdiensten",
+   "kurz": "vermittelt zwischen Politik, Verwaltung und Fachdiensten – ehrlich, mit Ironie und zugespitzten Beispielen",
    "themen": [
     "Jugendhilfeausschuss",
     "Haushalt und Stellen",

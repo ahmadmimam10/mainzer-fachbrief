@@ -1,47 +1,180 @@
 {
-  "_hinweis": "Besetzung von „Zwischen den Zeilen“: Jonas ist Hauptmoderator (im Boniturm), je nach Thema moderiert eine zweite Person mit – als Mitmoderation, nicht als Gast. Ortsangaben gibt es nur bei Jonas (kein „Stadthaus“). Schlüssel = Sprechername im Skript. Beschreibung der Figuren: podcast/LEITFADEN.md, Abschnitt 2. Stimmen bewusst natürlich, mit Charakter – keine Werbe- oder Hörbuchstimmen. veroeffentlichen.mjs schreibt eine öffentliche Fassung nach docs/daten/podcast-besetzung.json (ohne Stimmen-IDs).",
+  "_hinweis": "Besetzung von „Zwischen den Zeilen“: Jonas ist Hauptmoderator (im Boniturm), je nach Thema moderiert eine zweite Person mit – als Mitmoderation, nicht als Gast. Ortsangaben gibt es nur bei Jonas (kein „Stadthaus“). Schlüssel = Sprechername im Skript. Beschreibung der Figuren: podcast/LEITFADEN.md, Abschnitt 2; „profil“ fasst sie je Figur zusammen (denkt, redet, haltung, saetze = typische Sätze, sparsam einsetzen). Stimmen bewusst natürlich, mit Charakter – keine Werbe- oder Hörbuchstimmen. veroeffentlichen.mjs schreibt eine öffentliche Fassung nach docs/daten/podcast-besetzung.json (ohne Stimmen-IDs).",
   "gastgeber": "JONAS",
   "figuren": {
     "JONAS": {
-      "name": "Jonas", "rolle": "Jugendhilfeplanung", "ort": "oben im Boniturm",
-      "stimme": "z1EhmmPwF0ENGYE8dBE6", "stimmeName": "Christian Plasa – Soft and Mild", "tempo": 1.0,
-      "kurz": "Hauptmoderator – denkt in Strukturen, Zahlen und Zuständigkeiten"
+      "name": "Jonas",
+      "rolle": "Jugendhilfeplanung",
+      "ort": "oben im Boniturm",
+      "stimme": "z1EhmmPwF0ENGYE8dBE6",
+      "stimmeName": "Christian Plasa – Soft and Mild",
+      "tempo": 1.0,
+      "kurz": "Hauptmoderator – wägt beide Seiten ab, prüft logisch und fragt, wozu eine Regel am Ende gut sein soll",
+      "profil": {
+        "denkt": "abwägend – er ist in jeder Folge dabei und muss beide Seiten vertreten können; dabei streng logisch (stimmt der Schluss, passt der Wortlaut?) und vom Ziel her (was soll für Kinder und Familien besser werden?); Strukturen, Zahlen und Zuständigkeiten sind sein Handwerk",
+        "redet": "erklärt und ordnet ein – und hakt kritisch nach, vor allem bei Annahmen, die sonst niemand hinterfragt",
+        "haltung": "nüchtern abwägend: weder Fan noch Gegner; Verständnis für die Kommunen, aber klar, wo etwas schöngerechnet ist",
+        "saetze": [
+          "Ist das wirklich so?",
+          "Schauen wir, was da genau steht."
+        ]
+      }
     },
     "MIRA": {
-      "name": "Mira", "rolle": "Allgemeiner Sozialer Dienst", "ort": "",
-      "stimme": "zKHQdbB8oaQ7roNTiDTK", "stimmeName": "Laura – Sharp and Professional", "tempo": 1.02,
-      "kurz": "will wissen, was das für Familien und das Fachteam heißt",
-      "themen": ["Kinderschutz", "Hilfen zur Erziehung", "Inobhutnahme", "Familien", "Pflegekinder"]
+      "name": "Mira",
+      "rolle": "Allgemeiner Sozialer Dienst",
+      "ort": "",
+      "stimme": "zKHQdbB8oaQ7roNTiDTK",
+      "stimmeName": "Laura – Sharp and Professional",
+      "tempo": 1.02,
+      "kurz": "denkt vom Einzelfall und vom Schutzauftrag her – und fragt, wer das im Dienst am Ende macht",
+      "themen": [
+        "Kinderschutz",
+        "Hilfen zur Erziehung",
+        "Inobhutnahme",
+        "Familien",
+        "Pflegekinder"
+      ],
+      "profil": {
+        "denkt": "vom Einzelfall her (eine konkrete Familie vor Augen), praktisch (wer macht das, mit welcher Fallzahl?) und vom Schutzauftrag her (bleiben Kinderschutz und Rechtsanspruch gesichert?)",
+        "redet": "widerspricht direkt und knapp; beschreibt, wie ein Ablauf im Sozialen Dienst wirklich läuft",
+        "haltung": "pragmatisch-kritisch: will wissen, ob es funktioniert; manchmal genervt von neuen Pflichten, nie zynisch",
+        "saetze": [
+          "In der Praxis sieht das anders aus."
+        ]
+      }
     },
     "BEN": {
-      "name": "Ben", "rolle": "Schulsozialarbeit", "ort": "an einer Realschule plus",
-      "stimme": "K5ZVtkkBnuPY6YqXs70E", "stimmeName": "Simon – Relatable and Normal", "tempo": 1.0,
-      "kurz": "kennt Schule von innen: Schülerinnen und Schüler, Eltern, Lehrkräfte",
-      "themen": ["Schule", "Ganztag", "Bildungsassistenz", "Jugendsozialarbeit", "Fehlzeiten", "Startchancen", "psychische Gesundheit Jugendlicher"]
+      "name": "Ben",
+      "rolle": "Schulsozialarbeit",
+      "ort": "an einer Realschule plus",
+      "stimme": "K5ZVtkkBnuPY6YqXs70E",
+      "stimmeName": "Simon – Relatable and Normal",
+      "tempo": 1.0,
+      "kurz": "jüngste Stimme – sieht alles aus Sicht der Jugendlichen und fragt nach, was er noch nicht kennt",
+      "themen": [
+        "Schule",
+        "Ganztag",
+        "Bildungsassistenz",
+        "Jugendsozialarbeit",
+        "Fehlzeiten",
+        "Startchancen",
+        "psychische Gesundheit Jugendlicher"
+      ],
+      "profil": {
+        "denkt": "aus Sicht der Jugendlichen (wie kommt das bei einer Vierzehnjährigen an?); neugierig, lernt noch – kennt nicht jedes Gesetz und zieht eigene, frische Schlüsse",
+        "redet": "locker und alltagsnah, kurze Sätze, Denkpausen; fragt viel nach, auch das Einfache",
+        "haltung": "optimistisch-zupackend: mit wenig lässt sich viel erreichen, wenn man nah an den Jugendlichen ist",
+        "saetze": [
+          "Und was sag ich dann der Schülerin?",
+          "Das kriegt in der Schule keiner mit."
+        ]
+      }
     },
     "LEONIE": {
-      "name": "Leonie", "rolle": "Kita-Leitung", "ort": "in einer städtischen Kita",
-      "stimme": "1iF3vHdwHKuVKSPDK23Z", "stimmeName": "Louisa – Warm and Hopeful", "tempo": 1.0,
-      "kurz": "organisiert eine Kita zwischen Personalmangel, Eltern und Warteliste",
-      "themen": ["Kindertagesbetreuung", "Frühe Hilfen", "Familienbildung", "Kitaplätze", "Fachkräfte", "Sprachförderung", "Infrastruktur"]
+      "name": "Leonie",
+      "rolle": "Kita-Leitung",
+      "ort": "in einer städtischen Kita",
+      "stimme": "1iF3vHdwHKuVKSPDK23Z",
+      "stimmeName": "Louisa – Warm and Hopeful",
+      "tempo": 1.0,
+      "kurz": "organisiert eine Kita zwischen Personalmangel, Eltern und Warteliste – und argumentiert pädagogisch",
+      "themen": [
+        "Kindertagesbetreuung",
+        "Frühe Hilfen",
+        "Familienbildung",
+        "Kitaplätze",
+        "Fachkräfte",
+        "Sprachförderung",
+        "Infrastruktur"
+      ],
+      "profil": {
+        "denkt": "organisatorisch (Dienstplan, Plätze, Personal: geht das mit den Leuten, die morgen da sind?) und fachlich-pädagogisch (frühkindliche Bildung, Bindung, Entwicklung)",
+        "redet": "lebhaft und direkt; macht aus abstrakten Wörtern ein Bild aus dem Kita-Alltag",
+        "haltung": "zuversichtlich-realistisch: sucht Lösungen und kennt die Grenze des Machbaren genau",
+        "saetze": [
+          "Ein Platz auf dem Papier ist noch kein Platz."
+        ]
+      }
     },
     "RAINER": {
-      "name": "Rainer", "rolle": "Wirtschaftliche Jugendhilfe", "ort": "",
-      "stimme": "czb8zR3V35utWZxvKd9a", "stimmeName": "Leo Liest – Dark & Smoky", "tempo": 1.0,
-      "kurz": "seit vielen Jahren dabei, weiß, was jede Hilfe kostet und wer sie bezahlt",
-      "themen": ["Kosten", "Kostenbeiträge der Eltern", "Kostenerstattung", "Zuständigkeit", "Entgelte", "Haushalt"]
+      "name": "Rainer",
+      "rolle": "Wirtschaftliche Jugendhilfe",
+      "ort": "",
+      "stimme": "czb8zR3V35utWZxvKd9a",
+      "stimmeName": "Leo Liest – Dark & Smoky",
+      "tempo": 1.0,
+      "kurz": "seit vielen Jahren dabei, weiß, was jede Hilfe kostet und wer sie bezahlt – und bleibt dabei gelassen",
+      "themen": [
+        "Kosten",
+        "Kostenbeiträge der Eltern",
+        "Kostenerstattung",
+        "Zuständigkeit",
+        "Entgelte",
+        "Haushalt"
+      ],
+      "profil": {
+        "denkt": "in Zahlen und Zuständigkeit (was kostet das, wer zahlt, welches Amt?) und aus langer Erfahrung (Vergleich mit früheren Reformen)",
+        "redet": "geduldig erklärend, Schritt für Schritt wie ein erfahrener Ausbilder; holt große Worte freundlich auf den Boden",
+        "haltung": "gelassen: hat schon vieles kommen und gehen sehen, regt sich nicht auf, ordnet ruhig ein",
+        "saetze": [
+          "Und wer bezahlt das?",
+          "Das hatten wir schon mal."
+        ]
+      }
     },
     "ELIF": {
-      "name": "Elif", "rolle": "Eingliederungshilfe", "ort": "im Team Eingliederungshilfe des Jugendamts",
-      "stimme": "M39iqBUcu1jyiwM5PfSy", "stimmeName": "Lea – Genuine and Soothing", "tempo": 1.0,
-      "kurz": "prüft Teilhabe bei seelischer Behinderung und organisiert Hilfen",
-      "themen": ["Paragraf 35a", "Inklusion", "Schulbegleitung", "Teilhabe", "inklusive Lösung", "Verfahrenslotsen", "Autismus", "Lese-Rechtschreib-Schwäche"]
+      "name": "Elif",
+      "rolle": "Eingliederungshilfe",
+      "ort": "im Team Eingliederungshilfe des Jugendamts",
+      "stimme": "M39iqBUcu1jyiwM5PfSy",
+      "stimmeName": "Lea – Genuine and Soothing",
+      "tempo": 1.0,
+      "kurz": "prüft Teilhabe rechtlich genau und achtet darauf, dass kein Kind zwischen zwei Systemen verloren geht",
+      "themen": [
+        "Paragraf 35a",
+        "Inklusion",
+        "Schulbegleitung",
+        "Teilhabe",
+        "inklusive Lösung",
+        "Verfahrenslotsen",
+        "Autismus",
+        "Lese-Rechtschreib-Schwäche"
+      ],
+      "profil": {
+        "denkt": "rechtlich genau (Voraussetzung für Voraussetzung: was steht im Gesetz, was ist nur Praxis?) und an den Schnittstellen (Jugendhilfe, Schule, Krankenkasse, Sozialamt)",
+        "redet": "ruhig; besteht auf Unterschieden und trennt, was andere in einen Topf werfen",
+        "haltung": "sachlich-neutral: hält sich mit Wertungen zurück, sagt, was gilt und was offen ist",
+        "saetze": [
+          "Das sind zwei verschiedene Dinge."
+        ]
+      }
     },
     "SABINE": {
-      "name": "Sabine", "rolle": "Amtsleitung", "ort": "leitet das Jugendamt",
-      "stimme": "6BJSwM3QRbAChpMT6OLF", "stimmeName": "Irene – Wise & Confident", "tempo": 1.0,
-      "kurz": "vermittelt zwischen Politik, Verwaltung und Fachdiensten",
-      "themen": ["Jugendhilfeausschuss", "Haushalt und Stellen", "Fachkräftemangel", "Organisation des Jugendamts", "Reformen umsetzen", "Steuerung", "Zusammenarbeit mit Schule und Gesundheit"]
+      "name": "Sabine",
+      "rolle": "Amtsleitung",
+      "ort": "leitet das Jugendamt",
+      "stimme": "6BJSwM3QRbAChpMT6OLF",
+      "stimmeName": "Irene – Wise & Confident",
+      "tempo": 1.0,
+      "kurz": "vermittelt zwischen Politik, Verwaltung und Fachdiensten – ehrlich, mit Ironie und zugespitzten Beispielen",
+      "themen": [
+        "Jugendhilfeausschuss",
+        "Haushalt und Stellen",
+        "Fachkräftemangel",
+        "Organisation des Jugendamts",
+        "Reformen umsetzen",
+        "Steuerung",
+        "Zusammenarbeit mit Schule und Gesundheit"
+      ],
+      "profil": {
+        "denkt": "in Prioritäten (was zuerst, was später, was gar nicht?) und politisch-strategisch (was ist in Ausschuss, Stadtrat und beim Land durchsetzbar?)",
+        "redet": "erklärt die Zwänge von Verwaltung und Politik; gibt Fragen an Jonas zurück (was weiß die Planung wirklich?)",
+        "haltung": "ehrlich-vermittelnd, mit Ironie und Extrembeispielen: spitzt eine Regel bis zum Äußersten zu, um zu zeigen, wo sie nicht mehr trägt",
+        "saetze": [
+          "Dann müssen wir sagen, was wir dafür lassen."
+        ]
+      }
     }
   }
 }

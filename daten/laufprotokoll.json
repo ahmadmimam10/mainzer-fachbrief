@@ -378,5 +378,71 @@
    "✗ bildungsserver           0 gefunden,   0 neu  ⚠ www.bildungsserver.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "28 neue Kandidaten (0 verworfen), 0 Sitzungstermine, 2 Quellen mit Fehlern. Zustand: 54 ok, 2 auffällig, 0 gestört."
   ]
+ },
+ {
+  "zeit": "2026-11-27T11:28:04.127Z",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "53 neue Kandidaten (3 verworfen), 0 Sitzungstermine, 2 Quellen mit Fehlern. Zustand: 55 ok, 1 auffällig, 0 gestört.",
+  "auffaellig": [
+   "✗ bundesrat                0 gefunden,   0 neu  ⚠ www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "✗ paritaet                 0 gefunden,   0 neu  ⚠ www.der-paritaetische.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "53 neue Kandidaten (3 verworfen), 0 Sitzungstermine, 2 Quellen mit Fehlern. Zustand: 55 ok, 1 auffällig, 0 gestört."
+  ]
+ },
+ {
+  "zeit": "2026-11-27T20:24:03.602Z",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "47 neue Kandidaten (1 verworfen), 0 Sitzungstermine, 3 Quellen mit Fehlern. Zustand: 55 ok, 1 auffällig, 0 gestört.",
+  "auffaellig": [
+   "✗ ratsinfo                 0 gefunden  ⚠ bi.mainz.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | bi.mainz.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "✗ bundesrat                0 gefunden,   0 neu  ⚠ www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "✗ dji                      0 gefunden,   0 neu  ⚠ www.dji.de: HTTP 415",
+   "47 neue Kandidaten (1 verworfen), 0 Sitzungstermine, 3 Quellen mit Fehlern. Zustand: 55 ok, 1 auffällig, 0 gestört."
+  ]
+ },
+ {
+  "zeit": "2026-11-28T02:58:48.229Z",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "3 neue Kandidaten (1 verworfen), 0 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 55 ok, 1 auffällig, 0 gestört.",
+  "auffaellig": [
+   "✗ dji                      0 gefunden,   0 neu  ⚠ www.dji.de: HTTP 415",
+   "3 neue Kandidaten (1 verworfen), 0 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 55 ok, 1 auffällig, 0 gestört."
+  ]
+ },
+ {
+  "zeit": "2026-11-28T14:34:50.000Z",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "28 neue Kandidaten (3 verworfen), 0 Sitzungstermine, 2 Quellen mit Fehlern. Zustand: 55 ok, 0 auffällig, 1 gestört.",
+  "auffaellig": [
+   "✗ dji                      0 gefunden,   0 neu  ⚠ www.dji.de: HTTP 415",
+   "    → gestoert: Abruf seit 3 Läufen fehlerhaft: www.dji.de: HTTP 415",
+   "✗ sozial-de                0 gefunden,   0 neu  ⚠ www.sozial.de: Zeitüberschreitung",
+   "28 neue Kandidaten (3 verworfen), 0 Sitzungstermine, 2 Quellen mit Fehlern. Zustand: 55 ok, 0 auffällig, 1 gestört."
+  ]
+ },
+ {
+  "zeit": "2026-11-28T21:54:43.311Z",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "17 neue Kandidaten (1 verworfen), 0 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 55 ok, 0 auffällig, 1 gestört.",
+  "auffaellig": [
+   "✗ dji                      0 gefunden,   0 neu  ⚠ www.dji.de: HTTP 415",
+   "    → gestoert: Abruf seit 4 Läufen fehlerhaft: www.dji.de: HTTP 415",
+   "17 neue Kandidaten (1 verworfen), 0 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 55 ok, 0 auffällig, 1 gestört."
+  ]
+ },
+ {
+  "zeit": "2026-11-29T11:01:33.071Z",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "21 neue Kandidaten (0 verworfen), 0 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 56 ok, 0 auffällig, 0 gestört.",
+  "auffaellig": [
+   "✗ bundesrat                0 gefunden,   0 neu  ⚠ www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "21 neue Kandidaten (0 verworfen), 0 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 56 ok, 0 auffällig, 0 gestört."
+  ]
  }
 ]

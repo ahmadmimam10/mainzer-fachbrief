@@ -74,7 +74,7 @@ jobs:
         run: |
           git config user.name "Boniblatt-Podcast"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/podcast docs/daten/podcast.json docs/daten/podcast.js
+          git add docs/podcast docs/daten/podcast.json docs/daten/podcast.js docs/daten/podcast-besetzung.json
           if git diff --cached --quiet; then echo "Nichts zu speichern."; exit 0; fi
           git commit -q -m "Podcast: Folge $ORDNER veröffentlicht"
           ok=0
