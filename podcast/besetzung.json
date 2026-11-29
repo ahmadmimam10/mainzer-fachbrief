@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Besetzung von „Zwischen den Zeilen“: Jonas ist Hauptmoderator (im Boniturm), je nach Thema moderiert eine zweite Person mit – als Mitmoderation, nicht als Gast. Ortsangaben gibt es nur bei Jonas (kein „Stadthaus“). Schlüssel = Sprechername im Skript. Beschreibung der Figuren: podcast/LEITFADEN.md, Abschnitt 2; „profil“ fasst sie je Figur zusammen (denkt, redet, haltung, saetze = typische Sätze, sparsam einsetzen). Stimmen bewusst natürlich, mit Charakter – keine Werbe- oder Hörbuchstimmen. veroeffentlichen.mjs schreibt eine öffentliche Fassung nach docs/daten/podcast-besetzung.json (ohne Stimmen-IDs). „vorstellung“ und „satz“ erscheinen öffentlich auf der Podcast-Seite (Abschnitt „Wer hier spricht“); Avatare: docs/bilder/figuren/<schlüssel klein>.webp. Eine Figur ohne „stimme“ kann noch nicht eingesetzt werden. Nach Änderungen: node podcast/werkzeuge/besetzung-oeffentlich.mjs",
+  "_hinweis": "Besetzung von „Zwischen den Zeilen“: Jonas ist Hauptmoderator (im Boniturm), je nach Thema moderiert eine zweite Person mit – als Mitmoderation, nicht als Gast. Ortsangaben gibt es nur bei Jonas (kein „Stadthaus“). Schlüssel = Sprechername im Skript. Beschreibung der Figuren: podcast/LEITFADEN.md, Abschnitt 2; „profil“ fasst sie je Figur zusammen (denkt, redet, haltung, saetze = typische Sätze, sparsam einsetzen). Stimmen bewusst natürlich, mit Charakter – keine Werbe- oder Hörbuchstimmen. veroeffentlichen.mjs schreibt eine öffentliche Fassung nach docs/daten/podcast-besetzung.json (ohne Stimmen-IDs). „vorstellung“ und „satz“ erscheinen öffentlich auf der Podcast-Seite (Abschnitt „Wer hier spricht“); Avatare: docs/bilder/figuren/<schlüssel klein>.webp. Eine Figur ohne „stimme“ kann noch nicht eingesetzt werden. Nach Änderungen: node podcast/werkzeuge/besetzung-oeffentlich.mjs WICHTIG: „profil“ ist der Grundton einer Figur, kein Drehbuch – meistens so, manchmal anders; alle Gefühle sind zulässig, die „saetze“ sind Beispiele und kein Pflichttext (LEITFADEN Abschnitt 2, „Rahmen, kein Käfig“).",
   "gastgeber": "JONAS",
   "figuren": {
     "JONAS": {
@@ -9,17 +9,17 @@
       "stimme": "z1EhmmPwF0ENGYE8dBE6",
       "stimmeName": "Christian Plasa – Soft and Mild",
       "tempo": 1.0,
-      "kurz": "Hauptmoderator – wägt beide Seiten ab, prüft logisch und fragt, wozu eine Regel am Ende gut sein soll",
+      "kurz": "Hauptmoderator – glaubt erst einmal nichts, prüft jede Aussage und nimmt meist die Gegenseite ein, damit am Ende ein vollständiges Bild steht",
       "profil": {
-        "denkt": "abwägend – er ist in jeder Folge dabei und muss beide Seiten vertreten können; dabei streng logisch (stimmt der Schluss, passt der Wortlaut?) und vom Ziel her (was soll für Kinder und Familien besser werden?); Strukturen, Zahlen und Zuständigkeiten sind sein Handwerk",
-        "redet": "erklärt und ordnet ein – und hakt kritisch nach, vor allem bei Annahmen, die sonst niemand hinterfragt",
-        "haltung": "nüchtern abwägend: weder Fan noch Gegner; Verständnis für die Kommunen, aber klar, wo etwas schöngerechnet ist",
+        "denkt": "glaubt erst einmal nichts: skeptisch gegenüber jeder Aussage ohne Grundlage oder ohne Bezug zur Wirklichkeit – gegenüber den gängigen Sätzen der Kinder- und Jugendhilfe („das ist halt so“) genauso wie gegenüber kritischen; dreht jede Aussage nach rechts und links; prüft logisch (stimmt der Schluss, passt der Wortlaut?) und vom Ziel her (was soll für Kinder und Familien besser werden?); nicht skeptisch gegenüber dem Handeln",
+        "redet": "nimmt meist die Gegenseite der Mitmoderation ein (Dialektik), um blinde Flecken zu finden und die Annahmen auf eine Grundlage zu stellen – am Ende steht eine gemeinsame Einschätzung; erklärt und ordnet ein; stimmt zu, wenn etwas gut begründet ist",
+        "haltung": "nüchtern abwägend: weder Fan noch Gegner; Verständnis für die Kommunen, aber klar, wo etwas schöngerechnet ist; im Grundton ruhig, Gefühle dosiert und nicht ausgeschlossen",
         "saetze": [
           "Ist das wirklich so?",
           "Schauen wir, was da genau steht."
         ]
       },
-      "vorstellung": "Jonas plant Angebote für Kinder, Jugendliche und Familien – und führt durch jede Folge. Er wägt beide Seiten ab, prüft Schlüsse auf ihre Logik und fragt, wozu eine Regel am Ende gut sein soll. Ruhig im Ton, hartnäckig bei allem, was alle einfach glauben.",
+      "vorstellung": "Jonas plant Angebote für Kinder, Jugendliche und Familien – und führt durch jede Folge. Er glaubt erst einmal nichts: Jede Aussage dreht er um, auch die, die in der Jugendhilfe als selbstverständlich gelten. Im Gespräch nimmt er gern die Gegenseite ein, damit am Ende ein vollständiges Bild steht.",
       "satz": "Ist das wirklich so?"
     },
     "MIRA": {
@@ -52,8 +52,8 @@
       "name": "Laila",
       "rolle": "Jugendhilfeplanung",
       "ort": "in einer anderen Kommune",
-      "stimme": "",
-      "stimmeName": "",
+      "stimme": "rKiu7lQ4c5P3az3745s3",
+      "stimmeName": "Carla Blum – Confident and Informative",
       "tempo": 1.0,
       "kurz": "sehr erfahrene Planerin aus einer anderen Kommune – denkt jede Idee bis in die Planungspraxis: Was machen wir jetzt damit?",
       "themen": [

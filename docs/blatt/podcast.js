@@ -64,7 +64,7 @@
       </div>
       <nav class="pc-kapitel" aria-label="Kapitel">${f.kapitel.map((k, i) => `<button type="button" data-i="${i}"><b>${fmt(k.t)}</b><span>${esc(k.titel)}</span></button>`).join("")}</nav>`;
     el = {
-      knopf: buehne.querySelector(".pc-knopf"), spur: buehne.querySelector(".pc-spur"), vorn: buehne.querySelector(".pc-balken.vorn"),
+      knopf: buehne.querySelector(".pc-knopf"), glut: buehne.querySelector(".pc-glut"), spur: buehne.querySelector(".pc-spur"), vorn: buehne.querySelector(".pc-balken.vorn"),
       zeit: buehne.querySelector(".pc-zeit"), kap: buehne.querySelector(".pc-kapitel-jetzt"), zeiger: buehne.querySelector(".pc-zeiger"),
       kapKnoepfe: [...buehne.querySelectorAll(".pc-kapitel button")],
     };
@@ -77,7 +77,7 @@
     liste.querySelectorAll(".pc-folge").forEach((k) => k.classList.toggle("laeuft", k.dataset.id === f.id));
     if ("mediaSession" in navigator) {
       navigator.mediaSession.metadata = new MediaMetadata({ title: f.titel, artist: "Zwischen den Zeilen – Podcast vom Boniblatt", album: `Folge ${f.nummer}`,
-        artwork: [{ src: new URL("bilder/zeichen.svg", location.href).href, sizes: "512x512", type: "image/svg+xml" }] });
+        artwork: [192, 512].map((g) => ({ src: new URL(`bilder/podcast-${g}.png`, location.href).href, sizes: `${g}x${g}`, type: "image/png" })) });
     }
     if (abspielen) spielen();
   }
@@ -96,8 +96,12 @@
   }
 
   // ---------- Abspielen ----------
+  // Hintergrundwiedergabe: Auf Handys und Tablets läuft der Ton direkt über das Audio-Element, nicht durch Web Audio. Sonst hält
+  // der Browser (vor allem auf dem iPhone) die Web-Audio-Schicht an, sobald die Seite im Hintergrund oder der Bildschirm gesperrt ist –
+  // und die Folge verstummt. Der Knopf „atmet“ dort stattdessen in einem ruhigen, festen Takt. Am Rechner misst er weiter den echten Pegel.
+  const BERUEHR = matchMedia("(pointer:coarse)").matches || navigator.maxTouchPoints > 1;
   function pegelStart() {
-    if (analyser || !window.AudioContext) return;
+    if (BERUEHR || analyser || !window.AudioContext) return;
     try {
       ctx = new AudioContext();
       const quelle = ctx.createMediaElementSource(audio);
@@ -106,13 +110,19 @@
     } catch (e) { analyser = null; }
   }
   function pegel() {
-    if (analyser && !audio.paused) {
-      analyser.getFloatTimeDomainData(daten);
-      let s = 0; for (let i = 0; i < daten.length; i++) s += daten[i] * daten[i];
-      buehne.style.setProperty("--pegel", Math.min(1, Math.sqrt(s / daten.length) * 4).toFixed(3));
+    if (!audio.paused) {
+      let w;
+      if (analyser) {
+        analyser.getFloatTimeDomainData(daten);
+        let s = 0; for (let i = 0; i < daten.length; i++) s += daten[i] * daten[i];
+        w = Math.min(1, Math.sqrt(s / daten.length) * 4);
+      } else { const z = audio.currentTime; w = 0.2 + 0.11 * Math.sin(z * 2.3) + 0.07 * Math.sin(z * 5.9 + 1); }
+      setzePegel(w.toFixed(3));
     }
-    rafId = audio.paused ? 0 : requestAnimationFrame(pegel);
+    rafId = audio.paused || document.hidden ? 0 : requestAnimationFrame(pegel);
   }
+  // Der Pegel steht nur an den zwei Stellen, die ihn brauchen (Knopf und Glut) – nicht an der ganzen Bühne mit ihren 480 Balken.
+  function setzePegel(w) { el.knopf?.style.setProperty("--pegel", w); el.glut?.style.setProperty("--pegel", w); }
   function spielen() {
     pegelStart();
     if (ctx?.state === "suspended") ctx.resume();
@@ -178,11 +188,19 @@
     el.kapKnoepfe.forEach((b) => b.addEventListener("click", () => { springe(aktiv.kapitel[+b.dataset.i].t); spielen(); }));
     buehne.querySelector(".pc-quellen-knopf").addEventListener("click", zeigeQuellen);
   }
-  audio.addEventListener("timeupdate", () => stand());
+  audio.addEventListener("timeupdate", () => { if (!document.hidden) stand(); });   // im Hintergrund nichts zeichnen – spart Akku
   audio.addEventListener("seeked", () => stand());
-  audio.addEventListener("playing", () => { buehne.dataset.zustand = "spielt"; el.knopf?.setAttribute("aria-label", "Pause"); if (!rafId) rafId = requestAnimationFrame(pegel); });
-  audio.addEventListener("pause", () => { buehne.dataset.zustand = "pause"; el.knopf?.setAttribute("aria-label", "Weiter abspielen"); buehne.style.setProperty("--pegel", 0); });
-  audio.addEventListener("ended", () => { buehne.dataset.zustand = "aus"; });
+  audio.addEventListener("playing", () => { buehne.dataset.zustand = "spielt"; el.knopf?.setAttribute("aria-label", "Pause"); if (!rafId && !document.hidden) rafId = requestAnimationFrame(pegel); lage(); });
+  audio.addEventListener("pause", () => { buehne.dataset.zustand = "pause"; el.knopf?.setAttribute("aria-label", "Weiter abspielen"); setzePegel(0); lage(); });
+  audio.addEventListener("ended", () => { buehne.dataset.zustand = "aus"; lage(); });
+  ["loadedmetadata", "ratechange", "seeked"].forEach((n) => audio.addEventListener(n, lage));
+  // Zurück im Vordergrund: Anzeige nachziehen, Pegel wieder anwerfen; am Rechner eine unterbrochene Web-Audio-Schicht wecken.
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) return;
+    stand();
+    if (ctx && ctx.state !== "running" && !audio.paused) ctx.resume().catch(() => {});
+    if (!audio.paused && !rafId) rafId = requestAnimationFrame(pegel);
+  });
   audio.addEventListener("error", () => { if (aktiv) buehne.querySelector(".pc-text").textContent = "Die Folge konnte nicht geladen werden. Bitte später noch einmal versuchen."; });
   if ("mediaSession" in navigator) {
     const ms = navigator.mediaSession;
@@ -190,6 +208,19 @@
     ms.setActionHandler("seekbackward", () => springe(audio.currentTime - 15));
     ms.setActionHandler("seekforward", () => springe(audio.currentTime + 30));
     try { ms.setActionHandler("seekto", (d) => springe(d.seekTime)); } catch (e) {}
+    // Vor und zurück springt kapitelweise – so lässt sich die Folge auch am Sperrbildschirm oder mit Kopfhörertasten steuern.
+    const kapitel = (r) => { if (!aktiv) return; const t = audio.currentTime, ks = aktiv.kapitel; let i = 0; ks.forEach((k, n) => { if (t >= k.t - 0.2) i = n; });
+      const ziel = r > 0 ? ks[i + 1] : (t - ks[i].t > 4 ? ks[i] : ks[Math.max(0, i - 1)]); if (ziel) springe(ziel.t); };
+    try { ms.setActionHandler("previoustrack", () => kapitel(-1)); ms.setActionHandler("nexttrack", () => kapitel(1)); } catch (e) {}
+  }
+  // Stand an das Betriebssystem melden: Fortschrittsbalken und Laufzeit auf dem Sperrbildschirm stimmen dann auch im Hintergrund.
+  function lage() {
+    if (!("mediaSession" in navigator)) return;
+    navigator.mediaSession.playbackState = audio.paused ? "paused" : "playing";
+    const d = audio.duration;
+    if (navigator.mediaSession.setPositionState && Number.isFinite(d) && d > 0) {
+      try { navigator.mediaSession.setPositionState({ duration: d, playbackRate: audio.playbackRate || 1, position: Math.min(d, Math.max(0, audio.currentTime)) }); } catch (e) {}
+    }
   }
   addEventListener("keydown", (e) => {
     if (e.target !== document.body || fenster.open || !aktiv) return;
@@ -243,8 +274,7 @@
     document.getElementById("pc-figuren").innerHTML = alle.map(([k, f], i) => `<article class="pc-figur" style="--nr:${i % 5}">
         <div class="pc-kopfbild">${f.bild ? `<img src="${esc(f.bild)}" alt="" width="192" height="192" loading="lazy" decoding="async">` : `<span aria-hidden="true">${esc(f.name.charAt(0))}</span>`}</div>
         <div class="pc-wer"><h4>${esc(f.name)}</h4><p class="pc-rolle">${esc(f.rolle)}${k === b.gastgeber ? " · Hauptmoderation" : ""}</p></div>
-        <p class="pc-ueber">${esc(f.vorstellung)}</p>
-        ${f.satz ? `<p class="pc-satz">„${esc(f.satz)}“</p>` : ""}</article>`).join("");
+        <p class="pc-ueber">${esc(f.vorstellung)}</p></article>`).join("");
     document.getElementById("pc-runde").hidden = false;
   }).catch(() => {});
 })();

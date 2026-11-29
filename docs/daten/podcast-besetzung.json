@@ -5,10 +5,10 @@
    "name": "Jonas",
    "rolle": "Jugendhilfeplanung",
    "ort": "oben im Boniturm",
-   "kurz": "Hauptmoderator – wägt beide Seiten ab, prüft logisch und fragt, wozu eine Regel am Ende gut sein soll",
+   "kurz": "Hauptmoderator – glaubt erst einmal nichts, prüft jede Aussage und nimmt meist die Gegenseite ein, damit am Ende ein vollständiges Bild steht",
    "themen": [],
-   "vorstellung": "Jonas plant Angebote für Kinder, Jugendliche und Familien – und führt durch jede Folge. Er wägt beide Seiten ab, prüft Schlüsse auf ihre Logik und fragt, wozu eine Regel am Ende gut sein soll. Ruhig im Ton, hartnäckig bei allem, was alle einfach glauben.",
-   "satz": "Ist das wirklich so?"
+   "vorstellung": "Jonas plant Angebote für Kinder, Jugendliche und Familien – und führt durch jede Folge. Er glaubt erst einmal nichts: Jede Aussage dreht er um, auch die, die in der Jugendhilfe als selbstverständlich gelten. Im Gespräch nimmt er gern die Gegenseite ein, damit am Ende ein vollständiges Bild steht.",
+   "bild": "bilder/figuren/jonas.webp?v=a73ca2c2"
   },
   "MIRA": {
    "name": "Mira",
@@ -23,7 +23,7 @@
     "Pflegekinder"
    ],
    "vorstellung": "Mira arbeitet im Allgemeinen Sozialen Dienst: Kinderschutz, Hilfeplanung, Familien in schwierigen Lagen. Sie denkt vom einzelnen Fall her und fragt, wer eine neue Aufgabe im Dienst am Ende erledigt. Direkt und pragmatisch – sie widerspricht ohne Umschweife.",
-   "satz": "In der Praxis sieht das anders aus."
+   "bild": "bilder/figuren/mira.webp?v=4cc4e6c4"
   },
   "LAILA": {
    "name": "Laila",
@@ -42,8 +42,7 @@
     "Jugendhilfeausschuss"
    ],
    "vorstellung": "Laila ist Jugendhilfeplanerin in einer anderen Kommune und hat sehr viel Erfahrung. Sie denkt gern grundsätzlich mit – und landet immer bei der Frage, was das für die Planung konkret bedeutet. Realistisch, nie mutlos und für eine gute Idee zu begeistern.",
-   "satz": "Und was heißt das jetzt für uns?",
-   "bereit": false
+   "bild": "bilder/figuren/laila.webp?v=5e980d50"
   },
   "JENS": {
    "name": "Jens",
@@ -60,7 +59,7 @@
     "psychische Gesundheit Jugendlicher"
    ],
    "vorstellung": "Jens ist Schulsozialarbeiter an einer Realschule plus und die jüngste Stimme der Runde. Er sieht alles aus der Sicht der Jugendlichen und fragt nach, was er noch nicht kennt. Locker, neugierig, zupackend.",
-   "satz": "Und was sag ich dann der Schülerin?"
+   "bild": "bilder/figuren/jens.webp?v=5fe8ccbe"
   },
   "ANJA": {
    "name": "Anja",
@@ -77,7 +76,7 @@
     "Infrastruktur"
    ],
    "vorstellung": "Anja leitet eine städtische Kita – zwischen Dienstplan, Warteliste und Elterngesprächen. Sie denkt organisatorisch und pädagogisch zugleich und macht aus abstrakten Begriffen ein Bild aus dem Alltag. Lebhaft, direkt, zuversichtlich.",
-   "satz": "Ein Platz auf dem Papier ist noch kein Platz."
+   "bild": "bilder/figuren/anja.webp?v=30e5d520"
   },
   "RAINER": {
    "name": "Rainer",
@@ -93,7 +92,7 @@
     "Haushalt"
    ],
    "vorstellung": "Rainer arbeitet seit vielen Jahren in der Wirtschaftlichen Jugendhilfe und weiß, was eine Hilfe kostet und wer sie bezahlt. Er hat manche Reform kommen und gehen sehen und erklärt Kostenregeln geduldig, Schritt für Schritt. Gelassen – ihn bringt wenig aus der Ruhe.",
-   "satz": "Und wer bezahlt das?"
+   "bild": "bilder/figuren/rainer.webp?v=3ac3a63c"
   },
   "ELIF": {
    "name": "Elif",
@@ -111,7 +110,7 @@
     "Lese-Rechtschreib-Schwäche"
    ],
    "vorstellung": "Elif arbeitet in der Eingliederungshilfe und prüft, wie junge Menschen mit seelischer Behinderung teilhaben können. Sie liest Gesetze genau und achtet darauf, dass kein Kind zwischen zwei Systemen verloren geht. Ruhig, sachlich – und sie besteht auf sauberen Unterschieden.",
-   "satz": "Das sind zwei verschiedene Dinge."
+   "bild": "bilder/figuren/elif.webp?v=75ffae4d"
   },
   "MARIANA": {
    "name": "Mariana",
@@ -128,7 +127,7 @@
     "Zusammenarbeit mit Schule und Gesundheit"
    ],
    "vorstellung": "Mariana leitet das Jugendamt und steht zwischen Politik, Verwaltung und Fachdiensten. Sie denkt in Prioritäten und erklärt offen, unter welchen Zwängen entschieden wird. Ehrlich, mit Ironie – und mit Beispielen, die eine Regel bis zum Äußersten zuspitzen.",
-   "satz": "Dann müssen wir sagen, was wir dafür lassen."
+   "bild": "bilder/figuren/mariana.webp?v=1c3f1a02"
   }
  }
 }
