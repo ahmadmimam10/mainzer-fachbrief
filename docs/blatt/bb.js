@@ -1,8 +1,9 @@
 /* Entwürfe B1 „Bento Druck“ und B2 „Bento Spiel“: gleiche Inhalte und Logik, das Aussehen kommt aus bb.css (.b1 / .b2) */
 (async () => {
   const { esc } = E, q = E.q, wurzel = document.getElementById("e"), SPIEL = wurzel.classList.contains("b2");
-  await E.laden();
-  const [gremien, gNotizen] = await Promise.all(["daten/gremien.json", "daten/gremien-notizen.json"].map(u => fetch(u).then(r => r.json()).catch(() => null)));
+  // Scheitert das Laden (wackliges Netz, Sperre), bleibt die Seite nicht leer: kurzer Hinweis und ein Knopf zum Wiederholen.
+  try { await E.laden(); } catch (e) { wurzel.innerHTML = '<p class="bb-ladefehler">Die Ausgabe konnte gerade nicht geladen werden.<button type="button" onclick="location.reload()">Neu laden</button></p>'; return; }
+  const [gremien, gNotizen] = await Promise.all(["daten/gremien.json", "daten/gremien-notizen.json"].map(u => fetch(u, { cache: "no-cache" }).then(r => r.json()).catch(() => null)));
 
   // ---- Bereiche. Neue Bereiche einfach anhängen: Reiter, Farbrollen und Kacheln richten sich nach der Liste. ----
   // daten = Schlüssel in der Ausgabe, reiter = kurzer Name im Reiter, lang = voller Name, motive = Bildmotive (docs/bilder/motive)
@@ -38,8 +39,10 @@
   };
   const WORT = { sonne: "sonnig", bewoelkt: "bewölkt", regen: "Regen", schnee: "Schnee" };
   const wetterGross = (t, i) => `${wetterBild(t.lage)}<p><b>${t.max}°</b><span>${i ? new Date(t.tag + "T12:00").toLocaleDateString("de-DE", { weekday: "long" }) : "heute"} ${WORT[t.lage] || ""}, nachts ${t.min}°${t.regen >= 30 ? ` · Regen ${t.regen} %` : ""}</span></p>`;
+  // Nur Tage ab heute: Fällt die Wetter-Aktualisierung einmal aus, stünde sonst der gestrige Tag unter „Heute“.
+  const wetter7 = () => { const h = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date()); return (window.BONIBLATT_WETTER7 || []).filter(t => t.tag >= h).slice(0, 7); };
   function wetterKachel() {
-    const w = (window.BONIBLATT_WETTER7 || []).slice(0, 7); if (!w.length) return "";
+    const w = wetter7(); if (!w.length) return "";
     const lo = Math.min(...w.map(t => t.min)), hi = Math.max(...w.map(t => t.max)), sp = Math.max(1, hi - lo), h = w[0];
     return `<div class="k wetter" data-ein><span class="etikett">Wetter in Mainz · Tag antippen</span>
       <div class="w-heute">${wetterGross(h, 0)}</div>
@@ -90,6 +93,12 @@
 
   // ---- Wetter und Jahreszeit laufen unten dezent weiter: wenige fallende Teilchen, ein paar bleiben auf den Kacheln liegen ----
   const heute = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date());
+  // Bleibt der Reiter über Nacht offen, stünde morgens noch die alte Ausgabe da: beim Zurückkehren neu laden, wenn ein neuer Tag
+  // begonnen hat oder inzwischen eine neuere Ausgabe erschienen ist – nicht, während etwas vorgelesen oder im Archiv geblättert wird.
+  document.addEventListener("visibilitychange", async () => {
+    if (document.hidden || (audio && !audio.paused) || new URLSearchParams(location.search).has("ausgabe") || document.querySelector("dialog[open]")) return;
+    if (new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date()) !== heute) return location.reload();
+    try { const d = await (await fetch("daten/ausgaben.json", { cache: "no-cache" })).json(); if (d.ausgaben[0].datum > E.daten.ausgaben[0].datum) location.reload(); } catch (e) { /* beim nächsten Mal */ } });
   let lage = (window.FACHBRIEF_WETTER || {})[q.get("tag") || heute] || "sonne";
   (q.get("wetter") || "").split("-").forEach(x => { if (["sonne", "bewoelkt", "regen", "schnee"].includes(x)) lage = x; });
   if (lage === "schnee" && zeit !== "winter") lage = "regen";
@@ -191,7 +200,7 @@
 
   const AUDIO_BASIS = /^(localhost|127\.)/.test(location.hostname) ? "https://boniblatt-mainz.de/" : "";
   let hoerIndex = null, audio = null, hoerCtx = null, tempo = 1;
-  const hoerDaten = fetch(AUDIO_BASIS + "daten/audio.json").then(r => r.json()).then(d => { hoerIndex = d.ausgaben || {}; }).catch(() => { hoerIndex = {}; });
+  const hoerDaten = fetch(AUDIO_BASIS + "daten/audio.json", { cache: "no-cache" }).then(r => r.json()).then(d => { hoerIndex = d.ausgaben || {}; }).catch(() => { hoerIndex = {}; });
   const uhr = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
   function hoerenBinden(b, text) {
     if (audio) { audio.pause(); audio = null; }
@@ -201,7 +210,7 @@
     // Welcher Satz gerade gesprochen wird: am besten aus den Satzzeiten der Aufnahme (audio.json → marken, je Satz Beginn und Ende in
     // Sekunden, geschrieben von werkzeuge/vertonen.mjs). Fehlen sie (ältere Aufnahmen), wird aus der Textlänge geschätzt – mit etwas
     // Gewicht für die Pause am Satzende und für Zahlen, die länger gesprochen werden, als sie geschrieben sind.
-    const saetze = text.split(/(?<=[.!?…])\s+/).filter(Boolean); let summe = 0; const grenzen = saetze.map(s => (summe += s.length + 7 + 3 * (s.match(/[0-9]/g) || []).length)); let gezeigt = -1, marken = null;
+    const saetze = text.replace(/([.!?…])\s+/g, "$1\u0001").split("\u0001").filter(Boolean); /* wie in vertonen.mjs, nur ohne Rückblick-Muster: das verstehen iPhones vor iOS 16.4 nicht */ let summe = 0; const grenzen = saetze.map(s => (summe += s.length + 7 + 3 * (s.match(/[0-9]/g) || []).length)); let gezeigt = -1, marken = null;
     const zeigen = w => esc(w.replace(/Quartiersmanage/g, "Quartiermanage"));
     const stand = () => { if (!audio || !audio.duration) return; const p = audio.currentTime / audio.duration;
       gang.style.strokeDashoffset = 100 - p * 100; spur.firstElementChild.style.width = p * 100 + "%"; spur.setAttribute("aria-valuenow", Math.round(p * 100));
@@ -215,7 +224,8 @@
         for (const w of satz.children) { const a = z / ges; z += w.textContent.length + 1; const kl = anteil >= z / ges ? "war" : anteil >= a ? "jetzt" : ""; if (w.className !== kl) w.className = kl; } } };
     // Pegel: die echten Frequenzen der Aufnahme (Web Audio); klappt das nicht, läuft eine ruhige Ersatzbewegung
     const strahlen = [...k.querySelectorAll(".h-strahlen i")], wellen = [...k.querySelectorAll(".h-wellen i")]; let analyser = null, bins = null, bild = 0, glatt = 0, versucht = false;
-    const messen = () => { try { const AC = window.AudioContext || window.webkitAudioContext; hoerCtx = hoerCtx || new AC(); hoerCtx.resume(); const quelle = hoerCtx.createMediaElementSource(audio);
+    // Auf Geräten mit Fingerbedienung ohne Web Audio: Das iPhone lässt den Ton sonst verstummen (gesperrter Bildschirm, App-Wechsel) – wie im Podcast.
+    const messen = () => { if (matchMedia("(pointer:coarse)").matches || navigator.maxTouchPoints > 1) return; try { const AC = window.AudioContext || window.webkitAudioContext; hoerCtx = hoerCtx || new AC(); hoerCtx.resume(); const quelle = hoerCtx.createMediaElementSource(audio);
         analyser = hoerCtx.createAnalyser(); analyser.fftSize = 128; analyser.smoothingTimeConstant = .9; quelle.connect(analyser); analyser.connect(hoerCtx.destination); bins = new Uint8Array(analyser.frequencyBinCount); } catch (e) { analyser = null; } };
     const pegel = (i, ms) => analyser ? bins[2 + i % 28] / 255 : .35 + .3 * Math.sin(ms / 190 + i * 1.7) + .25 * Math.sin(ms / 83 + i * .6);
     const malen = ms => { let s = 0; wellen.forEach((el, i) => { const v = Math.max(0, pegel(Math.abs(i - 13), ms)); s += v; el.style.setProperty("--w", (.14 + v * .62).toFixed(3)); }); return s / wellen.length; };
@@ -230,10 +240,11 @@
       if (Array.isArray(info.marken) && info.marken.length === saetze.length) marken = info.marken;
       k.querySelector(".h-dauer").textContent = uhr(info.sekunden);
       const starten = () => { if (!audio) { audio = new Audio(); audio.crossOrigin = "anonymous"; audio.src = AUDIO_BASIS + info.datei; audio.defaultPlaybackRate = audio.playbackRate = tempo; k.dataset.zustand = "laedt";
+          if (!versucht) { versucht = true; messen(); } /* noch im Klick: nur dann darf der Browser den Tonweg öffnen */
           audio.addEventListener("timeupdate", stand); audio.addEventListener("playing", () => { audio.playbackRate = tempo; k.dataset.zustand = "spielt"; knopf.setAttribute("aria-label", "Pause"); if (!versucht) { versucht = true; messen(); } if (!bild) bild = requestAnimationFrame(lauf); });
           audio.addEventListener("error", () => { k.dataset.zustand = "aus"; satz.textContent = "Die Hörfassung lädt gerade nicht."; });
           audio.addEventListener("pause", () => { if (k.dataset.zustand !== "aus") k.dataset.zustand = "pause"; knopf.setAttribute("aria-label", "Weiter"); });
-          audio.addEventListener("ended", () => { k.dataset.zustand = "aus"; gang.style.strokeDashoffset = 100; spur.firstElementChild.style.width = "0"; gezeigt = -1; satz.textContent = "Das war’s für heute. Bis morgen."; knopf.setAttribute("aria-label", "Abspielen"); }); }
+          audio.addEventListener("ended", () => { k.dataset.zustand = "aus"; gang.style.strokeDashoffset = 100; spur.firstElementChild.style.width = "0"; gezeigt = -1; satz.textContent = "Das war’s für diese Ausgabe."; knopf.setAttribute("aria-label", "Abspielen"); }); }
         if (audio.paused) audio.play().catch(() => { k.dataset.zustand = "aus"; }); else audio.pause(); };
       knopf.addEventListener("click", starten);
       spur.addEventListener("click", e => { if (!audio) starten(); const r = spur.getBoundingClientRect(), p = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); const setze = () => { audio.currentTime = p * audio.duration; stand(); }; if (audio.duration) setze(); else audio.addEventListener("loadedmetadata", setze, { once: true }); });
@@ -247,15 +258,17 @@
   const geladen = new Map(), motivLaden = name => { const u = "bilder/motive/" + (name.includes(".") ? name : name + ".webp"); if (!geladen.has(u)) { const b = new Image(); b.src = u; geladen.set(u, (b.decode ? b.decode() : Promise.resolve()).catch(() => {})); } return geladen.get(u); };
   const motiveBereit = b => Promise.all(b.motive.slice(0, 2).map(motivLaden));
   (window.requestIdleCallback || (f => setTimeout(f, 2500)))(() => BEREICHE.forEach(motiveBereit));
-  let aktiv = "", laeuft = false;
+  let aktiv = "", laeuft = false, imWechsel = false, wartet = "";
   async function wechsel(id, sofort) {
-    if (id === aktiv || laeuft) return;
+    // Ein Klick mitten im Wechsel geht nicht verloren: Der zuletzt gewünschte Bereich kommt direkt danach.
+    if (laeuft) { if (imWechsel) wartet = id; return; }
+    if (id === aktiv) return;
     const b = bereich(id), nr = BEREICHE.indexOf(b);
     wurzel.querySelectorAll(".bb-reiter button").forEach(x => x.setAttribute("aria-pressed", x.dataset.r === b.id));
     pilleSetzen(true);
     const setzen = () => { history.replaceState(null, "", "#" + b.id); wurzel.dataset.r = b.id; wurzel.dataset.n = nr % 5; };
     if (!aktiv || q.has("still") || sofort) { setzen(); aktiv = b.id; zeichne(b.id); E.zeigen(raster); return; }
-    laeuft = true;
+    laeuft = imWechsel = true;
     raster.querySelectorAll(".k").forEach((el, i) => { el.style.setProperty("--i", i); el.style.setProperty("--dx", zufall(-60, 60) + "vw"); el.style.setProperty("--dy", zufall(30, 90) + "vh"); el.style.setProperty("--dr", zufall(-70, 70) + "deg"); });
     raster.classList.add("raus"); setzen();
     await E.warte(SPIEL ? 760 : 640);
@@ -266,10 +279,11 @@
     await Promise.race([motiveBereit(b), E.warte(700)]);
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
     raster.classList.remove("bereit"); raster.classList.add("rein");
-    await E.warte(1500); raster.classList.remove("rein"); laeuft = false;
+    await E.warte(1500); raster.classList.remove("rein"); laeuft = imWechsel = false;
+    const naechster = wartet; wartet = ""; if (naechster && naechster !== aktiv) wechsel(naechster);
   }
   // ---- Wetter: ein Tag antippen zeigt ihn groß ----
-  raster.addEventListener("click", e => { const x = e.target.closest(".w-tag"); if (!x) return; const w = (window.BONIBLATT_WETTER7 || [])[+x.dataset.i]; if (!w) return;
+  raster.addEventListener("click", e => { const x = e.target.closest(".w-tag"); if (!x) return; const w = wetter7()[+x.dataset.i]; if (!w) return;
     raster.querySelectorAll(".w-tag").forEach(y => y.classList.toggle("heute", y === x)); const g = raster.querySelector(".w-heute"); g.innerHTML = wetterGross(w, +x.dataset.i); g.classList.remove("neu"); void g.offsetWidth; g.classList.add("neu"); });
 
   // ---- Reiter: die farbige Pille wandert zum gewählten Bereich ----
@@ -283,7 +297,7 @@
   // ---- Ausgaben: kleine Karten neben dem Titel wie eine Hand Spielkarten – die gezeigte steht heraus; daneben Archiv und Suche ----
   const ausgabenZeigen = () => { const alle = E.daten.ausgaben, pos = alle.indexOf(E.ausgabe), aelter = pos >= 0 ? alle[pos + 1] : null, neuer = pos > 0 ? alle[pos - 1] : pos < 0 ? alle[0] : null;
     wurzel.querySelector(".bb-ausgaben").innerHTML = `<span class="au-nav"><button type="button" class="au-pfeil" data-d="${aelter ? aelter.datum : ""}" aria-label="Ältere Ausgabe" title="Ältere Ausgabe"${aelter ? "" : " disabled"}>←</button>
-      <span class="au-jetzt"><b>${esc(E.datum({ weekday: "long", day: "numeric", month: "long" }))}</b></span>
+      <span class="au-jetzt"><b>${esc(E.datum({ weekday: "long", day: "numeric", month: "long" }))}</b>${pos === 0 && E.ausgabe.datum < heute && ![0, 6].includes(new Date(heute + "T12:00").getDay()) ? "<small>Ausgabe von heute folgt</small>" : ""}</span>
       <button type="button" class="au-pfeil" data-d="${neuer ? neuer.datum : ""}" aria-label="Neuere Ausgabe" title="Neuere Ausgabe"${neuer ? "" : " disabled"}>→</button></span>
       <button type="button" class="au-archiv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Archiv &amp; Suche</button>
       <a class="au-archiv au-album" href="kalender.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Fundstück-Kalender</a>`; };
@@ -316,7 +330,7 @@
       dlg = wurzel.querySelector(".bb-archiv"); dlg.querySelector(".ar-feld").addEventListener("input", archivSuchen);
       dlg.addEventListener("click", e => { if (e.target === dlg) return dlg.close(); const x = e.target.closest(".ar-tage [data-d]"); if (x) { dlg.close(); ausgabeWechseln(x.dataset.d, ausArchiv(x.dataset.d)); } }); }
     dlg.showModal();
-    if (!archiv) archiv = await fetch("daten/archiv.json").then(r => r.json()).catch(() => ({ felder: [], ausgaben: [], eintraege: [] }));
+    if (!archiv) archiv = await fetch("daten/archiv.json", { cache: "no-cache" }).then(r => r.json()).catch(() => ({ felder: [], ausgaben: [], eintraege: [] }));
     archivSuchen();
   }
   wurzel.querySelector(".bb-ausgaben").addEventListener("click", e => { const x = e.target.closest(".au-pfeil"); if (x) { if (x.dataset.d) ausgabeWechseln(x.dataset.d); return; } if (e.target.closest("button.au-archiv")) archivOeffnen(); });
@@ -364,7 +378,7 @@
       new IntersectionObserver(es => { nah = es[0].isIntersecting; los(); }, { rootMargin: "10% 0px" }).observe(schwelle);
       addEventListener("scroll", los, { passive: true }); addEventListener("resize", los); }
     const zeig = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("da"); zeig.unobserve(e.target); } }), { rootMargin: "0px 0px -3% 0px" }); [...weg.children].forEach(x => zeig.observe(x));
-    new IntersectionObserver((es, io) => { if (!es[0].isIntersecting) return; io.disconnect(); const s = document.createElement("script"); s.src = "blatt/spiel.js?v=21"; document.body.appendChild(s); }, { rootMargin: "400px" }).observe(sp); }
+    new IntersectionObserver((es, io) => { if (!es[0].isIntersecting) return; io.disconnect(); const s = document.createElement("script"); s.src = "blatt/spiel.js?v=22"; document.body.appendChild(s); }, { rootMargin: "400px" }).observe(sp); }
   wurzel.querySelector(".bb-reiter").addEventListener("click", e => { const x = e.target.closest("button"); if (x) wechsel(x.dataset.r); });
   let h = location.hash.slice(1);
   // Wahl im Startbild (Knöpfe unter dem Titel): sofort auf den Bereich einstellen – die Kacheln liegen dann noch unter dem Bildrand

@@ -527,6 +527,8 @@ body{background:#f6f4ef}
 .au-nav{display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:var(--pap)}
 .au-pfeil{width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:inherit;font:600 16px/1 "Bricolage Grotesque",var(--sans);cursor:pointer;transition:background .3s,color .3s}
 .au-pfeil:hover:not(:disabled){background:var(--tinte);color:var(--hell)}.au-pfeil:disabled{opacity:.25;cursor:default}
+.bb-ladefehler{display:grid;justify-items:center;gap:16px;margin:0;padding:22vh 24px;text-align:center;font:500 17px/1.5 "Bricolage Grotesque",var(--sans);color:var(--tinte,#141414)}
+.bb-ladefehler button{padding:11px 22px;border:0;border-radius:999px;background:#141414;color:#f6f4ef;font:600 15px/1 "Bricolage Grotesque",var(--sans);cursor:pointer}
 .au-jetzt{display:grid;justify-items:center;min-width:148px;padding:0 8px;line-height:1.15}
 .au-jetzt small{font:600 12px/1.2 "Bricolage Grotesque",var(--sans);opacity:.55;font-variant-numeric:tabular-nums}
 .au-jetzt b{font:650 14.5px/1.25 "Bricolage Grotesque",var(--sans);animation:au-neu .45s cubic-bezier(.2,.8,.3,1)}

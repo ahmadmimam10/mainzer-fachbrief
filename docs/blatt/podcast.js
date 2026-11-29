@@ -167,14 +167,23 @@
   function binden() {
     el.knopf.addEventListener("click", () => (audio.paused ? spielen() : audio.pause()));
     const anteil = (e) => { const r = el.spur.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); };
-    let zieht = false;
-    el.spur.addEventListener("pointerdown", (e) => { zieht = true; el.spur.setPointerCapture(e.pointerId); springe(anteil(e) * (audio.duration || aktiv.dauer)); });
+    // Maus: springt sofort und zieht mit. Finger: Die Leiste ist so breit wie der Bildschirm – wer beim Blättern darauf landet, soll
+    // nicht versehentlich springen. Darum zählt beim Finger erst das Loslassen (Tippen) oder ein Ziehen zur Seite; senkrechtes
+    // Wischen rollt die Seite (touch-action: pan-y), der Browser meldet dann pointercancel.
+    let zieht = false, finger = null;
+    const fangen = (e) => { try { el.spur.setPointerCapture(e.pointerId); } catch (x) { /* ohne Fang geht es auch */ } };
+    el.spur.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "touch") { finger = { x: e.clientX, zieht: false }; return; }
+      zieht = true; fangen(e); springe(anteil(e) * (audio.duration || aktiv.dauer));
+    });
     el.spur.addEventListener("pointermove", (e) => {
       const a = anteil(e), d = audio.duration || aktiv.dauer;
       el.zeiger.style.left = (a * 100).toFixed(2) + "%"; el.zeiger.textContent = fmt(a * d);
-      if (zieht) springe(a * d);
+      if (finger && !finger.zieht && Math.abs(e.clientX - finger.x) > 10) { finger.zieht = true; fangen(e); }
+      if (zieht || (finger && finger.zieht)) springe(a * d);
     });
-    el.spur.addEventListener("pointerup", () => { zieht = false; });
+    el.spur.addEventListener("pointerup", (e) => { if (finger && !finger.zieht) springe(anteil(e) * (audio.duration || aktiv.dauer)); zieht = false; finger = null; });
+    el.spur.addEventListener("pointercancel", () => { zieht = false; finger = null; });
     el.spur.addEventListener("keydown", (e) => {
       const d = audio.duration || aktiv.dauer, t = audio.currentTime;
       const ziel = { ArrowLeft: t - 5, ArrowRight: t + 5, PageDown: t - 30, PageUp: t + 30, Home: 0, End: d - 1 }[e.key];

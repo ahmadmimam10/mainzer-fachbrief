@@ -9,7 +9,8 @@ const E = (() => {
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   let daten, ausgabe;
   async function laden() {
-    daten = await (await fetch("daten/ausgaben.json")).json();
+    const r = await fetch("daten/ausgaben.json", { cache: "no-cache" }); if (!r.ok) throw new Error("Ausgaben nicht erreichbar (" + r.status + ")");
+    daten = await r.json();
     ausgabe = daten.ausgaben.find(a => a.datum === q.get("ausgabe")) || daten.ausgaben[0];
     return ausgabe;
   }

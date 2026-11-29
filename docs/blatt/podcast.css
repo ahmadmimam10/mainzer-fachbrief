@@ -48,7 +48,7 @@ button{font:inherit;color:inherit}
 .pc-knopf .pause,[data-zustand="spielt"] .pc-knopf .spiel{display:none}
 [data-zustand="spielt"] .pc-knopf .pause{display:block}
 .pc-knopf svg{margin:auto}
-.pc-spur{position:relative;height:76px;cursor:pointer;touch-action:none;outline-offset:6px}
+.pc-spur{position:relative;height:76px;cursor:pointer;touch-action:pan-y;outline-offset:6px}
 .pc-balken{position:absolute;inset:0;display:flex;align-items:center;gap:2px}
 .pc-balken i{flex:1;min-width:1px;border-radius:2px;background:currentColor;height:calc(8% + var(--h) * 92%)}
 .pc-balken.hinten i{opacity:.24}

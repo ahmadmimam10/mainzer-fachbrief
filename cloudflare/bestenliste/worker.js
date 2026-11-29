@@ -66,7 +66,7 @@ const SCHLUESSEL = "bestenliste", BEHALTEN = 50, ZEIGEN = 20, MAX_PUNKTE = 400;
 const NAME = /^[\p{L}\p{N}][\p{L}\p{N} ._-]{1,11}$/u;
 // Teilwort-Sperre nur für Eindeutiges (sonst träfe es Namen wie „Nazim“ oder „Lars Ch.“); der Rest nur als ganzer Name.
 const SPERRE = /(hitler|siegheil|fick|fotze|hure|nutte|wichs|schlampe|penis|porn|nigg|kanak|schwuchtel|spast|missgeburt|fuck|bitch|cunt)|^(nazis?|arsch|sex|heil)$/i;
-const SEITEN = ["start", "werkstatt", "kalender"], AKTION = /^[a-z][a-z0-9:-]{1,39}$/, TAG = /^\d{4}-\d{2}-\d{2}$/;
+const SEITEN = ["start", "werkstatt", "kalender", "podcast"], AKTION = /^[a-z][a-z0-9:-]{1,39}$/, TAG = /^\d{4}-\d{2}-\d{2}$/;
 const FEHL_MAX = 8, FEHL_SPERRE = 900;
 const RESSORTS = ["jugendhilfeplanung", "fruehe-hilfen", "quartiersmanagement"], KENNUNG = /^[A-Za-z0-9_-]{1,40}$/, MELDUNG = /^[0-9a-f]{10}$/;
 

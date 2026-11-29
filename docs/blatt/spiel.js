@@ -208,7 +208,7 @@
   tafel.addEventListener("submit", async e => { e.preventDefault(); const f = e.target, knopf = f.querySelector("button"), meld = tafel.querySelector(".sp-meld"); S.name = f.n.value.trim(); knopf.disabled = true;
     try { const r = await fetch(LISTE_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: S.name, punkte: S.punkte, dauer: S.dauer }) }), d = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(d.fehler || "Das hat gerade nicht geklappt."); listeZeigen(d.liste, d.name); f.remove(); meld.textContent = d.platz ? `Eingetragen – Platz ${d.platz}.` : "Eingetragen."; }
-    catch (x) { meld.textContent = x.message; knopf.disabled = false; } });
+    catch (x) { meld.textContent = x instanceof TypeError ? "Die Bestenliste ist gerade nicht erreichbar." : x.message; knopf.disabled = false; } });
 
   tafel.innerHTML = `<b>Bereit?</b><p>Maus bewegen zum Zielen, klicken zum Werfen. Der Windsack zeigt, wohin es das Papier trägt.</p><button type="button" class="sp-los">Los geht's</button>`;
   anzeige();
