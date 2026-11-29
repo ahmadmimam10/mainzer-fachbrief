@@ -45,6 +45,7 @@ if (meta.id !== undefined) {
 // ---------- Besetzung: Jonas ist immer da, dazu genau ein Gast (folge.json → "gast") ----------
 const besetzung = await readFile(join(WERKSTATT, 'besetzung.json'), 'utf8').then(JSON.parse, () => ({ gastgeber: 'JONAS', figuren: { JONAS: { tempo: 1 }, MIRA: { tempo: 1.02 } } }));
 const FIGUREN = besetzung.figuren || {}, GASTGEBER = besetzung.gastgeber || 'JONAS';
+const NAMEN = Object.values(FIGUREN).map((f) => f.name).filter(Boolean);
 if (meta.id !== undefined) {
   const WAEHLBAR = Object.keys(FIGUREN).filter((k) => k !== GASTGEBER && FIGUREN[k].stimme !== '');   // ohne Stimme noch nicht einsetzbar
   if (!meta.gast || !WAEHLBAR.includes(meta.gast)) fehler.push(`folge.json: „gast“ muss eine Figur mit Stimme aus podcast/besetzung.json sein: ${WAEHLBAR.join(', ')}.`);
@@ -84,13 +85,14 @@ if (skript) {
   const letzte = zeilen.map((z) => z.trim()).filter(Boolean).pop() || '';
   if (!/^#>\s*musik\s+outro\b/.test(letzte)) fehler.push('Der Abspann fehlt: „#> musik outro“ muss die letzte Zeile sein.');
   if (zeilen.some((z) => /^#>\s*musik\s+(uebergang|intro)\b/.test(z.trim()))) fehler.push('Keine Übergangs- oder Intro-Musik (Wunsch des Nutzers): nur „thema“ am Anfang und „outro“ am Ende.');
-  let quellen = 0;
+  let quellen = 0, praxis = 0;
   const sprecher = new Set();
   zeilen.forEach((roh, i) => {
     const z = roh.trim(), wo = `skript.txt, Zeile ${i + 1}`;
     if (z.startsWith('#@')) {
       quellen++;
       const teile = z.slice(2).split('|').map((s) => s.trim());
+      if (/^Aus der Praxis:/i.test(teile[0] || '')) praxis++;
       if (teile.length < 3 || !teile[0] || !teile[1] || !/^https:\/\/\S+$/.test(teile[2])) fehler.push(`${wo}: Quelle braucht „#@ Aussage | Fundstelle | https://…“.`);
       return;
     }
@@ -102,9 +104,18 @@ if (skript) {
     if (/[§%€]/.test(gesprochen)) fehler.push(`${wo}: Zeichen § % € ausschreiben („Paragraf“, „Prozent“, „Euro“).`);
     if (/\b(Abs|Nr|bzw|ca|ggf|usw|vgl|inkl|evtl)\.|\b[zZ]\.\s?[bB]\.|\bd\.\s?h\./.test(gesprochen)) fehler.push(`${wo}: Abkürzung ausschreiben (Absatz, Nummer, beziehungsweise, zum Beispiel …).`);
     for (const k of gesprochen.match(/\b[A-ZÄÖÜ]{2,}[a-zäöü]?\b/g) || []) if (!KUERZEL_OK.has(k)) fehler.push(`${wo}: Kürzel „${k}“ ausschreiben – ElevenLabs spricht es sonst falsch.`);
+    // Keine Anrede mit Namen („Jonas, …“, „…, Mira?“): Namen fallen nur bei der Selbstvorstellung („Ich bin Jonas“).
+    for (const n of NAMEN) {
+      const anrede = new RegExp(String.raw`(^|[.!?…:]\s+)${n}\s*[,.!?…]|,\s*${n}\s*[.!?…,]|\b(Hey|Ach|Also|Na|Komm|Moment|Stopp|Danke),?\s+${n}\b`);
+      if (anrede.test(gesprochen.replace(/\s+/g, ' ').trim())) fehler.push(`${wo}: keine Anrede mit Namen („${n}, …“) – die Frage oder den Einwand ohne Namen formulieren (LEITFADEN Abschnitt 4).`);
+    }
     if (/\[[^\]]*[äöüÄÖÜß][^\]]*\]/.test(m[3])) fehler.push(`${wo}: Regieanweisungen in [ ] auf Englisch schreiben (z. B. [laughs], [thoughtful]).`);
   });
   if (quellen < QUELLEN_MIN) fehler.push(`Nur ${quellen} Quellenangaben – jede Faktenaussage braucht eine „#@“-Zeile (mindestens ${QUELLEN_MIN}).`);
+  // Kein Fehler, nur eine Erinnerung: Beispiele aus dem Arbeitsalltag sollen möglichst eine Fundstelle haben.
+  hinweise.push(praxis
+    ? `${praxis} Fundstelle${praxis === 1 ? '' : 'n'} zu Beispielen aus dem Arbeitsalltag („#@ Aus der Praxis: …“).`
+    : 'Kein Beispiel aus dem Arbeitsalltag hat eine Fundstelle („#@ Aus der Praxis: … | … | https://…“) – möglichst nachtragen (LEITFADEN Abschnitt 6).');
   if (meta.gast && !(sprecher.has(GASTGEBER) && sprecher.has(meta.gast))) fehler.push(`Im Skript müssen ${GASTGEBER} und der Gast ${meta.gast} sprechen.`);
 
   const probe = spawnSync(process.execPath, [join(WERKSTATT, 'werkzeuge', 'erzeugen.mjs'), FOLGE, '--probe'], { encoding: 'utf8' });

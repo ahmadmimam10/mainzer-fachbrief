@@ -1,8 +1,9 @@
 # ZWISCHEN DEN ZEILEN – der Podcast vom Boniblatt
 # Folge 1: Das Kleingedruckte der Strukturreform (Erstes Kinder- und Jugendhilfestrukturreformgesetz)
-# Stand der Fakten: 24. November 2026 · Fassung 9 vom 27. November 2026 (Begrüßung ohne Witz) · Fassung 6 (Vergleich mit dem Jobcenter gestrichen) · Fassung 5 (Rückmeldung zu Fassung 4: Jonas begrüßt als
-# Hauptmoderator aus dem Boniturm, kein „Stadthaus“; beim Vorrang einmal in die Tiefe – wie stellt
-# man fest, dass es keinen Kitaplatz gibt? Dafür ist das Fundstück zum Jugendschutzgesetz gestrichen.)
+# Stand der Fakten: 24. November 2026 · Fassung 10 vom 29. November 2026: neu geschrieben nach den Figuren-Regeln vom 29.11.
+# (Jonas prüft jede Behauptung und nimmt die Gegenseite ein, legt sich selten fest; Mira nicht nur kritisch; keine festen Sätze).
+# Keine Anrede mit Namen (Rückmeldung vom 29.11.). Fakten und Quellen wie in Fassung 9; für die Länge gestrichen: Inkrafttreten, Kinderschutzbund und vier Fundstücke
+# (unbegleitete Minderjährige, Pflegekinder, Kinderschutz, Frühe Hilfen) sowie einzelne Nebensätze.
 # Format: siehe podcast/LEITFADEN.md
 
 #> musik thema
@@ -12,67 +13,70 @@ MIRA: [serious] Ab 2028 soll vor einer Hilfe zur Erziehung geprüft werden, ob e
 #@ Vorrang von Infrastruktur- und Regelangeboten, wenn sie gleichermaßen oder besser geeignet sind | BT-Drs. 21/8274, Art. 2 Nr. 7 (§ 27 Abs. 5 SGB VIII-E) | https://dserver.bundestag.de/btd/21/082/2108274.pdf
 JONAS: [calm] Und die Grundlage für diese Prüfung ist der Bestand, den die Jugendhilfeplanung feststellt. Ein Planungsinstrument wird damit zur Grundlage für Entscheidungen im Einzelfall.
 #@ Grundlage der Prüfung: von der Jugendhilfeplanung festgestellter Bestand (§ 80 Abs. 1 Nr. 1) | BT-Drs. 21/8274, Art. 2 Nr. 9 (§ 36 Abs. 2 SGB VIII-E) | https://dserver.bundestag.de/btd/21/082/2108274.pdf
-MIRA: [engaged] Ist das ein fachlicher Fortschritt – oder ein Sparprogramm mit fachlicher Begründung? Darum geht es heute.
+MIRA: [engaged] Für mich klingt das nach einem Sparprogramm mit fachlicher Begründung.
+JONAS: [thoughtful] Kann sein. Kann aber auch genau andersherum sein. Schauen wir, was da wirklich steht.
 
 ## 2 · Begrüßung
 
 JONAS: [warmly] Guten Morgen und herzlich willkommen bei „Zwischen den Zeilen“, dem Podcast vom Boniblatt. Ich bin Jonas, Jugendhilfeplanung, oben im Boniturm.
 MIRA: [warmly] Und ich bin Mira, Allgemeiner Sozialer Dienst.
-JONAS: [calm] Heute geht es um die Strukturreform der Kinder- und Jugendhilfe. Die Grundzüge kennt ihr aus dem Boniblatt. Wir schauen aufs Kleingedruckte: was genau im Entwurf steht, wie die verschiedenen Seiten es bewerten und was das für die Arbeit in den Jugendämtern heißt.
+JONAS: [calm] Heute geht es um die Strukturreform der Kinder- und Jugendhilfe. Wir schauen aufs Kleingedruckte: was genau im Entwurf steht, wie die verschiedenen Seiten es bewerten und was das für die Arbeit in den Jugendämtern heißt.
 MIRA: Stand: vierundzwanzigster November. Und wo wir etwas nicht genau wissen, sagen wir das.
 
 ## 3 · Was gerade passiert
 
 MIRA: [engaged] Zuerst das Aktuelle. Eigentlich sollte der Bundestag das Gesetz am dreizehnten November verabschieden. Kurz vorher wurde es von der Tagesordnung genommen.
-JONAS: [matter-of-fact] Die Koalitionsfraktionen von Union und SPD verhandeln nach. Einen neuen Termin gibt es noch nicht. Die Verbände haben ihre Erwartungen klar formuliert. Der Paritätische und mehrere Fachverbände der Erziehungshilfe wollen den Vorrang der Infrastruktur streichen. Und die Wohlfahrtsverbände wollen keine Bildungsassistenz in der Kita.
-#@ 2./3. Lesung am 13.11.2026 abgesetzt, Koalition verhandelt nach; Appelle zu § 27 Abs. 5 und zur Kita | Der Paritätische, Meldung vom 11.11.2026 | https://www.der-paritaetische.de/alle-meldungen/strukturreform-der-kinder-und-jugendhilfe-zeitplan-fuer-das-1-kjhsrg-verschoben-gespraeche-ueber-nachbesserungen-laufen/
+JONAS: [matter-of-fact] Die Koalitionsfraktionen von Union und SPD verhandeln nach. Einen neuen Termin gibt es noch nicht.
+#@ 2./3. Lesung am 13.11.2026 abgesetzt, Koalition verhandelt nach | Der Paritätische, Meldung vom 11.11.2026 | https://www.der-paritaetische.de/alle-meldungen/strukturreform-der-kinder-und-jugendhilfe-zeitplan-fuer-das-1-kjhsrg-verschoben-gespraeche-ueber-nachbesserungen-laufen/
 MIRA: Und selbst wenn sich der Bundestag einigt, muss danach noch der Bundesrat zustimmen.
 #@ Zustimmungsgesetz („mit Zustimmung des Bundesrates“) | BT-Drs. 21/8274, Gesetzestext, Eingangsformel | https://dserver.bundestag.de/btd/21/082/2108274.pdf
 JONAS: [calm] Und die Länder haben im September siebenundzwanzig Punkte zum Entwurf aufgeschrieben. Die Kernbotschaft: Die Kostenschätzung sei nicht belastbar, und der Bund solle sich an den Kosten beteiligen.
 #@ Bundesrat: 27 Punkte, Kostenschätzung nicht belastbar, Kostenbeteiligung des Bundes | BT-Drs. 21/8274, Anlage 3 (Stellungnahme des Bundesrates, v. a. Ziff. 24–27) | https://dserver.bundestag.de/btd/21/082/2108274.pdf
-MIRA: [pragmatic] Und was gilt wann?
-JONAS: Wenn es so kommt wie im Entwurf, gilt ein kleiner Teil schon am Tag nach der Verkündung: unbegleitete Minderjährige, Kinderschutz, ein neuer Name für die Heimerziehung und das Jugendschutzgesetz. Der große Rest kommt am ersten Januar 2028.
-#@ Inkrafttreten: am Tag nach der Verkündung, Artikel 2 am 01.01.2028 | BT-Drs. 21/8274, Art. 9 | https://dserver.bundestag.de/btd/21/082/2108274.pdf
 
 ## 4 · Der Vorrang
 
-MIRA: [engaged] Dann zum Kern, dem Vorrang der Infrastruktur. Jonas, was steht da genau?
+MIRA: [engaged] Dann zum Kern, dem Vorrang der Infrastruktur. Was steht da genau?
 JONAS: [calm] In Paragraf 27 steht künftig: Ein Infrastruktur- oder Regelangebot geht vor, wenn es den Bedarf im Einzelfall genauso gut oder besser deckt als eine Hilfe zur Erziehung. Gemeint sind vor allem Kita, Familienbildung, Beratung und Jugendsozialarbeit. Im Gesetz heißt das „infrastrukturelle Angebote oder Regelangebote“.
 MIRA: [dryly] Klingt nach Autobahnbau. Gemeint ist die Kita um die Ecke.
 #@ Vorrang von Infrastruktur- und Regelangeboten (§§ 13, 16–18, 22–24), bei Jugendlichen § 13 | BT-Drs. 21/8274, Art. 2 Nr. 7 (§ 27 Abs. 5 SGB VIII-E) | https://dserver.bundestag.de/btd/21/082/2108274.pdf
 JONAS: [matter-of-fact] Entscheiden sollen mehrere Fachkräfte gemeinsam, mit einem konkreten Eignungsvergleich. Und die Grundlage dafür ist der Bestand an Einrichtungen und Diensten, den die Jugendhilfeplanung festgestellt hat. Juristisch interessant: Deckt das Angebot den Bedarf vollständig, gilt der Anspruch auf Hilfe zur Erziehung damit als erfüllt. Deckt es ihn nur zum Teil, muss es mit einer Hilfe zur Erziehung kombiniert werden.
 #@ Entscheidung im Zusammenwirken mehrerer Fachkräfte; Grundlage: Bestand aus der Jugendhilfeplanung (§ 80 Abs. 1 Nr. 1) | BT-Drs. 21/8274, Art. 2 Nr. 9 (§ 36 Abs. 2 SGB VIII-E) | https://dserver.bundestag.de/btd/21/082/2108274.pdf
 #@ Vollständige Deckung erfüllt den Anspruch; bei teilweiser Deckung Kombination mit Hilfe zur Erziehung | BT-Drs. 21/8274, Begründung zu § 27 Abs. 5 (S. 40) | https://dserver.bundestag.de/btd/21/082/2108274.pdf
-MIRA: Und was heißt das für die Planung?
-JONAS: [thoughtful] Dass der Bestand mehr leisten muss als bisher. Er muss zeigen, für wen ein Angebot gedacht ist, wie viele Plätze es wirklich gibt und wie schnell eine Familie hineinkommt. Bedarfsermittlung klingt nach Hightech. In der Praxis sind das oft ein paar Excel-Dateien und eine Mail von 2019, die keiner löschen darf. [pause] Ab 2028 hängen daran Einzelfallentscheidungen.
-MIRA: [pragmatic] Und im Sozialen Dienst muss der Eignungsvergleich dokumentiert werden. Also ein neues Feld im Formular: „Vorrang geprüft: ja, nein.“
+MIRA: [pragmatic] Im Sozialen Dienst heißt das: Der Eignungsvergleich muss dokumentiert werden. Also ein neues Feld im Formular: „Vorrang geprüft: ja, nein.“ [frustrated] Ganz ehrlich? Dann steht da eben bei jedem Fall „nicht geeignet“, und wir machen weiter wie bisher.
+JONAS: [calm] Das wäre dann aber keine Prüfung, sondern ein Kreuz.
+MIRA: [pause] Ja. Ich weiß. [serious] So fühlt es sich nur an, wenn eine Vorgabe kommt und niemand sagt, mit welcher Zeit man sie erfüllen soll.
+JONAS: [thoughtful] Das nehme ich ernst. Für die Planung gilt etwas Ähnliches: Der Bestand muss mehr leisten als bisher. Er muss zeigen, für wen ein Angebot gedacht ist, wie viele Plätze es wirklich gibt und wie schnell eine Familie hineinkommt. Bedarfsermittlung klingt nach Hightech. In der Praxis sind das oft ein paar Excel-Dateien und eine Mail von 2019, die keiner löschen darf. [pause] Ab 2028 hängen daran Einzelfallentscheidungen.
 JONAS: [calm] Das Ministerium betont, der individuelle Rechtsanspruch bleibe uneingeschränkt bestehen.
 MIRA: [dryly] Uneingeschränkt. Mit Vorrangprüfung.
 #@ „Der individuelle Rechtsanspruch auf bedarfsgerechte Hilfen bleibt … uneingeschränkt bestehen“ | Bundesfamilienministerium, Pressemitteilung vom 12.08.2026 | https://www.bmbfsfj.bund.de/bmbfsfj/aktuelles/pressemitteilungen/bundesregierung-staerkt-und-modernisiert-die-kinder-und-jugendhilfe-292670
-JONAS: [thoughtful] Eine klare Grenze zieht die Begründung allerdings selbst. Auf den Schutzauftrag bei Kindeswohlgefährdung hat der Vorrang keinen Einfluss. Die Pflicht, zur Abwendung einer Gefährdung geeignete und notwendige Hilfen anzubieten, bleibt uneingeschränkt. Und wenn ein Familiengericht Eltern zur Annahme einer Hilfe verpflichtet, gilt der Vorrang nicht.
+JONAS: [thoughtful] Ist das wirklich ein Widerspruch? Eine klare Grenze zieht die Begründung nämlich selbst. Auf den Schutzauftrag bei Kindeswohlgefährdung hat der Vorrang keinen Einfluss. Die Pflicht, zur Abwendung einer Gefährdung geeignete und notwendige Hilfen anzubieten, bleibt uneingeschränkt. Und wenn ein Familiengericht Eltern zur Annahme einer Hilfe verpflichtet, gilt der Vorrang nicht.
 #@ Vorrang ohne Einfluss auf den Schutzauftrag nach § 8a; bei Verpflichtung nach §§ 1666, 1666a BGB kein Vorrang | BT-Drs. 21/8274, Begründung zu § 27 Abs. 5 (S. 39–41) | https://dserver.bundestag.de/btd/21/082/2108274.pdf
-MIRA: [serious] Das sollte man im Fachteam wissen. Im Kinderschutz zählt die Hilfe, die nötig ist.
-MIRA: [engaged] Wie bewerten die anderen den Vorrang? Die Meinungen gehen ja ziemlich auseinander.
-JONAS: [calm] Sehr. Die kommunalen Spitzenverbände begrüßen das Ziel. Die Hilfen zur Erziehung hätten ein Ausmaß angenommen, das die Angebote überlaste und enorme Kostenzuwächse auslöse. Gleichzeitig sagen sie: Es muss geklärt werden, wer die Eignung prüft und zu welchem Zeitpunkt. Und dafür brauche es ein laufendes Monitoring der Angebote, also Auslastung, Personal und Ausrichtung. Das sei eine erhebliche organisatorische Herausforderung.
+MIRA: [serious] Das sollte man im Fachteam wissen. Im Kinderschutz zählt die Hilfe, die nötig ist. [pause] Unterhalb der Gefährdung bleibt meine Frage aber stehen.
+MIRA: [engaged] Wie bewerten die anderen den Vorrang?
+JONAS: [calm] Unterschiedlich. Die kommunalen Spitzenverbände begrüßen das Ziel. Die Hilfen zur Erziehung hätten ein Ausmaß angenommen, das die Angebote überlaste und enorme Kostenzuwächse auslöse. Gleichzeitig sagen sie: Es muss geklärt werden, wer die Eignung prüft und zu welchem Zeitpunkt. Und dafür brauche es ein laufendes Monitoring der Angebote, also Auslastung, Personal und Ausrichtung.
 +MIRA: [quietly] Mhm.
 #@ Kommunale Spitzenverbände: Ziel begrüßt (Entlastung, Kostenzuwächse); Eignungsprüfung braucht kontinuierliches Monitoring | Ausschussdrucksache 21(13)57f, Abschnitte 1.1 und 1.2 | https://www.bundestag.de/resource/blob/1223806/21-13-57f.pdf
 MIRA: Und die Fachverbände?
 JONAS: [matter-of-fact] Die Arbeitsgemeinschaft für Kinder- und Jugendhilfe unterstützt den Grundgedanken, früher und niedrigschwelliger zu helfen. Den Vorrang lehnt sie aber ab. Er erhöhe das Risiko, dass eine Hilfe zugewiesen wird, die für den Einzelfall zu wenig ist und den Bedarf nicht beendet, sondern seine Deckung nur verzögert.
 #@ AGJ: Grundansatz findet Zustimmung, Vorranggebot abgelehnt (Risiko unterkomplexer Hilfe, verzögerte Bedarfsdeckung) | AGJ, Ausschussdrucksache 21(13)57c | https://www.bundestag.de/resource/blob/1223474/21-13-57c.pdf
 MIRA: [concerned] Genau das ist die Sorge vieler Fachkräfte im Sozialen Dienst: dass Familien, bei denen die Kita allein nicht reicht, später wiederkommen. Und dann mit größeren Problemen.
-JONAS: [calm] Die Internationale Gesellschaft für erzieherische Hilfen sieht es ähnlich. Sie warnt, dass sich die Entscheidungslogik verschiebt: weg vom Bedarf, hin zu der Frage, welches vorhandene Angebot eine Hilfe ersetzen kann. Und sie schreibt einen Satz, den ich wichtig finde: Eine gesetzliche Vorrangstellung schafft noch keine bedarfsgerechte Infrastruktur.
+JONAS: [thoughtful] Die Sorge verstehe ich. Nur: Woher wissen wir das? Dass diese Familien später mit größeren Problemen wiederkommen, ist erst einmal eine Annahme.
+MIRA: [engaged] Das ist keine Annahme, das sehen wir im Dienst.
+JONAS: [calm] Das glaube ich dir. Eine Beobachtung ist aber noch keine Zahl. Und die Gegenseite steht nicht besser da, dazu komme ich gleich. Vorher noch eine Stimme: Die Internationale Gesellschaft für erzieherische Hilfen warnt, dass sich die Entscheidungslogik verschiebt: weg vom Bedarf, hin zu der Frage, welches vorhandene Angebot eine Hilfe ersetzen kann. Und sie schreibt einen Satz, den ich wichtig finde: Eine gesetzliche Vorrangstellung schafft noch keine bedarfsgerechte Infrastruktur.
 #@ IGfH: Gefahr verschobener Entscheidungslogik; „Eine gesetzliche Vorrangstellung schafft zudem noch keine bedarfsgerechte Infrastruktur.“ | IGfH, Zwischenruf zum Regierungsentwurf vom 01.09.2026 | https://igfh.de/sites/default/files/2026-09/IGfH_Zwischenruf_KJHSRG-Regierungsentwurf_01092026_0.pdf
-MIRA: Und der Kinderschutzbund sieht vor allem neuen Aufwand für ohnehin überlastete Jugendämter. Einen Mehrwert erkennt er nicht.
-#@ Kinderschutzbund: neuer bürokratischer Aufwand durch mehrere Fachkräfte, Mehrwert nicht erkennbar | Kinderschutzbund, Stellungnahme zum Regierungsentwurf (September 2026) | https://kinderschutzbund.de/wp-content/uploads/2026/09/Stellungnahme-Regierungsentwurf-1.-KJHSRG.pdf
-MIRA: [pause] Und gespart werden soll ja auch. Eins Komma drei Milliarden im Jahr, ab 2036.
-JONAS: [calm] Und an der Stelle ist die Begründung erstaunlich offen. Kommunen berichten von dreißig bis über fünfzig Prozent weniger Kosten bei den Hilfen zur Erziehung, aber belastbare Studien dazu gibt es nicht. Durchgerechnet werden deshalb nur Beispiele. Das erste: Kita statt Familienhilfe bei den Ein- bis Zweijährigen. Da gab es 2023 rund dreißigtausend ambulante Hilfen zur Erziehung, und die Begründung nimmt an, dass in einem Drittel davon künftig die Kita vorgeht. Macht hundert Millionen.
+MIRA: [pause] Und gespart werden soll ja auch. Eins Komma drei Milliarden im Jahr, ab 2036. Da ist es doch, das Sparprogramm.
+JONAS: [calm] Die Zahl würde ich erst auseinandernehmen, bevor ich sie glaube. An der Stelle ist die Begründung erstaunlich offen. Kommunen berichten von dreißig bis über fünfzig Prozent weniger Kosten bei den Hilfen zur Erziehung, aber belastbare Studien dazu gibt es nicht. Durchgerechnet werden deshalb nur Beispiele. Das erste: Kita statt Familienhilfe bei den Ein- bis Zweijährigen. Da gab es 2023 rund dreißigtausend ambulante Hilfen zur Erziehung, und die Begründung nimmt an, dass in einem Drittel davon künftig die Kita vorgeht. Macht hundert Millionen.
 #@ Einsparungen ab 2036: 1.340,65 Mio. € jährlich | BT-Drs. 21/8274, Vorblatt F | https://dserver.bundestag.de/btd/21/082/2108274.pdf
 #@ 30–50 % aus Kommunen, keine belastbaren Studien; Kita statt Familienhilfe: 30.000 Hilfen, ein Drittel, 100 Mio. € | BT-Drs. 21/8274, Begründung, weitere Kosten (S. 31 f.) | https://dserver.bundestag.de/btd/21/082/2108274.pdf
-MIRA: [serious] Und da wird es für den Sozialen Dienst konkret. Zum Sozialen Dienst kommen manchmal Mütter, die allein erziehen, das Kind ist anderthalb, und der Alltag ist gerade so zu schaffen. Was ist, wenn der Krippenplatz fehlt?
+MIRA: Hundert Millionen. Von eins Komma drei Milliarden?
+JONAS: [matter-of-fact] Ja. Der größte Teil der Summe kommt gar nicht aus diesem Beispiel, sondern aus der Bildungsassistenz, darüber reden wir gleich. So lese ich die Zahlen: Wer sagt, Kita statt Familienhilfe sei das große Sparprogramm, hat die Begründung nur zu einem kleinen Teil auf seiner Seite. Und wer sagt, frühe Hilfe spare sicher Geld, hat sie auch nicht. Belastbare Studien gibt es nicht, das steht da selbst.
+#@ Eigene Lesart: Vom bezifferten Betrag entfällt der größte Teil auf die Bildungsassistenz (rund 1 Mrd. €), auf das Beispiel Kita statt Familienhilfe 100 Mio. € | BT-Drs. 21/8274, Begründung, weitere Kosten (S. 31–33) | https://dserver.bundestag.de/btd/21/082/2108274.pdf
+MIRA: [serious] Also weiß es keiner.
+JONAS: Im Moment nicht.
+MIRA: [serious] Dann wird es für den Sozialen Dienst konkret. Zum Sozialen Dienst kommen manchmal Mütter, die allein erziehen, das Kind ist anderthalb, und der Alltag ist gerade so zu schaffen. Was ist, wenn der Krippenplatz fehlt?
 +JONAS: [quietly] Mhm.
-JONAS: [thoughtful] Dann gibt es auch keinen Vorrang. Das steht ausdrücklich in der Begründung: In die Prüfung dürfen nur Angebote einbezogen werden, die im Einzelfall tatsächlich verfügbar sind. Die kommunalen Spitzenverbände weisen außerdem darauf hin, dass Jugendsozialarbeit freiwillig ist und dass niemand verpflichtet ist, ein konkretes Angebot jederzeit vorzuhalten. Ist eine Stelle unbesetzt, gibt es das Angebot schlicht nicht.
+JONAS: [thoughtful] Dann gibt es auch keinen Vorrang. Das steht ausdrücklich in der Begründung: In die Prüfung dürfen nur Angebote einbezogen werden, die im Einzelfall tatsächlich verfügbar sind.
 #@ Nur tatsächlich für den Einzelfall verfügbare Angebote werden einbezogen | BT-Drs. 21/8274, Begründung zu § 27 Abs. 5 (S. 40) | https://dserver.bundestag.de/btd/21/082/2108274.pdf
-#@ Jugendsozialarbeit freiwillig, keine verbindliche Vorhaltepflicht, etwa bei unbesetzten Stellen | Ausschussdrucksache 21(13)57f, Abschnitt 1.2 | https://www.bundestag.de/resource/blob/1223806/21-13-57f.pdf
 MIRA: [engaged] Da möchte ich genauer hinschauen. „Tatsächlich verfügbar“: Wie stellt man das fest, schwarz auf weiß? Fordert der Soziale Dienst die Mutter auf, sich erst bei drei Kitas anzumelden? Muss sie eine Bestätigung bringen, dass sie auf der Warteliste steht? Oder besorgt das Jugendamt den Platz selbst?
 JONAS: [thoughtful] Dazu steht im Entwurf nichts. Die Begründung hat dafür genau diesen einen Satz. Wer die Verfügbarkeit prüft, wie schnell das gehen muss und was als Nachweis gilt, bleibt offen. So lese ich das jedenfalls.
 #@ Eigene Lesart: Entwurf und Begründung regeln nicht, wie die Verfügbarkeit festgestellt wird, wer sie belegt und in welcher Frist | BT-Drs. 21/8274, Art. 2 Nr. 7 und 9 sowie Begründung zu § 27 Abs. 5 (S. 40) | https://dserver.bundestag.de/btd/21/082/2108274.pdf
@@ -86,10 +90,14 @@ MIRA: [engaged] Und ab wann gilt ein Platz als verfügbar? Wenn er in drei Monat
 JONAS: [thoughtful] Meine Lesart: Verfügbar kann nur heißen, dass die Familie den Platz rechtzeitig und wirklich nutzen kann. Sonst wird aus dem Vorrang eine Warteschleife. Praktisch braucht es dafür einen festen Weg zwischen Sozialem Dienst und Platzvergabe, mit einer Antwort in wenigen Tagen. Und die Planung muss freie Plätze fast tagesaktuell kennen, nicht nur einmal im Jahr.
 #@ Eigene Lesart: „verfügbar“ setzt voraus, dass der Platz rechtzeitig und tatsächlich nutzbar ist; fester Weg zwischen Sozialem Dienst und Platzvergabe als eigener Vorschlag | BT-Drs. 21/8274, Begründung zu § 27 Abs. 5 (S. 40) | https://dserver.bundestag.de/btd/21/082/2108274.pdf
 MIRA: [pragmatic] Und vergibt das Jugendamt den Platz bevorzugt über den Sozialen Dienst, rutscht eine andere Familie auf der Warteliste nach hinten. Auch das gehört zur Wahrheit. [pause] Und selbst mit Platz: Die Kita sieht das Kind. Die Familienhilfe sieht die Küche.
-JONAS: [thoughtful] Ja. Und trotzdem will ich den Gedanken ein Stück verteidigen. Für manche Familien ist die Kita mit Elternberatung wirklich die bessere Hilfe: weniger Eingriff, mehr Normalität. Und die Kommunen haben recht, dass die Kosten so nicht weiter steigen können.
-MIRA: Aber?
-JONAS: [calm] Aber „genauso gut geeignet“ kann man auch mit dem Taschenrechner lesen. Und die Kämmerei liest bei „Vorrang der Infrastruktur“ vermutlich vor allem ein Wort: Vorrang.
-MIRA: [serious] Am Ende hängt es daran, wie ehrlich der Eignungsvergleich gemacht wird. Und ob es die Infrastruktur, auf die man verweist, wirklich gibt.
+JONAS: [thoughtful] Ja. Und jetzt nehme ich trotzdem die andere Seite. Für manche Familien ist die Kita mit Elternberatung wirklich die bessere Hilfe: weniger Eingriff, mehr Normalität.
+MIRA: [pause] Das stimmt. Zum Sozialen Dienst kommen auch Familien, denen eine Fachkraft zweimal die Woche in der Wohnung zu viel ist. Die sagen das auch so.
+JONAS: [calm] Für die wäre der Vorrang sogar ein Gewinn. [pause] Andererseits: „Genauso gut geeignet“ kann man auch mit dem Taschenrechner lesen. Und die Kämmerei liest bei „Vorrang der Infrastruktur“ vermutlich vor allem ein Wort: Vorrang.
+MIRA: [dryly] Und jetzt: Bist du dafür oder dagegen?
+JONAS: [thoughtful] Das kommt darauf an, wie man …
+MIRA: Einmal ja oder nein.
+JONAS: [pause] Kann ich nicht. Noch nicht. Der Gedanke ist richtig, und die Umsetzung kann ihn kaputtmachen. Beides stimmt.
+MIRA: [lightly amused] Das hab ich befürchtet. [serious] Aber gut. Am Ende hängt es daran, wie ehrlich der Eignungsvergleich gemacht wird. Und ob es die Infrastruktur, auf die man verweist, wirklich gibt.
 MIRA: [pause] Und bei den Jugendlichen?
 JONAS: [matter-of-fact] Da geht die Jugendsozialarbeit vor, auch vor der Hilfe für junge Volljährige. Das begleitete Wohnen soll es künftig auch ohne andere Maßnahmen geben. Die Begründung rechnet so: Für jeden vierten jungen Menschen ab sechzehn in der Heimerziehung passt das begleitete Wohnen genauso gut oder besser, und es ist dreißig Prozent günstiger. Ab 2033 sollen das zweihundertfünfzig Millionen im Jahr sein.
 #@ § 13 Abs. 3 auch unabhängig von anderen Maßnahmen; jede/r Vierte, rund 30 % günstiger, 250 Mio. € ab 2033 | BT-Drs. 21/8274, Art. 2 Nr. 6 (§ 13 Abs. 3) und Begründung (S. 32 f.) | https://dserver.bundestag.de/btd/21/082/2108274.pdf
@@ -99,7 +107,9 @@ JONAS: [calm] Dazu kommt ein neuer Name: Aus der Heimerziehung werden „betreut
 #@ § 34 SGB VIII heißt künftig „Betreute Wohnformen“ | BT-Drs. 21/8274, Art. 1 Nr. 5 | https://dserver.bundestag.de/btd/21/082/2108274.pdf
 MIRA: [warmly] Den Namen finde ich richtig. Die Jugendlichen selbst lehnen das Wort „Heim“ ab, das greift sogar die Begründung auf. Sie verbinden damit Ausgrenzung, und viele erzählen in der Schule lieber nicht, wo sie wohnen.
 #@ Begriffskritik „Heimerziehung“: Ablehnung durch die jungen Menschen, Stigmatisierung (Zukunftsforum Heimerziehung) | BT-Drs. 21/8274, Begründung zu Art. 1 Nr. 5 | https://dserver.bundestag.de/btd/21/082/2108274.pdf
-JONAS: [thoughtful] Da stimme ich zu. Mir macht nur Sorge, dass die Begriffe zusammenrücken: betreute Wohnform hier, begleitete Wohnform da, dreißig Prozent günstiger. Wichtig wird sein, dass die Standards nicht mit nach unten rutschen.
+JONAS: [thoughtful] Ändert ein neues Wort etwas an der Ausgrenzung, wenn sich an der Einrichtung nichts ändert? Da bin ich nicht sicher. Und die Begriffe rücken zusammen: betreute Wohnform hier, begleitete Wohnform da, dreißig Prozent günstiger. Die Standards dürfen nicht mit nach unten rutschen.
+MIRA: Ein Wort ändert nicht alles. Aber wer nicht mehr „Heim“ sagen muss, wenn er gefragt wird, wo er wohnt, hat schon etwas davon.
+JONAS: [calm] Das ist ein Argument. Da finde ich nichts dagegen.
 
 ## 5 · Bildungsassistenz
 
@@ -110,21 +120,21 @@ MIRA: Fachlich finde ich das überzeugend. Nur: Läuft die Assistenz als Infrast
 #@ Infrastrukturelle Bildungsassistenz ohne Hilfeplanung (§ 36 nicht anzuwenden), Planung nach § 80a | BT-Drs. 21/8274, Art. 2 Nr. 7, 8 und 17 (§ 27 Abs. 6, § 35b, § 80a) | https://dserver.bundestag.de/btd/21/082/2108274.pdf
 JONAS: [matter-of-fact] Das ist konsequent. Für eine Kita-Gruppe schreibt auch niemand einen Hilfeplan.
 MIRA: [concerned] Ja, aber wer schaut dann, ob es für das einzelne Kind passt? Die Eltern melden sich ja nicht bei der Planung, sondern beim Sozialen Dienst.
-JONAS: [thoughtful] Das ist die Grundfrage dieses Teils: Hilfe vom einzelnen Kind aus gedacht oder vom System. Und beim Lesen ist mir noch etwas aufgefallen. Bei den Kindern mit seelischer Behinderung steht bei der Ausnahme für die Eins-zu-eins-Begleitung nur „in der Schule“. Die Kita fehlt, in der allgemeinen Regel stehen beide. Wenn gar kein Angebot da ist, gibt es die Einzelbegleitung auch in der Kita. Aber sonst? Ob das Absicht ist oder ein Versehen, weiß ich nicht. Solche Stellen werden später gern vor Gericht geklärt.
+JONAS: [thoughtful] Das ist die Grundfrage dieses Teils: Hilfe vom einzelnen Kind aus gedacht oder vom System. Und beim Lesen ist mir noch etwas aufgefallen. Bei den Kindern mit seelischer Behinderung steht bei der Ausnahme für die Eins-zu-eins-Begleitung nur „in der Schule“. Die Kita fehlt, in der allgemeinen Regel stehen beide. Wenn gar kein Angebot da ist, gibt es die Einzelbegleitung auch in der Kita. Aber sonst? Ob das Absicht ist oder ein Versehen, weiß ich nicht.
 #@ Eigene Lesart: § 35b nennt bei der Einzelbegleitung nur „in der Schule“, § 27 Abs. 6 nennt Kita und Schule | BT-Drs. 21/8274, Art. 2 Nr. 7 und 8 | https://dserver.bundestag.de/btd/21/082/2108274.pdf
 MIRA: Und Kinder mit körperlicher oder geistiger Behinderung bekommen ihre Schulbegleitung weiter über die Eingliederungshilfe.
 JONAS: [calm] Genau. Pool für die einen, Einzelfall für die anderen. In derselben Klasse.
 #@ Schulbegleitung und Kita-Assistenz nach dem SGB IX sind nicht erfasst | BT-Drs. 21/8274, Vorblatt B 1 | https://dserver.bundestag.de/btd/21/082/2108274.pdf
 MIRA: [serious] Inklusion in zwei Systemen.
-JONAS: [matter-of-fact] Das kritisiert auch die Arbeitsgemeinschaft für Kinder- und Jugendhilfe. Sie unterstützt das Anliegen, hält die Konstruktion aber nicht für inklusiv. Sie sieht eine einseitige Verschiebung von Verantwortung: Das System Schule wird entlastet, die Aufgabe landet bei der kommunalen Jugendhilfe. Und gegenüber der Übertragung auf die Kita hat sie Bedenken.
-#@ AGJ: Bildungsassistenz nicht inklusiv ausgerichtet, einseitige Verantwortungsverschiebung von der Schule zur kommunalen Jugendhilfe, Bedenken bei der Kita | AGJ, Ausschussdrucksache 21(13)57c | https://www.bundestag.de/resource/blob/1223474/21-13-57c.pdf
+JONAS: [matter-of-fact] Das kritisiert auch die Arbeitsgemeinschaft für Kinder- und Jugendhilfe. Sie unterstützt das Anliegen, hält die Konstruktion aber nicht für inklusiv: Das System Schule wird entlastet, die Aufgabe landet bei der kommunalen Jugendhilfe.
+#@ AGJ: Bildungsassistenz nicht inklusiv ausgerichtet, einseitige Verantwortungsverschiebung von der Schule zur kommunalen Jugendhilfe | AGJ, Ausschussdrucksache 21(13)57c | https://www.bundestag.de/resource/blob/1223474/21-13-57c.pdf
 JONAS: [calm] Dazu passt: Planen soll die Bildungsassistenz künftig die Jugendhilfeplanung, zusammen mit den Schulbehörden. Im Referentenentwurf stand noch, dass die Länder sich an den Kosten beteiligen. Im Regierungsentwurf ist das weg.
 #@ Planung mit den Schulbehörden (§ 80a); Kostenbeteiligung der Länder gegenüber dem Referentenentwurf entfallen | BT-Drs. 21/8274, Art. 2 Nr. 17; Bundesvereinigung der kommunalen Spitzenverbände, Ausschussdrucksache 21(13)57f | https://www.bundestag.de/resource/blob/1223806/21-13-57f.pdf
 MIRA: [dryly] Mitplanen ja, mitzahlen nein.
-JONAS: [matter-of-fact] Und die große Einsparzahl kommt fast komplett von hier: Rund eine der eins Komma drei Milliarden ist Bildungsassistenz. Das ist aber keine Einsparung im engeren Sinn, sondern ein gebremster Anstieg. Gerechnet wird mit dreizehn Prozent Kostenwachstum im Jahr, und ab 2036 mit null.
+JONAS: [matter-of-fact] Und hier steckt der größte Teil der Einsparzahl: Rund eine der eins Komma drei Milliarden ist Bildungsassistenz. Das ist aber keine Einsparung im engeren Sinn, sondern ein gebremster Anstieg. Gerechnet wird mit dreizehn Prozent Kostenwachstum im Jahr, und ab 2036 mit null.
 #@ Bildungsassistenz ≈ 1 Mrd. €: 13 % Wachstum angenommen, Anstiegsstopp ab 2036 | BT-Drs. 21/8274, Begründung (S. 33) | https://dserver.bundestag.de/btd/21/082/2108274.pdf
 MIRA: Also gespart wird Geld, das noch keiner ausgegeben hat.
-JONAS: [thoughtful] So ungefähr. Und trotzdem kann ich die Kommunen verstehen. Die Steigerung ist real, und sie ist zu steil. Sie brauchen Gesetze, die sie wirklich entlasten. Gleichzeitig sagen die kommunalen Spitzenverbände selbst: Eine flächendeckende Bildungsassistenz würde erst einmal rund zehn Milliarden Euro kosten, bevor man gegenrechnet, was an Einzelbegleitung wegfällt. Sie verweisen dabei auf eine Studie des Instituts für Sozialpädagogische Forschung hier in Mainz.
+JONAS: [thoughtful] So ungefähr. Wobei ich den Kommunen nicht unrecht geben will: Die Steigerung ist real, und sie ist zu steil. Gleichzeitig sagen die kommunalen Spitzenverbände selbst: Eine flächendeckende Bildungsassistenz würde erst einmal rund zehn Milliarden Euro kosten, bevor man gegenrechnet, was an Einzelbegleitung wegfällt. Sie verweisen dabei auf eine Studie des Instituts für Sozialpädagogische Forschung hier in Mainz.
 #@ Kommunale Spitzenverbände: rund 10 Mrd. € für flächendeckende Bildungsassistenz; Verweis auf Studie des ism Mainz | Ausschussdrucksache 21(13)57f | https://www.bundestag.de/resource/blob/1223806/21-13-57f.pdf
 MIRA: Und wer zahlt das am Anfang?
 JONAS: [pause] Das lässt der Entwurf offen.
@@ -137,7 +147,9 @@ JONAS: [calm] Und genau diesen Mechanismus streicht der Entwurf. Stattdessen kom
 #@ Mechanismus des Kinder- und Jugendstärkungsgesetzes für 2028 gestrichen; Ziel der Gesamtzuständigkeit bleibt; neue Erprobungsklausel § 10c | BT-Drs. 21/8274, Art. 6 und Begründung zu Art. 6; Art. 2 Nr. 5 | https://dserver.bundestag.de/btd/21/082/2108274.pdf
 #@ § 10c: Landesrecht, Antrag, Zielvereinbarung, Datenerhebung, befristet bis 31.12.2032 | BT-Drs. 21/8274, Art. 2 Nr. 5 (§ 10c SGB VIII-E) | https://dserver.bundestag.de/btd/21/082/2108274.pdf
 MIRA: [frustrated] Also: Wir probieren es mal aus. Für die, die Geld haben und gern Doku machen.
-JONAS: [thoughtful] Das ist zugespitzt, aber nicht ganz falsch. Man kann die Vorsicht allerdings verstehen: Niemand weiß genau, was die Zusammenführung kostet, und das Risiko tragen die Kommunen.
+JONAS: [thoughtful] Das ist zugespitzt, aber nicht ganz falsch. Ich versuche trotzdem, die Vorsicht zu verstehen: Niemand weiß genau, was die Zusammenführung kostet, und das Risiko tragen die Kommunen.
+MIRA: [serious] Das Risiko tragen seit Jahren die Familien.
+JONAS: [pause] Ja. Das stimmt auch.
 MIRA: Und nach 2032?
 JONAS: [matter-of-fact] Das steht nicht drin. Bis Ende März 2030 berichtet das Bundesfamilienministerium dem Bundestag und dem Bundesrat. Was danach kommt, ist offen. Die kommunalen Spitzenverbände lehnen die Erprobung zurzeit ab, wegen der Haushaltslage. Der Bundesrat hätte lieber ein Modellprogramm, das der Bund bezahlt. Und die Arbeitsgemeinschaft für Kinder- und Jugendhilfe will einen klaren neuen Termin: den ersten Januar 2033.
 #@ Bericht bis 31.03.2030 | BT-Drs. 21/8274, § 10c Abs. 7 SGB VIII-E | https://dserver.bundestag.de/btd/21/082/2108274.pdf
@@ -147,28 +159,21 @@ JONAS: [matter-of-fact] Das steht nicht drin. Bis Ende März 2030 berichtet das 
 MIRA: [serious] Für die Familien heißt das erst mal: nichts Neues. Zum Sozialen Dienst kommen immer wieder Eltern mit einem Ordner voller Bescheide. Zwei Systeme, zwei Anträge, zwei Gutachten.
 JONAS: [calm] Eine gute Nachricht gibt es: Die Verfahrenslotsen wären Ende 2027 ausgelaufen. Jetzt werden sie entfristet.
 MIRA: [warmly] Das ist für mich der Lichtblick im Entwurf. Lotsinnen und Lotsen kennen beide Systeme, und genau das hilft Familien.
-JONAS: In den Unterlagen taucht dazu sogar Rheinland-Pfalz auf. Der Bundesrat rechnet mit Erfahrungen von hier: im Schnitt eine Dreiviertelstelle pro Jugendamt, rund fünfzigtausend Euro im Jahr. Er wollte, dass sich der Bund dauerhaft daran beteiligt. Die Bundesregierung hat das abgelehnt.
+JONAS: [thoughtful] Ein Lichtblick, ja. Ich würde nur dazusagen, wer ihn bezahlt. Der Bundesrat rechnet mit Erfahrungen aus Rheinland-Pfalz: im Schnitt eine Dreiviertelstelle pro Jugendamt, rund fünfzigtausend Euro im Jahr. Er wollte, dass sich der Bund dauerhaft daran beteiligt. Die Bundesregierung hat das abgelehnt.
 #@ Verfahrenslotse entfristet; 0,75 Stellen und rund 50.000 € je Jugendamt (Erfahrung Rheinland-Pfalz); Bundesregierung lehnt den Vorschlag ab | BT-Drs. 21/8274, Art. 6; Anlage 3 Ziff. 21; Anlage 4 | https://dserver.bundestag.de/btd/21/082/2108274.pdf
-MIRA: Also zahlen die Kommunen.
-JONAS: [thoughtful] Und noch etwas beschäftigt mich. Ab 2028 steht ganz vorne im Gesetz, in Paragraf 1, ein neues Recht: Jeder junge Mensch hat ein Recht auf Förderung seiner vollen, wirksamen und gleichberechtigten Teilhabe am Leben in der Gesellschaft. Ein starker Satz. Aber ob die Jugendhilfe jemals für alle Kinder mit Behinderung zuständig wird, bleibt offen. Das Recht kommt also ins Gesetz. Die Zuständigkeit dafür noch nicht.
+MIRA: Also zahlen die Kommunen. [pause] Ich bleibe trotzdem dabei. Das ist gut angelegtes Geld.
+JONAS: [serious] Und noch etwas beschäftigt mich. Ab 2028 steht ganz vorne im Gesetz, in Paragraf 1, ein neues Recht: Jeder junge Mensch hat ein Recht auf Förderung seiner vollen, wirksamen und gleichberechtigten Teilhabe am Leben in der Gesellschaft. Ein starker Satz. Aber ob die Jugendhilfe jemals für alle Kinder mit Behinderung zuständig wird, bleibt offen. Das Recht kommt also ins Gesetz. Die Zuständigkeit dafür noch nicht.
 #@ § 1 Abs. 1: Recht auf Förderung der vollen, wirksamen und gleichberechtigten Teilhabe | BT-Drs. 21/8274, Art. 2 Nr. 2 | https://dserver.bundestag.de/btd/21/082/2108274.pdf
 MIRA: [pause] Das bringt es auf den Punkt.
 
 ## 7 · Fundstücke
 
-MIRA: [engaged] Jetzt noch einige Details, die leicht untergehen. Erstens: unbegleitete Minderjährige. Wird am Freitagabend ein Jugendlicher vorläufig in Obhut genommen, hatte das Jugendamt bisher sieben Werktage für die Meldung an die Verteilstelle. Künftig ist es ein Monat.
-#@ Meldung der vorläufigen Inobhutnahme: 7 Werktage → 1 Monat | BT-Drs. 21/8274, Art. 1 Nr. 6 (§ 42a Abs. 4) | https://dserver.bundestag.de/btd/21/082/2108274.pdf
-JONAS: [matter-of-fact] Zweitens: Pflegekinder. Wird ein Kind in eine Pflegefamilie im Bezirk eines anderen Jugendamts vermittelt, muss das Jugendamt dort vorher informiert werden und Gelegenheit zur Stellungnahme bekommen. Sonst gibt es nach zwei Jahren keinen Zuständigkeitswechsel, und der Fall bleibt beim vermittelnden Jugendamt.
-#@ Pflegekinder: Information und Gelegenheit zur Stellungnahme vorab, sonst kein Zuständigkeitswechsel nach § 86 Abs. 6 | BT-Drs. 21/8274, Art. 2 Nr. 10 und 18 (§ 37c Abs. 3, § 86 Abs. 6) | https://dserver.bundestag.de/btd/21/082/2108274.pdf
-MIRA: [lightly amused] Viel Spaß dem Pflegekinderdienst. Der telefoniert ohnehin schon die halbe Zeit mit den Nachbarjugendämtern.
-JONAS: [calm] Drittens, der Kinderschutz. Bei der Gefährdungseinschätzung nach Paragraf 8a sollen, wo es nötig ist, andere Stellen beteiligt werden, zum Beispiel spezialisierte Fachberatungsstellen. Und begleiteter Umgang soll an einem sicheren Ort stattfinden.
-#@ § 8a Abs. 1: Beteiligung anderer Stellen; § 18 Abs. 3: sicherer Ort für begleiteten Umgang; Umsetzung der Richtlinien (EU) 2024/1385 und 2024/1712 | BT-Drs. 21/8274, Art. 1 Nr. 2 und 4, Fußnote zum Gesetzestitel | https://dserver.bundestag.de/btd/21/082/2108274.pdf
-MIRA: Für die freien Träger: In die Leistungsvereinbarung kommt künftig auch die Wirksamkeit der Angebote. Der Bundesrat wollte das streichen, die Bundesregierung bleibt dabei.
+MIRA: [engaged] Jetzt noch zwei Details, die leicht untergehen. Das erste betrifft die freien Träger: In die Leistungsvereinbarung kommt künftig auch die Wirksamkeit der Angebote. Der Bundesrat wollte das streichen, die Bundesregierung bleibt dabei. [pragmatic] Und das finde ich richtig. Wer öffentliches Geld bekommt, kann auch sagen, was es bewirkt.
 #@ § 78b: Wirksamkeit in der Leistungsvereinbarung; Bundesrat wollte streichen, Regierung lehnt ab | BT-Drs. 21/8274, Art. 2 Nr. 15; Anlage 3 Ziff. 14; Anlage 4 | https://dserver.bundestag.de/btd/21/082/2108274.pdf
-JONAS: [thoughtful] Das kann man von zwei Seiten sehen. Wirksamkeit zu beschreiben ist fachlich richtig. Wird sie in Verhandlungen aber zur Kennzahl, misst man schnell nur das, was sich leicht messen lässt.
-MIRA: Und für die Frühen Hilfen: Im Haushaltsentwurf für 2027 stehen einundsiebzig statt einundfünfzig Millionen im Jahr, auch um die Frühen Hilfen für Kinder von vier bis sechs Jahren zu erproben. Wenn der Haushalt so beschlossen wird.
-#@ Frühe Hilfen: 51 → 71 Mio. € jährlich ab 2027 (Haushaltsentwurf), Modellversuch 4–6 Jahre | BT-Drs. 21/8274, Anlage 4 (Gegenäußerung) zu Ziff. 22 | https://dserver.bundestag.de/btd/21/082/2108274.pdf
-JONAS: [serious] Und dann eine Stelle, die für die Kommunen wichtig ist. Bund und Länder haben im Juni vereinbart: Belastet ein Bundesgesetz Länder und Kommunen mit mindestens zweihundert Millionen Euro im Jahr, wird das ausgeglichen. Das gilt aber nur für Gesetzentwürfe, die das Kabinett nach dem ersten Oktober beschlossen hat. Dieser hier wurde am zwölften August beschlossen. Und bestimmte Änderungen im Jugendhilferecht sind in der Vereinbarung ausdrücklich ausgenommen.
+JONAS: [thoughtful] Dann halte ich dagegen. Wirksamkeit zu beschreiben ist fachlich richtig. Wird sie in Verhandlungen aber zur Kennzahl, misst man schnell nur das, was sich leicht messen lässt.
+MIRA: Das ist dann ein Problem der Kennzahl, nicht der Idee.
+JONAS: [calm] Einverstanden.
+JONAS: [serious] Und dann eine Stelle, die mich beim Lesen geärgert hat. Bund und Länder haben im Juni vereinbart: Belastet ein Bundesgesetz Länder und Kommunen mit mindestens zweihundert Millionen Euro im Jahr, wird das ausgeglichen. Das gilt aber nur für Gesetzentwürfe, die das Kabinett nach dem ersten Oktober beschlossen hat. Dieser hier wurde am zwölften August beschlossen. Und bestimmte Änderungen im Jugendhilferecht sind in der Vereinbarung ausdrücklich ausgenommen.
 #@ Veranlassungskonnexität: Ausgleich ab 200 Mio. €/Jahr nur für Kabinettsbeschlüsse nach dem 01.10.2026; Kabinett hier 12.08.2026; Jugendhilfe-Änderungen ausgenommen | BT-Drs. 21/8274, Anlage 4 (Gegenäußerung) zu Ziff. 24 a | https://dserver.bundestag.de/btd/21/082/2108274.pdf
 MIRA: [serious] Wer bestellt, bezahlt. Nur eben nicht bei uns.
 
@@ -176,11 +181,12 @@ MIRA: [serious] Wer bestellt, bezahlt. Nur eben nicht bei uns.
 
 MIRA: [warmly] Was heißt das alles für Montagmorgen?
 JONAS: [calm] Für die Jugendhilfeplanung: den Bestand so aufbauen, dass er Einzelfallentscheidungen tragen kann, mit Plätzen, Wartezeiten und Zielgruppen. Jetzt, nicht erst 2028.
-MIRA: Für den Sozialen Dienst: den Eignungsvergleich so dokumentieren, dass er fachlich trägt, ohne Formularmonster. Und mit der Platzvergabe früh klären, wie man in wenigen Tagen erfährt, ob ein Platz wirklich frei ist. Für den Pflegekinderdienst: mit den Nachbarjugendämtern klären, wie die Information vor einer Unterbringung künftig läuft.
-JONAS: [matter-of-fact] Die freien Träger sollten sich überlegen, wie sie Wirksamkeit beschreiben wollen, bevor es jemand anders für sie tut. Und alle sollten die Nachverhandlungen im Blick behalten: Ob der Vorrang so bleibt, ist die große Frage der nächsten Wochen. Parallel läuft bis Ende März 2027 die Konsultation zur zweiten Stufe der Reform.
-#@ Konsultation zur zweiten Reformstufe bis Ende März 2027 | Der Paritätische, Meldung vom 11.11.2026; BT-Drs. 21/8274, Vorblatt B | https://www.der-paritaetische.de/alle-meldungen/strukturreform-der-kinder-und-jugendhilfe-zeitplan-fuer-das-1-kjhsrg-verschoben-gespraeche-ueber-nachbesserungen-laufen/
-MIRA: [pause] Und dein Gedanke für den Tag?
-JONAS: [thoughtful] Am Ende geht es um ein Kind und seine Familie, nicht um Planzahlen. Ob Infrastruktur oder Einzelfallhilfe: Die Reform muss sich daran messen lassen, ob dieses Kind rechtzeitig die Hilfe bekommt, die es braucht.
+MIRA: Für den Sozialen Dienst: den Eignungsvergleich so dokumentieren, dass er fachlich trägt, ohne Formularmonster. Und mit der Platzvergabe früh klären, wie man in wenigen Tagen erfährt, ob ein Platz wirklich frei ist.
+JONAS: [matter-of-fact] Die freien Träger sollten sich überlegen, wie sie Wirksamkeit beschreiben wollen, bevor es jemand anders für sie tut. Und alle sollten die Nachverhandlungen im Blick behalten: Ob der Vorrang so bleibt, ist die große Frage der nächsten Wochen.
+MIRA: [pause] Und jetzt doch noch einmal. Wenn du dich festlegen müsstest?
+JONAS: [thoughtful] Dann so: Den Vorrang würde ich nur mittragen, wenn vorher geklärt ist, wie man in wenigen Tagen weiß, ob ein Angebot wirklich frei ist. Ohne das nicht. [pause] Fester wird es heute nicht.
+MIRA: [lightly amused] Ich nehme es.
+JONAS: [calm] Am Ende geht es um ein Kind und seine Familie, nicht um Planzahlen. Ob Infrastruktur oder Einzelfallhilfe: Die Reform muss sich daran messen lassen, ob dieses Kind rechtzeitig die Hilfe bekommt, die es braucht.
 MIRA: [softly] Das unterschreib ich.
 
 ## 9 · Abschied

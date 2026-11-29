@@ -87,7 +87,7 @@ Der Herausgeber nach den ersten Hörproben mit den neuen Steckbriefen: Die Figur
 
 Jede Figur hat eine Kante: eine Seite, die nicht angenehm sein muss und die sie menschlich macht. Sie gehört zum Rahmen der Figur, nicht zum Ablaufplan der Folge.
 
-- **Jonas** legt sich selten fest: Er wägt und wägt und sagt kaum einmal klar „so ist es“. Das nervt manchmal – und die Mitmoderation darf das auch sagen („Jonas, einmal ja oder nein.“).
+- **Jonas** legt sich selten fest: Er wägt und wägt und sagt kaum einmal klar „so ist es“. Das nervt manchmal – und die Mitmoderation darf das auch sagen („Einmal ja oder nein.“ – ohne ihn beim Namen zu rufen).
 - **Laila** ist nach vielen Jahren ein Stück weit Teil der Verwaltung geworden: Sie weiß, wie es im Amt läuft, und denkt von der Steuerung her. Dabei gerät ihr manchmal aus dem Blick, was im operativen Bereich wichtig ist – bei den Fachkräften, den Kindern und Jugendlichen, um die es am Ende geht. Daran muss man sie ab und zu erinnern; dann nimmt sie es auf. Es ist kein Kampf gegen ihr Amt, sondern ein blinder Fleck der Steuerung.
 - **Jens** ist manchmal blauäugig: Er kennt die Zwänge der Verwaltung nicht, unterschätzt, wie viel am Geld hängt, und denkt nicht immer das Ganze mit. Und er kann sauer werden – weil es umgekehrt genauso ist: Die Planenden wissen oft nicht, wie es in der Schule wirklich läuft.
 - **Anja** hält Planung im Stillen für entbehrlich: Sie kennt Bedarf und Bestand rund um ihre Kita selbst und findet, wenn jede Leitung das so machte, bräuchte es keine Steuerung. Sie sagt das nicht offen, handelt aber manchmal danach – und sieht dann nur ihre Kita, nicht das ganze Bild.
@@ -110,7 +110,7 @@ Jede Figur hat eine Kante: eine Seite, die nicht angenehm sein muss und die sie 
 ### Regeln für die Moderation zu zweit
 - **Eine Mitmoderation pro Folge**, passend zum Thema (Tabelle oben). Steht in der Themenliste der Verwaltung eine Person, gilt die. Abwechslung: dieselbe Person höchstens zweimal hintereinander, außer die Themenliste will es so.
 - **Begrüßung:** Jonas eröffnet („Ich bin Jonas, Jugendhilfeplanung, oben im Boniturm“), die Mitmoderation stellt sich direkt danach selbst vor („Und ich bin Mira, Allgemeiner Sozialer Dienst.“) – kurz, ohne Ortsangabe, ohne „heute zu Gast“. **Kein Witz und kein Erkennungszeichen in der Begrüßung** (Rückmeldung vom 27.11.2026): nach der Vorstellung leitet Jonas direkt zum Thema über.
-- **Arbeitsalltag zeigen – ohne Ich-Geschichten:** zwei bis vier kurze Einblicke pro Folge, wie die Arbeit der Mitmoderation tatsächlich aussieht (Aufgaben, Abläufe, Schnittstellen, was im Alltag schwierig ist), jeweils da, wo es zum Thema passt. Immer als Beschreibung der Aufgabe („In der Wirtschaftlichen Jugendhilfe prüfen wir zuerst, wer zuständig ist …“, „Zur Schulsozialarbeit kommen oft Jugendliche, die …“), **nie** als erfundenes Erlebnis („Gestern hatte ich …“). Abläufe und Rechtsgrundlagen müssen stimmen; nichts Mainz-Spezifisches ohne Beleg.
+- **Arbeitsalltag zeigen – ohne Ich-Geschichten:** zwei bis vier kurze Einblicke pro Folge, wie die Arbeit der Mitmoderation tatsächlich aussieht (Aufgaben, Abläufe, Schnittstellen, was im Alltag schwierig ist), jeweils da, wo es zum Thema passt. Immer als Beschreibung der Aufgabe („In der Wirtschaftlichen Jugendhilfe prüfen wir zuerst, wer zuständig ist …“, „Zur Schulsozialarbeit kommen oft Jugendliche, die …“), **nie** als erfundenes Erlebnis („Gestern hatte ich …“). Abläufe und Rechtsgrundlagen müssen stimmen; nichts Mainz-Spezifisches ohne Beleg. **Solche Beispiele bekommen möglichst eine Fundstelle** – ein Konzept, eine Studie, ein Erfahrungsbericht, in dem genau das beschrieben ist (Abschnitt 6, „Beispiele aus dem Arbeitsalltag“). Das gilt für Jonas genauso.
 - **Echte Gespräche:** Die Mitmoderation widerspricht auch Jonas; mindestens zwei sachliche Meinungsverschiedenheiten pro Folge. Keine persönlichen Sticheleien.
 - **Fachdienste** (Pflegekinderdienst, Lotsinnen und Lotsen) dürfen als allgemeine Beobachtung vorkommen („Viel Spaß dem Pflegekinderdienst …“), nie als Geschichte über bestimmte Personen.
 - **Seitenhiebe** auf andere Fachbereiche (Kämmerei, Controlling, Schulverwaltung): höchstens ein- bis zweimal pro Folge, beiläufig und sachlich begründet.
@@ -155,6 +155,10 @@ Jede Figur hat eine Kante: eine Seite, die nicht angenehm sein muss und die sie 
 - **Gut:** Kritik mit Ironie aus der Sache, Beobachtungen ohne persönliche Note („Viel Spaß dem Pflegekinderdienst.“), „Die Kita sieht das Kind. Die Familienhilfe sieht die Küche.“
 - **Nicht gewollt:** Witze, „weil wir ein cooler Podcast sind“; ein Witz als Einstieg; persönliche Sticheleien; Ich-Geschichten („Ich hatte letzte Woche eine Familie …“, „Ich hab selbst ein Jahr auf einen Krippenplatz gewartet“); Selbstironie ohne Sachbezug („Textmarker in drei Farben“, „Fußnote wie ein Kind gefreut“, „Podcast über Kleingedrucktes“); Konstruiertes („künstlerischer Wert“, „Leserbrief mit Füller“, „Spannend ist das neue schwierig“); Ausrufe als Einwurf („Ach komm“, „Na toll“, „Oha“).
 - Lachen per Tag selten: höchstens drei- bis fünfmal pro Folge und dezent (`[slightly amused]`, `[chuckles]`).
+
+**Keine Anrede mit Namen** (Rückmeldung vom 29.11.2026 zur neu aufgenommenen Folge 1)
+- Die beiden sprechen sich **nicht mit Namen an und rufen sich nicht beim Namen**: kein „Jonas. Bist du jetzt dafür oder dagegen?“, kein „Jonas, was steht da genau?“, kein „Hey Mira, wie siehst du das?“, kein „Jonas, jetzt hör auf“. Das wirkt aufgesetzt – man weiß, dass es KI-Stimmen sind und es keinen Jonas gibt. Die Frage oder der Einwand selbst bleibt („Einmal ja oder nein.“, „Was steht da genau?“), nur ohne Namen.
+- Namen fallen nur in der Begrüßung, wenn sich beide selbst vorstellen („Ich bin Jonas …“, „Und ich bin Mira …“). `einreichen.mjs` lehnt Anreden mit Namen ab.
 
 **Einordnung – gern etwas mehr**
 - Ambivalenzen, kritische Einordnung und das Verständlichmachen mehrerer Seiten kamen sehr gut an und dürfen ausgebaut werden: Was will die Bundesregierung, was sagen Länder, Kommunen und Verbände, was heißt es für Familien und Fachkräfte – und wo stehen Jonas und die Mitmoderation, mit Begründung.
@@ -202,6 +206,25 @@ Jede Figur hat eine Kante: eine Seite, die nicht angenehm sein muss und die sie 
 7. **Wortlaut genau:** Begriffe so, wie sie im Gesetz stehen (Folge 1: „infrastrukturelle Angebote oder Regelangebote“, nicht „infrastrukturelles Regelangebot“; „am Tag nach der Verkündung“, nicht „sofort“). Bedingungen mitnennen (Folge 1: die inklusive Lösung kam 2028 nur, „wenn bis Anfang 2027 ein Bundesgesetz die Einzelheiten regelt“).
 8. **Keine echten Fälle, keine echten Personen** außer Amtsträgern mit öffentlichen Aussagen. Was Jonas und die Gäste aus der Praxis erzählen, sind typische Abläufe und Beobachtungen, keine erfundenen Einzelerlebnisse.
 
+### Beispiele aus dem Arbeitsalltag – möglichst mit Fundstelle (Wunsch vom 29.11.2026)
+
+Wenn eine Figur beschreibt, was in ihrem Bereich typischerweise vorkommt („Zum Sozialen Dienst kommen Mütter, die für zweimal Familienhilfe in der Woche gar keine Kapazität haben“), soll das nicht nur plausibel klingen: Es wird gesucht, **wo genau das schon einmal beschrieben wurde**, und die Fundstelle kommt als Quelle dazu. Gilt für alle Figuren und alle Fachbereiche.
+
+- **Erst suchen, dann schreiben.** Am besten entstehen die Beispiele aus dem, was die Recherche zeigt. Nicht umgekehrt ein Beispiel ausdenken und nachträglich irgendeine Bestätigung dafür suchen.
+- **Was als Fundstelle taugt** (von stark nach schwach):
+  1. Praxisforschung und Evaluationen (Deutsches Jugendinstitut, Institut für Sozialpädagogische Forschung Mainz, Hochschulen, Landesjugendämter), amtliche Statistik
+  2. Arbeitshilfen und Empfehlungen (Bundesarbeitsgemeinschaft Landesjugendämter, Deutscher Verein, Fachverbände), Fachzeitschriften
+  3. Konzepte, Leistungsbeschreibungen, Jahres- und Qualitätsberichte von Jugendämtern und Trägern
+  4. Stellungnahmen von Berufs- und Fachverbänden, in denen die Praxis beschrieben wird
+  5. Interviews und Erfahrungsberichte von Fachkräften oder Familien (Fachportale, Presse, Blogs)
+  6. öffentliche Beiträge in Fachforen oder sozialen Medien – nur, wenn sich nichts Besseres findet
+- **Kennzeichnung im Skript:** `#@ Aus der Praxis: <was die Fundstelle beschreibt> | <Art der Quelle, Herausgeber, Jahr, Stelle> | https://…` – die Art der Quelle ehrlich benennen („Erfahrungsbericht einer Fachkraft“, „Konzept eines freien Trägers“, „Evaluation“).
+- **Nicht mehr behaupten, als die Fundstelle trägt.** Ein Erfahrungsbericht belegt, dass etwas vorkommt – nicht, wie häufig. Im Gespräch entsprechend: „manchmal“, „kommt vor“, „wird immer wieder beschrieben“. Häufigkeiten und Zahlen nur aus Studien oder Statistik. Was aus einer anderen Stadt oder einem anderen Land stammt, wird nicht zur Mainzer Praxis.
+- **Die Stelle wirklich gelesen haben:** Die Aussage muss in der Fundstelle stehen (abgerufene Seite oder im Text des Suchergebnisses gesehen). Kein Link auf Verdacht, keine Fundstelle, die nur ungefähr zum Thema passt.
+- **Weiter keine echten Fälle:** Die Fundstelle stützt das Muster; ein Einzelfall wird nicht nacherzählt. Privatpersonen aus Foren oder Beiträgen werden nicht namentlich genannt, weder im Gespräch noch in der Fundstelle (Plattform und Art des Beitrags genügen). Keine Ich-Geschichten – daran ändert die Quelle nichts.
+- **Findet sich nichts:** das Beispiel an das anpassen, was belegt ist, oder ein anderes wählen. Ergibt sich der Ablauf unmittelbar aus der gesetzlichen Aufgabe, trägt die Rechtsgrundlage als Quelle. Bleibt ein Beispiel ohne Fundstelle, vorsichtig formulieren – „möglichst“ heißt: die meisten, nicht zwingend jedes. Die Wochenroutine nennt unbelegte Beispiele in ihrer Zusammenfassung.
+- **Im Gespräch** wird die Quelle nicht vorgelesen; sie steht im Quellen-Fenster. Ein „das beschreibt auch die Praxisforschung“ ist erlaubt, wenn es passt.
+
 ---
 
 ## 7. Skriptformat (`podcast/folgen/<NN>-<thema>/skript.txt`)
@@ -211,6 +234,7 @@ Jede Figur hat eine Kante: eine Seite, die nicht angenehm sein muss und die sie 
 ## 1 · Kaltstart               Kapitel = Sprungmarke auf der Seite und in der MP3
 MIRA: [engaged] Text …         gesprochene Zeile (nur JONAS und die Mitmoderation der Folge)
 #@ Aussage | Fundstelle | Link Quelle zur vorigen Zeile (mehrere erlaubt, Link mit https://)
+#@ Aus der Praxis: … | … | …   Fundstelle zu einem Beispiel aus dem Arbeitsalltag (Abschnitt 6)
 +JONAS: [quietly] Mhm.         Einwurf: wird extra erzeugt und leise unter die vorige Zeile gelegt
 # Kommentar                    wird ignoriert
 #> musik outro                 Abspann – letzte Zeile
@@ -277,7 +301,7 @@ Abo **Creator**, ≈ 130.000 Credits im Monat (Kontingent wird am 24. neu aufgel
 ## 10. Webseite
 
 - **Seite:** `docs/podcast.html`, Logik in `docs/blatt/podcast.js` und `podcast.css`, Daten in `docs/daten/podcast.json` (alle Folgen mit Kapiteln, Quellen, Wellenform, Skript-Fingerabdruck `skriptHash`).
-- **KI-Kennzeichnung:** Sie steht **auf der Podcast-Seite und neben dem Ton** – oben die Marke „KI-Podcast – Stimmen und Gespräche sind KI-generiert“, die Beschreibung sagt es noch einmal, jede Folge trägt „KI-generiert“. **Nicht** auf dem Startseiten-Knopf („Podcast“) und nicht auf dem Werbeflieger („Neue Podcast-Folge ist raus!“) – dort stand es zuerst überall, das war zu viel (Rückmeldung vom 27.11.2026). Die Seite zeigt nur Titel, kurze Beschreibung und die Folgen – **keine Vorstellung von Jonas oder den Mitmoderierenden** und keine eigene Zeile dazu je Folge.
+- **KI-Kennzeichnung:** Sie steht **auf der Podcast-Seite und neben dem Ton** – oben die Marke „KI-Podcast – Stimmen und Gespräche sind KI-generiert“, die Beschreibung sagt es noch einmal, jede Folge trägt „KI-generiert“. **Nicht** auf dem Startseiten-Knopf („Podcast“) und nicht auf dem Werbeflieger („Neue Podcast-Folge ist raus!“) – dort stand es zuerst überall, das war zu viel (Rückmeldung vom 27.11.2026). Die Seite zeigt Titel, kurze Beschreibung und die Folgen; am Ende stellt der Abschnitt „Wer hier spricht“ alle Figuren mit Porträt und Kurztext vor (seit 29.11.2026, Texte aus `vorstellung` in `besetzung.json`). Keine eigene Zeile zur Besetzung je Folge.
 - **Neue Fassung einer Folge:** `fassung` > 1 hängt `?v=<fassung>` an die Audio-Adresse, damit niemand die alte Datei aus dem Zwischenspeicher hört.
 - **Startseite:** Podcast-Knopf links oben; am Erscheinungstag und am Tag danach (Montag und Dienstag) glänzt er mit „Neu“; der Werbeflieger zieht „Neue Podcast-Folge ist raus!“ nur am Erscheinungstag (`docs/daten/podcast.js`, geschrieben von `veroeffentlichen.mjs`: `tageNeu`, `tageFlieger`).
 - **Spieler:** Wellenform mit Kapiteln, Tempo 0,75× / 1× / 1,25×, „KI-generiert“-Hinweis, Quellen-Fenster mit Zeitmarken (Klick springt an die Stelle; läuft die Folge, ist die Quelle hervorgehoben, über die gerade gesprochen wird, und rückt von selbst ins Bild), `?folge=<id>&t=<Sekunden>`.
@@ -292,13 +316,13 @@ Abo **Creator**, ≈ 130.000 Credits im Monat (Kontingent wird am 24. neu aufgel
 2. Titelmelodie vorn, Abspann hinten, **keine** Übergangsmusik.
 3. Kaltstart kommt aus dem Thema und ist **kein Witz** (kritische Frage, Widerspruch, Zahl mit Haken); Jonas begrüßt aus dem Boniturm, die Mitmoderation stellt sich selbst kurz vor (kein „Gast“, kein „Stadthaus“); kein Witz und kein Erkennungszeichen in der Begrüßung, kein Necken.
 4. Mischung ≈ zwei Drittel Information, ein Drittel Meinung, Kritik, Ambivalenz; zu jedem großen Punkt mindestens zwei Positionen mit Quelle; mindestens zwei echte, sachliche Meinungsverschiedenheiten. **Ein- bis zweimal geht es in die Tiefe** (Abschnitt 4): eine Regel bis in die Praxis verfolgt – wer weist was nach, wie schnell, was passiert dazwischen –, Ungeregeltes als offen benannt, eigene Lesart gekennzeichnet.
-5. Höchstens 8–10 leichte Momente, fast alle als trockene Kritik aus der Sache; keine persönlichen Sticheleien; Planungs-Selbstironie höchstens 1×; Seitenhiebe 1–2×; Lachen per Tag höchstens 3–5×.
+5. Höchstens 8–10 leichte Momente, fast alle als trockene Kritik aus der Sache; keine persönlichen Sticheleien; **keine Anrede mit Namen** (Namen nur bei der Selbstvorstellung); Planungs-Selbstironie höchstens 1×; Seitenhiebe 1–2×; Lachen per Tag höchstens 3–5×.
 6. **Keine Ich-Geschichten und nichts Privates** – Praxis als Beobachtung („Zum Sozialen Dienst kommen manchmal …“). Jonas mit ruhigen Tags (Abschnitt 5).
 7. Jede Faktenaussage mit `#@`-Quelle; Wortlaut, Daten, Zahlen, Bedingungen an der Primärquelle geprüft; eigene Lesarten gekennzeichnet.
 8. Keine Abkürzungen, keine Zeichen (§ % €), Paragrafennummern nur für die wichtigsten Stellen.
 9. Nichts wörtlich aus früheren Folgen übernommen.
 10. Thema aus der Liste: `themaId` gesetzt und jede Anweisung umgesetzt – oder in der Zusammenfassung begründet, warum nicht.
-11. Mitmoderation passend zum Thema (oder wie in der Themenliste angegeben), `gast` und Tempo in `folge.json`; sie moderiert gleichberechtigt mit und wird nicht als Gast befragt; zwei bis vier kurze Einblicke in die echte Arbeit ihres Bereichs, ohne Ich-Geschichten; Abläufe und Rechtsgrundlagen dazu stimmen.
+11. Mitmoderation passend zum Thema (oder wie in der Themenliste angegeben), `gast` und Tempo in `folge.json`; sie moderiert gleichberechtigt mit und wird nicht als Gast befragt; zwei bis vier kurze Einblicke in die echte Arbeit ihres Bereichs, ohne Ich-Geschichten; Abläufe und Rechtsgrundlagen dazu stimmen. **Beispiele aus dem Arbeitsalltag möglichst mit Fundstelle** (`#@ Aus der Praxis: …`, Abschnitt 6): erst gesucht, dann geschrieben; Stelle gelesen; nicht mehr behauptet, als sie trägt.
 12. **Figuren erkennbar, aber nicht eindimensional** (Abschnitt 2, Steckbriefe und „Rahmen, kein Käfig“): Der Steckbrief ist der Grundton; jede der beiden Personen hat mindestens ein, zwei Momente gegen ihren Grundton (anderes Gefühl, andere Denkweise, Meinung geändert); niemand reagiert dreimal hintereinander gleich; typische Sätze höchstens vereinzelt und nie als Pflicht. Jonas prüft jede unbegründete Aussage – kritische wie gängige – und nimmt meist die Gegenseite der Mitmoderation ein, stimmt aber zu, wenn etwas trägt; am Ende steht eine gemeinsame Einschätzung oder ein offen benannter Rest. Kanten (Abschnitt 2) nur, wo der Inhalt sie hervorlockt: höchstens einmal deutlich je Figur, nicht in jeder Folge, nie nach Schema; sachlich Falsches bleibt nicht stehen.
 
 ---
@@ -350,3 +374,5 @@ Abo **Creator**, ≈ 130.000 Credits im Monat (Kontingent wird am 24. neu aufgel
 | 29.11.2026: Laila bekommt Stimme A (Carla Blum) | `besetzung.json` |
 | 29.11.2026: jede Figur bekommt eine „Kante“ – eine Seite, die nicht angenehm sein muss, selten, höchstens einmal in der Folge, gern vom Gegenüber kommentiert; zugleich nochmals: kein festes Schema je Folge („dann hat man gar keinen Bock mehr“), die Figuren bleiben dynamisch und haben Zugang zu allen Gefühlen und Ansichten; auf der Seite neutral beschreiben | Abschnitt 2 „Kanten“, `profil.kante` und `vorstellung` in `besetzung.json`, Checkliste Punkt 12, Auftrag der Wochenroutine |
 | 29.11.2026, Korrekturen: Lailas Kante ist kein Kampf gegen ihr Amt – die Steuerung vergisst manchmal Wichtiges aus dem operativen Bereich und muss ab und zu daran erinnert werden; Jonas ist sehr gut informiert (er ist der Hauptmoderator, der informiert); auf der Seite darf deutlicher stehen, dass er sich selten festlegt und das manchmal nervt | Abschnitt 2 (Jonas, „Kanten“), `besetzung.json` |
+| 29.11.2026, neu aufgenommene Folge 1: „Die Folge ist gut“; nur das Rufen mit Namen („Jonas, jetzt sag ja oder nein“) ist „cringe“ – die Frage darf bleiben, Zwischenrufe und Anreden mit Namen nicht | Abschnitt 4 „Keine Anrede mit Namen“, Checkliste Punkt 5, Prüfung in `einreichen.mjs`; Folge 1 als Fassung 10 veröffentlicht |
+| 29.11.2026: Beispiele aus den Fachbereichen sollen möglichst ebenfalls Quellen haben – wenn jemand sagt „Zum Sozialen Dienst kommen Mütter, die für zweimal Familienhilfe in der Woche keine Kapazität haben“, wird nach Beiträgen, Erfahrungsberichten, Konzepten oder anderen Quellen gesucht, in denen das erwähnt ist; gilt künftig für alle Figuren, Folge 1 bleibt unverändert | Abschnitt 6 „Beispiele aus dem Arbeitsalltag“, Abschnitt 2 und 7, Checkliste Punkt 11, Auftrag der Wochenroutine, Hinweis in `einreichen.mjs` |
