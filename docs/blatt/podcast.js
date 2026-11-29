@@ -234,4 +234,17 @@
     const wahl = folgen.find((f) => f.id === q.get("folge")) || folgen[0];
     zeigeFolge(wahl, false, +q.get("t") || 0);
   }).catch(() => { buehne.querySelector(".pc-text").textContent = "Die Folgen konnten nicht geladen werden."; });
+
+  // ---------- Wer hier spricht: die Figuren (daten/podcast-besetzung.json, Bilder unter bilder/figuren/) ----------
+  fetch("daten/podcast-besetzung.json", { cache: "no-cache" }).then((r) => r.json()).then((b) => {
+    const alle = Object.entries(b.figuren || {}).filter(([, f]) => f.vorstellung);
+    if (!alle.length) return;
+    alle.sort(([a], [c]) => (c === b.gastgeber) - (a === b.gastgeber));
+    document.getElementById("pc-figuren").innerHTML = alle.map(([k, f], i) => `<article class="pc-figur" style="--nr:${i % 5}">
+        <div class="pc-kopfbild">${f.bild ? `<img src="${esc(f.bild)}" alt="" width="192" height="192" loading="lazy" decoding="async">` : `<span aria-hidden="true">${esc(f.name.charAt(0))}</span>`}</div>
+        <div class="pc-wer"><h4>${esc(f.name)}</h4><p class="pc-rolle">${esc(f.rolle)}${k === b.gastgeber ? " · Hauptmoderation" : ""}</p></div>
+        <p class="pc-ueber">${esc(f.vorstellung)}</p>
+        ${f.satz ? `<p class="pc-satz">„${esc(f.satz)}“</p>` : ""}</article>`).join("");
+    document.getElementById("pc-runde").hidden = false;
+  }).catch(() => {});
 })();

@@ -1,6 +1,6 @@
 // Raumklang einer Stimme grob messen: Wie schnell klingt sie nach Wortenden ab (Nachhall), und wie laut ist die Stille?
 // Trocken und nah aufgenommen wie Jonas: Abklingen um 20 dB in etwa 60–100 ms, Stille weit unter der Sprache.
-// Raumig („klingt wie in einem anderen Raum“): Abklingen ab etwa 150 ms. Beispiel: Yvonne, für Leonie verworfen, 190 ms.
+// Raumig („klingt wie in einem anderen Raum“): Abklingen ab etwa 150 ms. Beispiel: Yvonne, für Anja verworfen, 190 ms.
 // Am aussagekräftigsten ist eine Einzelprobe (Text-to-Speech, ein Sprecher) mit demselben Text wie die Vergleichsstimme.
 // Aufruf: node podcast/werkzeuge/raumklang.mjs <datei.mp3> [weitere …]
 import { spawnSync } from 'node:child_process';

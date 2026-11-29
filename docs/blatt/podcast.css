@@ -160,3 +160,30 @@ button{font:inherit;color:inherit}
   .bb .pc-oben .bb-gruss{white-space:normal}.bb .pc-intro{columns:1;margin-top:6px;padding-top:16px}.bb .pc-intro span+span{margin-top:.5em}}
 /* Kopfzeile wie auf der Startseite: Bildzeichen und Schriftzug mittig nebeneinander */
 .bb-kopf .bb-marke a{display:inline-flex;align-items:center}
+
+/* ---- Wer hier spricht: die Figuren am Ende der Seite ---- */
+.pc-runde{margin-top:54px;margin-bottom:36px}
+.pc-runde .pc-titelzeile{margin-top:0;margin-bottom:8px}
+.bb .pc-runde-text{margin:0 4px 22px;max-width:46em;font:450 15px/1.5 "Bricolage Grotesque",var(--sans);opacity:.75}
+.pc-figuren{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pc-figur{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto;gap:12px;padding:22px 20px 20px;border-radius:24px;background:var(--pap);
+  --fa:var(--p1);--ft:var(--t1)}
+.pc-figur[style*="--nr:1"]{--fa:var(--p2);--ft:var(--t2)}.pc-figur[style*="--nr:2"]{--fa:var(--p3);--ft:var(--t3)}
+.pc-figur[style*="--nr:3"]{--fa:var(--p4);--ft:var(--t4)}.pc-figur[style*="--nr:4"]{--fa:var(--p5);--ft:var(--t5)}
+.pc-kopfbild{width:92px;height:92px;border-radius:50%;overflow:hidden;background:var(--fa);color:var(--ft);display:grid;place-items:center;
+  box-shadow:0 0 0 4px var(--pap),0 0 0 5.5px color-mix(in srgb,var(--fa) 55%,transparent)}
+.pc-kopfbild img{display:block;width:100%;height:100%;object-fit:cover}
+.pc-kopfbild span{font:500 44px/1 "Fraunces",serif;letter-spacing:-.03em;translate:0 -2px}
+.pc-wer h4{margin:0;font:500 25px/1.05 "Fraunces",serif;letter-spacing:-.025em}
+.bb .pc-rolle{margin:5px 0 0;font:600 11.5px/1.35 "JetBrains Mono",monospace;letter-spacing:.04em;text-transform:uppercase;opacity:.68}
+.bb .pc-ueber{margin:0;font:450 14.5px/1.5 "Bricolage Grotesque",var(--sans);opacity:.86}
+.bb .pc-satz{margin:2px 0 0;padding-top:12px;border-top:1.5px solid color-mix(in srgb,var(--tinte) 10%,transparent);font:italic 450 16.5px/1.3 "Fraunces",serif;letter-spacing:-.01em;
+  color:color-mix(in srgb,var(--fa) 52%,var(--tinte))}
+@media (max-width:1100px){.pc-figuren{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  .pc-runde{margin-top:44px}
+  .pc-figuren{grid-template-columns:minmax(0,1fr);gap:12px}
+  .pc-figur{grid-template-columns:auto minmax(0,1fr);grid-template-rows:none;align-items:center;column-gap:16px;padding:18px 18px 18px}
+  .pc-kopfbild{width:68px;height:68px}.pc-kopfbild span{font-size:33px}
+  .pc-ueber,.pc-satz{grid-column:1 / -1}
+}

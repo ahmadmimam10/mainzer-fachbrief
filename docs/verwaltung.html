@@ -980,7 +980,7 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
   /* ---------- Podcast-Themen (Cloudflare /admin/podcast → daten/podcast-themen.json → Wochenroutine montags 2 Uhr) ----------
      Liste in Reihenfolge: Jeden Montag nimmt die Redaktion das oberste Thema, das noch keine Folge hat (folge.json → themaId). */
   let THEMEN = [], PFOLGEN = null, BESETZUNG = null, bearbeite = null;
-  const gaeste = () => Object.entries((BESETZUNG && BESETZUNG.figuren) || {}).filter(([k]) => k !== ((BESETZUNG && BESETZUNG.gastgeber) || "JONAS"));
+  const gaeste = () => Object.entries((BESETZUNG && BESETZUNG.figuren) || {}).filter(([k, f]) => k !== ((BESETZUNG && BESETZUNG.gastgeber) || "JONAS") && f.bereit !== false);
   const gastName = k => { const f = ((BESETZUNG && BESETZUNG.figuren) || {})[k]; return f ? `${f.name} · ${f.rolle}` : k; };
   const gastWahl = wert => `<label>Moderiert mit Jonas <small>(wer aus dem Jugendamt mitmoderiert)</small><select name="gast"><option value="">passend zum Thema – wählt die Redaktion</option>${gaeste().map(([k, f]) => `<option value="${esc(k)}"${k === wert ? " selected" : ""}>${esc(f.name)} – ${esc(f.rolle)}</option>`).join("")}</select></label>`;
   const naechsterMontag = () => { const d = new Date(HEUTE + "T12:00:00"); d.setDate(d.getDate() + (((8 - d.getDay()) % 7) || 7)); return iso(d); };

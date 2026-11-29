@@ -46,7 +46,8 @@ if (meta.id !== undefined) {
 const besetzung = await readFile(join(WERKSTATT, 'besetzung.json'), 'utf8').then(JSON.parse, () => ({ gastgeber: 'JONAS', figuren: { JONAS: { tempo: 1 }, MIRA: { tempo: 1.02 } } }));
 const FIGUREN = besetzung.figuren || {}, GASTGEBER = besetzung.gastgeber || 'JONAS';
 if (meta.id !== undefined) {
-  if (!meta.gast || !FIGUREN[meta.gast] || meta.gast === GASTGEBER) fehler.push(`folge.json: „gast“ muss eine Figur aus podcast/besetzung.json sein: ${Object.keys(FIGUREN).filter((k) => k !== GASTGEBER).join(', ')}.`);
+  const WAEHLBAR = Object.keys(FIGUREN).filter((k) => k !== GASTGEBER && FIGUREN[k].stimme !== '');   // ohne Stimme noch nicht einsetzbar
+  if (!meta.gast || !WAEHLBAR.includes(meta.gast)) fehler.push(`folge.json: „gast“ muss eine Figur mit Stimme aus podcast/besetzung.json sein: ${WAEHLBAR.join(', ')}.`);
   const soll = Object.fromEntries([GASTGEBER, meta.gast].filter((k) => FIGUREN[k]).map((k) => [k, FIGUREN[k].tempo || 1]));
   const ok = meta.tempo && typeof meta.tempo === 'object' && Object.keys(soll).every((k) => meta.tempo[k] > 0.9 && meta.tempo[k] < 1.12);
   if (!ok) fehler.push(`folge.json: „tempo“ braucht Werte für Gastgeber und Gast, wie in podcast/besetzung.json: ${JSON.stringify(soll)}.`);

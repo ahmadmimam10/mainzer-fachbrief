@@ -22,7 +22,7 @@ try {
 </script>
 <link rel="stylesheet" href="blatt/schrift.css?v=23">
 <link rel="stylesheet" href="blatt/bb.css?v=26">
-<link rel="stylesheet" href="blatt/podcast.css?v=8">
+<link rel="stylesheet" href="blatt/podcast.css?v=9">
 <script src="blatt/rahmen.js?v=2"></script>
 </head>
 <body>
@@ -46,6 +46,12 @@ try {
     <div class="pc-titelzeile"><h3>Alle Folgen</h3><span id="pc-anzahl"></span></div>
     <div class="pc-liste" id="pc-liste"></div>
 
+    <section class="pc-runde" id="pc-runde" hidden aria-labelledby="pc-runde-titel">
+      <div class="pc-titelzeile"><h3 id="pc-runde-titel">Wer hier spricht</h3></div>
+      <p class="pc-runde-text">Jonas ist in jeder Folge dabei, je nach Thema moderiert eine zweite Person mit. Alle Figuren sind erfunden – sie stehen für Arbeitsbereiche der Kinder- und Jugendhilfe. Ihre Stimmen sind KI-generiert.</p>
+      <div class="pc-figuren" id="pc-figuren"></div>
+    </section>
+
     <p class="pc-fuss">Die Stimmen sind KI-generiert (ElevenLabs). Die Inhalte sind recherchiert und mit Quellen belegt – unter „Quellen“ steht zu jeder Aussage die Fundstelle mit Zeitangabe. Eigene Einschätzungen sind im Gespräch als solche zu erkennen.</p>
   </div>
 </main>
@@ -55,7 +61,7 @@ try {
   <div class="pc-qliste" id="pc-qliste"></div>
 </dialog>
 
-<script src="blatt/podcast.js?v=6"></script>
+<script src="blatt/podcast.js?v=7"></script>
 <script src="blatt/zaehlung.js?v=22" data-seite="podcast" defer></script>
 </body>
 </html>

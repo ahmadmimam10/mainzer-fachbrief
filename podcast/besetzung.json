@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Besetzung von „Zwischen den Zeilen“: Jonas ist Hauptmoderator (im Boniturm), je nach Thema moderiert eine zweite Person mit – als Mitmoderation, nicht als Gast. Ortsangaben gibt es nur bei Jonas (kein „Stadthaus“). Schlüssel = Sprechername im Skript. Beschreibung der Figuren: podcast/LEITFADEN.md, Abschnitt 2; „profil“ fasst sie je Figur zusammen (denkt, redet, haltung, saetze = typische Sätze, sparsam einsetzen). Stimmen bewusst natürlich, mit Charakter – keine Werbe- oder Hörbuchstimmen. veroeffentlichen.mjs schreibt eine öffentliche Fassung nach docs/daten/podcast-besetzung.json (ohne Stimmen-IDs).",
+  "_hinweis": "Besetzung von „Zwischen den Zeilen“: Jonas ist Hauptmoderator (im Boniturm), je nach Thema moderiert eine zweite Person mit – als Mitmoderation, nicht als Gast. Ortsangaben gibt es nur bei Jonas (kein „Stadthaus“). Schlüssel = Sprechername im Skript. Beschreibung der Figuren: podcast/LEITFADEN.md, Abschnitt 2; „profil“ fasst sie je Figur zusammen (denkt, redet, haltung, saetze = typische Sätze, sparsam einsetzen). Stimmen bewusst natürlich, mit Charakter – keine Werbe- oder Hörbuchstimmen. veroeffentlichen.mjs schreibt eine öffentliche Fassung nach docs/daten/podcast-besetzung.json (ohne Stimmen-IDs). „vorstellung“ und „satz“ erscheinen öffentlich auf der Podcast-Seite (Abschnitt „Wer hier spricht“); Avatare: docs/bilder/figuren/<schlüssel klein>.webp. Eine Figur ohne „stimme“ kann noch nicht eingesetzt werden. Nach Änderungen: node podcast/werkzeuge/besetzung-oeffentlich.mjs",
   "gastgeber": "JONAS",
   "figuren": {
     "JONAS": {
@@ -18,7 +18,9 @@
           "Ist das wirklich so?",
           "Schauen wir, was da genau steht."
         ]
-      }
+      },
+      "vorstellung": "Jonas plant Angebote für Kinder, Jugendliche und Familien – und führt durch jede Folge. Er wägt beide Seiten ab, prüft Schlüsse auf ihre Logik und fragt, wozu eine Regel am Ende gut sein soll. Ruhig im Ton, hartnäckig bei allem, was alle einfach glauben.",
+      "satz": "Ist das wirklich so?"
     },
     "MIRA": {
       "name": "Mira",
@@ -42,10 +44,43 @@
         "saetze": [
           "In der Praxis sieht das anders aus."
         ]
-      }
+      },
+      "vorstellung": "Mira arbeitet im Allgemeinen Sozialen Dienst: Kinderschutz, Hilfeplanung, Familien in schwierigen Lagen. Sie denkt vom einzelnen Fall her und fragt, wer eine neue Aufgabe im Dienst am Ende erledigt. Direkt und pragmatisch – sie widerspricht ohne Umschweife.",
+      "satz": "In der Praxis sieht das anders aus."
     },
-    "BEN": {
-      "name": "Ben",
+    "LAILA": {
+      "name": "Laila",
+      "rolle": "Jugendhilfeplanung",
+      "ort": "in einer anderen Kommune",
+      "stimme": "",
+      "stimmeName": "",
+      "tempo": 1.0,
+      "kurz": "sehr erfahrene Planerin aus einer anderen Kommune – denkt jede Idee bis in die Planungspraxis: Was machen wir jetzt damit?",
+      "themen": [
+        "Jugendhilfeplanung",
+        "Bedarfsermittlung",
+        "Bestandserhebung",
+        "Kennzahlen und Berichte",
+        "Sozialraumanalyse",
+        "Planungsaufträge",
+        "Methoden",
+        "Beteiligung",
+        "Jugendhilfeausschuss"
+      ],
+      "profil": {
+        "denkt": "erfahrungsgesättigt und realistisch; kann jede Diskussion auf grundsätzlicher, auch philosophischer Ebene mitführen, lässt Abstraktion aber nie stehen, bevor geklärt ist, was sie für Planerinnen und Planer bedeutet: Was machen wir jetzt? Wie berechnen wir das, mit welcher Methode? Was passiert mit unseren bisherigen Berechnungen? Kann einschätzen, welche Aufträge wirklich fachlich-planerisch gemeint sind, welche nur der Legitimation dienen, welche missbraucht werden oder in der Schublade landen – und warum",
+        "redet": "geht auf Jonas’ Gedanken ein und denkt sie mit ihm weiter; holt sie dann mit einem Beispiel aus der Planungspraxis auf den Boden; macht auch mal mit, obwohl sie skeptisch ist; nie von oben herab",
+        "haltung": "realistisch ohne Pessimismus: hat sich mit der Wirklichkeit abgefunden, aber innerlich nicht gekündigt; zieht die Stimmung nicht herunter und lässt sich von Jonas begeistern",
+        "saetze": [
+          "Und was heißt das jetzt für uns?",
+          "Wie rechnen wir das – mit welcher Methode?"
+        ]
+      },
+      "vorstellung": "Laila ist Jugendhilfeplanerin in einer anderen Kommune und hat sehr viel Erfahrung. Sie denkt gern grundsätzlich mit – und landet immer bei der Frage, was das für die Planung konkret bedeutet. Realistisch, nie mutlos und für eine gute Idee zu begeistern.",
+      "satz": "Und was heißt das jetzt für uns?"
+    },
+    "JENS": {
+      "name": "Jens",
       "rolle": "Schulsozialarbeit",
       "ort": "an einer Realschule plus",
       "stimme": "K5ZVtkkBnuPY6YqXs70E",
@@ -69,10 +104,12 @@
           "Und was sag ich dann der Schülerin?",
           "Das kriegt in der Schule keiner mit."
         ]
-      }
+      },
+      "vorstellung": "Jens ist Schulsozialarbeiter an einer Realschule plus und die jüngste Stimme der Runde. Er sieht alles aus der Sicht der Jugendlichen und fragt nach, was er noch nicht kennt. Locker, neugierig, zupackend.",
+      "satz": "Und was sag ich dann der Schülerin?"
     },
-    "LEONIE": {
-      "name": "Leonie",
+    "ANJA": {
+      "name": "Anja",
       "rolle": "Kita-Leitung",
       "ort": "in einer städtischen Kita",
       "stimme": "1iF3vHdwHKuVKSPDK23Z",
@@ -95,7 +132,9 @@
         "saetze": [
           "Ein Platz auf dem Papier ist noch kein Platz."
         ]
-      }
+      },
+      "vorstellung": "Anja leitet eine städtische Kita – zwischen Dienstplan, Warteliste und Elterngesprächen. Sie denkt organisatorisch und pädagogisch zugleich und macht aus abstrakten Begriffen ein Bild aus dem Alltag. Lebhaft, direkt, zuversichtlich.",
+      "satz": "Ein Platz auf dem Papier ist noch kein Platz."
     },
     "RAINER": {
       "name": "Rainer",
@@ -121,7 +160,9 @@
           "Und wer bezahlt das?",
           "Das hatten wir schon mal."
         ]
-      }
+      },
+      "vorstellung": "Rainer arbeitet seit vielen Jahren in der Wirtschaftlichen Jugendhilfe und weiß, was eine Hilfe kostet und wer sie bezahlt. Er hat manche Reform kommen und gehen sehen und erklärt Kostenregeln geduldig, Schritt für Schritt. Gelassen – ihn bringt wenig aus der Ruhe.",
+      "satz": "Und wer bezahlt das?"
     },
     "ELIF": {
       "name": "Elif",
@@ -148,10 +189,12 @@
         "saetze": [
           "Das sind zwei verschiedene Dinge."
         ]
-      }
+      },
+      "vorstellung": "Elif arbeitet in der Eingliederungshilfe und prüft, wie junge Menschen mit seelischer Behinderung teilhaben können. Sie liest Gesetze genau und achtet darauf, dass kein Kind zwischen zwei Systemen verloren geht. Ruhig, sachlich – und sie besteht auf sauberen Unterschieden.",
+      "satz": "Das sind zwei verschiedene Dinge."
     },
-    "SABINE": {
-      "name": "Sabine",
+    "MARIANA": {
+      "name": "Mariana",
       "rolle": "Amtsleitung",
       "ort": "leitet das Jugendamt",
       "stimme": "6BJSwM3QRbAChpMT6OLF",
@@ -174,7 +217,9 @@
         "saetze": [
           "Dann müssen wir sagen, was wir dafür lassen."
         ]
-      }
+      },
+      "vorstellung": "Mariana leitet das Jugendamt und steht zwischen Politik, Verwaltung und Fachdiensten. Sie denkt in Prioritäten und erklärt offen, unter welchen Zwängen entschieden wird. Ehrlich, mit Ironie – und mit Beispielen, die eine Regel bis zum Äußersten zuspitzen.",
+      "satz": "Dann müssen wir sagen, was wir dafür lassen."
     }
   }
 }

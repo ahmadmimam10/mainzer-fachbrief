@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Vertont die Hörfassungen je Ressort der neuesten Ausgaben als MP3.
 //   • Ab dem Stichtag (ELEVENLABS_AB, Vorgabe 2026-11-24): ElevenLabs Eleven v4, vier Stimmen im Wechsel
-//     (Mira, Jonas, Leonie und Ben – dieselben trockenen, studioklaren Stimmen wie im Podcast, siehe podcast/besetzung.json) –
+//     (Mira, Jonas, Anja und Jens – dieselben trockenen, studioklaren Stimmen wie im Podcast, siehe podcast/besetzung.json) –
 //     je Werktag und Ressort reihum, nie zweimal dieselbe Stimme an einem Tag. Braucht das Secret ELEVENLABS_API_KEY.
-//     Bis 27.11.2026 lasen für Leonie und Ben zwei ältere Stimmen; eine davon klang hallig („nicht so klar und studiomäßig“).
+//     Bis 27.11.2026 lasen für Anja und Jens zwei ältere Stimmen; eine davon klang hallig („nicht so klar und studiomäßig“).
 //     Zu jeder Aufnahme liefert ElevenLabs die Zeit jedes Zeichens: Daraus entstehen die Satzzeiten („marken“ in audio.json),
 //     damit der mitlaufende Text auf der Seite genau zum Ton passt (vorher geschätzt – mal eine Sekunde zu früh).
 //   • Ältere Ausgaben und jeder Ausfall von ElevenLabs (kein Schlüssel, Kontingent leer, Fehler): Azure Speech
@@ -49,7 +49,7 @@ const EL_MODELL = "eleven_v4";
 const EL_FORMAT = "mp3_44100_96";
 const EL_BYTES_PRO_SEKUNDE = 12000;        // 96 kbit/s
 const EL_STIMMEN = (sicher(process.env.ELEVENLABS_STIMMEN, /^[A-Za-zÄÖÜäöüß]+:[A-Za-z0-9]{16,32}(,[A-Za-zÄÖÜäöüß]+:[A-Za-z0-9]{16,32})*$/,
-  "Mira:zKHQdbB8oaQ7roNTiDTK,Jonas:z1EhmmPwF0ENGYE8dBE6,Leonie:1iF3vHdwHKuVKSPDK23Z,Ben:K5ZVtkkBnuPY6YqXs70E"))
+  "Mira:zKHQdbB8oaQ7roNTiDTK,Jonas:z1EhmmPwF0ENGYE8dBE6,Anja:1iF3vHdwHKuVKSPDK23Z,Jens:K5ZVtkkBnuPY6YqXs70E"))
   .split(",").map(s => { const [name, id] = s.split(":"); return { name, id }; });
 // Aussprache für ElevenLabs: Abkürzungen ausschreiben, die die Stimme sonst buchstabiert oder verschluckt.
 const AUSSPRACHE = [
