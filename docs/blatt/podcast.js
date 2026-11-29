@@ -267,8 +267,10 @@
   fenster.addEventListener("click", (e) => { if (e.target === fenster) fenster.close(); });
 
   // ---------- Laden ----------
-  fetch("daten/podcast.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => {
-    folgen = (d.folgen || []).slice().sort((a, b) => b.datum.localeCompare(a.datum) || b.nummer - a.nummer);
+  // Folgen, die in der Verwaltung ausgeblendet wurden (blatt/lage.js), tauchen hier nicht auf – auch nicht über einen alten Link.
+  Promise.all([fetch("daten/podcast.json", { cache: "no-cache" }).then((r) => r.json()), window.BONIBLATT_LAGE || Promise.resolve(null)]).then(([d, lage]) => {
+    const weg = new Set((lage && lage.versteckt) || []);
+    folgen = (d.folgen || []).filter((f) => !weg.has(f.id)).sort((a, b) => b.datum.localeCompare(a.datum) || b.nummer - a.nummer);
     if (!folgen.length) { buehne.querySelector(".pc-text").textContent = "Die erste Folge erscheint bald."; return; }
     zeigeListe();
     const wahl = folgen.find((f) => f.id === q.get("folge")) || folgen[0];

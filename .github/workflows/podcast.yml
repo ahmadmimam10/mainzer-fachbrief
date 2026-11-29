@@ -66,8 +66,20 @@ jobs:
         with:
           path: podcast/folgen/${{ steps.offen.outputs.ordner }}/audio
           key: podcast-${{ steps.offen.outputs.ordner }}-${{ github.run_id }}
+      # Archiv und Aufräumen (podcast/werkzeuge/archiv.mjs): alle Folgen nach Google Drive; belegt die Seite mehr als 80 % des
+      # Platzes, verschwinden die ältesten archivierten Folgen von der Seite. Läuft auch, wenn gerade keine neue Folge ansteht
+      # (Start von Hand) – so lässt sich das Archiv nachfüllen. Ohne Secret GDRIVE_TOKEN wird nichts hochgeladen und nichts gelöscht.
+      - name: Archiv (Google Drive) und Aufräumen
+        if: ${{ !cancelled() && (steps.produktion.outcome == 'success' || steps.offen.outputs.ordner == '') }}
+        continue-on-error: true
+        env:
+          GDRIVE_TOKEN: ${{ secrets.GDRIVE_TOKEN }}
+          GDRIVE_ORDNER: ${{ vars.GDRIVE_ORDNER }}
+        run: |
+          if [ -n "$GDRIVE_TOKEN" ]; then sudo apt-get update -qq && sudo apt-get install -y -qq rclone > /dev/null; fi
+          node podcast/werkzeuge/archiv.mjs
       - name: Speichern und Seite veröffentlichen
-        if: steps.produktion.outcome == 'success'
+        if: ${{ !cancelled() && (steps.produktion.outcome == 'success' || steps.offen.outputs.ordner == '') }}
         env:
           GH_TOKEN: ${{ github.token }}
           ORDNER: ${{ steps.offen.outputs.ordner }}
@@ -75,8 +87,10 @@ jobs:
           git config user.name "Boniblatt-Podcast"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/podcast docs/daten/podcast.json docs/daten/podcast.js docs/daten/podcast-besetzung.json
+          if [ -f daten/podcast-archiv.json ]; then git add daten/podcast-archiv.json; fi
           if git diff --cached --quiet; then echo "Nichts zu speichern."; exit 0; fi
-          git commit -q -m "Podcast: Folge $ORDNER veröffentlicht"
+          if [ -n "$ORDNER" ]; then betreff="Podcast: Folge $ORDNER veröffentlicht"; else betreff="Podcast: Archiv und Aufräumen"; fi
+          git commit -q -m "$betreff"
           ok=0
           for versuch in 1 2 3; do
             if git push -q origin HEAD:main; then ok=1; break; fi

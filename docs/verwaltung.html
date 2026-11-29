@@ -174,6 +174,15 @@ button.leicht[aria-pressed=true]{background:var(--tinte);color:var(--hell);box-s
 .balken small{display:block;color:var(--leise);font-size:12.5px}
 .balken b{font-variant-numeric:tabular-nums;font-weight:650}
 .balken li>button{align-self:center}
+.balken li>span>.punkt{margin-right:9px;vertical-align:1px}
+#s-inhalt .raster{grid-template-columns:repeat(2,minmax(0,1fr))}#s-inhalt .breit{grid-column:1/-1}
+#s-pause label{display:block;font-size:13.5px;font-weight:600;margin:14px 0 7px 2px}
+#s-pause input{width:100%;box-sizing:border-box;padding:12px 16px;border-radius:14px;border:0;box-shadow:inset 0 0 0 1.5px var(--linie2);background:transparent}
+#s-pause .zeile{margin-top:14px}#s-pause a{font-size:14px;font-weight:600}
+#s-pause.an{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--rot) 60%,transparent)}
+.s-rueck li>span{white-space:pre-line}
+#a-leben .balken b{font-weight:600;font-size:13.5px}
+@media (max-width:760px){#s-inhalt .raster{grid-template-columns:minmax(0,1fr)}}
 .balken em{grid-column:1/-1;height:6px;border-radius:9px;background:rgba(31,28,24,.06)}
 .balken em::before{content:"";display:block;height:100%;width:calc(var(--w)*1%);min-width:6px;border-radius:9px;background:var(--f,var(--akz))}
 .top li>a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-decoration:none}.top li>a:hover{text-decoration:underline}
@@ -441,6 +450,7 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
 <aside class="leiste">
   <nav class="sprung" aria-label="Bereiche">
     <a href="#ueberblick">Überblick</a>
+    <a href="#steuerung">Steuerung<i class="punkt" data-punkt="steuerung"></i></a>
     <a href="#podcast">Podcast-Themen<i class="punkt" data-punkt="podcast"></i></a>
     <a href="#besuche">Besuche</a>
     <a href="#qm">Qualitätsmanager<i class="punkt" data-punkt="qm"></i></a>
@@ -467,6 +477,7 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
 <div id="innen" hidden>
 <section id="ueberblick" aria-label="Überblick">
   <div class="ueber">
+    <a class="kachel" href="#steuerung" data-k="steuerung"><span><i class="punkt"></i>Seite</span><b>…</b><small>&nbsp;</small></a>
     <a class="kachel" href="#podcast" data-k="podcast"><span><i class="punkt"></i>Podcast-Themen</span><b>…</b><small>&nbsp;</small></a>
     <a class="kachel" href="#besuche" data-k="besuche"><span><i class="punkt"></i>Besuche</span><b>…</b><small>&nbsp;</small></a>
     <a class="kachel" href="#qm" data-k="qm"><span><i class="punkt"></i>Qualitätsmanager</span><b>…</b><small>&nbsp;</small></a>
@@ -476,6 +487,13 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
     <a class="kachel" href="#vergleich" data-k="vergleich"><span><i class="punkt"></i>DeepSeek-Vergleich</span><b>…</b><small>&nbsp;</small></a>
     <a class="kachel" href="#ablauf" data-k="ablauf"><span><i class="punkt"></i>Abruf</span><b>…</b><small>&nbsp;</small></a>
   </div>
+</section>
+
+<section id="steuerung">
+  <h2>Steuerung</h2>
+  <p class="unter">Hier greifst du direkt ein: die ganze Seite pausieren, einzelne Podcast-Folgen ausblenden, Einträge aus der Bestenliste nehmen und Rückmeldungen lesen. Alles wirkt sofort, ohne neue Veröffentlichung.</p>
+  <p class="meldung" id="s-meldung" role="alert"></p>
+  <div id="s-inhalt"><div class="karte"><p class="leer">Lädt …</p></div></div>
 </section>
 
 <section id="podcast">
@@ -535,6 +553,7 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
 <section id="ablauf">
   <h2>Was im Hintergrund <i>läuft</i></h2>
   <p class="unter">Ein Tag im Überblick, Zeiten in Winterzeit (im Sommer eine Stunde später). GitHub startet geplante Läufe oft 30 bis 60 Minuten später als eingetragen. Nichts davon läuft auf einem eigenen Rechner.</p>
+  <div class="karte abstand" id="a-leben"><h3>Lebenszeichen</h3><p class="leer">Lädt …</p></div>
   <div class="raster abstand" id="a-stand"></div>
   <div class="karte"><div class="uhr" id="a-uhr"></div></div>
 </section>
@@ -1054,6 +1073,80 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
     THEMEN = themen.themen; podcastMalen();
   }
 
+  /* ---------- Steuerung: Pause, Folgen ausblenden, Bestenliste, Rückmeldungen (Dienst: /admin/lage, /admin/liste, /admin/rueck) ---------- */
+  let LAGE = null, SFOLGEN = [];
+  const wannGenau = t => t ? new Date(t).toLocaleString("de-DE", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + " Uhr" : "unbekannt";
+  function steuerungMalen() {
+    const l = LAGE.lage, weg = new Set(l.versteckt || []), rueck = (LAGE.rueck || []).slice().reverse(), ORT = { start: "Startseite", werkstatt: "Werkstatt", kalender: "Kalender", podcast: "Podcast" };
+    kachel("steuerung", l.pause ? "pausiert" : "läuft", `${rueck.length} ${rueck.length === 1 ? "Rückmeldung" : "Rückmeldungen"}${weg.size ? ` · ${weg.size} ${weg.size === 1 ? "Folge" : "Folgen"} ausgeblendet` : ""}`, l.pause ? "stoerung" : rueck.length ? "achtung" : "gut");
+    $("#s-inhalt").innerHTML = `<div class="raster">
+      <form class="karte breit${l.pause ? " an" : ""}" id="s-pause"><h3>${l.pause ? "Die Seite ist pausiert" : "Die Seite läuft"}</h3>
+        <p style="margin:0;font-size:15px;max-width:74ch">${l.pause ? "Alle sehen gerade statt der Seite einen ruhigen Hinweis. Die Verwaltung bleibt erreichbar." : "Mit der Pause sehen alle statt der Seite einen ruhigen Hinweis – für einen großen Umbau, einen Fehler oder den Notfall. Die Verwaltung bleibt erreichbar."} Wo der Dienst nicht erreichbar ist (zum Beispiel hinter einer strengen Firmen-Sperre), greift die Pause nicht.</p>
+        <label for="s-text">Hinweistext (freiwillig)</label><input id="s-text" maxlength="240" value="${esc(l.text || "")}" placeholder="Das Mainzer Boniblatt ist bald wieder da.">
+        <div class="zeile"><button data-s="pause">${l.pause ? "Pause beenden" : "Seite jetzt pausieren"}</button>${l.pause ? `<button type="button" class="leicht" data-s="text">Nur den Text ändern</button><a href="./?durch=1" target="_blank" rel="noopener">Seite trotzdem ansehen →</a>` : ""}</div></form>
+      <div class="karte"><h3>Podcast-Folgen</h3>${SFOLGEN.length ? `<ul class="balken">${SFOLGEN.map(f => `<li><span><i class="punkt ${weg.has(f.id) ? "achtung" : "gut"}"></i>Folge ${esc(f.nummer)} · ${esc(f.titel)}<small>${esc(tagText(f.datum, { day: "numeric", month: "long", year: "numeric" }))} · ${weg.has(f.id) ? "ausgeblendet – auch keine Werbung dafür" : "sichtbar"}</small></span><button type="button" class="leicht" data-s="folge" data-id="${esc(f.id)}">${weg.has(f.id) ? "Wieder zeigen" : "Ausblenden"}</button></li>`).join("")}</ul>` : `<p class="leer">Noch keine Folge erschienen.</p>`}</div>
+      <div class="karte"><h3>Bestenliste</h3>${LAGE.liste.length ? `<ul class="balken">${LAGE.liste.map((e, i) => `<li><span>${i + 1}. ${esc(e.n)}<small>${esc(e.p)} Punkte${e.z ? " · " + esc(tagText(e.z)) : ""}</small></span><button type="button" class="leicht" data-s="liste" data-n="${esc(e.n)}">Löschen</button></li>`).join("")}</ul>` : `<p class="leer">Noch niemand eingetragen.</p>`}</div>
+      <div class="karte breit"><h3>Rückmeldungen</h3>${rueck.length ? `<ul class="balken s-rueck">${rueck.map(r => `<li><span>${esc(r.text)}<small>${esc(ORT[r.seite] || "ohne Seite")} · ${esc(wannGenau(r.am))}${r.test ? " · Test von der lokalen Vorschau" : ""}</small></span><button type="button" class="leicht" data-s="rueck" data-id="${esc(r.id)}">Löschen</button></li>`).join("")}</ul>${rueck.length > 1 ? `<div class="zeile" style="margin-top:16px"><button type="button" class="leicht" data-s="rueck-alle">Alle löschen</button></div>` : ""}` : `<p class="leer">Noch keine Rückmeldung. Der Knopf dafür steht im Fuß der Startseite.</p>`}</div></div>`;
+  }
+  async function steuerungSenden(pfad, angaben) {
+    const knoepfe = $("#s-inhalt").querySelectorAll("button"); knoepfe.forEach(k => { k.disabled = true; }); $("#s-meldung").textContent = "";
+    try {
+      const r = await fetch(DIENST + pfad, { method: "POST", headers: { Authorization: "Bearer " + encodeURIComponent(pw), "Content-Type": "application/json" }, body: JSON.stringify(angaben) });
+      const d = await r.json().catch(() => ({})); if (!r.ok || !d.lage) throw new Error(d.fehler || "Speichern hat nicht geklappt.");
+      LAGE = d; steuerungMalen();
+    } catch (x) { $("#s-meldung").textContent = x.message === "Failed to fetch" ? "Der Dienst ist nicht erreichbar." : x.message; knoepfe.forEach(k => { k.disabled = false; }); }
+  }
+  $("#s-inhalt").addEventListener("submit", e => { if (!e.target.closest("#s-pause")) return; e.preventDefault(); const an = !LAGE.lage.pause, text = $("#s-text").value.trim();
+    if (an && !confirm("Die ganze Seite jetzt pausieren? Alle sehen dann nur noch den Hinweis.")) return; steuerungSenden("/admin/lage", { pause: an, text }); });
+  $("#s-inhalt").addEventListener("click", e => { const b = e.target.closest("button[data-s]"); if (!b || b.dataset.s === "pause") return; const s = b.dataset.s;
+    if (s === "text") steuerungSenden("/admin/lage", { text: $("#s-text").value.trim() });
+    else if (s === "folge") { const weg = new Set(LAGE.lage.versteckt || []); if (weg.has(b.dataset.id)) weg.delete(b.dataset.id); else weg.add(b.dataset.id); steuerungSenden("/admin/lage", { versteckt: [...weg] }); }
+    else if (s === "liste") { if (confirm(`„${b.dataset.n}“ aus der Bestenliste löschen?`)) steuerungSenden("/admin/liste", { name: b.dataset.n }); }
+    else if (s === "rueck") steuerungSenden("/admin/rueck", { id: b.dataset.id });
+    else if (s === "rueck-alle") { if (confirm("Alle Rückmeldungen löschen?")) steuerungSenden("/admin/rueck", { alle: true }); } });
+  async function steuerungZeigen() {
+    const [r, folgen] = await Promise.all([fetch(`${DIENST}/admin/lage`, mitPw()).then(async a => ({ status: a.status, d: await a.json().catch(() => null) })).catch(() => null), json("daten/podcast.json").catch(() => null)]);
+    SFOLGEN = ((folgen && folgen.folgen) || []).slice().sort((a, b) => String(b.datum).localeCompare(String(a.datum)) || b.nummer - a.nummer);
+    if (!r || r.status !== 200 || !r.d || !r.d.lage) {
+      const alt = r && r.status === 404;
+      kachel("steuerung", "?", alt ? "Dienst noch auf altem Stand" : "gerade nicht abrufbar", "achtung");
+      $("#s-inhalt").innerHTML = `<div class="karte"><p class="leer">${alt ? "Pause, Ausblenden, Löschen und Rückmeldungen brauchen den neuen Stand des Dienstes: einmal am PC im Ordner cloudflare/bestenliste „npx.cmd wrangler deploy“ ausführen, dann erscheinen sie hier." : "Die Steuerung ist gerade nicht abrufbar."}</p></div>`; return; }
+    LAGE = r.d; steuerungMalen();
+  }
+
+  /* ---------- Lebenszeichen: Wann lief was zuletzt – und hätte es inzwischen wieder laufen müssen? (öffentliche GitHub-Angaben, ohne Schlüssel) ---------- */
+  async function lebenszeichenZeigen() {
+    const API = "https://api.github.com/repos/ahmadmimam10/mainzer-fachbrief";
+    const lauf = d => fetch(`${API}/actions/workflows/${d}/runs?per_page=1`).then(r => r.ok ? r.json() : null).then(j => j && j.workflow_runs && j.workflow_runs[0] ? { zeit: Date.parse(j.workflow_runs[0].updated_at || j.workflow_runs[0].created_at), ok: j.workflow_runs[0].conclusion === "success" || !j.workflow_runs[0].conclusion, laeuft: !j.workflow_runs[0].conclusion } : null).catch(() => null);
+    const stand = p => fetch(`${API}/commits?path=${encodeURIComponent(p)}&per_page=1`).then(r => r.ok ? r.json() : null).then(j => Array.isArray(j) && j[0] ? { zeit: Date.parse(j[0].commit.committer.date), ok: true } : null).catch(() => null);
+    const uhr = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Berlin", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false });
+    const berlin = ms => { const p = Object.fromEntries(uhr.formatToParts(new Date(ms)).map(x => [x.type, x.value])); return { tag: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday), stunde: (+p.hour % 24) + +p.minute / 60 }; };
+    // Letzter Zeitpunkt, zu dem der Lauf fertig sein sollte: Wochentage (0 = Sonntag) und Uhrzeit in Mainz; in Viertelstunden zurückgesucht.
+    const soll = (tage, stunde) => { const jetzt = Date.now(); for (let i = 0; i < 8 * 96; i++) { const t = jetzt - i * 9e5, b = berlin(t); if (tage.includes(b.tag) && Math.abs(b.stunde - stunde) < 0.13) return t; } return null; };
+    const [ausgabe, skript, aufnahme, qm, abruf, seite, stimmen] = await Promise.all([stand("daten/ausgaben"), stand("podcast/folgen"), lauf("podcast.yml"), stand("daten/qm-notizen.json"), lauf("sammeln.yml"), lauf("seite.yml"), lauf("stimmen.yml")]);
+    const WT = [1, 2, 3, 4, 5], zeilen = [
+      ["Morgenausgabe", "Claude · werktags bis 6.30 Uhr", ausgabe, soll(WT, 6.5), 3],
+      ["Podcast: Skript", "Claude · montags bis 4 Uhr", skript, soll([1], 4), 3],
+      ["Podcast: Aufnahme und Veröffentlichung", "GitHub · montags bis 5 Uhr", aufnahme, soll([1], 5), 4],
+      ["Qualitätssicherung", "Claude · montags bis 8 Uhr", qm, soll([1], 8), 2],
+      ["Quellen abrufen", "GitHub · mindestens alle acht Stunden", abruf, Date.now(), 8],
+      ["Stimmen und Themen holen", "GitHub · mindestens einmal am Tag", stimmen, Date.now(), 30],
+      ["Seite veröffentlichen", "GitHub · nach jeder Änderung", seite, null, 0],
+    ];
+    let schlimmstes = "gut";
+    const reihen = zeilen.map(([name, wann, l, faellig, vorlaufStd]) => {
+      let zustand = "gut", wort = "in Ordnung";
+      if (!l) { zustand = "achtung"; wort = "nicht abrufbar"; }
+      else if (!l.ok) { zustand = "stoerung"; wort = "fehlgeschlagen"; }
+      else if (l.laeuft) { wort = "läuft gerade"; }
+      else if (faellig && l.zeit < faellig - vorlaufStd * 36e5) { zustand = "stoerung"; wort = "überfällig"; }
+      if (zustand === "stoerung" || (zustand === "achtung" && schlimmstes === "gut")) schlimmstes = zustand;
+      return `<li><span><i class="punkt ${zustand}"></i>${esc(name)}<small>${esc(wann)} · zuletzt ${esc(l ? wannGenau(l.zeit) : "unbekannt")}</small></span><b>${wort}</b></li>`;
+    });
+    $("#a-leben").innerHTML = `<h3>Lebenszeichen</h3><ul class="balken">${reihen.join("")}</ul><p class="leer" style="font-size:13px;margin-top:14px">Stand beim Öffnen dieser Seite. „Überfällig“ heißt: Der Lauf hätte inzwischen fertig sein müssen. Der Dienst hinter Zählung, Bestenliste und Steuerung antwortet – sonst wärst du nicht angemeldet.</p>`;
+    if (schlimmstes !== "gut") { const e = document.querySelector('.kachel[data-k="ablauf"] .punkt'), p = document.querySelector('[data-punkt="ablauf"]'); [e, p].forEach(x => { if (x && !(schlimmstes === "achtung" && x.classList.contains("stoerung"))) x.className = "punkt " + schlimmstes; }); }
+  }
+
   /* ---------- Abläufe ---------- */
   async function ablaufZeigen() {
     const [status, ausgaben, quellen] = await Promise.all([json("daten/status.json").catch(() => null), json("daten/ausgaben.json").catch(() => null), json(ROH + "quellen.json").catch(() => null)]);
@@ -1091,7 +1184,7 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
       const s = await statistik(vorTagen(29), iso(new Date()));
       $("#tor").hidden = true; $("#innen").hidden = false; document.body.classList.remove("zu");
       $("#kopf-stand").textContent = "Stand: " + new Date().toLocaleString("de-DE", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) + " Uhr";
-      besucheZeigen(s); podcastZeigen(); qmZeigen(); leserZeigen(); quellenZeigen(); notionZeigen(); verbrauchZeigen(); vergleichZeigen(); systemZeigen(); ablaufZeigen(); leisteBeobachten();
+      besucheZeigen(s); steuerungZeigen(); podcastZeigen(); qmZeigen(); leserZeigen(); quellenZeigen(); notionZeigen(); verbrauchZeigen(); vergleichZeigen(); systemZeigen(); ablaufZeigen().then(lebenszeichenZeigen, lebenszeichenZeigen); leisteBeobachten();
     } catch (err) { pw = ""; $("#tor-meldung").textContent = err.message === "Failed to fetch" ? "Der Dienst ist nicht erreichbar." : err.message; }
   });
 })();

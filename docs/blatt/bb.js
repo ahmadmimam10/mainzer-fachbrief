@@ -87,9 +87,24 @@
         <img src="bilder/ahmed-imam.jpg" alt="Ahmed Imam" width="120" height="120" loading="lazy"></a>
       <div class="f-wer"><p class="f-klein">Ein Projekt von</p><p class="f-name">Ahmed <i>Imam</i></p>
         <p class="f-links"><a href="https://www.linkedin.com/in/ahmadmimam10/" target="_blank" rel="author noopener">LinkedIn</a><a href="https://github.com/ahmadmimam10" target="_blank" rel="author noopener">GitHub-Profil</a><a href="https://github.com/ahmadmimam10/mainzer-fachbrief" target="_blank" rel="noopener">Quellcode</a><a href="mailto:ahmadmimam10@gmail.com">ahmadmimam10@gmail.com</a></p></div>
-      <div class="f-ueber"><strong>Über das <i>Boniblatt</i></strong><span>Testphase · automatisch zusammengestellt, redaktionell gewichtet</span><span class="f-modell">Aufbau: Claude Fable 5.2 (high) · Redaktion: Claude Sonnet 5.5</span><a class="f-mehr" href="ueber.html">Werkstatt und Geschichte <span aria-hidden="true">→</span></a><a class="f-mehr" href="kalender.html">Fundstück-Kalender 2027 <span aria-hidden="true">→</span></a><a class="f-mehr" href="verwaltung.html">Verwaltung <span aria-hidden="true">→</span></a></div>
+      <div class="f-ueber"><strong>Über das <i>Boniblatt</i></strong><span>Testphase · automatisch zusammengestellt, redaktionell gewichtet</span><span class="f-modell">Aufbau: Claude Fable 5.2 (high) · Redaktion: Claude Sonnet 5.5</span><a class="f-mehr" href="ueber.html">Werkstatt und Geschichte <span aria-hidden="true">→</span></a><a class="f-mehr" href="kalender.html">Fundstück-Kalender 2027 <span aria-hidden="true">→</span></a><button type="button" class="f-mehr f-rueck" hidden>Rückmeldung geben <span aria-hidden="true">→</span></button><a class="f-mehr" href="verwaltung.html">Verwaltung <span aria-hidden="true">→</span></a></div>
     </footer></div>`;
   const raster = wurzel.querySelector("#kacheln");
+  // ---- Rückmeldung an die Redaktion: Der Knopf im Fuß erscheint, sobald der Dienst Rückmeldungen annimmt (blatt/lage.js).
+  //      Gespeichert werden nur Text und Zeitpunkt; zu lesen sind sie allein in der Verwaltung. ----
+  const RUECK_URL = "https://boniblatt-bestenliste.ahmadmimam10.workers.dev/r";
+  (window.BONIBLATT_LAGE || Promise.resolve(null)).then(l => { const knopf = wurzel.querySelector(".f-rueck"); if (!l || !l.rueck || !knopf) return; knopf.hidden = false;
+    knopf.addEventListener("click", () => { let d = wurzel.querySelector(".bb-rueck");
+      if (!d) { wurzel.insertAdjacentHTML("beforeend", `<dialog class="bb-archiv bb-rueck" aria-label="Rückmeldung an die Redaktion"><form method="dialog"><button class="ar-zu" aria-label="Schließen">×</button></form>
+        <h3>Deine <i>Rückmeldung</i></h3><p class="ru-text">Was gefällt dir, was fehlt, was stimmt nicht? Die Nachricht kommt ohne Absender an – wer eine Antwort möchte, schreibt den Namen dazu.</p>
+        <form class="ru-form"><textarea name="t" rows="5" maxlength="1200" minlength="5" required aria-label="Deine Rückmeldung"></textarea><div class="ru-fuss"><span class="ru-meld" role="status"></span><button type="submit">Abschicken</button></div></form></dialog>`);
+        d = wurzel.querySelector(".bb-rueck"); d.addEventListener("click", e => { if (e.target === d) d.close(); });
+        d.querySelector(".ru-form").addEventListener("submit", async e => { e.preventDefault(); const f = e.target, b = f.querySelector("button"), m = f.querySelector(".ru-meld"); b.disabled = true; m.textContent = "";
+          try { const r = await fetch(RUECK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: f.t.value, seite: "start" }) }), a = await r.json().catch(() => ({}));
+            if (!r.ok) throw new Error(a.fehler || "Das hat gerade nicht geklappt."); f.t.value = ""; m.textContent = "Danke – ist angekommen."; setTimeout(() => { if (d.open) d.close(); }, 1600); }
+          catch (x) { m.textContent = x instanceof TypeError ? "Gerade nicht erreichbar. Bitte später noch einmal." : x.message; }
+          b.disabled = false; }); }
+      d.querySelector(".ru-meld").textContent = ""; d.showModal(); d.querySelector("textarea").focus(); }); });
 
   // ---- Wetter und Jahreszeit laufen unten dezent weiter: wenige fallende Teilchen, ein paar bleiben auf den Kacheln liegen ----
   const heute = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date());

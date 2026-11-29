@@ -284,6 +284,19 @@ Voraussetzungen: `ELEVENLABS_API_KEY` als Windows-Benutzervariable, ffmpeg (wing
 
 ---
 
+### Archiv in Google Drive und Aufräumen (Wunsch vom 29.11.2026)
+
+- **Alle Folgen liegen dauerhaft in Google Drive.** Nach jeder Produktion kopiert `podcast/werkzeuge/archiv.mjs` die MP3s aus `docs/podcast/` in den Drive-Ordner „Boniblatt-Podcast“ und trägt in `daten/podcast-archiv.json` ein, was dort mit gleicher Größe angekommen ist.
+- **Auf der Seite bleiben Folgen, bis 80 % des Platzes belegt sind** (GitHub Pages: 1 GB für die ganze Seite, eine Folge ≈ 16 MB). Darüber verschwinden fortlaufend die ältesten Folgen von der Seite – nur solche, die im Archiv liegen; die jüngsten vier bleiben immer.
+- **Einmalige Einrichtung** (ohne sie wird nichts hochgeladen und nichts gelöscht):
+  1. Am PC `rclone` installieren (`winget install Rclone.Rclone`) und `rclone authorize "drive" --drive-scope drive.file` ausführen; im Browser mit dem Google-Konto anmelden und zustimmen. Die Zustimmung darf nur Dateien nennen, „die Sie mit dieser App verwenden“ – nicht alle Dateien in Drive.
+  2. Die ausgegebene Zeile in geschweiften Klammern (`{"access_token": …}`) als Secret **GDRIVE_TOKEN** im Repository eintragen (GitHub → Settings → Secrets and variables → Actions).
+  3. Wer einen anderen Ordnernamen möchte: Variable **GDRIVE_ORDNER** anlegen.
+  4. „Podcast produzieren“ einmal von Hand starten (leeres Feld): Der Lauf nimmt nichts auf, füllt aber das Archiv mit allen vorhandenen Folgen.
+- Das Git-Repository selbst wird durch das Entfernen nicht kleiner (alte Fassungen bleiben in der Historie). Wird das einmal zum Thema, ist der nächste Schritt, die MP3s gar nicht mehr im Repository zu halten.
+
+---
+
 ## 9. Kosten (ElevenLabs, Stand 24.11.2026)
 
 Abo **Creator**, ≈ 130.000 Credits im Monat (Kontingent wird am 24. neu aufgeladen).

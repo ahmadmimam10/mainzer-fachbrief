@@ -399,7 +399,15 @@ body{background:#f6f4ef}
 .g-pfeil{font-size:17px;opacity:.35;transition:opacity .3s,translate .3s}.g-eintrag:hover .g-pfeil{opacity:1;translate:2px -2px}
 .g-leer{margin:0;padding:14px 0;border-top:1.5px solid color-mix(in srgb,var(--tinte) 12%,transparent);font-size:15px;opacity:.65}
 #e a.los-karte{text-decoration:none}#e a.los-karte.f0{color:var(--at)}#e a.los-karte.f1{color:var(--bt)}#e a.los-karte.f2{color:var(--ct)}#e a.los-karte.f3{color:var(--dt)}#e a.los-karte.f4{color:var(--et)}
-#e a.f-mehr+a.f-mehr{margin-top:0}
+#e a.f-mehr+a.f-mehr,#e button.f-mehr+a.f-mehr{margin-top:0}
+#e button.f-mehr{justify-self:start;margin:0;padding:0;border:0;background:none;color:var(--p2);font:inherit;font-weight:650;text-align:left;cursor:pointer}
+.bb-rueck{width:min(560px,94vw)}
+.bb .ru-text{margin:0 0 14px;font-size:15.5px;line-height:1.5;opacity:.75}
+.ru-form textarea{display:block;width:100%;box-sizing:border-box;padding:14px 16px;border:2px solid var(--tinte);border-radius:18px;background:#fff;color:var(--tinte);font:500 16px/1.45 "Bricolage Grotesque",var(--sans);resize:vertical}
+.ru-fuss{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px}
+.ru-fuss button{flex:none;padding:12px 22px;border:0;border-radius:999px;background:var(--tinte);color:var(--pap);font:650 15px/1 "Bricolage Grotesque",var(--sans);cursor:pointer}
+.ru-fuss button:disabled{opacity:.5}
+.bb .ru-meld{font-size:14px;opacity:.8}
 @media (max-width:960px){
   .rat-spalten{grid-template-columns:minmax(0,1fr)}
   .st-karten{height:200px;margin-right:64px}

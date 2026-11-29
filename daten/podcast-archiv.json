@@ -1,0 +1,9 @@
+{
+ "info": "Podcast-Folgen, die sicher im Archiv (Google Drive) liegen: Dateiname → Größe in Bytes und Zeitpunkt. Geschrieben von podcast/werkzeuge/archiv.mjs; nur was hier steht, darf von der Seite verschwinden.",
+ "folgen": {
+  "folge-01-strukturreform.mp3": {
+   "bytes": 16777214,
+   "am": "2026-11-29T17:15:30.292Z"
+  }
+ }
+}

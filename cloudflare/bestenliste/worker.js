@@ -11,7 +11,14 @@
 //   Es wird nur hochgezählt: Tag, Art, Ziel, Anzahl. Keine Adresse, keine Kennung, kein Cookie, keine Uhrzeit –
 //   aus den Zahlen lässt sich kein einzelner Besuch und keine Person ablesen.
 //
+// Lage der Seite und Rückmeldungen (docs/blatt/lage.js, docs/blatt/bb.js)
+//   GET  /lage → { pause, text, versteckt: [Folgen-Kennungen], rueck: true }   fragt jede Seite beim Laden ab
+//   POST /r    → { text, seite }   Rückmeldung an die Redaktion; gespeichert werden nur Text, Seite und Zeitpunkt (höchstens 200)
+//
 // Verwaltung (docs/verwaltung.html) – nur mit dem Passwort aus dem Secret ADMIN_PASSWORT (Kopfzeile „Authorization: Bearer …“)
+//   GET /admin/lage → { lage: { pause, text, versteckt: [Folgen-Kennungen] }, liste: [ganze Bestenliste], rueck: [Rückmeldungen] }
+//     POST /admin/lage { pause?, text?, versteckt? } – Seite pausieren, Hinweistext, Podcast-Folgen ausblenden
+//     POST /admin/liste { name } – einen Eintrag aus der Bestenliste löschen · POST /admin/rueck { id } oder { alle: true } – Rückmeldungen löschen
 //   GET /admin/statistik?von=JJJJ-MM-TT&bis=JJJJ-MM-TT → Aufrufe und Klicks je Tag, Seiten, Geräte, Aktionen, meistgeklickte Links
 //   GET /admin/merk → { aus: [Kennungen] } · POST /admin/merk { id, aus: true|false } – welche Notizen des Qualitätsmanagers ausgeblendet sind
 //   GET /admin/wahl → { tage: { JJJJ-MM-TT: {…} } } · POST /admin/wahl { tag, stimmen: [...] } – Häkchen im Vergleich Claude ↔ DeepSeek
@@ -61,18 +68,25 @@ async function umweg(anfrage, url) {
   } catch (f) { return klar("Abruf gescheitert: " + String((f && f.name) || f).slice(0, 80), 504); }
 }
 
-const ERLAUBT = ["https://boniblatt-mainz.de", "https://www.boniblatt-mainz.de", "http://localhost:8766", "http://127.0.0.1:8766"];
+const ERLAUBT = ["https://boniblatt-mainz.de", "https://www.boniblatt-mainz.de", "http://localhost:8766", "http://127.0.0.1:8766", "http://localhost:8765"];
 const SCHLUESSEL = "bestenliste", BEHALTEN = 50, ZEIGEN = 20, MAX_PUNKTE = 400;
 const NAME = /^[\p{L}\p{N}][\p{L}\p{N} ._-]{1,11}$/u;
 // Teilwort-Sperre nur für Eindeutiges (sonst träfe es Namen wie „Nazim“ oder „Lars Ch.“); der Rest nur als ganzer Name.
 const SPERRE = /(hitler|siegheil|fick|fotze|hure|nutte|wichs|schlampe|penis|porn|nigg|kanak|schwuchtel|spast|missgeburt|fuck|bitch|cunt)|^(nazis?|arsch|sex|heil)$/i;
 const SEITEN = ["start", "werkstatt", "kalender", "podcast"], AKTION = /^[a-z][a-z0-9:-]{1,39}$/, TAG = /^\d{4}-\d{2}-\d{2}$/;
-const FEHL_MAX = 8, FEHL_SPERRE = 900;
+const FEHL_MAX = 8, FEHL_GESAMT = 200, FEHL_SPERRE = 900;
+// Lage der Seite (KV „lage“): Pause-Schalter mit Text und die ausgeblendeten Podcast-Folgen – die Seiten fragen das bei jedem Aufruf ab.
+// Rückmeldungen der Leserinnen und Leser (KV „rueck“): nur Text, Seite und Zeitpunkt, höchstens RUECK_MAX, zu sehen nur in der Verwaltung.
+const FOLGE_ID = /^[a-z0-9][a-z0-9-]{3,60}$/, RUECK_MAX = 200, RUECK_SEITEN = ["start", "werkstatt", "kalender", "podcast"];
+const LAGE_LEER = { pause: false, text: "", versteckt: [], geaendert: "" };
 const RESSORTS = ["jugendhilfeplanung", "fruehe-hilfen", "quartiersmanagement"], KENNUNG = /^[A-Za-z0-9_-]{1,40}$/, MELDUNG = /^[0-9a-f]{10}$/;
 
 const antwort = (daten, status, kopf) => new Response(JSON.stringify(daten), { status, headers: kopf });
 const lesen = async env => { try { const l = JSON.parse((await env.LISTE.get(SCHLUESSEL)) || "[]"); return Array.isArray(l) ? l : []; } catch { return []; } };
 const oeffentlich = l => l.slice(0, ZEIGEN).map(e => ({ n: e.n, p: e.p }));
+const lageLesen = async env => { try { const l = JSON.parse((await env.LISTE.get("lage")) || "null"); if (l && typeof l === "object") return { ...LAGE_LEER, ...l, versteckt: Array.isArray(l.versteckt) ? l.versteckt : [] }; } catch { /* leer */ } return { ...LAGE_LEER }; };
+const rueckLesen = async env => { try { const l = JSON.parse((await env.LISTE.get("rueck")) || "[]"); return Array.isArray(l) ? l : []; } catch { return []; } };
+const hex = async (s, n) => [...(await hash(s))].slice(0, n).map(b => b.toString(16).padStart(2, "0")).join("");
 const heute = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date());
 const hash = async s => new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
 const gleich = async (a, b) => { const x = await hash(a), y = await hash(b); let d = 0; for (let i = 0; i < x.length; i++) d |= x[i] ^ y[i]; return d === 0; };
@@ -164,20 +178,25 @@ function wahlPruefen(d) {
 }
 
 async function verwaltung(anfrage, env, url, kopf) {
-  if (anfrage.method !== "GET" && !(anfrage.method === "POST" && ["/admin/merk", "/admin/wahl", "/admin/antwort", "/admin/podcast"].includes(url.pathname))) return antwort({ fehler: "Nicht erlaubt." }, 405, kopf);
+  if (anfrage.method !== "GET" && !(anfrage.method === "POST" && ["/admin/merk", "/admin/wahl", "/admin/antwort", "/admin/podcast", "/admin/lage", "/admin/liste", "/admin/rueck"].includes(url.pathname))) return antwort({ fehler: "Nicht erlaubt." }, 405, kopf);
   if (!env.ADMIN_PASSWORT) return antwort({ fehler: "Es ist noch kein Passwort hinterlegt (Secret ADMIN_PASSWORT)." }, 503, kopf);
-  const fehl = Number(await env.LISTE.get("adminfehl")) || 0;
-  if (fehl >= FEHL_MAX) return antwort({ fehler: "Zu viele falsche Versuche. In 15 Minuten geht es wieder." }, 429, kopf);
+  // Bremse gegen Durchprobieren: je Adresse FEHL_MAX Versuche in 15 Minuten, dazu eine hohe Gesamtgrenze. So kann niemand mit ein
+  // paar falschen Eingaben die Verwaltung für alle sperren. Lässt sich der Zähler nicht speichern, gilt der Versuch als gesperrt.
+  const fehlSpur = "adminfehl:" + await hex((anfrage.headers.get("CF-Connecting-IP") || "?") + "|boniblatt", 8);
+  const fehl = Number(await env.LISTE.get(fehlSpur)) || 0, gesamt = Number(await env.LISTE.get("adminfehl")) || 0;
+  if (fehl >= FEHL_MAX || gesamt >= FEHL_GESAMT) return antwort({ fehler: "Zu viele falsche Versuche. In 15 Minuten geht es wieder." }, 429, kopf);
   let angabe = (anfrage.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
   try { angabe = decodeURIComponent(angabe); } catch { angabe = ""; }   // die Seite schickt es URL-kodiert, weil Kopfzeilen keine Umlaute vertragen
   if (!angabe || !(await gleich(angabe, env.ADMIN_PASSWORT))) {
-    await env.LISTE.put("adminfehl", String(fehl + 1), { expirationTtl: FEHL_SPERRE });
+    try { await env.LISTE.put(fehlSpur, String(fehl + 1), { expirationTtl: FEHL_SPERRE }); await env.LISTE.put("adminfehl", String(gesamt + 1), { expirationTtl: FEHL_SPERRE }); }
+    catch { return antwort({ fehler: "Die Anmeldung ist gerade nicht möglich. Bitte später noch einmal." }, 429, kopf); }
     return antwort({ fehler: "Das Passwort stimmt nicht." }, 401, kopf);
   }
   if (url.pathname === "/admin/merk") {
     let aus = []; try { const l = JSON.parse((await env.LISTE.get("merk")) || "[]"); if (Array.isArray(l)) aus = l; } catch { /* leer */ }
     if (anfrage.method === "POST") {
-      let d; try { d = await anfrage.json(); } catch { return antwort({ fehler: "Die Angaben waren nicht lesbar." }, 400, kopf); }
+      let d; try { d = await anfrage.json(); } catch { d = null; }
+      if (!d || typeof d !== "object") return antwort({ fehler: "Die Angaben waren nicht lesbar." }, 400, kopf);
       const id = String(d.id ?? "");
       if (!/^[a-z0-9][a-z0-9-]{3,59}$/.test(id)) return antwort({ fehler: "Unbekannte Notiz." }, 400, kopf);
       aus = aus.filter(x => x !== id); if (d.aus) aus.push(id);
@@ -227,6 +246,29 @@ async function verwaltung(anfrage, env, url, kopf) {
       return antwort({ gespeichert: jetzt, themen: neu }, 200, kopf);
     }
     return antwort({ themen: await podcastLesen(env) }, 200, kopf);
+  }
+  // Lage der Seite, Bestenliste und Rückmeldungen: ein Abruf für die Verwaltung; je ein Weg zum Ändern.
+  if (url.pathname === "/admin/lage" || url.pathname === "/admin/liste" || url.pathname === "/admin/rueck") {
+    let lage = await lageLesen(env), liste = await lesen(env), rueck = await rueckLesen(env);
+    if (anfrage.method === "POST") {
+      let d; try { d = await anfrage.json(); } catch { d = null; }
+      if (!d || typeof d !== "object") return antwort({ fehler: "Die Angaben waren nicht lesbar." }, 400, kopf);
+      if (url.pathname === "/admin/lage") {
+        const versteckt = Array.isArray(d.versteckt) ? [...new Set(d.versteckt.map(String))] : lage.versteckt;
+        if (versteckt.length > 300 || versteckt.some(x => !FOLGE_ID.test(x))) return antwort({ fehler: "Unbekannte Folge." }, 400, kopf);
+        lage = { pause: "pause" in d ? d.pause === true : lage.pause, text: "text" in d ? String(d.text ?? "").replace(/\s+/g, " ").trim().slice(0, 240) : lage.text, versteckt, geaendert: new Date().toISOString() };
+        await env.LISTE.put("lage", JSON.stringify(lage));
+      } else if (url.pathname === "/admin/liste") {
+        const klein = String(d.name ?? "").normalize("NFC").trim().toLowerCase();
+        if (!klein || !liste.some(e => e.n.toLowerCase() === klein)) return antwort({ fehler: "Diesen Eintrag gibt es nicht." }, 404, kopf);
+        liste = liste.filter(e => e.n.toLowerCase() !== klein); await env.LISTE.put(SCHLUESSEL, JSON.stringify(liste));
+      } else {
+        const id = String(d.id ?? "");
+        if (d.alle === true) rueck = []; else if (rueck.some(r => r.id === id)) rueck = rueck.filter(r => r.id !== id); else return antwort({ fehler: "Diese Rückmeldung gibt es nicht." }, 404, kopf);
+        await env.LISTE.put("rueck", JSON.stringify(rueck));
+      }
+    }
+    return antwort({ lage, liste: liste.map(e => ({ n: e.n, p: e.p, z: e.z || "" })), rueck }, 200, kopf);
   }
   if (url.pathname === "/admin/daumen") {
     const ab = new Date(Date.now() - 62 * 864e5).toISOString().slice(0, 7), monate = {};
@@ -278,6 +320,27 @@ export default {
       if (zuViel(anfrage.headers.get("CF-Connecting-IP") || "?")) return antwort({ fehler: "Zu viele Abrufe." }, 429, kopf);
       return antwort({ stand: new Date().toISOString(), wahl: await wahlLesen(env), daumen: await daumenLesen(env, "2026-01"), antworten: await antwortenLesen(env), podcast: await podcastLesen(env) }, 200, kopf);
     }
+    // Lage der Seite: Pause und ausgeblendete Folgen – jede Seite fragt das beim Laden ab („rueck“ sagt ihr, dass Rückmeldungen ankommen).
+    if (url.pathname === "/lage") {
+      if (anfrage.method !== "GET") return antwort({ fehler: "Nicht erlaubt." }, 405, kopf);
+      const l = await lageLesen(env);
+      return antwort({ pause: l.pause === true, text: l.text || "", versteckt: l.versteckt, rueck: true }, 200, kopf);
+    }
+    // Rückmeldung an die Redaktion: nur von der Seite selbst, kurzer Text, je Adresse eine pro Minute; gespeichert wird keine Adresse.
+    if (url.pathname === "/r") {
+      if (anfrage.method !== "POST") return antwort({ fehler: "Nicht erlaubt." }, 405, kopf);
+      if (!ERLAUBT.includes(herkunft)) return antwort({ fehler: "Rückmeldungen gehen nur von der Seite des Boniblatts aus." }, 403, kopf);
+      let d; try { d = JSON.parse((await anfrage.text()).slice(0, 4000)); } catch { d = null; }
+      const text = String((d && d.text) ?? "").replace(/\r/g, "").replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim().slice(0, 1200);
+      if (!d || typeof d !== "object" || text.length < 5) return antwort({ fehler: "Bitte ein paar Worte schreiben." }, 400, kopf);
+      const ip = anfrage.headers.get("CF-Connecting-IP") || "?", spur = "rr:" + await hex(ip + "|boniblatt", 8);
+      if (zuViel(ip) || await env.LISTE.get(spur)) return antwort({ fehler: "Kurz durchatmen – in einer Minute geht die nächste Rückmeldung." }, 429, kopf);
+      await env.LISTE.put(spur, "1", { expirationTtl: 60 });
+      const rueck = await rueckLesen(env);
+      rueck.push({ id: crypto.randomUUID().replace(/-/g, "").slice(0, 12), text, seite: RUECK_SEITEN.includes(d.seite) ? d.seite : "", am: new Date().toISOString(), ...(herkunft.startsWith("http://") ? { test: true } : {}) });
+      await env.LISTE.put("rueck", JSON.stringify(rueck.slice(-RUECK_MAX)));
+      return antwort({ ok: true }, 200, kopf);
+    }
     if (url.pathname.startsWith("/admin/")) return verwaltung(anfrage, env, url, kopf);
     if (url.pathname !== "/") return antwort({ fehler: "Unbekannt." }, 404, kopf);
 
@@ -285,7 +348,8 @@ export default {
     if (anfrage.method !== "POST") return antwort({ fehler: "Nicht erlaubt." }, 405, kopf);
     if (!ERLAUBT.includes(herkunft)) return antwort({ fehler: "Einträge gehen nur von der Seite des Boniblatts aus." }, 403, kopf);
 
-    let d; try { d = await anfrage.json(); } catch { return antwort({ fehler: "Die Angaben waren nicht lesbar." }, 400, kopf); }
+    let d; try { d = await anfrage.json(); } catch { d = null; }
+    if (!d || typeof d !== "object") return antwort({ fehler: "Die Angaben waren nicht lesbar." }, 400, kopf);
     const name = String(d.name ?? "").normalize("NFC").replace(/\s+/g, " ").trim(), punkte = Number(d.punkte), dauer = Number(d.dauer);
     if (!NAME.test(name)) return antwort({ fehler: "Bitte 2 bis 12 Zeichen: Buchstaben, Ziffern, Leerzeichen, Punkt oder Strich." }, 400, kopf);
     if (SPERRE.test(name.replace(/[ ._-]/g, ""))) return antwort({ fehler: "Diesen Namen nehmen wir nicht auf." }, 400, kopf);
