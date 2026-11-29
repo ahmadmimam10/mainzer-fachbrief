@@ -5,25 +5,11 @@
    "name": "Jonas",
    "rolle": "Jugendhilfeplanung",
    "ort": "oben im Boniturm",
-   "kurz": "Hauptmoderator – glaubt erst einmal nichts, prüft jede Aussage und nimmt meist die Gegenseite ein, damit am Ende ein vollständiges Bild steht",
+   "kurz": "Hauptmoderator – sehr gut informiert, glaubt erst einmal nichts, prüft jede Aussage und nimmt meist die Gegenseite ein, damit am Ende ein vollständiges Bild steht",
    "themen": [],
-   "vorstellung": "Jonas plant Angebote für Kinder, Jugendliche und Familien – und führt durch jede Folge. Er glaubt erst einmal nichts: Jede Aussage dreht er um, auch die, die in der Jugendhilfe als selbstverständlich gelten. Im Gespräch nimmt er gern die Gegenseite ein, damit am Ende ein vollständiges Bild steht.",
-   "bild": "bilder/figuren/jonas.webp?v=a73ca2c2"
-  },
-  "MIRA": {
-   "name": "Mira",
-   "rolle": "Allgemeiner Sozialer Dienst",
-   "ort": "",
-   "kurz": "denkt vom Einzelfall und vom Schutzauftrag her – und fragt, wer das im Dienst am Ende macht",
-   "themen": [
-    "Kinderschutz",
-    "Hilfen zur Erziehung",
-    "Inobhutnahme",
-    "Familien",
-    "Pflegekinder"
-   ],
-   "vorstellung": "Mira arbeitet im Allgemeinen Sozialen Dienst: Kinderschutz, Hilfeplanung, Familien in schwierigen Lagen. Sie denkt vom einzelnen Fall her und fragt, wer eine neue Aufgabe im Dienst am Ende erledigt. Direkt und pragmatisch – sie widerspricht ohne Umschweife.",
-   "bild": "bilder/figuren/mira.webp?v=4cc4e6c4"
+   "vorstellung": "Jonas plant Angebote für Kinder, Jugendliche und Familien – und führt durch jede Folge. Er ist sehr gut informiert und bringt die Fakten mit. Glauben will er trotzdem erst einmal nichts: Jede Aussage dreht er um, auch die, die in der Jugendhilfe als selbstverständlich gelten, und nimmt gern die Gegenseite ein. Festlegen will er sich selten – das nervt manchmal.",
+   "farbe": 0,
+   "bild": "bilder/figuren/jonas.webp?v=8f99121e"
   },
   "LAILA": {
    "name": "Laila",
@@ -41,7 +27,8 @@
     "Beteiligung",
     "Jugendhilfeausschuss"
    ],
-   "vorstellung": "Laila ist Jugendhilfeplanerin in einer anderen Kommune und hat sehr viel Erfahrung. Sie denkt gern grundsätzlich mit – und landet immer bei der Frage, was das für die Planung konkret bedeutet. Realistisch, nie mutlos und für eine gute Idee zu begeistern.",
+   "vorstellung": "Laila ist Jugendhilfeplanerin in einer anderen Kommune und hat sehr viel Erfahrung. Sie denkt gern grundsätzlich mit – und landet immer bei der Frage, was das für die Planung konkret bedeutet. Realistisch, selten mutlos und für eine gute Idee zu begeistern. Nach vielen Jahren in der Steuerung gerät ihr manchmal aus dem Blick, was im Alltag der Fachkräfte wichtig ist – daran muss man sie ab und zu erinnern.",
+   "farbe": 2,
    "bild": "bilder/figuren/laila.webp?v=5e980d50"
   },
   "JENS": {
@@ -58,7 +45,8 @@
     "Startchancen",
     "psychische Gesundheit Jugendlicher"
    ],
-   "vorstellung": "Jens ist Schulsozialarbeiter an einer Realschule plus und die jüngste Stimme der Runde. Er sieht alles aus der Sicht der Jugendlichen und fragt nach, was er noch nicht kennt. Locker, neugierig, zupackend.",
+   "vorstellung": "Jens ist Schulsozialarbeiter an einer Realschule plus und die jüngste Stimme der Runde. Er sieht alles aus der Sicht der Jugendlichen und fragt nach, was er noch nicht kennt. Locker, neugierig, zupackend. Was im Amt am Geld und an Vorschriften hängt, unterschätzt er gern – und er ärgert sich, wenn umgekehrt niemand weiß, wie es in der Schule zugeht.",
+   "farbe": 3,
    "bild": "bilder/figuren/jens.webp?v=5fe8ccbe"
   },
   "ANJA": {
@@ -75,8 +63,25 @@
     "Sprachförderung",
     "Infrastruktur"
    ],
-   "vorstellung": "Anja leitet eine städtische Kita – zwischen Dienstplan, Warteliste und Elterngesprächen. Sie denkt organisatorisch und pädagogisch zugleich und macht aus abstrakten Begriffen ein Bild aus dem Alltag. Lebhaft, direkt, zuversichtlich.",
+   "vorstellung": "Anja leitet eine städtische Kita – zwischen Dienstplan, Warteliste und Elterngesprächen. Sie denkt organisatorisch und pädagogisch zugleich und macht aus abstrakten Begriffen ein Bild aus dem Alltag. Lebhaft, direkt, zuversichtlich. Ihr Maßstab ist die eigene Kita: Was dort gebraucht wird, weiß sie selbst – wozu es darüber hinaus Planung braucht, leuchtet ihr nicht immer ein.",
+   "farbe": 4,
    "bild": "bilder/figuren/anja.webp?v=30e5d520"
+  },
+  "MIRA": {
+   "name": "Mira",
+   "rolle": "Allgemeiner Sozialer Dienst",
+   "ort": "",
+   "kurz": "denkt vom Einzelfall und vom Schutzauftrag her – und fragt, wer das im Dienst am Ende macht",
+   "themen": [
+    "Kinderschutz",
+    "Hilfen zur Erziehung",
+    "Inobhutnahme",
+    "Familien",
+    "Pflegekinder"
+   ],
+   "vorstellung": "Mira arbeitet im Allgemeinen Sozialen Dienst: Kinderschutz, Hilfeplanung, Familien in schwierigen Lagen. Sie denkt vom einzelnen Fall her und fragt, wer eine neue Aufgabe im Dienst am Ende erledigt. Direkt und pragmatisch – sie widerspricht ohne Umschweife. Geht ihr eine Vorgabe gegen den Strich, kann sie auch mal trotzig werden.",
+   "farbe": 1,
+   "bild": "bilder/figuren/mira.webp?v=4cc4e6c4"
   },
   "RAINER": {
    "name": "Rainer",
@@ -91,7 +96,8 @@
     "Entgelte",
     "Haushalt"
    ],
-   "vorstellung": "Rainer arbeitet seit vielen Jahren in der Wirtschaftlichen Jugendhilfe und weiß, was eine Hilfe kostet und wer sie bezahlt. Er hat manche Reform kommen und gehen sehen und erklärt Kostenregeln geduldig, Schritt für Schritt. Gelassen – ihn bringt wenig aus der Ruhe.",
+   "vorstellung": "Rainer arbeitet seit vielen Jahren in der Wirtschaftlichen Jugendhilfe und weiß, was eine Hilfe kostet und wer sie bezahlt. Er hat manche Reform kommen und gehen sehen und erklärt Kostenregeln geduldig, Schritt für Schritt. Gelassen – ihn bringt wenig aus der Ruhe. Manchmal so sehr, dass er lieber erklärt als zuhört.",
+   "farbe": 0,
    "bild": "bilder/figuren/rainer.webp?v=3ac3a63c"
   },
   "ELIF": {
@@ -109,7 +115,8 @@
     "Autismus",
     "Lese-Rechtschreib-Schwäche"
    ],
-   "vorstellung": "Elif arbeitet in der Eingliederungshilfe und prüft, wie junge Menschen mit seelischer Behinderung teilhaben können. Sie liest Gesetze genau und achtet darauf, dass kein Kind zwischen zwei Systemen verloren geht. Ruhig, sachlich – und sie besteht auf sauberen Unterschieden.",
+   "vorstellung": "Elif arbeitet in der Eingliederungshilfe und prüft, wie junge Menschen mit seelischer Behinderung teilhaben können. Sie liest Gesetze genau und achtet darauf, dass kein Kind zwischen zwei Systemen verloren geht. Ruhig, sachlich – und sie besteht auf sauberen Unterschieden. Mit dem, was in keinen Paragrafen passt, tut sie sich schwerer.",
+   "farbe": 1,
    "bild": "bilder/figuren/elif.webp?v=75ffae4d"
   },
   "MARIANA": {
@@ -126,7 +133,8 @@
     "Steuerung",
     "Zusammenarbeit mit Schule und Gesundheit"
    ],
-   "vorstellung": "Mariana leitet das Jugendamt und steht zwischen Politik, Verwaltung und Fachdiensten. Sie denkt in Prioritäten und erklärt offen, unter welchen Zwängen entschieden wird. Ehrlich, mit Ironie – und mit Beispielen, die eine Regel bis zum Äußersten zuspitzen.",
+   "vorstellung": "Mariana leitet das Jugendamt und steht zwischen Politik, Verwaltung und Fachdiensten. Sie denkt in Prioritäten und erklärt offen, unter welchen Zwängen entschieden wird. Ehrlich, mit Ironie – und mit Beispielen, die eine Regel bis zum Äußersten zuspitzen. Sie entscheidet schnell, weil ihr Alltag das verlangt; manchmal schneller, als es der Sache guttut.",
+   "farbe": 2,
    "bild": "bilder/figuren/mariana.webp?v=1c3f1a02"
   }
  }

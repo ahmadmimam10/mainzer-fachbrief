@@ -17,7 +17,7 @@ button{font:inherit;color:inherit}
 /* ---- Kopfbereich ---- */
 .pc-oben{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:end;padding:14px 4px 26px;max-width:860px}
 .pc-kimarke{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0;font:500 14px/1.3 "Bricolage Grotesque",var(--sans);opacity:.85}
-.pc-kimarke span{display:inline-block;padding:5px 12px;border-radius:99px;background:var(--ra);color:var(--at);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.pc-kimarke span{display:inline-block;padding:5px 12px;border-radius:99px;background:var(--ra);color:var(--at);font-weight:700;font-size:14.5px}
 .bb .pc-oben .bb-gruss{grid-area:auto;margin:0;white-space:normal;font-family:"Fraunces",serif;font-weight:560;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;letter-spacing:-.04em}
 .pc-oben .bb-gruss i{font-weight:340;color:var(--ra)}
 .bb .pc-oben .bb-gruss small{max-width:36em;margin-top:16px;font-size:16px;line-height:1.45;opacity:.85}
@@ -55,13 +55,13 @@ button{font:inherit;color:inherit}
 .pc-balken.vorn{color:var(--rb);clip-path:inset(0 calc(100% - var(--fort,0) * 100%) 0 0);transition:clip-path .25s linear}
 .pc-marken{position:absolute;inset:-6px 0;pointer-events:none}
 .pc-marken i{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;border-radius:1px;background:var(--hell);opacity:.55}
-.pc-zeiger{position:absolute;top:-30px;padding:4px 8px;border-radius:7px;background:var(--hell);color:var(--tinte);font:600 12px/1 "JetBrains Mono",monospace;translate:-50% 0;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+.pc-zeiger{position:absolute;top:-30px;padding:4px 8px;border-radius:7px;background:var(--hell);color:var(--tinte);font:600 12.5px/1 "Bricolage Grotesque",var(--sans);translate:-50% 0;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap;font-variant-numeric:tabular-nums}
 .pc-spur:hover .pc-zeiger{opacity:1}
 .pc-leiste{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px}
-.pc-zeit{font:600 13px/1 "JetBrains Mono",monospace;opacity:.9}
+.pc-zeit{font:600 13.5px/1 "Bricolage Grotesque",var(--sans);opacity:.9;font-variant-numeric:tabular-nums}
 .pc-kapitel-jetzt{flex:1;min-width:10em;font:500 14px/1.2 "Bricolage Grotesque",var(--sans);opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pc-tempo{display:inline-flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.1)}
-.pc-tempo button{padding:6px 11px;border:0;border-radius:999px;background:none;font:600 12.5px/1 "JetBrains Mono",monospace;cursor:pointer;opacity:.7;transition:background .3s,opacity .3s}
+.pc-tempo button{padding:6px 11px;border:0;border-radius:999px;background:none;font:600 13px/1 "Bricolage Grotesque",var(--sans);cursor:pointer;opacity:.7;transition:background .3s,opacity .3s;font-variant-numeric:tabular-nums}
 .pc-tempo button[aria-pressed="true"]{background:var(--hell);color:var(--tinte);opacity:1}
 .pc-quellen-knopf{display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border:1.5px solid rgba(255,255,255,.3);border-radius:999px;background:none;font:600 13px/1 "Bricolage Grotesque",var(--sans);cursor:pointer;transition:background .3s,color .3s,border-color .3s}
 .pc-quellen-knopf:hover{background:var(--hell);color:var(--tinte);border-color:var(--hell)}
@@ -73,7 +73,7 @@ button{font:inherit;color:inherit}
 .pc-kapitel button{flex:none;display:flex;flex-direction:column;gap:5px;min-width:128px;max-width:200px;padding:10px 13px;border:0;border-radius:16px;background:rgba(255,255,255,.08);text-align:left;cursor:pointer;transition:background .3s,color .3s}
 .pc-kapitel button:hover{background:rgba(255,255,255,.16)}
 .pc-kapitel button.jetzt{background:var(--hell);color:var(--tinte)}
-.pc-kapitel b{font:600 11.5px/1 "JetBrains Mono",monospace;opacity:.7}
+.pc-kapitel b{font:600 12px/1 "Bricolage Grotesque",var(--sans);opacity:.7;font-variant-numeric:tabular-nums}
 .pc-kapitel span{font:560 14px/1.2 "Bricolage Grotesque",var(--sans)}
 
 /* ---- Alle Folgen ---- */
@@ -84,7 +84,7 @@ button{font:inherit;color:inherit}
 .bb .pc-folge{border-radius:24px;cursor:pointer;transition:background 1.1s,transform .4s cubic-bezier(.3,1.6,.5,1)}
 .bb .pc-folge:hover{transform:translateY(-3px)}
 .bb .pc-folge.laeuft{background:var(--rb);color:var(--bt)}
-.pc-folge .pc-nr{display:flex;align-items:center;justify-content:space-between;font:600 12.5px/1 "JetBrains Mono",monospace;opacity:.75}
+.pc-folge .pc-nr{display:flex;align-items:center;justify-content:space-between;font:600 13px/1 "Bricolage Grotesque",var(--sans);opacity:.75;font-variant-numeric:tabular-nums}
 .pc-folge h4{margin:0;font:500 24px/1.08 "Fraunces",serif;letter-spacing:-.025em}
 .bb .pc-folge p{font-size:14.5px;opacity:.8}
 .pc-folge .unten .pfeil svg{width:15px;height:15px;fill:currentColor}
@@ -104,9 +104,9 @@ button{font:inherit;color:inherit}
 .pc-zu{flex:none;width:38px;height:38px;border:0;border-radius:50%;background:rgba(0,0,0,.08);font-size:20px;line-height:1;cursor:pointer}
 .pc-zu:hover{background:var(--tinte,#1f1c18);color:var(--hell,#fbf5e9)}
 .pc-qliste{overflow-y:auto;padding:6px 24px 24px}
-.pc-qliste h4{margin:18px 0 6px;font:600 12.5px/1 "Bricolage Grotesque",var(--sans);letter-spacing:.06em;text-transform:uppercase;opacity:.55}
+.pc-qliste h4{margin:18px 0 6px;font:600 14px/1 "Bricolage Grotesque",var(--sans);opacity:.55}
 .pc-q{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:11px 0;border-top:1px solid rgba(0,0,0,.07)}
-.pc-q button{grid-row:span 2;align-self:start;padding:6px 9px;border:0;border-radius:9px;background:var(--rb,#dba63f);color:var(--bt,#231d14);font:600 12.5px/1 "JetBrains Mono",monospace;cursor:pointer;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.pc-q button{grid-row:span 2;align-self:start;padding:6px 9px;border:0;border-radius:9px;background:var(--rb,#dba63f);color:var(--bt,#231d14);font:600 13px/1 "Bricolage Grotesque",var(--sans);cursor:pointer;transition:transform .3s cubic-bezier(.3,1.7,.5,1);font-variant-numeric:tabular-nums}
 .pc-q button:hover{transform:scale(1.07)}
 .pc-q strong{font:560 15px/1.35 "Bricolage Grotesque",var(--sans)}
 .pc-q span{font:450 13.5px/1.4 "Bricolage Grotesque",var(--sans);opacity:.75}
@@ -161,27 +161,43 @@ button{font:inherit;color:inherit}
 /* Kopfzeile wie auf der Startseite: Bildzeichen und Schriftzug mittig nebeneinander */
 .bb-kopf .bb-marke a{display:inline-flex;align-items:center}
 
-/* ---- Wer hier spricht: die Figuren am Ende der Seite ---- */
-.pc-runde{margin-top:54px;margin-bottom:36px}
+/* ---- Wer hier spricht: die Figuren am Ende der Seite ----
+   Jede Karte: links das Porträt vor einer farbigen Scheibe (wie die Sonne im Logo) auf getönter Fläche, rechts Bereich, Name, Kurztext, Themen. */
+.pc-runde{margin-top:58px;margin-bottom:36px}
 .pc-runde .pc-titelzeile{margin-top:0;margin-bottom:8px}
-.bb .pc-runde-text{margin:0 4px 22px;max-width:46em;font:450 15px/1.5 "Bricolage Grotesque",var(--sans);opacity:.75}
-.pc-figuren{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.pc-figur{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:12px;padding:22px 20px 20px;border-radius:24px;background:var(--pap);
-  --fa:var(--p1);--ft:var(--t1)}
+.bb .pc-runde-text{margin:0 4px 24px;max-width:46em;font:450 15px/1.5 "Bricolage Grotesque",var(--sans);opacity:.75}
+.pc-figuren{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pc-figur{position:relative;display:grid;grid-template-columns:clamp(168px,33%,204px) minmax(0,1fr);overflow:hidden;border-radius:26px;background:var(--pap);
+  --fa:var(--p1);--ft:var(--t1);transition:translate .5s cubic-bezier(.3,1.5,.5,1)}
 .pc-figur[style*="--nr:1"]{--fa:var(--p2);--ft:var(--t2)}.pc-figur[style*="--nr:2"]{--fa:var(--p3);--ft:var(--t3)}
 .pc-figur[style*="--nr:3"]{--fa:var(--p4);--ft:var(--t4)}.pc-figur[style*="--nr:4"]{--fa:var(--p5);--ft:var(--t5)}
-.pc-kopfbild{width:112px;height:112px;border-radius:50%;overflow:hidden;background:var(--fa);color:var(--ft);display:grid;place-items:center;
-  box-shadow:0 0 0 4px var(--pap),0 0 0 5.5px color-mix(in srgb,var(--fa) 55%,transparent)}
+.pc-bildfeld{position:relative;display:grid;place-items:center;min-height:196px;background:color-mix(in srgb,var(--fa) 14%,var(--pap));overflow:hidden}
+.pc-bildfeld::after{content:"";position:absolute;inset:0 0 0 auto;width:1.5px;background:color-mix(in srgb,var(--fa) 26%,transparent)}
+.pc-sonne{position:absolute;left:50%;top:50%;width:132px;height:132px;border-radius:50%;background:var(--fa);translate:calc(-50% + 13px) calc(-50% + 11px);opacity:.92;
+  transition:translate .7s cubic-bezier(.3,1.5,.5,1)}
+.pc-kreis{position:absolute;left:50%;top:50%;width:156px;height:156px;border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--fa) 46%,transparent);translate:-50% -50%;
+  transition:rotate 1.4s cubic-bezier(.3,1,.4,1)}
+.pc-kopfbild{position:relative;width:128px;height:128px;border-radius:50%;overflow:hidden;background:#fbf6ea;color:var(--fa);display:grid;place-items:center;
+  box-shadow:0 0 0 4px var(--pap),0 10px 22px -12px rgba(31,28,24,.45)}
 .pc-kopfbild img{display:block;width:100%;height:100%;object-fit:cover}
-.pc-kopfbild span{font:500 44px/1 "Fraunces",serif;letter-spacing:-.03em;translate:0 -2px}
-.pc-wer h4{margin:0;font:500 25px/1.05 "Fraunces",serif;letter-spacing:-.025em}
-.bb .pc-rolle{margin:5px 0 0;font:600 11.5px/1.35 "JetBrains Mono",monospace;letter-spacing:.04em;text-transform:uppercase;opacity:.68}
-.bb .pc-ueber{margin:0;font:450 14.5px/1.5 "Bricolage Grotesque",var(--sans);opacity:.86}
-@media (max-width:1100px){.pc-figuren{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pc-kopfbild span{font:500 58px/1 "Fraunces",serif;letter-spacing:-.03em;translate:0 -3px}
+.pc-figur:hover .pc-sonne{translate:calc(-50% + 18px) calc(-50% + 15px)}.pc-figur:hover .pc-kreis{rotate:24deg}
+.pc-wer{display:flex;flex-direction:column;gap:9px;padding:26px 26px 20px}
+.bb .pc-rolle{margin:-2px 0 0;font:620 15.5px/1.3 "Bricolage Grotesque",var(--sans);color:color-mix(in srgb,var(--fa) 52%,var(--tinte))}
+.pc-wer h4{margin:0;font:500 clamp(30px,2.7vw,38px)/1 "Fraunces",serif;letter-spacing:-.03em}
+.bb .pc-ueber{margin:5px 0 0;font:450 15px/1.52 "Bricolage Grotesque",var(--sans);opacity:.86;text-wrap:pretty}
+.bb .pc-themen{margin:auto 0 0;padding-top:12px;border-top:1.5px solid color-mix(in srgb,var(--tinte) 9%,transparent);font:450 13.5px/1.45 "Bricolage Grotesque",var(--sans);opacity:.66}
+[data-thema="dunkel"] .pc-kopfbild{box-shadow:0 0 0 4px var(--pap),0 10px 22px -12px rgba(0,0,0,.7)}
+@media (max-width:1040px){.pc-figuren{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){
   .pc-runde{margin-top:44px}
-  .pc-figuren{grid-template-columns:minmax(0,1fr);gap:12px}
-  .pc-figur{grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:16px;padding:18px 18px 18px}
-  .pc-kopfbild{width:80px;height:80px}.pc-kopfbild span{font-size:33px}
-  .pc-ueber{grid-column:1 / -1}
+  .pc-figuren{gap:12px}
+  .pc-figur{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"bild name" "bild rolle" "text text" "themen themen";align-items:center;gap:0 16px;padding:18px 18px 16px;border-radius:22px}
+  .pc-wer{display:contents}
+  .pc-bildfeld{grid-area:bild;min-height:0;width:96px;height:96px;background:none;overflow:visible}.pc-bildfeld::after{display:none}
+  .pc-sonne{width:82px;height:82px;translate:calc(-50% + 8px) calc(-50% + 7px)}.pc-kreis{width:96px;height:96px}
+  .pc-kopfbild{width:80px;height:80px}.pc-kopfbild span{font-size:36px}
+  .pc-wer h4{grid-area:name;align-self:end;font-size:30px}.bb .pc-rolle{grid-area:rolle;align-self:start;margin-top:4px;font-size:15px}
+  .bb .pc-ueber{grid-area:text;margin-top:14px}.bb .pc-themen{grid-area:themen;margin-top:13px}
 }
+@media (prefers-reduced-motion:reduce){.pc-sonne,.pc-kreis,.pc-figur{transition:none}}

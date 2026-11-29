@@ -271,10 +271,15 @@
     const alle = Object.entries(b.figuren || {}).filter(([, f]) => f.vorstellung);
     if (!alle.length) return;
     alle.sort(([a], [c]) => (c === b.gastgeber) - (a === b.gastgeber));
-    document.getElementById("pc-figuren").innerHTML = alle.map(([k, f], i) => `<article class="pc-figur" style="--nr:${i % 5}">
-        <div class="pc-kopfbild">${f.bild ? `<img src="${esc(f.bild)}" alt="" width="192" height="192" loading="lazy" decoding="async">` : `<span aria-hidden="true">${esc(f.name.charAt(0))}</span>`}</div>
-        <div class="pc-wer"><h4>${esc(f.name)}</h4><p class="pc-rolle">${esc(f.rolle)}${k === b.gastgeber ? " · Hauptmoderation" : ""}</p></div>
-        <p class="pc-ueber">${esc(f.vorstellung)}</p></article>`).join("");
+    document.getElementById("pc-figuren").innerHTML = alle.map(([k, f], i) => {
+      const haupt = k === b.gastgeber, themen = haupt ? "In jeder Folge dabei" : (f.themen || []).slice(0, 3).join(", ");
+      return `<article class="pc-figur" style="--nr:${f.farbe ?? i % 5}">
+        <div class="pc-bildfeld" aria-hidden="true"><i class="pc-sonne"></i><i class="pc-kreis"></i>
+          <div class="pc-kopfbild">${f.bild ? `<img src="${esc(f.bild)}" alt="" width="384" height="384" loading="lazy" decoding="async">` : `<span>${esc(f.name.charAt(0))}</span>`}</div></div>
+        <div class="pc-wer"><h4>${esc(f.name)}</h4>
+          <p class="pc-rolle">${esc(f.rolle)}${haupt ? ", Hauptmoderation" : ""}</p>
+          <p class="pc-ueber">${esc(f.vorstellung)}</p>
+          ${themen ? `<p class="pc-themen">${esc(themen)}</p>` : ""}</div></article>`; }).join("");
     document.getElementById("pc-runde").hidden = false;
   }).catch(() => {});
 })();

@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Besetzung von „Zwischen den Zeilen“: Jonas ist Hauptmoderator (im Boniturm), je nach Thema moderiert eine zweite Person mit – als Mitmoderation, nicht als Gast. Ortsangaben gibt es nur bei Jonas (kein „Stadthaus“). Schlüssel = Sprechername im Skript. Beschreibung der Figuren: podcast/LEITFADEN.md, Abschnitt 2; „profil“ fasst sie je Figur zusammen (denkt, redet, haltung, saetze = typische Sätze, sparsam einsetzen). Stimmen bewusst natürlich, mit Charakter – keine Werbe- oder Hörbuchstimmen. veroeffentlichen.mjs schreibt eine öffentliche Fassung nach docs/daten/podcast-besetzung.json (ohne Stimmen-IDs). „vorstellung“ und „satz“ erscheinen öffentlich auf der Podcast-Seite (Abschnitt „Wer hier spricht“); Avatare: docs/bilder/figuren/<schlüssel klein>.webp. Eine Figur ohne „stimme“ kann noch nicht eingesetzt werden. Nach Änderungen: node podcast/werkzeuge/besetzung-oeffentlich.mjs WICHTIG: „profil“ ist der Grundton einer Figur, kein Drehbuch – meistens so, manchmal anders; alle Gefühle sind zulässig, die „saetze“ sind Beispiele und kein Pflichttext (LEITFADEN Abschnitt 2, „Rahmen, kein Käfig“).",
+  "_hinweis": "Besetzung von „Zwischen den Zeilen“: Jonas ist Hauptmoderator (im Boniturm), je nach Thema moderiert eine zweite Person mit – als Mitmoderation, nicht als Gast. Ortsangaben gibt es nur bei Jonas (kein „Stadthaus“). Schlüssel = Sprechername im Skript. Beschreibung der Figuren: podcast/LEITFADEN.md, Abschnitt 2; „profil“ fasst sie je Figur zusammen (denkt, redet, haltung, saetze = typische Sätze, sparsam einsetzen). Stimmen bewusst natürlich, mit Charakter – keine Werbe- oder Hörbuchstimmen. veroeffentlichen.mjs schreibt eine öffentliche Fassung nach docs/daten/podcast-besetzung.json (ohne Stimmen-IDs). „vorstellung“ und „satz“ erscheinen öffentlich auf der Podcast-Seite (Abschnitt „Wer hier spricht“); Avatare: docs/bilder/figuren/<schlüssel klein>.webp. Eine Figur ohne „stimme“ kann noch nicht eingesetzt werden. Nach Änderungen: node podcast/werkzeuge/besetzung-oeffentlich.mjs WICHTIG: „profil“ ist der Grundton einer Figur, kein Drehbuch – meistens so, manchmal anders; alle Gefühle sind zulässig, die „saetze“ sind Beispiele und kein Pflichttext (LEITFADEN Abschnitt 2, „Rahmen, kein Käfig“). Die Reihenfolge hier ist die Reihenfolge auf der Podcast-Seite (Jonas und Mira bewusst nicht nebeneinander); „farbe“ (0–4) wählt die Kartenfarbe passend zum Porträt. „kante“ ist die unbequeme Seite einer Figur: selten, höchstens einmal deutlich in einer Folge, nicht in jeder Folge und nie nach Schema (LEITFADEN Abschnitt 2, „Kanten“).",
   "gastgeber": "JONAS",
   "figuren": {
     "JONAS": {
@@ -9,44 +9,20 @@
       "stimme": "z1EhmmPwF0ENGYE8dBE6",
       "stimmeName": "Christian Plasa – Soft and Mild",
       "tempo": 1.0,
-      "kurz": "Hauptmoderator – glaubt erst einmal nichts, prüft jede Aussage und nimmt meist die Gegenseite ein, damit am Ende ein vollständiges Bild steht",
+      "kurz": "Hauptmoderator – sehr gut informiert, glaubt erst einmal nichts, prüft jede Aussage und nimmt meist die Gegenseite ein, damit am Ende ein vollständiges Bild steht",
       "profil": {
-        "denkt": "glaubt erst einmal nichts: skeptisch gegenüber jeder Aussage ohne Grundlage oder ohne Bezug zur Wirklichkeit – gegenüber den gängigen Sätzen der Kinder- und Jugendhilfe („das ist halt so“) genauso wie gegenüber kritischen; dreht jede Aussage nach rechts und links; prüft logisch (stimmt der Schluss, passt der Wortlaut?) und vom Ziel her (was soll für Kinder und Familien besser werden?); nicht skeptisch gegenüber dem Handeln",
+        "denkt": "sehr gut informiert – er hat die Unterlagen gelesen und bringt die meisten Fakten ins Gespräch; glaubt erst einmal nichts: skeptisch gegenüber jeder Aussage ohne Grundlage oder ohne Bezug zur Wirklichkeit – gegenüber den gängigen Sätzen der Kinder- und Jugendhilfe („das ist halt so“) genauso wie gegenüber kritischen; dreht jede Aussage nach rechts und links; prüft logisch (stimmt der Schluss, passt der Wortlaut?) und vom Ziel her (was soll für Kinder und Familien besser werden?); nicht skeptisch gegenüber dem Handeln",
         "redet": "nimmt meist die Gegenseite der Mitmoderation ein (Dialektik), um blinde Flecken zu finden und die Annahmen auf eine Grundlage zu stellen – am Ende steht eine gemeinsame Einschätzung; erklärt und ordnet ein; stimmt zu, wenn etwas gut begründet ist",
         "haltung": "nüchtern abwägend: weder Fan noch Gegner; Verständnis für die Kommunen, aber klar, wo etwas schöngerechnet ist; im Grundton ruhig, Gefühle dosiert und nicht ausgeschlossen",
         "saetze": [
           "Ist das wirklich so?",
           "Schauen wir, was da genau steht."
-        ]
+        ],
+        "kante": "legt sich selten fest: Er wägt und wägt und sagt kaum einmal klar „so ist es“. Das nervt manchmal – und die Mitmoderation darf das auch sagen („Jonas, einmal ja oder nein.“)."
       },
-      "vorstellung": "Jonas plant Angebote für Kinder, Jugendliche und Familien – und führt durch jede Folge. Er glaubt erst einmal nichts: Jede Aussage dreht er um, auch die, die in der Jugendhilfe als selbstverständlich gelten. Im Gespräch nimmt er gern die Gegenseite ein, damit am Ende ein vollständiges Bild steht.",
-      "satz": "Ist das wirklich so?"
-    },
-    "MIRA": {
-      "name": "Mira",
-      "rolle": "Allgemeiner Sozialer Dienst",
-      "ort": "",
-      "stimme": "zKHQdbB8oaQ7roNTiDTK",
-      "stimmeName": "Laura – Sharp and Professional",
-      "tempo": 1.02,
-      "kurz": "denkt vom Einzelfall und vom Schutzauftrag her – und fragt, wer das im Dienst am Ende macht",
-      "themen": [
-        "Kinderschutz",
-        "Hilfen zur Erziehung",
-        "Inobhutnahme",
-        "Familien",
-        "Pflegekinder"
-      ],
-      "profil": {
-        "denkt": "vom Einzelfall her (eine konkrete Familie vor Augen), praktisch (wer macht das, mit welcher Fallzahl?) und vom Schutzauftrag her (bleiben Kinderschutz und Rechtsanspruch gesichert?)",
-        "redet": "widerspricht direkt und knapp; beschreibt, wie ein Ablauf im Sozialen Dienst wirklich läuft",
-        "haltung": "pragmatisch-kritisch: will wissen, ob es funktioniert; manchmal genervt von neuen Pflichten, nie zynisch",
-        "saetze": [
-          "In der Praxis sieht das anders aus."
-        ]
-      },
-      "vorstellung": "Mira arbeitet im Allgemeinen Sozialen Dienst: Kinderschutz, Hilfeplanung, Familien in schwierigen Lagen. Sie denkt vom einzelnen Fall her und fragt, wer eine neue Aufgabe im Dienst am Ende erledigt. Direkt und pragmatisch – sie widerspricht ohne Umschweife.",
-      "satz": "In der Praxis sieht das anders aus."
+      "vorstellung": "Jonas plant Angebote für Kinder, Jugendliche und Familien – und führt durch jede Folge. Er ist sehr gut informiert und bringt die Fakten mit. Glauben will er trotzdem erst einmal nichts: Jede Aussage dreht er um, auch die, die in der Jugendhilfe als selbstverständlich gelten, und nimmt gern die Gegenseite ein. Festlegen will er sich selten – das nervt manchmal.",
+      "satz": "Ist das wirklich so?",
+      "farbe": 0
     },
     "LAILA": {
       "name": "Laila",
@@ -74,10 +50,12 @@
         "saetze": [
           "Und was heißt das jetzt für uns?",
           "Wie rechnen wir das – mit welcher Methode?"
-        ]
+        ],
+        "kante": "ist nach vielen Jahren ein Stück weit Teil der Verwaltung geworden: Sie weiß, wie es im Amt läuft, und denkt von der Steuerung her. Dabei gerät ihr manchmal aus dem Blick, was im operativen Bereich wichtig ist – bei den Fachkräften, den Kindern und Jugendlichen, um die es am Ende geht. Daran muss man sie ab und zu erinnern; dann nimmt sie es auf. Es ist kein Kampf gegen ihr Amt, sondern ein blinder Fleck der Steuerung."
       },
-      "vorstellung": "Laila ist Jugendhilfeplanerin in einer anderen Kommune und hat sehr viel Erfahrung. Sie denkt gern grundsätzlich mit – und landet immer bei der Frage, was das für die Planung konkret bedeutet. Realistisch, nie mutlos und für eine gute Idee zu begeistern.",
-      "satz": "Und was heißt das jetzt für uns?"
+      "vorstellung": "Laila ist Jugendhilfeplanerin in einer anderen Kommune und hat sehr viel Erfahrung. Sie denkt gern grundsätzlich mit – und landet immer bei der Frage, was das für die Planung konkret bedeutet. Realistisch, selten mutlos und für eine gute Idee zu begeistern. Nach vielen Jahren in der Steuerung gerät ihr manchmal aus dem Blick, was im Alltag der Fachkräfte wichtig ist – daran muss man sie ab und zu erinnern.",
+      "satz": "Und was heißt das jetzt für uns?",
+      "farbe": 2
     },
     "JENS": {
       "name": "Jens",
@@ -103,10 +81,12 @@
         "saetze": [
           "Und was sag ich dann der Schülerin?",
           "Das kriegt in der Schule keiner mit."
-        ]
+        ],
+        "kante": "ist manchmal blauäugig: Er kennt die Zwänge der Verwaltung nicht, unterschätzt, wie viel am Geld hängt, und denkt nicht immer das Ganze mit. Und er kann sauer werden – weil es umgekehrt genauso ist: Die Planenden wissen oft nicht, wie es in der Schule wirklich läuft."
       },
-      "vorstellung": "Jens ist Schulsozialarbeiter an einer Realschule plus und die jüngste Stimme der Runde. Er sieht alles aus der Sicht der Jugendlichen und fragt nach, was er noch nicht kennt. Locker, neugierig, zupackend.",
-      "satz": "Und was sag ich dann der Schülerin?"
+      "vorstellung": "Jens ist Schulsozialarbeiter an einer Realschule plus und die jüngste Stimme der Runde. Er sieht alles aus der Sicht der Jugendlichen und fragt nach, was er noch nicht kennt. Locker, neugierig, zupackend. Was im Amt am Geld und an Vorschriften hängt, unterschätzt er gern – und er ärgert sich, wenn umgekehrt niemand weiß, wie es in der Schule zugeht.",
+      "satz": "Und was sag ich dann der Schülerin?",
+      "farbe": 3
     },
     "ANJA": {
       "name": "Anja",
@@ -131,10 +111,40 @@
         "haltung": "zuversichtlich-realistisch: sucht Lösungen und kennt die Grenze des Machbaren genau",
         "saetze": [
           "Ein Platz auf dem Papier ist noch kein Platz."
-        ]
+        ],
+        "kante": "hält Planung im Stillen für entbehrlich: Sie kennt Bedarf und Bestand rund um ihre Kita selbst und findet, wenn jede Leitung das so machte, bräuchte es keine Steuerung. Sie sagt das nicht offen, handelt aber manchmal danach – und sieht dann nur ihre Kita, nicht das ganze Bild."
       },
-      "vorstellung": "Anja leitet eine städtische Kita – zwischen Dienstplan, Warteliste und Elterngesprächen. Sie denkt organisatorisch und pädagogisch zugleich und macht aus abstrakten Begriffen ein Bild aus dem Alltag. Lebhaft, direkt, zuversichtlich.",
-      "satz": "Ein Platz auf dem Papier ist noch kein Platz."
+      "vorstellung": "Anja leitet eine städtische Kita – zwischen Dienstplan, Warteliste und Elterngesprächen. Sie denkt organisatorisch und pädagogisch zugleich und macht aus abstrakten Begriffen ein Bild aus dem Alltag. Lebhaft, direkt, zuversichtlich. Ihr Maßstab ist die eigene Kita: Was dort gebraucht wird, weiß sie selbst – wozu es darüber hinaus Planung braucht, leuchtet ihr nicht immer ein.",
+      "satz": "Ein Platz auf dem Papier ist noch kein Platz.",
+      "farbe": 4
+    },
+    "MIRA": {
+      "name": "Mira",
+      "rolle": "Allgemeiner Sozialer Dienst",
+      "ort": "",
+      "stimme": "zKHQdbB8oaQ7roNTiDTK",
+      "stimmeName": "Laura – Sharp and Professional",
+      "tempo": 1.02,
+      "kurz": "denkt vom Einzelfall und vom Schutzauftrag her – und fragt, wer das im Dienst am Ende macht",
+      "themen": [
+        "Kinderschutz",
+        "Hilfen zur Erziehung",
+        "Inobhutnahme",
+        "Familien",
+        "Pflegekinder"
+      ],
+      "profil": {
+        "denkt": "vom Einzelfall her (eine konkrete Familie vor Augen), praktisch (wer macht das, mit welcher Fallzahl?) und vom Schutzauftrag her (bleiben Kinderschutz und Rechtsanspruch gesichert?)",
+        "redet": "widerspricht direkt und knapp; beschreibt, wie ein Ablauf im Sozialen Dienst wirklich läuft",
+        "haltung": "pragmatisch-kritisch: will wissen, ob es funktioniert; manchmal genervt von neuen Pflichten, nie zynisch",
+        "saetze": [
+          "In der Praxis sieht das anders aus."
+        ],
+        "kante": "wird manchmal wie eine rebellische Teenagerin: trotzig gegen Vorgaben „von oben“, mit Augenrollen und einem „Mach ich nicht mit“, bevor sie die Sache zu Ende gedacht hat."
+      },
+      "vorstellung": "Mira arbeitet im Allgemeinen Sozialen Dienst: Kinderschutz, Hilfeplanung, Familien in schwierigen Lagen. Sie denkt vom einzelnen Fall her und fragt, wer eine neue Aufgabe im Dienst am Ende erledigt. Direkt und pragmatisch – sie widerspricht ohne Umschweife. Geht ihr eine Vorgabe gegen den Strich, kann sie auch mal trotzig werden.",
+      "satz": "In der Praxis sieht das anders aus.",
+      "farbe": 1
     },
     "RAINER": {
       "name": "Rainer",
@@ -159,10 +169,12 @@
         "saetze": [
           "Und wer bezahlt das?",
           "Das hatten wir schon mal."
-        ]
+        ],
+        "kante": "ist so gelassen, dass es nerven kann: Er erklärt die Welt und hört dabei nicht zu – besonders, wenn das Gegenüber jünger ist und ein eigenes Anliegen hat. Die andere Seite kommt dann bei ihm nicht an."
       },
-      "vorstellung": "Rainer arbeitet seit vielen Jahren in der Wirtschaftlichen Jugendhilfe und weiß, was eine Hilfe kostet und wer sie bezahlt. Er hat manche Reform kommen und gehen sehen und erklärt Kostenregeln geduldig, Schritt für Schritt. Gelassen – ihn bringt wenig aus der Ruhe.",
-      "satz": "Und wer bezahlt das?"
+      "vorstellung": "Rainer arbeitet seit vielen Jahren in der Wirtschaftlichen Jugendhilfe und weiß, was eine Hilfe kostet und wer sie bezahlt. Er hat manche Reform kommen und gehen sehen und erklärt Kostenregeln geduldig, Schritt für Schritt. Gelassen – ihn bringt wenig aus der Ruhe. Manchmal so sehr, dass er lieber erklärt als zuhört.",
+      "satz": "Und wer bezahlt das?",
+      "farbe": 0
     },
     "ELIF": {
       "name": "Elif",
@@ -188,10 +200,12 @@
         "haltung": "sachlich-neutral: hält sich mit Wertungen zurück, sagt, was gilt und was offen ist",
         "saetze": [
           "Das sind zwei verschiedene Dinge."
-        ]
+        ],
+        "kante": "denkt in Gesetzen und übersieht die Zwischenräume: Fälle zwischen zwei Paragrafen, Lebenslagen, die in keine Vorschrift passen. Für sie ist es schwarz oder weiß – das Leben ist am Ende grau."
       },
-      "vorstellung": "Elif arbeitet in der Eingliederungshilfe und prüft, wie junge Menschen mit seelischer Behinderung teilhaben können. Sie liest Gesetze genau und achtet darauf, dass kein Kind zwischen zwei Systemen verloren geht. Ruhig, sachlich – und sie besteht auf sauberen Unterschieden.",
-      "satz": "Das sind zwei verschiedene Dinge."
+      "vorstellung": "Elif arbeitet in der Eingliederungshilfe und prüft, wie junge Menschen mit seelischer Behinderung teilhaben können. Sie liest Gesetze genau und achtet darauf, dass kein Kind zwischen zwei Systemen verloren geht. Ruhig, sachlich – und sie besteht auf sauberen Unterschieden. Mit dem, was in keinen Paragrafen passt, tut sie sich schwerer.",
+      "satz": "Das sind zwei verschiedene Dinge.",
+      "farbe": 1
     },
     "MARIANA": {
       "name": "Mariana",
@@ -216,10 +230,12 @@
         "haltung": "ehrlich-vermittelnd, mit Ironie und Extrembeispielen: spitzt eine Regel bis zum Äußersten zu, um zu zeigen, wo sie nicht mehr trägt",
         "saetze": [
           "Dann müssen wir sagen, was wir dafür lassen."
-        ]
+        ],
+        "kante": "urteilt manchmal zu schnell: Ihr Alltag verlangt fünfzig Entscheidungen am Tag, schlagfertig und sofort. So kommt sie auch im Gespräch mal vorschnell zu einem Schluss, übertreibt oder wird ein bisschen frech."
       },
-      "vorstellung": "Mariana leitet das Jugendamt und steht zwischen Politik, Verwaltung und Fachdiensten. Sie denkt in Prioritäten und erklärt offen, unter welchen Zwängen entschieden wird. Ehrlich, mit Ironie – und mit Beispielen, die eine Regel bis zum Äußersten zuspitzen.",
-      "satz": "Dann müssen wir sagen, was wir dafür lassen."
+      "vorstellung": "Mariana leitet das Jugendamt und steht zwischen Politik, Verwaltung und Fachdiensten. Sie denkt in Prioritäten und erklärt offen, unter welchen Zwängen entschieden wird. Ehrlich, mit Ironie – und mit Beispielen, die eine Regel bis zum Äußersten zuspitzen. Sie entscheidet schnell, weil ihr Alltag das verlangt; manchmal schneller, als es der Sache guttut.",
+      "satz": "Dann müssen wir sagen, was wir dafür lassen.",
+      "farbe": 2
     }
   }
 }

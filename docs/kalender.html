@@ -24,13 +24,13 @@ a{color:inherit}
 .k-marke img{width:40px;height:40px}.k-marke i{font-weight:420}.k-marke b{color:#c8102e}
 main{max-width:1320px;margin:0 auto;padding:0 clamp(12px,3vw,34px) 80px}
 .k-held{position:relative;display:grid;gap:10px;padding:clamp(28px,6vw,70px) 0 clamp(22px,4vw,44px)}
-.k-ober{margin:0;font:600 12.5px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.k-ober{margin:0;font:600 14px/1 var(--sans);opacity:.6;font-variant-numeric:tabular-nums}
 h1{margin:0;font:460 clamp(48px,9.4vw,138px)/.86 "Fraunces",serif;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;letter-spacing:-.045em}
 h1 i{font-weight:320;color:#a8472b}h1 span{display:inline-block;font-style:normal;font-size:.5em;vertical-align:.5em;padding:.08em .3em .12em;border-radius:.3em;background:var(--tinte);color:var(--pap);rotate:-4deg;letter-spacing:-.02em}
 .k-text{margin:8px 0 0;max-width:38em;font-size:clamp(16px,1.5vw,19px);line-height:1.45}
 .k-stand{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:4px 14px;max-width:560px;margin-top:14px}
 .k-stand b{font:460 clamp(44px,5vw,70px)/.9 "Fraunces",serif;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;letter-spacing:-.04em}
-.k-stand span{font:600 12.5px/1.3 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;opacity:.65}
+.k-stand span{font:600 14px/1.3 var(--sans);opacity:.65;font-variant-numeric:tabular-nums}
 .k-balken{grid-column:1 / -1;display:block;height:10px;border-radius:99px;background:rgba(0,0,0,.08);overflow:hidden}
 .k-balken i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#2e4a66,#4f8a5b 33%,#f25c3a 62%,#a8472b);transition:width 1.6s cubic-bezier(.2,.8,.2,1) .3s}
 .k-hinweis{margin:6px 0 0;font-size:14.5px;opacity:.75}
@@ -44,11 +44,11 @@ h1 i{font-weight:320;color:#a8472b}h1 span{display:inline-block;font-style:norma
 [data-zeit="herbst"]{--f:#a8472b;--h:#f3e4cd;--a:#c98a1e}
 .k-monat header{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 14px}
 .k-monat h2{margin:0;font:400 clamp(34px,3.4vw,46px)/.95 "Fraunces",serif;font-style:italic;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;letter-spacing:-.03em;color:var(--f)}
-.k-monat header small{font:600 11.5px/1 "JetBrains Mono",monospace;letter-spacing:.05em;opacity:.6}
+.k-monat header small{font:600 12px/1 var(--sans);opacity:.6;font-variant-numeric:tabular-nums}
 .k-nr{position:absolute;right:-8px;top:-34px;font:700 150px/1 "Fraunces",serif;font-variation-settings:"opsz" 144;letter-spacing:-.06em;color:var(--f);opacity:.07;pointer-events:none}
 .k-tage{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.k-tage>i{font:600 10.5px/1.6 "JetBrains Mono",monospace;font-style:normal;text-align:center;text-transform:uppercase;opacity:.5}
-.t{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:12px;font:600 12px/1 "JetBrains Mono",monospace;color:inherit}
+.k-tage>i{font:600 12px/1.6 var(--sans);font-style:normal;text-align:center;opacity:.5;font-variant-numeric:tabular-nums}
+.t{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:12px;font:600 12.5px/1 var(--sans);color:inherit;font-variant-numeric:tabular-nums}
 .t.we{opacity:.28;font-weight:500}
 .t.zu{border:1.5px dashed color-mix(in srgb,var(--f) 34%,transparent);color:color-mix(in srgb,var(--f) 70%,transparent)}
 .t.auf{padding:0;border:0;background:#fffdf8;cursor:pointer;rotate:var(--dr,0deg);box-shadow:0 1px 0 rgba(0,0,0,.08),0 8px 14px -10px rgba(0,0,0,.5);overflow:hidden;
@@ -75,7 +75,7 @@ svg.k-band{position:absolute;inset:0;width:100%;height:100%}
 .k-gross[open]{animation:k-auf .5s cubic-bezier(.3,1.4,.5,1)}@keyframes k-auf{from{opacity:0;transform:translateY(30px) rotate(-3deg) scale(.9)}}
 .g-bild{position:relative;aspect-ratio:1.5;background:#f6e6dc}.g-bild .k-frei{--L:320px;font-size:60px}
 .g-text{display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px 16px;padding:20px 26px 24px}
-.g-text p{grid-column:1 / -1;margin:0;font:600 12px/1.3 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;opacity:.6}
+.g-text p{grid-column:1 / -1;margin:0;font:600 13.5px/1.3 var(--sans);opacity:.6;font-variant-numeric:tabular-nums}
 .g-text h3{margin:0;font:460 clamp(32px,5vw,52px)/.95 "Fraunces",serif;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;letter-spacing:-.03em}
 .g-text span{font-size:14px;opacity:.75}
 .g-nav{display:flex;gap:8px}
@@ -86,7 +86,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 clamp(12px,3vw,34px) 46px;font-s
 @media (max-width:560px){.k-kopf{grid-template-columns:auto 1fr}.k-kopf>span{display:none}.k-marke{justify-self:end}.k-monat{padding:18px 12px 14px;border-radius:24px}.k-tage{gap:4px}.t{border-radius:9px;font-size:11px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.k-monat{opacity:1;transform:none}.t.auf{scale:1}}
 </style>
-<script src="blatt/rahmen.js?v=2"></script>
+<script src="blatt/rahmen.js?v=3"></script>
 </head>
 <body>
 <header class="k-kopf">

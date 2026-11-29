@@ -8,7 +8,7 @@
 <link rel="icon" href="bilder/favicon.ico?v=4" sizes="32x32">
 <link rel="icon" href="bilder/favicon-hell.svg?v=4" type="image/svg+xml">
 <link rel="stylesheet" href="blatt/schrift.css">
-<script src="blatt/rahmen.js?v=2"></script>
+<script src="blatt/rahmen.js?v=3"></script>
 <style>
 /* Werkstatt: die Über-Seite als Schaustück – reines CSS, SVG und ein wenig Skript, ohne Bibliotheken. */
 @property --f1{syntax:"<color>";inherits:true;initial-value:#a8472b}
@@ -149,7 +149,7 @@ section.kap{position:relative;overflow-x:clip;padding:clamp(60px,9vw,130px) 0}
 .vm i{display:block;height:9px;background:radial-gradient(circle at 6% 50%,var(--c1) 4px,#0000 4.6px),radial-gradient(circle at 23.6% 50%,var(--c2) 4px,#0000 4.6px),radial-gradient(circle at 41.2% 50%,var(--c3) 4px,#0000 4.6px),radial-gradient(circle at 58.8% 50%,var(--c4) 4px,#0000 4.6px),radial-gradient(circle at 76.4% 50%,var(--c5) 4px,#0000 4.6px),radial-gradient(circle at 94% 50%,var(--c6) 4px,#0000 4.6px),linear-gradient(rgba(31,28,24,.2) 0 0) center/88% 1.5px no-repeat}
 .vm.feuert{background:color-mix(in srgb,var(--f2) 50%,#fff);translate:5px 0;box-shadow:0 8px 16px -10px rgba(0,0,0,.45)}
 .vz-tab{padding:14px;border-radius:18px;background:var(--hell);transition:background 1.2s}
-.vz-tab small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--f1)}
+.vz-tab small{display:block;font-size:13px;font-weight:700;color:var(--f1)}
 .vz-tab ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px;align-content:start;min-height:246px}
 .vz-tab li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;padding:7px 10px;border-radius:9px;background:#fff;font-size:13px;animation:vz-neu .5s var(--feder)}
 .vz-tab li b{font-weight:700}.vz-tab li span{opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -176,7 +176,7 @@ section.kap{position:relative;overflow-x:clip;padding:clamp(60px,9vw,130px) 0}
 .schere.a{top:64px}.schere.b{top:116px}
 @keyframes schere{0%,10%{opacity:0}16%,30%{opacity:1}40%,100%{opacity:0}}@keyframes schneiden{10%{left:6px}30%,100%{left:88%}}
 .abgl{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
-.abgl small{display:block;margin-bottom:6px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.6}
+.abgl small{display:block;margin-bottom:6px;font-size:12px;font-weight:700;opacity:.6}
 .abgl i{position:relative;display:block;margin-top:6px;padding:6px 10px;border-radius:8px;background:#fff;font-style:normal;font-size:12.5px;font-weight:600}
 .abgl i::after{position:absolute;right:6px;top:4px;padding:1px 7px;border-radius:99px;font-size:10.5px;color:#fff;scale:0;animation:pruefen 6s var(--feder) calc(var(--n) * .7s + .6s) infinite}
 .abgl .alt::after{content:"schon da";background:#8b8b85}.abgl .neu::after{content:"neu";background:#3d8b4f}
@@ -193,7 +193,7 @@ section.kap{position:relative;overflow-x:clip;padding:clamp(60px,9vw,130px) 0}
 
 /* Jeden Morgen: Der Rahmen (DeepSeek) wandert durch die Tabelle, Passendes wandert in die Mail-Vorlage */
 .frueh{--zh:38px;display:grid;grid-template-columns:minmax(0,7fr) 64px minmax(0,5fr);gap:12px;align-items:center;margin-top:26px;padding:clamp(16px,2.4vw,30px);border-radius:30px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.06)}
-.frueh small{display:block;margin-bottom:10px;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--f1)}
+.frueh small{display:block;margin-bottom:10px;font-size:13px;font-weight:700;color:var(--f1)}
 .fr-tab ol{position:relative;list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .fr-tab li{display:grid;grid-template-columns:128px minmax(0,1fr) 20px;gap:10px;align-items:center;height:var(--zh);padding:0 12px;border-radius:10px;background:var(--hell);font-size:14.5px;transition:opacity .5s,background .5s}
 .fr-tab li b{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fr-tab li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -252,7 +252,7 @@ section.kap{position:relative;overflow-x:clip;padding:clamp(60px,9vw,130px) 0}
 .licht{background:var(--hell);transition:background 1.2s}
 .auftrag{display:grid;gap:16px;padding:clamp(16px,2.4vw,26px);border-radius:30px;background:var(--tinte);color:#f6f1e6}
 .af-prompt{padding:16px 20px 18px;border-radius:22px 22px 22px 6px;background:#f6f1e6;color:var(--tinte)}
-.af-prompt small{display:block;margin-bottom:6px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--f1)}
+.af-prompt small{display:block;margin-bottom:6px;font-size:13.5px;font-weight:700;color:var(--f1)}
 .af-prompt p{margin:0!important;max-width:none!important;min-height:3.9em;font:460 clamp(19px,1.95vw,24px)/1.3 "Fraunces",serif;letter-spacing:-.015em}
 .af-strich{display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-.16em;background:var(--f1);animation:af-blink 1s steps(1) infinite}
 @keyframes af-blink{50%{opacity:0}}
@@ -260,7 +260,7 @@ section.kap{position:relative;overflow-x:clip;padding:clamp(60px,9vw,130px) 0}
 .auftrag.laeuft .af-kern{background:color-mix(in srgb,var(--f2) 15%,transparent);box-shadow:inset 0 0 0 1.5px var(--f2)}
 .af-kern i{flex:none;width:46px;height:46px;border-radius:50%;background:conic-gradient(var(--f2),var(--f1),var(--f4),var(--f3),var(--f2));-webkit-mask:radial-gradient(circle,#0000 13px,#000 14px);mask:radial-gradient(circle,#0000 13px,#000 14px);animation:drehe 1.8s linear infinite paused}
 .af-kern p{display:grid;gap:4px;min-width:0;margin:0!important;max-width:none!important}
-.af-kern small{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--f2);transition:color 1.2s}
+.af-kern small{font-size:13px;font-weight:700;color:var(--f2);transition:color 1.2s}
 .af-kern span{min-height:2.3em;font:460 clamp(20px,2.05vw,26px)/1.15 "Fraunces",serif;letter-spacing:-.02em}
 .af-kern span b{display:inline-block;font-weight:inherit;animation:sz-ein .5s ease both}
 .auftrag.laeuft .af-kern i{animation-play-state:running}
@@ -296,7 +296,7 @@ section.kap{position:relative;overflow-x:clip;padding:clamp(60px,9vw,130px) 0}
 .quellen.da .q-gruppe span{opacity:1;scale:1}
 .q-gruppe span::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#3d9a55;box-shadow:0 0 0 3px rgba(61,154,85,.18)}
 .q-gruppe span.aus::before{background:#d2452f;box-shadow:0 0 0 3px rgba(210,69,47,.18)}
-.q-kopf{display:flex;align-items:center;gap:10px;width:100%;margin:18px 0 10px;padding:0;border:0;background:none;text-align:left;font:700 12.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--f1);pointer-events:none}
+.q-kopf{display:flex;align-items:center;gap:10px;width:100%;margin:18px 0 10px;padding:0;border:0;background:none;text-align:left;font:700 14px var(--sans);color:var(--f1);pointer-events:none}
 .q-kopf em{font:500 12px var(--sans);letter-spacing:0;text-transform:none;color:#d2452f}.q-kopf svg{display:none;flex:none;width:18px;height:18px;margin-left:auto;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:rotate .3s}
 .legende{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:10px!important;font-size:14px}.legende i{display:inline-block;width:9px;height:9px;margin-right:7px;border-radius:50%;background:#3d9a55}.legende i.rot{background:#d2452f}
 .hinweise{columns:2 320px;column-gap:44px;margin-top:26px;font-size:15.5px}.hinweise p{break-inside:avoid;margin:0 0 14px;max-width:none}
@@ -308,7 +308,7 @@ section.kap{position:relative;overflow-x:clip;padding:clamp(60px,9vw,130px) 0}
 .wer .ring text{font:600 13.5px var(--sans);letter-spacing:.04em;text-transform:uppercase;fill:currentColor;opacity:.8}
 .wer .ring img{width:58%;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid var(--f2)}
 .wer h2{font-size:clamp(44px,7vw,104px)}
-.wer-vor{margin:0 0 4px!important;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--f2)}
+.wer-vor{margin:0 0 4px!important;font-size:15.5px;font-weight:700;color:var(--f2)}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .links a{padding:10px 17px;border-radius:99px;background:rgba(255,255,255,.1);font-weight:600;font-size:14.5px;text-decoration:none;transition:background .3s,color .3s,translate .3s var(--feder)}
 .links a:hover{background:var(--f2);color:var(--tinte);translate:0 -3px}

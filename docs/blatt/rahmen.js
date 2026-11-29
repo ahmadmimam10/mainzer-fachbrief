@@ -28,8 +28,8 @@
 @keyframes ug-kommt{from{opacity:0;translate:0 14px}}
 .logo-rahmen{position:relative;display:inline-block;flex:none;line-height:0;vertical-align:baseline}.logo-rahmen>img{display:block}
 .logo-licht{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.logo-licht rect{fill:#57524d;opacity:0;transition:opacity 2.6s ease}
-.logo-licht rect.aus{opacity:1}.logo-licht.sofort rect{transition:none}`;
+.logo-licht rect{fill:#f6eedd;transition:fill 2.6s ease}
+.logo-licht rect.aus{fill:#57524d}.logo-licht.sofort rect{transition:none}`;
   d.head.appendChild(stil);
 
   // ---------- 1. Seitenwechsel ----------
@@ -83,7 +83,9 @@
   }
 
   // ---------- 2. Turmfenster ----------
-  const REIHEN = 11, N = REIHEN * 3, an = Array.from({ length: N }, () => Math.random() < .5), maler = [];
+  // Im Logo leuchtet immer nur etwa die Hälfte der Turmfenster. Die Bilddateien (bilder/zeichen.svg, logo-*.svg, Podcast-Titelbild) tragen dieses
+  // feste Muster schon in sich – so stimmt es überall, auch ohne Skript. Hier beginnt das Wechselspiel mit demselben Muster.
+  const REIHEN = 11, N = REIHEN * 3, an = [..."011011101001110100010100110010011"].map(z => z === "1"), maler = [];
   const nummer = (x, y) => Math.round((y - 69) / 63.4) * 3 + Math.round((x - 801) / 46);       // Lage im Logo (1250er-Fläche) → Fenster 0…32
   const melden = fn => { maler.push(fn); an.forEach((z, i) => fn(i, z, true)); };
   function kopfLogo(bild) {

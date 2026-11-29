@@ -1,6 +1,6 @@
 {
  "info": "Geschrieben von werkzeuge/notion-abgleich.mjs. Je Zeitfenster (24 Stunden bis zum nächtlichen Abruf von GitHub): Artikel, die Make.com in die Notion-Datenbank „AZ“ schrieb, und ob der Abruf sie auch hat. grund: offen / rubrik / alt / ausfall / quelle / unklar. vorlaeufig: wird am nächsten Morgen noch einmal geprüft.",
- "stand": "2026-11-28T12:52:48.673Z",
+ "stand": "2026-11-29T13:12:15.199Z",
  "zugang": "ok",
  "grenze": "nächtlicher Abruf",
  "letzterLauf": "2026-12-06",
@@ -10,7 +10,7 @@
   "erfasst": 488,
   "fehlt": 9,
   "offen": 0,
-  "zusaetzlich": 47
+  "zusaetzlich": 41
  },
  "luecken": [
   {
@@ -70,13 +70,13 @@
    "tag": "2026-11-28",
    "von": "2026-11-26T03:10:34.258Z",
    "bis": "2026-11-28T02:58:48.229Z",
-   "vorlaeufig": true,
+   "vorlaeufig": false,
    "eintraege": 200,
    "notion": 165,
    "erfasst": 162,
    "fehlt": 3,
    "offen": 0,
-   "zusaetzlich": 19,
+   "zusaetzlich": 13,
    "vorsprungMinuten": 33,
    "quellen": [
     {
@@ -122,7 +122,7 @@
      "erfasst": 8,
      "fehlt": 0,
      "offen": 0,
-     "zusaetzlich": 4
+     "zusaetzlich": 0
     },
     {
      "name": "Bundesministerium für Bildung, Familie, Senioren, Frauen und Jugend",
@@ -186,15 +186,6 @@
      "fehlt": 0,
      "offen": 0,
      "zusaetzlich": 0
-    },
-    {
-     "name": "Deutsches Institut für Urbanistik",
-     "id": "difu",
-     "notion": 0,
-     "erfasst": 0,
-     "fehlt": 0,
-     "offen": 0,
-     "zusaetzlich": 2
     }
    ],
    "fehlend": [
