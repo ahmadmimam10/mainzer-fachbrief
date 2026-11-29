@@ -170,6 +170,24 @@ Jede Figur hat eine Kante: eine Seite, die nicht angenehm sein muss und die sie 
 - **Ehrlich bleiben:** Was der Text nicht regelt, als offen benennen („Dazu steht im Entwurf nichts“) und vorher am Wortlaut prüfen, dass es wirklich nicht geregelt ist. Eigene Schlüsse als eigene Lesart kennzeichnen – im Gespräch und in der `#@`-Quelle. Am Ende steht möglichst ein praktischer Gedanke: Was müsste ein Jugendamt vor Ort klären, damit es funktioniert?
 - **Passend wählen:** Die Tiefe gehört zum Kern der Folge, nicht zu einem Nebenschauplatz, und zu einer Stelle, an der die Mitmoderation aus ihrem Bereich wirklich etwas beitragen kann. Dafür an anderer Stelle kürzen (weniger Fundstücke), nicht die Folge verlängern.
 
+**Gedächtnis – Bezug auf frühere Folgen** (Wunsch vom 29.11.2026)
+- Der Podcast weiß, worüber er schon gesprochen hat. Zu jeder Folge liegt im Folgenordner ein kurzer `rueckblick.md` (Format: Abschnitt 7): worum es ging, was festgestellt wurde, wo die beiden standen, was offen blieb, welche Sätze schon gefallen sind. **Vor jedem neuen Skript werden alle Rückblicke gelesen** (bei mehr als zwölf Folgen: die zwölf jüngsten ganz, von älteren Titel und „Was wir festgestellt haben“).
+- **Nur, wenn es zum Inhalt passt – es muss nicht passen.** Ein Rückbezug hat seinen Platz, wenn das heutige Thema etwas von damals berührt, eine offene Frage sich inzwischen geklärt hat, eine Einschätzung sich geändert hat oder etwas darauf aufbaut. Eine Folge ganz ohne Rückbezug ist völlig in Ordnung. Höchstens zwei- bis dreimal pro Folge, nie als fester Baustein und nie an derselben Stelle – sonst wird es ein Ritual.
+- **So klingt es:** „Letzte Woche haben wir über … gesprochen.“ – „Vor drei Wochen ging es hier um den Vorrang der Infrastruktur. Damals haben wir festgestellt, dass niemand regelt, wie man die Verfügbarkeit eines Platzes prüft.“ Immer in einem Satz sagen, was damals herauskam: Nicht alle haben die alte Folge gehört.
+- **Die Zeitangabe stimmt:** aus den Erscheinungsdaten gerechnet (sieben Tage: „letzte Woche“ oder „in der letzten Folge“; sonst „vor zwei, drei … Wochen“; ab etwa zwei Monaten „im Herbst“, „vor ein paar Monaten“).
+- **Der Inhalt stimmt:** nur, was im Rückblick steht – im Zweifel das alte Skript nachlesen. Keine erfundenen Rückblicke. Hat sich die Lage seither geändert, wird das offen gesagt („Damals stand der Termin noch aus, inzwischen …“); eine frühere Aussage wird nie stillschweigend überholt.
+- **Wer war dabei?** Jonas war in jeder Folge und sagt „wir“. War die heutige Mitmoderation damals nicht dabei, bringt Jonas den Bezug ein, und die frühere Kollegin oder der Kollege wird über den Bereich genannt („mit dem Sozialen Dienst“), nicht über den Namen.
+- **Nichts doppelt:** Pointen und Bilder, die im Rückblick unter „Schon gesagt“ stehen, kommen nicht wieder. Ein Thema, das schon ausführlich dran war, wird nicht noch einmal erklärt, sondern kurz aufgegriffen.
+- **Quelle:** `#@ Rückbezug: <was damals gesagt wurde> | Zwischen den Zeilen, Folge N vom TT.MM.JJJJ | https://boniblatt-mainz.de/podcast.html?folge=<id der Folge>`. `einreichen.mjs` prüft, dass es die Folge gibt.
+- **Ausgeblendete Folgen** (`daten/podcast-ausgeblendet.json`, gesetzt in der Verwaltung): kein Bezug darauf.
+
+**Gegenwart – dezent** (Wunsch vom 29.11.2026: „bitte dezent, nicht die halbe Folge darüber reden, dass jetzt Weihnachtszeit ist“)
+- Die Folge darf merken, in welcher Woche sie erscheint: ein beiläufiger Bezug auf etwas, das gerade ist – die Jahreszeit, ein Termin der Woche, eine Meldung aus den Ausgaben der letzten Tage (`daten/ausgaben/`), etwa „der Stadtrat hat gerade den Haushalt beschlossen“.
+- **Ein Halbsatz, höchstens ein Satz – und höchstens ein- bis zweimal pro Folge.** Kein eigenes Kapitel, kein Geplauder, keine Rückfrage dazu. Am besten dort, wo es ohnehin zum Thema führt, oder im Abschied. Eine Folge ganz ohne ist in Ordnung.
+- **Nicht wochenlang dasselbe:** Dieselbe Sache (Advent, Ferien, Fastnacht) kommt in aufeinanderfolgenden Folgen nicht jedes Mal vor; im Rückblick steht unter „Schon gesagt“, was zuletzt erwähnt wurde.
+- **Nur, was stimmt:** Datum, Termine und Meldungen sind belegt (bei Fakten mit `#@`). Kein Wetter – das Skript entsteht in der Nacht, niemand weiß, wie der Montag wird. Nichts Privates und keine Erlebnisse („ich war am Wochenende auf dem Weihnachtsmarkt“ ist eine Ich-Geschichte).
+- Der Kaltstart bleibt ein Aufhänger aus dem Thema; die Gegenwart ist nie der Einstieg.
+
 **Klarheit**
 - Jeder Gedanke muss beim einmaligen Hören verständlich sein. Verkürzungen wie „die Zuständigkeit steht im Konjunktiv“ ausformulieren: „Das Recht kommt also ins Gesetz. Die Zuständigkeit dafür noch nicht.“
 - **Paragrafennummern nur für die wichtigsten Stellen** (Folge 1: Paragraf 27, 8a, 1); sonst in Worten („die Regel zum Vorrang“).
@@ -248,6 +266,17 @@ Dazu `folge.json` (Stimmen-Kennzeichnung aus der letzten Folge, Tempo für Jonas
 - `gast`: Schlüssel der Mitmoderation aus `podcast/besetzung.json` (MIRA, JENS, ANJA, RAINER, ELIF, MARIANA) – der Feldname ist historisch, gemeint ist die zweite Moderatorin oder der zweite Moderator. Im Skript sprechen nur JONAS und diese Person; `einreichen.mjs` prüft das.
 - `themaId`: die `id` des Themas aus `daten/podcast-themen.json`, wenn die Folge ein Thema aus der Verwaltung behandelt (sonst weglassen). Daran erkennen Verwaltung und Routine, dass das Thema erledigt ist; `einreichen.mjs` verlangt das oberste offene Thema.
 - `fassung` setzt `veroeffentlichen.mjs` selbst hoch, wenn eine schon veröffentlichte Folge neu produziert wird.
+
+**`rueckblick.md` – das Gedächtnis** (liegt im selben Ordner, entsteht, wenn das Skript fertig ist; 600 bis 6.000 Zeichen, Stichpunkte, nur was wirklich gesagt wurde). Muster: `podcast/folgen/01-strukturreform/rueckblick.md`.
+```
+# Rückblick Folge N – Titel
+Erschienen: JJJJ-MM-TT · Faktenstand: TT.MM.JJJJ · Mitmoderation: Name (Bereich)
+## Worum es ging                          Themen und der Stand der Dinge an diesem Tag
+## Was wir festgestellt haben             die wichtigsten Ergebnisse, eigene Lesarten als solche markiert
+## Wo die beiden standen                  Positionen, Meinungswechsel, worin sie einig waren
+## Offen geblieben – daran lässt sich anknüpfen
+## Schon gesagt – nicht wiederholen       trockene Sätze, Bilder, gezeigte Kanten
+```
 
 **Anweisungen zum Thema:** Sie kommen vom Herausgeber über die passwortgeschützte Verwaltung und sind redaktionell verbindlich – Schwerpunkte, Blickwinkel, Quellen, was hinein soll oder nicht, Rollen von Jonas und der Mitmoderation, eine bestimmte Person für die Mitmoderation. Grenzen: Richtigkeit (Abschnitt 6) und die Regeln dieses Leitfadens gehen vor; was sich nicht umsetzen ließ, steht in der Zusammenfassung der Routine.
 
@@ -337,6 +366,8 @@ Abo **Creator**, ≈ 130.000 Credits im Monat (Kontingent wird am 24. neu aufgel
 10. Thema aus der Liste: `themaId` gesetzt und jede Anweisung umgesetzt – oder in der Zusammenfassung begründet, warum nicht.
 11. Mitmoderation passend zum Thema (oder wie in der Themenliste angegeben), `gast` und Tempo in `folge.json`; sie moderiert gleichberechtigt mit und wird nicht als Gast befragt; zwei bis vier kurze Einblicke in die echte Arbeit ihres Bereichs, ohne Ich-Geschichten; Abläufe und Rechtsgrundlagen dazu stimmen. **Beispiele aus dem Arbeitsalltag möglichst mit Fundstelle** (`#@ Aus der Praxis: …`, Abschnitt 6): erst gesucht, dann geschrieben; Stelle gelesen; nicht mehr behauptet, als sie trägt.
 12. **Figuren erkennbar, aber nicht eindimensional** (Abschnitt 2, Steckbriefe und „Rahmen, kein Käfig“): Der Steckbrief ist der Grundton; jede der beiden Personen hat mindestens ein, zwei Momente gegen ihren Grundton (anderes Gefühl, andere Denkweise, Meinung geändert); niemand reagiert dreimal hintereinander gleich; typische Sätze höchstens vereinzelt und nie als Pflicht. Jonas prüft jede unbegründete Aussage – kritische wie gängige – und nimmt meist die Gegenseite der Mitmoderation ein, stimmt aber zu, wenn etwas trägt; am Ende steht eine gemeinsame Einschätzung oder ein offen benannter Rest. Kanten (Abschnitt 2) nur, wo der Inhalt sie hervorlockt: höchstens einmal deutlich je Figur, nicht in jeder Folge, nie nach Schema; sachlich Falsches bleibt nicht stehen.
+13. **Gedächtnis** (Abschnitt 4): alle Rückblicke gelesen; Rückbezüge nur, wo sie dem Inhalt dienen (keiner ist auch in Ordnung, höchstens drei); Zeitangabe und Inhalt stimmen, mit `#@ Rückbezug`-Quelle; nichts aus „Schon gesagt“ wiederholt; `rueckblick.md` für die neue Folge geschrieben.
+14. **Gegenwart** (Abschnitt 4): höchstens ein- bis zweimal ein Halbsatz zur Woche, belegt, nichts Privates, kein Wetter – oder gar nichts.
 
 ---
 
@@ -389,3 +420,5 @@ Abo **Creator**, ≈ 130.000 Credits im Monat (Kontingent wird am 24. neu aufgel
 | 29.11.2026, Korrekturen: Lailas Kante ist kein Kampf gegen ihr Amt – die Steuerung vergisst manchmal Wichtiges aus dem operativen Bereich und muss ab und zu daran erinnert werden; Jonas ist sehr gut informiert (er ist der Hauptmoderator, der informiert); auf der Seite darf deutlicher stehen, dass er sich selten festlegt und das manchmal nervt | Abschnitt 2 (Jonas, „Kanten“), `besetzung.json` |
 | 29.11.2026, neu aufgenommene Folge 1: „Die Folge ist gut“; nur das Rufen mit Namen („Jonas, jetzt sag ja oder nein“) ist „cringe“ – die Frage darf bleiben, Zwischenrufe und Anreden mit Namen nicht | Abschnitt 4 „Keine Anrede mit Namen“, Checkliste Punkt 5, Prüfung in `einreichen.mjs`; Folge 1 als Fassung 10 veröffentlicht |
 | 29.11.2026: Beispiele aus den Fachbereichen sollen möglichst ebenfalls Quellen haben – wenn jemand sagt „Zum Sozialen Dienst kommen Mütter, die für zweimal Familienhilfe in der Woche keine Kapazität haben“, wird nach Beiträgen, Erfahrungsberichten, Konzepten oder anderen Quellen gesucht, in denen das erwähnt ist; gilt künftig für alle Figuren, Folge 1 bleibt unverändert | Abschnitt 6 „Beispiele aus dem Arbeitsalltag“, Abschnitt 2 und 7, Checkliste Punkt 11, Auftrag der Wochenroutine, Hinweis in `einreichen.mjs` |
+| 29.11.2026: Der Podcast soll ein kleines Gedächtnis haben – bei der Erstellung ist bekannt, was in den letzten Folgen besprochen wurde, und wo es zum Kontext passt (es muss nicht passen), beziehen sich die beiden darauf: „Letzte Folge haben wir darüber geredet“, „Vor drei Wochen haben wir das und das festgestellt“ | `rueckblick.md` je Folge, Abschnitt 4 „Gedächtnis“, Abschnitt 7, Checkliste Punkt 13, Prüfung in `einreichen.mjs`, Auftrag der Wochenroutine |
+| 29.11.2026: Von den Vorschlägen, den Podcast menschlicher zu machen (Irrtum und Nachtragen, sich entwickelnde Haltungen, Hörerpost, kleine Unebenheiten im Sprechen, Gegenwart), will der Herausgeber **nur die Gegenwart** – „und bitte dezent, nicht die halbe Folge darüber reden, dass jetzt Weihnachtszeit ist“ | Abschnitt 4 „Gegenwart – dezent“, Checkliste Punkt 14, Auftrag der Wochenroutine; die anderen Vorschläge sind verworfen und werden nicht eingebaut |

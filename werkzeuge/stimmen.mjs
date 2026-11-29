@@ -73,6 +73,17 @@ async function holen() {
       console.log(`daten/podcast-themen.json: ${themen.length} Themen.`);
     } else console.log("Podcast-Themen unverändert.");
   }
+  // Ausgeblendete Podcast-Folgen (Verwaltung → Steuerung): Die Wochenroutine bezieht sich nicht auf sie (podcast/LEITFADEN.md, „Gedächtnis“).
+  try {
+    const r = await fetch(`${DIENST}/lage`, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(20000) });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const l = await r.json(), versteckt = (Array.isArray(l.versteckt) ? l.versteckt : []).map(String).filter(x => /^[a-z0-9][a-z0-9-]{3,60}$/.test(x)).sort();
+    const alt5 = await readJson("daten/podcast-ausgeblendet.json", {});
+    if (!alt5.info || JSON.stringify(alt5.versteckt || []) !== JSON.stringify(versteckt)) {
+      await writeJson("daten/podcast-ausgeblendet.json", { info: "Podcast-Folgen, die in der Verwaltung ausgeblendet sind (Kennung = id der Folge). Die Wochenroutine bezieht sich nicht auf sie. Geholt von werkzeuge/stimmen.mjs.", stand: new Date().toISOString(), versteckt });
+      console.log(`daten/podcast-ausgeblendet.json: ${versteckt.length} ausgeblendet.`);
+    } else console.log("Ausgeblendete Folgen unverändert.");
+  } catch (e) { console.log(`Lage der Seite nicht abrufbar (${e.message}) – der letzte Stand bleibt.`); }
 }
 
 /* ---------- abgleich ---------- */

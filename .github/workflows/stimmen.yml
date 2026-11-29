@@ -38,7 +38,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           set +e                      # dieser Lauf schlägt nie „rot“ fehl und verschickt keine Mails
           # Jede Datei einzeln und nur, wenn es sie gibt: Fehlt eine (noch keine Antworten), bräche ein gemeinsames „git add“ ganz ab.
-          for f in daten/abgleich-stimmen.json daten/leser-daumen.json daten/qm-antworten.json daten/podcast-themen.json; do
+          for f in daten/abgleich-stimmen.json daten/leser-daumen.json daten/qm-antworten.json daten/podcast-themen.json daten/podcast-ausgeblendet.json; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
           if git diff --cached --quiet; then echo "Nichts zu speichern."; exit 0; fi

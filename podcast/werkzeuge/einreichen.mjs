@@ -129,6 +129,30 @@ if (skript) {
   }
 }
 
+// ---------- Gedächtnis: Rückblick dieser Folge und Rückbezüge auf frühere (LEITFADEN Abschnitt 4 „Gedächtnis“ und Abschnitt 7) ----------
+const rueckblick = await readFile(join(FOLGE, 'rueckblick.md'), 'utf8').catch(() => '');
+if (!rueckblick.trim()) fehler.push('rueckblick.md fehlt: der kurze Rückblick auf diese Folge fürs Gedächtnis des Podcasts (LEITFADEN Abschnitt 7, Muster: podcast/folgen/01-strukturreform/rueckblick.md).');
+else {
+  if (rueckblick.length < 600 || rueckblick.length > 6000) fehler.push(`rueckblick.md hat ${rueckblick.length} Zeichen – gewünscht 600 bis 6.000 (Stichpunkte, nur was wirklich gesagt wurde).`);
+  for (const t of ['## Worum es ging', '## Was wir festgestellt haben', '## Offen geblieben']) if (!rueckblick.includes(t)) fehler.push(`rueckblick.md: Abschnitt „${t.slice(3)}“ fehlt.`);
+}
+const frueher = new Map();
+for (const name of await readdir(join(WERKSTATT, 'folgen')).catch(() => [])) {
+  if (name === NAME) continue;
+  try { const m = JSON.parse(await readFile(join(WERKSTATT, 'folgen', name, 'folge.json'), 'utf8')); if (m.id) frueher.set(m.id, m); } catch { /* kein Folgenordner */ }
+}
+const ausgeblendet = new Set((await readFile(join(REPO, 'daten', 'podcast-ausgeblendet.json'), 'utf8').then(JSON.parse, () => ({}))).versteckt || []);
+let bezuege = 0;
+skript.split(/\r?\n/).forEach((roh, i) => {
+  const z = roh.trim(); if (!/^#@\s*Rückbezug:/i.test(z)) return;
+  bezuege++;
+  const id = (z.match(/[?&]folge=([a-z0-9-]+)/) || [])[1], wo = `skript.txt, Zeile ${i + 1}`;
+  if (!id || !frueher.has(id)) fehler.push(`${wo}: Ein Rückbezug braucht den Link zur früheren Folge (https://boniblatt-mainz.de/podcast.html?folge=<id>). Bekannte Folgen: ${[...frueher.keys()].join(', ') || 'noch keine'}.`);
+  else if (ausgeblendet.has(id)) fehler.push(`${wo}: Folge ${frueher.get(id).nummer} ist ausgeblendet – kein Rückbezug darauf.`);
+});
+if (bezuege > 3) fehler.push(`${bezuege} Rückbezüge auf frühere Folgen – höchstens drei, und nur, wo sie dem Inhalt dienen.`);
+if (frueher.size) hinweise.push(bezuege ? `${bezuege} ${bezuege === 1 ? 'Rückbezug' : 'Rückbezüge'} auf frühere Folgen („#@ Rückbezug: …“).` : 'Kein Rückbezug auf frühere Folgen – in Ordnung, wenn nichts passte.');
+
 hinweise.forEach((h) => console.log(`Hinweis: ${h}`));
 if (fehler.length) {
   console.error(`\n${fehler.length} Prüffehler – bitte korrigieren und denselben Befehl wiederholen:\n- ${[...new Set(fehler)].slice(0, 40).join('\n- ')}`);
