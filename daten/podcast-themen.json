@@ -1,0 +1,14 @@
+{
+ "info": "Themenliste für den Podcast „Zwischen den Zeilen“ aus der Verwaltung, in Reihenfolge. Die Wochenroutine (routinen/podcast.md) nimmt jeden Montag das oberste Thema, das noch keine Folge hat (folge.json → themaId); die Anweisungen sind redaktionelle Vorgaben des Herausgebers. Ist kein Thema offen, wählt sie selbst. Geholt von werkzeuge/stimmen.mjs.",
+ "stand": "2026-11-29T16:13:02.009Z",
+ "themen": [
+  {
+   "id": "te3b6ade3aa37",
+   "thema": "Innovation in der Kitabedarfsplanung",
+   "anweisungen": "Die klassische kitabedarfsplan kennen wir alle. Kinder zahlen kita plätze abgleich und versorgungsgrad rechnen. Jeder stadtteil für sich als insel. Ich will hier impulse von kommunen (am besten Städte) die neue Ideen generell im Bereich der Kitabedarfsplanung umgesetzt haben oder studien die neue methodiken einsetzen, um bessere akkuratere abbildung der Realität und versorgung zu schaffen. \nAlso moderne kitabedarfsplanung wer macht innovative ansätze oder themen und bringt das was? \n\nAuch hier gerne kritischer blick auf den kitabedarfsplan als konstrukt als ganze und auf die unterschiedlichen methoden. Ist der Kitabedarfsplanung an sich immer eine gute sache? Oder liegt es immer in spannungsfeld zwischen Verwaltung und öffentlichkeit oder irgendwelche andere spannungsfelder. Wie transparent geht man und kann und soll eine kommune gehen überhaupt? Auch in Bezug auf vergleiche und kategorisierung von orten bzw. Stadtteilen",
+   "gast": "MARIANA",
+   "erstellt": "2026-11-25T05:52:58.664Z",
+   "geaendert": "2026-11-29T15:53:18.321Z"
+  }
+ ]
+}

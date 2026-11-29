@@ -1,0 +1,736 @@
+{
+ "info": "Häkchen aus der Verwaltung (Vergleich Claude ↔ DeepSeek): je Ausgabe die Meldungen und Gremien-Notizen, die nur eine Seite hatte, und ob sie in die Zeitung gehören (rein). Geholt von werkzeuge/stimmen.mjs; Auswertung: node werkzeuge/stimmen.mjs abgleich",
+ "stand": "2026-11-29T16:13:02.009Z",
+ "tage": {
+  "2026-11-20": {
+   "tag": "2026-11-20",
+   "gesendet": "2026-11-24T04:59:05.962Z",
+   "stimmen": [
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "id": "b61e6cfa39",
+     "titel": "Gemeindenahe Psychiatrie: In Mainz fehlen Angebote"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "id": "31f66fc2ac",
+     "titel": "Land plant rund drei Milliarden Euro neue Schulden – auch zur Unterstützung der Kommunen"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "id": "9d13b7ab8e",
+     "titel": "Bundestag: Anfrage zu den Folgen der Jugendhilfe-Strukturreform für straffällige Jugendliche"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "id": "fbf5c7daf9",
+     "titel": "Bundesrat heute: Startchancen, Notfallreform und Frühstartrente auf der Tagesordnung"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": false,
+     "id": "67751477f6",
+     "titel": "Kinderhilfswerk fordert mehr politische Mitbestimmung für Kinder und Jugendliche"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "id": "a3e269dcad",
+     "titel": "Kreuznacher Diakonie: Studie deckt 242 Fälle sexualisierter Gewalt in Heimen auf"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": true,
+     "id": "c27f66a598",
+     "titel": "Dialogforum fragt nach dem richtigen Maß an Regulierung in der Jugendhilfe"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": false,
+     "id": "d77b55fe0f",
+     "titel": "Praxishandbuch zu Kindern von Inhaftierten erschienen"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": true,
+     "id": "206d30e67a",
+     "titel": "Gonsenheimer Ortsbeirat berät über Klimaanlagen in Kitas"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "claude",
+     "rein": true,
+     "id": "641aadaace",
+     "titel": "Kabinett beschließt Reform des Unterhaltsvorschusses"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "claude",
+     "rein": true,
+     "id": "fcf3610217",
+     "titel": "Bundesministerin Prien wirbt in der EU für gemeinsame Regeln zum Schutz junger Menschen im Netz"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "claude",
+     "rein": true,
+     "id": "4c0d5c2cb1",
+     "titel": "OECD-Studie: Was Kita-Fachkräfte stärkt – und was sie herausfordert"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "deepseek",
+     "rein": true,
+     "id": "8b7b468ed4",
+     "titel": "Fachveranstaltung zum grenzüberschreitenden Kinderschutz im Januar"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "deepseek",
+     "rein": false,
+     "id": "90bc64255e",
+     "titel": "Initiative macht Gewalt gegen Jungen und Männer zum Thema"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "id": "46b82bee31",
+     "titel": "Abriss der Mombacher Hochbrücke: Der Zeitplan steht"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "id": "385f2b32e5",
+     "titel": "Stadt stellt Umleitungen für den Rückbau der Hochbrücke vor"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "id": "045f39dc49",
+     "titel": "31,7 Millionen Euro für Mainzer Schulen aus dem Startchancen-Programm"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "id": "083f34ccd8",
+     "titel": "„MainzBaum – Dein Lebensraum“: Mitmachprojekt zu Stadtbäumen geht in den Endspurt"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": false,
+     "id": "4273ca655c",
+     "titel": "Neuer Wirt im Weinhaus „Kurfürst“ in der Neustadt setzt auf bewährte Küche"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": false,
+     "id": "206d30e67a",
+     "titel": "Ortsvorsteher fordert Klimaanlagen für Gonsenheimer Kitas"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "deepseek",
+     "rein": true,
+     "id": "52298394d9",
+     "titel": "Hochbrücke: Stadt erklärt den ersten Bauabschnitt des Rückbaus"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "deepseek",
+     "rein": true,
+     "id": "8b63daea9e",
+     "titel": "Ortsbeirat fordert größere Mülleimer für den Willy-Brandt-Platz"
+    },
+    {
+     "art": "gremien",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "sitzung": "5146",
+     "gremium": "Schulträgerausschuss",
+     "text": "Sachstand Startchancen-Programm und Schulbezirksgrenzen vorgestellt."
+    },
+    {
+     "art": "gremien",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": true,
+     "sitzung": "5146",
+     "gremium": "Schulträgerausschuss",
+     "text": "Schulbezirksgrenzen und Startchancen-Programm berichtet; 5,45 Mio. € Verpflichtungsermächtigung für RS+ Mombach einstimmig zugestimmt."
+    },
+    {
+     "art": "gremien",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "sitzung": "5146",
+     "gremium": "Schulträgerausschuss",
+     "text": "RS+ Mombach – Auslagerung Brucknerstraße: 5,45 Mio. € Bereitstellung einstimmig zugestimmt."
+    },
+    {
+     "art": "gremien",
+     "ressort": "quartiersmanagement",
+     "von": "deepseek",
+     "rein": true,
+     "sitzung": "5146",
+     "gremium": "Schulträgerausschuss",
+     "text": "RS+ Mombach: Auslagerung Brucknerstraße, 5,45 Mio. € Verpflichtungsermächtigung einstimmig zugestimmt."
+    },
+    {
+     "art": "gremien",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "sitzung": "5176",
+     "gremium": "Ausschuss für Mobilität",
+     "text": "Sachstand Hochbrücken-Abriss; Leitbild Mobilität 2035+ mit Ergänzung zugestimmt."
+    },
+    {
+     "art": "gremien",
+     "ressort": "quartiersmanagement",
+     "von": "deepseek",
+     "rein": true,
+     "sitzung": "5176",
+     "gremium": "Ausschuss für Mobilität",
+     "text": "Verkehrsentwicklung Große Bleiche und Mobilitätsplan 2035+ beraten; Parkgebühren Zonen 1/2 mehrheitlich, Seilergasse einstimmig zugestimmt."
+    }
+   ]
+  },
+  "2026-11-23": {
+   "tag": "2026-11-23",
+   "gesendet": "2026-11-24T04:56:06.100Z",
+   "stimmen": [
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "id": "e6b8b0d08f",
+     "titel": "Wie Armut in Deutschland krank macht"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "id": "2c5da82e6f",
+     "titel": "Cyberangriffe: Schulleitungen werden für den Ernstfall vorbereitet"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "claude",
+     "rein": true,
+     "id": "bc03822256",
+     "titel": "Bundesregierung nimmt Unterhaltsschuldner stärker in die Verantwortung"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "claude",
+     "rein": true,
+     "id": "7d178fa51b",
+     "titel": "Sternenkinder: Wie Fotos Eltern in ihrer Trauer helfen"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "deepseek",
+     "rein": true,
+     "id": "b958c7a39c",
+     "titel": "Orange Days machen auf Gewalt gegen Frauen aufmerksam"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "id": "1106f96d68",
+     "titel": "Mainzer Haushalt: Krach in der Koalition und mit OB Haase"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "id": "018f3d4ad5",
+     "titel": "Mainzer Straßenbahnen fahren wieder nach Hechtsheim"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": false,
+     "id": "ccd5ff9f63",
+     "titel": "Denkmalgeschützt und trotzdem ganz neu: So wird das Rathaus in Mainz"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "id": "97642fc16e",
+     "titel": "Ersatzbusse: Einschränkungen bei Mainzer Straßenbahnen"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": false,
+     "id": "65d7756235",
+     "titel": "Verlegung des Wochenmarktes in der Adventszeit"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "deepseek",
+     "rein": true,
+     "id": "63734e9744",
+     "titel": "Beliebter Neustädter Treffpunkt „Anything but coffee“ macht zu"
+    },
+    {
+     "art": "gremien",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "sitzung": "4961",
+     "gremium": "Stadtrat",
+     "text": "Haushalt 2027, 2,4 Mio. € Mehrbedarf HzE/§ 35a, Krippe Pusteblume, Sozialraumanalyse."
+    },
+    {
+     "art": "gremien",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": true,
+     "sitzung": "4961",
+     "gremium": "Stadtrat",
+     "text": "Auf der Tagesordnung: Haushalt 2027, 1,4 Mio. € HzE/1 Mio. € § 35a, Kita-Bedarfsplan Pusteblume, Kita-/Schulsozialarbeit, Schulentwicklung, Sozialraumanalyse."
+    },
+    {
+     "art": "gremien",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "sitzung": "4961",
+     "gremium": "Stadtrat",
+     "text": "Kulturbäckerei Neustadt (Anfragen), RS+ Mombach (5,45 Mio. €), Sozialraumanalyse."
+    },
+    {
+     "art": "gremien",
+     "ressort": "quartiersmanagement",
+     "von": "deepseek",
+     "rein": true,
+     "sitzung": "4961",
+     "gremium": "Stadtrat",
+     "text": "Auf der Tagesordnung: Sozialraumanalyse, RS+ Mombach (5,45 Mio. €), Kulturbäckerei/Bleichenviertel Neustadt, Mainzelbahn/Lerchenberg."
+    },
+    {
+     "art": "gremien",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "sitzung": "5002",
+     "gremium": "Beirat für Migration und Integration der Stadt Mainz",
+     "text": "Kick-off Kommunales Integrationskonzept auf der Tagesordnung."
+    },
+    {
+     "art": "gremien",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "sitzung": "5072",
+     "gremium": "Ortsbeirat Mainz-Mombach",
+     "text": "Antwort der Verwaltung zu fehlenden Kita-Plätzen in Mombach zur Kenntnis genommen."
+    },
+    {
+     "art": "gremien",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": true,
+     "sitzung": "5072",
+     "gremium": "Ortsbeirat Mainz-Mombach",
+     "text": "Kita-Plätze zur Kenntnis; Anfragen zu Schulbau/Schulzentrum Lemmchen, Sporthallen und Hitzeschutz an Schulen."
+    },
+    {
+     "art": "gremien",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "sitzung": "5072",
+     "gremium": "Ortsbeirat Mainz-Mombach",
+     "text": "Bericht zu Hochbrücken-Rückbau und Verkehrsführung; Baustelle Suderstraße, Schulbau; Stadtteilmittel beschlossen."
+    },
+    {
+     "art": "gremien",
+     "ressort": "quartiersmanagement",
+     "von": "deepseek",
+     "rein": true,
+     "sitzung": "5072",
+     "gremium": "Ortsbeirat Mainz-Mombach",
+     "text": "Mombach: Verkehr/Hochbrücke und Suderstraße; Sitzbank Westring, Beschilderung und Stadtteilmittel einstimmig; Schulbau, Müll, Entsiegelung."
+    }
+   ]
+  },
+  "2026-11-24": {
+   "tag": "2026-11-24",
+   "gesendet": "2026-11-24T04:52:57.239Z",
+   "stimmen": [
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "id": "4fc34f25e9",
+     "titel": "IHK warnt vor Steuererhöhungen in Mainz und fordert konsequentes Sparen"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": false,
+     "id": "3906647439",
+     "titel": "BVkE fordert mit Zehn-Punkte-Plan mehr Bildungsgerechtigkeit gegen Kinderarmut"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "id": "32d80a8bd8",
+     "titel": "NRW qualifiziert Fachberatungen für Sprachförderung in der Kindertagespflege"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": false,
+     "id": "b6cd27b9d1",
+     "titel": "Mainzer Elterninitiative fordert Kinderrechte im Grundgesetz"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "claude",
+     "rein": true,
+     "id": "a44ab3f03a",
+     "titel": "Fachtagung am DJI: Wie Kinder in Trennungssituationen in der Beratung beteiligt werden"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "claude",
+     "rein": false,
+     "id": "b6cd27b9d1",
+     "titel": "Mainzer Eltern fordern Kinderrechte im Grundgesetz und mehr Beteiligung"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "id": "d2a2d232a0",
+     "titel": "Schimmel in Containerschule Laubenheim: Sanierung hat begonnen"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": false,
+     "id": "0704ed851e",
+     "titel": "Mainzer Wochenmarkt zieht bis 29. Dezember wegen des Weihnachtsmarkts um"
+    },
+    {
+     "art": "gremien",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": true,
+     "sitzung": "5053",
+     "gremium": "Ortsbeirat Mainz-Neustadt",
+     "text": "Kita und Sporthalle Zollhafen: Projektstand/Zeitplan angefragt (unbeantwortet), Vorschulprogramm „Schulzeit“ zur Kenntnis, Wickelmöglichkeiten auf Spielplätzen."
+    },
+    {
+     "art": "gremien",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "sitzung": "5053",
+     "gremium": "Ortsbeirat Mainz-Neustadt",
+     "text": "Bürgerbeteiligung zum Feldbergplatz, Erweiterung Frauenlobplatz und Sprühnebelanlagen einstimmig beschlossen."
+    },
+    {
+     "art": "gremien",
+     "ressort": "quartiersmanagement",
+     "von": "deepseek",
+     "rein": true,
+     "sitzung": "5053",
+     "gremium": "Ortsbeirat Mainz-Neustadt",
+     "text": "Feldbergplatz-Beteiligung, Frauenlobplatz-Erweiterung, Sprühnebel einstimmig beschlossen; Park@Night, Fußverkehrs-Check und Hitze beraten."
+    }
+   ]
+  },
+  "2026-11-25": {
+   "tag": "2026-11-25",
+   "gesendet": "2026-11-25T05:19:22.651Z",
+   "stimmen": [
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "id": "ad893268dd",
+     "titel": "Kitaplätze fehlen – trotz weniger Geburten"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "claude",
+     "rein": true,
+     "id": "e0cf954a3e",
+     "titel": "Jeder fünften Familie mit Kleinkind fehlt ein Kita-Platz"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "claude",
+     "rein": true,
+     "id": "96c590d15b",
+     "titel": "Regierungsentwurf zum Unterhaltsrückgriff nach dem Unterhaltsvorschussgesetz"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "deepseek",
+     "rein": true,
+     "id": "b0f16c02e6",
+     "titel": "Häusliche Gewalt erreicht neuen Höchststand"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "deepseek",
+     "rein": true,
+     "id": "685b5428cc",
+     "titel": "Menschenrechtsinstitut empfiehlt Reform des Sexualstrafrechts"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": false,
+     "id": "d8d1238869",
+     "titel": "„MainzBaum“-Projektabschluss: Alle sind eingeladen, Tiere und Pflanzen an Bäumen zu dokumentieren"
+    },
+    {
+     "art": "gremien",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "sitzung": "5028",
+     "gremium": "Ausschuss für Finanzen und Beteiligungen",
+     "text": "Haushaltsplan 2027 (Verwaltungsentwurf), Mehrbedarf Amt 51, Krippe Pusteblume, Kita Ebersheim, Schulsanierungen."
+    },
+    {
+     "art": "gremien",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": true,
+     "sitzung": "5028",
+     "gremium": "Ausschuss für Finanzen und Beteiligungen",
+     "text": "Haushalt 2027, 2,4 Mio. € Mehrbedarf HzE/§ 35a; Krippe Pusteblume in Kita-Bedarfsplan; Kita Ebersheim Ersatzneubau."
+    },
+    {
+     "art": "gremien",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "sitzung": "5028",
+     "gremium": "Ausschuss für Finanzen und Beteiligungen",
+     "text": "Haushaltsplan 2027, Mehrmittel RS+ Mombach (Brucknerstraße), Finanzcontrollingbericht."
+    },
+    {
+     "art": "gremien",
+     "ressort": "quartiersmanagement",
+     "von": "deepseek",
+     "rein": true,
+     "sitzung": "5028",
+     "gremium": "Ausschuss für Finanzen und Beteiligungen",
+     "text": "RS+ Mombach: Auslagerung Brucknerstraße, 5,45 Mio. € Verpflichtungsermächtigung 2026."
+    }
+   ]
+  },
+  "2026-11-26": {
+   "tag": "2026-11-26",
+   "gesendet": "2026-11-26T06:56:44.145Z",
+   "stimmen": [
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": false,
+     "id": "f2c8260ca2",
+     "titel": "Amadeu Antonio Stiftung warnt vor Folgen der Kürzungen bei „Demokratie leben!“"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": false,
+     "id": "9f8418d5c4",
+     "titel": "Pirmasens verpflichtet arbeitslose junge Erwachsene zu gemeinnütziger Arbeit"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "id": "2f81f22431",
+     "titel": "Fachveranstaltung für Jugendamtsleitungen im Januar 2027 in Hannover"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "deepseek",
+     "rein": true,
+     "id": "8dca8f8dd0",
+     "titel": "DJI: Prävention geschlechtsspezifischer Gewalt wirksamer gestalten"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "id": "dfa0b3d660",
+     "titel": "Stadt äußert sich zu Problemen im Heiligkreuzareal in Weisenau"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "id": "f07d08dc35",
+     "titel": "Gebühren für Straßenparken steigen um 25 bis 30 Prozent"
+    }
+   ]
+  },
+  "2026-11-27": {
+   "tag": "2026-11-27",
+   "gesendet": "2026-11-27T04:52:02.593Z",
+   "stimmen": [
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "id": "7f9047db00",
+     "titel": "Paritätischer protestiert gegen eingefrorene Regelsätze"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": false,
+     "id": "8552c900a8",
+     "titel": "„Kultur macht stark“: Zugang zu kultureller Bildung in Gefahr"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": false,
+     "id": "e97e4f1eb0",
+     "titel": "EU-Kommission will Grundkompetenzen stärken und Lehrkräftemangel bekämpfen"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": true,
+     "id": "e2a526bc20",
+     "titel": "Mehr als eine Million Menschen in Rheinland-Pfalz mit Einwanderungsgeschichte"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "claude",
+     "rein": true,
+     "id": "16ddc53192",
+     "titel": "Bündnis aus Rheinland-Pfalz erhält den Deutschen Kita-Preis"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "deepseek",
+     "rein": true,
+     "id": "fda2a80a58",
+     "titel": "Awareness-Räume auch bei weiteren Großveranstaltungen in Mainz?"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "deepseek",
+     "rein": true,
+     "id": "126c2bfc43",
+     "titel": "Bundesfachtagung Heilpädagogik befasst sich mit Diagnostik"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "id": "03c5c3515e",
+     "titel": "Haushalt: Was auf die Mainzer Bürger zukommt"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "id": "10ec744ded",
+     "titel": "Viel Kritik: Haushaltsdebatte im Mainzer Stadtrat"
+    }
+   ]
+  }
+ }
+}

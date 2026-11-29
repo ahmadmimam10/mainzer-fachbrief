@@ -1,0 +1,308 @@
+{
+ "info": "Leserstimmen „relevant ja/nein“ von der Startseite: je Monat und Meldung die Zahl der Daumen hoch und runter (anonym). Geholt von werkzeuge/stimmen.mjs; Auswertung: node werkzeuge/stimmen.mjs leser",
+ "stand": "2026-11-29T16:13:02.009Z",
+ "monate": {
+  "2026-11": [
+   {
+    "id": "045f39dc49",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "31,7 Millionen Euro für Mainzer Schulen aus dem Startchancen-Programm",
+    "ressort": "quartiersmanagement",
+    "ausgabe": "2026-11-20",
+    "stufe": "kurz",
+    "quelle": "stadt-mainz"
+   },
+   {
+    "id": "10ec744ded",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Viel Kritik: Haushaltsdebatte im Mainzer Stadtrat",
+    "ressort": "quartiersmanagement",
+    "ausgabe": "2026-11-27",
+    "stufe": "kurz",
+    "quelle": "az"
+   },
+   {
+    "id": "1106f96d68",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Mainzer Haushalt: Krach in der Koalition und mit OB Haase",
+    "ressort": "quartiersmanagement",
+    "ausgabe": "2026-11-23",
+    "stufe": "aufmacher",
+    "quelle": "az"
+   },
+   {
+    "id": "16ddc53192",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Bündnis aus Rheinland-Pfalz erhält den Deutschen Kita-Preis",
+    "ressort": "fruehe-hilfen",
+    "ausgabe": "2026-11-27",
+    "stufe": "wichtig",
+    "quelle": "az"
+   },
+   {
+    "id": "27a0b1abab",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Städtetag: Gespräche zur kommunalen Finanzkrise müssen echten Durchbruch bringen",
+    "ressort": "jugendhilfeplanung",
+    "ausgabe": "2026-11-24",
+    "stufe": "wichtig",
+    "quelle": "staedtetag"
+   },
+   {
+    "id": "2f81f22431",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Fachveranstaltung für Jugendamtsleitungen im Januar 2027 in Hannover",
+    "ressort": "jugendhilfeplanung",
+    "ausgabe": "2026-11-26",
+    "stufe": "kurz",
+    "quelle": "dv"
+   },
+   {
+    "id": "31f66fc2ac",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Land plant rund drei Milliarden Euro neue Schulden – auch zur Unterstützung der Kommunen",
+    "ressort": "jugendhilfeplanung",
+    "ausgabe": "2026-11-20",
+    "stufe": "kurz",
+    "quelle": "swr"
+   },
+   {
+    "id": "3a4358571c",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Jugendhilfeausschuss: „GlobalKids“ übernehmen Trägerschaft der Krippe „Pusteblume“",
+    "ressort": "fruehe-hilfen",
+    "ausgabe": "2026-11-23",
+    "stufe": "wichtig",
+    "quelle": "az"
+   },
+   {
+    "id": "3b3218afae",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "KomDat: Erste Ergebnisse zu Angebotsstrukturen der stationären Kinder- und Jugendhilfe",
+    "ressort": "jugendhilfeplanung",
+    "ausgabe": "2026-11-20",
+    "stufe": "kurz",
+    "quelle": "dji"
+   },
+   {
+    "id": "3d3faf5351",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Kinderhilfswerk begrüßt Vermittlungsausschuss zum Startchancen- und Qualitätsentwicklungsgesetz",
+    "ressort": "jugendhilfeplanung",
+    "ausgabe": "2026-11-24",
+    "stufe": "wichtig",
+    "quelle": "jugendhilfeportal"
+   },
+   {
+    "id": "42fef57420",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Mainzer Stadtrat verabschiedet den Haushalt 2027",
+    "ressort": "jugendhilfeplanung",
+    "ausgabe": "2026-11-27",
+    "stufe": "aufmacher",
+    "quelle": "mainz-mastodon"
+   },
+   {
+    "id": "4b8006a55f",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Bundeshaushalt 2027: Deutliches Minus im Familienetat",
+    "ressort": "jugendhilfeplanung",
+    "ausgabe": "2026-11-20",
+    "stufe": "wichtig",
+    "quelle": "bundestag"
+   },
+   {
+    "id": "4fc34f25e9",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "IHK warnt vor Steuererhöhungen in Mainz und fordert konsequentes Sparen",
+    "ressort": "jugendhilfeplanung",
+    "ausgabe": "2026-11-24",
+    "stufe": "wichtig",
+    "quelle": "merkurist"
+   },
+   {
+    "id": "641aadaace",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Kabinett beschließt Reform des Unterhaltsvorschusses",
+    "ressort": "fruehe-hilfen",
+    "ausgabe": "2026-11-20",
+    "stufe": "kurz",
+    "quelle": "bmbfsfj"
+   },
+   {
+    "id": "6b82455ac7",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Berliner Runde III: Land fordert verlässliche Finanzierung der Kinder- und Jugendhilfe",
+    "ressort": "jugendhilfeplanung",
+    "ausgabe": "2026-11-24",
+    "stufe": "aufmacher",
+    "quelle": "masffj"
+   },
+   {
+    "id": "6ff1e877b6",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Studie: Einwanderungsgeschichte erhöht das Armutsrisiko deutlich",
+    "ressort": "jugendhilfeplanung",
+    "ausgabe": "2026-11-27",
+    "stufe": "kurz",
+    "quelle": "spiegel"
+   },
+   {
+    "id": "766858868f",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "DGB: Kitas brauchen zuerst mehr Personal",
+    "ressort": "jugendhilfeplanung",
+    "ausgabe": "2026-11-27",
+    "stufe": "wichtig",
+    "quelle": "jugendhilfeportal"
+   },
+   {
+    "id": "82240478be",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Städtetag: Bundeshaushalt ist enttäuschend für die Städte",
+    "ressort": "jugendhilfeplanung",
+    "ausgabe": "2026-11-26",
+    "stufe": "wichtig",
+    "quelle": "staedtetag"
+   },
+   {
+    "id": "9b256987d7",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Länder rufen 2026 deutlich mehr Startchancen-Mittel ab",
+    "ressort": "jugendhilfeplanung",
+    "ausgabe": "2026-11-27",
+    "stufe": "wichtig",
+    "quelle": "bundestag"
+   },
+   {
+    "id": "9d13b7ab8e",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Bundestag: Anfrage zu den Folgen der Jugendhilfe-Strukturreform für straffällige Jugendliche",
+    "ressort": "jugendhilfeplanung",
+    "ausgabe": "2026-11-20",
+    "stufe": "kurz",
+    "quelle": "bundestag"
+   },
+   {
+    "id": "9f8418d5c4",
+    "hoch": 0,
+    "runter": 0,
+    "titel": "Pirmasens verpflichtet arbeitslose junge Erwachsene zu gemeinnütziger Arbeit",
+    "ressort": "jugendhilfeplanung",
+    "ausgabe": "2026-11-26",
+    "stufe": "kurz",
+    "quelle": "swr"
+   },
+   {
+    "id": "a3e269dcad",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Kreuznacher Diakonie: Studie deckt 242 Fälle sexualisierter Gewalt in Heimen auf",
+    "ressort": "fruehe-hilfen",
+    "ausgabe": "2026-11-20",
+    "stufe": "wichtig",
+    "quelle": "swr"
+   },
+   {
+    "id": "b61e6cfa39",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Gemeindenahe Psychiatrie: In Mainz fehlen Angebote",
+    "ressort": "jugendhilfeplanung",
+    "ausgabe": "2026-11-20",
+    "stufe": "wichtig",
+    "quelle": "az"
+   },
+   {
+    "id": "bf13a540cf",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Niedersachsen: Schwerpunktbericht der Landesjugendhilfeplanung zu Fachkräftegewinnung und -bindung",
+    "ressort": "jugendhilfeplanung",
+    "ausgabe": "2026-11-24",
+    "stufe": "kurz",
+    "quelle": "jugendhilfeportal"
+   },
+   {
+    "id": "d53f4003f6",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Wie Kinder bei Online-Befragungen selbst zu Wort kommen",
+    "ressort": "jugendhilfeplanung",
+    "ausgabe": "2026-11-23",
+    "stufe": "kurz",
+    "quelle": "dji"
+   },
+   {
+    "id": "d91a77f792",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Mainzer Stadtrat stimmt Konsolidierungskurs für den Haushalt 2027 zu",
+    "ressort": "jugendhilfeplanung",
+    "ausgabe": "2026-11-26",
+    "stufe": "aufmacher",
+    "quelle": "stadt-mainz"
+   },
+   {
+    "id": "e5c21dbcef",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Wie Frankfurt mit knappen Mitteln Wirkung in die Planung bringt",
+    "ressort": "jugendhilfeplanung",
+    "ausgabe": "2026-11-26",
+    "stufe": "kurz",
+    "quelle": "kommune360"
+   },
+   {
+    "id": "ea64bceb7f",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Zehn Jahre ChiK: Mehr Chancengleichheit in der Kindertagespflege",
+    "ressort": "jugendhilfeplanung",
+    "ausgabe": "2026-11-26",
+    "stufe": "wichtig",
+    "quelle": "stadt-mainz"
+   },
+   {
+    "id": "f2c8260ca2",
+    "hoch": 0,
+    "runter": 0,
+    "titel": "Amadeu Antonio Stiftung warnt vor Folgen der Kürzungen bei „Demokratie leben!“",
+    "ressort": "jugendhilfeplanung",
+    "ausgabe": "2026-11-26",
+    "stufe": "wichtig",
+    "quelle": "spiegel"
+   },
+   {
+    "id": "fbf5c7daf9",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Bundesrat heute: Startchancen, Notfallreform und Frühstartrente auf der Tagesordnung",
+    "ressort": "jugendhilfeplanung",
+    "ausgabe": "2026-11-20",
+    "stufe": "kurz",
+    "quelle": "bundesrat"
+   }
+  ]
+ }
+}

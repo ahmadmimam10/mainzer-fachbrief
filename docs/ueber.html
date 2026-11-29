@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Werkstatt und Geschichte – wie das Mainzer Boniblatt entstand</title>
 <meta name="description" content="Vom handgebauten Jugendhilfeplanungs-Newsletter zur Zeitung, die sich jeden Morgen selbst baut: wie das Mainzer Boniblatt entstanden ist und wie es arbeitet.">
+<meta property="og:title" content="Werkstatt und Geschichte – Mainzer Boniblatt">
+<meta property="og:description" content="Wie das Mainzer Boniblatt entstanden ist und wie es jeden Morgen arbeitet.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://boniblatt-mainz.de/ueber.html">
+<meta property="og:image" content="https://boniblatt-mainz.de/bilder/teilen.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="bilder/symbol-180.png">
 <link rel="icon" href="bilder/favicon.ico?v=4" sizes="32x32">
 <link rel="icon" href="bilder/favicon-hell.svg?v=4" type="image/svg+xml">
 <link rel="stylesheet" href="blatt/schrift.css">
@@ -520,8 +530,9 @@ section.kap{position:relative;overflow-x:clip;padding:clamp(60px,9vw,130px) 0}
   <div class="hinweise" data-ein>
     <p>Keine amtliche Veröffentlichung der Stadt Mainz. Die Auswahl erfolgt automatisch und kann Fehler enthalten – maßgeblich ist immer die Originalquelle.</p>
     <p>Das Boniblatt hat seinen Namen von den Bonifaziustürmen am Mainzer Hauptbahnhof. Es befindet sich in der Testphase; Auswahl und Darstellung können sich noch ändern.</p>
-    <p>Keine Cookies. Gezählt wird nur anonym: wie oft das Blatt aufgerufen und welche Meldung angeklickt wird – ohne Adresse und ohne Kennung. Wer sich beim Spiel in die Bestenliste einträgt, hinterlässt dort nur den gewählten Namen und die Punktzahl.</p>
-    <p>Das Wetter stammt von <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0), die Sitzungen aus dem Ratsinformationssystem der Stadt. „Anhören“ spielt eine Aufnahme mit einer Azure-Stimme (Microsoft).</p>
+    <p>Keine Cookies, keine Werbung, keine Dienste Dritter beim Laden der Seite. Gezählt wird nur anonym: wie oft eine Seite aufgerufen wird, mit welcher Geräteart und welche Meldung angeklickt wird – ohne Adresse und ohne Kennung. Auch „relevant?“ zählt nur als Summe je Meldung; die eigene Wahl merkt sich allein dein Browser, ebenso Einstellungen wie das Tempo im Podcast. Wer sich beim Spiel in die Bestenliste einträgt, hinterlässt dort nur den gewählten Namen und die Punktzahl; gegen Flutung wird 60 Sekunden lang ein gekürzter Prüfwert der Adresse gehalten.</p>
+    <p>Die Seite liegt bei GitHub Pages, Zählung und Bestenliste laufen bei Cloudflare. Beide sehen beim Abruf technisch bedingt die IP-Adresse; ausgewertet wird sie hier nicht.</p>
+    <p>Das Wetter stammt von <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0), die Sitzungen aus dem Ratsinformationssystem der Stadt. „Anhören“ spielt eine Aufnahme mit einer KI-Stimme von ElevenLabs, ersatzweise von Azure (Microsoft).</p>
     <p>„Was geht?“ nennt Termine, Spiele-Neuheiten und Tipps der nächsten sieben Tage aus der Region und ausgewählte Fußballspiele, jeweils mit Quelle und ohne Gewähr.</p>
     <p>Gestaltung, Zeichnungen und Code stammen von Claude Fable 5.2 – entstanden in einem langen Gespräch, Wunsch für Wunsch. Der <a href="https://github.com/ahmadmimam10/mainzer-fachbrief" target="_blank" rel="noopener">Quellcode</a> ist offen.</p>
   </div>
@@ -702,7 +713,7 @@ section.kap{position:relative;overflow-x:clip;padding:clamp(60px,9vw,130px) 0}
     else if (af.closest(".br-s4")) af._sicht = an => { sichtbar = an; if (an) ablauf(); };   // in der Kinoszene startet ihn die Lichtflut
     else new IntersectionObserver(es => { sichtbar = es[0].isIntersecting; if (sichtbar) ablauf(); }, { rootMargin: "-8% 0px" }).observe(af); }
   // Der Kreislauf – eine Erzählung in 96 Sekunden, dann von vorn; läuft nur, solange die Szene zu sehen ist.
-  // 1 Die Runde: Ein Lichtpunkt läuft Quellen → GitHub → Liste → KI-Agent (Sonnet) → Azure → Seite ab, alle 24 Sekunden einmal, ohne Pause.
+  // 1 Die Runde: Ein Lichtpunkt läuft Quellen → GitHub → Liste → KI-Agent (Sonnet) → Stimme (ElevenLabs) → Seite ab, alle 24 Sekunden einmal, ohne Pause.
   // 2 Der Qualitätsmanager (das wache Auge oben): Ein grünes Prüflicht geht die Runde ab und hakt ab. Bei einem Problem überlegt er in Stufen
   //   (.kl-denk): Ein kleines behebt er selbst (Funke), ein großes schreibt er auf – die Stelle bleibt rot markiert.
   // 3 Die Notizen sammeln sich bei mir. Nach einiger Zeit sehe ich sie durch und gebe einen Auftrag.
@@ -716,7 +727,7 @@ section.kap{position:relative;overflow-x:clip;padding:clamp(60px,9vw,130px) 0}
       ["GitHub sammelt", "GitHub", "alle drei Stunden", `<path d="M0 -13 V4 M-7 -3 L0 4 L7 -3 M-13 5 V12 H13 V5"/>`, "GitHub fragt sie alle paar Stunden ab."],
       ["Die Liste", "Liste", "Fehler werden vermerkt", `<path d="M-4 -9 H13 M-4 0 H13 M-4 9 H13"/><circle class="voll" cx="-11" cy="-9" r="2.6"/><circle class="voll" cx="-11" cy="0" r="2.6"/><circle class="gelb" cx="-11" cy="9" r="3.6"/>`, "Alles Neue kommt auf eine Liste."],
       ["Claude Sonnet", "Sonnet", "KI-Agent · wählt aus", `<path class="voll" d="M0 -15 C1.6 -4.5 4.5 -1.6 15 0 C4.5 1.6 1.6 4.5 0 15 C-1.6 4.5 -4.5 1.6 -15 0 C-4.5 -1.6 -1.6 -4.5 0 -15 Z"/>`, "Morgens wählt ein KI-Agent aus und schreibt die Ausgabe."],
-      ["Azure", "Azure", "spricht die Hörfassung", `<path d="M-13 -4 H-8 L-1 -10 V10 L-8 4 H-13 Z M5 -5 A7 7 0 0 1 5 5 M9 -10 A13 13 0 0 1 9 10"/>`, "Eine Stimme spricht sie ein."],
+      ["ElevenLabs", "Stimme", "spricht die Hörfassung", `<path d="M-13 -4 H-8 L-1 -10 V10 L-8 4 H-13 Z M5 -5 A7 7 0 0 1 5 5 M9 -10 A13 13 0 0 1 9 10"/>`, "Eine Stimme spricht sie ein."],
       ["Die Seite", "Seite", "erscheint neu", `<image href="bilder/zeichen.svg" x="-20" y="-20" width="40" height="40"/>`, "Die Seite erscheint. <i>Jeden Tag, von allein.</i>"]];
     const ORT = {
       breit: { w: 1600, h: 900, cx: 640, cy: 505, rx: 350, ry: 300, auge: [640, 86], ag: 1.15, opus: [640, 524], og: 1.5, zettel: [1420, 250], ich: [1420, 565], g: 1.25, sub: true },

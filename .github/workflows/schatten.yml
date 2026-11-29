@@ -43,7 +43,8 @@ jobs:
       - name: DeepSeek auswählen lassen
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-        run: node werkzeuge/schatten.mjs ${{ github.event.inputs.datum && format('--datum={0}', github.event.inputs.datum) || '' }} || true
+          DATUM: ${{ github.event.inputs.datum }}
+        run: node werkzeuge/schatten.mjs ${DATUM:+"--datum=$DATUM"} || true
       - name: Ergebnis speichern
         run: |
           git config user.name "Boniblatt-Schattenlauf"

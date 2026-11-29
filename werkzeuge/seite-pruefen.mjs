@@ -22,7 +22,7 @@ import { ROOT, UA, berlinDay, dayOffset } from "./lib.mjs";
 const LIVE = process.argv.includes("--live");
 const BASIS = "https://boniblatt-mainz.de/";
 const DOCS = path.join(ROOT, "docs");
-const SEITEN = ["index.html", "ueber.html", "kalender.html", "verwaltung.html"];
+const SEITEN = ["index.html", "ueber.html", "kalender.html", "podcast.html", "verwaltung.html"];
 // Grenzen in Kilobyte – etwa das Anderthalbfache des Stands vom 22.11.2026. Wird eine überschritten, die Ursache suchen
 // (zu viele Tage in den Seitendaten? versehentlich eingebettete Bilder?), nicht einfach die Grenze anheben.
 const GRENZEN = { "index.html": 520, "blatt/bb.js": 70, "blatt/bb.css": 100, "daten/ausgaben.json": 160, "daten/gremien.json": 220, "daten/archiv.json": 400 };

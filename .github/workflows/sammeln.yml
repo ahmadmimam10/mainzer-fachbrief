@@ -21,6 +21,7 @@ jobs:
   zwischen:
     if: github.event.schedule == '17 4-22 * * *'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: write
     steps:
@@ -46,6 +47,7 @@ jobs:
   abrufen:
     if: github.event.schedule != '17 4-22 * * *'
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     permissions:
       contents: write
       actions: write
