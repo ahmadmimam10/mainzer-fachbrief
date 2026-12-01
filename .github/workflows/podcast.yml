@@ -1,6 +1,6 @@
 name: Podcast produzieren
 
-# Wöchentlich: Die Podcast-Routine (routinen/podcast.md) schreibt montags früh ein Skript und lädt es mit
+# Wöchentlich: Die Podcast-Routine (routinen/podcast.md) schreibt sonntags um 22 Uhr das Skript der Montagsfolge und lädt es mit
 # podcast/werkzeuge/einreichen.mjs hoch. Dieser Lauf macht daraus die fertige Folge – Aufnahme mit ElevenLabs,
 # Prüfung per Spracherkennung (auffällige Teile werden einmal neu aufgenommen), Abmischung, MP3 und Daten für
 # podcast.html – speichert alles im Repository und veröffentlicht die Seite neu.

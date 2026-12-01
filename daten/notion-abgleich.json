@@ -1,16 +1,16 @@
 {
  "info": "Geschrieben von werkzeuge/notion-abgleich.mjs. Je Zeitfenster (24 Stunden bis zum nächtlichen Abruf von GitHub): Artikel, die Make.com in die Notion-Datenbank „AZ“ schrieb, und ob der Abruf sie auch hat. grund: offen / rubrik / alt / ausfall / quelle / unklar. vorlaeufig: wird am nächsten Morgen noch einmal geprüft.",
- "stand": "2026-11-29T13:12:15.199Z",
+ "stand": "2026-11-30T15:12:21.836Z",
  "zugang": "ok",
  "grenze": "nächtlicher Abruf",
  "letzterLauf": "2026-12-06",
  "gesamt": {
-  "tage": 5,
-  "notion": 497,
-  "erfasst": 488,
+  "tage": 6,
+  "notion": 559,
+  "erfasst": 550,
   "fehlt": 9,
   "offen": 0,
-  "zusaetzlich": 41
+  "zusaetzlich": 46
  },
  "luecken": [
   {
@@ -66,6 +66,58 @@
   }
  ],
  "tage": [
+  {
+   "tag": "2026-11-30",
+   "von": "2026-11-28T02:58:48.229Z",
+   "bis": "2026-11-30T02:16:10.602Z",
+   "vorlaeufig": true,
+   "eintraege": 77,
+   "notion": 62,
+   "erfasst": 62,
+   "fehlt": 0,
+   "offen": 0,
+   "zusaetzlich": 5,
+   "vorsprungMinuten": 12,
+   "quellen": [
+    {
+     "name": "Allgemeine Zeitung",
+     "id": "az",
+     "notion": 42,
+     "erfasst": 42,
+     "fehlt": 0,
+     "offen": 0,
+     "zusaetzlich": 1
+    },
+    {
+     "name": "SPIEGEL",
+     "id": "spiegel",
+     "notion": 9,
+     "erfasst": 9,
+     "fehlt": 0,
+     "offen": 0,
+     "zusaetzlich": 4
+    },
+    {
+     "name": "Bildungsserver",
+     "id": "bildungsserver",
+     "notion": 8,
+     "erfasst": 8,
+     "fehlt": 0,
+     "offen": 0,
+     "zusaetzlich": 0
+    },
+    {
+     "name": "Difu",
+     "id": "difu",
+     "notion": 3,
+     "erfasst": 3,
+     "fehlt": 0,
+     "offen": 0,
+     "zusaetzlich": 0
+    }
+   ],
+   "fehlend": []
+  },
   {
    "tag": "2026-11-28",
    "von": "2026-11-26T03:10:34.258Z",

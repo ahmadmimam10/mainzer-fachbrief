@@ -47,7 +47,7 @@ else {
   if (!offen.length) console.log(`Archiv: alle ${mp3.length} Folgen liegen schon in Drive.`);
   else if (TROCKEN) console.log(`Archiv (trocken): würde hochladen – ${offen.join(', ')}`);
   else {
-    const hoch = rclone(['copy', AUDIO, ziel, '--include', '*.mp3', '--retries', '3', '--low-level-retries', '5']);
+    const hoch = rclone(['copy', AUDIO, ziel, '--include', '*.mp3', '--retries', '5', '--retries-sleep', '30s', '--low-level-retries', '20', '--tpslimit', '2']); // geduldig: Google drosselt den gemeinsamen rclone-Zugang zeitweise (rateLimitExceeded)
     if (hoch.error || hoch.status !== 0) console.log(`::warning::Hochladen nach Google Drive gescheitert: ${String(hoch.error?.message || hoch.stderr || '').trim().slice(-300)}`);
     // Erst nachsehen, dann eintragen: Nur was Drive mit derselben Größe meldet, gilt als archiviert.
     const sicht = rclone(['lsjson', ziel]);

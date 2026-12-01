@@ -46,5 +46,53 @@
   "ergebnis": "nicht pruefbar",
   "neuester": "",
   "notiz": "WebFetch erreicht die Seite nicht (Adresse nicht freigegeben)."
+ },
+ "ratsinfo": {
+  "am": "2026-11-30",
+  "ergebnis": "nicht pruefbar",
+  "neuester": "",
+  "notiz": "Gremien-Quelle, keine Artikelliste."
+ },
+ "stadt-mainz": {
+  "am": "2026-11-30",
+  "ergebnis": "nicht pruefbar",
+  "neuester": "",
+  "notiz": "WebFetch zeigte keine Meldungsliste."
+ },
+ "az": {
+  "am": "2026-11-30",
+  "ergebnis": "nicht pruefbar",
+  "neuester": "",
+  "notiz": "WebFetch verweigert für allgemeine-zeitung.de."
+ },
+ "merkurist": {
+  "am": "2026-11-30",
+  "ergebnis": "luecke",
+  "neuester": "Weihnachtsmarkt: Aufgesprühte Warnungen vor Taschendieben",
+  "notiz": "Linkmuster passte nicht auf Adressen mit Rubrik; Muster angepasst, offline 17 statt 6 Artikel."
+ },
+ "sensor": {
+  "am": "2026-11-30",
+  "ergebnis": "aktuell",
+  "neuester": "Events in Mainz: Kabinettausstellung Chodowiecki",
+  "notiz": ""
+ },
+ "mainz-mastodon": {
+  "am": "2026-11-30",
+  "ergebnis": "nicht pruefbar",
+  "neuester": "",
+  "notiz": "Mastodon-Feed nicht per WebFetch geprüft."
+ },
+ "swr": {
+  "am": "2026-11-30",
+  "ergebnis": "nicht pruefbar",
+  "neuester": "",
+  "notiz": "WebFetch verweigert für swr.de."
+ },
+ "landtag": {
+  "am": "2026-11-30",
+  "ergebnis": "nicht pruefbar",
+  "neuester": "",
+  "notiz": "API-Quelle, keine Webseite zum Vergleich."
  }
 }

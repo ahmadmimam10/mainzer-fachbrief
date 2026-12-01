@@ -2,7 +2,8 @@
 
 Diese Datei ist die verbindliche Arbeitsanweisung für die werktägliche Morgenausgabe. Sie ersetzt die drei
 DeepSeek-Prompts aus den früheren Make-Szenarien (Jugendhilfeplanung, Frühe Hilfen, Quartiermanagement)
-und übernimmt deren fachliche Kriterien.
+und übernimmt deren fachliche Kriterien. Seit der Ausgabe vom 30.11.2026 gibt es als viertes Ressort die Drogenhilfe;
+ihr Profil beruht auf den Leitfragen, Suchkriterien und Quellen, die der Fachbereich selbst vorgegeben hat.
 
 Ziel: Fachkräfte öffnen morgens eine Seite und erkennen in einer Minute, **was heute wichtig ist, worum es
 geht und woher es stammt**. Lieber eine strenge, treffsichere Auswahl als eine lange Liste.
@@ -27,6 +28,7 @@ geht und woher es stammt**. Lieber eine strenge, treffsichere Auswahl als eine l
 3. `arbeit/kandidaten.md` **vollständig** lesen.
 4. Die Ausgabe als `daten/ausgaben/JJJJ-MM-TT.json` (heutiges Datum, Europe/Berlin) schreiben, Format unten.
    Nur `id`s aus der Kandidatenliste verwenden. Links, Quellen und Daten ergänzt das Skript selbst.
+   Hat ein Ressort weniger als drei Meldungen, mit **Hintergrundstücken** auf drei auffüllen (Abschnitt „Hintergrund“ unten).
    Zum Schluss je Ressort die **Hörfassung** (`ressorts.<id>.hoerfassung`) aus dessen ausgewählten Meldungen schreiben
    (Abschnitt „Hörfassung“ unten).
    Danach die **Gremien-Notizen** ergänzen und die Vorschau der nächsten Sitzung pflegen (Abschnitt „Gremien-Notizen“ unten).
@@ -88,7 +90,7 @@ wirkt, zeigt der Zustand erst nach dem nächsten Abruf (GitHub Actions, alle dre
 
 ---
 
-## Die drei Ressorts
+## Die Ressorts
 
 ### 1. Jugendhilfeplanung (`jugendhilfeplanung`)
 Leser:in ist Jugendhilfeplaner:in der Stadt Mainz. Fachlicher Fokus: Jugendhilfeplanung, Kinder- und
@@ -142,12 +144,71 @@ Nicht aufnehmen: reine Gastronomie-, Laden- und Geschäftsmeldungen (Eröffnunge
 Speisekarten, Angebote) – auch nicht aus den vier Stadtteilen. Ausnahme: Die Meldung berührt erkennbar die
 Quartiersentwicklung, etwa Leerstand, Nahversorgung, Treffpunkte im Stadtteil oder geförderte Projekte.
 
+### 4. Drogenhilfe (`drogenhilfe`)
+Leser:in arbeitet in der kommunalen Drogenhilfe der Stadt Mainz – Planung, Koordination und Praxis der Drogen- und
+Suchthilfe. Das Ressort gibt es seit der Ausgabe vom 30.11.2026.
+
+**Drei Leitfragen des Fachbereichs** – jede Meldung dieses Ressorts beantwortet sie, soweit ihre Stufe es zulässt:
+1. **Was ist passiert?** Die Nachricht oder Erkenntnis in wenigen Worten – `titel` und `kurz`.
+2. **Warum ist das relevant?** Die fachliche oder politische Einordnung – ebenfalls in `kurz`.
+3. **Was bedeutet das für unsere Arbeit?** Eine konkrete Einschätzung der möglichen Auswirkungen auf die kommunale
+   Drogenhilfe – im eigenen Feld `bedeutung` (nur dieses Ressort, Pflicht bei `aufmacher` und `wichtig`; siehe
+   „Felder je Meldung“).
+
+**Aus allen Quellen schöpfen** (Vorgabe des Herausgebers vom 1.12.2026: „Die Drogenhilfe kann auch von den anderen
+Quellen Sachen nehmen, wenn es zu ihr passt. Auch Kinder- und Jugendsucht und Beratung und so.“): Die Suchtfachquellen
+veröffentlichen selten. Deshalb jeden Morgen die **ganze** Kandidatenliste auch mit dem Blick der Drogenhilfe lesen –
+Allgemeine Zeitung, Merkurist, SWR, Stadt Mainz, Landtag und Ministerien, Jugendhilfeportal, Deutsches Jugendinstitut,
+Kinderschutz- und Jugendverbände, Statistikämter. Was zum Profil passt, kommt hinein, egal aus welcher Quelle. Eine Meldung
+darf dabei zugleich in der Jugendhilfeplanung oder den Frühen Hilfen stehen.
+
+Themenfelder (Suchkriterien des Fachbereichs): Drogenkonsum und Konsummuster; Crack, Kokain, Fentanyl und andere
+synthetische Opioide, neue psychoaktive Stoffe (NPS), Cannabis; Mischkonsum und Polytoxikomanie; Drogennotfälle und
+Drogentodesfälle; Drogenhilfe und Suchthilfe (Beratung, niedrigschwellige Hilfen, Streetwork, Kontaktläden);
+Substitution; Harm Reduction (Naloxon, Drogenkonsumräume, Drug-Checking, Spritzentausch, Safer Use,
+Infektionsprävention); Wohnungslosigkeit und Sucht; Drogenpolitik und Gesetzgebung (Betäubungsmittelrecht,
+Konsumcannabisgesetz, Vorhaben in Bund und Land); Finanzierung der Suchtberatung; Drogen- und Suchtprävention,
+besonders in Rheinland-Pfalz.
+
+Dazu seit dem 1.12.2026 ausdrücklich:
+- **Sucht bei Kindern und Jugendlichen:** Konsum junger Menschen (auch Alkohol, Nikotin und Vapes, Lachgas, Medikamente),
+  Mediensucht und Glücksspiel bei Jugendlichen, Suchtprävention in Schule, Kita und Jugendarbeit, Jugend- und
+  Suchtberatung, Frühintervention, Kinder aus suchtbelasteten Familien, Jugendschutz bei Suchtmitteln.
+- **Suchtberatung und Beratungsstellen allgemein:** Angebote, Zugänge, Öffnungszeiten, digitale Beratung, Fachkräfte,
+  Finanzierung, Zusammenarbeit mit Jugendamt, Schule, Jobcenter und Gesundheitswesen.
+
+Besonderes Augenmerk – das soll der Fachbereich früh erkennen:
+- neue Studien, Daten und Berichte (DBDD, EUDA, Bundesdrogenbeauftragter, DHS, IFT),
+- politische Entwicklungen und Gesetzesvorhaben, drogenpolitische Richtungen,
+- Veränderungen der Drogenmärkte: Welche Substanzen und Konsummuster gewinnen an Bedeutung?
+- Entwicklungen in der kommunalen Suchthilfe, Versorgungslücken, neue Modellprojekte und Fördermöglichkeiten,
+- fachpolitische Kontroversen (Verbände wie akzept, fdr, DHS, Deutsche Aidshilfe, Paritätischer),
+- alles aus Mainz und Rheinland-Pfalz: Landesmittel, Landesstelle für Suchtfragen, Kommunalfinanzen, Stadtrat.
+
+Nicht aufnehmen:
+- einzelne Polizei- und Gerichtsmeldungen (Festnahme, Fund, Kontrolle, Fahrt unter Drogeneinfluss, Urteil) ohne
+  strukturelle Aussage. Aufnehmen dagegen: Lagebilder, Warnungen vor gefährlichen Substanzen oder Streckmitteln,
+  auffällige Häufungen von Notfällen, Entwicklungen an bekannten Szenetreffpunkten in Mainz.
+- Schmuggel-, Kartell- und Promi-Geschichten ohne Bezug zu Versorgung, Markt oder Politik in Deutschland.
+- Alkohol, Tabak, Glücksspiel und Mediennutzung **bei Erwachsenen** für sich genommen. Sie gehören hinein, wenn es um
+  Kinder und Jugendliche geht (siehe oben) oder um die Suchthilfe als Ganzes (Finanzierung der Suchtberatung, Strukturen,
+  Fachkräfte, landesweite Prävention).
+- allgemeine Gesundheits- und Sozialpolitik ohne erkennbaren Bezug zu Sucht oder Drogen; Wohnungslosigkeit nur im
+  Zusammenhang mit Sucht oder mit Hilfen, die die Drogenhilfe mitnutzt.
+- Ratgeber und Einzelschicksale ohne strukturelle Frage.
+
+Englische Quellen (z. B. EUDA): `titel`, `kurz` und `bedeutung` auf Deutsch schreiben, Fachbegriffe wie
+„Harm Reduction“ dürfen bleiben.
+
 ---
 
 ## Auswahlregeln
 
-- **Höchstens 12 Meldungen je Ressort.** Lieber 5 starke als 12 mittelmäßige. Mindestens: Jugendhilfeplanung 1,
-  Frühe Hilfen 1, Quartiermanagement 3 – aber nur, wenn es passende Kandidaten gibt. Nichts erzwingen.
+- **Höchstens 12 Meldungen je Ressort.** Lieber 5 starke als 12 mittelmäßige. Aus den Kandidaten nichts erzwingen:
+  Was nicht passt, bleibt draußen.
+- **Mindestens 3 Beiträge je Ressort – an jedem Tag** (Vorgabe des Herausgebers vom 1.12.2026). Reichen die Kandidaten
+  dafür nicht, füllen **Hintergrundstücke** auf genau drei auf (Abschnitt „Hintergrund“ unten). Ein leeres Ressort gibt
+  es nicht mehr.
 - **Allgemeine Zeitung (Mainz)** ist eine wichtige Quelle – aber nur bei echtem fachlichen Bezug. Nicht
   „irgendetwas“ aus der AZ nehmen, nur weil sie wichtig ist. Gleiches gilt für Spiegel und SWR.
 - **JAdigital**: Taucht ein JAdigital-Newsletter auf, immer in Jugendhilfeplanung und Frühe Hilfen aufnehmen
@@ -158,15 +219,19 @@ Quartiersentwicklung, etwa Leerstand, Nahversorgung, Treffpunkte im Stadtteil od
 - **Doppelte Meldungen** (dieselbe Nachricht bei mehreren Quellen, z. B. Bundesministerium und NZFH, Stadt Mainz
   und Merkurist): nur einmal aufnehmen, bevorzugt die Originalquelle (Ministerium, Stadt, Institut) oder die
   ergiebigste Fassung.
-- Eine Meldung darf in mehreren Ressorts stehen, wenn sie für beide wirklich wichtig ist (z. B. Kinderschutz
-  in Jugendhilfeplanung und Frühe Hilfen) – sparsam einsetzen.
+- **Eine Meldung darf am selben Tag in mehreren Ressorts stehen** – in zwei, drei oder allen vier, wenn sie für jedes davon
+  relevant ist (Vorgabe des Herausgebers vom 1.12.2026). Jedes Ressort wird für sich zusammengestellt: Eine Meldung fehlt
+  nicht deshalb, weil sie schon in einem anderen steht. Stufe, Dachzeile und – in der Drogenhilfe – `bedeutung` dürfen je
+  Ressort verschieden sein, weil dieselbe Nachricht für jedes Fach etwas anderes heißt. Maßstab bleibt das Profil des
+  Ressorts: nicht kopieren, nur um zu füllen.
 - Keine Stellenanzeigen, Werbung/Advertorials, Wetter, Sport, Promi-, Kultur- oder Freizeitmeldungen ohne Bezug.
 - **Beiträge aus sozialen Netzwerken** (Bluesky, Mastodon) nur aufnehmen, wenn sie eine eigenständige,
   fachlich wichtige Information enthalten. Verweist ein Post nur auf eine Pressemitteilung oder Studie, die schon
   als eigener Kandidat vorliegt, den Originalbeitrag nehmen. Titel dann sachlich formulieren (kein Post-Jargon,
   keine Hashtags, keine Emojis).
 - **Statistik-Meldungen** (Statistisches Bundes-/Landesamt) nur bei Bezug zu Kindern, Jugendlichen, Familien,
-  Kita, Kinderschutz, Bildung, Armut oder Wohnen/Stadtentwicklung.
+  Kita, Kinderschutz, Bildung, Armut oder Wohnen/Stadtentwicklung – für die Drogenhilfe bei Bezug zu Drogen, Sucht,
+  Drogentodesfällen, Suchthilfe oder Wohnungslosigkeit.
 - Veranstaltungen/Fachtage nur, wenn sie für das Ressort wirklich relevant sind (Stufe meist `kurz`).
 - Nichts erfinden. Jede Aussage muss sich aus Titel und Kurzbeschreibung des Kandidaten ergeben.
 
@@ -180,7 +245,7 @@ Je Ressort, in dieser Reihenfolge in der Liste:
 
 ## Felder je Meldung
 
-- `id` – aus der Kandidatenliste (Pflicht).
+- `id` – aus der Kandidatenliste (Pflicht; Hintergrundstücke haben keine, siehe „Hintergrund“).
 - `stufe` – `aufmacher`, `wichtig` oder `kurz` (Pflicht).
 - `thema` – Dachzeile, 1–3 Wörter, max. 32 Zeichen: das Thema auf einen Blick, z. B. „Kita-Qualität“,
   „Kinderschutz“, „Haushalt 2027“, „Startchancen“, „Beteiligung“, „Statistik“, „Unterhaltsvorschuss“,
@@ -190,6 +255,17 @@ Je Ressort, in dieser Reihenfolge in der Liste:
   schärfen, aber sinngetreu und ohne neue Fakten.
 - `kurz` – **nur bei `aufmacher` und `wichtig`**: genau ein Satz, max. 220 Zeichen, sachlich, der sagt, worum
   es geht und was daran wichtig ist (z. B. Zahl, Entscheidung, Folge). Kein Teaser-Deutsch, keine Wertung.
+- `bedeutung` – **nur im Ressort Drogenhilfe, dort Pflicht bei `aufmacher` und `wichtig`**: ein bis zwei Sätze, 40–280
+  Zeichen, die die dritte Leitfrage beantworten: Was bedeutet das für die kommunale Drogenhilfe? Die Seite zeigt den Text
+  unter dem Kurztext mit dem Vorsatz „Für unsere Arbeit“.
+  - Konkret statt allgemein: mögliche Folgen für Angebote, Bedarfe, Zielgruppen, Finanzierung, Zusammenarbeit oder
+    Handlungsbedarf („Kontaktläden sollten mit … rechnen“, „Für Träger wird der Förderaufruf interessant, weil …“).
+    Nicht „Das ist wichtig für die Suchthilfe“.
+  - Als Einschätzung erkennbar und vorsichtig formulieren („könnte“, „dürfte“, „spricht dafür“, „wäre zu prüfen“).
+  - Nur aus der Meldung ableiten. Keine neuen Tatsachen, keine Zahlen, die nicht in der Meldung stehen, und **keine
+    Behauptungen über die Lage in Mainz** (was es dort gibt, fehlt oder geplant ist), wenn die Meldung das nicht selbst
+    sagt – stattdessen allgemein von „kommunaler Drogenhilfe“, „Beratungsstellen“ oder „Trägern“ sprechen.
+  - Kein Link. Fällt dir zu einer Meldung keine konkrete Auswirkung ein, ist sie vermutlich `kurz` und nicht `wichtig`.
 - `rubrik` – optional: `mainz`, `land`, `bund` oder `fach`. Standard ist die Ebene der Quelle. Angeben, wenn
   sie abweicht (z. B. AZ-Meldung aus Rheinland-Pfalz → `land`; Spiegel-Bericht über Mainz → `mainz`).
 - `icon` – optional, empfohlen: kleines Themen-Icon neben der Dachzeile. Nach dem **Thema der Dachzeile** wählen,
@@ -204,12 +280,86 @@ Je Ressort, in dieser Reihenfolge in der Liste:
   | `kita` | Kindertagesbetreuung: Kita, Krippe, Kindertagespflege, Kita-Fachkräfte, Kita-Gesetze |
   | `schule` | Schule und Bildung: Startchancen, Ganztag, Schulbau, Schulwege, Übergang Kita–Schule |
   | `quartier` | Quartiermanagement, Soziale Stadt / Sozialer Zusammenhalt, Städtebauförderung, Stadtteile und ihre Projekte |
+  | `drogenhilfe` | Drogen- und Suchthilfe: Konsum, Substanzen, Harm Reduction, Substitution, Suchtberatung, Drogenpolitik |
   | `sozialraum` | Sozialraum und Stadtentwicklung: Sozialraumanalyse, Planung, Wohnen, Verkehr, Grün- und Freiflächen |
   | `gremien` | Stadtrat, Ausschüsse, Ortsbeiräte, Parlamente und Regierungen: Beschlüsse, Anträge, Anfragen |
   | `haushalt` | Haushalt und Finanzen: Etats, Förderprogramme, Zuschüsse, Kosten |
   | `zahl-des-tages` | Statistik, Daten, Monitoring, Prognosen |
   | `quellen` | Studien, Berichte, Fachpublikationen, Newsletter, Handreichungen |
   | `termine` | Veranstaltungen, Fachtage, Fortbildungen, Fristen |
+
+## Hintergrund – wenn ein Ressort weniger als drei Meldungen hat
+
+Der Herausgeber am 1.12.2026, als die Drogenhilfe leer blieb: „Wenn gar keine Nachricht, dann sammeln wir einfach wichtige
+aktuelle Themen oder interessante Studien oder Methoden. Mindestens 3 Artikel pro Tag pro Fachgebiet.“
+
+Manche Fachgebiete sind schmal: An einem Tag ohne neue Meldung aus den Quellen stünde das Ressort leer. Dann – und nur
+dann – recherchierst du selbst.
+
+**Wann und wie viele:** Erst wie gewohnt aus den Kandidaten auswählen. Hat ein Ressort danach 0, 1 oder 2 Meldungen,
+kommen so viele Hintergrundstücke dazu, dass es **genau drei** Beiträge sind – nie mehr (die Prüfung lehnt beides ab:
+weniger als drei Beiträge und mehr Hintergrund als nötig). Ein Ressort mit drei oder mehr Meldungen bekommt keinen Hintergrund.
+
+**Was ein Hintergrundstück ist** – eines von dreien, bei mehreren Stücken möglichst gemischt:
+- **ein wichtiges aktuelles Thema** des Fachs: eine laufende Debatte, ein Gesetzesvorhaben, eine Entwicklung, über die
+  das Fach gerade spricht – auch wenn die Nachricht dazu einige Wochen oder Monate alt ist;
+- **eine Studie, ein Bericht oder neue Daten**: Ergebnisse, die für die Arbeit des Ressorts etwas bedeuten;
+- **eine Methode oder ein Praxisansatz**: ein erprobtes Vorgehen, ein Modellprojekt, eine Handreichung, eine Arbeitshilfe.
+
+Es gilt das Profil des Ressorts (Abschnitt „Die Ressorts“): strukturelle, konzeptionelle oder strategische Relevanz, gern
+mit Bezug zu Mainz oder Rheinland-Pfalz. Kein Ratgeber, keine Einzelfälle, keine Werbung für kostenpflichtige Angebote,
+keine Veranstaltungsankündigung.
+
+**Woher:** mit WebSearch suchen und die Seite mit WebFetch öffnen. Zuerst bei den Fachquellen des Ressorts nachsehen, die
+ohnehin in `quellen.json` stehen (ihre Seiten sind für die Routine freigegeben), zum Beispiel:
+- Jugendhilfeplanung: Deutsches Jugendinstitut, Arbeitsstelle Kinder- und Jugendhilfestatistik, AGJ, Deutscher Verein,
+  IGfH, Jugendhilfeportal, Bundesfamilienministerium, Statistisches Bundesamt, Landesjugendamt Rheinland-Pfalz.
+- Frühe Hilfen, Kinderschutz, Familienbildung: Nationales Zentrum Frühe Hilfen, Deutsches Jugendinstitut, Bundesinstitut
+  für Öffentliche Gesundheit, Kinderschutz-Zentren, Unabhängige Beauftragte für Fragen des sexuellen Kindesmissbrauchs.
+- Quartiermanagement: Städtebauförderung des Bundes und des Landes, BBSR, Difu, vhw, Bundesarbeitsgemeinschaft Soziale
+  Stadtentwicklung und Gemeinwesenarbeit; gute Beispiele aus anderen Programmgebieten.
+- Drogenhilfe: DBDD, EUDA, DHS, IFT, Bundesdrogenbeauftragter, Bundesgesundheitsministerium (Ressortforschung), akzept,
+  Deutsche Aidshilfe, konturen.de, Landesstelle für Suchtfragen, Fachmedien wie das Deutsche Ärzteblatt.
+Nur Herausgeber, die man beim Namen nennen kann: Behörden, Institute, Verbände, Hochschulen, seriöse Fachmedien. Keine
+Blogs, keine Anbieterseiten, keine Seiten hinter einer Bezahlschranke.
+
+**Regeln**
+- **Nur schreiben, was auf der geöffneten Seite steht** – Zahlen genau wie dort. Lässt sich die Seite nicht öffnen und
+  belegt auch der Suchtreffer die Aussage nicht eindeutig, ein anderes Stück nehmen. Nichts aus dem Gedächtnis.
+- **Nichts Altes als neu ausgeben:** `titel` oder `kurz` sagen, worum es sich handelt und von wann es ist („Studie vom
+  April 2026“, „Zwischenbericht“, „Praxisprojekt des Bundes“). Themen und Studien möglichst aus den letzten zwölf Monaten;
+  Methoden und Grundlagen dürfen älter sein, solange sie noch gelten.
+- **Nichts wiederholen** (Vorgabe des Herausgebers vom 1.12.2026: „keine Dopplungen“). Die Prüfung lehnt ab:
+  - eine Seite, die schon einmal in irgendeiner Ausgabe stand – egal wann, egal in welchem Ressort;
+  - eine Dachzeile (`thema`), die im selben Ressort in den letzten zwölf Wochen schon Hintergrund war;
+  - eine Überschrift, die einem Hintergrundstück der letzten zwölf Wochen sehr ähnlich ist;
+  - zwei Hintergrundstücke zum selben Thema in einer Ausgabe.
+  Die Liste des schon Gebrachten steht in `arbeit/kandidaten.md`. Meldet die Prüfung eine Dopplung, ein **anderes Thema**
+  suchen – nicht dieselbe Sache mit anderer Dachzeile, anderer Überschrift oder über eine andere Seite noch einmal bringen.
+  Die Dachzeile deshalb konkret wählen („Naloxon“, „Willkommensbesuche“), nie „Studie“ oder „Methode“.
+- **Stufe:** Hat das Ressort mindestens eine Meldung aus den Kandidaten, ist diese der Aufmacher und die
+  Hintergrundstücke sind `wichtig`. Hat es keine, ist das stärkste Hintergrundstück der `aufmacher`, die anderen
+  `wichtig`. Hintergrundstücke stehen nie unter „Kurz notiert“ – sie brauchen ihren `kurz`-Satz.
+- **Drogenhilfe:** auch Hintergrundstücke beantworten die drei Leitfragen und tragen `bedeutung`.
+- **Hörfassung:** offen sagen, dass es heute wenig oder keine neue Meldung gab und was stattdessen kommt („Aus den Quellen
+  kam heute keine neue Meldung. Deshalb drei Hintergrundstücke: …“). Bei Hintergrundstücken darf die Hörfassung nennen,
+  was auf der geöffneten Seite steht.
+- Höchstens 10 Suchen je Morgen für Hintergrund; die Ausgabe hat Vorrang. Steht die Websuche nicht bereit, ganz oben in
+  der Ausgabe `"luecke": "<Grund>"` eintragen – nur dann lässt die Prüfung weniger als drei Beiträge durch.
+
+**Felder** – ein Hintergrundstück hat keine `id`, dafür:
+
+| Feld | Inhalt |
+| --- | --- |
+| `hintergrund` | `true` |
+| `stufe`, `thema`, `icon`, `titel`, `kurz` | wie bei jeder Meldung; `kurz` ist hier immer Pflicht |
+| `bedeutung` | nur Drogenhilfe, dort Pflicht |
+| `url` | die geöffnete Seite (https://…) – möglichst die Seite des Herausgebers, keine Suchergebnisseite |
+| `quelle` | Name des Herausgebers, ausgeschrieben, 3–60 Zeichen: „Nationales Zentrum Frühe Hilfen“, „Deutsches Ärzteblatt“ |
+| `datum` | Erscheinungsdatum der Seite: `JJJJ-MM-TT`, notfalls `JJJJ-MM` oder `JJJJ` |
+| `rubrik` | optional (`mainz`, `land`, `bund`, `fach`); Standard `fach` |
+
+Die Seite schreibt über ein Hintergrundstück „Hintergrund“ statt „Aufmacher“, damit niemand es für eine Tagesmeldung hält.
 
 ## „Wusstest du schon?“ – abgeschafft
 
@@ -220,8 +370,9 @@ Den Kasten „Wusstest du schon?“ (früher „Zahl des Tages“) gibt es seit 
 
 Teil jeder Ausgabe: **je Ressort** ein Sprechtext im Feld `hoerfassung` neben `meldungen`
 (`ressorts.<id>.hoerfassung`). Beim Veröffentlichen spricht eine KI-Stimme von ElevenLabs jeden Text als MP3 ein (vier
-Stimmen im Wechsel: Mira, Jonas, Anja, Jens; Ersatz: Azure); die Seite spielt sie über den Knopf „Anhören“ oben auf dem Bogen. Fehlt die MP3, liest die Sprachausgabe des Browsers den Text vor.
-Optional, aber werktags für jedes Ressort mit Meldungen schreiben; Ressorts ohne Meldungen bekommen keine Hörfassung.
+Stimmen im Wechsel: Mira, Jonas, Anja, Jens – für alle vier Ressorts; Ersatz: Azure, auch wenn die Credits sonst für den Podcast
+nicht mehr reichten); die Seite spielt sie über den Knopf „Anhören“ oben auf dem Bogen. Fehlt die MP3, liest die Sprachausgabe des Browsers den Text vor.
+Werktags für jedes Ressort schreiben – seit dem 1.12.2026 hat jedes mindestens drei Beiträge (notfalls Hintergrundstücke).
 Das frühere Feld `hoerfassung` auf oberster Ebene (ein Text für alle Ressorts) gilt nur noch für alte Ausgaben.
 
 - **Schreibweise:** Es heißt **„Quartiermanagement“ – ohne s** (auch „Quartiermanagerin“, „Quartiermanager“), in allen Texten der
@@ -247,13 +398,18 @@ Das frühere Feld `hoerfassung` auf oberster Ebene (ein Text für alle Ressorts)
 - **Nur Fakten aus den ausgewählten Meldungen dieses Ressorts** (Titel, Kurztext). Nichts
   erfinden, nichts ergänzen, keine eigenen Wertungen, keine Gremien-Notizen, keine Kandidaten, die nicht in der
   Ausgabe stehen. Zahlen genau wie in der Meldung.
+- **Drogenhilfe:** Die Hörfassung dieses Ressorts folgt den drei Leitfragen. Beim Aufmacher und bei den wichtigen
+  Meldungen jeweils: was passiert ist, warum es relevant ist, und was es für die Arbeit bedeuten kann. Der dritte Teil
+  kommt aus dem Feld `bedeutung` und wird als Einschätzung angekündigt („Für die Drogenhilfe vor Ort heißt das
+  voraussichtlich …“, „Das könnte bedeuten …“). Das ist die einzige Stelle, an der eine Hörfassung einordnen darf.
 - **Für das Ohr schreiben:** kurze Sätze (höchstens etwa 25 Wörter), keine Klammern, keine Aufzählungszeichen,
   kein Markdown, keine Emojis. Absätze durch eine Leerzeile trennen (`\n\n` im JSON), etwa einer je Abschnitt.
 - **Keine Links**, keine Adressen, keine IDs, keine Quellenangaben in Klammern (`pruefen` lehnt Links ab).
 - **Abkürzungen und Zeichen ausschreiben:** „Millionen Euro“ statt „Mio. €“, „Milliarden“ statt „Mrd.“,
   „Paragraf 8a“ statt „§ 8a“, „Prozent“ statt „%“, „zum Beispiel“ statt „z. B.“, „Rheinland-Pfalz“ statt „RLP“,
   „Nationales Zentrum Frühe Hilfen“ statt „NZFH“, „Deutsches Jugendinstitut“ statt „DJI“,
-  „Sozialgesetzbuch Acht“ statt „SGB VIII“. Gängige, buchstabiert gesprochene Kürzel wie EU, OECD oder SWR dürfen
+  „Sozialgesetzbuch Acht“ statt „SGB VIII“, „neue psychoaktive Stoffe“ statt „NPS“, „Betäubungsmittelgesetz“ statt
+  „BtMG“, „Deutsche Hauptstelle für Suchtfragen“ statt „DHS“, „Europäische Drogenagentur“ statt „EUDA“. Gängige, buchstabiert gesprochene Kürzel wie EU, OECD oder SWR dürfen
   bleiben. Daten ohne Jahreszahl, wenn klar („am Samstag“, „im Januar“).
 
 ## Werbeflieger – der Spruch des Tages
@@ -312,72 +468,114 @@ Woran er anknüpfen kann, in dieser Reihenfolge der Vorliebe:
 ## „Was geht?“ – Termine der nächsten 7 Tage
 
 Unten auf der Seite steht eine Reihe kleiner Karten mit dem, was vom Erscheinungstag an in den nächsten 7 Tagen los ist –
-ausdrücklich auch für Feierabend und Wochenende gedacht. Das Feld `termine` der Ausgabe ist eine Liste mit 8 bis 14
-Terminen, jeder mit seinem Tag. Die Seite zeigt daraus immer nur, was noch nicht vorbei ist. Gibt es nichts Belegtes,
-fehlt das Feld; die Kachel erscheint dann nicht.
+gedacht für Feierabend und Wochenende. Das Feld `termine` der Ausgabe ist eine Liste mit **2 bis 8 Einträgen** (Vorgabe des Herausgebers vom 1.12.2026: mindestens 2, höchstens 8), jeder mit
+seinem Tag. Die Seite zeigt daraus immer nur, was noch nicht vorbei ist. **Das Feld ist Pflicht** (seit dem
+2.12.2026; am 1.12. fehlte die Kachel, weil der Lauf nach vier Suchen aufgegeben hatte – der Herausgeber: „Was geht sehe
+ich gerade gar nicht“). Die Prüfung lehnt weniger als zwei und mehr als acht Einträge ab. Je Bereich mindestens einmal suchen (Fußball,
+Kino, Streaming, Spiele, Technik, Essen und Neueröffnungen); die Abrufadressen stehen oben in `arbeit/kandidaten.md`.
+Lässt sich eine Seite nicht öffnen, mit den anderen Bereichen weitermachen. Reichen die belegten Termine nicht, füllen
+Tipps auf zwei auf – sie brauchen kein Datum. Nur wenn die Websuche gar nicht bereitsteht, ganz oben in der Ausgabe
+`"luecke": "<Grund>"` eintragen; dann darf das Feld fehlen.
 
-**Fußball – nur diese vier Mannschaften:** FC Barcelona, Real Madrid, die spanische und die ägyptische
-Nationalmannschaft (Männer). Ihre Pflicht- und Länderspiele der 7 Tage eintragen; die Seite zeigt je Mannschaft nur das
-nächste Spiel, damit es nicht zu viel wird. Keine anderen Vereine, auch nicht Mainz 05, und keine weiteren
-Champions-League-Spiele. Der Mannschaftsname muss im `titel` genau so stehen: „FC Barcelona“, „Real Madrid“, „Spanien“,
-„Ägypten“. Anstoß immer in deutscher Zeit (Europe/Berlin); `ort` nennt den Wettbewerb.
+**Für wen:** Die Auswahl folgt allein dem Geschmack des Herausgebers (Rückmeldung vom 30.11.2026: „gerade ist alles Theater
+und komische Sachen, die ich eigentlich nicht mag“; schon am 27.11.2026: „nicht so viel Theater und Konzerte“). Es ist kein
+Veranstaltungskalender für alle. Gedacht ist an einen Erwachsenen, der allein oder zu zweit unterwegs ist: gut essen gehen,
+Technik, Videospiele, Filme und Serien, Fußball. Aus allem Belegten die acht besten auswählen, möglichst gemischt – lieber vier, die wirklich passen, als acht zum Auffüllen.
 
-**Dazu aus dem Rhein-Main-Gebiet** – Mainz zuerst, dann Wiesbaden, Frankfurt, Ingelheim und Umgebung: Feste, Märkte,
-Sport zum Zuschauen oder Mitmachen, Angebote für Familien, Essen und Wein, Neueröffnungen, Kino, Ausstellungen, Flohmärkte –
-und ein wenig Bühne. Nichts Nischiges, keine abseitigen Kunst-Veranstaltungen, keine Werbung, keine Dauerangebote ohne Anlass.
+**Was hineingehört**
 
-**Immer eine gute Mischung** (Rückmeldung des Herausgebers vom 27.11.2026: „nicht so viel Theater und Konzerte – ein bisschen,
-aber nicht zu viel“): Konzerte (`musik`) und Theater-, Kabarett- oder Comedy-Abende (`theater`) kommen **zusammen höchstens
-zweimal** vor, und dann nur große, bekannte Namen oder Häuser. Jede andere Art höchstens dreimal (Fußball ausgenommen). Bei acht
-und mehr Einträgen mindestens vier verschiedene Arten. Die Liste soll sich lesen wie ein bunter Wochenplan – Markt, Fest, Spiel,
-etwas für Kinder, etwas zu essen, etwas Neues –, nicht wie der Spielplan eines Ticketportals. Deshalb nicht alles aus einer
-Fundstelle holen: Wer bei mvp.de oder eventim.de anfängt, landet fast nur bei Konzerten und Kabarett; zuerst die Kalender der
-Städte, Stadtteile und Vereine ansehen. `redaktion.mjs` prüft die Obergrenzen und lehnt eine Liste mit zu viel Bühne ab.
+- **Fußball zuerst – nur diese vier Mannschaften, jede einzeln nachsehen** (am 1.12.2026 fehlte das Barcelona-Spiel vom
+  Folgetag, weil nur der Spieltag am Wochenende geprüft worden war – der Herausgeber: „Warum kommt das Spiel von Real Madrid am
+  Wochenende, aber Barcelona morgen nicht?“). Auch Spiele unter der Woche zählen: Nachholspiele, Pokal, Champions League.
+  Spielpläne der Liga und Hinweise zur Uhrzeit stehen oben in `arbeit/kandidaten.md`.
+- **Die vier Mannschaften:** FC Barcelona, Real Madrid, die spanische und die ägyptische
+  Nationalmannschaft (Männer). Ihre Pflicht- und Länderspiele der 7 Tage eintragen; die Seite zeigt je Mannschaft nur das
+  nächste Spiel, damit es nicht zu viel wird. Keine anderen Vereine, auch nicht Mainz 05, und keine weiteren
+  Champions-League-Spiele. Der Mannschaftsname muss im `titel` genau so stehen: „FC Barcelona“, „Real Madrid“, „Spanien“,
+  „Ägypten“. Anstoß immer in deutscher Zeit (Europe/Berlin); `ort` nennt den Wettbewerb.
+- **Kinostarts** (`art: "kino"`): große Filme, die in den 7 Tagen in Deutschland anlaufen – vor allem Action, Thriller, Krimi
+  und Dokumentarfilme oder wahre Geschichten. `tag` ist der Starttag, `ort` nennt die Art („Kinostart · Thriller“).
+  Höchstens zwei je Ausgabe. Keine Kinderfilme, keine Romanzen, keine Musicals.
+- **Streaming-Starts** (`art: "serie"`): große Serien-, Film- und Doku-Starts bei Netflix, Prime Video, Disney+, Apple TV+,
+  WOW und Co. – dieselben Vorlieben wie im Kino. `tag` ist der Starttag, `ort` nennt Dienst und Art („Netflix · Doku-Serie“).
+  Höchstens zwei je Ausgabe.
+- **Spiele-Neuheiten** (`art: "spiel"`): Videospiel-Veröffentlichungen der 7 Tage für **PC, Xbox oder Nintendo Switch** –
+  große Titel, über die breit berichtet wird, und gut besprochene Indie-Spiele. Bevorzugt Fußball und Sport,
+  Action und Abenteuer. `tag` ist der Erscheinungstag, `titel` der Name des Spiels, `ort` die Plattformen
+  („PC, Xbox, Switch“), `url` die Seite des Herstellers oder ein seriöser Bericht. Höchstens zwei je Ausgabe. Nichts, das nur
+  für PlayStation erscheint, keine Erweiterungen, Betas oder Mobilspiele.
+- **Technik** (`art: "technik"`): was in den 7 Tagen wirklich ansteht – ein neues KI-Modell oder KI-Werkzeug, eine große
+  Software-Veröffentlichung, die Vorstellung oder der Verkaufsstart eines Geräts (Smartphone, Laptop, Kopfhörer, Konsole,
+  Smart Home), eine große Herstellerveranstaltung. `ort` nennt Hersteller oder Art („Apple · Vorstellung“). Höchstens zwei
+  je Ausgabe. Keine Treffen, Meetups, Messen oder Vorträge vor Ort, keine Gerüchte ohne Termin.
+- **Neu eröffnet** (`art: "neu"`): neue Restaurants, Cafés und Läden, die in den 7 Tagen aufmachen oder gerade aufgemacht
+  haben.
+- **Essen** (`art: "essen"`): Ereignisse rund ums Essen – Streetfood-Markt, Food-Festival, besondere Aktionswoche.
+- **Große Märkte und Feste** (`art: "markt"`, `"fest"`, `"fastnacht"`): nur die großen, die jeder kennt – Weihnachtsmarkt,
+  Johannisnacht, Fastnacht, große Stadtfeste. **Keine** kleinen Stadtteil-, Advents-, Floh- oder Sammlermärkte. Ein Markt,
+  der mehrere Wochen läuft, steht einmal je Ausgabe, nicht mit jedem Programmpunkt.
+- **Wein** (`art: "wein"`): nur am Rande – höchstens ein großes Weinfest je Ausgabe. Keine Weinproben, keine Bars,
+  keine Brauerei-Abende.
 
-**Spiele-Neuheiten** (`art: "spiel"`): große Videospiel-Veröffentlichungen der 7 Tage – nur Titel, über die breit berichtet
-wird (große Reihen, viel erwartete Neuheiten), höchstens zwei je Ausgabe. `tag` ist der Erscheinungstag, `titel` der Name
-des Spiels, `ort` die Plattformen („PC, PS5, Xbox“), `url` die Seite des Herstellers oder ein seriöser Bericht. Keine
-Erweiterungen, Betas, Mobilspiele oder Nischentitel.
+**Was nicht hineingehört** (die Prüfung in `redaktion.mjs` lehnt diese Arten ab): Theater, Kabarett, Comedy und jede andere
+Bühne · Konzerte · alles für Kinder und Familien, Spielzeug und Brettspiele · anderer Sport als die vier Fußballmannschaften ·
+Ausstellungen und Museen · Vereine und Mitmach-Angebote · Partys · Vorträge, Lesungen, Führungen · Flohmärkte.
+Außerdem nichts Nischiges, keine Werbung, keine Dauerangebote ohne Anlass.
 
-**Empfehlungen** (`art: "restaurant"`, `"ausflug"`, `"spielzeug"`, `"verein"` oder `"entdecken"`): **Montags, mittwochs
-und freitags kommt ein Tipp dazu**, reihum aus fünf Bereichen (welcher dran ist, steht in `arbeit/kandidaten.md`):
-- `restaurant` – ein Restaurant oder Café mit besonderem Konzept, besonderer Küche oder Aussicht,
-- `ausflug` – eine Unternehmung: Ausflug, Aktivität, gern auch etwas für Familien und Kinder,
-- `spielzeug` – ein Spielzeug oder Spiel, das richtig Spaß macht (etwa ausgezeichnet als „Spiel des Jahres“ /
-  „Kinderspiel des Jahres“ oder gut getestet); `ort` nennt dann Alter und Art, z. B. „ab 6 Jahren · Brettspiel“,
-- `verein` – ein Verein in Mainz und Umgebung, bei dem man mitmachen kann (Sport, Kultur, Natur, Ehrenamt),
-- `entdecken` – ein besonderer Ort oder eine coole Sache in der Umgebung.
+**Wo:** Mainz zuerst, dann Wiesbaden und Frankfurt. Für ein besonderes Restaurant oder ein besonderes Ziel darf es auch
+weiter weg sein (eine Stunde und mehr) – dann steht die Stadt im `ort`.
 
-Die Tipps müssen nicht neu sein, aber besonders – und sie sollen Spaß machen. Kommen weniger als acht belegte Termine
-zusammen, füllen an jedem Tag ein bis zwei weitere Tipps auf. Kein Tipp, der in den letzten acht Wochen schon kam (die
-Liste steht in `arbeit/kandidaten.md`). Nur Orte und Angebote, die es nachweislich gibt und die geöffnet haben bzw.
+**Mischung:** Jede Art höchstens zweimal (Fußball ausgenommen; Wein einmal). Fußball der vier Mannschaften hat Vorrang. Nicht alles aus
+einer Fundstelle holen.
+
+**Empfehlungen** – **montags, mittwochs und freitags kommt ein Tipp dazu**, reihum aus sechs Bereichen (welcher dran ist,
+steht in `arbeit/kandidaten.md`):
+- `restaurant` – ein Restaurant, das sich lohnt: gern neu und mit eigenem Konzept, gern orientalische und levantinische
+  Küche (arabisch, türkisch, persisch, libanesisch), sonst bunt gemischt. Kein Lokal, dessen Reiz die Weinkarte oder die Bar ist.
+- `cafe` – ein Café, ein Frühstücks- oder Brunch-Ort, eine Patisserie, ein Eis- oder Dessertladen, guter Kaffee.
+- `entdecken` – ein besonderer Ort oder eine kleine Unternehmung für zwei: Aussichtspunkt, schöne Ecke, ein Ziel, für das
+  sich die Fahrt lohnt.
+- `spieltipp` – ein Videospiel für PC, Xbox oder Switch, das sich lohnt, auch wenn es nicht neu ist: ein Indie-Spiel,
+  ein Fußball- oder Sportspiel, ein Action-Abenteuer. `ort` nennt Plattformen und Art („PC, Switch · Indie“).
+- `filmtipp` – ein Film, eine Serie oder eine Doku zum Streamen: Action, Thriller, Krimi, Dokus, wahre Geschichten.
+  `ort` nennt Dienst und Art („Netflix · Thriller-Serie“).
+- `techtipp` – ein KI-Werkzeug, ein Programm oder ein Gerät, das sich lohnt. `ort` nennt die Art („KI-Werkzeug“, „Kopfhörer“).
+
+Beginnt die Reihe neu (in den letzten acht Wochen noch kein Tipp aus diesen Bereichen), gibt es am ersten Tag gleich drei
+Tipps, egal welcher Wochentag ist – welche, steht unter „Tipp heute“ in `arbeit/kandidaten.md`.
+
+Die Tipps müssen nicht neu sein, aber besonders – und sie sollen Spaß machen. Kommen zu wenige belegte Termine
+zusammen – also weniger als zwei –, füllen Tipps auf zwei Einträge auf. Kein Tipp, der in den letzten acht
+Wochen schon kam (die Liste steht in `arbeit/kandidaten.md`; die Prüfung lehnt einen Tipp mit demselben Titel ab). Nur Orte und Angebote, die es nachweislich gibt und die geöffnet haben bzw.
 erhältlich sind (eigene Seite oder ein seriöser Führer, siehe „Fundstellen“), keine Ketten, keine Werbung, keine
-Verkaufslinks zu Großhändlern. `tag` ist der Erscheinungstag, `wann` bleibt leer, `ort` nennt Stadt und Lage; die Seite
-schreibt statt des Tages „Tipp“ und zeigt den Tipp eine Woche lang.
+Verkaufslinks zu Großhändlern. `tag` ist der Erscheinungstag, `wann` bleibt leer; die Seite schreibt statt des Tages
+„Tipp“ und zeigt den Tipp eine Woche lang.
 
-**Fundstellen** – hier wird gut gesammelt (diese Seiten sind auch in der Netzfreigabe der Routine, `daten/netzfreigabe.txt`;
+**Fundstellen** – hier wird gut gesammelt (diese Seiten stehen auch in der Netzfreigabe der Routine, `daten/netzfreigabe.txt`;
 die Websuche funktioniert immer):
-- Termine Mainz und Region: Veranstaltungskalender der Stadt (mainz.de), mainzplus.com, mvp.de, prinz.de, eventfinder.de,
-  eventim.de, rausgegangen.de, veranstaltungen.meinestadt.de, sensor-magazin.de, merkurist.de, Staatstheater
-  (staatstheater-mainz.com), KUZ (kuz.de); Wiesbaden: wiesbaden.de; Frankfurt: frankfurt.de, journal-frankfurt.de,
-  visitfrankfurt.travel; Rheinhessen und Ingelheim: rheinhessen.de, ingelheim.de.
 - Fußball: kicker.de (Spielpläne, deutsche Anstoßzeiten), realmadrid.com, fcbarcelona.com, laliga.com, uefa.com.
-- Spiele-Neuheiten: Wochenübersichten wie instant-gaming.com („Die Neuerscheinungen der Woche“), news.xbox.com,
-  blog.playstation.com, dazu gamestar.de, gamepro.de, pcgames.de.
-- Tipps: falstaff.com, guide.michelin.com, schlemmer-atlas.de (Restaurants) · freizeitmonster.de, familienausflug.info,
-  freizeitinsider.de, rheinhessen.de, mainzplus.com, rlp-tourismus.com (Unternehmungen, besondere Orte) ·
-  spiel-des-jahres.de, test.de (Spielzeug und Spiele) · Vereinsverzeichnis auf mainz.de, prinz.de (Vereine).
+- Kino und Streaming: kino.de, filmstarts.de, moviepilot.de (Kinostarts der Woche, Neu im Streaming), justwatch.com,
+  werstreamt.es.
+- Spiele: Wochenübersichten wie instant-gaming.com („Die Neuerscheinungen der Woche“), news.xbox.com, nintendo.com,
+  store.steampowered.com, dazu gamestar.de, gamepro.de, pcgames.de, eurogamer.de; Wertungen: opencritic.com, metacritic.com.
+- Technik: heise.de, golem.de, computerbase.de, theverge.com, dazu die Seiten der Hersteller.
+- Essen, Cafés, Neueröffnungen: sensor-magazin.de, merkurist.de, journal-frankfurt.de, frankfurt-tipp.de, prinz.de,
+  falstaff.com, guide.michelin.com, schlemmer-atlas.de.
+- Große Märkte und Feste: Veranstaltungskalender der Städte (mainz.de, wiesbaden.de, frankfurt.de), mainzplus.com.
+- Besondere Orte: rheinhessen.de, mainzplus.com, rlp-tourismus.com, freizeitinsider.de.
 
-Nur Termine mit verlässlicher Quelle (Veranstalter, Stadt, Verein, Verband, seriöse Medien) – nichts erfinden und nichts
+Nicht bei mvp.de, eventim.de oder dem Staatstheater suchen – dort steht fast nur Bühne.
+
+Nur Einträge mit verlässlicher Quelle (Veranstalter, Stadt, Hersteller, Verband, seriöse Medien) – nichts erfinden und nichts
 aus dem Gedächtnis schreiben. Lässt sich ein Termin nicht belegen, bleibt er weg.
 
 | Feld | Inhalt |
 | --- | --- |
-| `art` | bestimmt das Bild: `fussball`, `sport`, `markt`, `flohmarkt`, `fest`, `musik`, `party`, `kino`, `theater`, `ausstellung`, `neu` (Neueröffnung), `familie`, `wein`, `essen`, `fastnacht`, `spiel` (Videospiel-Neuheit) und die Tipps `restaurant`, `ausflug`, `spielzeug`, `verein`, `entdecken` |
+| `art` | bestimmt das Bild. Termine: `fussball`, `kino` (Kinostart), `serie` (Streaming-Start), `spiel` (Videospiel-Neuheit), `technik`, `neu` (Neueröffnung), `essen`, `markt`, `fest`, `fastnacht`, `wein`. Tipps: `restaurant`, `cafe`, `entdecken`, `spieltipp`, `filmtipp`, `techtipp` |
 | `tag` | Datum des Termins, `JJJJ-MM-TT`, vom Erscheinungstag bis 7 Tage danach |
 | `wann` | kurz, höchstens 16 Zeichen: „21 Uhr“, „ab 16 Uhr“; ganztägig: leer |
-| `titel` | 4–52 Zeichen: „Real Madrid – FC Barcelona“, „Weihnachtsmarkt eröffnet“ |
-| `ort` | 2–34 Zeichen: „La Liga“, „Champions League“, „Mainz, Domplätze“ |
+| `titel` | 4–52 Zeichen: „Real Madrid – FC Barcelona“, „Weihnachtsmarkt am Dom“ |
+| `ort` | 2–34 Zeichen: „La Liga“, „Netflix · Doku-Serie“, „PC, Xbox, Switch“, „Mainz, Domplätze“ |
 | `url` | die Quelle (https://…) |
 
 ## Gremien-Notizen (Ratsinformationssystem)
@@ -401,7 +599,7 @@ Stadtrat 14 Tage) – ohne Obergrenze, die drei Kern-Gremien zuerst.
 } }
 ```
 - Schlüssel ist die `id` der Sitzung; `gremium`, `datum` und `url` aus `gremien.json` übernehmen.
-- `ressorts`: einen Schlüssel (`jugendhilfeplanung`, `fruehe-hilfen`, `quartiersmanagement`) **nur**, wenn die Sitzung
+- `ressorts`: einen Schlüssel (`jugendhilfeplanung`, `fruehe-hilfen`, `quartiersmanagement`, `drogenhilfe`) **nur**, wenn die Sitzung
   einen echten Bezug zu diesem Ressort hat (Profile oben). Hat sie für kein Ressort etwas: `"ressorts": {}` – so ist
   erkennbar, dass sie gesichtet wurde.
 - Text je Ressort **eine kurze Zeile** (Richtwert 60–120 Zeichen, höchstens 160): die relevanten Punkte als Stichworte
@@ -418,6 +616,10 @@ Stadtrat 14 Tage) – ohne Obergrenze, die drei Kern-Gremien zuerst.
   **Quartiermanagement** – die vier Stadtteile Lerchenberg, Neustadt, Mombach, Hartenberg-Münchfeld (auch ihre
   Ortsbeiräte), Soziale Stadt / Sozialer Zusammenhalt, Städtebauförderung, Sozialraumanalyse. Ortsbeiräte anderer
   Stadtteile nur bei ausdrücklichem Bezug.
+  **Drogenhilfe** – Punkte zu Drogen, Sucht und Suchthilfe: Drogen- und Suchtberatung, Substitution, Drogenkonsumraum,
+  Streetwork, Szenetreffpunkte und Sicherheit im öffentlichen Raum mit Drogenbezug, Wohnungslosenhilfe mit Suchtbezug,
+  Zuschüsse an Träger der Suchthilfe, Cannabis (Verbotszonen, Prävention). Allgemeine Sozial- oder Ordnungsthemen ohne
+  diesen Bezug nicht.
 - `vorschau: true` – die Notiz beruht nur auf der Tagesordnung (kommende Sitzung oder noch keine Ergebnisse
   veröffentlicht). Dann ohne Ergebnis formulieren („auf der Tagesordnung“, „Anfragen zu …“).
 
@@ -452,11 +654,38 @@ Stadtrat 14 Tage) – ohne Obergrenze, die drei Kern-Gremien zuerst.
       { "id": "883477e153", "stufe": "kurz", "thema": "Frühe Hilfen", "icon": "fruehe-hilfen", "titel": "…" }
     ],
       "hoerfassung": "Guten Morgen und willkommen beim Mainzer Boniblatt für Montag, den 23. November 2026 – heute in der Jugendhilfeplanung, mit allem, was seit Freitag passiert ist. …\n\n…" },
-    "fruehe-hilfen": { "meldungen": [] },
-    "quartiersmanagement": { "meldungen": [] }
+    "fruehe-hilfen": { "meldungen": [
+      { "id": "7a31c09e5d", "stufe": "aufmacher", "thema": "Elterngeld", "icon": "familie", "titel": "…", "kurz": "…" },
+      { "id": "c88f76ada8", "stufe": "kurz", "thema": "Pflegeeltern", "icon": "familie", "titel": "…" },
+      { "hintergrund": true, "stufe": "wichtig", "thema": "Willkommensbesuche", "icon": "fruehe-hilfen",
+        "titel": "NZFH-Studien: Willkommensbesuche erleichtern Familien den Zugang zu Hilfen",
+        "kurz": "In rund 60 Prozent der 564 befragten Kommunen gehören Willkommensbesuche zum Angebot der Frühen Hilfen; …",
+        "url": "https://www.fruehehilfen.de/…", "quelle": "Nationales Zentrum Frühe Hilfen", "datum": "2026-04-21" }
+    ],
+      "hoerfassung": "…" },
+    "quartiersmanagement": { "meldungen": [ "… mindestens drei Beiträge, wie oben …" ], "hoerfassung": "…" },
+    "drogenhilfe": { "meldungen": [
+      { "id": "9c1e02ab47", "stufe": "aufmacher", "thema": "Synthetische Opioide", "icon": "drogenhilfe",
+        "titel": "…", "kurz": "…",
+        "bedeutung": "Beratungsstellen und Kontaktläden dürften häufiger nach Naloxon und Schnelltests gefragt werden; eine Abstimmung mit dem Rettungsdienst wäre zu prüfen." },
+      { "id": "51d0c7e2f8", "stufe": "kurz", "thema": "Suchtberatung", "icon": "haushalt", "titel": "…" }
+    ],
+      "hoerfassung": "…" }
   }
 }
 ```
 
 `flieger` ist freiwillig (etwa jede dritte Ausgabe, siehe „Werbeflieger“) – sonst die Zeile weglassen.
-Die Felder `gesichtet`, `erstellt`, Links, Quellen und Daten ergänzt `redaktion.mjs abschliessen` selbst.
+
+`bericht` (ganz oben neben `datum`, empfohlen): zwei bis vier Sätze an den Herausgeber, höchstens 700 Zeichen, ohne Links –
+was heute auffiel: Notlösungen, Seiten, die sich nicht öffnen ließen, eine dünne Lage in einem Ressort, Zweifel an einer
+Meldung. Keine Zahlen wiederholen: Die prüft `werkzeuge/tagesbericht.mjs` beim Veröffentlichen selbst (Abruf, Beiträge je
+Ressort, Hörfassungen, „Was geht?“, Verbrauch) und schreibt sie nach `daten/tagesbericht.json`; die Verwaltung zeigt den
+Bericht von heute und die zehn davor. Dein Text steht dort als „Anmerkung der Redaktion“ darunter.
+
+**Sparsam arbeiten:** Die Läufe sollen unter etwa 30 % eines 5-Stunden-Kontingents im 20-€-Tarif bleiben (Vorgabe des
+Herausgebers vom 1.12.2026; der Podcast läuft deshalb sonntags um 22 Uhr in einem eigenen Fenster). Deshalb: nicht mehr suchen und öffnen als nötig (Hintergrund höchstens 10,
+„Was geht?“ höchstens 15 Suchen und Abrufe), keine Datei zweimal lesen, keine Schleifen aus Versuch und Irrtum. Der
+Tagesbericht nennt den geschätzten Anteil jedes Laufs.
+Die Felder `gesichtet`, `erstellt`, Links, Quellen und Daten ergänzt `redaktion.mjs abschliessen` selbst – nur bei
+Hintergrundstücken (`"hintergrund": true`) schreibst du `url`, `quelle` und `datum` selbst, siehe „Hintergrund“.

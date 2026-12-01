@@ -1,10 +1,10 @@
 # Mainzer Boniblatt
 
-Der werktägliche Morgenüberblick für **Jugendhilfeplanung**, **Frühe Hilfen & Kinderschutz** und
-**Quartiermanagement** in Mainz – als Zeitungsseite im Netz:
+Der werktägliche Morgenüberblick für **Jugendhilfeplanung**, **Frühe Hilfen & Kinderschutz**,
+**Quartiermanagement** und **Drogenhilfe** in Mainz – als Zeitungsseite im Netz:
 **https://boniblatt-mainz.de/**
 
-Direktlinks je Ressort: `#jugendhilfeplanung`, `#fruehe-hilfen`, `#quartiersmanagement`
+Direktlinks je Ressort: `#jugendhilfeplanung`, `#fruehe-hilfen`, `#quartiersmanagement`, `#drogenhilfe`
 (z. B. `https://boniblatt-mainz.de/#fruehe-hilfen`). Frühere Ausgaben über die Pfeile am Datum
 unter der Suche (› älterer Tag, ‹ neuerer Tag), das Archiv-Symbol („Alle Ausgaben“) oder direkt per Adresse, z. B.
 `https://boniblatt-mainz.de/?ausgabe=2026-11-19#jugendhilfeplanung`.
@@ -43,14 +43,14 @@ die letzte Ausgabe.
 ## Ordner
 
 - `quellen.json` – alle Quellen (RSS, Übersichtsseiten, Ratsinformationssystem, Landtag-Schnittstelle …)
-- `REDAKTION.md` – die Redaktionsregeln (fachliche Profile der drei Ressorts, Auswahl- und Gewichtungsregeln)
+- `REDAKTION.md` – die Redaktionsregeln (fachliche Profile der vier Ressorts, Auswahl- und Gewichtungsregeln)
 - `werkzeuge/sammeln.mjs` – Quellenabruf · `werkzeuge/redaktion.mjs` – Kandidatenliste, Prüfung, Seitendaten
 - `daten/` – Pool, bekannte Links, Ausgaben, Gremien-Notizen · `docs/` – die Webseite (`index.html`, `daten/*.json`, Schriften)
-- `docs/blatt/` – die Kachel-Ansicht der Hauptseite (`bb.js`, `bb.css`, `gemeinsam.js`, `schrift.css`; Motive in `docs/bilder/motive/`)
+- `docs/blatt/` – die Kachel-Ansicht der Hauptseite (`bb.js`, `bb.css`, `gemeinsam.js`, `schrift.css`; Motive in `docs/bilder/motive/`); `kopf.css` ist die gemeinsame Titelleiste von Ausgabe, Podcast-Seite und Fundstück-Kalender
 - Fundstück-Kalender: 261 Fundstücke, an jedem Werktag 2027 genau eines (Jahresplan in `werkzeuge/intro-funde.mjs`, `KALENDERJAHR`); `docs/kalender.html` zeigt das Jahr und deckt jeden Tag auf, sobald er da ist
 - Altpapier-Wurf: Spiel unter der Fußleiste (nur am PC), `docs/blatt/spiel.js`, wird erst geladen, wenn der Fuß in Sicht kommt; die gemeinsame Bestenliste ist ein Cloudflare Worker mit KV-Speicher (`cloudflare/bestenliste/`, Adresse in `LISTE_URL` in spiel.js)
 - Dienst bei Cloudflare (`cloudflare/bestenliste/`): Bestenliste, **anonyme Zählung** (`docs/blatt/zaehlung.js` meldet Aufrufe und Klicks;
-  gespeichert wird nur „Tag, Art, Ziel, Anzahl“ in der D1-Datenbank `boniblatt-zaehlung` – keine Adresse, keine Kennung, kein Cookie)
+  gespeichert wird nur „Tag, Art, Ziel, Anzahl“ – seit Dezember 2026 zusätzlich je Stunde, für die Auswahl „ab Uhrzeit“ in der Verwaltung – in der D1-Datenbank `boniblatt-zaehlung` – keine Adresse, keine Kennung, kein Cookie)
   und die Schnittstelle der **Verwaltung**
 - Verwaltung: `docs/verwaltung.html` (nicht verlinkt, mit Passwort) zeigt Besuche und meistgeklickte Meldungen nach Zeitraum,
   den Tokenverbrauch je Claude-Lauf (`daten/verbrauch.json`, geschrieben von `werkzeuge/verbrauch.mjs`), den
@@ -69,7 +69,8 @@ die letzte Ausgabe.
   Die Leserstimmen wertet der Qualitätsmanager monatlich aus (ab Januar 2027, `QUALITAET.md` Schritt 10a): Er schlägt in der
   Verwaltung („Leserstimmen“) Änderungen vor (`daten/leser-vorschlag.json`) und setzt im Folgemonat nur um, was dort mit „Ja“
   oder per Kommentar freigegeben wurde.
-- Notion-Abgleich (Übergangszeit bis 6.12.2026): `werkzeuge/notion-abgleich.mjs` über `.github/workflows/notion-abgleich.yml`,
+- Betriebssicherheit (seit 1.12.2026): Die Morgenroutine stößt vor der Ausgabe selbst einen vollen Abruf bei GitHub an (`werkzeuge/abruf-anstossen.mjs`, Push auf `daten/anstoss.txt` startet `sammeln.yml` sofort – GitHubs Zeitplan ist unzuverlässig); bleibt er aus, ruft sie selbst ab. Bringt sie keine Ausgabe, holt der Nachlauf um 6 Uhr sie nach (`routinen/nachlauf.md`). Jede Ausgabe schreibt einen Tagesbericht aus Tatsachen (`werkzeuge/tagesbericht.mjs` → `daten/tagesbericht.json`, Anzeige in der Verwaltung: heute und die zehn davor, mit Ampel); fehlt werktags die Ausgabe, meldet die Verwaltung das selbst. Der Verbrauch je Lauf wird als Anteil am 5-Stunden-Kontingent geschätzt (`werkzeuge/verbrauch.mjs`, Grenze 30 % für Morgenausgabe und Podcast zusammen). Der Qualitätsmanager wertet das montags aus (`node werkzeuge/tagesbericht.mjs --woche`, QUALITAET.md Schritt 7).
+- Notion-Abgleich – **ruht seit dem 1.12.2026** (Notion ist abgeschaltet; kein Zeitplan mehr, aus der Verwaltung entfernt). Früher, in der Übergangszeit: `werkzeuge/notion-abgleich.mjs` über `.github/workflows/notion-abgleich.yml`,
   täglich gegen 5 Uhr (Winterzeit). Prüft, ob jeder Artikel, den die alte Make.com-Automatisierung in den 24 Stunden bis zum
   nächtlichen vollen Abruf (Zeit aus `daten/laufprotokoll.json`, meist gegen 4:35 Uhr) in die Notion-Datenbank „AZ“ schrieb,
   auch im Pool oder unter den bekannten Links steht; fehlt einer, wird der Grund bestimmt (Rubrik nicht abgerufen, älter als

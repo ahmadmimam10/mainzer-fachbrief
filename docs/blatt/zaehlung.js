@@ -1,6 +1,6 @@
 /* Anonyme Zählung: Wie oft wird das Blatt aufgerufen, welche Meldungen werden angeklickt?
    Gesendet wird nur „Aufruf Startseite“, „Klick auf diese Adresse“ oder „Hörfassung gestartet“ – ohne Cookie, ohne Kennung,
-   ohne gespeicherte Adresse. Der Dienst zählt je Tag hoch (cloudflare/bestenliste/worker.js); auswerten lässt es sich in
+   ohne gespeicherte Adresse. Der Dienst zählt je Tag und je Stunde hoch (cloudflare/bestenliste/worker.js); auswerten lässt es sich in
    verwaltung.html. Wer im Browser „Nicht verfolgen“ eingestellt hat, wird nicht gezählt. */
 (() => {
   const ZIEL = "https://boniblatt-bestenliste.ahmadmimam10.workers.dev/z";
@@ -32,7 +32,7 @@
       const k = a.querySelector("h2, h3") || a.querySelector(":scope > span:not(.qu):not(.etikett)") || a;
       return sende("klick", u.href, (k.textContent || "").replace(/\s+/g, " ").trim().slice(0, 160));
     }
-    if (el.closest("button.au-archiv")) return aktion("archiv");
+    if (el.closest("button.kopf-archiv")) return aktion("archiv");
     const r = el.closest(".bb-reiter button[data-r]"); if (r) return aktion("ressort-" + r.dataset.r);
     if (el.closest(".bb-spiel canvas")) return aktion("spiel");
   };

@@ -4,10 +4,19 @@
       "gremium": "Stadtrat",
       "datum": "2026-11-25",
       "url": "https://bi.mainz.de/si0057.php?__ksinr=4961",
-      "vorschau": true,
       "ressorts": {
-        "jugendhilfeplanung": "Haushalt 2027, 2,4 Mio. € Mehrbedarf HzE/§ 35a, Krippe Pusteblume, Sozialraumanalyse.",
-        "quartiersmanagement": "Kulturbäckerei Neustadt (Anfragen), RS+ Mombach (5,45 Mio. €), Sozialraumanalyse."
+        "jugendhilfeplanung": "Haushalt 2027 und Stellenplan mit Änderung beschlossen; Krippe Pusteblume aufgenommen; Sozialraumanalyse-Bericht beschlossen.",
+        "quartiersmanagement": "Sozialraumanalyse-Bericht beschlossen; RS+ Mombach (Brucknerstraße) mehrheitlich beschlossen; Stele MemoriAhr beschlossen."
+      },
+      "ergebnis": {
+        "jugendhilfeplanung": [
+          "beschlossen",
+          "mehrheitlich"
+        ],
+        "quartiersmanagement": [
+          "beschlossen",
+          "mehrheitlich"
+        ]
       }
     },
     "4975": {

@@ -14,6 +14,7 @@ import { readdir } from "node:fs/promises";
 import path from "node:path";
 import { writeFile, mkdir, readFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { ROOT, berlinDay, dayOffset, readJson, writeJson, cut } from "./lib.mjs";
 import { FERIEN, TERMINE, festeFuer } from "./intro-feste.mjs";
 
@@ -23,11 +24,28 @@ const RESSORTS = {
   "jugendhilfeplanung": { name: "Jugendhilfeplanung", max: 12 },
   "fruehe-hilfen": { name: "Frühe Hilfen, Kinderschutz und Familienbildung", max: 12 },
   "quartiersmanagement": { name: "Quartiersmanagement", max: 12 },
+  // Vierter Fachbereich seit der Ausgabe vom 30.11.2026: ältere Ausgaben haben ihn nicht ("ab"). Aufmacher und wichtige Meldungen
+  // tragen hier zusätzlich das Feld „bedeutung“ – die Einschätzung, was die Nachricht für die kommunale Drogenhilfe heißt.
+  "drogenhilfe": { name: "Drogenhilfe", max: 12, ab: "2026-11-30", bedeutung: true },
 };
+const BEDEUTUNG_MIN = 40, BEDEUTUNG_MAX = 280;   // Zeichen des Felds „bedeutung“
 const STUFEN = ["aufmacher", "wichtig", "kurz"];
+// Hintergrund: Hat ein Ressort weniger als MIN_BEITRAEGE Meldungen aus den Kandidaten, füllt die Redaktion mit selbst recherchierten
+// Hintergrundstücken auf (aktuelles Thema, Studie, Methode – Regeln in REDAKTION.md, Abschnitt „Hintergrund“). Sie tragen keine
+// Kandidaten-id, sondern "hintergrund": true mit eigener Quelle, Adresse und Datum. Gilt ab der Ausgabe vom 1.12.2026.
+const MIN_BEITRAEGE = 3, MIN_AB = "2026-12-01", HINTERGRUND_WOCHEN = 12;
+const istHg = m => m?.hintergrund === true;
+const hgId = url => "h" + createHash("sha1").update(String(url).trim()).digest("hex").slice(0, 9);
+// Dopplungsschutz: Dachzeile ohne Groß-/Kleinschreibung und Satzzeichen; Überschriften gelten als „nah“, wenn die kürzere mindestens die
+// Hälfte ihrer tragenden Wörter (ab fünf Buchstaben, ohne Allerweltswörter) mit der anderen teilt – mindestens zwei.
+const themaKern = t => String(t || "").toLowerCase().replace(/[^a-z0-9äöüß]+/g, "");
+const FUELLWOERTER = new Set(["studie", "studien", "bericht", "berichte", "zeigt", "zeigen", "neue", "neuer", "neues", "neuen", "erste", "ersten", "zweite", "zweiten", "deutlich", "weniger", "immer", "einer", "eines", "einem", "seine", "ihrer", "ihren", "unter", "gegen", "zwischen", "sowie", "werden", "wurde", "wurden", "haben", "nicht", "durch", "jahre", "jahren", "prozent", "deutschland", "bundesweit", "hilfen", "hilfe", "kommunen", "kommunale", "kommunalen", "praxis", "projekt", "ansatz", "methode", "thema", "hintergrund", "evaluation", "ergebnisse", "daten", "zahlen"]);
+const titelWoerter = t => new Set(String(t || "").toLowerCase().split(/[^a-z0-9äöüß]+/).filter(w => w.length >= 5 && !FUELLWOERTER.has(w)));
+const titelNah = (a, b) => { const x = titelWoerter(a), y = titelWoerter(b), gemeinsam = [...x].filter(w => y.has(w)).length, kurz = Math.min(x.size, y.size); return gemeinsam >= 2 && gemeinsam >= kurz / 2; };
+const urlKern = u =>String(u || "").trim().toLowerCase().replace(/^https?:[/][/](www[.])?/, "").replace(/[#?].*$/, "").replace(/[/]+$/, "");
 const RUBRIKEN = ["mainz", "land", "bund", "fach"];
 // Themen-Icons je Meldung (Feld „icon“) – Dateien unter docs/bilder/icons/hell|dunkel/<id>.svg, Bedeutung in REDAKTION.md
-const ICONS = ["jugendhilfeplanung", "fruehe-hilfen", "kinderschutz", "familie", "kita", "schule", "quartier",
+const ICONS = ["jugendhilfeplanung", "fruehe-hilfen", "kinderschutz", "familie", "kita", "schule", "quartier", "drogenhilfe",
   "sozialraum", "gremien", "haushalt", "zahl-des-tages", "quellen", "termine"];
 const OFFEN_TAGE = 4;          // Kandidaten bleiben so viele Tage „offen“
 const SEITE_TAGE = 14;         // so viele Ausgaben lädt die Startseite
@@ -43,14 +61,18 @@ const LINK = /https?:\/\/|www\./i;
 const FLIEGER_MIN = 4, FLIEGER_MAX = 34;   // Zeichen – das Banner muss auch auf dem Handy lesbar bleiben
 const FLIEGER_TAGE = 30;                   // so viele Tage stehen die Sprüche in docs/daten/flieger.js
 // „Was geht?“: Termine der nächsten 7 Tage (Feld „termine“ der Ausgabe, Regeln in REDAKTION.md)
-const HEUTE_ARTEN = ["fussball", "sport", "markt", "flohmarkt", "fest", "musik", "party", "kino", "theater", "ausstellung", "neu", "familie", "wein", "essen", "fastnacht", "spiel", "restaurant", "ausflug", "spielzeug", "verein", "entdecken"];
+// Die Auswahl folgt dem Geschmack des Herausgebers (REDAKTION.md): keine Bühne, keine Konzerte, nichts für Kinder, kein anderer Sport.
+const HEUTE_ARTEN = ["fussball", "kino", "serie", "spiel", "technik", "neu", "essen", "markt", "fest", "fastnacht", "wein", "restaurant", "cafe", "entdecken", "spieltipp", "filmtipp", "techtipp"];
 // Empfehlungen: montags, mittwochs und freitags ein Tipp, reihum aus diesen Bereichen; keiner doppelt innerhalb von acht Wochen
-const TIPP_ARTEN = ["restaurant", "ausflug", "spielzeug", "verein", "entdecken"], TIPP_TAGE = [1, 3, 5], TIPP_WOCHEN = 8;
-const TIPP_NAMEN = { restaurant: "Restaurant oder Café", ausflug: "Unternehmung", spielzeug: "Spielzeug oder Spiel", verein: "Verein zum Mitmachen", entdecken: "besonderer Ort oder coole Sache" };
+const TIPP_ARTEN = ["restaurant", "cafe", "entdecken", "spieltipp", "filmtipp", "techtipp"], TIPP_TAGE = [1, 3, 5], TIPP_WOCHEN = 8;
+const TIPP_NAMEN = { restaurant: "Restaurant, das sich lohnt", cafe: "Café, Frühstück oder Süßes", entdecken: "besonderer Ort für zwei", spieltipp: "Videospiel für PC, Xbox oder Switch", filmtipp: "Film, Serie oder Doku zum Streamen", techtipp: "KI-Werkzeug, Programm oder Gerät" };
 const ERGEBNISSE = ["beschlossen", "einstimmig", "mehrheitlich", "abgelehnt", "vertagt", "zurückgestellt", "zur Kenntnis"];
-const HEUTE_MAX = 14, HEUTE_TAGE = 7;
-const BUEHNE_MAX = 2, ART_MAX = 3;   // „Was geht?“: Konzerte + Theater zusammen höchstens 2, jede andere Art (außer Fußball) höchstens 3
+const HEUTE_MAX = 8, HEUTE_TAGE = 7;   // Vorgabe des Herausgebers vom 1.12.2026: mindestens 2, höchstens 8 Einträge
+const HEUTE_MIN = 2, HEUTE_PFLICHT_AB = "2026-12-02";   // „Was geht?“ ist Pflicht: mindestens zwei Einträge, notfalls Tipps
+const ART_MAX = 2, ART_ENGER = { wein: 1 };   // „Was geht?“: jede Art (außer Fußball) höchstens 2, Wein 1 – so bleibt die Liste gemischt
 const heuteListe = a => Array.isArray(a?.termine) ? a.termine.filter(x => x && typeof x === "object").map(x => Object.fromEntries(["art", "tag", "wann", "titel", "ort", "url"].map(f => [f, String(x[f] ?? "").replace(/\s+/g, " ").trim()]))) : [];
+/** Stunden, die Berlin an diesem Tag vor UTC liegt (1 im Winter, 2 im Sommer) */
+const berlinVersatz = tag => Number(new Date(tag + "T12:00:00Z").toLocaleString("en-GB", { timeZone: "Europe/Berlin", hour: "2-digit", hour12: false })) - 12;
 const fliegerText = a => typeof a?.flieger === "string" ? a.flieger.replace(/\s+/g, " ").trim() : "";
 
 /** Lage für den Werbeflieger: Wetter, besondere Tage, letzte Flüge und ob er heute dran ist. */
@@ -105,17 +127,21 @@ async function vorbereiten() {
   await writeJson("arbeit/kandidaten.json", { datum: DATUM, kandidaten: offen });
 
   const titel = { mainz: "Mainz", land: "Rheinland-Pfalz", bund: "Bund und überregionale Medien", fach: "Fachwelt (Portale, Institute, Verbände)" };
-  let md = `# Kandidaten für die Ausgabe vom ${DATUM}\n\n${offen.length} noch nicht gesichtete Meldungen. Format: [id] Titel (Datum) — Kurzbeschreibung der Quelle\n`;
+  let md = `# Kandidaten für die Ausgabe vom ${DATUM}\n\n${offen.length} noch nicht gesichtete Meldungen. Format: [id] Titel (Datum) — Kurzbeschreibung der Quelle\n`
+    + `\nDrogenhilfe: die ganze Liste auch mit ihrem Blick lesen – alle Quellen zählen, nicht nur die Suchtfachquellen. Dazu gehören ausdrücklich Sucht bei Kindern und Jugendlichen und Suchtberatung (REDAKTION.md, Ressort Drogenhilfe).\n`;
   const fl = await fliegerLage(ausgaben), namen = { sonne: "sonnig", bewoelkt: "bewölkt", regen: "Regen", schnee: "Schnee", fruehling: "Frühling", sommer: "Sommer", herbst: "Herbst", winter: "Winter" };
   md += `\n## Was geht? – Termine vom ${DATUM} bis ${dayOffset(DATUM, HEUTE_TAGE)} (Regeln: REDAKTION.md, Abschnitt „Was geht?“)\n`
-    + `- Feld „termine“ der Ausgabe: 8–${HEUTE_MAX} belegte Termine der nächsten ${HEUTE_TAGE} Tage, jeder mit „tag“ (JJJJ-MM-TT).\n`
-    + `- Fußball nur von FC Barcelona, Real Madrid, Spanien und Ägypten (Nationalmannschaften): deren Spiele der ${HEUTE_TAGE} Tage eintragen – die Seite zeigt je Mannschaft nur das nächste. Keine anderen Vereine.\n`
-    + `- Dazu Rhein-Main (Mainz zuerst, dann Wiesbaden, Frankfurt, Ingelheim): Feste, Märkte, Sport, Familie, Essen und Wein, Neueröffnungen, Kino, Ausstellungen – nichts Nischiges. Gute Mischung: Konzerte und Theater/Bühne zusammen höchstens ${BUEHNE_MAX}, jede andere Art höchstens ${ART_MAX} (die Prüfung lehnt mehr ab); nicht alles aus einem Ticketportal holen. Nur mit Quelle; sonst das Feld weglassen.\n`;
+    + `- PFLICHT: Feld „termine“ der Ausgabe mit ${HEUTE_MIN} bis ${HEUTE_MAX} belegten Einträgen der nächsten ${HEUTE_TAGE} Tage, jeder mit „tag“ (JJJJ-MM-TT) – die Prüfung lehnt weniger als ${HEUTE_MIN} und mehr als ${HEUTE_MAX} ab. Aus allem Belegten die ${HEUTE_MAX} besten auswählen, möglichst gemischt (Fußball der vier Mannschaften zuerst). Nicht nach wenigen Suchen aufgeben: je Bereich mindestens eine Suche (Fußball, Kino, Streaming, Spiele, Technik, Essen und Neueröffnungen). Reichen die belegten Termine nicht, mit Tipps auffüllen.\n`
+    + `- Direkt abrufbar: Kinostarts ${Array.from({ length: HEUTE_TAGE + 1 }, (_, i) => dayOffset(DATUM, i)).filter(d => new Date(d + "T12:00:00Z").getUTCDay() === 4).map(d => `https://www.filmstarts.de/filme-vorschau/de/week-${d}/`).join(" und ")} · Spiele von Real Madrid: Suche nach der Spielseite auf realmadrid.com (dort steht der Anstoß in deutscher Zeit) · Streaming: Suche „Neu auf Netflix ${new Date(DATUM + "T12:00:00Z").toLocaleDateString("de-DE", { month: "long", year: "numeric", timeZone: "UTC" })} kino.de“ · Spiele: Suche „Spiele-Releases ${new Date(DATUM + "T12:00:00Z").toLocaleDateString("de-DE", { month: "long", year: "numeric", timeZone: "UTC" })}“ · Tipps belegen: Seite im Steam-Shop (store.steampowered.com) bzw. bei justwatch.com. Lässt sich eine Seite nicht öffnen, NICHT abbrechen: Dann genügt der Suchtreffer, und die anderen Bereiche trotzdem abarbeiten.\n`
+    + `- ZUERST Fußball, für jede der vier Mannschaften einzeln nachsehen: FC Barcelona, Real Madrid, Spanien und Ägypten (Nationalmannschaften). Von jeder Mannschaft mindestens das NÄCHSTE Spiel im Zeitraum eintragen – auch Spiele unter der Woche (Nachholspiele, Pokal, Champions League der beiden Vereine). Keine anderen Vereine. Spielpläne: https://www.laliga.com/en-GB/clubs/fc-barcelona/next-matches und https://www.laliga.com/en-GB/clubs/real-madrid/next-matches – die Uhrzeiten dort sind UTC, für die deutsche Zeit heute ${berlinVersatz(DATUM)} Stunde(n) dazuzählen; die Spielseiten auf fcbarcelona.com und realmadrid.com nennen den Anstoß schon in deutscher Zeit (CET/CEST). Fehlt eine Mannschaft in der Liste, im Bericht sagen, warum (kein Spiel im Zeitraum).\n`
+    + `- Dazu nach dem Geschmack des Herausgebers: Kinostarts und Streaming-Starts (Action, Thriller, Krimi, Dokus), Spiele-Neuheiten für PC, Xbox, Switch (auch Indie), Technik (KI, Software, Geräte), Neueröffnungen und Essens-Ereignisse, dazu nur große Märkte und Feste. NICHT: Theater, Kabarett, Comedy, Konzerte, Kinder- und Familienprogramm, anderer Sport, Ausstellungen, Vereine, kleine Märkte (die Prüfung lehnt diese Arten ab). Je Art höchstens ${ART_MAX}, Wein 1. Nur mit Quelle – ein unbelegter Eintrag bleibt weg, das Feld selbst nie.\n`;
   { // Empfehlungen: Tipp-Tag? Welcher Bereich ist dran? Was kam in den letzten acht Wochen schon?
     const frueher = ausgaben.filter(a => a.datum < DATUM && a.datum >= dayOffset(DATUM, -7 * TIPP_WOCHEN)).sort((a, b) => b.datum.localeCompare(a.datum))
       .flatMap(a => (Array.isArray(a.termine) ? a.termine : []).filter(x => TIPP_ARTEN.includes(x.art)).map(x => ({ ...x, am: a.datum })));
     const dran = TIPP_ARTEN[(TIPP_ARTEN.indexOf(frueher[0]?.art) + 1) % TIPP_ARTEN.length], tippTag = TIPP_TAGE.includes(new Date(DATUM + "T12:00:00Z").getUTCDay());
-    md += `- Tipp heute: ${tippTag ? `heute ist Tipp-Tag – ein Tipp aus dem Bereich „${TIPP_NAMEN[dran]}“ (art „${dran}“)` : "heute kein fester Tipp"}; bei weniger als 8 Terminen ein bis zwei weitere Tipps zum Auffüllen.\n`
+    // Neustart: Gab es in den letzten acht Wochen noch keinen Tipp aus den heutigen Bereichen, beginnt die Reihe gleich heute – mit drei Tipps, egal welcher Wochentag ist
+    const start = !frueher.length;   // noch kein Tipp in den letzten acht Wochen: die Reihe beginnt heute, egal welcher Wochentag ist
+    md += `- Tipp heute: ${start || tippTag ? `ein Tipp aus dem Bereich „${TIPP_NAMEN[start ? "restaurant" : dran]}“ (art „${start ? "restaurant" : dran}“)` : "heute kein fester Tipp"}; kommen weniger als ${HEUTE_MIN} belegte Einträge zusammen, mit Tipps auf ${HEUTE_MIN} auffüllen.\n`
       + `- Tipps der letzten ${TIPP_WOCHEN} Wochen (nicht wiederholen): ${frueher.length ? frueher.map(x => `${x.am} ${x.art}: ${x.titel} (${x.ort})`).join(" · ") : "noch keine"}\n`;
   }
   md += `\n## Werbeflieger – Lage für heute (Regeln: REDAKTION.md, Abschnitt „Werbeflieger“)\n`
@@ -123,6 +149,18 @@ async function vorbereiten() {
     + `- Besondere Tage im Intro heute: ${fl.anlaesse.length ? fl.anlaesse.join(", ") : "keine"}\n`
     + `- Letzte Flüge: ${fl.fluege.length ? fl.fluege.slice(0, 8).map(f => `${f.datum} „${f.spruch}“`).join(" · ") : "noch keiner"}\n`
     + `- Empfehlung: ${fl.rat}\n`;
+  { // Hintergrund: Regel in Kurzform und was in den letzten Wochen schon kam (nicht wiederholen)
+    const ab = dayOffset(DATUM, -7 * HINTERGRUND_WOCHEN);
+    md += `\n## Hintergrund – jedes Ressort hat mindestens ${MIN_BEITRAEGE} Beiträge (Regeln: REDAKTION.md, Abschnitt „Hintergrund“)\n`
+      + `- Erst die Meldungen aus den Kandidaten auswählen. Hat ein Ressort danach weniger als ${MIN_BEITRAEGE}, mit Hintergrundstücken auffüllen, bis es genau ${MIN_BEITRAEGE} sind: ein wichtiges aktuelles Thema, eine Studie oder ein Bericht, eine Methode oder ein Praxisansatz – möglichst gemischt.\n`
+      + `- Mit WebSearch suchen, die Seite mit WebFetch öffnen und nur schreiben, was dort steht. Eintrag ohne „id“: "hintergrund": true, "stufe", "thema", "icon", "titel", "kurz", "url", "quelle" (Name des Herausgebers), "datum" (Erscheinungsdatum der Seite); in der Drogenhilfe zusätzlich "bedeutung".\n`
+      + `- Schon gebracht (letzte ${HINTERGRUND_WOCHEN} Wochen). Keine Dopplungen: Die Prüfung lehnt jede Seite ab, die schon einmal in einer Ausgabe stand, außerdem dieselbe Dachzeile im selben Ressort und sehr ähnliche Überschriften aus dieser Zeit – dann ein anderes Thema suchen:\n`;
+    for (const [id, def] of Object.entries(RESSORTS)) {
+      const alt = ausgaben.filter(a => a.datum < DATUM && a.datum >= ab).sort((a, b) => b.datum.localeCompare(a.datum))
+        .flatMap(a => (a.ressorts?.[id]?.meldungen || []).filter(istHg).map(m => `${a.datum} „${m.titel}“ (${m.quelle})`));
+      md += `  - ${def.name}: ${alt.length ? alt.join(" · ") : "noch nichts"}\n`;
+    }
+  }
   let ebene = "", quelle = "";
   for (const k of offen) {
     const q = quellen[k.quelle] || { kurz: k.quelle, ebene: "fach" };
@@ -142,25 +180,34 @@ async function vorbereiten() {
 function pruefen(ausgabe, bekannte, ausgaben = []) {
   const fehler = [];
   if (ausgabe.datum !== DATUM) fehler.push(`„datum“ muss ${DATUM} sein.`);
-  // „Was geht?“ (optional): höchstens 14 Termine der nächsten 7 Tage, jeder mit Art, Tag, Titel, Ort und Quelle
+  // „Was geht?“: 2 bis 8 Einträge der nächsten 7 Tage, jeder mit Art, Tag, Titel, Ort und Quelle
+  // Pflicht seit dem 2.12.2026: Am 1.12. fehlte die Kachel, weil der Lauf nach vier Suchen aufgab und das Feld wegließ.
+  if (String(ausgabe.datum) >= HEUTE_PFLICHT_AB && heuteListe(ausgabe).length < HEUTE_MIN && !(typeof ausgabe.luecke === "string" && ausgabe.luecke.trim().length >= 8))
+    fehler.push(`„termine“: nur ${heuteListe(ausgabe).length} Einträge – „Was geht?“ braucht mindestens ${HEUTE_MIN}. Je Bereich mindestens einmal suchen (Fußball, Kino, Streaming, Spiele, Technik, Essen); reichen die belegten Termine nicht, mit Tipps auffüllen (art ${TIPP_ARTEN.join(", ")} – sie brauchen kein Datum, nur eine Seite, die sie belegt). Nur wenn die Websuche gar nicht bereitsteht: oben in der Ausgabe "luecke": "<Grund>" eintragen.`);
   if (ausgabe.termine !== undefined && ausgabe.termine !== null) {
     if (!Array.isArray(ausgabe.termine)) fehler.push("„termine“ muss eine Liste sein (oder fehlen).");
     else {
       const termine = heuteListe(ausgabe), bis = dayOffset(DATUM, HEUTE_TAGE);
-      if (termine.length > HEUTE_MAX) fehler.push(`„termine“: höchstens ${HEUTE_MAX} Termine (sind ${termine.length}).`);
-      // Gute Mischung (Wunsch des Herausgebers): wenig Bühne. Konzerte und Theater zusammen höchstens zwei; auch sonst nicht viermal dasselbe.
-      const jeArt = termine.reduce((z, x) => (z[x.art] = (z[x.art] || 0) + 1, z), {}), buehne = (jeArt.musik || 0) + (jeArt.theater || 0);
-      if (buehne > BUEHNE_MAX) fehler.push(`„termine“: höchstens ${BUEHNE_MAX} Konzerte und Theater-/Bühnenabende zusammen (sind ${buehne}) – streichen oder durch anderes ersetzen: Feste, Märkte, Sport, Familie, Essen und Wein, Neueröffnungen, Kino, Ausstellungen, Flohmärkte.`);
-      for (const [art, n] of Object.entries(jeArt)) if (n > ART_MAX && art !== "fussball") fehler.push(`„termine“: ${n}-mal „${art}“ – höchstens ${ART_MAX} je Art, damit die Mischung stimmt.`);
+      const tippsFrueher = ausgaben.filter(a => a.datum < DATUM && a.datum >= dayOffset(DATUM, -7 * TIPP_WOCHEN)).flatMap(a => heuteListe(a).filter(y => TIPP_ARTEN.includes(y.art)).map(y => ({ ...y, am: a.datum })));
+      if (termine.length > HEUTE_MAX && String(ausgabe.datum) >= "2026-12-01") fehler.push(`„termine“: höchstens ${HEUTE_MAX} Einträge (sind ${termine.length}) – die besten auswählen, möglichst gemischt.`);
+      // Mischung: jede Art höchstens zweimal (Fußball ausgenommen), Wein einmal – siehe REDAKTION.md, „Was geht?“
+      const jeArt = termine.reduce((z, x) => (z[x.art] = (z[x.art] || 0) + 1, z), {});
+      for (const [art, n] of Object.entries(jeArt)) { const max = ART_ENGER[art] || ART_MAX; if (n > max && art !== "fussball") fehler.push(`„termine“: ${n}-mal „${art}“ – höchstens ${max}.`); }
       termine.forEach((x, i) => {
         const wo = `„termine“ Nr. ${i + 1}`;
-        if (!HEUTE_ARTEN.includes(x.art)) fehler.push(`${wo}: „art“ muss eines von ${HEUTE_ARTEN.join(", ")} sein.`);
+        if (!HEUTE_ARTEN.includes(x.art)) fehler.push(`${wo}: „art“ muss eines von ${HEUTE_ARTEN.join(", ")} sein – Theater, Konzerte, Familienprogramm, anderer Sport, Ausstellungen und Vereine gehören nicht mehr in „Was geht?“ (streichen, nicht umbenennen).`);
         if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(x.tag) || x.tag < DATUM || x.tag > bis) fehler.push(`${wo}: „tag“ muss ein Datum von ${DATUM} bis ${bis} sein (JJJJ-MM-TT).`);
         if (x.wann.length > 16) fehler.push(`${wo}: „wann“ kurz halten (höchstens 16 Zeichen, z. B. „21 Uhr“; ganztägig: leer).`);
         if (x.titel.length < 4 || x.titel.length > 52) fehler.push(`${wo}: „titel“ muss 4–52 Zeichen lang sein (sind ${x.titel.length}).`);
         if (x.ort.length < 2 || x.ort.length > 34) fehler.push(`${wo}: „ort“ muss 2–34 Zeichen lang sein (sind ${x.ort.length}).`);
         if (!/^https:\/\/[^\s<>"]+$/.test(x.url)) fehler.push(`${wo}: „url“ muss die Quelle sein (https://…).`);
         if (/[<>{}]/.test(x.wann + x.titel + x.ort)) fehler.push(`${wo}: keine Zeichen wie < > { }.`);
+        // Keine Dopplungen: Ein Tipp, der in den letzten acht Wochen schon kam, kommt nicht noch einmal
+        if (TIPP_ARTEN.includes(x.art)) {
+          const schon = tippsFrueher.find(y => themaKern(y.titel) === themaKern(x.titel));
+          if (schon) fehler.push(`${wo}: Den Tipp „${x.titel}“ gab es schon am ${schon.am} – einen anderen wählen.`);
+          if (termine.findIndex(y => TIPP_ARTEN.includes(y.art) && themaKern(y.titel) === themaKern(x.titel)) !== i) fehler.push(`${wo}: Der Tipp „${x.titel}“ steht doppelt in der Liste.`);
+        }
       });
     }
   }
@@ -177,6 +224,9 @@ function pruefen(ausgabe, bekannte, ausgaben = []) {
       if (gleich) fehler.push(`„flieger“: Diesen Spruch gab es schon am ${gleich.datum}.`);
     }
   }
+  // Bericht der Redaktion an den Herausgeber (optional): zwei bis vier Sätze für den Tagesbericht in der Verwaltung
+  if (ausgabe.bericht !== undefined && ausgabe.bericht !== null && (typeof ausgabe.bericht !== "string" || ausgabe.bericht.trim().length > 700 || LINK.test(ausgabe.bericht)))
+    fehler.push("„bericht“ muss ein Text mit höchstens 700 Zeichen ohne Links sein (oder fehlen).");
   // Hörfassung (optional): reiner Sprechtext ohne Links. Neu je Ressort (ressorts.<id>.hoerfassung, siehe unten);
   // das frühere Feld oben (ein Text für alle Ressorts) bleibt für alte Ausgaben erlaubt.
   const hoerPruefen = (text, wo, min, max) => {
@@ -188,9 +238,14 @@ function pruefen(ausgabe, bekannte, ausgaben = []) {
   };
   hoerPruefen(ausgabe.hoerfassung, "hoerfassung", HOER_ALT_MIN, HOER_ALT_MAX);
   const r = ausgabe.ressorts || {};
+  // Hintergrundstücke der letzten Wochen (alle Ressorts) – Grundlage für den Schutz vor Dopplungen
+  const hgAb = dayOffset(DATUM, -7 * HINTERGRUND_WOCHEN);
+  const hgFrueher = ausgaben.filter(a => a.datum < DATUM && a.datum >= hgAb).sort((a, b) => b.datum.localeCompare(a.datum))
+    .flatMap(a => Object.entries(a.ressorts || {}).flatMap(([ressort, x]) => (x.meldungen || []).filter(istHg).map(m => ({ ressort, am: a.datum, thema: m.thema, titel: m.titel }))));
   for (const id of Object.keys(r)) if (!RESSORTS[id]) fehler.push(`Unbekanntes Ressort „${id}“.`);
   for (const [id, def] of Object.entries(RESSORTS)) {
     const liste = r[id]?.meldungen;
+    if (!Array.isArray(liste) && def.ab && String(ausgabe.datum) < def.ab) continue;   // Bereich gab es an diesem Tag noch nicht
     if (!Array.isArray(liste)) { fehler.push(`ressorts.${id}.meldungen fehlt (leere Liste ist erlaubt).`); continue; }
     // „Wusstest du schon?“ gibt es seit dem 20.11.2026 nicht mehr: die Felder „wusstest“/„zahl“ werden nicht geprüft
     // und beim Abschließen entfernt.
@@ -200,11 +255,37 @@ function pruefen(ausgabe, bekannte, ausgaben = []) {
     if (liste.length && aufmacher !== 1) fehler.push(`${id}: genau ein Aufmacher nötig (sind ${aufmacher}).`);
     if (liste.length && liste[0].stufe !== "aufmacher") fehler.push(`${id}: der Aufmacher muss an erster Stelle stehen.`);
     if (liste.filter(m => m.stufe === "wichtig").length > 3) fehler.push(`${id}: höchstens 3 Meldungen mit Stufe „wichtig“.`);
+    // Mindestens drei Beiträge je Ressort: Fehlen Meldungen, füllen Hintergrundstücke auf – nie mehr als nötig
+    const hg = liste.filter(istHg).length, echte = liste.length - hg;
+    if (String(ausgabe.datum) >= MIN_AB) {
+      const luecke = typeof ausgabe.luecke === "string" && ausgabe.luecke.trim().length >= 8;
+      if (liste.length < MIN_BEITRAEGE && !luecke) fehler.push(`${id}: nur ${liste.length} Beiträge – jedes Ressort braucht mindestens ${MIN_BEITRAEGE}. Mit Hintergrundstücken auffüllen (REDAKTION.md, Abschnitt „Hintergrund“). Nur wenn die Websuche nicht bereitsteht: oben in der Ausgabe "luecke": "<Grund>" eintragen.`);
+      if (hg && liste.length > MIN_BEITRAEGE) fehler.push(`${id}: ${hg} Hintergrundstücke bei ${echte} Meldungen – Hintergrund füllt nur auf ${MIN_BEITRAEGE} Beiträge auf (höchstens ${Math.max(0, MIN_BEITRAEGE - echte)}).`);
+    } else if (hg) fehler.push(`${id}: Hintergrundstücke gibt es erst ab der Ausgabe vom ${MIN_AB}.`);
     const doppelt = new Set();
     liste.forEach((m, i) => {
       const wo = `${id}[${i}]`;
-      if (!bekannte.has(m.id)) fehler.push(`${wo}: id „${m.id}“ ist kein Kandidat.`);
-      if (doppelt.has(m.id)) fehler.push(`${wo}: id „${m.id}“ doppelt im Ressort.`);
+      if (istHg(m)) {
+        const url = String(m.url || "").trim(), qn = String(m.quelle || "").trim(), dat = String(m.datum || "").trim();
+        if (!/^https:[/][/][^\s<>"]+$/.test(url)) fehler.push(`${wo}: Hintergrund braucht „url“ (https://…) – die Seite, aus der der Beitrag stammt.`);
+        if (qn.length < 3 || qn.length > 60 || LINK.test(qn)) fehler.push(`${wo}: Hintergrund braucht „quelle“ – den Namen des Herausgebers (3–60 Zeichen, kein Link).`);
+        if (!/^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$/.test(dat) || dat > DATUM) fehler.push(`${wo}: Hintergrund braucht „datum“ – das Erscheinungsdatum der Seite (JJJJ-MM-TT, notfalls JJJJ-MM oder JJJJ), nicht in der Zukunft.`);
+        if (m.stufe === "kurz") fehler.push(`${wo}: Hintergrundstücke sind „aufmacher“ (nur wenn das Ressort keine Meldung hat) oder „wichtig“ – mit „kurz“-Satz.`);
+        if (m.stufe === "aufmacher" && echte) fehler.push(`${wo}: Gibt es eine Meldung aus den Kandidaten, ist sie der Aufmacher – nicht das Hintergrundstück.`);
+        if (bekannte.has(m.id) && !String(m.id).startsWith("h")) fehler.push(`${wo}: entweder Kandidat (mit „id“) oder Hintergrund ("hintergrund": true) – nicht beides.`);
+        const kern = urlKern(url);
+        const schon = ausgaben.filter(a => a.datum < DATUM).find(a => Object.values(a.ressorts || {}).some(x => (x.meldungen || []).some(y => urlKern(y.url) === kern)));
+        if (kern && schon) fehler.push(`${wo}: Diese Seite stand schon in der Ausgabe vom ${schon.datum} – ein anderes Hintergrundstück wählen.`);
+        // Keine Dopplungen: dieselbe Dachzeile oder eine sehr ähnliche Überschrift darf in den letzten Wochen nicht schon Hintergrund gewesen sein
+        const gleichesThema = hgFrueher.find(x => x.ressort === id && themaKern(x.thema) === themaKern(m.thema));
+        if (gleichesThema) fehler.push(`${wo}: Das Thema „${m.thema}“ war am ${gleichesThema.am} schon Hintergrund („${gleichesThema.titel}“) – ein anderes Thema wählen, nicht nur die Dachzeile ändern.`);
+        const aehnlich = !gleichesThema && hgFrueher.find(x => titelNah(x.titel, m.titel));
+        if (aehnlich) fehler.push(`${wo}: Sehr ähnlich zum Hintergrundstück vom ${aehnlich.am} („${aehnlich.titel}“) – ein anderes Thema wählen.`);
+        const heuteDoppelt = liste.slice(0, i).find(x => istHg(x) && (themaKern(x.thema) === themaKern(m.thema) || titelNah(x.titel, m.titel)));
+        if (heuteDoppelt) fehler.push(`${wo}: Zwei Hintergrundstücke zum selben Thema in einer Ausgabe („${heuteDoppelt.titel}“) – eines ersetzen.`);
+        m = { ...m, id: hgId(url) };
+      } else if (!bekannte.has(m.id)) fehler.push(`${wo}: id „${m.id}“ ist kein Kandidat.`);
+      if (doppelt.has(m.id)) fehler.push(`${wo}: ${istHg(m) ? "dieselbe Seite" : `id „${m.id}“`} doppelt im Ressort.`);
       doppelt.add(m.id);
       if (!STUFEN.includes(m.stufe)) fehler.push(`${wo}: stufe muss aufmacher, wichtig oder kurz sein.`);
       if (!m.thema || m.thema.length > 32) fehler.push(`${wo}: „thema“ fehlt oder ist länger als 32 Zeichen.`);
@@ -214,6 +295,14 @@ function pruefen(ausgabe, bekannte, ausgaben = []) {
       if (m.icon !== undefined && !ICONS.includes(m.icon)) fehler.push(`${wo}: icon „${m.icon}“ ist nicht erlaubt (erlaubt: ${ICONS.join(", ")}).`);
       if (m.stufe !== "kurz" && (!m.kurz || m.kurz.length < 30)) fehler.push(`${wo}: Aufmacher und wichtige Meldungen brauchen „kurz“ (ein Satz).`);
       if (m.kurz && m.kurz.length > 240) fehler.push(`${wo}: „kurz“ ist länger als 240 Zeichen.`);
+      // „bedeutung“: nur in Bereichen, die es vorsehen, dort Pflicht bei Aufmacher und wichtigen Meldungen
+      if (m.bedeutung !== undefined && !def.bedeutung) fehler.push(`${wo}: „bedeutung“ gibt es nur im Ressort Drogenhilfe.`);
+      if (def.bedeutung && m.stufe !== "kurz") {
+        const b = typeof m.bedeutung === "string" ? m.bedeutung.trim() : "";
+        if (b.length < BEDEUTUNG_MIN) fehler.push(`${wo}: Aufmacher und wichtige Meldungen brauchen hier „bedeutung“ (ein bis zwei Sätze: Was heißt das für die kommunale Drogenhilfe?).`);
+        if (b.length > BEDEUTUNG_MAX) fehler.push(`${wo}: „bedeutung“ ist länger als ${BEDEUTUNG_MAX} Zeichen.`);
+        if (/https?:[/][/]|www[.]/i.test(b)) fehler.push(`${wo}: „bedeutung“ darf keinen Link enthalten.`);
+      }
     });
   }
   return fehler;
@@ -265,10 +354,17 @@ async function abschliessen() {
   const quellen = Object.fromEntries((await readJson("quellen.json")).map(q => [q.id, q]));
   for (const def of Object.values(ausgabe.ressorts)) {
     def.meldungen = def.meldungen.map(m => {
+      if (istHg(m)) return {      // selbst recherchiertes Hintergrundstück: Quelle, Adresse und Datum stehen im Eintrag
+        id: hgId(m.url), hintergrund: true, stufe: m.stufe, thema: m.thema.trim(), titel: m.titel.trim(), kurz: m.kurz.trim(),
+        ...(typeof m.bedeutung === "string" && m.bedeutung.trim() ? { bedeutung: m.bedeutung.trim() } : {}),
+        ...(m.icon ? { icon: m.icon } : {}),
+        rubrik: m.rubrik || "fach", quelle: String(m.quelle).trim(), url: String(m.url).trim(), datum: String(m.datum).trim(), originaltitel: m.titel.trim(),
+      };
       const k = pool.get(m.id);
       return {
         id: m.id, stufe: m.stufe, thema: m.thema.trim(), titel: m.titel.trim(),
         ...(m.kurz && m.stufe !== "kurz" ? { kurz: m.kurz.trim() } : {}),
+        ...(typeof m.bedeutung === "string" && m.bedeutung.trim() && m.stufe !== "kurz" ? { bedeutung: m.bedeutung.trim() } : {}),
         ...(m.icon ? { icon: m.icon } : {}),
         rubrik: m.rubrik || quellen[k.quelle]?.ebene || "fach",
         quelle: k.quelle, url: k.url, datum: k.datum || k.termin || k.gefunden, originaltitel: k.titel,
@@ -281,6 +377,7 @@ async function abschliessen() {
   if (typeof ausgabe.hoerfassung === "string" && ausgabe.hoerfassung.trim()) ausgabe.hoerfassung = ausgabe.hoerfassung.replace(/\r\n?/g, "\n").trim();
   else delete ausgabe.hoerfassung;
   if (fliegerText(ausgabe)) ausgabe.flieger = fliegerText(ausgabe); else delete ausgabe.flieger;
+  if (typeof ausgabe.luecke === "string" && ausgabe.luecke.trim()) ausgabe.luecke = ausgabe.luecke.replace(/\s+/g, " ").trim(); else delete ausgabe.luecke;
   if (heuteListe(ausgabe).length) ausgabe.termine = heuteListe(ausgabe); else delete ausgabe.termine;
   ausgabe.gesichtet = [...new Set([...(ausgabe.gesichtet || []), ...vorbereitet.kandidaten.map(k => k.id)])];
   ausgabe.erstellt = ausgabe.erstellt || new Date().toISOString();
@@ -305,6 +402,8 @@ async function veroeffentlichen() {
     ? [] : ["-c", "user.name=Boniblatt-Redaktion", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com"];
   // Tokenverbrauch dieses Laufs festhalten (daten/verbrauch.json, Anzeige in docs/verwaltung.html) – darf nie stören
   try { const { verbrauchErfassen } = await import("./verbrauch.mjs"); const v = await verbrauchErfassen("ausgabe", DATUM); console.log(v.fehlt ? `Verbrauch nicht erfasst: ${v.fehlt}.` : `Verbrauch erfasst: ${v.eingabe + v.cache_schreiben} Tokens neu gelesen, ${v.ausgabe} geschrieben.`); } catch (e) { console.log("Verbrauch nicht erfasst: " + e.message); }
+  // Tagesbericht für die Verwaltung: wie Abruf und Ausgabe gelaufen sind (daten/tagesbericht.json) – darf nie stören
+  try { const { tagesberichtSchreiben } = await import("./tagesbericht.mjs"); const b = await tagesberichtSchreiben(DATUM, rest.includes("--nachlauf") ? "nachlauf" : "morgenlauf"); if (b) console.log(`Tagesbericht: ${b.ampel} – ${b.kurz}`); } catch (e) { console.log("Tagesbericht nicht geschrieben: " + e.message); }
   git(["add", "daten", "docs/daten", "quellen.json"]);
   const geaendert = (() => { try { git(["diff", "--cached", "--quiet"], true); return false; } catch { return true; } })();
   if (!geaendert) { console.log("Nichts Neues zu veröffentlichen."); return; }

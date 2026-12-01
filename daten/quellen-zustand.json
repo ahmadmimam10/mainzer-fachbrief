@@ -1,18 +1,18 @@
 {
- "stand": "2026-11-29T19:34:03.442Z",
+ "stand": "2026-12-01T05:45:32.018Z",
  "info": "Vom Quellenabruf (werkzeuge/sammeln.mjs) geschrieben, nicht von Hand ändern. zustand: ok | auffaellig | gestoert; trefferVerlauf: brauchbare Treffer der letzten 14 Läufe (null = Abruf fehlgeschlagen); verworfen: neue Kandidaten des letzten Laufs, die an Titel-, Link- oder Linkprüfung scheiterten. Reparatur: REDAKTION.md, Abschnitt „Quellenpflege“.",
  "quellen": {
   "ratsinfo": {
-   "zustand": "ok",
-   "hinweis": "unauffällig – 6 Treffer",
-   "seit": "2026-11-21T15:28:12.445Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "zustand": "auffaellig",
+   "hinweis": "keine brauchbaren Treffer (3. Lauf in Folge)",
+   "seit": "2026-12-01T04:01:49.049Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-11-30T12:36:38.502Z",
    "fehlerInFolge": 0,
-   "nullTrefferInFolge": 0,
+   "nullTrefferInFolge": 3,
    "linkStoerungInFolge": 0,
-   "gefunden": 6,
-   "brauchbar": 6,
+   "gefunden": 0,
+   "brauchbar": 0,
    "neu": 0,
    "verworfen": 0,
    "verworfenNach": {
@@ -21,20 +21,21 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [6, 6, 6, 6, 6, 6, 6, 6, null, 6, 6, 6, 6, 6],
+   "trefferVerlauf": [6, 6, null, 6, 6, 6, 6, 6, 6, 6, 6, 0, 0, 0],
    "seitBeobachtung": "2026-11-21T15:28:12.445Z",
    "juengstes": "",
    "letzteNeu": null,
    "neuTage": {},
    "fehler": [],
-   "zuAlt": []
+   "zuAlt": [],
+   "diagnose": "daten/diagnose/ratsinfo.html"
   },
   "stadt-mainz": {
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -50,17 +51,19 @@
    "beispiele": [],
    "trefferVerlauf": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-11-27",
+   "juengstes": "2026-11-30",
    "letzteNeu": {
-    "am": "2026-11-27T20:19:52.433Z",
-    "titel": "Designpreis Rheinland-Pfalz 2026: Ausstellung FLORA ausgezeichnet"
+    "am": "2026-12-01T04:01:49.049Z",
+    "titel": "Neuanschaffung bei städtischer Parkscheinautomaten-Flotte"
    },
    "neuTage": {
     "2026-11-23": 3,
     "2026-11-24": 2,
     "2026-11-25": 5,
     "2026-11-26": 1,
-    "2026-11-27": 2
+    "2026-11-27": 2,
+    "2026-11-30": 2,
+    "2026-12-01": 1
    },
    "fehler": [],
    "zuAlt": []
@@ -69,14 +72,14 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 100 Treffer",
    "seit": "2026-11-25T11:45:04.405Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
    "gefunden": 100,
    "brauchbar": 100,
-   "neu": 8,
+   "neu": 0,
    "verworfen": 0,
    "verworfenNach": {
     "titel": 0,
@@ -84,12 +87,12 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [100, null, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100],
+   "trefferVerlauf": [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, null, 100, 100],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-11-29",
+   "juengstes": "2026-12-01",
    "letzteNeu": {
-    "am": "2026-11-29T19:34:03.442Z",
-    "titel": "Ausgebüxter Hund läuft auf Autobahn 61 - Auffahrunfall"
+    "am": "2026-12-01T05:10:25.497Z",
+    "titel": "Quizmeisterschaft: In Alzey treffen sich die Hobby-Knobler"
    },
    "neuTage": {
     "2026-11-22": 3,
@@ -99,7 +102,9 @@
     "2026-11-26": 17,
     "2026-11-27": 42,
     "2026-11-28": 13,
-    "2026-11-29": 16
+    "2026-11-29": 16,
+    "2026-11-30": 16,
+    "2026-12-01": 20
    },
    "fehler": [],
    "zuAlt": [
@@ -115,15 +120,15 @@
   },
   "merkurist": {
    "zustand": "ok",
-   "hinweis": "unauffällig – 6 Treffer",
+   "hinweis": "unauffällig – 16 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
-   "gefunden": 6,
-   "brauchbar": 6,
+   "gefunden": 16,
+   "brauchbar": 16,
    "neu": 0,
    "verworfen": 0,
    "verworfenNach": {
@@ -132,12 +137,12 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [6, 6, 6, 8, 8, 9, 10, 11, 9, 9, 5, 6, 7, 6],
+   "trefferVerlauf": [10, 11, 9, 9, 5, 6, 7, 6, 6, 18, 18, 16, 16, 16],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-10-31",
+   "juengstes": "2026-11-30",
    "letzteNeu": {
-    "am": "2026-11-29T11:00:34.932Z",
-    "titel": "Kalte Nahwärme in Mainz: Wie das Wohnquartier Hartenberg Höfe ..."
+    "am": "2026-12-01T04:01:49.049Z",
+    "titel": "Mainz erweitert das Carsharing-Angebot"
    },
    "neuTage": {
     "2026-11-23": 1,
@@ -146,7 +151,9 @@
     "2026-11-26": 5,
     "2026-11-27": 2,
     "2026-11-28": 4,
-    "2026-11-29": 2
+    "2026-11-29": 2,
+    "2026-11-30": 14,
+    "2026-12-01": 2
    },
    "fehler": [],
    "zuAlt": []
@@ -155,8 +162,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -188,8 +195,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 9 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -205,9 +212,14 @@
    "beispiele": [],
    "trefferVerlauf": [9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-09-21",
-   "letzteNeu": null,
-   "neuTage": {},
+   "juengstes": "2026-11-30",
+   "letzteNeu": {
+    "am": "2026-12-01T04:01:49.049Z",
+    "titel": "Neue meinRad-Station in der…"
+   },
+   "neuTage": {
+    "2026-12-01": 1
+   },
    "fehler": [],
    "zuAlt": [
     {
@@ -241,10 +253,6 @@
     {
      "url": "https://www.wohnbau-mainz.de/presse/kommunale-waermewende-nimmt-fahrt-auf-wohnbau-mainz-und-mainzer-fernwaerme-forcieren-anschluss-weiterer-quartiere/",
      "datum": "2026-03-06"
-    },
-    {
-     "url": "https://www.wohnbau-mainz.de/presse/erfolgreicher-start-des-neuen-kundenportals-immomio-erste-positive-bilanz-fuer-das-neue-system-gleichzeitig-immer-noch-hohe-nachfrage-nach-wohnraum-in-mainz/",
-     "datum": "2026-01-28"
     }
    ]
   },
@@ -252,8 +260,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 20 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -269,33 +277,34 @@
    "beispiele": [],
    "trefferVerlauf": [20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-11-27",
+   "juengstes": "2026-11-30",
    "letzteNeu": {
-    "am": "2026-11-27T11:26:42.016Z",
-    "titel": "Teil 1/2/2 Auch in Teil 2 stellen wir euch weitere Still- und Wickelorte in Mainz vor."
+    "am": "2026-12-01T04:01:49.049Z",
+    "titel": "Bald heißt es in Bretzenheim: Leinen los!"
    },
    "neuTage": {
     "2026-11-23": 3,
     "2026-11-24": 2,
     "2026-11-25": 5,
     "2026-11-26": 3,
-    "2026-11-27": 6
+    "2026-11-27": 6,
+    "2026-12-01": 4
    },
    "fehler": [],
    "zuAlt": []
   },
   "swr": {
    "zustand": "ok",
-   "hinweis": "unauffällig – 38 Treffer",
+   "hinweis": "unauffällig – 35 Treffer",
    "seit": "2026-11-25T11:45:04.405Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
-   "gefunden": 43,
-   "brauchbar": 38,
-   "neu": 5,
+   "gefunden": 40,
+   "brauchbar": 35,
+   "neu": 1,
    "verworfen": 0,
    "verworfenNach": {
     "titel": 0,
@@ -319,12 +328,12 @@
      "url": "https://www.instagram.com/swraktuell/"
     }
    ],
-   "trefferVerlauf": [42, null, 42, 43, 41, 41, 44, 42, 41, 41, 42, 42, 44, 38],
+   "trefferVerlauf": [44, 42, 41, 41, 42, 42, 44, 38, 38, 42, 43, null, 35, 35],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-11-29",
+   "juengstes": "2026-12-01",
    "letzteNeu": {
-    "am": "2026-11-29T19:34:03.442Z",
-    "titel": "Die Schweiz lockert die Regeln für Waffenexporte"
+    "am": "2026-12-01T05:45:32.018Z",
+    "titel": "Wenn die Haushaltshilfe wegfällt: Angst vor Folgen der Pflegereform"
    },
    "neuTage": {
     "2026-11-22": 8,
@@ -334,7 +343,9 @@
     "2026-11-26": 19,
     "2026-11-27": 29,
     "2026-11-28": 21,
-    "2026-11-29": 11
+    "2026-11-29": 11,
+    "2026-11-30": 15,
+    "2026-12-01": 12
    },
    "fehler": [],
    "zuAlt": [
@@ -376,8 +387,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -411,8 +422,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -428,22 +439,19 @@
    "beispiele": [],
    "trefferVerlauf": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-11-23",
+   "juengstes": "2026-11-30",
    "letzteNeu": {
-    "am": "2026-11-23T09:57:58.364Z",
-    "titel": "Schutzraum Schule gilt auch digital: Verpflichtende Trainings und nützliche Informationen helfen Schulen bei …"
+    "am": "2026-12-01T04:01:49.049Z",
+    "titel": "„Inspirierendes Vorbild für Mädchen und Jungen in MINT-Fächern“: Bildungsministerin Dr. Ute Eiling-Hütig gratuliert …"
    },
    "neuTage": {
-    "2026-11-23": 1
+    "2026-11-23": 1,
+    "2026-12-01": 1
    },
    "fehler": [],
    "zuAlt": [
     {
      "url": "https://bm.rlp.de/service/pressemitteilungen/detail/betroffene-kinder-und-jugendliche-unterstuetzen-bildung-ermoeglichen-bildungsministerium-veroeffentlicht-handreichung-zu-post-akuten-infektionssyndromen-in-der-schule",
-     "datum": "2026-11-04"
-    },
-    {
-     "url": "https://bm.rlp.de/service/pressemitteilungen/detail/zwoelf-neue-konsultationskitas-bildungsministerin-dr-eiling-huetig-sie-zeigen-wie-lernen-von-der-praxis-fuer-die-praxis-gelingen-kann",
      "datum": "2026-11-04"
     }
    ]
@@ -452,8 +460,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -503,8 +511,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -545,8 +553,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 5 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -593,8 +601,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 20 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -674,8 +682,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 100 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -691,7 +699,7 @@
    "beispiele": [],
    "trefferVerlauf": [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-11-27",
+   "juengstes": "2026-11-30",
    "letzteNeu": {
     "am": "2026-11-26T15:49:36.178Z",
     "titel": "Mehr als eine Millionen Menschen in Rheinland-Pfalz hat eine Einwanderungsgeschichte"
@@ -701,6 +709,14 @@
    },
    "fehler": [],
    "zuAlt": [
+    {
+     "url": "https://www.statistik.rlp.de/nachrichten/nachrichtendetailseite/rheinland-pfaelzische-industrie-investiert-erneut-weniger",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.statistik.rlp.de/nachrichten/nachrichtendetailseite/leichter-anstieg-der-realloehne-im-dritten-quartal-2026",
+     "datum": "2026-11-26"
+    },
     {
      "url": "https://www.statistik.rlp.de/nachrichten/nachrichtendetailseite/rheinland-pfalz-bleibt-als-reiseziel-gefragt",
      "datum": "2026-11-25"
@@ -740,14 +756,6 @@
     {
      "url": "https://www.statistik.rlp.de/nachrichten/nachrichtendetailseite/bauhauptgewerbe-im-september-2026-auftragseingaenge-und-umsaetze-steigen",
      "datum": "2026-11-19"
-    },
-    {
-     "url": "https://www.statistik.rlp.de/nachrichten/nachrichtendetailseite/industrie-in-rheinland-pfalz-starker-september-verbessert-umsatzbilanz-der-ersten-drei-quartale",
-     "datum": "2026-11-16"
-    },
-    {
-     "url": "https://www.statistik.rlp.de/nachrichten/nachrichtendetailseite/grundbesitz-in-rheinland-pfalz-einfamilienhaeuser-und-wohnungseigentum-dominieren-das-bebaute-grundvermoegen",
-     "datum": "2026-11-12"
     }
    ]
   },
@@ -755,8 +763,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 9 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -815,8 +823,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 8 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -871,8 +879,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 40 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -927,8 +935,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 30 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -946,24 +954,25 @@
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
    "juengstes": "",
    "letzteNeu": {
-    "am": "2026-11-27T20:19:52.433Z",
-    "titel": "Förderung für das Violence Prevention Network"
+    "am": "2026-12-01T04:01:49.049Z",
+    "titel": "AfD fragt nach Kids Act"
    },
    "neuTage": {
     "2026-11-23": 2,
     "2026-11-24": 1,
     "2026-11-26": 3,
-    "2026-11-27": 6
+    "2026-11-27": 6,
+    "2026-12-01": 8
    },
    "fehler": [],
    "zuAlt": []
   },
   "bundesrat": {
    "zustand": "ok",
-   "hinweis": "unauffällig – 30 Treffer",
+   "hinweis": "unauffällig – 30 Treffer (über den Umweg geholt)",
    "seit": "2026-11-27T01:10:08.188Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -977,7 +986,7 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [30, 30, null, 30, 30, null, 30, null, null, 30, 30, 30, null, 30],
+   "trefferVerlauf": [30, null, null, 30, 30, 30, null, 30, 30, 30, 30, 30, null, 30],
    "seitBeobachtung": "2026-11-22T15:27:47.331Z",
    "juengstes": "2026-11-20",
    "letzteNeu": null,
@@ -989,14 +998,14 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 60 Treffer",
    "seit": "2026-11-25T11:45:04.405Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
    "gefunden": 60,
    "brauchbar": 60,
-   "neu": 4,
+   "neu": 0,
    "verworfen": 0,
    "verworfenNach": {
     "titel": 0,
@@ -1004,12 +1013,12 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [60, null, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60],
+   "trefferVerlauf": [60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, null, 60, 60],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-11-29",
+   "juengstes": "2026-12-01",
    "letzteNeu": {
-    "am": "2026-11-29T19:34:03.442Z",
-    "titel": "AfD-Nähe: Das BSW spielt Russland in Sachsen-Anhalt in die Hände – Meinung"
+    "am": "2026-12-01T05:10:25.497Z",
+    "titel": "Schwarz-Rot: XXL-Gesetzespaket - ein Energie-Durchbruch, chaotisch kommuniziert"
    },
    "neuTage": {
     "2026-11-22": 2,
@@ -1019,7 +1028,9 @@
     "2026-11-26": 16,
     "2026-11-27": 19,
     "2026-11-28": 9,
-    "2026-11-29": 8
+    "2026-11-29": 8,
+    "2026-11-30": 3,
+    "2026-12-01": 12
    },
    "fehler": [],
    "zuAlt": [
@@ -1045,8 +1056,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1062,11 +1073,27 @@
    "beispiele": [],
    "trefferVerlauf": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-11-27",
+   "juengstes": "2026-11-30",
    "letzteNeu": null,
    "neuTage": {},
    "fehler": [],
    "zuAlt": [
+    {
+     "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/11/PD26_413_21.html",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/11/PD26_412_132.html",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/11/PD26_411_62321.html",
+     "datum": "2026-11-26"
+    },
+    {
+     "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/11/PD26_N084_51_42.html",
+     "datum": "2026-11-26"
+    },
     {
      "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/11/PD26_410_441.html",
      "datum": "2026-11-25"
@@ -1074,22 +1101,6 @@
     {
      "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/11/PD26_409_811.html",
      "datum": "2026-11-25"
-    },
-    {
-     "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/Zahl-der-Woche/2026/PD26_48_p002.html",
-     "datum": "2026-11-24"
-    },
-    {
-     "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/11/PD26_408_52911.html",
-     "datum": "2026-11-24"
-    },
-    {
-     "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/11/PD26_N083_61.html",
-     "datum": "2026-11-24"
-    },
-    {
-     "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/11/PD26_N082_73.html",
-     "datum": "2026-11-23"
     }
    ]
   },
@@ -1097,8 +1108,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 20 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1173,8 +1184,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1241,8 +1252,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 40 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1317,8 +1328,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1344,8 +1355,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 5 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1371,8 +1382,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 30 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1390,30 +1401,32 @@
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
    "juengstes": "",
    "letzteNeu": {
-    "am": "2026-11-27T20:19:52.433Z",
-    "titel": "Mit Kindern über Wünsche und Geschenke sprechen"
+    "am": "2026-12-01T04:01:49.049Z",
+    "titel": "Gefährdung einer bewährten Dachverbandsstruktur"
    },
    "neuTage": {
     "2026-11-23": 5,
     "2026-11-24": 7,
     "2026-11-25": 6,
     "2026-11-26": 6,
-    "2026-11-27": 6
+    "2026-11-27": 6,
+    "2026-11-30": 5,
+    "2026-12-01": 1
    },
    "fehler": [],
    "zuAlt": []
   },
   "dji": {
-   "zustand": "auffaellig",
-   "hinweis": "Abruffehler (1. Lauf in Folge): www.dji.de: HTTP 415",
-   "seit": "2026-11-29T19:34:03.442Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T11:00:34.932Z",
-   "fehlerInFolge": 1,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 30 Treffer",
+   "seit": "2026-11-30T12:22:26.654Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
+   "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
-   "gefunden": 0,
-   "brauchbar": 0,
+   "gefunden": 30,
+   "brauchbar": 30,
    "neu": 0,
    "verworfen": 0,
    "verworfenNach": {
@@ -1422,7 +1435,7 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [30, 30, 30, null, 30, 30, null, 30, null, null, null, null, 30, null],
+   "trefferVerlauf": [null, 30, null, null, null, null, 30, null, null, 30, 30, 30, 30, 30],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
    "juengstes": "2026-11-25",
    "letzteNeu": {
@@ -1433,9 +1446,7 @@
     "2026-11-23": 1,
     "2026-11-26": 1
    },
-   "fehler": [
-    "www.dji.de: HTTP 415"
-   ],
+   "fehler": [],
    "zuAlt": [
     {
      "url": "https://www.dji.de/veroeffentlichungen/aktuelles/news/article/kinderschutz-im-kontext-von-armut-und-sozialer-ungleichheit.html",
@@ -1455,8 +1466,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 118 Treffer",
    "seit": "2026-11-25T11:45:04.405Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1470,18 +1481,19 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [125, null, 122, 122, 122, 121, 118, 118, 118, 118, 118, 118, 118, 118],
+   "trefferVerlauf": [118, 118, 118, 118, 118, 118, 118, 118, 118, 118, 118, null, 118, 118],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-11-27",
+   "juengstes": "2026-12-01",
    "letzteNeu": {
-    "am": "2026-11-27T11:26:42.016Z",
-    "titel": "Smarte Lieferzonen"
+    "am": "2026-11-30T12:22:26.654Z",
+    "titel": "Evaluation der Koordinierungsplanung für Berliner Planungsprozesse"
    },
    "neuTage": {
     "2026-11-24": 2,
     "2026-11-25": 1,
     "2026-11-26": 1,
-    "2026-11-27": 1
+    "2026-11-27": 1,
+    "2026-11-30": 1
    },
    "fehler": [],
    "zuAlt": [
@@ -1507,8 +1519,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 28 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1544,8 +1556,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1576,8 +1588,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 25 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1652,8 +1664,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 4 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1682,15 +1694,15 @@
   },
   "igfh": {
    "zustand": "ok",
-   "hinweis": "unauffällig – 4 Treffer",
+   "hinweis": "unauffällig – 5 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
-   "gefunden": 4,
-   "brauchbar": 4,
+   "gefunden": 5,
+   "brauchbar": 5,
    "neu": 0,
    "verworfen": 0,
    "verworfenNach": {
@@ -1699,11 +1711,16 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
+   "trefferVerlauf": [4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
    "juengstes": "2026-11-18",
-   "letzteNeu": null,
-   "neuTage": {},
+   "letzteNeu": {
+    "am": "2026-11-30T12:22:26.654Z",
+    "titel": "Forderung zum Einbezug von Pflegeeltern als Anspruchsberechtigte in der aktuellen Elterngeldreform"
+   },
+   "neuTage": {
+    "2026-11-30": 1
+   },
    "fehler": [],
    "zuAlt": [
     {
@@ -1724,8 +1741,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 80 Treffer",
    "seit": "2026-11-23T18:36:35.063Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1805,8 +1822,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 47 Treffer",
    "seit": "2026-11-27T01:10:08.188Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1820,9 +1837,9 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [50, 50, 50, 50, 50, 8, 47, 47, 47, 47, 47, 47, 47, 47],
+   "trefferVerlauf": [47, 47, 47, 47, 47, 47, 47, 47, 47, 47, 47, 47, 47, 47],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-11-30",
+   "juengstes": "2026-12-02",
    "letzteNeu": {
     "am": "2026-11-27T01:10:08.188Z",
     "titel": "Besuchen Sie uns bei der Bundesfachtagung des Berufs- und Fachverband Heilpädagogik (BHP) in Stuttgart"
@@ -1878,10 +1895,6 @@
     {
      "url": "https://www.deutscher-verein.de/presse/detail/jetzt-aktiv-mitgestalten-35-europaeische-konferenz-des-sozialwesens-vom-08-11-juni-2027-in-spanien/",
      "datum": "2026-10-30"
-    },
-    {
-     "url": "https://www.deutscher-verein.de/presse/detail/die-november-ausgabe-unseres-nachrichtendienstes-ndv-der-fachzeitschrift-fuer-die-soziale-arbeit-ist-da/",
-     "datum": "2026-10-29"
     }
    ]
   },
@@ -1889,8 +1902,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 30 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1973,8 +1986,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 40 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -2005,8 +2018,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 9 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -2022,7 +2035,7 @@
    "beispiele": [],
    "trefferVerlauf": [9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-11-25",
+   "juengstes": "2026-11-27",
    "letzteNeu": {
     "am": "2026-11-25T20:40:59.610Z",
     "titel": "Knappe Mittel, klare Prioritäten: Wie Frankfurt Wirkung in die Planung bringt"
@@ -2042,8 +2055,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 8 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -2076,15 +2089,15 @@
   },
   "bildungsserver": {
    "zustand": "ok",
-   "hinweis": "unauffällig – 13 Treffer",
+   "hinweis": "letzter Abruf nicht erreichbar (www.bildungsserver.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt",
    "seit": "2026-11-27T20:19:52.433Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
-   "fehlerInFolge": 0,
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T04:01:49.049Z",
+   "fehlerInFolge": 2,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
-   "gefunden": 13,
-   "brauchbar": 13,
+   "gefunden": 0,
+   "brauchbar": 0,
    "neu": 0,
    "verworfen": 0,
    "verworfenNach": {
@@ -2093,29 +2106,24 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [null, null, 14, null, null, 15, null, 13, 13, 13, 13, 13, 13, 13],
+   "trefferVerlauf": [null, 13, 13, 13, 13, 13, 13, 13, null, 13, 13, 13, null, null],
    "seitBeobachtung": "2026-11-22T15:27:47.331Z",
-   "juengstes": "2026-11-27",
+   "juengstes": "2026-11-30",
    "letzteNeu": {
-    "am": "2026-11-29T11:00:34.932Z",
-    "titel": "Forschungsinstitute und Bildungsinitiativen zu Klima und Nachhaltigkeit"
+    "am": "2026-11-30T12:22:26.654Z",
+    "titel": "Klimawaage 2.0 für den wirksamen Klimaschutz im Alltag: Bildungswerkzeug für Schüler*innen ab Klasse 8 - von …"
    },
    "neuTage": {
     "2026-11-23": 7,
     "2026-11-26": 5,
     "2026-11-27": 4,
-    "2026-11-29": 1
+    "2026-11-29": 1,
+    "2026-11-30": 1
    },
-   "fehler": [],
+   "fehler": [
+    "www.bildungsserver.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
+   ],
    "zuAlt": [
-    {
-     "url": "https://www.bildungsserver.de/veranstaltung.html?veranstaltungenen_id=41417",
-     "datum": "2026-07-10"
-    },
-    {
-     "url": "https://www.bildungsserver.de/veranstaltung.html?veranstaltungenen_id=41488",
-     "datum": "2026-07-15"
-    },
     {
      "url": "https://www.bildungsserver.de/veranstaltung.html?veranstaltungenen_id=41490",
      "datum": "2026-07-15"
@@ -2125,17 +2133,26 @@
      "datum": "2026-11-19"
     },
     {
+     "url": "https://www.bildungsserver.de/veranstaltung.html?veranstaltungenen_id=42162",
+     "datum": "2026-11-02"
+    },
+    {
      "url": "https://www.bildungsserver.de/veranstaltung.html?veranstaltungenen_id=42147",
      "datum": "2026-10-29"
+    },
+    {
+     "url": "https://www.bildungsserver.de/veranstaltung.html?veranstaltungenen_id=41897",
+     "datum": "2026-11-13"
     }
-   ]
+   ],
+   "pause": "letzter Abruf nicht erreichbar (www.bildungsserver.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
   },
   "sozial-de": {
    "zustand": "ok",
    "hinweis": "unauffällig – 20 Treffer",
    "seit": "2026-11-21T03:33:52.449Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -2149,7 +2166,7 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [20, 20, 20, 21, 21, 21, 21, 20, 20, 20, null, 20, 20, 20],
+   "trefferVerlauf": [21, 20, 20, 20, null, 20, 20, 20, 20, 20, 20, 20, 20, 20],
    "seitBeobachtung": "2026-11-21T03:33:52.449Z",
    "juengstes": "2026-11-28",
    "letzteNeu": {
@@ -2187,8 +2204,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 1 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -2219,8 +2236,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 30 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -2301,8 +2318,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 11 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -2316,15 +2333,16 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [14, 14, 14, 14, 14, 13, 13, 13, 11, 11, 11, 11, 11, 11],
+   "trefferVerlauf": [13, 13, 11, 11, 11, 11, 11, 11, 11, 12, 12, 11, 11, 11],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-11-26",
+   "juengstes": "2026-11-27",
    "letzteNeu": {
-    "am": "2026-11-26T15:49:36.178Z",
-    "titel": "DStGB-Dokumentation Kommunale Infrastruktur stärken: Neue DStGB-Dokumentation zeigt Wege zu effizienten Vergaben"
+    "am": "2026-11-30T12:22:26.654Z",
+    "titel": "Statement Bundeshaushalt blendet kommunale Finanznot aus"
    },
    "neuTage": {
-    "2026-11-26": 1
+    "2026-11-26": 1,
+    "2026-11-30": 1
    },
    "fehler": [],
    "zuAlt": [
@@ -2347,10 +2365,6 @@
     {
      "url": "https://www.dstgb.de/publikationen/pressemitteilungen/kommunen-fordern-stopp-des-pachtpreisdeckels-fuer-windenergieflaechen/",
      "datum": "2026-11-09"
-    },
-    {
-     "url": "https://www.dstgb.de/publikationen/pressemitteilungen/stellung-des-sportes-in-deutschland-staerken/",
-     "datum": "2026-11-05"
     }
    ]
   },
@@ -2358,8 +2372,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 37 Treffer",
    "seit": "2026-11-21T21:21:38.649Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -2434,8 +2448,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -2502,8 +2516,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 5 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -2519,13 +2533,14 @@
    "beispiele": [],
    "trefferVerlauf": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-11-25",
+   "juengstes": "2026-11-30",
    "letzteNeu": {
-    "am": "2026-11-25T20:40:59.610Z",
-    "titel": "Clarissa Corrêa da Silva neue Botschafterin des Deutschen Kinderhilfswerkes"
+    "am": "2026-11-30T12:22:26.654Z",
+    "titel": "Unterhaching erhält das Siegel „Kinderfreundliche Kommune“"
    },
    "neuTage": {
-    "2026-11-25": 1
+    "2026-11-25": 1,
+    "2026-11-30": 2
    },
    "fehler": [],
    "zuAlt": [
@@ -2539,8 +2554,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -2607,8 +2622,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -2671,8 +2686,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 40 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -2747,8 +2762,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 30 Treffer",
    "seit": "2026-11-25T11:45:04.405Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -2762,9 +2777,9 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [null, null, 30, 30, 30, 30, 30, null, 30, 30, 30, 30, 30, 30],
+   "trefferVerlauf": [30, null, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30],
    "seitBeobachtung": "2026-11-20T18:38:46.227Z",
-   "juengstes": "2026-11-27",
+   "juengstes": "2026-11-30",
    "letzteNeu": {
     "am": "2026-11-24T12:46:20.908Z",
     "titel": "Erste Einschätzung von FHK zur Kindschaftsrechtsreform: Gesetzentwurf der Bundesregierung stärkt Gewaltschutz, lässt …"
@@ -2775,6 +2790,22 @@
    },
    "fehler": [],
    "zuAlt": [
+    {
+     "url": "https://www.der-paritaetische.de/alle-meldungen/bundesrat-billigt-reform-der-notfallversorgung/",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.der-paritaetische.de/alle-meldungen/nullrunde-bis-mitte-2028-koalition-friert-im-nebenzimmer-des-haushalts-die-regelsaetze-ein/",
+     "datum": "2026-11-26"
+    },
+    {
+     "url": "https://www.der-paritaetische.de/alle-meldungen/massnahmenvorschlaege-der-prostituiertenschutz-kommission/",
+     "datum": "2026-11-26"
+    },
+    {
+     "url": "https://www.der-paritaetische.de/alle-meldungen/armutsbericht-migration-armut-hat-gruende-die-sich-beseitigen-lassen/",
+     "datum": "2026-11-26"
+    },
     {
      "url": "https://www.der-paritaetische.de/alle-meldungen/die-stiftung-zukunft-altenpflege-initiiert-kampagne-hinsehen-hinhoeren-aktiv/",
      "datum": "2026-11-25"
@@ -2806,22 +2837,6 @@
     {
      "url": "https://www.der-paritaetische.de/alle-meldungen/stellungnahme-zum-referentenentwurf-fuer-das-gesetz-zur-aenderung-des-bundeselterngeld-und-elternzeitgesetzes-zur-weiterentwicklung-und-vereinfachung-des-elterngeldes-sowie-des-mutterschutzgesetzes/",
      "datum": "2026-11-23"
-    },
-    {
-     "url": "https://www.der-paritaetische.de/alle-meldungen/stellungnahmen-zum-entwurf-eines-pflegeneuordnungsgesetz/",
-     "datum": "2026-11-23"
-    },
-    {
-     "url": "https://www.der-paritaetische.de/alle-meldungen/die-presseschau-vom-23-november-2026/",
-     "datum": "2026-11-23"
-    },
-    {
-     "url": "https://www.der-paritaetische.de/alle-meldungen/onlineveranstaltung-aktion-energiebotschafterinnen-mehr-energieeffizienz-in-sozialen-einrichtungen/",
-     "datum": "2026-11-23"
-    },
-    {
-     "url": "https://www.der-paritaetische.de/alle-meldungen/paritaetische-stellungnahme-zum-gesetzentwurf-zum-einsatz-kuenstlicher-intelligenz-in-der-migrationsverwaltung-kimvg/",
-     "datum": "2026-11-23"
     }
    ]
   },
@@ -2829,8 +2844,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 18 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -2903,12 +2918,12 @@
      "datum": "2026-10-07"
     },
     {
-     "url": "https://www.bertelsmann-stiftung.de/de/themen/aktuelle-meldungen/2026/reform-der-altersteilzeit-wuerde-erwerbspotenziale-heben-und-fiskalische-spielraeume-schaffen",
-     "datum": "2026-11-23"
+     "url": "https://www.bertelsmann-stiftung.de/de/themen/aktuelle-meldungen/2026/langzeitarbeitslose-bessere-unterstuetzung-durch-die-jobcenter-aber-auch-mehr-eigeninitiative-gefragt",
+     "datum": "2026-11-27"
     },
     {
-     "url": "https://www.bertelsmann-stiftung.de/de/themen/aktuelle-meldungen/2026/matthias-meis-wird-ab-juli-2027-mitglied-des-vorstands-der-bertelsmann-stiftung",
-     "datum": "2026-11-17"
+     "url": "https://www.bertelsmann-stiftung.de/de/themen/aktuelle-meldungen/2026/reform-der-altersteilzeit-wuerde-erwerbspotenziale-heben-und-fiskalische-spielraeume-schaffen",
+     "datum": "2026-11-23"
     }
    ]
   },
@@ -2916,8 +2931,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 18 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -2992,8 +3007,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 9 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-11-29T19:34:03.442Z",
-   "letzterErfolg": "2026-11-29T19:34:03.442Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -3059,6 +3074,1750 @@
     {
      "url": "https://www.bagsozialestadtentwicklung.de/aspekte-des-gemeinwohls-der-wohnungswirtschaft-dv-jahrestagung-am-11092024",
      "datum": "2024-08-29"
+    }
+   ]
+  },
+  "polizei-mainz": {
+   "zustand": "ok",
+   "hinweis": "unauffällig – 15 Treffer",
+   "seit": "2026-11-30T12:36:38.502Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
+   "fehlerInFolge": 0,
+   "nullTrefferInFolge": 0,
+   "linkStoerungInFolge": 0,
+   "gefunden": 15,
+   "brauchbar": 15,
+   "neu": 0,
+   "verworfen": 0,
+   "verworfenNach": {
+    "titel": 0,
+    "link": 0,
+    "linkpruefung": 0
+   },
+   "beispiele": [],
+   "trefferVerlauf": [15, 15, 15, 15, 15],
+   "seitBeobachtung": "2026-11-30T12:36:38.502Z",
+   "juengstes": "2026-11-30",
+   "letzteNeu": null,
+   "neuTage": {},
+   "fehler": [],
+   "zuAlt": [
+    {
+     "url": "https://www.presseportal.de/blaulicht/pm/117708/6399334",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.presseportal.de/blaulicht/pm/117708/6399159",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.presseportal.de/blaulicht/pm/117708/6399158",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.presseportal.de/blaulicht/pm/117708/6399157",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.presseportal.de/blaulicht/pm/117708/6398408",
+     "datum": "2026-11-26"
+    },
+    {
+     "url": "https://www.presseportal.de/blaulicht/pm/117708/6398407",
+     "datum": "2026-11-26"
+    },
+    {
+     "url": "https://www.presseportal.de/blaulicht/pm/117708/6398192",
+     "datum": "2026-11-26"
+    },
+    {
+     "url": "https://www.presseportal.de/blaulicht/pm/117708/6397824",
+     "datum": "2026-11-25"
+    },
+    {
+     "url": "https://www.presseportal.de/blaulicht/pm/117708/6397716",
+     "datum": "2026-11-25"
+    }
+   ]
+  },
+  "mwwg": {
+   "zustand": "ok",
+   "hinweis": "unauffällig – 10 Treffer",
+   "seit": "2026-11-30T12:36:38.502Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
+   "fehlerInFolge": 0,
+   "nullTrefferInFolge": 0,
+   "linkStoerungInFolge": 0,
+   "gefunden": 10,
+   "brauchbar": 10,
+   "neu": 0,
+   "verworfen": 0,
+   "verworfenNach": {
+    "titel": 0,
+    "link": 0,
+    "linkpruefung": 0
+   },
+   "beispiele": [],
+   "trefferVerlauf": [10, 10, 10, 10, 10],
+   "seitBeobachtung": "2026-11-30T12:36:38.502Z",
+   "juengstes": "2026-11-30",
+   "letzteNeu": null,
+   "neuTage": {},
+   "fehler": [],
+   "zuAlt": [
+    {
+     "url": "https://mwwg.rlp.de/service/pressemitteilungen/detail/gesundheitsminister-clemens-hoch-kritisiert-kuerzungen-der-kassenaerztlichen-vereinigung-im-bereich-der-niederlassungsfoerderung-scharf",
+     "datum": "2026-11-25"
+    },
+    {
+     "url": "https://mwwg.rlp.de/service/pressemitteilungen/detail/gesundheitsminister-hoch-land-investiert-in-moderne-und-leistungsfaehige-krankenhausstruktur-am-diakonissen-stiftungs-krankenhaus-in-speyer",
+     "datum": "2026-11-23"
+    },
+    {
+     "url": "https://mwwg.rlp.de/service/pressemitteilungen/detail/wissenschaftsminister-clemens-hoch-rheinland-pfalz-unterstuetzt-hochschulen-mit-zusaetzlichen-investitionsmitteln-fuer-informationssicherheit-hochschule-mainz-erhaelt-weitere-79663-euro",
+     "datum": "2026-11-20"
+    },
+    {
+     "url": "https://mwwg.rlp.de/service/pressemitteilungen/detail/wissenschaftsminister-clemens-hoch-rheinland-pfalz-unterstuetzt-hochschulen-mit-zusaetzlichen-investitionsmitteln-fuer-informationssicherheit-technische-hochschule-bingen-erhaelt-weitere-62212-euro",
+     "datum": "2026-11-20"
+    },
+    {
+     "url": "https://mwwg.rlp.de/service/pressemitteilungen/detail/wissenschaftsminister-clemens-hoch-rheinland-pfalz-unterstuetzt-hochschulen-mit-zusaetzlichen-investitionsmitteln-fuer-informationssicherheit-johannes-gutenberg-universitaet-mainz-erhaelt-weitere-252082-euro",
+     "datum": "2026-11-20"
+    },
+    {
+     "url": "https://mwwg.rlp.de/service/pressemitteilungen/detail/wissenschaftsminister-clemens-hoch-rheinland-pfalz-unterstuetzt-hochschulen-mit-zusaetzlichen-investitionsmitteln-fuer-informationssicherheit-hochschule-koblenz-erhaelt-weitere-89774-euro",
+     "datum": "2026-11-20"
+    },
+    {
+     "url": "https://mwwg.rlp.de/service/pressemitteilungen/detail/wissenschaftsminister-clemens-hoch-rheinland-pfalz-unterstuetzt-hochschulen-mit-zusaetzlichen-investitionsmitteln-fuer-informationssicherheit-hochschule-trier-erhaelt-weitere-83000-euro",
+     "datum": "2026-11-20"
+    },
+    {
+     "url": "https://mwwg.rlp.de/service/pressemitteilungen/detail/wissenschaftsminister-clemens-hoch-rheinland-pfalz-unterstuetzt-hochschulen-mit-zusaetzlichen-investitionsmitteln-fuer-informationssicherheit-rptu-erhaelt-weitere-166076-euro",
+     "datum": "2026-11-20"
+    }
+   ]
+  },
+  "mjv": {
+   "zustand": "ok",
+   "hinweis": "unauffällig – 10 Treffer",
+   "seit": "2026-11-30T12:36:38.502Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
+   "fehlerInFolge": 0,
+   "nullTrefferInFolge": 0,
+   "linkStoerungInFolge": 0,
+   "gefunden": 10,
+   "brauchbar": 10,
+   "neu": 0,
+   "verworfen": 0,
+   "verworfenNach": {
+    "titel": 0,
+    "link": 0,
+    "linkpruefung": 0
+   },
+   "beispiele": [],
+   "trefferVerlauf": [10, 10, 10, 10, 10],
+   "seitBeobachtung": "2026-11-30T12:36:38.502Z",
+   "juengstes": "2026-11-30",
+   "letzteNeu": null,
+   "neuTage": {},
+   "fehler": [],
+   "zuAlt": [
+    {
+     "url": "https://mjv.rlp.de/service/presse/detail/staatsminister-dr-martin-eroeffnet-traditionellen-weihnachtsmarkt-der-justizvollzugsanstalten",
+     "datum": "2026-11-24"
+    },
+    {
+     "url": "https://mjv.rlp.de/service/presse/detail/black-friday-staatsminister-dr-martin-warnt-vor-unserioesen-angeboten",
+     "datum": "2026-11-24"
+    },
+    {
+     "url": "https://mjv.rlp.de/service/presse/detail/bester-absolvent-der-zweiten-juristischen-staatspruefung-mit-dem-herbert-mertin-preis-ausgezeichnet",
+     "datum": "2026-11-23"
+    },
+    {
+     "url": "https://mjv.rlp.de/service/presse/detail/herbst-jumiko-in-hamburg-rheinland-pfalz-setzt-sich-fuer-einfachere-grundbuchberichtigungen-und-eine-praxisnahe-gesellschaftsform-ein",
+     "datum": "2026-11-19"
+    },
+    {
+     "url": "https://mjv.rlp.de/service/presse/detail/ministerrat-beschliesst-regierungsvorlage-zum-doppelhaushalt-fuer-2027-2028-staatsminister-dr-martin-wir-investieren-in-einen-starken-und-handlungsfaehigen-rechtsstaat",
+     "datum": "2026-11-18"
+    },
+    {
+     "url": "https://mjv.rlp.de/service/presse/detail/neue-direktorin-des-amtsgerichts-pruem-justiz-und-verbraucherschutzminister-dr-helmut-martin-fuehrt-olga-zimmer-in-neues-amt-ein",
+     "datum": "2026-11-16"
+    },
+    {
+     "url": "https://mjv.rlp.de/service/presse/detail/staatssekretaerin-bei-der-eroeffnung-des-juma-klimagartens-in-speyer",
+     "datum": "2026-11-16"
+    },
+    {
+     "url": "https://mjv.rlp.de/service/presse/detail/staatsminister-dr-martin-besucht-die-justizvollzugsanstalt-koblenz",
+     "datum": "2026-11-12"
+    },
+    {
+     "url": "https://mjv.rlp.de/service/presse/detail/staatsminister-dr-helmut-martin-ueberreicht-ehrennadel-des-landes-rheinland-pfalz",
+     "datum": "2026-11-04"
+    }
+   ]
+  },
+  "rechnungshof-rlp": {
+   "zustand": "ok",
+   "hinweis": "unauffällig – 5 Treffer",
+   "seit": "2026-11-30T12:36:38.502Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
+   "fehlerInFolge": 0,
+   "nullTrefferInFolge": 0,
+   "linkStoerungInFolge": 0,
+   "gefunden": 5,
+   "brauchbar": 5,
+   "neu": 0,
+   "verworfen": 0,
+   "verworfenNach": {
+    "titel": 0,
+    "link": 0,
+    "linkpruefung": 0
+   },
+   "beispiele": [],
+   "trefferVerlauf": [5, 5, 5, 5],
+   "seitBeobachtung": "2026-11-30T12:36:38.502Z",
+   "juengstes": "2026-11-11",
+   "letzteNeu": null,
+   "neuTage": {},
+   "fehler": [],
+   "zuAlt": [
+    {
+     "url": "https://rechnungshof.rlp.de/newsletter/aktuelles/detail/rechnungshof-prueft-arte",
+     "datum": "2026-11-11"
+    },
+    {
+     "url": "https://rechnungshof.rlp.de/newsletter/aktuelles/detail/neupositionierung-des-rechnungshofs-zu-tu-gu-vergaben",
+     "datum": "2026-06-08"
+    },
+    {
+     "url": "https://rechnungshof.rlp.de/newsletter/aktuelles/detail/wirtschaftlichkeitsuntersuchungen-beibehalten-und-angemessen-ausgestalten",
+     "datum": "2026-05-05"
+    },
+    {
+     "url": "https://rechnungshof.rlp.de/newsletter/aktuelles/detail/jahresbericht-2026-nachhaltig-investieren-auf-strukturelle-verschuldung-verzichten",
+     "datum": "2026-02-03"
+    },
+    {
+     "url": "https://rechnungshof.rlp.de/newsletter/aktuelles/detail/rheinland-pfaelzische-kommunen-kaempfen-mit-hohen-finanzierungsdefiziten",
+     "datum": "2025-11-26"
+    }
+   ]
+  },
+  "lss-rlp": {
+   "zustand": "ok",
+   "hinweis": "unauffällig – 10 Treffer",
+   "seit": "2026-11-30T12:36:38.502Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
+   "fehlerInFolge": 0,
+   "nullTrefferInFolge": 0,
+   "linkStoerungInFolge": 0,
+   "gefunden": 10,
+   "brauchbar": 10,
+   "neu": 0,
+   "verworfen": 0,
+   "verworfenNach": {
+    "titel": 0,
+    "link": 0,
+    "linkpruefung": 0
+   },
+   "beispiele": [],
+   "trefferVerlauf": [10, 10, 10, 10, 10],
+   "seitBeobachtung": "2026-11-30T12:36:38.502Z",
+   "juengstes": "2026-11-10",
+   "letzteNeu": null,
+   "neuTage": {},
+   "fehler": [],
+   "zuAlt": [
+    {
+     "url": "https://www.liga-rlp.de/2026/11/10/aktionstag-suchtberatung-2026/",
+     "datum": "2026-11-10"
+    },
+    {
+     "url": "https://www.liga-rlp.de/2026/10/28/geld-im-griff-finanzwissen-das-junge-menschen-staerkt/",
+     "datum": "2026-10-28"
+    },
+    {
+     "url": "https://www.liga-rlp.de/2026/10/20/landesarbeitskreis-suchtselbsthilfe-vernderung-motivation-und-gesprchsfhrung/",
+     "datum": "2026-10-20"
+    },
+    {
+     "url": "https://www.liga-rlp.de/2026/09/11/start-von-frida-in-rlp-sechs-beratungsstellen-machen-sich-auf-den-weg/",
+     "datum": "2026-09-11"
+    },
+    {
+     "url": "https://www.liga-rlp.de/2026/08/13/begleitetes-trinken-fr-unter-16-jhrige-kurz-vor-dem-aus/",
+     "datum": "2026-08-13"
+    },
+    {
+     "url": "https://www.liga-rlp.de/2026/08/10/liga-fachtag-zwischen-den-systemen/",
+     "datum": "2026-08-10"
+    },
+    {
+     "url": "https://www.liga-rlp.de/2026/08/04/landesstatistik-der-suchtberatungsstellen-verffentlicht/",
+     "datum": "2026-08-04"
+    },
+    {
+     "url": "https://www.liga-rlp.de/2026/07/21/internationaler-gedenktag-fr-verstorbene-drogengebrauchende/",
+     "datum": "2026-07-21"
+    },
+    {
+     "url": "https://www.liga-rlp.de/2026/06/26/unsere-veranstaltungen-im-2-halbjahr-2026/",
+     "datum": "2026-06-26"
+    },
+    {
+     "url": "https://www.liga-rlp.de/2026/06/15/tarifautonomie-schtzen-und-soziale-infrastruktur-sichern-copy/",
+     "datum": "2026-06-15"
+    }
+   ]
+  },
+  "landkreistag-rlp": {
+   "zustand": "ok",
+   "hinweis": "unauffällig – 8 Treffer",
+   "seit": "2026-11-30T12:36:38.502Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
+   "fehlerInFolge": 0,
+   "nullTrefferInFolge": 0,
+   "linkStoerungInFolge": 0,
+   "gefunden": 8,
+   "brauchbar": 8,
+   "neu": 0,
+   "verworfen": 0,
+   "verworfenNach": {
+    "titel": 0,
+    "link": 0,
+    "linkpruefung": 0
+   },
+   "beispiele": [],
+   "trefferVerlauf": [8, 8, 8, 8],
+   "seitBeobachtung": "2026-11-30T12:36:38.502Z",
+   "juengstes": "2026-11-19",
+   "letzteNeu": null,
+   "neuTage": {},
+   "fehler": [],
+   "zuAlt": [
+    {
+     "url": "https://landkreistag.rlp.de/homepage/aktuelles/2026/november/19-11-2026-81-hauptversammlung-des-landkreistages-rheinland-pfalz-in-leiwen/",
+     "datum": "2026-11-19"
+    },
+    {
+     "url": "https://landkreistag.rlp.de/homepage/aktuelles/2026/november/17-11-2026-stellungnahme-der-kommunalen-spitzenverbaende-zu-dem-entwurf-des-doppel-haushaltes-2027-2028-des-landes-rheinland-pfalz/",
+     "datum": "2026-11-17"
+    },
+    {
+     "url": "https://landkreistag.rlp.de/homepage/aktuelles/2026/oktober/12-10-2026-kita-bau-neu-denken-land-und-kommunen-legen-gemeinsames-kompendium-fuer-den-kita-bau-in-rheinland-pfalz-vor/",
+     "datum": "2026-10-12"
+    },
+    {
+     "url": "https://landkreistag.rlp.de/homepage/aktuelles/2026/september/25-09-2026-nach-verkuendung-zur-klage-vor-dem-verwaltungsgericht-neustadt-staedtetag-und-landkreistag-nehmen-es-sportlich/",
+     "datum": "2026-09-28"
+    },
+    {
+     "url": "https://landkreistag.rlp.de/homepage/aktuelles/2026/september/21-09-2026-klage-aufs-exempel-kommunaler-finanzausgleich-vor-dem-verwaltungsgericht-neustadt/",
+     "datum": "2026-09-21"
+    },
+    {
+     "url": "https://landkreistag.rlp.de/homepage/aktuelles/2026/september/02-09-2026-neue-plattform-fuer-interkommunale-zusammenarbeit/",
+     "datum": "2026-09-02"
+    },
+    {
+     "url": "https://landkreistag.rlp.de/homepage/aktuelles/2026/juli/17-07-2026-landkreistag-setzt-auf-kooperation-zur-sicherung-der-gesundheitsversorgung-in-laendlichen-regionen/",
+     "datum": "2026-07-17"
+    },
+    {
+     "url": "https://landkreistag.rlp.de/homepage/aktuelles/2026/juli/16-07-2026-gesundheitsversorgung-nach-der-reform-ist-vor-der-reform/",
+     "datum": "2026-07-16"
+    }
+   ]
+  },
+  "gstb-rlp": {
+   "zustand": "ok",
+   "hinweis": "unauffällig – 8 Treffer",
+   "seit": "2026-11-30T12:36:38.502Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
+   "fehlerInFolge": 0,
+   "nullTrefferInFolge": 0,
+   "linkStoerungInFolge": 0,
+   "gefunden": 8,
+   "brauchbar": 8,
+   "neu": 0,
+   "verworfen": 0,
+   "verworfenNach": {
+    "titel": 0,
+    "link": 0,
+    "linkpruefung": 0
+   },
+   "beispiele": [],
+   "trefferVerlauf": [8, 8, 8, 8],
+   "seitBeobachtung": "2026-11-30T12:36:38.502Z",
+   "juengstes": "2026-11-27",
+   "letzteNeu": null,
+   "neuTage": {},
+   "fehler": [],
+   "zuAlt": [
+    {
+     "url": "https://www.gstbrp.de/publikationen/aktuelles/2026/ein-leben-fuer-die-kommunalpolitik/",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.gstbrp.de/publikationen/pressemeldungen/2026/stellungnahme-der-kommunalen-spitzenverbaende-zu-dem-entwurf-des-doppelhaushaltes-2027-2028-des-landes-rheinland-pfalz/",
+     "datum": "2026-11-17"
+    },
+    {
+     "url": "https://www.gstbrp.de/publikationen/pressemeldungen/2026/gstb-startet-mit-neu-formierter-fuehrungsspitze-in-die-zukunft/",
+     "datum": "2026-11-16"
+    },
+    {
+     "url": "https://www.gstbrp.de/publikationen/pressemeldungen/2026/jetzt-ist-die-zeit-fuer-einen-kommunalen-aufbruch/",
+     "datum": "2026-11-16"
+    },
+    {
+     "url": "https://www.gstbrp.de/publikationen/pressemeldungen/2026/spar-euro-fuer-vorbildliche-kommunale-projekte-longkamp-kommen-moselkern-niederhausen-nahe-und-preist-werden-ausgezeichnet/",
+     "datum": "2026-11-13"
+    },
+    {
+     "url": "https://www.gstbrp.de/publikationen/pressemeldungen/2026/kommunen-fordern-stopp-des-pachtpreisdeckels-fuer-windenergieflaechen/",
+     "datum": "2026-11-05"
+    },
+    {
+     "url": "https://www.gstbrp.de/publikationen/pressemeldungen/2026/die-eu-partnerschaftlich-mit-den-kommunen-zum-erfolg-fuehren/",
+     "datum": "2026-11-03"
+    },
+    {
+     "url": "https://www.gstbrp.de/publikationen/aktuelles/2026/blitzreport-november-2026/",
+     "datum": "2026-11-02"
+    }
+   ]
+  },
+  "volksfreund": {
+   "zustand": "ok",
+   "hinweis": "unauffällig – 60 Treffer",
+   "seit": "2026-11-30T12:36:38.502Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
+   "fehlerInFolge": 0,
+   "nullTrefferInFolge": 0,
+   "linkStoerungInFolge": 0,
+   "gefunden": 60,
+   "brauchbar": 60,
+   "neu": 0,
+   "verworfen": 0,
+   "verworfenNach": {
+    "titel": 0,
+    "link": 0,
+    "linkpruefung": 0
+   },
+   "beispiele": [],
+   "trefferVerlauf": [60, 60, null, 60, 60],
+   "seitBeobachtung": "2026-11-30T12:36:38.502Z",
+   "juengstes": "2026-12-01",
+   "letzteNeu": null,
+   "neuTage": {},
+   "fehler": [],
+   "zuAlt": [
+    {
+     "url": "https://www.volksfreund.de/blaulicht/konz-kroev-bitburg-messerich-alf-festnahme-nach-einbruechen_aid-159099127",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.volksfreund.de/blaulicht/wittlich-18-jaehriger-tritt-frau-vom-fahrrad_aid-159034607",
+     "datum": "2026-11-26"
+    },
+    {
+     "url": "https://www.volksfreund.de/blaulicht/thalfang-unfall-wegen-ueberholmanoever-auf-l150-fahrer-fluechtet_aid-159006187",
+     "datum": "2026-11-25"
+    },
+    {
+     "url": "https://www.volksfreund.de/blaulicht/naechtlicher-stromausfall-in-der-vg-hermeskeil-rund-5200-einwohner-betroffen_aid-158985005",
+     "datum": "2026-11-25"
+    },
+    {
+     "url": "https://www.volksfreund.de/blaulicht/zell-bullay-von-der-strasse-gedraengt-fahrer-bei-unfall-verletzt_aid-158923909",
+     "datum": "2026-11-24"
+    },
+    {
+     "url": "https://www.volksfreund.de/blaulicht/traben-trarbach-kroev-b-53-nach-steinschlag-halbseitig-gesperrt_aid-158892859",
+     "datum": "2026-11-24"
+    },
+    {
+     "url": "https://www.volksfreund.de/blaulicht/trierweiler-autofahrer-touchiert-17-jaehrigen-und-faehrt-weiter_aid-158894729",
+     "datum": "2026-11-24"
+    },
+    {
+     "url": "https://www.volksfreund.de/blaulicht/eifel-mosel-polizei-sucht-tatverdaechtige-nach-hauseinbruechen_aid-158870485",
+     "datum": "2026-11-23"
+    },
+    {
+     "url": "https://www.volksfreund.de/blaulicht/trier-unbekannte-brechen-in-zahlreiche-autos-ein_aid-158842501",
+     "datum": "2026-11-23"
+    },
+    {
+     "url": "https://www.volksfreund.de/blaulicht/eifel-betrunkener-autofahrer-gefaehrdet-frau-und-landet-in-jva_aid-158830979",
+     "datum": "2026-11-23"
+    },
+    {
+     "url": "https://www.volksfreund.de/blaulicht/mosel-mehring-a1-nach-unfall-zeitweise-voll-gesperrt_aid-158797059",
+     "datum": "2026-11-22"
+    },
+    {
+     "url": "https://www.volksfreund.de/blaulicht/waldrach-jugendlicher-14-nach-unfall-verstorben_aid-158739395",
+     "datum": "2026-11-22"
+    }
+   ]
+  },
+  "wochenblatt-reporter": {
+   "zustand": "ok",
+   "hinweis": "unauffällig – 200 Treffer",
+   "seit": "2026-11-30T12:36:38.502Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
+   "fehlerInFolge": 0,
+   "nullTrefferInFolge": 0,
+   "linkStoerungInFolge": 0,
+   "gefunden": 200,
+   "brauchbar": 200,
+   "neu": 0,
+   "verworfen": 0,
+   "verworfenNach": {
+    "titel": 0,
+    "link": 0,
+    "linkpruefung": 0
+   },
+   "beispiele": [],
+   "trefferVerlauf": [200, 200, 200, 200, 200],
+   "seitBeobachtung": "2026-11-30T12:36:38.502Z",
+   "juengstes": "2026-12-01",
+   "letzteNeu": {
+    "am": "2026-11-30T12:57:49.385Z",
+    "titel": "Unbeleuchtet unterwegs: Fahrer reagiert in Frankenthal nicht auf Blaulicht und Martinshorn"
+   },
+   "neuTage": {
+    "2026-11-30": 2
+   },
+   "fehler": [],
+   "zuAlt": [
+    {
+     "url": "https://www.wochenblatt-reporter.de/ludwigshafen/c-blaulicht/hass-im-netz-und-drohungen-vor-der-haustuer-polizei-gibt-tipps-fuer-kommunalpolitiker_a955019",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.wochenblatt-reporter.de/ludwigshafen/c-lokales/richtfest-fuer-neue-realschule-plus-in-bobenheim-roxheim_a955013",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.wochenblatt-reporter.de/ludwigshafen/c-blaulicht/einbrecher-schlagen-in-neuhofen-zu-bargeld-und-schmuck-gestohlen_a954992",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.wochenblatt-reporter.de/ludwigshafen/c-blaulicht/mit-305-promille-zum-einkaufen-gefahren-passantin-alarmiert-polizei_a954890",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.wochenblatt-reporter.de/ludwigshafen/c-ausgehen-geniessen/zwei-sonntagsmatineen-im-dezember-im-wilhelm-hack-museum_a954470",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.wochenblatt-reporter.de/ludwigshafen/c-lokales/wilhelm-hack-museum-oeffnet-samstags-sein-atelier-fuer-kinder_a954479",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.wochenblatt-reporter.de/ludwigshafen/c-lokales/basteln-statt-langeweile-neues-angebot-fuer-kinder-in-friesenheim_a954488",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.wochenblatt-reporter.de/ludwigshafen/c-ausgehen-geniessen/lieblingslektuere-und-antipasti-ein-besonderer-leseabend-im-lutherturm_a954491",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.wochenblatt-reporter.de/ludwigshafen/c-lokales/gelb-rot-statt-altbekannt-ludwigshafens-feuerwehr-bekommt-ein-neues-gesicht_a954494",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.wochenblatt-reporter.de/ludwigshafen/c-lokales/friedhoefe-in-ludwigshafen-wo-besucher-im-winter-wasser-finden_a954512",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.wochenblatt-reporter.de/ludwigshafen/c-lokales/halteverbot-in-ludwigshafen-autofahrer-muessen-ihre-autos-umparken_a954545",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.wochenblatt-reporter.de/speyer/c-ausgehen-geniessen/neujahrskonzert-in-speyer-holzblaeser-treffen-auf-eine-drehorgel_a955583",
+     "datum": "2026-11-27"
+    }
+   ]
+  },
+  "bmg": {
+   "zustand": "ok",
+   "hinweis": "unauffällig – 417 Treffer",
+   "seit": "2026-11-30T12:36:38.502Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
+   "fehlerInFolge": 0,
+   "nullTrefferInFolge": 0,
+   "linkStoerungInFolge": 0,
+   "gefunden": 417,
+   "brauchbar": 417,
+   "neu": 0,
+   "verworfen": 0,
+   "verworfenNach": {
+    "titel": 0,
+    "link": 0,
+    "linkpruefung": 0
+   },
+   "beispiele": [],
+   "trefferVerlauf": [417, 417, 417, 417, 417],
+   "seitBeobachtung": "2026-11-30T12:36:38.502Z",
+   "juengstes": "2026-11-17",
+   "letzteNeu": null,
+   "neuTage": {},
+   "fehler": [],
+   "zuAlt": [
+    {
+     "url": "https://www.bundesgesundheitsministerium.de/presse/neue-gemeinschaftsmarke-gesundheitsinstitute",
+     "datum": "2026-11-17"
+    },
+    {
+     "url": "https://www.bundesgesundheitsministerium.de/presse/bundesweite-impf-aktionswoche-gestartet",
+     "datum": "2026-11-09"
+    },
+    {
+     "url": "https://www.bundesgesundheitsministerium.de/presse/zusatzbeitragssatz-gkv-2027-festgelegt",
+     "datum": "2026-10-30"
+    },
+    {
+     "url": "https://www.bundesgesundheitsministerium.de/presse/pflegestrukturkommission-nimmt-arbeit-auf",
+     "datum": "2026-10-27"
+    },
+    {
+     "url": "https://www.bundesgesundheitsministerium.de/presse/bundestag-beschliesst-notfallreform",
+     "datum": "2026-10-15"
+    },
+    {
+     "url": "https://www.bundesgesundheitsministerium.de/presse/ergebnisse-gkv-schaetzerkreis-zusatzbeitragssatz",
+     "datum": "2026-10-14"
+    },
+    {
+     "url": "https://www.bundesgesundheitsministerium.de/presse/pflegekommission-eingesetzt",
+     "datum": "2026-10-14"
+    },
+    {
+     "url": "https://www.bundesgesundheitsministerium.de/presse/dialogprozess-wechseljahre-frauengesundheit-im-fokus",
+     "datum": "2026-10-13"
+    },
+    {
+     "url": "https://www.bundesgesundheitsministerium.de/presse/kabinett-beschliesst-pflegeneuordnungsgesetz",
+     "datum": "2026-09-30"
+    },
+    {
+     "url": "https://www.bundesgesundheitsministerium.de/presse/finanzentwicklung-der-gkv-im-1-halbjahr-2026",
+     "datum": "2026-09-04"
+    },
+    {
+     "url": "https://www.bundesgesundheitsministerium.de/presse/praeventionsoffensive-startet-gesundheit-pm-16-07-2026",
+     "datum": "2026-07-16"
+    },
+    {
+     "url": "https://www.bundesgesundheitsministerium.de/presse/kabinett-beschliesst-gedig-pm-15-07-2026",
+     "datum": "2026-07-15"
+    }
+   ]
+  },
+  "drogenbeauftragter": {
+   "zustand": "ok",
+   "hinweis": "unauffällig – 10 Treffer",
+   "seit": "2026-11-30T12:36:38.502Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
+   "fehlerInFolge": 0,
+   "nullTrefferInFolge": 0,
+   "linkStoerungInFolge": 0,
+   "gefunden": 10,
+   "brauchbar": 10,
+   "neu": 0,
+   "verworfen": 0,
+   "verworfenNach": {
+    "titel": 0,
+    "link": 0,
+    "linkpruefung": 0
+   },
+   "beispiele": [],
+   "trefferVerlauf": [10, 10, 10, 10, 10],
+   "seitBeobachtung": "2026-11-30T12:36:38.502Z",
+   "juengstes": "2026-11-23",
+   "letzteNeu": {
+    "am": "2026-11-30T12:57:49.385Z",
+    "titel": "REITOX-Bericht 2026: Inzwischen jede achte ambulante Suchtbehandlung wegen Kokain"
+   },
+   "neuTage": {
+    "2026-11-30": 1
+   },
+   "fehler": [],
+   "zuAlt": [
+    {
+     "url": "https://www.bundesdrogenbeauftragter.de/presse/detail/copd-weit-verbreitet-aber-oft-erst-spaet-erkannt/",
+     "datum": "2026-11-13"
+    },
+    {
+     "url": "https://www.bundesdrogenbeauftragter.de/presse/detail/crack-konsum-im-fokus-bundesdrogenbeauftragter-will-loesungen-mit-kommunen-und-laendern-zusammen-an-einem-tisch/",
+     "datum": "2026-11-05"
+    },
+    {
+     "url": "https://www.bundesdrogenbeauftragter.de/presse/detail/bundesdrogenbeauftragter-streeck-begruesst-hoehere-tabaksteuer-als-grossen-erfolg-fuer-den-kinder-und-jugendschutz/",
+     "datum": "2026-10-16"
+    },
+    {
+     "url": "https://www.bundesdrogenbeauftragter.de/presse/detail/bundesbeauftragte-streeck-und-schwartze-wollen-versorgungsluecken-fuer-suchtkranke-kinder-und-jugendliche-schliessen/",
+     "datum": "2026-10-12"
+    },
+    {
+     "url": "https://www.bundesdrogenbeauftragter.de/presse/detail/aktionstag-gegen-gluecksspielsucht-streeck-fordert-staerkeren-spielerschutz-und-konsequentes-vorgehen-gegen-illegale-anbieter/",
+     "datum": "2026-09-30"
+    },
+    {
+     "url": "https://www.bundesdrogenbeauftragter.de/presse/detail/organisierte-kriminalitaet-im-wandel/",
+     "datum": "2026-09-15"
+    },
+    {
+     "url": "https://www.bundesdrogenbeauftragter.de/presse/detail/statement-des-sucht-und-drogenbeauftragten-zum-rauschgiftlagebild/",
+     "datum": "2026-09-15"
+    },
+    {
+     "url": "https://www.bundesdrogenbeauftragter.de/presse/detail/weniger-junge-menschen-konsumieren-alkohol-rauschtrinken-bleibt-aber-weiterhin-auf-hohem-stand/",
+     "datum": "2026-09-03"
+    },
+    {
+     "url": "https://www.bundesdrogenbeauftragter.de/presse/detail/deutschland-und-frankreich-starten-europaeische-initiative-gegen-kokain-und-crackabhaengigkeit/",
+     "datum": "2026-07-09"
+    }
+   ]
+  },
+  "bundestag-gesundheit": {
+   "zustand": "ok",
+   "hinweis": "unauffällig – 15 Treffer",
+   "seit": "2026-11-30T12:36:38.502Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
+   "fehlerInFolge": 0,
+   "nullTrefferInFolge": 0,
+   "linkStoerungInFolge": 0,
+   "gefunden": 15,
+   "brauchbar": 15,
+   "neu": 0,
+   "verworfen": 0,
+   "verworfenNach": {
+    "titel": 0,
+    "link": 0,
+    "linkpruefung": 0
+   },
+   "beispiele": [],
+   "trefferVerlauf": [15, 15, 15, 15],
+   "seitBeobachtung": "2026-11-30T12:36:38.502Z",
+   "juengstes": "",
+   "letzteNeu": null,
+   "neuTage": {},
+   "fehler": [],
+   "zuAlt": []
+  },
+  "bgbl": {
+   "zustand": "ok",
+   "hinweis": "unauffällig – 500 Treffer",
+   "seit": "2026-12-01T04:01:49.049Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
+   "fehlerInFolge": 0,
+   "nullTrefferInFolge": 0,
+   "linkStoerungInFolge": 0,
+   "gefunden": 500,
+   "brauchbar": 500,
+   "neu": 0,
+   "verworfen": 0,
+   "verworfenNach": {
+    "titel": 0,
+    "link": 0,
+    "linkpruefung": 0
+   },
+   "beispiele": [],
+   "trefferVerlauf": [null, 500, null, 500],
+   "seitBeobachtung": "2026-11-30T12:36:38.502Z",
+   "juengstes": "2026-11-26",
+   "letzteNeu": null,
+   "neuTage": {},
+   "fehler": [],
+   "zuAlt": [
+    {
+     "url": "https://www.recht.bund.de/eli/bund/bgbl-1/2026/358",
+     "datum": "2026-11-26"
+    },
+    {
+     "url": "https://www.recht.bund.de/eli/bund/bgbl-1/2026/357",
+     "datum": "2026-11-26"
+    },
+    {
+     "url": "https://www.recht.bund.de/eli/bund/bgbl-1/2026/356",
+     "datum": "2026-11-25"
+    },
+    {
+     "url": "https://www.recht.bund.de/eli/bund/bgbl-1/2026/355",
+     "datum": "2026-11-25"
+    },
+    {
+     "url": "https://www.recht.bund.de/eli/bund/bgbl-1/2026/354",
+     "datum": "2026-11-25"
+    },
+    {
+     "url": "https://www.recht.bund.de/eli/bund/bgbl-2/2026/281",
+     "datum": "2026-11-25"
+    },
+    {
+     "url": "https://www.recht.bund.de/eli/bund/bgbl-2/2026/280",
+     "datum": "2026-11-25"
+    },
+    {
+     "url": "https://www.recht.bund.de/eli/bund/bgbl-2/2026/279",
+     "datum": "2026-11-25"
+    },
+    {
+     "url": "https://www.recht.bund.de/eli/bund/bgbl-1/2026/353",
+     "datum": "2026-11-24"
+    },
+    {
+     "url": "https://www.recht.bund.de/eli/bund/bgbl-1/2026/352",
+     "datum": "2026-11-24"
+    },
+    {
+     "url": "https://www.recht.bund.de/eli/bund/bgbl-1/2026/351",
+     "datum": "2026-11-24"
+    },
+    {
+     "url": "https://www.recht.bund.de/eli/bund/bgbl-1/2026/350",
+     "datum": "2026-11-24"
+    }
+   ]
+  },
+  "tagesschau": {
+   "zustand": "ok",
+   "hinweis": "unauffällig – 128 Treffer",
+   "seit": "2026-11-30T12:36:38.502Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
+   "fehlerInFolge": 0,
+   "nullTrefferInFolge": 0,
+   "linkStoerungInFolge": 0,
+   "gefunden": 128,
+   "brauchbar": 128,
+   "neu": 0,
+   "verworfen": 0,
+   "verworfenNach": {
+    "titel": 0,
+    "link": 0,
+    "linkpruefung": 0
+   },
+   "beispiele": [],
+   "trefferVerlauf": [128, 128, null, 128, 128],
+   "seitBeobachtung": "2026-11-30T12:36:38.502Z",
+   "juengstes": "2026-12-01",
+   "letzteNeu": {
+    "am": "2026-12-01T05:10:25.497Z",
+    "titel": "Sechs Tote bei US-Angriff auf Boot in der Karibik"
+   },
+   "neuTage": {
+    "2026-11-30": 2,
+    "2026-12-01": 1
+   },
+   "fehler": [],
+   "zuAlt": [
+    {
+     "url": "https://www.tagesschau.de/inland/innenpolitik/beschluss-zuckersteuer-stromsteuer-100.html",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.tagesschau.de/inland/innenpolitik/zentralrat-der-juden-kritik-afd-100.html",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.tagesschau.de/inland/bnd-hanning-untersuchungshaft-spionageverdacht-100.html",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.tagesschau.de/inland/bundestag-haushalt-rentenreform-schweitzer-100.html",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.tagesschau.de/inland/gesellschaft/schwerbehinderung-arbeitslose-100.html",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.tagesschau.de/inland/gesellschaft/missbrauch-kirche-schmerzensgeld-102.html",
+     "datum": "2026-11-26"
+    },
+    {
+     "url": "https://www.tagesschau.de/inland/innenpolitik/afd-waffen-urteil-100.html",
+     "datum": "2026-11-26"
+    },
+    {
+     "url": "https://www.tagesschau.de/inland/gesellschaft/terrorverdacht-festnahmen-102.html",
+     "datum": "2026-11-26"
+    },
+    {
+     "url": "https://www.tagesschau.de/inland/innenpolitik/prien-fuer-bildschirmfreie-kleinkindzeit-100.html",
+     "datum": "2026-11-26"
+    },
+    {
+     "url": "https://www.tagesschau.de/inland/innenpolitik/neue-regeln-fuer-prostituition-empfehlungen-100.html",
+     "datum": "2026-11-25"
+    },
+    {
+     "url": "https://www.tagesschau.de/inland/gesellschaft/wenn-der-partner-zuschlaegt-gewalt-gegen-frauen-100.html",
+     "datum": "2026-11-25"
+    },
+    {
+     "url": "https://www.tagesschau.de/inland/gesellschaft/einfache-sprache-102.html",
+     "datum": "2026-11-25"
+    }
+   ]
+  },
+  "dlf": {
+   "zustand": "ok",
+   "hinweis": "unauffällig – 345 Treffer",
+   "seit": "2026-11-30T12:36:38.502Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
+   "fehlerInFolge": 0,
+   "nullTrefferInFolge": 0,
+   "linkStoerungInFolge": 0,
+   "gefunden": 345,
+   "brauchbar": 345,
+   "neu": 0,
+   "verworfen": 0,
+   "verworfenNach": {
+    "titel": 0,
+    "link": 0,
+    "linkpruefung": 0
+   },
+   "beispiele": [],
+   "trefferVerlauf": [356, 356, null, 345, 345],
+   "seitBeobachtung": "2026-11-30T12:36:38.502Z",
+   "juengstes": "2026-12-01",
+   "letzteNeu": {
+    "am": "2026-12-01T05:10:25.497Z",
+    "titel": "Karibik - Sechs Tote bei neuem Angriff von US-Armee auf angebliches Drogenschmugglerboot"
+   },
+   "neuTage": {
+    "2026-12-01": 1
+   },
+   "fehler": [],
+   "zuAlt": [
+    {
+     "url": "https://www.deutschlandfunk.de/parlamentswahl-in-spanien-wahlkampf-mit-wohnungsnot-und-migration-100.html",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.deutschlandfunk.de/eine-million-musk-satelliten-spacex-plant-rechenzentren-100.html",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.deutschlandfunk.de/bundeshaushalt-2027-neuverschuldung-merz-kritik-100.html",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.deutschlandfunk.de/hoertipp-the-kids-are-alright-100.html",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.deutschlandfunk.de/27-11-1936-ns-propagandaminister-joseph-goebbels-verbietet-die-kunstkritik-100.html",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.deutschlandfunk.de/bsw-bundesparteitag-und-magdeburger-weg-interview-fabio-de-masi-bsw-100.html",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.deutschlandfunk.de/vorschlaege-experten-kommission-prostituierten-schutz-100.html",
+     "datum": "2026-11-26"
+    },
+    {
+     "url": "https://www.deutschlandfunk.de/ki-blase-anthropic-openai-aktien-risiko-wirtschaft-100.html",
+     "datum": "2026-11-26"
+    },
+    {
+     "url": "https://www.deutschlandfunk.de/interview-margot-kaessmann-ehem-ekd-ratsvorsitzende-zu-ukraine-unterstuetzung-100.html",
+     "datum": "2026-11-26"
+    },
+    {
+     "url": "https://www.deutschlandfunk.de/interview-mit-michael-huether-idw-praes-zu-schuldenhaushalt-und-kompromisse-100.html",
+     "datum": "2026-11-26"
+    },
+    {
+     "url": "https://www.deutschlandfunk.de/terror-18-werden-rechtsterroristen-immer-juenger-int-mit-olaf-sundermeyer-100.html",
+     "datum": "2026-11-25"
+    },
+    {
+     "url": "https://www.deutschlandfunk.de/nach-dem-rohingya-urteil-chance-fuer-das-voelkerrecht-100.html",
+     "datum": "2026-11-25"
+    }
+   ]
+  },
+  "aerztezeitung": {
+   "zustand": "ok",
+   "hinweis": "unauffällig – 51 Treffer",
+   "seit": "2026-11-30T12:36:38.502Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
+   "fehlerInFolge": 0,
+   "nullTrefferInFolge": 0,
+   "linkStoerungInFolge": 0,
+   "gefunden": 51,
+   "brauchbar": 51,
+   "neu": 0,
+   "verworfen": 0,
+   "verworfenNach": {
+    "titel": 0,
+    "link": 0,
+    "linkpruefung": 0
+   },
+   "beispiele": [],
+   "trefferVerlauf": [52, 52, 51, 51, 51],
+   "seitBeobachtung": "2026-11-30T12:36:38.502Z",
+   "juengstes": "2026-12-01",
+   "letzteNeu": null,
+   "neuTage": {},
+   "fehler": [],
+   "zuAlt": [
+    {
+     "url": "https://www.aerztezeitung.de/Politik/Fast-200-Hausarztsitze-in-Hessen-frei-staedtische-Regionen-ueberwiegend-gesperrt-465141.html",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.aerztezeitung.de/Politik/Spargesetz-und-Notfallreform-strapazieren-die-Finanzen-der-KV-Berlin-465140.html",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.aerztezeitung.de/Politik/Viele-Aerztinnen-wenige-Entscheiderinnen-Frauenanteil-in-Selbstverwaltung-steigt-nur-langsam-465136.html",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.aerztezeitung.de/Wirtschaft/Kapazitaetsgrenze-soll-Psychotherapeuten-Honorare-in-Berlin-absichern-465134.html",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.aerztezeitung.de/Medizin/Wie-haeufig-sind-anhaltende-Schulterschmerzen-nach-COVID19-Impfung-465058.html",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.aerztezeitung.de/Politik/Pflegeversicherung-Schwarz-Rot-darf-die-Reform-nicht-im-Hauruckverfahren-durchs-Parlament-peitsche-465128.html",
+     "datum": "2026-11-26"
+    },
+    {
+     "url": "https://www.aerztezeitung.de/Politik/Praeventionsbericht-Krankenkassen-wuerden-gerne-weitere-Akteure-ins-Boot-holen-465127.html",
+     "datum": "2026-11-26"
+    },
+    {
+     "url": "https://www.aerztezeitung.de/Wirtschaft/Drogeriekette-dm-darf-in-Filialen-Augenscreenings-anbieten-465126.html",
+     "datum": "2026-11-26"
+    },
+    {
+     "url": "https://www.aerztezeitung.de/Politik/DIW-Chef-Fratzscher-Bei-Gesundheitsreformen-die-Kleinverdiener-nicht-vergessen-465125.html",
+     "datum": "2026-11-26"
+    },
+    {
+     "url": "https://www.aerztezeitung.de/Wirtschaft/Wirkstaerken-Angabe-magnesiumhaltiger-Parenteralia-soll-vereinheitlicht-werden-465124.html",
+     "datum": "2026-11-26"
+    },
+    {
+     "url": "https://www.aerztezeitung.de/Medizin/Studie-Qualitaet-der-Schlaganfallversorgung-in-Deutschland-insgesamt-gut-465122.html",
+     "datum": "2026-11-26"
+    },
+    {
+     "url": "https://www.aerztezeitung.de/Politik/Nach-drei-Quartalen-Drei-Kassenverbaende-mit-23-Milliarden-Euro-Ueberschuss-465059.html",
+     "datum": "2026-11-26"
+    }
+   ]
+  },
+  "dbdd": {
+   "zustand": "ok",
+   "hinweis": "unauffällig – 3 Treffer",
+   "seit": "2026-11-30T12:36:38.502Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
+   "fehlerInFolge": 0,
+   "nullTrefferInFolge": 0,
+   "linkStoerungInFolge": 0,
+   "gefunden": 3,
+   "brauchbar": 3,
+   "neu": 0,
+   "verworfen": 0,
+   "verworfenNach": {
+    "titel": 0,
+    "link": 0,
+    "linkpruefung": 0
+   },
+   "beispiele": [],
+   "trefferVerlauf": [3, 3, 3, 3],
+   "seitBeobachtung": "2026-11-30T12:36:38.502Z",
+   "juengstes": "2026-06-30",
+   "letzteNeu": null,
+   "neuTage": {},
+   "fehler": [],
+   "zuAlt": [
+    {
+     "url": "https://www.dbdd.de/dbdd/aktuelles/detailansicht?tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=335&cHash=346409d7538341457099ea8ca3e0da8b",
+     "datum": "2026-06-30"
+    },
+    {
+     "url": "https://www.dbdd.de/dbdd/aktuelles/detailansicht?tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=334&cHash=df2667e852f5050e53ac1a5d0a893435",
+     "datum": "2026-06-30"
+    }
+   ]
+  },
+  "ift": {
+   "zustand": "ok",
+   "hinweis": "unauffällig – 10 Treffer",
+   "seit": "2026-11-30T12:36:38.502Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
+   "fehlerInFolge": 0,
+   "nullTrefferInFolge": 0,
+   "linkStoerungInFolge": 0,
+   "gefunden": 10,
+   "brauchbar": 10,
+   "neu": 0,
+   "verworfen": 0,
+   "verworfenNach": {
+    "titel": 0,
+    "link": 0,
+    "linkpruefung": 0
+   },
+   "beispiele": [],
+   "trefferVerlauf": [10, 10, 10, 10, 10],
+   "seitBeobachtung": "2026-11-30T12:36:38.502Z",
+   "juengstes": "2026-11-30",
+   "letzteNeu": {
+    "am": "2026-11-30T12:36:38.502Z",
+    "titel": "Gemeinsame Pressemitteilung von BMG und DBDD: REITOX-Bericht 2026"
+   },
+   "neuTage": {
+    "2026-11-30": 1
+   },
+   "fehler": [],
+   "zuAlt": [
+    {
+     "url": "https://ift.de/datenportal/",
+     "datum": "2026-09-29"
+    },
+    {
+     "url": "https://ift.de/national-early-warning-system/",
+     "datum": "2026-09-22"
+    },
+    {
+     "url": "https://ift.de/literaturdatenbank-gluecksspielsucht/",
+     "datum": "2026-09-21"
+    },
+    {
+     "url": "https://ift.de/ift-beitraege-deutscher-suchtkongress-2026-hamburg/",
+     "datum": "2026-09-21"
+    },
+    {
+     "url": "https://ift.de/who-bericht-2026-cannabis/",
+     "datum": "2026-09-01"
+    },
+    {
+     "url": "https://ift.de/versorgungsgeschehen-einrichtungen-soziale-teilhabe/",
+     "datum": "2026-08-03"
+    },
+    {
+     "url": "https://ift.de/esa-2024-berlin/",
+     "datum": "2026-07-06"
+    },
+    {
+     "url": "https://ift.de/europaeischer-drogenbericht-2026/",
+     "datum": "2026-06-18"
+    },
+    {
+     "url": "https://ift.de/cannabis-use-and-mental-disorders/",
+     "datum": "2026-06-18"
+    }
+   ]
+  },
+  "fdr": {
+   "zustand": "ok",
+   "hinweis": "unauffällig – 10 Treffer",
+   "seit": "2026-11-30T12:36:38.502Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
+   "fehlerInFolge": 0,
+   "nullTrefferInFolge": 0,
+   "linkStoerungInFolge": 0,
+   "gefunden": 10,
+   "brauchbar": 10,
+   "neu": 0,
+   "verworfen": 0,
+   "verworfenNach": {
+    "titel": 0,
+    "link": 0,
+    "linkpruefung": 0
+   },
+   "beispiele": [],
+   "trefferVerlauf": [10, 10, 10, 10, 10],
+   "seitBeobachtung": "2026-11-30T12:36:38.502Z",
+   "juengstes": "2026-11-12",
+   "letzteNeu": null,
+   "neuTage": {},
+   "fehler": [],
+   "zuAlt": [
+    {
+     "url": "https://fdr-online.info/2026/11/12/pressemitteilung-aktionstag-suchtberatung/",
+     "datum": "2026-11-12"
+    },
+    {
+     "url": "https://fdr-online.info/2026/11/09/fdr-stellenausschreibungen-referentin-suchtselbsthilfe-und-koordinatorin-lotsennetzwerk/",
+     "datum": "2026-11-09"
+    },
+    {
+     "url": "https://fdr-online.info/2026/11/05/verbaendeuebergreifender-fachtag-soziale-teilhabe-25-02-2027-in-kassel/",
+     "datum": "2026-11-05"
+    },
+    {
+     "url": "https://fdr-online.info/2026/10/19/call-for-papers-fdrsuchtkongress-2027/",
+     "datum": "2026-10-19"
+    },
+    {
+     "url": "https://fdr-online.info/2026/10/07/aktionstag-suchtberatung-am-12-11-2026-ergebnisse-der-dhs-umfrage-zur-finanzierung-erschienen/",
+     "datum": "2026-10-07"
+    },
+    {
+     "url": "https://fdr-online.info/2026/09/28/presseinformation-zum-bundesweiten-aktionstag-glueckspielsucht-am-30-09-2026/",
+     "datum": "2026-09-28"
+    },
+    {
+     "url": "https://fdr-online.info/2026/09/17/fdrstellungnahme-zur-strukturreform-sgb-viii-1-kjhsrg/",
+     "datum": "2026-09-17"
+    },
+    {
+     "url": "https://fdr-online.info/2026/09/16/2-bundesweiter-tag-der-selbsthilfe-am-16-09-2026/",
+     "datum": "2026-09-16"
+    },
+    {
+     "url": "https://fdr-online.info/2026/08/11/2564/",
+     "datum": "2026-08-11"
+    },
+    {
+     "url": "https://fdr-online.info/2026/08/06/2526/",
+     "datum": "2026-08-06"
+    }
+   ]
+  },
+  "dhs": {
+   "zustand": "ok",
+   "hinweis": "unauffällig – 10 Treffer",
+   "seit": "2026-11-30T12:36:38.502Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
+   "fehlerInFolge": 0,
+   "nullTrefferInFolge": 0,
+   "linkStoerungInFolge": 0,
+   "gefunden": 10,
+   "brauchbar": 10,
+   "neu": 0,
+   "verworfen": 0,
+   "verworfenNach": {
+    "titel": 0,
+    "link": 0,
+    "linkpruefung": 0
+   },
+   "beispiele": [],
+   "trefferVerlauf": [10, 10, 10, 10, 10],
+   "seitBeobachtung": "2026-11-30T12:36:38.502Z",
+   "juengstes": "2026-11-25",
+   "letzteNeu": {
+    "am": "2026-11-30T12:57:49.385Z",
+    "titel": "REITOX-Bericht 2026: Zahlen und Fakten zur Situation illegaler Drogen in Deutschland"
+   },
+   "neuTage": {
+    "2026-11-30": 2
+   },
+   "fehler": [],
+   "zuAlt": [
+    {
+     "url": "https://www.dhs.de/service/aktuelles/meldung/dhs-forderungspapier-suchtberatung-sichern-und-gemeinsam-loesungen-fuer-ihre-finanzierung-entwickeln/",
+     "datum": "2026-11-12"
+    },
+    {
+     "url": "https://www.dhs.de/service/aktuelles/meldung/die-dhs-netzwerkt-jetzt-auch-auf-linkedin/",
+     "datum": "2026-11-05"
+    },
+    {
+     "url": "https://www.dhs.de/service/aktuelles/meldung/digitale-infoveranstaltung-zum-kds-40-am-10-november/",
+     "datum": "2026-10-12"
+    },
+    {
+     "url": "https://www.dhs.de/service/aktuelles/meldung/deutsche-hauptstelle-fuer-suchtfragen-veroeffentlicht-positionspapier-zur-cannabispolitik-update-2026/",
+     "datum": "2026-10-08"
+    },
+    {
+     "url": "https://www.dhs.de/service/aktuelles/meldung/finanzierung-der-suchtberatung-ergebnisse-der-umfrage-2026-erschienen/",
+     "datum": "2026-09-28"
+    },
+    {
+     "url": "https://www.dhs.de/service/aktuelles/meldung/spendenaufruf-ermittlung-eines-einheitlichen-personalschluessels-in-der-ambulanten-suchtberatung/",
+     "datum": "2026-09-28"
+    },
+    {
+     "url": "https://www.dhs.de/service/aktuelles/meldung/zukunft-der-eingliederungshilfe-fuer-menschen-mit-abhaengigkeitserkrankungen-sichern/",
+     "datum": "2026-09-24"
+    },
+    {
+     "url": "https://www.dhs.de/service/aktuelles/meldung/breites-buendnis-fordert-kein-verkauf-von-nikotinbeuteln-in-deutschland/",
+     "datum": "2026-09-15"
+    }
+   ]
+  },
+  "konturen": {
+   "zustand": "ok",
+   "hinweis": "unauffällig – 20 Treffer",
+   "seit": "2026-11-30T12:36:38.502Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
+   "fehlerInFolge": 0,
+   "nullTrefferInFolge": 0,
+   "linkStoerungInFolge": 0,
+   "gefunden": 20,
+   "brauchbar": 20,
+   "neu": 0,
+   "verworfen": 0,
+   "verworfenNach": {
+    "titel": 0,
+    "link": 0,
+    "linkpruefung": 0
+   },
+   "beispiele": [],
+   "trefferVerlauf": [20, 20, 20, 20, 20],
+   "seitBeobachtung": "2026-11-30T12:36:38.502Z",
+   "juengstes": "2026-11-27",
+   "letzteNeu": {
+    "am": "2026-11-30T12:57:49.385Z",
+    "titel": "Gesundheitliche Situation von Menschen, die Drogen injizieren"
+   },
+   "neuTage": {
+    "2026-11-30": 8
+   },
+   "fehler": [],
+   "zuAlt": [
+    {
+     "url": "https://konturen.de/leipziger-autoritarismus-studie-2026-demokratie-unter-druck/",
+     "datum": "2026-11-13"
+    },
+    {
+     "url": "https://konturen.de/nah-wirksam-unverzichtbar/",
+     "datum": "2026-11-12"
+    },
+    {
+     "url": "https://konturen.de/cannabisbezogenes-risikoniveau-bei-jugendlichen-in-der-kinder-und-jugendpsychiatrie/",
+     "datum": "2026-11-10"
+    },
+    {
+     "url": "https://konturen.de/datenauswertung-zur-ambulanten-suchthilfe/",
+     "datum": "2026-09-22"
+    },
+    {
+     "url": "https://konturen.de/wahre-freiheit-ist-selbstgesetzgebung/",
+     "datum": "2026-08-19"
+    },
+    {
+     "url": "https://konturen.de/ki-in-der-suchthilfe/",
+     "datum": "2026-07-09"
+    },
+    {
+     "url": "https://konturen.de/wenn-dinge-mehr-sind-als-dinge/",
+     "datum": "2026-06-14"
+    },
+    {
+     "url": "https://konturen.de/strategien-der-hepatitis-c-elimination/",
+     "datum": "2026-05-05"
+    },
+    {
+     "url": "https://konturen.de/kinder-und-jugendliche-mit-substanzgebrauchsstoerung/",
+     "datum": "2026-03-30"
+    },
+    {
+     "url": "https://konturen.de/wenn-gaming-und-online-pornografie-problematisch-werden/",
+     "datum": "2026-02-17"
+    },
+    {
+     "url": "https://konturen.de/zwischen-substanzkonsum-selbstkritik-und-krise-mentales-wohlbefinden-als-ressource-jugendlicher/",
+     "datum": "2025-12-19"
+    },
+    {
+     "url": "https://konturen.de/rausch-und-risiko-als-chance/",
+     "datum": "2025-11-20"
+    }
+   ]
+  },
+  "dg-sas": {
+   "zustand": "ok",
+   "hinweis": "unauffällig – 1 Treffer",
+   "seit": "2026-11-30T12:36:38.502Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
+   "fehlerInFolge": 0,
+   "nullTrefferInFolge": 0,
+   "linkStoerungInFolge": 0,
+   "gefunden": 1,
+   "brauchbar": 1,
+   "neu": 0,
+   "verworfen": 0,
+   "verworfenNach": {
+    "titel": 0,
+    "link": 0,
+    "linkpruefung": 0
+   },
+   "beispiele": [],
+   "trefferVerlauf": [1, 1, 1, 1],
+   "seitBeobachtung": "2026-11-30T12:36:38.502Z",
+   "juengstes": "",
+   "letzteNeu": null,
+   "neuTage": {},
+   "fehler": [],
+   "zuAlt": []
+  },
+  "dgs": {
+   "zustand": "ok",
+   "hinweis": "unauffällig – 10 Treffer",
+   "seit": "2026-11-30T12:36:38.502Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
+   "fehlerInFolge": 0,
+   "nullTrefferInFolge": 0,
+   "linkStoerungInFolge": 0,
+   "gefunden": 10,
+   "brauchbar": 10,
+   "neu": 0,
+   "verworfen": 0,
+   "verworfenNach": {
+    "titel": 0,
+    "link": 0,
+    "linkpruefung": 0
+   },
+   "beispiele": [],
+   "trefferVerlauf": [10, 10, 10, 10, 10],
+   "seitBeobachtung": "2026-11-30T12:36:38.502Z",
+   "juengstes": "2026-11-21",
+   "letzteNeu": {
+    "am": "2026-11-30T12:57:49.385Z",
+    "titel": "Jetzt online: Vortragsvideos und Präsentationen des DGS-Kongresses 2026"
+   },
+   "neuTage": {
+    "2026-11-30": 1
+   },
+   "fehler": [],
+   "zuAlt": [
+    {
+     "url": "https://dgsuchtmedizin.de/die-10-beliebtesten-vortraege-des-dgs-jahreskongresses-2026",
+     "datum": "2026-11-15"
+    },
+    {
+     "url": "https://dgsuchtmedizin.de/kongressfoto-des-jahres-2026-better-together-%f0%9f%93%b8",
+     "datum": "2026-11-08"
+    },
+    {
+     "url": "https://dgsuchtmedizin.de/wir-wuenschen-eine-gute-heimreise",
+     "datum": "2026-11-07"
+    },
+    {
+     "url": "https://dgsuchtmedizin.de/raumaenderung-ingo-ilja-michels-in-p4",
+     "datum": "2026-11-07"
+    },
+    {
+     "url": "https://dgsuchtmedizin.de/programmaenderung-3",
+     "datum": "2026-11-07"
+    },
+    {
+     "url": "https://dgsuchtmedizin.de/wer-weiss-was-die-beste-therapie-ist-oat-zwischen-patientenpraeferenz-evidenz-und-klinischer-erfahrung-wake-up-symposium",
+     "datum": "2026-11-07"
+    },
+    {
+     "url": "https://dgsuchtmedizin.de/gesucht-handy-vermisst",
+     "datum": "2026-11-06"
+    },
+    {
+     "url": "https://dgsuchtmedizin.de/machen-ist-wie-sagen-nur-krasser-wake-up-symposium",
+     "datum": "2026-11-06"
+    },
+    {
+     "url": "https://dgsuchtmedizin.de/wichtige-information-technische-verzoegerungen-in-der-dgs-kongress-app-behoben",
+     "datum": "2026-11-05"
+    }
+   ]
+  },
+  "bagw": {
+   "zustand": "ok",
+   "hinweis": "unauffällig – 6 Treffer",
+   "seit": "2026-11-30T12:36:38.502Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
+   "fehlerInFolge": 0,
+   "nullTrefferInFolge": 0,
+   "linkStoerungInFolge": 0,
+   "gefunden": 6,
+   "brauchbar": 6,
+   "neu": 0,
+   "verworfen": 0,
+   "verworfenNach": {
+    "titel": 0,
+    "link": 0,
+    "linkpruefung": 0
+   },
+   "beispiele": [],
+   "trefferVerlauf": [6, 6, 6, 6, 6],
+   "seitBeobachtung": "2026-11-30T12:36:38.502Z",
+   "juengstes": "2026-11-25",
+   "letzteNeu": {
+    "am": "2026-11-30T12:57:49.385Z",
+    "titel": "Gewalt hört nicht an der Wohnungstür auf – Schutz darf es auch nicht"
+   },
+   "neuTage": {
+    "2026-11-30": 1
+   },
+   "fehler": [],
+   "zuAlt": [
+    {
+     "url": "https://www.bagw.de/de/neues/s?tx_netnews_newsview%5Bnews%5D=453&cHash=0145318d0d26bd517bccb17d9a61f370",
+     "datum": "2026-11-10"
+    },
+    {
+     "url": "https://www.bagw.de/de/neues/s?tx_netnews_newsview%5Bnews%5D=451&cHash=f9df57040ee895969a59c0d74bfe2772",
+     "datum": "2026-11-02"
+    },
+    {
+     "url": "https://www.bagw.de/de/neues/s?tx_netnews_newsview%5Bnews%5D=450&cHash=9409cc0ae1f627e0168c8aeea0b4b909",
+     "datum": "2026-10-27"
+    },
+    {
+     "url": "https://www.bagw.de/de/neues/s?tx_netnews_newsview%5Bnews%5D=449&cHash=2c208ee151c10200eb150d995a713900",
+     "datum": "2026-10-13"
+    },
+    {
+     "url": "https://www.bagw.de/de/neues/s?tx_netnews_newsview%5Bnews%5D=447&cHash=b6769db44a58073f22580eddeed4e550",
+     "datum": "2026-10-01"
+    }
+   ]
+  },
+  "aidshilfe": {
+   "zustand": "ok",
+   "hinweis": "unauffällig – 9 Treffer",
+   "seit": "2026-11-30T12:36:38.502Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
+   "fehlerInFolge": 0,
+   "nullTrefferInFolge": 0,
+   "linkStoerungInFolge": 0,
+   "gefunden": 9,
+   "brauchbar": 9,
+   "neu": 0,
+   "verworfen": 0,
+   "verworfenNach": {
+    "titel": 0,
+    "link": 0,
+    "linkpruefung": 0
+   },
+   "beispiele": [],
+   "trefferVerlauf": [9, 9, 9, 9, 9],
+   "seitBeobachtung": "2026-11-30T12:36:38.502Z",
+   "juengstes": "2026-11-27",
+   "letzteNeu": null,
+   "neuTage": {},
+   "fehler": [],
+   "zuAlt": [
+    {
+     "url": "https://www.aidshilfe.de/de/aktuelles/aidshilfe-kommentiert-vorschlaege-prostituiertenschutzgesetz",
+     "datum": "2026-11-27"
+    },
+    {
+     "url": "https://www.aidshilfe.de/de/aktuelles/unaids-global-aids-update-2026",
+     "datum": "2026-11-24"
+    },
+    {
+     "url": "https://www.aidshilfe.de/de/aktuelles/neuer-vorstand-der-deutschen-aidshilfe-gewaehlt-0",
+     "datum": "2026-11-17"
+    },
+    {
+     "url": "https://www.aidshilfe.de/de/aktuelles/aids-archiv-der-humboldt-universitaet-berlin-eroeffnet",
+     "datum": "2026-10-30"
+    },
+    {
+     "url": "https://www.aidshilfe.de/de/aktuelles/hiv-zahlen-erfolge-grossen-staedten-defizite-der-flaeche",
+     "datum": "2026-11-12"
+    },
+    {
+     "url": "https://www.aidshilfe.de/de/aktuelles/gemeinsam-jetzt-erst-recht-kampagne-zum-welt-aids-tag-setzt-zeichen-gegen-ausgrenzung",
+     "datum": "2026-11-04"
+    },
+    {
+     "url": "https://www.aidshilfe.de/de/aktuelles/magdeburg-hiv-positive-menschen-demonstrieren-fuer-eine-solidarische-gesellschaft",
+     "datum": "2026-08-15"
+    },
+    {
+     "url": "https://www.aidshilfe.de/de/aktuelles/hiv-konferenz-ab-donnerstag-gibt-es-positive-begegnungen-magdeburg",
+     "datum": "2026-08-12"
+    },
+    {
+     "url": "https://www.aidshilfe.de/de/aktuelles/welt-aids-konferenz-erde-wir-haben-ein-problem",
+     "datum": "2026-07-31"
+    }
+   ]
+  },
+  "caritas": {
+   "zustand": "ok",
+   "hinweis": "unauffällig – 10 Treffer",
+   "seit": "2026-11-30T12:36:38.502Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
+   "fehlerInFolge": 0,
+   "nullTrefferInFolge": 0,
+   "linkStoerungInFolge": 0,
+   "gefunden": 10,
+   "brauchbar": 10,
+   "neu": 0,
+   "verworfen": 0,
+   "verworfenNach": {
+    "titel": 0,
+    "link": 0,
+    "linkpruefung": 0
+   },
+   "beispiele": [],
+   "trefferVerlauf": [10, 10, 10, 10, 10],
+   "seitBeobachtung": "2026-11-30T12:36:38.502Z",
+   "juengstes": "2026-11-25",
+   "letzteNeu": null,
+   "neuTage": {},
+   "fehler": [],
+   "zuAlt": [
+    {
+     "url": "https://www.caritas.de/presse/pressemeldungen-dcv/wichtige-impulse-gefaehrliche-luecken-caritas-zum-bundeshaushaltsentwurf-der-bundesregierung-171f378e-43cb-42fd-828d-1d6c9588e789",
+     "datum": "2026-11-25"
+    },
+    {
+     "url": "https://www.caritas.de/presse/pressemeldungen-dcv/nach-stromsteuersenkung-und-cop-31-caritas-fordert-elektrifizierungsoffensive-fuer-sozialen-klimaschutz-4397fc9d-a97c-4280-9cc8-c93fd7e73e65",
+     "datum": "2026-11-24"
+    },
+    {
+     "url": "https://www.caritas.de/presse/pressemeldungen-dcv/bundesumweltminister-carsten-schneider-staerkt-den-stromspar-check-97bfb183-ee6e-416e-a92a-07b0d835114a",
+     "datum": "2026-11-23"
+    },
+    {
+     "url": "https://www.caritas.de/presse/pressemeldungen-dcv/bundesweiter-vorlesetag-caritas-und-stadt-gelsenkirchen-verbinden-generationen--starke-sozialraeume-schaffen-lebendige-stadtteile-593dd514-4c42-4ec5-807b-7aa6377f5a89",
+     "datum": "2026-11-20"
+    },
+    {
+     "url": "https://www.caritas.de/presse/pressemeldungen-dcv/bei-haeuslicher-gewalt-muss-der-schutz-von-kindern-vorrang-haben-20ab714b-b60e-40fe-a69e-219d4174bdb2",
+     "datum": "2026-11-19"
+    },
+    {
+     "url": "https://www.caritas.de/presse/pressemeldungen-dcv/return-hubs-caritas-nennt-plaene-einen-irrweg-e41a1805-f13f-4467-a76f-ae69e3766acd",
+     "datum": "2026-11-16"
+    },
+    {
+     "url": "https://www.caritas.de/presse/pressemeldungen-dcv/junge-armut-geht-uns-alle-an-f07108e6-2949-4910-9e7c-da49f42c5382",
+     "datum": "2026-11-16"
+    },
+    {
+     "url": "https://www.caritas.de/presse/pressemeldungen-dcv/caritas-klimaschutz-gelingt-dort-wo-lokale-gemeinschaften-gestaerkt-werden-58a8f0bf-ebfb-45b3-ae60-742053c1569f",
+     "datum": "2026-11-11"
+    },
+    {
+     "url": "https://www.caritas.de/presse/pressemeldungen-dcv/symposium-in-rom-caritas-impulse-fuer-die-erneuerung-der-kirche-7b91b14a-3828-4356-ae65-48fb5243dc2d",
+     "datum": "2026-11-10"
+    },
+    {
+     "url": "https://www.caritas.de/presse/pressemeldungen-dcv/haeusliche-pflege-nicht-gefaehrden-b610755e-fe1b-4b02-8da7-d57abad26aaf",
+     "datum": "2026-11-04"
+    }
+   ]
+  },
+  "diakonie": {
+   "zustand": "ok",
+   "hinweis": "unauffällig – 40 Treffer",
+   "seit": "2026-11-30T12:36:38.502Z",
+   "letzterLauf": "2026-12-01T05:45:32.018Z",
+   "letzterErfolg": "2026-12-01T05:45:32.018Z",
+   "fehlerInFolge": 0,
+   "nullTrefferInFolge": 0,
+   "linkStoerungInFolge": 0,
+   "gefunden": 40,
+   "brauchbar": 40,
+   "neu": 0,
+   "verworfen": 0,
+   "verworfenNach": {
+    "titel": 0,
+    "link": 0,
+    "linkpruefung": 0
+   },
+   "beispiele": [],
+   "trefferVerlauf": [40, 40, 40, 40, 40],
+   "seitBeobachtung": "2026-11-30T12:36:38.502Z",
+   "juengstes": "2026-11-26",
+   "letzteNeu": null,
+   "neuTage": {},
+   "fehler": [],
+   "zuAlt": [
+    {
+     "url": "https://www.diakonie.de/informieren/infothek/2026/november/kuerzungen-im-eu-haushalt-treffen-auch-die-soziale-arbeit-in-deutschland",
+     "datum": "2026-11-26"
+    },
+    {
+     "url": "https://www.diakonie.de/informieren/infothek/2026/november/sozialraumbudget-fuer-zugelassene-pflegedienste-und-tagespflegen-oeffnen",
+     "datum": "2026-11-25"
+    },
+    {
+     "url": "https://www.diakonie.de/informieren/infothek/2026/november/diakonie-praesident-appelliert-zum-tag-gegen-gewalt-an-frauen-an-die-verantwortung-von-maennern",
+     "datum": "2026-11-24"
+    },
+    {
+     "url": "https://www.diakonie.de/informieren/infothek/2026/november/diakonie-zur-korrektur-beim-haushalt-wichtiges-signal-fuer-familien",
+     "datum": "2026-11-12"
+    },
+    {
+     "url": "https://www.diakonie.de/informieren/infothek/2026/november/diakonie-zum-pflegeneuordnungsgesetz-pflegebeduerftige-und-ihre-angehoerigen-brauchen-eine-entlastung-keine-belastung",
+     "datum": "2026-11-05"
+    },
+    {
+     "url": "https://www.diakonie.de/informieren/infothek/2026/november/pm-kita-qualitaetsgesetz",
+     "datum": "2026-11-03"
+    },
+    {
+     "url": "https://www.diakonie.de/informieren/infothek/2026/november/neue-analyse-kuerzung-der-asylverfahrensberatung-droht-millionenschwere-folgekosten-zu-verursachen",
+     "datum": "2026-11-03"
+    },
+    {
+     "url": "https://www.diakonie.de/informieren/infothek/2026/oktober/diakonie-zum-elterngeld-gesetzentwurf-kuerzung-durch-die-hintertuer",
+     "datum": "2026-10-30"
+    },
+    {
+     "url": "https://www.diakonie.de/informieren/infothek/2026/oktober/diakonie-praesident-zum-start-der-kaeltehilfe-die-kaeltehilfe-rettet-leben",
+     "datum": "2026-10-28"
+    },
+    {
+     "url": "https://www.diakonie.de/informieren/infothek/2026/oktober/bundeshaushalt-2027-ratschlag-kinderarmut-fordert-mit-71-unterstuetzerinnen-investitionen-gegen-jugendarmut",
+     "datum": "2026-10-27"
+    },
+    {
+     "url": "https://www.diakonie.de/informieren/infothek/2026/oktober/konferenz-fuer-diakonie-und-entwicklung",
+     "datum": "2026-10-15"
+    },
+    {
+     "url": "https://www.diakonie.de/informieren/infothek/2026/oktober/eu-netzregeln-koennten-gruenen-strom-in-sozialen-einrichtungen-ausbremsen",
+     "datum": "2026-10-13"
     }
    ]
   }

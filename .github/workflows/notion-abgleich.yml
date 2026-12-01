@@ -6,11 +6,8 @@ name: Notion-Abgleich
 # steht in docs/verwaltung.html unter „Notion-Abgleich“.
 # Braucht das Repository-Secret NOTION_TOKEN (Notion-Verbindung mit Lesezugriff auf die Datenbank „AZ“).
 # Am 7. Dezember 2026 prüft er nur noch das letzte Fenster nach und schaltet sich dann selbst ab.
+# Ruht seit dem 1.12.2026: Notion ist abgeschaltet, der Zeitplan ist entfernt. Von Hand lässt sich der Abgleich weiter starten.
 on:
-  schedule:
-    # 04:05 UTC = 5:05 Uhr Winterzeit – mit GitHubs üblicher Verspätung sicher nach dem nächtlichen Abruf. Früher wäre
-    # schlechter: Läuft der Abgleich vor dem nächtlichen Abruf, ist der jüngste Zeitraum noch gar nicht abrufbar.
-    - cron: "5 4 * * *"
   workflow_dispatch:
     inputs:
       bis:

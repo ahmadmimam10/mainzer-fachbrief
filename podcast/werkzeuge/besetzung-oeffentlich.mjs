@@ -25,7 +25,7 @@ export async function schreibeBesetzung() {
       if (daten) { bild = `${pfad}?v=${createHash('sha1').update(daten).digest('hex').slice(0, 8)}`; break; }
     }
     figuren[k] = { name: f.name, rolle: f.rolle, ort: f.ort, kurz: f.kurz, themen: f.themen || [],
-      vorstellung: f.vorstellung || '', farbe: f.farbe || 0, ...(bild ? { bild } : {}), ...(f.stimme ? {} : { bereit: false }) };
+      vorstellung: f.vorstellung || '', glaubenssaetze: f.glaubenssaetze || [], farbe: f.farbe || 0, ...(bild ? { bild } : {}), ...(f.stimme ? {} : { bereit: false }) };
   }
   const oeffentlich = { gastgeber: besetzung.gastgeber, figuren };
   await writeFile(join(DOCS, 'daten', 'podcast-besetzung.json'), JSON.stringify(oeffentlich, null, 1));

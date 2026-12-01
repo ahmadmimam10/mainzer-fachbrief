@@ -4,6 +4,7 @@ const E = (() => {
     { id: "jugendhilfeplanung", lang: "Jugendhilfeplanung", kurz: "Planung", zwei: ["Jugendhilfe-", "planung"] },
     { id: "fruehe-hilfen", lang: "Frühe Hilfen & Kinderschutz", kurz: "Frühe Hilfen", zwei: ["Frühe Hilfen &", "Kinderschutz"] },
     { id: "quartiersmanagement", lang: "Quartiermanagement", kurz: "Quartier", zwei: ["Quartier-", "management"] },
+    { id: "drogenhilfe", lang: "Drogenhilfe", kurz: "Drogenhilfe", zwei: ["Drogen-", "hilfe"] },
   ];
   const q = new URLSearchParams(location.search);
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));

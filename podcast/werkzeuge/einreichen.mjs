@@ -15,7 +15,7 @@ const args = process.argv.slice(2);
 const FOLGE = resolve(args.find((a) => !a.startsWith('--')) || '.');
 const NAME = basename(FOLGE);
 const PFAD = relative(REPO, FOLGE).split('\\').join('/');
-const WOERTER = [2100, 2900];          // ≈ 15–20 Minuten bei Miras und Jonas' Tempo (≈ 143–146 Wörter/min)
+const WOERTER = [2900, 3600];          // ≈ 20–25 Minuten bei Miras und Jonas' Tempo (≈ 143–146 Wörter/min); bis 29.11.2026: 2100–2900
 const QUELLEN_MIN = 12;
 const KUERZEL_OK = new Set(['EU', 'UN', 'USA', 'OECD', 'ARD', 'ZDF', 'SWR', 'WDR', 'NDR', 'DIN', 'TV', 'OK', 'SPD', 'CDU', 'CSU', 'FDP', 'BSW']);   // Parteien werden ohnehin buchstabiert
 const fehler = [], hinweise = [];
@@ -31,7 +31,7 @@ const vorhanden = (bestand.folgen || []).find((f) => f.id === meta.id);
 const hoechste = Math.max(0, ...(bestand.folgen || []).map((f) => f.nummer || 0));
 if (meta.id !== undefined) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(meta.datum)) || Number.isNaN(Date.parse(meta.datum))) fehler.push('folge.json: „datum“ muss JJJJ-MM-TT sein (Erscheinungstag, also der Montag).');
-  else if (new Date(meta.datum + 'T12:00:00Z').getUTCDay() !== 1) hinweise.push(`folge.json: ${meta.datum} ist kein Montag – stimmt das?`);
+  else if (new Date(meta.datum + 'T12:00:00Z').getUTCDay() !== 1 && !args.includes('--kein-montag')) fehler.push(`folge.json: ${meta.datum} ist kein Montag. Die Folge wird am Sonntagabend geschrieben und erscheint am Montag danach – „datum“ (und damit „id“) auf diesen Montag setzen. Für eine Sonderfolge an einem anderen Tag: --kein-montag anhängen.`);
   if (meta.id !== `${meta.datum}-${slug}`) fehler.push(`folge.json: „id“ muss „${meta.datum}-${slug}“ sein.`);
   if (!Number.isInteger(meta.nummer) || meta.nummer < 1) fehler.push('folge.json: „nummer“ muss eine ganze Zahl sein.');
   else if (!vorhanden && meta.nummer !== hoechste + 1) fehler.push(`folge.json: „nummer“ muss ${hoechste + 1} sein (bisher höchste: ${hoechste}).`);
@@ -123,7 +123,7 @@ if (skript) {
   else {
     const w = Number((probe.stdout.match(/(\d+) gesprochene Wörter/) || [])[1]);
     const g = probe.stdout.match(/Größter Teil: (\d+) Zeichen \(Grenze (\d+)\)/);
-    if (!w || w < WOERTER[0] || w > WOERTER[1]) fehler.push(`${w || '?'} gesprochene Wörter – gewünscht ${WOERTER[0]}–${WOERTER[1]} (≈ 15–20 Minuten).`);
+    if (!w || w < WOERTER[0] || w > WOERTER[1]) fehler.push(`${w || '?'} gesprochene Wörter – gewünscht ${WOERTER[0]}–${WOERTER[1]} (≈ 20–25 Minuten).`);
     if (g && Number(g[1]) > Number(g[2])) fehler.push(`Ein Teil hat ${g[1]} Zeichen (Grenze ${g[2]}) – Abschnitt teilen.`);
     console.log(probe.stdout.trim().split('\n').slice(0, 4).join('\n'));
   }
@@ -166,10 +166,17 @@ const git = (a, still = false) => execFileSync('git', a, { cwd: REPO, encoding: 
 const versuch = (a) => { try { git(a); return true; } catch { return false; } };
 const identitaet = (() => { try { return git(['config', 'user.email'], true).trim(); } catch { return ''; } })()
   ? [] : ['-c', 'user.name=Boniblatt-Podcast', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com'];
-git(['add', '--', PFAD]);
+// Tokenverbrauch dieses Laufs festhalten (daten/verbrauch.json – Verwaltung und Tagesbericht rechnen daraus den Anteil am Kontingent); darf nie stören
+const mit = [PFAD];
+try {
+  const { verbrauchErfassen } = await import('../../werkzeuge/verbrauch.mjs');
+  const v = await verbrauchErfassen('podcast', meta.datum);
+  if (v.fehlt) console.log(`Verbrauch nicht erfasst: ${v.fehlt}.`); else { mit.push('daten/verbrauch.json'); console.log(`Verbrauch erfasst: ${v.eingabe + v.cache_schreiben} Tokens neu gelesen, ${v.ausgabe} geschrieben.`); }
+} catch (e) { console.log('Verbrauch nicht erfasst: ' + e.message); }
+git(['add', '--', ...mit]);
 const geaendert = (() => { try { git(['diff', '--cached', '--quiet', '--', PFAD], true); return false; } catch { return true; } })();
 if (!geaendert) { console.log('Nichts Neues hochzuladen – der Ordner ist schon so im Repository.'); process.exit(0); }
-git([...identitaet, 'commit', '-q', '-m', `Podcast: Skript Folge ${meta.nummer} – ${meta.titel}`, '--', PFAD]);
+git([...identitaet, 'commit', '-q', '-m', `Podcast: Skript Folge ${meta.nummer} – ${meta.titel}`, '--', ...mit]);
 for (let n = 1; n <= 3; n++) {
   if (versuch(['push', '-q', 'origin', 'HEAD:main'])) {
     console.log(`Skript auf main. Die Action „Podcast produzieren“ nimmt jetzt auf und veröffentlicht die Folge (etwa 15 Minuten).`);

@@ -1,0 +1,48 @@
+/* Titelleiste („Zeitungskopf“) – gemeinsam für die Ausgabe (index.html), die Podcast-Seite und den Fundstück-Kalender.
+   Oben eine feine Zeile mit den Wegen woandershin (nur Schrift), darunter groß der Name. Aufbau im HTML:
+     <header id="kopf" class="zk …"><nav class="kopf-wege">…Verweise…</nav><div class="kopf-zeile"><h1|p class="marke bb-marke">…</h1|p></div></header>
+   Auf der Ausgabe folgen Datum und Bereiche (blatt/bb.css, blatt/bb.js), auf den anderen Seiten deren eigener Inhalt.
+   Wird nach den übrigen Stildateien der Seite eingebunden. */
+.zk{--kt:#1f1c18}
+[data-thema="dunkel"] .zk,[data-thema="dunkel"] #kopf.zk{--kt:#f2ede4;background:#0e0d0c}   /* dunkles Thema (Podcast-Seite) */
+
+/* ---- Zeile der Wege ---- */
+.kopf-wege{display:flex;justify-content:center;align-items:center;gap:10px;padding:16px 16px 0}
+.kopf-info,.kopf-podcast{position:relative;display:inline-flex;align-items:center;gap:6px;margin:0;padding:8px 12px;border:0;border-radius:999px;background:transparent;
+  color:color-mix(in srgb,var(--kt,#1f1c18) 74%,transparent);font:540 13.5px/1 "Bricolage Grotesque","Segoe UI",system-ui,sans-serif;letter-spacing:.005em;text-decoration:none;white-space:nowrap;cursor:pointer;
+  transition:background .25s,color .25s}
+.kopf-info i{font-style:normal}
+/* die zarte Fläche nur mit Maus: Auf Tastbildschirmen bliebe sie nach dem Antippen stehen */
+@media (hover:hover){.kopf-info:hover,.kopf-podcast:hover{color:var(--kt,#1f1c18);background:color-mix(in srgb,var(--kt,#1f1c18) 8%,transparent)}}
+.kopf-info:active,.kopf-podcast:active{background:color-mix(in srgb,var(--kt,#1f1c18) 14%,transparent)}
+.kopf-heim b{font-weight:inherit;margin-right:1px;opacity:.7}   /* Pfeil vor „Ausgabe“ */
+@media (max-width:1180px){.kopf-weg i{display:none}}   /* kurze Namen: „Kalender“, „Archiv“ */
+
+/* ---- Neue Podcast-Folge (die Seite setzt „neu“ am Erscheinungstag und am Tag danach): Der Verweis bleibt in der Zeile wie die anderen,
+   trägt aber volle Schriftfarbe, ein kleines rotes „neu“ – und davor vier feine Balken, die sich wie ein Tonpegel bewegen.
+   Die Balken wachsen nur in der Höhe (transform), das kostet den Browser nichts. ---- */
+.kp-takt{display:none;flex:none;align-items:flex-end;gap:2px;height:12px;margin-right:1px}
+.kp-takt i{display:block;width:2px;height:100%;border-radius:1px;background:#c8102e;transform-origin:50% 100%;animation:kp-takt 1.05s ease-in-out infinite alternate}
+.kp-takt i:nth-child(1){animation-duration:.95s;animation-delay:-.2s}.kp-takt i:nth-child(2){animation-duration:1.25s;animation-delay:-.7s}
+.kp-takt i:nth-child(3){animation-duration:.8s;animation-delay:-.45s}.kp-takt i:nth-child(4){animation-duration:1.4s;animation-delay:-1s}
+@keyframes kp-takt{from{transform:scaleY(.28)}to{transform:scaleY(1)}}
+.kopf-podcast.neu{color:var(--kt,#1f1c18);font-weight:620}
+.kopf-podcast.neu .kp-takt{display:inline-flex}
+.kopf-podcast.neu::after{content:"neu";align-self:flex-start;margin:-2px 0 0 -2px;color:#c8102e;font:680 10.5px/1 "Bricolage Grotesque","Segoe UI",system-ui,sans-serif;letter-spacing:.01em}
+html.intro-vorn .kp-takt i{animation-play-state:paused}   /* solange das Startbild den Bildschirm füllt */
+@media (prefers-reduced-motion:reduce){.kp-takt i{animation:none}.kp-takt i:nth-child(odd){transform:scaleY(.55)}}
+
+/* ---- Der Name ---- */
+.zk .kopf-zeile{display:flex;justify-content:center;max-width:none;margin:0;padding:16px 16px 0}
+.zk .marke{justify-self:center;margin:0;line-height:0}
+.zk .bb-marke a{display:inline-flex;align-items:center;gap:clamp(8px,1.4vw,20px);max-width:100%;color:var(--kt,#1f1c18);text-decoration:none}
+.zk .bb-marke img{display:block;width:auto!important;height:clamp(46px,6.6vw,92px)!important;margin:0!important}
+.zk .bb-wort{font-family:"Fraunces",serif;font-weight:640;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;letter-spacing:-.04em;font-size:clamp(31px,6vw,84px);line-height:1;white-space:nowrap}
+.zk .bb-wort i{font-style:italic;font-weight:420}.zk .bb-wort b{color:#c8102e}
+
+@media (max-width:760px){
+  .kopf-wege{justify-content:space-between;gap:0;max-width:440px;margin:0 auto;padding:10px 8px 0}
+  .kopf-info,.kopf-podcast{padding:8px}
+  .zk .kopf-zeile{padding-top:12px}
+}
+@media (max-width:350px){.kopf-wege{padding:10px 2px 0}.kopf-info,.kopf-podcast{padding:8px 6px;font-size:13px}.kp-takt{gap:1.5px}}

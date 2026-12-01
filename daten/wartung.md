@@ -4,6 +4,15 @@ Protokoll der Quellenreparaturen durch die Morgenroutine (REDAKTION.md, Abschnit
 Neueste Einträge oben, eine Zeile je Quelle und Eingriff:
 `- JJJJ-MM-TT · <id> · was geändert wurde (alt → neu) · Ergebnis`
 
+## 2026-11-30 · Qualitätsprüfung
+
+- Lage: 55 ok, 1 auffällig (dji, HTTP 415 wechselhaft; Probe von hier liefert 30 Einträge – Netzaussetzer, nicht angefasst), 1 still (agj), startchancen pausiert. Keine Versuche, keine Schnappschüsse.
+- agj: veröffentlicht laut Seite wirklich nichts Neueres (letzter Beitrag 09.10.2026) · `takt_tage` 70 gesetzt · nicht mehr still.
+- merkurist: Muster `^/mainz/(?!rubriken/)[a-z0-9-]{16,}` → `^/mainz/(?!rubriken/)(?:[a-z0-9-]+/)?[a-z0-9-]{16,}-art-[0-9]+` · offline vorher 6 (alle alt), nachher 17 Artikel, 11 neu, Daten 27.–29.11.
+- Stichprobe: merkurist Lücke (behoben), sensor aktuell, übrige nicht prüfbar (WebFetch verweigert / keine Liste).
+- Abruftakt: az (2 Feeds) und destatis hochgestuft (stündlich) per abruf-takt --anwenden.
+- Ausgaben, Gremien, Webseite, Termine: siehe Lauf; keine Eingriffe.
+
 ## 2026-11-23 · Qualitätsprüfung
 
 - Lage: 48 ok, 1 auffällig (paritaet, Timeout 1. Lauf), 1 gestört (bundesrat, Timeout seit 4 Läufen), 6 still (wohnbau-mainz, igfh, kommune360, startchancen, bagljae, bag-ssg), afet pausiert. Keine offenen Versuche, keine Schnappschüsse, Laufprotokoll ohne Fehler.

@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-29T19:34:03.442Z",
+ "stand": "2026-12-01T05:45:32.018Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -7,9 +7,9 @@
    "kurz": "Ratsinfo Mainz",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 6,
-   "zustand": "ok",
-   "hinweis": "unauffällig – 6 Treffer"
+   "treffer": 0,
+   "zustand": "auffaellig",
+   "hinweis": "keine brauchbaren Treffer (3. Lauf in Folge)"
   },
   {
    "id": "stadt-mainz",
@@ -37,9 +37,9 @@
    "kurz": "Merkurist",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 6,
+   "treffer": 16,
    "zustand": "ok",
-   "hinweis": "unauffällig – 6 Treffer"
+   "hinweis": "unauffällig – 16 Treffer"
   },
   {
    "id": "sensor",
@@ -77,9 +77,9 @@
    "kurz": "SWR Aktuell",
    "ebene": "land",
    "ok": true,
-   "treffer": 43,
+   "treffer": 40,
    "zustand": "ok",
-   "hinweis": "unauffällig – 38 Treffer"
+   "hinweis": "unauffällig – 35 Treffer"
   },
   {
    "id": "landtag",
@@ -199,7 +199,7 @@
    "ok": true,
    "treffer": 30,
    "zustand": "ok",
-   "hinweis": "unauffällig – 30 Treffer"
+   "hinweis": "unauffällig – 30 Treffer (über den Umweg geholt)"
   },
   {
    "id": "spiegel",
@@ -286,10 +286,10 @@
    "name": "Deutsches Jugendinstitut",
    "kurz": "DJI",
    "ebene": "fach",
-   "ok": false,
-   "treffer": 0,
-   "zustand": "auffaellig",
-   "hinweis": "Abruffehler (1. Lauf in Folge): www.dji.de: HTTP 415"
+   "ok": true,
+   "treffer": 30,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 30 Treffer"
   },
   {
    "id": "difu",
@@ -347,9 +347,9 @@
    "kurz": "IGfH",
    "ebene": "fach",
    "ok": true,
-   "treffer": 4,
+   "treffer": 5,
    "zustand": "ok",
-   "hinweis": "unauffällig – 4 Treffer"
+   "hinweis": "unauffällig – 5 Treffer"
   },
   {
    "id": "afet",
@@ -416,10 +416,10 @@
    "name": "Deutscher Bildungsserver",
    "kurz": "Bildungsserver",
    "ebene": "fach",
-   "ok": true,
-   "treffer": 13,
+   "ok": false,
+   "treffer": 0,
    "zustand": "ok",
-   "hinweis": "unauffällig – 13 Treffer"
+   "hinweis": "letzter Abruf nicht erreichbar (www.bildungsserver.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
   },
   {
    "id": "sozial-de",
@@ -560,6 +560,276 @@
    "treffer": 10,
    "zustand": "ok",
    "hinweis": "unauffällig – 9 Treffer"
+  },
+  {
+   "id": "polizei-mainz",
+   "name": "Polizeipräsidium Mainz – Pressemeldungen (Presseportal Blaulicht)",
+   "kurz": "Polizei Mainz",
+   "ebene": "mainz",
+   "ok": true,
+   "treffer": 15,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 15 Treffer"
+  },
+  {
+   "id": "mwwg",
+   "name": "Ministerium für Wissenschaft, Weiterbildung und Gesundheit RLP – Pressemitteilungen",
+   "kurz": "Gesundheitsministerium RLP",
+   "ebene": "land",
+   "ok": true,
+   "treffer": 10,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 10 Treffer"
+  },
+  {
+   "id": "mjv",
+   "name": "Ministerium der Justiz und für Verbraucherschutz RLP – Pressemitteilungen",
+   "kurz": "Justizministerium RLP",
+   "ebene": "land",
+   "ok": true,
+   "treffer": 10,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 10 Treffer"
+  },
+  {
+   "id": "rechnungshof-rlp",
+   "name": "Rechnungshof Rheinland-Pfalz – Aktuelles",
+   "kurz": "Rechnungshof RLP",
+   "ebene": "land",
+   "ok": true,
+   "treffer": 5,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 5 Treffer"
+  },
+  {
+   "id": "lss-rlp",
+   "name": "Landesstelle für Suchtfragen Rheinland-Pfalz (LIGA) – Aktuelles",
+   "kurz": "Landesstelle Sucht RLP",
+   "ebene": "land",
+   "ok": true,
+   "treffer": 10,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 10 Treffer"
+  },
+  {
+   "id": "landkreistag-rlp",
+   "name": "Landkreistag Rheinland-Pfalz – Aktuelles",
+   "kurz": "Landkreistag RLP",
+   "ebene": "land",
+   "ok": true,
+   "treffer": 8,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 8 Treffer"
+  },
+  {
+   "id": "gstb-rlp",
+   "name": "Gemeinde- und Städtebund Rheinland-Pfalz – Aktuelles und Pressemeldungen",
+   "kurz": "GStB RLP",
+   "ebene": "land",
+   "ok": true,
+   "treffer": 8,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 8 Treffer"
+  },
+  {
+   "id": "volksfreund",
+   "name": "Trierischer Volksfreund",
+   "kurz": "Volksfreund",
+   "ebene": "land",
+   "ok": true,
+   "treffer": 60,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 60 Treffer"
+  },
+  {
+   "id": "wochenblatt-reporter",
+   "name": "Wochenblatt Reporter (Pfalz)",
+   "kurz": "Wochenblatt Reporter",
+   "ebene": "land",
+   "ok": true,
+   "treffer": 200,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 200 Treffer"
+  },
+  {
+   "id": "bmg",
+   "name": "Bundesministerium für Gesundheit – Pressemitteilungen",
+   "kurz": "Bundesgesundheitsministerium",
+   "ebene": "bund",
+   "ok": true,
+   "treffer": 417,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 417 Treffer"
+  },
+  {
+   "id": "drogenbeauftragter",
+   "name": "Beauftragter der Bundesregierung für Sucht- und Drogenfragen – Presse",
+   "kurz": "Bundesdrogenbeauftragter",
+   "ebene": "bund",
+   "ok": true,
+   "treffer": 10,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 10 Treffer"
+  },
+  {
+   "id": "bundestag-gesundheit",
+   "name": "Deutscher Bundestag – Gesundheit",
+   "kurz": "Bundestag (Gesundheit)",
+   "ebene": "bund",
+   "ok": true,
+   "treffer": 15,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 15 Treffer"
+  },
+  {
+   "id": "bgbl",
+   "name": "Bundesgesetzblatt (recht.bund.de)",
+   "kurz": "Bundesgesetzblatt",
+   "ebene": "bund",
+   "ok": true,
+   "treffer": 500,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 500 Treffer"
+  },
+  {
+   "id": "tagesschau",
+   "name": "tagesschau.de",
+   "kurz": "Tagesschau",
+   "ebene": "bund",
+   "ok": true,
+   "treffer": 128,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 128 Treffer"
+  },
+  {
+   "id": "dlf",
+   "name": "Deutschlandfunk",
+   "kurz": "Deutschlandfunk",
+   "ebene": "bund",
+   "ok": true,
+   "treffer": 345,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 345 Treffer"
+  },
+  {
+   "id": "aerztezeitung",
+   "name": "Ärzte Zeitung",
+   "kurz": "Ärzte Zeitung",
+   "ebene": "bund",
+   "ok": true,
+   "treffer": 51,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 51 Treffer"
+  },
+  {
+   "id": "dbdd",
+   "name": "Deutsche Beobachtungsstelle für Drogen und Drogensucht (DBDD) – Aktuelles",
+   "kurz": "DBDD",
+   "ebene": "fach",
+   "ok": true,
+   "treffer": 3,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 3 Treffer"
+  },
+  {
+   "id": "ift",
+   "name": "IFT Institut für Therapieforschung – Aktuelles",
+   "kurz": "IFT",
+   "ebene": "fach",
+   "ok": true,
+   "treffer": 10,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 10 Treffer"
+  },
+  {
+   "id": "fdr",
+   "name": "Fachverband Drogen- und Suchthilfe (fdr)",
+   "kurz": "fdr",
+   "ebene": "fach",
+   "ok": true,
+   "treffer": 10,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 10 Treffer"
+  },
+  {
+   "id": "dhs",
+   "name": "Deutsche Hauptstelle für Suchtfragen (DHS) – Aktuelles",
+   "kurz": "DHS",
+   "ebene": "fach",
+   "ok": true,
+   "treffer": 10,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 10 Treffer"
+  },
+  {
+   "id": "konturen",
+   "name": "KONTUREN online – Fachportal zu Sucht und sozialen Fragen",
+   "kurz": "konturen.de",
+   "ebene": "fach",
+   "ok": true,
+   "treffer": 20,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 20 Treffer"
+  },
+  {
+   "id": "dg-sas",
+   "name": "Deutsche Gesellschaft für Soziale Arbeit in der Suchthilfe (DG-SAS) – Newsletter",
+   "kurz": "DG-SAS",
+   "ebene": "fach",
+   "ok": true,
+   "treffer": 1,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 1 Treffer"
+  },
+  {
+   "id": "dgs",
+   "name": "Deutsche Gesellschaft für Suchtmedizin (DGS)",
+   "kurz": "DG Suchtmedizin",
+   "ebene": "fach",
+   "ok": true,
+   "treffer": 10,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 10 Treffer"
+  },
+  {
+   "id": "bagw",
+   "name": "BAG Wohnungslosenhilfe – Neues",
+   "kurz": "BAG Wohnungslosenhilfe",
+   "ebene": "fach",
+   "ok": true,
+   "treffer": 6,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 6 Treffer"
+  },
+  {
+   "id": "aidshilfe",
+   "name": "Deutsche Aidshilfe – Meldungen und Pressemitteilungen",
+   "kurz": "Deutsche Aidshilfe",
+   "ebene": "fach",
+   "ok": true,
+   "treffer": 9,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 9 Treffer"
+  },
+  {
+   "id": "caritas",
+   "name": "Deutscher Caritasverband – Pressemeldungen",
+   "kurz": "Caritas",
+   "ebene": "fach",
+   "ok": true,
+   "treffer": 10,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 10 Treffer"
+  },
+  {
+   "id": "diakonie",
+   "name": "Diakonie Deutschland – Pressemitteilungen",
+   "kurz": "Diakonie",
+   "ebene": "fach",
+   "ok": true,
+   "treffer": 40,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 40 Treffer"
   }
  ]
 }

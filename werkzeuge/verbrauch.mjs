@@ -21,6 +21,21 @@ import { berlinDay, readJson, writeJson } from "./lib.mjs";
 
 const BEHALTEN = 150, FRISCH_MS = 6 * 36e5;
 
+// ---- Rechenwert und Anteil am 5-Stunden-Kontingent (Schätzung) ----
+// Den echten Anteil gibt Anthropic einem Lauf nicht heraus. Als Maß dient deshalb der Rechenwert des Laufs nach Listenpreis
+// (US-Dollar je Million Tokens: Eingabe, Ausgabe, Lesen aus dem Zwischenspeicher; Schreiben in den Zwischenspeicher = 1,25 × Eingabe).
+export const PREISE = { fable: [8, 40, 0.2], mythos: [8, 40, 0.2], opus: [4, 20, 0.2], sonnet: [2, 10, 0.1], haiku: [1, 5, 0.1] };
+// Geeicht am 1.12.2026 im Tarif für 100 € (Max, fünffaches Kontingent): 29 % des 5-Stunden-Kontingents entsprachen rund 25 $
+// Rechenwert, 100 % also etwa 85 $. Der Herausgeber will am Tarif für 20 € (Pro, ein Fünftel davon) gemessen werden: rund 17 $.
+// Gerechnet wird etwas vorsichtiger – die Anzeige überschätzt den Anteil eher, als ihn zu unterschätzen.
+export const FENSTER_USD = 15;
+export const BUDGET_ANTEIL = 0.30;        // Vorgabe des Herausgebers: höchstens etwa 30 % eines Fensters im 20-€-Tarif; der Podcast läuft dafür sonntagabends in einem eigenen Fenster
+export function rechenwert(l) {
+  const [ein, aus, lesen] = PREISE[Object.keys(PREISE).find(k => String(l.modell || "").includes(k)) || "sonnet"];
+  return ((l.eingabe || 0) * ein + (l.cache_schreiben || 0) * ein * 1.25 + (l.cache_lesen || 0) * lesen + (l.ausgabe || 0) * aus) / 1e6;
+}
+export const anteil = l => rechenwert(l) / FENSTER_USD;
+
 async function protokolle(ordner, tiefe = 0, out = []) {
   for (const e of await readdir(ordner, { withFileTypes: true }).catch(() => [])) {
     const p = path.join(ordner, e.name);
@@ -54,10 +69,10 @@ export async function verbrauchErfassen(art = "ausgabe", datum = berlinDay()) {
   if (!frisch) eintrag.fehlt = "kein Sitzungsprotokoll gefunden";
   else {
     const z = await zaehlen(frisch.p);
-    eintrag = z.anfragen ? { ...eintrag, ...z } : { ...eintrag, fehlt: "Protokoll ohne Verbrauchsangaben" };
+    eintrag = z.anfragen ? { ...eintrag, ...z, usd: Math.round(rechenwert(z) * 1000) / 1000 } : { ...eintrag, fehlt: "Protokoll ohne Verbrauchsangaben" };
   }
   const daten = await readJson("daten/verbrauch.json", { laeufe: [] });
-  daten.info = "Tokenverbrauch der Claude-Läufe, geschrieben von werkzeuge/verbrauch.mjs. eingabe = neu gelesene Tokens, cache_schreiben/cache_lesen = Zwischenspeicher, ausgabe = geschriebene Tokens.";
+  daten.info = "Tokenverbrauch der Claude-Läufe, geschrieben von werkzeuge/verbrauch.mjs. eingabe = neu gelesene Tokens, cache_schreiben/cache_lesen = Zwischenspeicher, ausgabe = geschriebene Tokens, usd = Rechenwert nach Listenpreis (Maß für den Anteil am 5-Stunden-Kontingent, siehe werkzeuge/verbrauch.mjs).";
   daten.laeufe = [eintrag, ...(daten.laeufe || []).filter(l => !(l.datum === datum && l.art === art))].sort((a, b) => b.datum.localeCompare(a.datum)).slice(0, BEHALTEN);
   await writeJson("daten/verbrauch.json", daten);
   return eintrag;

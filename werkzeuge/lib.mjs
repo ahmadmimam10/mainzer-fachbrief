@@ -58,7 +58,8 @@ const MONATE = ["januar", "februar", "märz", "april", "mai", "juni", "juli", "a
 
 /** Datum aus RSS-, ISO- oder deutscher Schreibweise als YYYY-MM-DD (Berliner Tag). */
 export function parseDate(raw) {
-  const s = text(raw);
+  // „Mon, 30 Nov 2026 00:00:00 CET“: Date kennt die mitteleuropäischen Kürzel nicht
+  const s = text(raw).replace(/\b(?:CEST|MESZ)\b/, "+0200").replace(/\b(?:CET|MEZ)\b/, "+0100");
   if (!s) return "";
   if (/\d{1,2}:\d{2}/.test(s) && (/[a-z]{3},?\s+\d{1,2}\s+[a-z]{3}\s+\d{4}/i.test(s) || /\d{4}-\d{2}-\d{2}T/.test(s))) {
     const d = new Date(s);

@@ -81,11 +81,23 @@
     }
     if (abspielen) spielen();
   }
+  // Alle Folgen als Liste: je Folge eine Zeile über die ganze Breite – links klein die beiden Stimmen der Folge (Hauptmoderation und
+  // zweite Stimme, Bilder aus daten/podcast-besetzung.json), daneben Nummer, Titel und Kurztext. So bleibt es auch bei 20 Folgen überschaubar.
+  let besetzung = null;
+  const kopf = (g) => g ? `<span class="pc-kopf" style="--nr:${+g.farbe || 0}">${g.bild ? `<img src="${esc(g.bild)}" alt="" width="384" height="384" loading="lazy" decoding="async">` : `<b>${esc(g.name.charAt(0))}</b>`}</span>` : "";
+  function koepfe(f) {
+    const fig = (besetzung && besetzung.figuren) || {};
+    const paar = [fig[besetzung && besetzung.gastgeber], fig[f.gast && f.gast.key]].filter(Boolean);
+    if (!paar.length) return "";
+    return `<div class="pc-koepfe"><span class="pc-paar" aria-hidden="true">${paar.map(kopf).join("")}</span><span class="pc-namen">${paar.map((g) => esc(g.name)).join(" und ")}</span></div>`;
+  }
   function zeigeListe() {
-    liste.innerHTML = folgen.map((f, i) => `<article class="k da pc-folge" style="--i:${i}" data-id="${esc(f.id)}" tabindex="0" role="button" aria-label="Folge ${f.nummer} abspielen: ${esc(f.titel)}">
-        <span class="pc-nr"><span>Folge ${f.nummer} · ${datumKurz(f.datum)}</span><span>${Math.round(f.dauer / 60)} Min.</span></span>
+    const mit = (f) => { const n = [besetzung?.figuren?.[besetzung.gastgeber]?.name, f.gast?.name].filter(Boolean); return n.length ? ` mit ${n.join(" und ")}` : ""; };
+    liste.innerHTML = folgen.map((f, i) => `<article class="k da pc-folge" style="--i:${Math.min(i, 8)}" data-id="${esc(f.id)}" tabindex="0" role="button" aria-label="Folge ${f.nummer} abspielen: ${esc(f.titel)}${esc(mit(f))}">
+        ${koepfe(f)}
+        <span class="pc-nr"><span>${istNeu(f) ? "<b>Neu</b> · " : ""}Folge ${f.nummer}</span><i> · </i><span>${datumKurz(f.datum)} · ${Math.round(f.dauer / 60)} Min.</span></span>
         <h4>${esc(f.titel)}</h4><p>${esc(f.beschreibung)}</p>
-        <div class="unten"><span>${istNeu(f) ? "Neu · " : ""}Anhören</span><span class="pfeil">${SPIEL}</span></div></article>`).join("")
+        <span class="pc-los" aria-hidden="true">${SPIEL}</span></article>`).join("")
       + `<div class="k da pc-folge pc-bald" aria-hidden="true"><strong>Die nächste Folge</strong><p>erscheint nächsten Montag.</p></div>`;
     document.getElementById("pc-anzahl").textContent = folgen.length === 1 ? "1 Folge" : `${folgen.length} Folgen`;
     liste.querySelectorAll(".pc-folge[data-id]").forEach((k) => {
@@ -268,7 +280,9 @@
 
   // ---------- Laden ----------
   // Folgen, die in der Verwaltung ausgeblendet wurden (blatt/lage.js), tauchen hier nicht auf – auch nicht über einen alten Link.
-  Promise.all([fetch("daten/podcast.json", { cache: "no-cache" }).then((r) => r.json()), window.BONIBLATT_LAGE || Promise.resolve(null)]).then(([d, lage]) => {
+  const besetzungLaden = fetch("daten/podcast-besetzung.json", { cache: "no-cache" }).then((r) => r.json()).catch(() => null);
+  Promise.all([fetch("daten/podcast.json", { cache: "no-cache" }).then((r) => r.json()), window.BONIBLATT_LAGE || Promise.resolve(null), besetzungLaden]).then(([d, lage, b]) => {
+    besetzung = b;
     const weg = new Set((lage && lage.versteckt) || []);
     folgen = (d.folgen || []).filter((f) => !weg.has(f.id)).sort((a, b) => b.datum.localeCompare(a.datum) || b.nummer - a.nummer);
     if (!folgen.length) { buehne.querySelector(".pc-text").textContent = "Die erste Folge erscheint bald."; return; }
@@ -278,7 +292,8 @@
   }).catch(() => { buehne.querySelector(".pc-text").textContent = "Die Folgen konnten nicht geladen werden."; });
 
   // ---------- Wer hier spricht: die Figuren (daten/podcast-besetzung.json, Bilder unter bilder/figuren/) ----------
-  fetch("daten/podcast-besetzung.json", { cache: "no-cache" }).then((r) => r.json()).then((b) => {
+  besetzungLaden.then((b) => {
+    if (!b) return;
     const alle = Object.entries(b.figuren || {}).filter(([, f]) => f.vorstellung);
     if (!alle.length) return;
     alle.sort(([a], [c]) => (c === b.gastgeber) - (a === b.gastgeber));
@@ -290,6 +305,7 @@
         <div class="pc-wer"><h4>${esc(f.name)}</h4>
           <p class="pc-rolle">${esc(f.rolle)}${haupt ? ", Hauptmoderation" : ""}</p>
           <p class="pc-ueber">${esc(f.vorstellung)}</p>
+          ${(f.glaubenssaetze || []).length ? `<div class="pc-glaube"><p class="pc-glaube-titel">Glaubenssätze</p><ul>${f.glaubenssaetze.map((s) => `<li>„${esc(s)}“</li>`).join("")}</ul></div>` : ""}
           ${themen ? `<p class="pc-themen">${esc(themen)}</p>` : ""}</div></article>`; }).join("");
     document.getElementById("pc-runde").hidden = false;
   }).catch(() => {});

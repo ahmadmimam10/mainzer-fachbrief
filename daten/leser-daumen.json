@@ -1,6 +1,6 @@
 {
  "info": "Leserstimmen „relevant ja/nein“ von der Startseite: je Monat und Meldung die Zahl der Daumen hoch und runter (anonym). Geholt von werkzeuge/stimmen.mjs; Auswertung: node werkzeuge/stimmen.mjs leser",
- "stand": "2026-11-29T16:13:02.009Z",
+ "stand": "2026-12-01T00:02:28.729Z",
  "monate": {
   "2026-11": [
    {
@@ -54,6 +54,16 @@
     "quelle": "staedtetag"
    },
    {
+    "id": "27e1a09fda",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "„Mainzer Ferien“: Erstklässler haben bei der Anmeldung Vorrang",
+    "ressort": "jugendhilfeplanung",
+    "ausgabe": "2026-11-30",
+    "stufe": "wichtig",
+    "quelle": "az"
+   },
+   {
     "id": "2f81f22431",
     "hoch": 1,
     "runter": 0,
@@ -72,6 +82,16 @@
     "ausgabe": "2026-11-20",
     "stufe": "kurz",
     "quelle": "swr"
+   },
+   {
+    "id": "376d4356bc",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Paritätischer: Kita-Startchancen-Gesetz hat hohe Ansprüche, aber sinkende Finanzierung",
+    "ressort": "jugendhilfeplanung",
+    "ausgabe": "2026-11-30",
+    "stufe": "wichtig",
+    "quelle": "jugendhilfeportal"
    },
    {
     "id": "3a4358571c",
@@ -171,6 +191,16 @@
     "ressort": "jugendhilfeplanung",
     "ausgabe": "2026-11-27",
     "stufe": "wichtig",
+    "quelle": "jugendhilfeportal"
+   },
+   {
+    "id": "79e7545b34",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Weniger Kinder, weniger Jugendliche: KomDat Fokus rechnet Folgen für die Jugendhilfe bis 2040 durch",
+    "ressort": "jugendhilfeplanung",
+    "ausgabe": "2026-11-30",
+    "stufe": "aufmacher",
     "quelle": "jugendhilfeportal"
    },
    {

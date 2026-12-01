@@ -1,6 +1,6 @@
 {
  "info": "Häkchen aus der Verwaltung (Vergleich Claude ↔ DeepSeek): je Ausgabe die Meldungen und Gremien-Notizen, die nur eine Seite hatte, und ob sie in die Zeitung gehören (rein). Geholt von werkzeuge/stimmen.mjs; Auswertung: node werkzeuge/stimmen.mjs abgleich",
- "stand": "2026-11-29T16:13:02.009Z",
+ "stand": "2026-12-01T06:44:17.854Z",
  "tage": {
   "2026-11-20": {
    "tag": "2026-11-20",
@@ -729,6 +729,178 @@
      "rein": true,
      "id": "10ec744ded",
      "titel": "Viel Kritik: Haushaltsdebatte im Mainzer Stadtrat"
+    }
+   ]
+  },
+  "2026-11-30": {
+   "tag": "2026-11-30",
+   "gesendet": "2026-11-30T08:25:33.874Z",
+   "stimmen": [
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "id": "27e1a09fda",
+     "titel": "„Mainzer Ferien“: Erstklässler haben bei der Anmeldung Vorrang"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": false,
+     "id": "f63d9fe049",
+     "titel": "So viel Geld bekommen die Ministerien 2027"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "id": "248b6ef967",
+     "titel": "Nationales Dialogforum: Sport soll fester Teil des Aufwachsens werden"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": true,
+     "id": "e45f181c63",
+     "titel": "Studie „Zukunft? Jugend fragen!“ veröffentlicht Chartbook 2025"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "claude",
+     "rein": true,
+     "id": "58c65e480a",
+     "titel": "Stadt Mainz stellt weitere Still- und Wickelorte vor"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "claude",
+     "rein": true,
+     "id": "d008d51338",
+     "titel": "Deutscher Kita-Preis 2026: Dresdner Kita und Bündnis aus Pirmasens ausgezeichnet"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "deepseek",
+     "rein": true,
+     "id": "0b6524a423",
+     "titel": "Bundestag: Antwort zur Förderung des Violence Prevention Network"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "id": "4d081a357e",
+     "titel": "Gedenkstele in Mainz soll an die Flutkatastrophe im Ahrtal erinnern"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": false,
+     "id": "39cfed92fa",
+     "titel": "Wegen Laub setzt die Stadt mehr eigenes Personal zur Reinigung ein"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "id": "6c289eca66",
+     "titel": "Unimedizin will nur drei der sechs Flächen für den Neubau prüfen lassen"
+    }
+   ]
+  },
+  "2026-12-01": {
+   "tag": "2026-12-01",
+   "gesendet": "2026-12-01T05:57:02.121Z",
+   "stimmen": [
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "id": "08498e0bca",
+     "titel": "Jugendmigrationsdienste zeigen bundesweit, was ihre Arbeit bewirkt"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": false,
+     "id": "3f77079b53",
+     "titel": "Umstrukturierung von „Demokratie Leben!“ gefährdet Dachverbandsarbeit der BAG Ausstieg"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "claude",
+     "rein": true,
+     "id": "ebfd7c3bcd",
+     "titel": "DGB: Elterngeld nachbessern, Mutterschutz erhalten"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "claude",
+     "rein": true,
+     "id": "c88f76ada8",
+     "titel": "Pflegeeltern bei der Elterngeldreform erneut nicht anspruchsberechtigt"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": false,
+     "id": "55f7557602",
+     "titel": "Hechtsheim: SPD will Stadtentwicklungsprozess wie in Finthen"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": false,
+     "id": "1950cce0ad",
+     "titel": "Mainz bekommt Gedenkort für Opfer der Ahrtal-Flut"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": false,
+     "id": "2d9bec44df",
+     "titel": "Bretzenheim bekommt erste Hundewiese in der Hinkelsteinerstraße"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": false,
+     "id": "36ed72b372",
+     "titel": "Abgestorbene Rosen in Mainz-Weisenau werden nicht ersetzt"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "deepseek",
+     "rein": false,
+     "id": "afa2725727",
+     "titel": "Mainz baut Carsharing um zehn Stationen aus"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "deepseek",
+     "rein": false,
+     "id": "70ba3918e3",
+     "titel": "0-Euro-Samstag bleibt auch 2027 bestehen"
     }
    ]
   }

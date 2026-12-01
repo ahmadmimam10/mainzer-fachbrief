@@ -2,14 +2,19 @@ name: Stimmen holen
 # Holt die Häkchen aus dem Vergleich Claude ↔ DeepSeek (Verwaltung) und die Leserstimmen „relevant ja/nein“ (Startseite)
 # vom Dienst (cloudflare/bestenliste) ins Repository: daten/abgleich-stimmen.json und daten/leser-daumen.json – dazu deine
 # Antworten auf die Monatsvorschläge des Qualitätsmanagers (daten/qm-antworten.json) und die Podcast-Themen
-# (daten/podcast-themen.json, gelesen von der Podcast-Wochenroutine montags um 2 Uhr).
+# (daten/podcast-themen.json, gelesen von der Podcast-Wochenroutine sonntags um 22 Uhr).
 # Gebraucht von den Anpassungs-Läufen des Abgleichs (ABGLEICH.md, nachts um 2:30 Uhr) und der Monatsauswertung des
 # Qualitätsmanagers (QUALITAET.md). Kein Schlüssel nötig: Der Dienst gibt nur aus, was danach ohnehin hier öffentlich liegt.
 on:
   schedule:
     - cron: "10 23 * * *"   # 0:10 Uhr Winterzeit – vor den nächtlichen Anpassungs-Läufen
     - cron: "10 11 * * *"   # 12:10 Uhr – damit der Stand tagsüber nicht alt wird
-    - cron: "20 0 * * 1"    # montags 1:20 Uhr Winterzeit – holt ein spät abgegebenes Podcast-Thema vor der Wochenroutine (2 Uhr)
+    - cron: "20 20 * * 0"   # sonntags 21:20 Uhr Winterzeit – holt ein spät abgegebenes Podcast-Thema vor der Wochenroutine (22 Uhr)
+  # GitHubs Zeitplan fällt oft aus oder kommt Stunden zu spät. Darauf verlässt sich die Podcast-Routine nicht: Sie lädt
+  # daten/anstoss-stimmen.txt hoch (werkzeuge/abruf-anstossen.mjs --stimmen) – der Push startet diesen Lauf sofort.
+  push:
+    branches: [main]
+    paths: ["daten/anstoss-stimmen.txt"]
   workflow_dispatch:
 
 permissions:
@@ -31,14 +36,17 @@ jobs:
         with:
           node-version: 22
       - name: Stimmen vom Dienst holen
-        run: node werkzeuge/stimmen.mjs holen || true
+        run: |
+          node werkzeuge/stimmen.mjs holen || true
+          # Stand dieses Laufs – daran erkennt werkzeuge/abruf-anstossen.mjs --stimmen, dass die Liste frisch ist (auch wenn sich nichts geändert hat)
+          date -u +%Y-%m-%dT%H:%M:%SZ > daten/stimmen-stand.txt
       - name: Speichern
         run: |
           git config user.name "Boniblatt-Stimmen"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           set +e                      # dieser Lauf schlägt nie „rot“ fehl und verschickt keine Mails
           # Jede Datei einzeln und nur, wenn es sie gibt: Fehlt eine (noch keine Antworten), bräche ein gemeinsames „git add“ ganz ab.
-          for f in daten/abgleich-stimmen.json daten/leser-daumen.json daten/qm-antworten.json daten/podcast-themen.json daten/podcast-ausgeblendet.json; do
+          for f in daten/abgleich-stimmen.json daten/leser-daumen.json daten/qm-antworten.json daten/podcast-themen.json daten/podcast-ausgeblendet.json daten/stimmen-stand.txt; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
           if git diff --cached --quiet; then echo "Nichts zu speichern."; exit 0; fi

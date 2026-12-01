@@ -8,7 +8,7 @@
 //
 // Anonyme Zählung (docs/blatt/zaehlung.js)
 //   POST /z → { a: "aufruf" | "klick" | "aktion", z: Ziel, t: Titel, g: "handy" | "pc" }
-//   Es wird nur hochgezählt: Tag, Art, Ziel, Anzahl. Keine Adresse, keine Kennung, kein Cookie, keine Uhrzeit –
+//   Es wird nur hochgezählt: Tag, Art, Ziel, Anzahl – seit Dezember 2026 zusätzlich je Stunde. Keine Adresse, keine Kennung, kein Cookie –
 //   aus den Zahlen lässt sich kein einzelner Besuch und keine Person ablesen.
 //
 // Lage der Seite und Rückmeldungen (docs/blatt/lage.js, docs/blatt/bb.js)
@@ -19,7 +19,7 @@
 //   GET /admin/lage → { lage: { pause, text, versteckt: [Folgen-Kennungen] }, liste: [ganze Bestenliste], rueck: [Rückmeldungen] }
 //     POST /admin/lage { pause?, text?, versteckt? } – Seite pausieren, Hinweistext, Podcast-Folgen ausblenden
 //     POST /admin/liste { name } – einen Eintrag aus der Bestenliste löschen · POST /admin/rueck { id } oder { alle: true } – Rückmeldungen löschen
-//   GET /admin/statistik?von=JJJJ-MM-TT&bis=JJJJ-MM-TT → Aufrufe und Klicks je Tag, Seiten, Geräte, Aktionen, meistgeklickte Links
+//   GET /admin/statistik?von=JJJJ-MM-TT&bis=JJJJ-MM-TT[&ab=1…23] → (ab: erster Tag erst ab dieser Stunde) Aufrufe und Klicks je Tag, Seiten, Geräte, Aktionen, meistgeklickte Links
 //   GET /admin/merk → { aus: [Kennungen] } · POST /admin/merk { id, aus: true|false } – welche Notizen des Qualitätsmanagers ausgeblendet sind
 //   GET /admin/wahl → { tage: { JJJJ-MM-TT: {…} } } · POST /admin/wahl { tag, stimmen: [...] } – Häkchen im Vergleich Claude ↔ DeepSeek
 //   GET /admin/daumen → { monate: { JJJJ-MM: [{ id, hoch, runter }] } } – Leserstimmen „relevant ja/nein“
@@ -79,7 +79,7 @@ const FEHL_MAX = 8, FEHL_GESAMT = 200, FEHL_SPERRE = 900;
 // Rückmeldungen der Leserinnen und Leser (KV „rueck“): nur Text, Seite und Zeitpunkt, höchstens RUECK_MAX, zu sehen nur in der Verwaltung.
 const FOLGE_ID = /^[a-z0-9][a-z0-9-]{3,60}$/, RUECK_MAX = 200, RUECK_SEITEN = ["start", "werkstatt", "kalender", "podcast"];
 const LAGE_LEER = { pause: false, text: "", versteckt: [], geaendert: "" };
-const RESSORTS = ["jugendhilfeplanung", "fruehe-hilfen", "quartiersmanagement"], KENNUNG = /^[A-Za-z0-9_-]{1,40}$/, MELDUNG = /^[0-9a-f]{10}$/;
+const RESSORTS = ["jugendhilfeplanung", "fruehe-hilfen", "quartiersmanagement", "drogenhilfe"], KENNUNG = /^[A-Za-z0-9_-]{1,40}$/, MELDUNG = /^[0-9a-f]{10}$/;
 
 const antwort = (daten, status, kopf) => new Response(JSON.stringify(daten), { status, headers: kopf });
 const lesen = async env => { try { const l = JSON.parse((await env.LISTE.get(SCHLUESSEL)) || "[]"); return Array.isArray(l) ? l : []; } catch { return []; } };
@@ -100,27 +100,40 @@ function zuViel(ip) {
   return ++e.n > 40;
 }
 
+// Stundengenaue Zählung (seit Dezember 2026): dieselben Zähler noch einmal je Stunde, damit sich in der Verwaltung „ab einer Uhrzeit“
+// auswählen lässt. Weiterhin nur Tag, Stunde, Art, Ziel, Anzahl – keine Adresse, keine Kennung. Die Tabelle legt der Dienst selbst an.
+const stunde = () => Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Berlin", hour: "2-digit", hourCycle: "h23" }).format(new Date())) % 24;
+let stdBereit = false;
+async function stdTabelle(env) {
+  if (stdBereit) return;
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS zaehlung_std (tag TEXT NOT NULL, std INTEGER NOT NULL, art TEXT NOT NULL, ziel TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (tag, std, art, ziel))").run();
+  stdBereit = true;
+}
+
 async function zaehlen(anfrage, env, herkunft, text) {
   let d; try { d = JSON.parse(text); } catch { return; }
   if (!d || typeof d !== "object" || zuViel(anfrage.headers.get("CF-Connecting-IP") || "?")) return;
   // Aufrufe von der lokalen Vorschau landen unter dem Tag „test“ und tauchen in keiner Auswertung auf
   const tag = herkunft.startsWith("http://") ? "test" : heute();
   const plus = (art, ziel) => env.DB.prepare("INSERT INTO zaehlung (tag, art, ziel, n) VALUES (?1, ?2, ?3, 1) ON CONFLICT(tag, art, ziel) DO UPDATE SET n = n + 1").bind(tag, art, ziel);
-  const sql = [];
+  const sql = [], std = [], h = stunde();
+  const plusStd = (art, ziel) => std.push(env.DB.prepare("INSERT INTO zaehlung_std (tag, std, art, ziel, n) VALUES (?1, ?2, ?3, ?4, 1) ON CONFLICT(tag, std, art, ziel) DO UPDATE SET n = n + 1").bind(tag, h, art, ziel));
   if (d.a === "aufruf" && SEITEN.includes(d.z)) {
-    sql.push(plus("aufruf", d.z));
-    if (d.g === "handy" || d.g === "pc") sql.push(plus("geraet", d.g));
+    sql.push(plus("aufruf", d.z)); plusStd("aufruf", d.z);
+    if (d.g === "handy" || d.g === "pc") { sql.push(plus("geraet", d.g)); plusStd("geraet", d.g); }
   } else if (d.a === "klick" && typeof d.z === "string") {
     let u; try { u = new URL(d.z); } catch { return; }
     if (!/^https?:$/.test(u.protocol) || d.z.length > 400) return;
     u.hash = "";
     const ziel = u.href, titel = String(d.t ?? "").replace(/\s+/g, " ").trim().slice(0, 160);
-    sql.push(plus("klick", ziel));
+    sql.push(plus("klick", ziel)); plusStd("klick", ziel);
     if (titel) sql.push(env.DB.prepare("INSERT OR IGNORE INTO titel (ziel, titel) VALUES (?1, ?2)").bind(ziel, titel));
   } else if (d.a === "aktion" && typeof d.z === "string" && AKTION.test(d.z)) {
-    sql.push(plus("aktion", d.z));
+    sql.push(plus("aktion", d.z)); plusStd("aktion", d.z);
   }
   if (sql.length) await env.DB.batch(sql);
+  // Die Stundenzähler dürfen die Tageszählung nie gefährden: eigener Schritt, Fehler bleiben folgenlos
+  if (std.length && tag !== "test") try { await stdTabelle(env); await env.DB.batch(std); } catch { /* beim nächsten Aufruf wieder */ }
 }
 
 async function daumen(anfrage, env, herkunft, text) {
@@ -279,17 +292,24 @@ async function verwaltung(anfrage, env, url, kopf) {
 
   const bis = TAG.test(url.searchParams.get("bis") || "") ? url.searchParams.get("bis") : heute();
   const von = TAG.test(url.searchParams.get("von") || "") ? url.searchParams.get("von") : new Date(Date.parse(bis) - 29 * 864e5).toISOString().slice(0, 10);
-  const wo = "tag BETWEEN ?1 AND ?2";
+  // „ab“ (1–23): Der erste Tag zählt erst ab dieser Stunde – aus den Stundenzählern; alle späteren Tage ganz, aus den Tageszählern.
+  // Gibt es für den ersten Tag noch keine Stundenzähler (vor ihrer Einführung), bleibt es beim ganzen Tag und „abOhne“ sagt das.
+  let ab = Math.trunc(Number(url.searchParams.get("ab"))); if (!(ab >= 1 && ab <= 23)) ab = 0;
+  let stundenSeit = null, abOhne = false;
+  try { await stdTabelle(env); stundenSeit = (await env.DB.prepare("SELECT MIN(tag) AS tag FROM zaehlung_std").first())?.tag || null; } catch { /* Tabelle noch nicht da */ }
+  if (ab && !(stundenSeit && von >= stundenSeit)) { abOhne = true; ab = 0; }
+  const quelle = ab ? "(SELECT tag, art, ziel, n FROM zaehlung WHERE tag > ?1 AND tag <= ?2 UNION ALL SELECT tag, art, ziel, n FROM zaehlung_std WHERE tag = ?1 AND std >= ?3)" : "(SELECT tag, art, ziel, n FROM zaehlung WHERE tag BETWEEN ?1 AND ?2)";
+  const mit = q => ab ? q.bind(von, bis, ab) : q.bind(von, bis);
   const [tage, summen, top, erste] = await env.DB.batch([
-    env.DB.prepare(`SELECT tag, art, SUM(n) AS n FROM zaehlung WHERE ${wo} AND art IN ('aufruf', 'klick') GROUP BY tag, art ORDER BY tag`).bind(von, bis),
-    env.DB.prepare(`SELECT art, ziel, SUM(n) AS n FROM zaehlung WHERE ${wo} AND art IN ('aufruf', 'geraet', 'aktion') GROUP BY art, ziel ORDER BY n DESC`).bind(von, bis),
-    env.DB.prepare(`SELECT z.ziel, t.titel, SUM(z.n) AS n FROM zaehlung z LEFT JOIN titel t ON t.ziel = z.ziel WHERE ${wo} AND z.art = 'klick' GROUP BY z.ziel ORDER BY n DESC LIMIT 30`).bind(von, bis),
+    mit(env.DB.prepare(`SELECT tag, art, SUM(n) AS n FROM ${quelle} WHERE art IN ('aufruf', 'klick') GROUP BY tag, art ORDER BY tag`)),
+    mit(env.DB.prepare(`SELECT art, ziel, SUM(n) AS n FROM ${quelle} WHERE art IN ('aufruf', 'geraet', 'aktion') GROUP BY art, ziel ORDER BY n DESC`)),
+    mit(env.DB.prepare(`SELECT z.ziel, t.titel, SUM(z.n) AS n FROM ${quelle} z LEFT JOIN titel t ON t.ziel = z.ziel WHERE z.art = 'klick' GROUP BY z.ziel ORDER BY n DESC LIMIT 30`)),
     env.DB.prepare("SELECT MIN(tag) AS tag FROM zaehlung WHERE tag != 'test'"),
   ]);
   const jeTag = {};
   for (const z of tage.results) (jeTag[z.tag] ||= { tag: z.tag, aufrufe: 0, klicks: 0 })[z.art === "aufruf" ? "aufrufe" : "klicks"] = z.n;
   const gruppe = art => Object.fromEntries(summen.results.filter(z => z.art === art).map(z => [z.ziel, z.n]));
-  return antwort({ von, bis, seit: erste.results[0]?.tag || null, tage: Object.values(jeTag), seiten: gruppe("aufruf"), geraete: gruppe("geraet"), aktionen: gruppe("aktion"),
+  return antwort({ von, bis, ab, abOhne, stundenSeit, seit: erste.results[0]?.tag || null, tage: Object.values(jeTag), seiten: gruppe("aufruf"), geraete: gruppe("geraet"), aktionen: gruppe("aktion"),
     top: top.results.map(z => ({ ziel: z.ziel, titel: z.titel || "", n: z.n })) }, 200, kopf);
 }
 

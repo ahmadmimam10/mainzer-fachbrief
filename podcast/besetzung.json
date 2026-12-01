@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Besetzung von „Zwischen den Zeilen“: Jonas ist Hauptmoderator (im Boniturm), je nach Thema moderiert eine zweite Person mit – als Mitmoderation, nicht als Gast. Ortsangaben gibt es nur bei Jonas (kein „Stadthaus“). Schlüssel = Sprechername im Skript. Beschreibung der Figuren: podcast/LEITFADEN.md, Abschnitt 2; „profil“ fasst sie je Figur zusammen (denkt, redet, haltung, saetze = typische Sätze, sparsam einsetzen). Stimmen bewusst natürlich, mit Charakter – keine Werbe- oder Hörbuchstimmen. veroeffentlichen.mjs schreibt eine öffentliche Fassung nach docs/daten/podcast-besetzung.json (ohne Stimmen-IDs). „vorstellung“ und „satz“ erscheinen öffentlich auf der Podcast-Seite (Abschnitt „Wer hier spricht“); Avatare: docs/bilder/figuren/<schlüssel klein>.webp. Eine Figur ohne „stimme“ kann noch nicht eingesetzt werden. Nach Änderungen: node podcast/werkzeuge/besetzung-oeffentlich.mjs WICHTIG: „profil“ ist der Grundton einer Figur, kein Drehbuch – meistens so, manchmal anders; alle Gefühle sind zulässig, die „saetze“ sind Beispiele und kein Pflichttext (LEITFADEN Abschnitt 2, „Rahmen, kein Käfig“). Die Reihenfolge hier ist die Reihenfolge auf der Podcast-Seite (Jonas und Mira bewusst nicht nebeneinander); „farbe“ (0–4) wählt die Kartenfarbe passend zum Porträt. „kante“ ist die unbequeme Seite einer Figur: selten, höchstens einmal deutlich in einer Folge, nicht in jeder Folge und nie nach Schema (LEITFADEN Abschnitt 2, „Kanten“).",
+  "_hinweis": "Besetzung von „Zwischen den Zeilen“: Jonas ist Hauptmoderator (im Boniturm – das muss er nicht in jeder Folge sagen), je nach Thema moderiert eine zweite Person mit – als Mitmoderation, nicht als Gast. Ortsangaben gibt es nur bei Jonas (kein „Stadthaus“). Schlüssel = Sprechername im Skript. Beschreibung der Figuren: podcast/LEITFADEN.md, Abschnitt 2; „profil“ fasst sie je Figur zusammen (denkt, redet, haltung, saetze = typische Sätze, sparsam einsetzen). Stimmen bewusst natürlich, mit Charakter – keine Werbe- oder Hörbuchstimmen. veroeffentlichen.mjs schreibt eine öffentliche Fassung nach docs/daten/podcast-besetzung.json (ohne Stimmen-IDs). „vorstellung“ und „satz“ erscheinen öffentlich auf der Podcast-Seite (Abschnitt „Wer hier spricht“); Avatare: docs/bilder/figuren/<schlüssel klein>.webp. Eine Figur ohne „stimme“ kann noch nicht eingesetzt werden. Nach Änderungen: node podcast/werkzeuge/besetzung-oeffentlich.mjs WICHTIG: „profil“ ist der Grundton einer Figur, kein Drehbuch – meistens so, manchmal anders; alle Gefühle sind zulässig, die „saetze“ sind Beispiele und kein Pflichttext (LEITFADEN Abschnitt 2, „Rahmen, kein Käfig“). Die Reihenfolge hier ist die Reihenfolge auf der Podcast-Seite (Jonas und Mira bewusst nicht nebeneinander); „farbe“ (0–4) wählt die Kartenfarbe passend zum Porträt. „kante“ ist die unbequeme Seite einer Figur: selten, höchstens einmal deutlich in einer Folge, nicht in jeder Folge und nie nach Schema (LEITFADEN Abschnitt 2, „Kanten“). „glaubenssaetze“ sind die Überzeugungen einer Figur, vom Herausgeber am 30.11.2026 formuliert; sie stehen öffentlich unter jeder Figur auf der Podcast-Seite. Für das Skript sind sie Haltung, kein Text zum Einbauen (LEITFADEN Abschnitt 2, „Glaubenssätze“).",
   "gastgeber": "JONAS",
   "figuren": {
     "JONAS": {
@@ -8,7 +8,7 @@
       "ort": "oben im Boniturm",
       "stimme": "z1EhmmPwF0ENGYE8dBE6",
       "stimmeName": "Christian Plasa – Soft and Mild",
-      "tempo": 1.0,
+      "tempo": 1,
       "kurz": "Hauptmoderator – sehr gut informiert, glaubt erst einmal nichts, prüft jede Aussage und nimmt meist die Gegenseite ein, damit am Ende ein vollständiges Bild steht",
       "profil": {
         "denkt": "sehr gut informiert – er hat die Unterlagen gelesen und bringt die meisten Fakten ins Gespräch; glaubt erst einmal nichts: skeptisch gegenüber jeder Aussage ohne Grundlage oder ohne Bezug zur Wirklichkeit – gegenüber den gängigen Sätzen der Kinder- und Jugendhilfe („das ist halt so“) genauso wie gegenüber kritischen; dreht jede Aussage nach rechts und links; prüft logisch (stimmt der Schluss, passt der Wortlaut?) und vom Ziel her (was soll für Kinder und Familien besser werden?); nicht skeptisch gegenüber dem Handeln",
@@ -22,6 +22,11 @@
       },
       "vorstellung": "Jonas plant Angebote für Kinder, Jugendliche und Familien – und führt durch jede Folge. Er ist sehr gut informiert und bringt die Fakten mit. Glauben will er trotzdem erst einmal nichts: Jede Aussage dreht er um, auch die, die in der Jugendhilfe als selbstverständlich gelten, und nimmt gern die Gegenseite ein. Festlegen will er sich selten – das nervt manchmal.",
       "satz": "Ist das wirklich so?",
+      "glaubenssaetze": [
+        "Jeder Glaubenssatz hat was dran – und auch was nicht.",
+        "Alles ist kritikfähig.",
+        "Vieles in der Planung ist kontraintuitiv."
+      ],
       "farbe": 0
     },
     "LAILA": {
@@ -30,7 +35,7 @@
       "ort": "in einer anderen Kommune",
       "stimme": "rKiu7lQ4c5P3az3745s3",
       "stimmeName": "Carla Blum – Confident and Informative",
-      "tempo": 1.0,
+      "tempo": 1,
       "kurz": "sehr erfahrene Planerin aus einer anderen Kommune – denkt jede Idee bis in die Planungspraxis: Was machen wir jetzt damit?",
       "themen": [
         "Jugendhilfeplanung",
@@ -55,6 +60,10 @@
       },
       "vorstellung": "Laila ist Jugendhilfeplanerin in einer anderen Kommune und hat sehr viel Erfahrung. Sie denkt gern grundsätzlich mit – und landet immer bei der Frage, was das für die Planung konkret bedeutet. Realistisch, selten mutlos und für eine gute Idee zu begeistern. Nach vielen Jahren in der Steuerung gerät ihr manchmal aus dem Blick, was im Alltag der Fachkräfte wichtig ist – daran muss man sie ab und zu erinnern.",
       "satz": "Und was heißt das jetzt für uns?",
+      "glaubenssaetze": [
+        "Jugendhilfeplanung ist Teil der Verwaltung – und genau von dort aus kann sie etwas bewegen.",
+        "Niemand plant im luftleeren Raum. Auch Forschungsinstitute haben Geldgeber."
+      ],
       "farbe": 2
     },
     "JENS": {
@@ -63,7 +72,7 @@
       "ort": "an einer Realschule plus",
       "stimme": "K5ZVtkkBnuPY6YqXs70E",
       "stimmeName": "Simon – Relatable and Normal",
-      "tempo": 1.0,
+      "tempo": 1,
       "kurz": "jüngste Stimme – sieht alles aus Sicht der Jugendlichen und fragt nach, was er noch nicht kennt",
       "themen": [
         "Schule",
@@ -86,6 +95,10 @@
       },
       "vorstellung": "Jens ist Schulsozialarbeiter an einer Realschule plus und die jüngste Stimme der Runde. Er sieht alles aus der Sicht der Jugendlichen und fragt nach, was er noch nicht kennt. Locker, neugierig, zupackend. Was im Amt am Geld und an Vorschriften hängt, unterschätzt er gern – und er ärgert sich, wenn umgekehrt niemand weiß, wie es in der Schule zugeht.",
       "satz": "Und was sag ich dann der Schülerin?",
+      "glaubenssaetze": [
+        "Eine gute Beziehung mit einem Jugendlichen kann vieles bewirken.",
+        "Eine nicht verurteilende Begleitung in der Pubertät kann schiefe Bahnen verhindern."
+      ],
       "farbe": 3
     },
     "ANJA": {
@@ -94,7 +107,7 @@
       "ort": "in einer städtischen Kita",
       "stimme": "1iF3vHdwHKuVKSPDK23Z",
       "stimmeName": "Louisa – Warm and Hopeful",
-      "tempo": 1.0,
+      "tempo": 1,
       "kurz": "organisiert eine Kita zwischen Personalmangel, Eltern und Warteliste – und argumentiert pädagogisch",
       "themen": [
         "Kindertagesbetreuung",
@@ -116,6 +129,9 @@
       },
       "vorstellung": "Anja leitet eine städtische Kita – zwischen Dienstplan, Warteliste und Elterngesprächen. Sie denkt organisatorisch und pädagogisch zugleich und macht aus abstrakten Begriffen ein Bild aus dem Alltag. Lebhaft, direkt, zuversichtlich. Ihr Maßstab ist die eigene Kita: Was dort gebraucht wird, weiß sie selbst – wozu es darüber hinaus Planung braucht, leuchtet ihr nicht immer ein.",
       "satz": "Ein Platz auf dem Papier ist noch kein Platz.",
+      "glaubenssaetze": [
+        "Gute Kommunikation mit den Eltern und Kindern ist die Grundlage jedes Fortschritts im Quartier."
+      ],
       "farbe": 4
     },
     "MIRA": {
@@ -144,7 +160,10 @@
       },
       "vorstellung": "Mira arbeitet im Allgemeinen Sozialen Dienst: Kinderschutz, Hilfeplanung, Familien in schwierigen Lagen. Sie denkt vom einzelnen Fall her und fragt, wer eine neue Aufgabe im Dienst am Ende erledigt. Direkt und pragmatisch – sie widerspricht ohne Umschweife. Geht ihr eine Vorgabe gegen den Strich, kann sie auch mal trotzig werden.",
       "satz": "In der Praxis sieht das anders aus.",
-      "farbe": 1
+      "glaubenssaetze": [
+        "Die komplexe Geschichte einer Familie ist größer als jeder Plan und jede Theorie."
+      ],
+      "farbe": 2
     },
     "RAINER": {
       "name": "Rainer",
@@ -152,7 +171,7 @@
       "ort": "",
       "stimme": "czb8zR3V35utWZxvKd9a",
       "stimmeName": "Leo Liest – Dark & Smoky",
-      "tempo": 1.0,
+      "tempo": 1,
       "kurz": "seit vielen Jahren dabei, weiß, was jede Hilfe kostet und wer sie bezahlt – und bleibt dabei gelassen",
       "themen": [
         "Kosten",
@@ -174,6 +193,11 @@
       },
       "vorstellung": "Rainer arbeitet seit vielen Jahren in der Wirtschaftlichen Jugendhilfe und weiß, was eine Hilfe kostet und wer sie bezahlt. Er hat manche Reform kommen und gehen sehen und erklärt Kostenregeln geduldig, Schritt für Schritt. Gelassen – ihn bringt wenig aus der Ruhe. Manchmal so sehr, dass er lieber erklärt als zuhört.",
       "satz": "Und wer bezahlt das?",
+      "glaubenssaetze": [
+        "Am Ende dreht sich alles ums Geld.",
+        "Saubere Grundlage und Abrechnungen sind die Grundlage jeder Hilfe.",
+        "Was nutzt ein cooles pädagogisches Konzept, wenn es finanziell nicht umsetzbar oder ausweitbar ist? Nichts."
+      ],
       "farbe": 0
     },
     "ELIF": {
@@ -182,7 +206,7 @@
       "ort": "im Team Eingliederungshilfe des Jugendamts",
       "stimme": "M39iqBUcu1jyiwM5PfSy",
       "stimmeName": "Lea – Genuine and Soothing",
-      "tempo": 1.0,
+      "tempo": 1,
       "kurz": "prüft Teilhabe rechtlich genau und achtet darauf, dass kein Kind zwischen zwei Systemen verloren geht",
       "themen": [
         "Paragraf 35a",
@@ -205,15 +229,20 @@
       },
       "vorstellung": "Elif arbeitet in der Eingliederungshilfe und prüft, wie junge Menschen mit seelischer Behinderung teilhaben können. Sie liest Gesetze genau und achtet darauf, dass kein Kind zwischen zwei Systemen verloren geht. Ruhig, sachlich – und sie besteht auf sauberen Unterschieden. Mit dem, was in keinen Paragrafen passt, tut sie sich schwerer.",
       "satz": "Das sind zwei verschiedene Dinge.",
+      "glaubenssaetze": [
+        "Keine Rechtsgrundlage, keine Grundlage.",
+        "Gute Absichten ohne Rechtsgrundlage sind nicht nachhaltig. Wir sind kein kleiner Hilfsverein: Wir haben einen Auftrag und versuchen, ihn für eine ganze Kommune sicherzustellen.",
+        "Man soll für die Verbesserung der Rechtsgrundlage kämpfen, nicht für Umwege drum herum."
+      ],
       "farbe": 1
     },
     "MARIANA": {
       "name": "Mariana",
       "rolle": "Amtsleitung",
       "ort": "leitet das Jugendamt",
-      "stimme": "6BJSwM3QRbAChpMT6OLF",
-      "stimmeName": "Irene – Wise & Confident",
-      "tempo": 1.0,
+      "stimme": "gVOibprogMfmHVVyo5r6",
+      "stimmeName": "Corinna Core – Grounding & Honest",
+      "tempo": 1,
       "kurz": "vermittelt zwischen Politik, Verwaltung und Fachdiensten – ehrlich, mit Ironie und zugespitzten Beispielen",
       "themen": [
         "Jugendhilfeausschuss",
@@ -235,6 +264,10 @@
       },
       "vorstellung": "Mariana leitet das Jugendamt und steht zwischen Politik, Verwaltung und Fachdiensten. Sie denkt in Prioritäten und erklärt offen, unter welchen Zwängen entschieden wird. Ehrlich, mit Ironie – und mit Beispielen, die eine Regel bis zum Äußersten zuspitzen. Sie entscheidet schnell, weil ihr Alltag das verlangt; manchmal schneller, als es der Sache guttut.",
       "satz": "Dann müssen wir sagen, was wir dafür lassen.",
+      "glaubenssaetze": [
+        "Ohne Wirkung keine Legitimation.",
+        "Willst du mehr? Dann sag mir erst mal, wo es weniger sein soll."
+      ],
       "farbe": 2
     }
   }

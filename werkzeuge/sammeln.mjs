@@ -15,6 +15,7 @@
  *   node werkzeuge/sammeln.mjs                normaler Lauf
  *   node werkzeuge/sammeln.mjs --probe        nur testen und anzeigen, nichts speichern
  *   node werkzeuge/sammeln.mjs --nur=az,dji   nur bestimmte Quellen (mit --probe kombinierbar)
+ *   node werkzeuge/sammeln.mjs --nur=dhs --alter=14   einmalig auch ältere Meldungen aufnehmen (Start eines neuen Bereichs)
  *   node werkzeuge/sammeln.mjs --zwischen     stündlicher Zwischenabruf: nur die Feed-Adressen, die in quellen.json unter
  *                                             "stuendlich" stehen; speichert nur, wenn es Neues gibt (siehe werkzeuge/abruf-takt.mjs)
  *   node werkzeuge/sammeln.mjs --probe --nur=ism --datei=daten/diagnose/ism.html
@@ -38,7 +39,7 @@ const ZUSTAND = argv.includes("--zustand");
 const STRENG = argv.includes("--streng");
 const ZWISCHEN = argv.includes("--zwischen");   // nur die schnell drehenden Feeds ("stuendlich" in quellen.json)
 const HEUTE = berlinDay();
-const ALTER_MAX = 3;            // datierte Meldungen älter als 3 Tage werden ignoriert
+const ALTER_MAX = Number((argv.find(a => /^--alter=[0-9]+$/.test(a)) || "").slice(8)) || 3;   // datierte Meldungen älter als 3 Tage werden ignoriert; --alter=14 holt beim Start eines neuen Bereichs einmalig weiter zurück
 const POOL_TAGE = 10;           // Poolabrufe älter als 10 Tage werden gelöscht
 const GESEHEN_TAGE = 400;       // so lange merkt sich der Abruf bekannte Links
 const LINK_TIMEOUT = 10_000;    // Linkprüfung: Zeitlimit je Anfrage
@@ -123,8 +124,19 @@ function feedLesen(xml, quelle, basis) {
       url,
       titel,
       teaser,
-      datum: parseDate(feld("pubDate") || feld("dc:date") || feld("published") || feld("updated")),
+      datum: parseDate(feld("pubDate") || feld("dc:date") || feld("published") || feld("updated") || feld("a10:updated")),
     });
+  }
+  return out;
+}
+
+/** Nachrichten-Sitemap (Google-News-Format): alle Artikel der letzten zwei Tage mit Adresse, Titel und Zeit. */
+function sitemapLesen(xml, basis) {
+  const out = [];
+  for (const m of xml.matchAll(/<url\b[^>]*>([\s\S]*?)<\/url>/gi)) {
+    const feld = n => (m[1].match(new RegExp(`<${n}\\b[^>]*>([\\s\\S]*?)</${n}>`, "i")) || [])[1] || "";
+    const url = cleanUrl(text(feld("loc")), basis), titel = text(text(feld("news:title")));
+    if (url && titel) out.push({ url, titel, teaser: "", datum: parseDate(feld("news:publication_date") || feld("lastmod")) });
   }
   return out;
 }
@@ -157,7 +169,9 @@ function listeLesen(html, quelle, basis) {
     if (!url) continue;
     const u = new URL(url);
     if (!muster.test(u.pathname + u.search) || !hostErlaubt(u, quelle, basis) || (ohne && ohne.test(u.pathname + u.search))) continue;
-    links.push({ url, start: m.index, end: m.index + m[0].length, attrs: m[1], inner: m[2], pfad: u.pathname });
+    // Elemente mit dem Attribut „hidden“ sind Hilfstexte für Vorleseprogramme („Mehr zum Thema mit Link zur Seite: …“), kein Titel
+    const inner = m[2].replace(/<(span|div|p)\b(?:\s+[\w:-]+(?:="[^"]*")?)*?\s+hidden(?:="[^"]*")?(?:\s+[\w:-]+(?:="[^"]*")?)*\s*>[\s\S]*?<\/\1>/gi, "");
+    links.push({ url, start: m.index, end: m.index + m[0].length, attrs: m[1], inner, pfad: u.pathname });
   }
 
   // 2. jeden Link mit seinem Umfeld lesen: Block = Bereich zwischen den Nachbarlinks auf andere Meldungen
@@ -312,7 +326,23 @@ async function quelleAbrufen(quelle) {
       fehler.push(`${host}: ${r.fehler}`.slice(0, 160));
     }
   }
-  return { ergebnisse, fehler, roh, namen: [...namen], adressen: [...adressen] };
+  // Sicherheitsnetz Nachrichten-Sitemap ("sitemap" in quellen.json): Ein Feed zeigt nur seine letzten zehn Einträge. Kommt der Abruf
+  // selten – GitHubs Zeitplan fällt oft stundenlang aus –, kann dort etwas durchrutschen. Die Sitemap führt alle Artikel der letzten
+  // zwei Tage; was unter den Pfaden der Feeds liegt und im Feed schon fehlt, kommt von hier dazu. Fällt die Sitemap aus, ist das kein
+  // Fehler der Quelle: Dann bleibt es bei den Feeds, wie bisher.
+  let ausSitemap = 0;
+  if (quelle.sitemap && !DATEI) {
+    try {
+      const r = await holen(quelle.sitemap, "application/xml, text/xml;q=0.9, */*;q=0.5");
+      const pfade = quelle.sitemapPfade || quelle.urls.map(u => new URL(u).pathname.replace(/^\/rss\//, "/")).filter(p => p.length > 1);
+      const da = new Set(ergebnisse.map(e => e.url));
+      for (const it of sitemapLesen(r.body, r.finalUrl || quelle.sitemap)) {
+        if (da.has(it.url) || !pfade.some(p => new URL(it.url).pathname.startsWith(p))) continue;
+        da.add(it.url); ergebnisse.push(it); ausSitemap++;     // ohne „adr“: zählt nicht für den Abruftakt der Feeds
+      }
+    } catch { /* ohne Sitemap geht es weiter wie bisher */ }
+  }
+  return { ergebnisse, fehler, roh, namen: [...namen], adressen: [...adressen], ausSitemap };
 }
 
 /** Titel der Seite bzw. des Feeds (samt Teilen wie „Aktuelles | Stadt Mainz“) und og:site_name. */

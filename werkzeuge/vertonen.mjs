@@ -20,6 +20,7 @@
 //   ELEVENLABS_AB       Stichtag JJJJ-MM-TT; ältere Ausgaben behalten ihre Azure-Fassung (Vorgabe 2026-11-24)
 //   ELEVENLABS_STIMMEN  z. B. Mira:zKHQdbB8oaQ7roNTiDTK,Jonas:z1EhmmPwF0ENGYE8dBE6 (Reihenfolge = Wechsel)
 //   ELEVENLABS_MAX      höchstens so viele Zeichen je Lauf an ElevenLabs (Vorgabe 15000, Rest über Azure)
+//   ELEVENLABS_PODCAST_RESERVE  Credits, die je noch ausstehender Podcast-Folge bis zur Aufladung frei bleiben (Vorgabe 12000)
 //   AZURE_SPEECH_STIMME  z. B. de-DE-KatjaNeural (mehrere mit Komma = Ersatzstimmen)
 //   AZURE_SPEECH_STIL    z. B. cheerful (nur bei Stimmen, die diesen Sprechstil kennen)
 //   AZURE_SPEECH_TEMPO   z. B. +6%     AZURE_SPEECH_HOEHE  z. B. +2%
@@ -78,7 +79,38 @@ function satzZeiten(text, zeichen) {
 const ANZAHL_AUSGABEN = 5;                 // so viele neueste Ausgaben bekommen Ton
 const MIN_ZEICHEN = 200, MAX_ZEICHEN = 3200;
 const CACHE = ".audio-cache";
-const RESSORTS = ["jugendhilfeplanung", "fruehe-hilfen", "quartiersmanagement"];
+const RESSORTS = ["jugendhilfeplanung", "fruehe-hilfen", "quartiersmanagement", "drogenhilfe"];
+// Soll ein Bereich erst ab einem späteren Tag von ElevenLabs gesprochen werden, hier eintragen ({ id: "JJJJ-MM-TT" }); bis dahin liest Azure.
+// Die Drogenhilfe stand bis 30.11.2026 hier (Azure bis 23.12.) – die Azure-Stimme klang neben den anderen Bereichen „komisch“.
+const EL_AB_BEREICH = {};
+const elAb = r => (EL_AB_BEREICH[r] && EL_AB_BEREICH[r] > EL_AB ? EL_AB_BEREICH[r] : EL_AB);
+
+// Podcast-Reserve: Hörfassungen und Podcast teilen sich ein Monatskontingent. Vor dem Vertonen fragt das Skript den Stand ab und hält
+// für jede Folge, die bis zur nächsten Aufladung noch erscheint (montags), Credits zurück. Reicht der Rest nicht, liest Azure die
+// Hörfassung – der Podcast hat keinen Ersatz, die Hörfassung schon. Ist der Stand nicht abfragbar, gilt keine Reserve (wie früher).
+const EL_PODCAST_RESERVE = Number(sicher(process.env.ELEVENLABS_PODCAST_RESERVE, /^\d{1,6}$/, "12000"));   // Credits je Folge (Sprache, Prüfung, ein neu aufgenommener Teil)
+const EL_CREDITS_JE_ZEICHEN = 0.5;        // vorsichtig gerechnet; abgerechnet werden rund 0,44
+const EL_FRISCH_TAGE = 3;                 // neu aufgenommen werden nur Ausgaben der letzten Tage (übers Wochenende); ältere behalten, was sie haben
+async function elSpielraum() {
+  try {
+    const antwort = await fetch("https://api.elevenlabs.io/v1/user/subscription", { headers: { "xi-api-key": EL_KEY }, signal: AbortSignal.timeout(20000) });
+    if (!antwort.ok) throw new Error(`HTTP ${antwort.status}`);
+    const j = await antwort.json();
+    const frei = Number(j.character_limit) - Number(j.character_count), neuAb = Number(j.next_character_count_reset_unix) * 1000;
+    if (!Number.isFinite(frei) || !(neuAb > Date.now())) throw new Error("Antwort ohne Kontingent");
+    const heute = new Date().toISOString().slice(0, 10), start = Date.parse(`${heute}T06:00:00Z`);
+    const podcast = JSON.parse(await readFile("docs/daten/podcast.json", "utf8").catch(() => "{}"));
+    const heuteSchon = (podcast.folgen || []).some(f => f.datum === heute);
+    let folgen = 0;
+    for (let t = start; t < neuAb; t += 864e5) if (new Date(t).getUTCDay() === 1 && !(t === start && heuteSchon)) folgen++;
+    const spielraum = Math.max(0, Math.floor(frei - folgen * EL_PODCAST_RESERVE));
+    console.log(`ElevenLabs: ${frei} Credits frei, Aufladung am ${new Date(neuAb).toISOString().slice(0, 10)}, bis dahin ${folgen} Podcast-Folge(n) → ${spielraum} Credits für Hörfassungen.`);
+    return spielraum;
+  } catch (fehler) {
+    console.log(`ElevenLabs: Kontingent nicht abfragbar (${fehler.message}) – ohne Podcast-Reserve weiter.`);
+    return null;
+  }
+}
 const PROBETEXT = "Guten Morgen und willkommen beim Mainzer Boniblatt! Heute ist Freitag, der 20. November. "
   + "Kaffee bereit? Dann legen wir los.\n\nWir starten mit einer großen Zahl: 31,7 Millionen Euro fließen aus dem "
   + "Startchancen-Programm an Mainzer Schulen.";
@@ -190,7 +222,7 @@ function werktagNr(datum) {
   const tage = Math.round((Date.UTC(+datum.slice(0, 4), +datum.slice(5, 7) - 1, +datum.slice(8, 10)) - Date.UTC(2026, 0, 5)) / 86400000);
   return Math.floor(tage / 7) * 5 + Math.min(((tage % 7) + 7) % 7, 4);
 }
-// Je Werktag rückt der Wechsel eine Stimme weiter; die drei Ressorts eines Tages haben immer drei verschiedene Stimmen.
+// Je Werktag rückt der Wechsel eine Stimme weiter; die Ressorts eines Tages haben verschiedene Stimmen (solange es nicht mehr Ressorts als Stimmen gibt).
 const elStimmeFuer = (datum, ressortNr) => EL_STIMMEN[((werktagNr(datum) + ressortNr) % EL_STIMMEN.length + EL_STIMMEN.length) % EL_STIMMEN.length];
 
 async function stimmproben() {
@@ -237,10 +269,11 @@ async function hauptteil() {
   }
   if (TROCKEN) {
     for (const { datum, texte } of ausgaben) for (const [r, t] of texte) {
-      const el = datum >= EL_AB ? elStimmeFuer(datum, RESSORTS.indexOf(r)).name : null;
+      const el = datum >= elAb(r) ? elStimmeFuer(datum, RESSORTS.indexOf(r)).name : null;
       console.log(`${datum} ${r}: ${t.length} Zeichen, ca. ${Math.round(t.length / 15)} s – ${el ? `ElevenLabs ${el}` : `Azure ${stimmeFuer(datum).stimme}`}`);
     }
     console.log(`${ausgaben.reduce((n, a) => n + a.texte.length, 0)} Hörfassungen gefunden; ElevenLabs ab ${EL_AB} (${EL_KEY ? "Schlüssel da" : "kein Schlüssel"}), sonst Azure.`);
+    if (EL_KEY) await elSpielraum();
     return 0;
   }
 
@@ -248,21 +281,28 @@ async function hauptteil() {
   await mkdir("docs/audio", { recursive: true });
   const manifest = { stand: new Date().toISOString(), stimme: "wechselnd", ausgaben: {} };
   const behalten = new Set();
-  let neu = 0, zeichen = 0, abbruch = !azure, elZeichen = 0, elKosten = 0, elAus = !EL_KEY;
+  let neu = 0, zeichen = 0, abbruch = !azure, elZeichen = 0, elKosten = 0, elAus = !EL_KEY, elGebucht = 0;
+  const elFrei = EL_KEY ? await elSpielraum() : null;                 // null = Stand unbekannt, keine Reserve
+  const frischAb = new Date(Date.now() - EL_FRISCH_TAGE * 864e5).toISOString().slice(0, 10);
 
   for (const { datum, texte } of ausgaben) {
     const wahl = stimmeFuer(datum);
     for (const [ressort, text] of texte) {
       // Zuerst ElevenLabs (ab dem Stichtag), bei jedem Problem weiter mit Azure
-      if (datum >= EL_AB) {
+      if (datum >= elAb(ressort)) {
         const el = elStimmeFuer(datum, RESSORTS.indexOf(ressort));
         const gesprochen = aussprechen(text);
         const elHash = createHash("sha1").update(`elevenlabs|${el.id}|${EL_MODELL}|${EL_FORMAT}|0.5|${gesprochen}`).digest("hex").slice(0, 12);
         const elDatei = join(CACHE, `el-${elHash}.mp3`), zeitDatei = join(CACHE, `el-${elHash}.json`);
         let da = existsSync(elDatei);
-        if (!da && !elAus && elZeichen + gesprochen.length <= EL_MAX) {
+        const bedarf = Math.ceil(gesprochen.length * EL_CREDITS_JE_ZEICHEN);
+        const reicht = elFrei === null || elGebucht + bedarf <= elFrei, frisch = datum >= frischAb;
+        if (!da && !elAus && (!reicht || !frisch)) {
+          console.log(`• ${datum} ${ressort}: ${frisch ? "Credits für den Podcast zurückgehalten" : "ältere Ausgabe, keine neue ElevenLabs-Aufnahme"} – Azure`);
+        } else if (!da && !elAus && elZeichen + gesprochen.length <= EL_MAX) {
           try {
             const { daten, zeichen, kosten } = await elAnfrage(gesprochen, el.id);
+            elGebucht += kosten || bedarf;
             await writeFile(elDatei, daten);
             const marken = satzZeiten(text, zeichen);
             if (marken) await writeFile(zeitDatei, JSON.stringify({ marken })); else console.log(`  (ohne Satzzeiten: ${datum} ${ressort})`);

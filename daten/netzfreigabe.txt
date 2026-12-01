@@ -1,6 +1,6 @@
 # Netzfreigabe der Cloud-Umgebung „Default“ (claude.ai → Code → Umgebung „Default“ → Netzwerkzugriff: Eingeschränkt,
 # Paketmanager erlaubt). Dort laufen die Routinen Morgenausgabe und Qualitätsmanager. Erlaubt sind nur diese Domains
-# (jeweils mit Subdomains) – alles andere ist gesperrt. Stand: 23.11.2026: die Quellen aus quellen.json, dazu die
+# (jeweils mit Subdomains) – alles andere ist gesperrt. Stand: 30.11.2026: die Quellen aus quellen.json, dazu die
 # Fundstellen für „Was geht?“ und die Empfehlungen (REDAKTION.md).
 # Kommt eine Quelle oder Fundstelle auf einer neuen Domain dazu: hier und in der Umgebung ergänzen (Domain und *.Domain).
 afet-ev.de
@@ -29,6 +29,8 @@ bundesrat.de
 *.bundesrat.de
 bundestag.de
 *.bundestag.de
+computerbase.de
+*.computerbase.de
 dbjr.de
 *.dbjr.de
 der-paritaetische.de
@@ -49,6 +51,8 @@ dkhw.de
 *.dkhw.de
 dstgb.de
 *.dstgb.de
+eurogamer.de
+*.eurogamer.de
 eventfinder.de
 *.eventfinder.de
 eventim.de
@@ -65,6 +69,10 @@ fcbarcelona.es
 *.fcbarcelona.es
 fifa.com
 *.fifa.com
+filmstarts.de
+*.filmstarts.de
+frankfurt-tipp.de
+*.frankfurt-tipp.de
 frankfurt.de
 *.frankfurt.de
 freizeitinsider.de
@@ -77,6 +85,10 @@ gamepro.de
 *.gamepro.de
 gamestar.de
 *.gamestar.de
+golem.de
+*.golem.de
+heise.de
+*.heise.de
 igfh.de
 *.igfh.de
 ikj-online.de
@@ -95,12 +107,16 @@ jugendgerecht.de
 *.jugendgerecht.de
 jugendhilfeportal.de
 *.jugendhilfeportal.de
+justwatch.com
+*.justwatch.com
 kicker.de
 *.kicker.de
 kinderschutz-zentren.org
 *.kinderschutz-zentren.org
 kinderschutzbund.de
 *.kinderschutzbund.de
+kino.de
+*.kino.de
 kmk.org
 *.kmk.org
 kommunales-bildungsmonitoring.de
@@ -125,14 +141,20 @@ meinestadt.de
 *.meinestadt.de
 merkurist.de
 *.merkurist.de
+metacritic.com
+*.metacritic.com
 michelin.com
 *.michelin.com
+moviepilot.de
+*.moviepilot.de
 mvp.de
 *.mvp.de
 nintendo.com
 *.nintendo.com
 nintendo.de
 *.nintendo.de
+opencritic.com
+*.opencritic.com
 pcgames.de
 *.pcgames.de
 playstation.com
@@ -175,21 +197,68 @@ staedtetag.de
 *.staedtetag.de
 startchancen-programm.com
 *.startchancen-programm.com
+steampowered.com
+*.steampowered.com
 swr.de
 *.swr.de
 tagesschau.de
 *.tagesschau.de
 test.de
 *.test.de
+theverge.com
+*.theverge.com
 tu-dortmund.de
 *.tu-dortmund.de
 uefa.com
 *.uefa.com
 visitfrankfurt.travel
 *.visitfrankfurt.travel
+werstreamt.es
+*.werstreamt.es
 wiesbaden.de
 *.wiesbaden.de
 wohnbau-mainz.de
 *.wohnbau-mainz.de
 xbox.com
 *.xbox.com
+# Drogenhilfe – am 30.11.2026 in der Cloud-Umgebung eingetragen und mit werkzeuge/netz-pruefen.mjs dort geprüft
+aerztezeitung.de
+*.aerztezeitung.de
+aidshilfe.de
+*.aidshilfe.de
+bagw.de
+*.bagw.de
+bundesdrogenbeauftragter.de
+*.bundesdrogenbeauftragter.de
+bundesgesundheitsministerium.de
+*.bundesgesundheitsministerium.de
+caritas.de
+*.caritas.de
+dbdd.de
+*.dbdd.de
+deutschlandfunk.de
+*.deutschlandfunk.de
+dg-sas.de
+*.dg-sas.de
+dgsuchtmedizin.de
+*.dgsuchtmedizin.de
+dhs.de
+*.dhs.de
+diakonie.de
+*.diakonie.de
+fdr-online.info
+*.fdr-online.info
+gstbrp.de
+*.gstbrp.de
+ift.de
+*.ift.de
+konturen.de
+*.konturen.de
+liga-rlp.de
+*.liga-rlp.de
+presseportal.de
+*.presseportal.de
+volksfreund.de
+*.volksfreund.de
+wochenblatt-reporter.de
+*.wochenblatt-reporter.de

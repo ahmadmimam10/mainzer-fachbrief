@@ -1,6 +1,42 @@
 {
  "laeufe": [
   {
+   "datum": "2026-12-01",
+   "art": "ausgabe",
+   "erfasst": "2026-12-01T04:07:10.312Z",
+   "modell": "claude-sonnet-5-5",
+   "anfragen": 19,
+   "eingabe": 38,
+   "cache_schreiben": 82197,
+   "cache_lesen": 1490253,
+   "ausgabe": 11105,
+   "minuten": 5.5
+  },
+  {
+   "datum": "2026-11-30",
+   "art": "ausgabe",
+   "erfasst": "2026-11-30T04:03:31.075Z",
+   "modell": "claude-sonnet-5-5",
+   "anfragen": 15,
+   "eingabe": 31,
+   "cache_schreiben": 96444,
+   "cache_lesen": 1376478,
+   "ausgabe": 13046,
+   "minuten": 2.1
+  },
+  {
+   "datum": "2026-11-30",
+   "art": "qualitaet",
+   "erfasst": "2026-11-30T05:36:34.854Z",
+   "modell": "claude-sonnet-5-5",
+   "anfragen": 14,
+   "eingabe": 29,
+   "cache_schreiben": 48323,
+   "cache_lesen": 908506,
+   "ausgabe": 6677,
+   "minuten": 3.2
+  },
+  {
    "datum": "2026-11-27",
    "art": "ausgabe",
    "erfasst": "2026-11-27T04:04:23.135Z",

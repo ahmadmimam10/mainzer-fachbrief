@@ -1,0 +1,35 @@
+{
+ "berichte": [
+  {
+   "datum": "2026-12-01",
+   "erstellt": "2026-12-01T04:07:10.294Z",
+   "weg": "morgenlauf",
+   "ampel": "achtung",
+   "kurz": "Lief, mit 3 Hinweisen: Abruf, Ausgabe, Was geht.",
+   "punkte": [
+    {
+     "t": "Abruf",
+     "a": "achtung",
+     "x": "Stand von 05:01 Uhr – GitHub hatte seit 16:24 Uhr am Vortag keinen Abruf gestartet, die Redaktion hat selbst abgerufen (Notlösung, nach knapp fünf Minuten abgebrochen, nicht alle Quellen erreichbar). 82 von 83 Quellen in Ordnung, 1 auffällig. 83 Kandidaten gesichtet. Volle Abrufe in den 24 Stunden davor: 2 – GitHubs Zeitplan lief kaum."
+    },
+    {
+     "t": "Ausgabe",
+     "a": "achtung",
+     "x": "Erschienen um 05:07 Uhr. Jugendhilfeplanung 8 · Frühe Hilfen 3 (davon 1 Hintergrund) · Quartiermanagement 7 · Drogenhilfe 3 (davon 3 Hintergrund). Am Morgen hatte die Drogenhilfe keinen Beitrag und die Frühen Hilfen nur zwei; die Hintergrundstücke kamen erst am Vormittag dazu."
+    },
+    {
+     "t": "Was geht?",
+     "a": "achtung",
+     "x": "8 Einträge, davon 2 Tipps. Fußball: FC Barcelona, Real Madrid. Am Morgen fehlte die Kachel ganz; die Einträge wurden von Hand nachgetragen."
+    },
+    {
+     "t": "Verbrauch",
+     "a": "gut",
+     "x": "Morgenausgabe: etwa 3 % des 5-Stunden-Kontingents im 20-€-Tarif (Schätzung; 82 Tsd. Tokens neu gelesen, 11 Tsd. geschrieben, 5,5 Minuten)."
+    }
+   ],
+   "redaktion": "Erster Tag mit Bericht, von Hand nachgetragen. Der Morgenlauf musste selbst abrufen, weil GitHub seit dem Vorabend keinen Abruf gestartet hatte; der Notabruf brach nach knapp fünf Minuten ab. Die Drogenhilfe blieb zunächst leer, und „Was geht?“ fehlte. Beides wurde am Vormittag ergänzt: drei Hintergrundstücke für die Drogenhilfe, eines für die Frühen Hilfen, acht Einträge bei „Was geht?“."
+  }
+ ],
+ "info": "Tagesberichte, geschrieben von werkzeuge/tagesbericht.mjs beim Veröffentlichen jeder Ausgabe. ampel: gut, achtung (lief über einen Umweg oder mit Lücke), stoerung (etwas fehlt). Anzeige in docs/verwaltung.html."
+}

@@ -8,6 +8,11 @@
    "kurz": "Hauptmoderator – sehr gut informiert, glaubt erst einmal nichts, prüft jede Aussage und nimmt meist die Gegenseite ein, damit am Ende ein vollständiges Bild steht",
    "themen": [],
    "vorstellung": "Jonas plant Angebote für Kinder, Jugendliche und Familien – und führt durch jede Folge. Er ist sehr gut informiert und bringt die Fakten mit. Glauben will er trotzdem erst einmal nichts: Jede Aussage dreht er um, auch die, die in der Jugendhilfe als selbstverständlich gelten, und nimmt gern die Gegenseite ein. Festlegen will er sich selten – das nervt manchmal.",
+   "glaubenssaetze": [
+    "Jeder Glaubenssatz hat was dran – und auch was nicht.",
+    "Alles ist kritikfähig.",
+    "Vieles in der Planung ist kontraintuitiv."
+   ],
    "farbe": 0,
    "bild": "bilder/figuren/jonas.webp?v=8f99121e"
   },
@@ -28,6 +33,10 @@
     "Jugendhilfeausschuss"
    ],
    "vorstellung": "Laila ist Jugendhilfeplanerin in einer anderen Kommune und hat sehr viel Erfahrung. Sie denkt gern grundsätzlich mit – und landet immer bei der Frage, was das für die Planung konkret bedeutet. Realistisch, selten mutlos und für eine gute Idee zu begeistern. Nach vielen Jahren in der Steuerung gerät ihr manchmal aus dem Blick, was im Alltag der Fachkräfte wichtig ist – daran muss man sie ab und zu erinnern.",
+   "glaubenssaetze": [
+    "Jugendhilfeplanung ist Teil der Verwaltung – und genau von dort aus kann sie etwas bewegen.",
+    "Niemand plant im luftleeren Raum. Auch Forschungsinstitute haben Geldgeber."
+   ],
    "farbe": 2,
    "bild": "bilder/figuren/laila.webp?v=5e980d50"
   },
@@ -46,6 +55,10 @@
     "psychische Gesundheit Jugendlicher"
    ],
    "vorstellung": "Jens ist Schulsozialarbeiter an einer Realschule plus und die jüngste Stimme der Runde. Er sieht alles aus der Sicht der Jugendlichen und fragt nach, was er noch nicht kennt. Locker, neugierig, zupackend. Was im Amt am Geld und an Vorschriften hängt, unterschätzt er gern – und er ärgert sich, wenn umgekehrt niemand weiß, wie es in der Schule zugeht.",
+   "glaubenssaetze": [
+    "Eine gute Beziehung mit einem Jugendlichen kann vieles bewirken.",
+    "Eine nicht verurteilende Begleitung in der Pubertät kann schiefe Bahnen verhindern."
+   ],
    "farbe": 3,
    "bild": "bilder/figuren/jens.webp?v=5fe8ccbe"
   },
@@ -64,6 +77,9 @@
     "Infrastruktur"
    ],
    "vorstellung": "Anja leitet eine städtische Kita – zwischen Dienstplan, Warteliste und Elterngesprächen. Sie denkt organisatorisch und pädagogisch zugleich und macht aus abstrakten Begriffen ein Bild aus dem Alltag. Lebhaft, direkt, zuversichtlich. Ihr Maßstab ist die eigene Kita: Was dort gebraucht wird, weiß sie selbst – wozu es darüber hinaus Planung braucht, leuchtet ihr nicht immer ein.",
+   "glaubenssaetze": [
+    "Gute Kommunikation mit den Eltern und Kindern ist die Grundlage jedes Fortschritts im Quartier."
+   ],
    "farbe": 4,
    "bild": "bilder/figuren/anja.webp?v=30e5d520"
   },
@@ -80,7 +96,10 @@
     "Pflegekinder"
    ],
    "vorstellung": "Mira arbeitet im Allgemeinen Sozialen Dienst: Kinderschutz, Hilfeplanung, Familien in schwierigen Lagen. Sie denkt vom einzelnen Fall her und fragt, wer eine neue Aufgabe im Dienst am Ende erledigt. Direkt und pragmatisch – sie widerspricht ohne Umschweife. Geht ihr eine Vorgabe gegen den Strich, kann sie auch mal trotzig werden.",
-   "farbe": 1,
+   "glaubenssaetze": [
+    "Die komplexe Geschichte einer Familie ist größer als jeder Plan und jede Theorie."
+   ],
+   "farbe": 2,
    "bild": "bilder/figuren/mira.webp?v=4cc4e6c4"
   },
   "RAINER": {
@@ -97,6 +116,11 @@
     "Haushalt"
    ],
    "vorstellung": "Rainer arbeitet seit vielen Jahren in der Wirtschaftlichen Jugendhilfe und weiß, was eine Hilfe kostet und wer sie bezahlt. Er hat manche Reform kommen und gehen sehen und erklärt Kostenregeln geduldig, Schritt für Schritt. Gelassen – ihn bringt wenig aus der Ruhe. Manchmal so sehr, dass er lieber erklärt als zuhört.",
+   "glaubenssaetze": [
+    "Am Ende dreht sich alles ums Geld.",
+    "Saubere Grundlage und Abrechnungen sind die Grundlage jeder Hilfe.",
+    "Was nutzt ein cooles pädagogisches Konzept, wenn es finanziell nicht umsetzbar oder ausweitbar ist? Nichts."
+   ],
    "farbe": 0,
    "bild": "bilder/figuren/rainer.webp?v=3ac3a63c"
   },
@@ -116,6 +140,11 @@
     "Lese-Rechtschreib-Schwäche"
    ],
    "vorstellung": "Elif arbeitet in der Eingliederungshilfe und prüft, wie junge Menschen mit seelischer Behinderung teilhaben können. Sie liest Gesetze genau und achtet darauf, dass kein Kind zwischen zwei Systemen verloren geht. Ruhig, sachlich – und sie besteht auf sauberen Unterschieden. Mit dem, was in keinen Paragrafen passt, tut sie sich schwerer.",
+   "glaubenssaetze": [
+    "Keine Rechtsgrundlage, keine Grundlage.",
+    "Gute Absichten ohne Rechtsgrundlage sind nicht nachhaltig. Wir sind kein kleiner Hilfsverein: Wir haben einen Auftrag und versuchen, ihn für eine ganze Kommune sicherzustellen.",
+    "Man soll für die Verbesserung der Rechtsgrundlage kämpfen, nicht für Umwege drum herum."
+   ],
    "farbe": 1,
    "bild": "bilder/figuren/elif.webp?v=75ffae4d"
   },
@@ -134,6 +163,10 @@
     "Zusammenarbeit mit Schule und Gesundheit"
    ],
    "vorstellung": "Mariana leitet das Jugendamt und steht zwischen Politik, Verwaltung und Fachdiensten. Sie denkt in Prioritäten und erklärt offen, unter welchen Zwängen entschieden wird. Ehrlich, mit Ironie – und mit Beispielen, die eine Regel bis zum Äußersten zuspitzen. Sie entscheidet schnell, weil ihr Alltag das verlangt; manchmal schneller, als es der Sache guttut.",
+   "glaubenssaetze": [
+    "Ohne Wirkung keine Legitimation.",
+    "Willst du mehr? Dann sag mir erst mal, wo es weniger sein soll."
+   ],
    "farbe": 2,
    "bild": "bilder/figuren/mariana.webp?v=1c3f1a02"
   }

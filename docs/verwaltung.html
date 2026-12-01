@@ -114,7 +114,7 @@ section{margin-top:84px;scroll-margin-top:22px}
 .kachel:has(.punkt.achtung):hover{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--gold) 48%,transparent),0 18px 30px -22px rgba(0,0,0,.42)}
 .kachel:has(.punkt.stoerung):hover{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--rot) 60%,transparent),0 18px 30px -22px rgba(0,0,0,.42)}
 [data-k=podcast]{--m:url(bilder/motive/kopfhoerer.webp)}[data-k=besuche]{--m:url(bilder/motive/jugendliche.webp)}[data-k=qm]{--m:url(bilder/motive/klemmbrett.webp)}[data-k=leser]{--m:url(bilder/motive/megafon.webp)}
-[data-k=quellen]{--m:url(bilder/motive/zeitung.webp)}[data-k=notion]{--m:url(bilder/motive/stadtplan.webp)}[data-k=vergleich]{--m:url(bilder/motive/baukloetze.webp)}[data-k=ablauf]{--m:url(bilder/motive/strassenbahn.webp)}
+[data-k=quellen]{--m:url(bilder/motive/zeitung.webp)}[data-k=bericht]{--m:url(bilder/motive/stadtplan.webp)}[data-k=vergleich]{--m:url(bilder/motive/baukloetze.webp)}[data-k=ablauf]{--m:url(bilder/motive/strassenbahn.webp)}
 
 /* Karten */
 .karte{background:var(--pap);border-radius:24px;padding:22px 24px}
@@ -144,6 +144,7 @@ input,button,select,textarea{font:inherit;color:inherit}
 input[type=password],input[type=date]{flex:1;min-width:0;padding:11px 18px;border-radius:999px;border:1.5px solid var(--linie2);background:var(--pap);transition:border-color .25s}
 input[type=password]:hover,input[type=date]:hover{border-color:rgba(31,28,24,.4)}
 input[type=date]{flex:0 1 158px;padding:7px 14px;font-size:14px;font-variant-numeric:tabular-nums}
+#ab{flex:0 0 auto;padding:7px 12px;border-radius:999px;border:1.5px solid var(--linie2);background:var(--pap);color:inherit;font:inherit;font-size:14px;font-variant-numeric:tabular-nums;cursor:pointer;transition:border-color .25s}#ab:hover{border-color:rgba(31,28,24,.4)}#ab:focus{outline:0;border-color:var(--akz);box-shadow:0 0 0 3px color-mix(in srgb,var(--akz) 18%,transparent)}
 .bis{color:var(--leise);font-size:14px}
 button{cursor:pointer;padding:12px 22px;border-radius:999px;border:0;background:var(--tinte);color:var(--hell);font:600 14.5px/1.15 var(--sans);transition:transform .4s var(--feder),background .3s,color .3s,box-shadow .3s,opacity .3s}
 button:hover:not(:disabled){transform:translateY(-2px)}button:active:not(:disabled){transform:scale(.97)}
@@ -199,7 +200,16 @@ button.leicht[aria-pressed=true]{background:var(--tinte);color:var(--hell);box-s
 #v-inhalt th:last-child{text-align:left;padding-left:22px}
 .rollen{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--linie2) transparent}
 
-/* Aufklappbare Tage (DeepSeek, Notion) */
+/* Tagesbericht: je Ausgabe eine aufklappbare Karte mit Ampelpunkten */
+.tb summary>.punkt{flex:none}.tb summary b{min-width:7.4em}
+.tb-punkt{display:flex;gap:14px;align-items:baseline;margin:0;padding:12px 0;border-top:1px solid var(--linie);font-size:14.5px;line-height:1.55;text-wrap:pretty}
+.tb-punkt .punkt{flex:none;translate:0 -1px}.tb-punkt b{flex:none;width:7.8em;font-weight:620}
+.tb-red{margin:0;padding:12px 0 18px;border-top:1px solid var(--linie);color:var(--leise);font-size:14px;line-height:1.55;max-width:86ch}
+.tb-fehlt{margin-bottom:10px}
+@media (max-width:640px){.tb-punkt{flex-wrap:wrap;gap:4px 10px}.tb-punkt b{width:auto}.tb-punkt span{flex-basis:100%}
+  .vgl.tb summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px}.vgl.tb summary::after{grid-column:3;grid-row:1}.vgl.tb summary>span{grid-column:1/-1}.vgl.tb summary>.punkt{grid-column:1;grid-row:1}.vgl.tb summary b{grid-column:2;grid-row:1;order:0;flex-basis:auto;min-width:0}}
+
+/* Aufklappbare Tage (DeepSeek) */
 .vgl{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:12px}
 .vgl details{min-width:0;background:var(--pap);border-radius:22px;padding:0 22px}
 .vgl summary{cursor:pointer;padding:15px 0;display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center;list-style:none;font-size:14.5px;border-radius:14px}
@@ -451,13 +461,13 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
 <aside class="leiste">
   <nav class="sprung" aria-label="Bereiche">
     <a href="#ueberblick">Überblick</a>
+    <a href="#bericht">Tagesbericht<i class="punkt" data-punkt="bericht"></i></a>
     <a href="#steuerung">Steuerung<i class="punkt" data-punkt="steuerung"></i></a>
     <a href="#podcast">Podcast-Themen<i class="punkt" data-punkt="podcast"></i></a>
     <a href="#besuche">Besuche</a>
     <a href="#qm">Qualitätsmanager<i class="punkt" data-punkt="qm"></i></a>
     <a href="#leser">Leserstimmen<i class="punkt" data-punkt="leser"></i></a>
     <a href="#quellen">Quellen<i class="punkt" data-punkt="quellen"></i></a>
-    <a href="#notion">Notion-Abgleich<i class="punkt" data-punkt="notion"></i></a>
     <a href="#vergleich">DeepSeek</a>
     <a href="#verbrauch">Verbrauch</a>
     <a href="#ablauf">Abläufe<i class="punkt" data-punkt="ablauf"></i></a>
@@ -478,16 +488,22 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
 <div id="innen" hidden>
 <section id="ueberblick" aria-label="Überblick">
   <div class="ueber">
+    <a class="kachel" href="#bericht" data-k="bericht"><span><i class="punkt"></i>Tagesbericht</span><b>…</b><small>&nbsp;</small></a>
     <a class="kachel" href="#steuerung" data-k="steuerung"><span><i class="punkt"></i>Seite</span><b>…</b><small>&nbsp;</small></a>
     <a class="kachel" href="#podcast" data-k="podcast"><span><i class="punkt"></i>Podcast-Themen</span><b>…</b><small>&nbsp;</small></a>
     <a class="kachel" href="#besuche" data-k="besuche"><span><i class="punkt"></i>Besuche</span><b>…</b><small>&nbsp;</small></a>
     <a class="kachel" href="#qm" data-k="qm"><span><i class="punkt"></i>Qualitätsmanager</span><b>…</b><small>&nbsp;</small></a>
     <a class="kachel" href="#leser" data-k="leser"><span><i class="punkt"></i>Leserstimmen</span><b>…</b><small>&nbsp;</small></a>
     <a class="kachel" href="#quellen" data-k="quellen"><span><i class="punkt"></i>Quellen</span><b>…</b><small>&nbsp;</small></a>
-    <a class="kachel" href="#notion" data-k="notion"><span><i class="punkt"></i>Notion-Abgleich</span><b>…</b><small>&nbsp;</small></a>
     <a class="kachel" href="#vergleich" data-k="vergleich"><span><i class="punkt"></i>DeepSeek-Vergleich</span><b>…</b><small>&nbsp;</small></a>
     <a class="kachel" href="#ablauf" data-k="ablauf"><span><i class="punkt"></i>Abruf</span><b>…</b><small>&nbsp;</small></a>
   </div>
+</section>
+
+<section id="bericht">
+  <h2>Tages<i>bericht</i></h2>
+  <p class="unter">Nach jeder Ausgabe steht hier, wie Abruf und Ausgabe gelaufen sind – heute und die zehn Ausgaben davor. Grün: alles wie geplant. Gelb: lief, aber über einen Umweg oder mit einer Lücke. Rot: etwas fehlt. Die Punkte stammen aus Tatsachen im Repository, nicht aus dem Eigenbericht der KI; deren Anmerkung steht darunter.</p>
+  <div id="tb-inhalt"><div class="karte"><p class="leer">Lädt …</p></div></div>
 </section>
 
 <section id="steuerung">
@@ -509,7 +525,7 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
   <p class="unter" id="b-unter">Anonym gezählt, ohne Adresse und ohne Kennung.</p>
   <div class="zeile abstand">
     <div class="spanne" role="group" aria-label="Zeitraum"><button type="button" class="leicht" data-t="7">7 Tage</button><button type="button" class="leicht" data-t="30" aria-pressed="true">30 Tage</button><button type="button" class="leicht" data-t="90">90 Tage</button><button type="button" class="leicht" data-t="alles">Alles</button></div>
-    <input type="date" id="von" aria-label="von"><span class="bis">bis</span><input type="date" id="bis" aria-label="bis">
+    <input type="date" id="von" aria-label="von"><select id="ab" aria-label="ab Uhrzeit am ersten Tag"><option value="0">ganzer Tag</option><option value="1">ab 1 Uhr</option><option value="2">ab 2 Uhr</option><option value="3">ab 3 Uhr</option><option value="4">ab 4 Uhr</option><option value="5">ab 5 Uhr</option><option value="6">ab 6 Uhr</option><option value="7">ab 7 Uhr</option><option value="8">ab 8 Uhr</option><option value="9">ab 9 Uhr</option><option value="10">ab 10 Uhr</option><option value="11">ab 11 Uhr</option><option value="12">ab 12 Uhr</option><option value="13">ab 13 Uhr</option><option value="14">ab 14 Uhr</option><option value="15">ab 15 Uhr</option><option value="16">ab 16 Uhr</option><option value="17">ab 17 Uhr</option><option value="18">ab 18 Uhr</option><option value="19">ab 19 Uhr</option><option value="20">ab 20 Uhr</option><option value="21">ab 21 Uhr</option><option value="22">ab 22 Uhr</option><option value="23">ab 23 Uhr</option></select><span class="bis">bis</span><input type="date" id="bis" aria-label="bis">
   </div>
   <p class="meldung" id="b-meldung" role="alert"></p>
   <div class="raster" id="b-inhalt"></div>
@@ -531,12 +547,6 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
   <h2>Quellen</h2>
   <p class="unter">Klappt der Abruf, und kommt wirklich Aktuelles an? „Still“ heißt: technisch in Ordnung, aber die Quelle zeigt seit langem nichts Neues.</p>
   <div id="k-inhalt"><div class="karte"><p class="leer">Lädt …</p></div></div>
-</section>
-
-<section id="notion">
-  <h2>Notion-<i>Abgleich</i></h2>
-  <p class="unter">Kommt alles, was Make.com in die Notion-Datenbank „AZ“ schreibt, auch bei GitHub an? Jeden Morgen werden die 24 Stunden bis zum nächtlichen Abruf von GitHub geprüft, bis zum 6. Dezember.</p>
-  <div id="n-inhalt"><div class="karte"><p class="leer">Lädt …</p></div></div>
 </section>
 
 <section id="vergleich">
@@ -593,11 +603,12 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
   </div></details>
 
   <details class="erkl"><summary>Auswählen: Wonach Claude entscheidet</summary><div>
-    <p>Werktags um 5:07 Uhr startet Claude (Sonnet 5.5) in der Cloud von Anthropic, liest die Redaktionsregeln und alle neuen Meldungen seit der letzten Ausgabe – montags alles seit Freitag. Für jede entscheidet er: Gehört sie in einen der drei Fachbereiche? In welchen? Wie wichtig ist sie?</p>
+    <p>Werktags um 5:07 Uhr startet Claude (Sonnet 5.5) in der Cloud von Anthropic, liest die Redaktionsregeln und alle neuen Meldungen seit der letzten Ausgabe – montags alles seit Freitag. Für jede entscheidet er: Gehört sie in einen der vier Fachbereiche? In welchen? Wie wichtig ist sie?</p>
     <div class="drei">
       <div><b>Jugendhilfeplanung</b><span><i>Rein</i>Steuerung und Planung der Kinder- und Jugendhilfe, große Maßnahmen und Konzepte, Zahlen und Studien, Gesetze, Haushalt und Förderung, Kita, Hilfen zur Erziehung, Fachkräfte.</span><span><i>Raus</i>Einzelfälle, Erziehungstipps, Parteienstreit, Politik ohne Bezug zur Jugendhilfe.</span></div>
       <div><b>Frühe Hilfen und Kinderschutz</b><span><i>Rein</i>Familien mit Kindern von 0 bis 3, Netzwerke, Familienhebammen, Schutzkonzepte, Kindeswohl, Familienbildung – besonders aus Mainz und Rheinland-Pfalz.</span><span><i>Raus</i>Allgemeine Jugendhilfe ohne diesen Fokus, Einzelfälle ohne strukturelle Bedeutung.</span></div>
       <div><b>Quartiermanagement</b><span><i>Rein</i>Alles aus Lerchenberg, Neustadt, Mombach und Hartenberg-Münchfeld; Städtebauförderung und Sozialer Zusammenhalt; Bauprojekte, Stadtrat, Ortsbeiräte, Beteiligung, Spielplätze, Grün, Verkehr.</span><span><i>Raus</i>Reine Gastronomie- und Ladenmeldungen; Überregionales ohne Bezug zur Sozialen Stadt.</span></div>
+      <div><b>Drogenhilfe</b><span><i>Rein</i>Konsum und Substanzen (Crack, Kokain, Fentanyl, Cannabis), Drogennotfälle, Sucht- und Drogenhilfe, Substitution, Harm Reduction, Wohnungslosigkeit und Sucht, Drogenpolitik, Finanzierung der Suchtberatung, Prävention. Zu jeder wichtigen Meldung steht, was sie für die Arbeit bedeuten kann.</span><span><i>Raus</i>Einzelne Polizeimeldungen ohne strukturelle Aussage, Schmuggel- und Promi-Geschichten, Alkohol oder Glücksspiel für sich genommen.</span></div>
     </div>
     <h3>Die wichtigsten Regeln</h3>
     <ul>
@@ -630,7 +641,6 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
       <li><b>Jeder Abruf führt Buch.</b> Je Quelle: Wie viele Einträge kamen? Gab es Fehler? Drei Fehlläufe in Folge oder vier Abrufe ohne brauchbaren Treffer heißen „gestört“.</li>
       <li><b>Frische wird gemessen.</b> Je Quelle hält der Abruf fest, von wann der jüngste Eintrag ist, den sie zeigt, und wann zuletzt etwas Neues bei uns ankam. Zeigt eine Quelle 45 Tage lang nichts Neues, wird sie als „still“ gemeldet – auch wenn technisch alles klappt. Genau das ist der Fall, der sonst monatelang unbemerkt bliebe.</li>
       <li><b>Gegenprobe von Hand.</b> Jeden Montag öffnet der Qualitätsmanager acht Quellen so, wie ein Mensch sie sieht, sucht den neuesten Artikel und prüft, ob unser Abruf ihn kennt. Nach rund sieben Wochen war jede Quelle einmal dran, dann beginnt es von vorn.</li>
-      <li><b>Gegenprobe mit Make.com</b> (bis 6. Dezember). Jeden Morgen, nach dem nächtlichen Abruf, wird geprüft, ob alles, was die alte Automatisierung in den 24 Stunden davor nach Notion geschrieben hat, auch bei GitHub ankam. Was fehlt, steht oben unter „Notion-Abgleich“ – mit Grund.</li>
     </ul>
     <p>Was das nicht leistet: Es beweist nicht für jede Quelle an jedem Tag, dass keine einzelne Meldung fehlt. Es stellt sicher, dass eine Quelle nicht unbemerkt einschläft.</p>
   </div></details>
@@ -652,7 +662,6 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
       <li><b>Azure</b> (Microsoft) – die Stimme der Hörfassungen.</li>
       <li><b>Cloudflare</b> – die anonyme Zählung, die Bestenliste des Spiels und das Passwort dieser Seite. Kostenloser Tarif.</li>
       <li><b>DeepSeek</b> – nur der Vergleich im Hintergrund, zwei Wochen lang, für wenige Cent je Ausgabe.</li>
-      <li><b>Notion und Make.com</b> – die alte Sammlung, nur noch bis 6. Dezember zur Gegenprobe. GitHub liest dort nur, schreibt nichts.</li>
     </ul>
   </div></details>
 </section>
@@ -682,8 +691,8 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
     const p = document.querySelector(`[data-punkt="${k}"]`); if (p) p.className = "punkt " + (zustand || "");
   }
 
-  async function statistik(von, bis) {
-    const r = await fetch(`${DIENST}/admin/statistik?von=${von}&bis=${bis}`, { headers: { Authorization: "Bearer " + encodeURIComponent(pw) }, cache: "no-store" });
+  async function statistik(von, bis, ab) {
+    const r = await fetch(`${DIENST}/admin/statistik?von=${von}&bis=${bis}${ab ? "&ab=" + ab : ""}`, { headers: { Authorization: "Bearer " + encodeURIComponent(pw) }, cache: "no-store" });
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(j.fehler || "Der Dienst antwortet nicht.");
     return j;
@@ -691,13 +700,17 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
 
   /* ---------- Besuche ---------- */
   const AKTIONEN = { ton: "Hörfassung gestartet", teilen: "Meldung geteilt", archiv: "Archiv geöffnet", spiel: "Altpapier-Wurf gespielt" };
-  const RESSORT = { "jugendhilfeplanung": "Jugendhilfeplanung", "fruehe-hilfen": "Frühe Hilfen", "quartiersmanagement": "Quartiermanagement" };
+  const RESSORT = { "jugendhilfeplanung": "Jugendhilfeplanung", "fruehe-hilfen": "Frühe Hilfen", "quartiersmanagement": "Quartiermanagement", "drogenhilfe": "Drogenhilfe" };
   const SEITEN = { start: "Startseite", werkstatt: "Werkstatt und Geschichte", kalender: "Fundstück-Kalender" };
   const liste = (eintraege, farbe) => { const max = Math.max(1, ...eintraege.map(e => e[1])); return eintraege.length ? `<ul class="balken">${eintraege.map(([n, w, zusatz]) => `<li><span>${n}${zusatz ? `<small>${zusatz}</small>` : ""}</span><b>${zahl(w)}</b><em style="--w:${w / max * 100}${farbe ? ";--f:" + farbe : ""}"></em></li>`).join("")}</ul>` : `<p class="leer">Noch nichts gezählt.</p>`; };
 
   function besucheZeigen(s) {
     seit = s.seit;
-    $("#von").value = s.von; $("#bis").value = s.bis;
+    $("#von").value = s.von; $("#bis").value = s.bis; $("#ab").value = String(s.ab || 0);
+    // „ab Uhrzeit“: Der Dienst zählt erst seit Dezember 2026 auch je Stunde – davor gibt es nur ganze Tage
+    const abWunsch = Number(gewuenschtAb) || 0;
+    $("#b-meldung").textContent = !abWunsch ? "" : s.ab === undefined ? "Die Auswahl ab einer Uhrzeit braucht die neue Fassung des Zähldienstes bei Cloudflare – sie ist noch nicht eingespielt. Gezeigt wird der ganze Tag."
+      : s.abOhne ? `Stundengenau wird erst ${s.stundenSeit ? "seit dem " + tagText(s.stundenSeit, { day: "numeric", month: "long" }) : "ab jetzt"} gezählt. Für den ${tagText(s.von, { day: "numeric", month: "long" })} gibt es nur den ganzen Tag.` : "";
     const je = Object.fromEntries(s.tage.map(t => [t.tag, t])), tage = [];
     for (let d = new Date(s.von + "T12:00:00"), ende = new Date(s.bis + "T12:00:00"); d <= ende && tage.length < 400; d.setDate(d.getDate() + 1)) { const k = iso(d); tage.push(je[k] || { tag: k, aufrufe: 0, klicks: 0 }); }
     const aufrufe = tage.reduce((n, t) => n + t.aufrufe, 0), klicks = tage.reduce((n, t) => n + t.klicks, 0), max = Math.max(1, ...tage.map(t => Math.max(t.aufrufe, t.klicks)));
@@ -706,7 +719,7 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
     const akt = Object.entries(s.aktionen).map(([k, n]) => [esc(AKTIONEN[k] || (k.startsWith("ressort-") ? "Ressort gewechselt: " + (RESSORT[k.slice(8)] || k.slice(8)) : k)), n]);
     const host = u => { try { return new URL(u).host.replace(/^www\./, ""); } catch { return ""; } };
     const topMax = Math.max(1, ...s.top.map(t => t.n));
-    $("#b-unter").textContent = `Anonym gezählt, ohne Adresse und ohne Kennung${seit ? " – seit " + tagText(seit, { day: "numeric", month: "long", year: "numeric" }) : ""}.`;
+    $("#b-unter").textContent = `Anonym gezählt, ohne Adresse und ohne Kennung${seit ? " – seit " + tagText(seit, { day: "numeric", month: "long", year: "numeric" }) : ""}.${s.ab ? ` Gezeigt: ${tagText(s.von, { day: "numeric", month: "long" })} ab ${s.ab} Uhr${s.bis > s.von ? " und alle Tage danach" : ""}.` : ""}`;
     $("#b-inhalt").innerHTML = `
       <div class="karte zahl"><b>${zahl(aufrufe)}</b><span>Aufrufe</span><i>${aktiv ? "im Schnitt " + zahl(aufrufe / aktiv) + " an Tagen mit Besuch" : "noch keine"}</i></div>
       <div class="karte zahl"><b>${zahl(klicks)}</b><span>Klicks auf Meldungen und Links</span><i>${aufrufe ? zahl(klicks / aufrufe * 100) + " je 100 Aufrufe" : "–"}</i></div>
@@ -719,15 +732,16 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
       <div class="karte"><h3>Was genutzt wird</h3>${liste(akt)}<p class="leer" style="font-size:13px;margin-top:10px">Je Aufruf höchstens einmal gezählt.</p></div>`;
     if (!besucheGesetzt) { besucheGesetzt = true; kachel("besuche", zahl(aufrufe) + " Aufrufe", zahl(klicks) + " Klicks in den letzten 30 Tagen", ""); }
   }
-  async function zeitraum(von, bis) {
-    $("#b-meldung").textContent = "";
-    try { besucheZeigen(await statistik(von, bis)); } catch (e) { $("#b-meldung").textContent = e.message; }
+  let gewuenschtAb = 0;
+  async function zeitraum(von, bis, ab) {
+    $("#b-meldung").textContent = ""; gewuenschtAb = Number(ab) || 0;
+    try { besucheZeigen(await statistik(von, bis, gewuenschtAb)); } catch (e) { $("#b-meldung").textContent = e.message; }
   }
   document.querySelectorAll("#besuche [data-t]").forEach(k => k.addEventListener("click", () => {
     document.querySelectorAll("#besuche [data-t]").forEach(x => x.setAttribute("aria-pressed", x === k));
     zeitraum(k.dataset.t === "alles" ? (seit || vorTagen(29)) : vorTagen(k.dataset.t - 1), iso(new Date()));
   }));
-  for (const f of ["#von", "#bis"]) $(f).addEventListener("change", () => { if ($("#von").value && $("#bis").value && $("#von").value <= $("#bis").value) { document.querySelectorAll("#besuche [data-t]").forEach(x => x.setAttribute("aria-pressed", false)); zeitraum($("#von").value, $("#bis").value); } });
+  for (const f of ["#von", "#bis", "#ab"]) $(f).addEventListener("change", () => { if ($("#von").value && $("#bis").value && $("#von").value <= $("#bis").value) { document.querySelectorAll("#besuche [data-t]").forEach(x => x.setAttribute("aria-pressed", false)); zeitraum($("#von").value, $("#bis").value, $("#ab").value); } });
 
   /* ---------- Qualitätsmanager ---------- */
   const BEREICH = { quelle: "Quelle", abruf: "Abruf", webseite: "Webseite", ausgabe: "Ausgabe", gremien: "Gremien", system: "System" };
@@ -951,34 +965,29 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
     $("#d-inhalt").innerHTML = `<div class="raster"><div class="karte zahl"><b>${laeufe.length}<span style="display:inline;margin:0;font:inherit;color:var(--leise)"> / 15</span></b><span>Ausgaben verglichen</span><i>${rundenText}</i><div class="runden" aria-hidden="true">${balken}</div><i>${offen ? `${offen} ${offen === 1 ? "Ausgabe wartet" : "Ausgaben warten"} auf deine Häkchen` : "Alle Ausgaben angekreuzt"}</i></div>${kacheln}</div><div class="vgl">${tage}</div>`;
   }
 
-  /* ---------- Notion-Abgleich ---------- */
-  const GRUND = { rubrik: "Diese Rubrik ruft GitHub nicht ab.", alt: "War beim Eintrag in Notion älter als drei Tage – so etwas übernimmt der Abruf bewusst nicht.", ausfall: "Der Server dieser Quelle hat GitHub in dieser Zeit mehrfach nicht hereingelassen. Solche Seiten holt der Abruf jetzt über einen Umweg.", unklar: "Hätte GitHub sehen müssen – genauer ansehen." };
-  const GRUND_KURZ = { rubrik: "Rubrik wird nicht abgerufen", alt: "älter als drei Tage", ausfall: "Server war für GitHub zeitweise nicht erreichbar", quelle: "Quelle nicht im Abruf", unklar: "unerklärt", offen: "noch offen – kam nach dem letzten Abruf, wird morgen nachgeprüft" };
-  const uhrzeit = z => new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(z)).replace(/^0(?=\d)/, "");
-  const fensterText = t => { if (!t.von || !t.bis) return "ganzer Tag"; const s = Math.round((Date.parse(t.bis) - Date.parse(t.von)) / 36e5), u = uhrzeit(t.bis); return u === "0:00" && s === 24 ? "ganzer Tag" : `${s} Std. bis ${u} Uhr`; };
-  const mitte = a => { const s = a.filter(x => x != null).sort((x, y) => x - y), m = s.length >> 1; return s.length ? (s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) : null; };
-  const dauer = m => { const a = Math.abs(m); return a < 90 ? zahl(a) + " Min." : (a / 60).toLocaleString("de-DE", { maximumFractionDigits: 1 }) + " Std."; };
-  async function notionZeigen() {
-    const d = await json(ROH + "daten/notion-abgleich.json").catch(() => null);
-    if (!d || !(d.tage || []).length) { kachel("notion", "Noch kein Ergebnis", "erster Abgleich morgen früh", ""); return void ($("#n-inhalt").innerHTML = `<div class="karte"><p class="leer">Noch kein Abgleich. Der erste läuft morgen früh.</p></div>`); }
-    const g = d.gesamt, basis = g.erfasst + g.fehlt, anteil = basis ? g.erfasst / basis : 1, vorbei = HEUTE > d.letzterLauf, wartet = d.zugang !== "ok" && !vorbei;
-    const unklar = d.luecken.filter(l => l.grund === "unklar").reduce((n, l) => n + l.anzahl, 0), vors = mitte(d.tage.map(t => t.vorsprungMinuten));
-    kachel("notion", zahl(anteil * 100) + " % erfasst", wartet ? "wartet auf den Notion-Zugang" : g.fehlt ? `${g.fehlt} fehlen, ${unklar ? unklar + " davon unerklärt" : "alle erklärbar"}` : "nichts fehlt", unklar || wartet ? "achtung" : "gut");
-    const luecken = d.luecken.length ? d.luecken.map(l => `<div class="luecke"><span><b>${esc(l.quelle)}${l.rubrikName ? " · " + esc(l.rubrikName) : ""}</b> – ${esc(GRUND_KURZ[l.grund] || l.grund)}</span><b>${l.anzahl}</b>
-        <small>${esc(l.grund === "quelle" ? l.hinweis || "" : GRUND[l.grund] || "")} Zuletzt: „${esc(l.beispiele[l.beispiele.length - 1] || "")}“${l.feed ? ` · Feed dafür vermutlich <a href="${esc(l.feed)}" target="_blank" rel="noopener noreferrer">${esc(l.feed.replace(/^https?:\/\/(www\.)?/, ""))}</a>` : ""}</small></div>`).join("")
-      : `<p class="leer">Keine Lücken: Alles, was in Notion steht, hat auch GitHub.</p>`;
-    const uhr = z => new Date(z).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) + " Uhr";
-    const tage = d.tage.map(t => `<details><summary><b>${esc(tagText(t.tag, { weekday: "short", day: "numeric", month: "short" }))}</b><span>${esc(fensterText(t))}</span><span>${t.erfasst} von ${t.notion} erfasst</span><span${t.fehlt ? ' style="color:var(--tinte)"' : ""}>${t.fehlt} ${t.fehlt === 1 ? "fehlt" : "fehlen"}</span>${t.offen ? `<span>${t.offen} noch offen</span>` : ""}${t.vorlaeufig ? `<span class="marke" title="wird am nächsten Morgen noch einmal geprüft">vorläufig</span>` : ""}<span class="anteil" aria-hidden="true"><i style="flex:${t.erfasst}"></i><i style="flex:${t.fehlt}"></i></span></summary>
-      <div class="ress"><div class="rollen"><table class="tab"><thead><tr><th>Quelle</th><th>in Notion</th><th>erfasst</th><th>fehlt</th><th title="Meldungen derselben Quellen, die nur GitHub hat">nur bei GitHub</th></tr></thead>
-        <tbody>${t.quellen.map(q => `<tr><td>${esc(q.name)}</td><td>${q.notion || "–"}</td><td>${q.erfasst || "–"}</td><td>${q.fehlt || "–"}${q.offen ? ` <span style="color:var(--leise)">+ ${q.offen} offen</span>` : ""}</td><td>${q.zusaetzlich || "–"}</td></tr>`).join("")}</tbody></table></div>
-        ${t.fehlend.length ? `<ul class="fehlt">${t.fehlend.map(f => `<li><i class="punkt ${f.erledigt ? "gut" : f.grund === "unklar" ? "stoerung" : f.grund === "offen" ? "" : "achtung"}"></i><a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.titel)}</a><small>${esc(f.quelle)} · ${esc(f.erledigt ? "Rubrik inzwischen im Abruf" : GRUND_KURZ[f.grund] || f.grund)}${f.rubrikName ? " (" + esc(f.rubrikName) + ")" : ""} · in Notion seit ${esc(uhr(f.zeit))}</small></li>`).join("")}</ul>` : ""}</div></details>`).join("");
-    $("#n-inhalt").innerHTML = `<div class="raster">${wartet ? `<div class="karte hinweis breit"><p><b>Der tägliche Abgleich wartet auf den Notion-Zugang.</b></p><p class="leer">${esc(d.hinweis || "")} Bis dahin steht hier der von Hand geprüfte Stand.</p></div>` : ""}
-      <div class="karte zahl"><b>${zahl(anteil * 100)} %</b><span>von GitHub erfasst</span><i>${zahl(g.erfasst)} von ${zahl(basis)} Artikeln · ${g.tage} ${g.tage === 1 ? "Tag" : "Tage"} geprüft</i></div>
-      <div class="karte zahl"><b>${zahl(g.fehlt)}</b><span>${g.fehlt === 1 ? "Artikel fehlt" : "Artikel fehlen"} bei GitHub</span><i>${g.fehlt ? (unklar ? unklar + " davon unerklärt" : "alle erklärbar, siehe unten") : "nichts"}${g.offen ? " · " + g.offen + " noch offen" : ""}</i></div>
-      <div class="karte zahl"><b>${vors == null ? "–" : dauer(vors)}</b><span>${vors != null && vors < 0 ? "später als Notion" : "früher als Notion"}</span><i>So viel ${vors != null && vors < 0 ? "später" : "früher"} hatte GitHub die Artikel, im Mittel.</i></div>
-      <div class="karte breit"><h3>Was fehlt und warum</h3>${luecken}</div></div>
-      <div class="vgl">${tage}</div>
-      <p class="leer nachsatz">${vorbei ? "Abgeschlossen." : "Läuft bis zum 6. Dezember. Jeder Zeitraum endet mit dem nächtlichen Abruf von GitHub (meist gegen 4:35 Uhr) und wird am nächsten Morgen noch einmal geprüft."}${g.zusaetzlich ? ` Dazu fand GitHub ${zahl(g.zusaetzlich)} Meldungen derselben Quellen, die nicht in Notion stehen.` : ""} Stand: ${esc(new Date(d.stand).toLocaleString("de-DE", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }))} Uhr.</p>`;
+  /* ---------- Tagesbericht: wie Abruf und Ausgabe gelaufen sind ---------- */
+  async function berichtZeigen() {
+    const [d, audio] = await Promise.all([json(ROH + "daten/tagesbericht.json").catch(() => null), json("daten/audio.json").catch(() => null)]);
+    const liste = ((d && d.berichte) || []).slice(0, 11), jetzt = new Date(), wt = jetzt.getDay(), min = jetzt.getHours() * 60 + jetzt.getMinutes();
+    const werktag = wt >= 1 && wt <= 5, heute = liste.find(b => b.datum === HEUTE);
+    // Kommt gar keine Ausgabe, gibt es auch keinen Bericht – das meldet die Seite selbst (Morgenlauf gegen 5 Uhr, Nachlauf 6 Uhr)
+    const fehlt = werktag && !heute ? (min >= 6 * 60 + 40 ? "stoerung" : min >= 5 * 60 + 45 ? "achtung" : "") : "";
+    // Hörfassungen von heute: Liegt je Ressort eine Aufnahme auf der Seite? (entsteht erst nach dem Veröffentlichen)
+    if (heute && !heute.punkte.some(x => x.t === "Hörfassungen")) {
+      const da = Object.keys(((audio || {}).ausgaben || {})[HEUTE] || {}).length, alt = (Date.now() - Date.parse(heute.erstellt)) / 6e4;
+      heute.punkte.push({ t: "Hörfassungen", a: da >= 4 ? "gut" : alt < 25 ? "" : "achtung", x: da >= 4 ? "Alle vier sind vertont." : alt < 25 ? `${da} von 4 vertont – die Aufnahme läuft nach dem Veröffentlichen noch einige Minuten.` : `Nur ${da} von 4 vertont. Fehlt eine Aufnahme, liest der Browser den Text vor.` });
+      if (da < 4 && alt >= 25 && heute.ampel === "gut") { heute.ampel = "achtung"; heute.kurz = "Lief, mit einem Hinweis: Hörfassungen."; }
+    }
+    const WEG = { nachlauf: "Nachlauf", hand: "von Hand" }, WORT = { gut: "Alles gut", achtung: "Hinweise", stoerung: "Störung" };
+    if (fehlt === "stoerung") kachel("bericht", "Keine Ausgabe", "heute ist bis jetzt nichts erschienen", "stoerung");
+    else if (!liste.length) kachel("bericht", "–", "der erste Bericht kommt mit der nächsten Ausgabe", "");
+    else kachel("bericht", WORT[liste[0].ampel] || "–", tagText(liste[0].datum, { weekday: "long", day: "numeric", month: "long" }), fehlt || liste[0].ampel);
+    const karten = liste.map((b, i) => `<details${i === 0 ? " open" : ""}><summary><i class="punkt ${esc(b.ampel)}"></i><b>${esc(tagText(b.datum, { weekday: "short", day: "numeric", month: "short" }))}</b><span>${esc(b.kurz)}${WEG[b.weg] ? " · " + WEG[b.weg] : ""}</span></summary>
+      ${b.punkte.map(x => `<p class="tb-punkt"><i class="punkt ${esc(x.a)}"></i><b>${esc(x.t)}</b><span>${esc(x.x)}</span></p>`).join("")}
+      ${b.redaktion ? `<p class="tb-red"><b>Anmerkung der Redaktion:</b> ${esc(b.redaktion)}</p>` : ""}</details>`).join("");
+    const meldung = fehlt === "stoerung" ? `<div class="karte hinweis tb-fehlt"><p><b>Heute ist bis jetzt keine Ausgabe erschienen.</b></p><p class="leer">Üblich ist kurz nach 5 Uhr; um 6 Uhr versucht ein Nachlauf es noch einmal. Dass jetzt nichts da ist, heißt: Beide Läufe sind gescheitert oder gar nicht gestartet – zum Beispiel, weil das Kontingent des Abos aufgebraucht war. Auf der Startseite steht weiter die letzte Ausgabe.</p></div>`
+      : fehlt === "achtung" ? `<div class="karte hinweis tb-fehlt"><p><b>Die Ausgabe von heute steht noch aus.</b></p><p class="leer">Üblich ist kurz nach 5 Uhr. Um 6 Uhr versucht ein Nachlauf es noch einmal.</p></div>` : "";
+    $("#tb-inhalt").innerHTML = meldung + (liste.length ? `<div class="vgl tb">${karten}</div>` : `<div class="karte"><p class="leer">Noch kein Bericht. Der erste entsteht mit der nächsten Ausgabe.</p></div>`);
   }
 
   /* ---------- Leiste: zeigt, wo man gerade ist ---------- */
@@ -1127,7 +1136,7 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
     const [ausgabe, skript, aufnahme, qm, abruf, seite, stimmen] = await Promise.all([stand("daten/ausgaben"), stand("podcast/folgen"), lauf("podcast.yml"), stand("daten/qm-notizen.json"), lauf("sammeln.yml"), lauf("seite.yml"), lauf("stimmen.yml")]);
     const WT = [1, 2, 3, 4, 5], zeilen = [
       ["Morgenausgabe", "Claude · werktags bis 6.30 Uhr", ausgabe, soll(WT, 6.5), 3],
-      ["Podcast: Skript", "Claude · montags bis 4 Uhr", skript, soll([1], 4), 3],
+      ["Podcast: Skript", "Claude · sonntags 22 Uhr, spätestens montags 4 Uhr", skript, soll([1], 4), 3],
       ["Podcast: Aufnahme und Veröffentlichung", "GitHub · montags bis 5 Uhr", aufnahme, soll([1], 5), 4],
       ["Qualitätssicherung", "Claude · montags bis 8 Uhr", qm, soll([1], 8), 2],
       ["Quellen abrufen", "GitHub · mindestens alle acht Stunden", abruf, Date.now(), 8],
@@ -1166,12 +1175,12 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
     const zeilen = [
       ["Quellen abrufen", `alle drei Stunden, täglich – ${aktiv || "alle"} Quellen, Neues kommt in den Pool`, "GitHub", dreier, "var(--tinte)"],
       ["Schnelle Feeds", `stündlich – nur ${schnell.length === 1 ? "ein Feed" : schnell.length + " Feeds"}, die sich schneller drehen`, "GitHub", stuendlich, "var(--blau)"],
-      ["Morgenausgabe", "Mo–Fr – sichten, auswählen, schreiben, „Was geht?“", "Claude", [5 + 7 / 60], "var(--gold)"],
-      ["Podcast", "montags – oberstes Thema der Themenliste (sonst selbst gewählt), Recherche, Skript; danach Aufnahme und Veröffentlichung", "Claude · GitHub · ElevenLabs", [2, 3.2], "var(--rot)"],
+      ["Morgenausgabe", "Mo–Fr – frischen Abruf anstoßen, sichten, auswählen, schreiben, „Was geht?“, Tagesbericht", "Claude · GitHub", [5 + 7 / 60], "var(--gold)"],
+      ["Nachlauf", "Mo–Fr – prüft, ob die Ausgabe da ist, und holt sie sonst nach", "Claude", [6], "var(--gold)"],
+      ["Podcast", "sonntags 22 Uhr – Themenliste holen, oberstes Thema (sonst selbst gewählt), Recherche, Skript; danach Aufnahme und Veröffentlichung. Die Folge trägt das Datum vom Montag.", "Claude · GitHub · ElevenLabs", [22, 22.6], "var(--rot)"],
       ["Vertonen und veröffentlichen", "nach jeder Ausgabe – Hörfassungen mit wechselnden Stimmen, Seite neu", "GitHub · ElevenLabs", [5.6], "var(--gruen)"],
       ["Qualitätssicherung", "montags – Quellen reparieren, Abruftakt und Webseite prüfen", "Claude", [6.5], "var(--gold)"],
       ["DeepSeek-Schattenlauf", "Mo–Fr direkt nach der Morgenausgabe, zehn Ausgaben lang – nur zum Vergleich", "GitHub · DeepSeek", [5.75], "var(--blau)"],
-      ...(HEUTE <= "2026-12-06" ? [["Notion-Abgleich", "täglich bis 6. Dezember, nach dem nächtlichen Abruf – kam alles aus Notion auch bei GitHub an?", "GitHub · Notion", [5 + 5 / 60], "var(--blau)"]] : []),
       ["Zählung und Bestenliste", "durchgehend – antwortet nur, wenn jemand die Seite nutzt", "Cloudflare", null, "var(--rot)"],
     ];
     $("#a-uhr").innerHTML = `<div class="kopf"><span>0 Uhr</span><span>6</span><span>12</span><span>18</span><span>24</span></div>` + zeilen.map(([n, t, wo, punkte, f]) =>
@@ -1185,7 +1194,7 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
       const s = await statistik(vorTagen(29), iso(new Date()));
       $("#tor").hidden = true; $("#innen").hidden = false; document.body.classList.remove("zu");
       $("#kopf-stand").textContent = "Stand: " + new Date().toLocaleString("de-DE", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) + " Uhr";
-      besucheZeigen(s); steuerungZeigen(); podcastZeigen(); qmZeigen(); leserZeigen(); quellenZeigen(); notionZeigen(); verbrauchZeigen(); vergleichZeigen(); systemZeigen(); ablaufZeigen().then(lebenszeichenZeigen, lebenszeichenZeigen); leisteBeobachten();
+      besucheZeigen(s); berichtZeigen(); steuerungZeigen(); podcastZeigen(); qmZeigen(); leserZeigen(); quellenZeigen(); verbrauchZeigen(); vergleichZeigen(); systemZeigen(); ablaufZeigen().then(lebenszeichenZeigen, lebenszeichenZeigen); leisteBeobachten();
     } catch (err) { pw = ""; $("#tor-meldung").textContent = err.message === "Failed to fetch" ? "Der Dienst ist nicht erreichbar." : err.message; }
   });
 })();

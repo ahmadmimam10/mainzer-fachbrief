@@ -11,10 +11,11 @@
     { id: "jugendhilfeplanung", daten: "jugendhilfeplanung", reiter: "Jugendhilfeplanung", lang: "Jugendhilfeplanung", motive: ["stadtplan", "klemmbrett", "jugendliche", "runder-tisch"] },
     { id: "fruehe-hilfen", daten: "fruehe-hilfen", reiter: "Fachstelle", lang: "Fachstelle Frühe Hilfen, Kinderschutz und Familienbildung", motive: ["haende", "kinderwagen", "storch", "baukloetze"] },
     { id: "quartiersmanagement", daten: "quartiersmanagement", reiter: "Quartiermanagement", lang: "Quartiermanagement", motive: ["parkbank", "treff", "spielplatz", "wohnblock"] },
+    // seit der Ausgabe vom 30.11.2026 (ab): ältere Ausgaben haben für diesen Bereich keine Meldungen
+    { id: "drogenhilfe", daten: "drogenhilfe", reiter: "Drogenhilfe", lang: "Drogenhilfe", ab: "2026-11-30", motive: ["bruecke", "kaffee", "strassenbahn", "megafon"] },
   ];
-  if (q.has("mehr")) BEREICHE.push(                // nur zum Ausprobieren: So sähe es mit zwei weiteren Bereichen aus
-    { id: "bereich-4", daten: "jugendhilfeplanung", reiter: "Vierter Bereich", lang: "Vierter Bereich (Platzhalter)", motive: ["megafon", "zeitung", "kaffee", "fahrrad"] },
-    { id: "bereich-5", daten: "quartiersmanagement", reiter: "Fünfter Bereich", lang: "Fünfter Bereich (Platzhalter)", motive: ["neustadt", "marktstand", "strassenbahn", "schiff"] });
+  if (q.has("mehr")) BEREICHE.push(                // nur zum Ausprobieren: So sähe es mit einem weiteren Bereich aus
+    { id: "bereich-5", daten: "quartiersmanagement", reiter: "Fünfter Bereich", lang: "Fünfter Bereich (Platzhalter)", motive: ["neustadt", "marktstand", "zeitung", "schiff"] });
   const bereich = id => BEREICHE.find(b => b.id === id) || BEREICHE[0];
 
   // ---- Jahreszeit bestimmt die Farbwelt (?farbe=sommer zum Ansehen) ----
@@ -53,17 +54,18 @@
   // ---- „Was geht heute ab?“ – vorerst mit Beispielen; später sucht die Redaktion echte Termine ----
   const BEISPIELE = [["marktstand", "ab 16 Uhr", "Feierabendmarkt", "Mainz, Altstadt"], ["musik", "20 Uhr", "Offene Bühne", "Mainz, Neustadt"], ["ausstellung", "bis 18 Uhr", "Neue Ausstellung eröffnet", "Wiesbaden"],
     ["wein", "ab 17 Uhr", "Weinstand am Rheinufer", "Mainz"], ["flohmarkt", "Samstag", "Flohmarkt am Fluss", "Frankfurt"], ["film", "21 Uhr", "Kurzfilmabend", "Ingelheim"]];
-  const LOS_BILD = { fussball: "fussball", sport: "laufschuh", markt: "marktstand", flohmarkt: "flohmarkt", fest: "riesenrad", musik: "musik", party: "disko", kino: "film", theater: "theater", ausstellung: "ausstellung", neu: "luftballons", familie: "spielplatz", wein: "wein", essen: "brezel", fastnacht: "narrenkappe", spiel: "gamepad.svg", restaurant: "besteck.svg", ausflug: "weinberg", spielzeug: "baukloetze", verein: "haende", entdecken: "stadtplan" };
+  const LOS_BILD = { fussball: "fussball", sport: "laufschuh", markt: "marktstand", flohmarkt: "flohmarkt", fest: "riesenrad", musik: "musik", party: "disko", kino: "film", theater: "theater", ausstellung: "ausstellung", neu: "luftballons", familie: "spielplatz", wein: "wein", essen: "brezel", fastnacht: "narrenkappe", spiel: "gamepad.svg", restaurant: "besteck.svg", ausflug: "weinberg", spielzeug: "baukloetze", verein: "haende", entdecken: "stadtplan",
+    serie: "film", technik: "kopfhoerer", cafe: "kaffee", spieltipp: "gamepad.svg", filmtipp: "film", techtipp: "kopfhoerer" };   // Arten seit 30.11.2026 (REDAKTION.md, „Was geht?“); die älteren bleiben für frühere Ausgaben
   const losKachel = () => { const neu = E.daten.ausgaben[0] || {}, iso = n => new Date(mittag(heute).getTime() + n * 864e5).toLocaleDateString("sv-SE"), bis = iso(7);
     // Fußball: nur FC Barcelona, Real Madrid, Spanien und Ägypten – und je Mannschaft nur das nächste Spiel
     const MANNSCHAFTEN = [/Real Madrid/i, /Barcelona|Barça/i, /Spanien/i, /Ägypten/i], gezeigt = new Set();
     // Tipps (Restaurant, Ausflug, Spielzeug, Verein, Entdecken) haben keinen festen Tag: Sie bleiben eine Woche stehen und kommen nach den Terminen
-    const TIPP = new Set(["restaurant", "ausflug", "spielzeug", "verein", "entdecken"]), vor7 = iso(-7);
+    const TIPP = new Set(["restaurant", "cafe", "entdecken", "spieltipp", "filmtipp", "techtipp", "ausflug", "spielzeug", "verein"]), vor7 = iso(-7);
     const echt = (Array.isArray(neu.termine) ? neu.termine : []).filter(x => x.tag <= bis && x.tag >= (TIPP.has(x.art) ? vor7 : heute)).sort((x, y) => TIPP.has(x.art) - TIPP.has(y.art) || x.tag.localeCompare(y.tag)).filter(x => { if (x.art !== "fussball") return true;
       const wer = MANNSCHAFTEN.map((m, i) => m.test(x.titel) ? i : -1).filter(i => i >= 0); if (!wer.length || wer.every(i => gezeigt.has(i))) return false; wer.forEach(i => gezeigt.add(i)); return true; });
     const liste = echt.length ? echt.map(x => [LOS_BILD[x.art] || "riesenrad", TIPP.has(x.art) ? "" : x.tag, x.wann, x.titel, x.ort, x.url]) : q.has("beispiele") ? BEISPIELE.map((x, i) => [x[0], iso(i), x[1], x[2], x[3]]) : null; if (!liste) return "";
     const tagWort = d => { const z = tageBis(d); return z === 0 ? "Heute" : z === 1 ? "Morgen" : mittag(d).toLocaleDateString("de-DE", { weekday: "short" }).replace(".", "") + " " + mittag(d).getDate() + "."; };
-    return `<div class="k los" data-ein><div class="los-kopf"><h3>Was <i>geht?</i></h3><span class="etikett">Die nächsten 7 Tage · Fußball, Spiele, Mainz &amp; Rhein-Main${echt.length ? "" : " · Beispiele"}</span></div>
+    return `<div class="k los" data-ein><div class="los-kopf"><h3>Was <i>geht?</i></h3><span class="etikett">Die nächsten 7 Tage · Fußball, Film, Spiele, Technik, Essen${echt.length ? "" : " · Beispiele"}</span></div>
     <div class="los-reihe">${liste.map(([m, tag, wann, was, wo, url], i) => { const innen = `${motiv(m)}<b>${tag ? esc(tagWort(tag)) : "Tipp"}${wann ? " · " + esc(wann) : ""}</b><strong${/\S{16,}/.test(was) ? ' class="eng"' : ""}>${esc(was)}</strong><small>${esc(wo)}</small>`;
       return /^https?:/.test(url || "") ? `<a class="los-karte f${i % 5}" href="${esc(url)}">${innen}</a>` : `<div class="los-karte f${i % 5}">${innen}</div>`; }).join("")}</div></div>`; };
 
@@ -72,13 +74,12 @@
     ["staatstheater", "Staatstheater"], ["kirschgarten", "Kirschgarten"], ["hafenkran", "Zollhafen"], ["strassenbahn", "Linie 51"], ["neustadt", "Neustadt"], ["weinberg", "Weinberge"], ["schiff", "Auf dem Rhein"], ["bonituerme", "Bonifaziustürme"]];
 
   // Neben dem Gruß steht blass ein Mainzer Wahrzeichen, jeden Tag ein anderes – nur Bauwerke, die man sofort erkennt (keine Brücke, Bahn, Weinberge)
-  const WAHRZEICHEN = ["dom", "gutenberg", "holzturm", "christuskirche", "fastnachtsbrunnen", "schloss", "bonituerme", "staatstheater"];
   // ---- Gerüst ----
   const welle = `<svg viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V30C100 6 200 6 300 30S500 54 600 30S800 6 900 30S1100 54 1200 30V60Z"/></svg>`;
-  const stunde = new Date().getHours(), gruss = stunde >= 4 && stunde < 11 ? "Morgen" : stunde >= 11 && stunde < 17 ? "Tag" : "Abend";
-  wurzel.innerHTML = `<div class="bb-welle">${welle}${welle}</div><div class="bb-nieder" aria-hidden="true"></div><div class="bb-innen">
-    <header class="bb-oben">${motiv(WAHRZEICHEN[tagNr % WAHRZEICHEN.length], "wz kopfwz")}<p class="bb-gruss">Guten <i>${gruss}.</i></p><div class="bb-ausgaben"></div>
-      <nav class="bb-reiter" aria-label="Bereiche"><i class="r-pille" aria-hidden="true"></i>${BEREICHE.map((b, i) => `<button type="button" data-r="${b.id}" aria-pressed="false" style="--nr:${i}">${motiv(b.motive[0])}<span>${esc(b.reiter)}</span></button>`).join("")}</nav></header>
+  // Datum und Bereiche setzen die helle Titelfläche aus index.html (#kopf) fort; die Welle sitzt am unteren Rand dieser Fläche
+  wurzel.innerHTML = `<div class="bb-nieder" aria-hidden="true"></div><header class="bb-oben"><div class="bb-ausgaben"></div>
+      <nav class="bb-reiter" aria-label="Bereiche"><i class="r-pille" aria-hidden="true"></i>${BEREICHE.map((b, i) => `<button type="button" data-r="${b.id}" aria-pressed="false" style="--nr:${i}"><span>${esc(b.reiter)}</span></button>`).join("")}</nav><div class="bb-welle">${welle}${welle}</div></header>
+    <div class="bb-innen">
     <section class="bb-raster" id="kacheln"></section>
     
     <footer class="bb-fuss"><div class="bb-skyline" aria-hidden="true">${["kirschgarten", "christuskirche", "holzturm", "dom", "staatstheater", "bonituerme", "bruecke"].map(m => motiv(m)).join("")}</div>
@@ -122,6 +123,9 @@
   const LAUB = ["#d98a3d", "#c9642f", "#e0b04a", "#b5532e"], ROSA = ["#f6bfd0", "#fbdde6", "#f2a8bf"];
   const teilchen = i => art === "laub" ? `<svg viewBox="-2 -5 12 11"><path fill="${LAUB[i % 4]}" d="${BLATT}"/></svg>` : art === "bluete" ? `<svg viewBox="-.5 -2.2 5.6 4.4"><path fill="${ROSA[i % 3]}" d="${BLUETE}"/></svg>` : "";
   const nieder = wurzel.querySelector(".bb-nieder");
+  // Regen, Schnee, Blätter fallen auch über die Titelfläche: Die Schicht beginnt um die Höhe der Titelleiste (#kopf) weiter oben (blatt/bb.css: --kh)
+  { const kopf = document.getElementById("kopf"), messen = () => wurzel.style.setProperty("--kh", (kopf ? kopf.offsetHeight : 0) + "px");
+    messen(); addEventListener("resize", messen); if (document.fonts && document.fonts.ready) document.fonts.ready.then(messen); }
   if (art) { nieder.dataset.art = art; const n = art === "regen" ? 22 : art === "schnee" ? 20 : 4;
     nieder.innerHTML = Array.from({ length: n }, (_, i) => { const d = art === "regen" ? 1.3 + i % 5 * .22 : art === "schnee" ? 11 + i % 6 * 1.6 : 12 + i % 5 * 2.3;
       return `<i style="--x:${(i * 37 + 11) % 104 - 2}%;--nd:${d.toFixed(1)}s;--v:${(-(i * 1.9) % d).toFixed(1)}s;--g:${art === "regen" ? 26 + i % 4 * 9 : art === "schnee" ? 4 + i % 4 * 2 : 15 + i % 4 * 4};--r:${art === "laub" || art === "bluete" ? 200 + i * 40 : 0}deg">${teilchen(i)}</i>`; }).join(""); }
@@ -150,15 +154,21 @@
     try { const body = JSON.stringify({ id, w, alt }); if (!(navigator.sendBeacon && navigator.sendBeacon(DAUMEN_URL, body))) fetch(DAUMEN_URL, { method: "POST", body, keepalive: true, mode: "no-cors" }).catch(() => {}); } catch { /* Abstimmen darf nie stören */ } };
   const unten = m => `<span class="unten"><span>${esc(E.quelle(m))}</span>${daumen(m, true)}${teilen(m)}<span class="pfeil">→</span></span>`;
 
+  const bedeutung = m => m.bedeutung ? `<p class="bedeutung"><b>Für unsere Arbeit</b> ${esc(m.bedeutung)}</p>` : "";
+
+  // Was nicht im Bild ist, ruht: Dauerbewegungen in Kacheln außerhalb des Fensters (Wetterzeichen, Tropfen, Glut, Ring im Fuß) halten an.
+  // Die Wetterzeichen sind Bewegungen innerhalb von SVG – die rechnet der Browser in jedem Bild neu, auch ungesehen (blatt/bb.css: „.fern“).
+  const ruhe = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("fern", !e.isIntersecting)), { rootMargin: "140px 0px" }) : null;
   function zeichne(id) {
     const b = bereich(id), t = E.teile(b.daten), nr = BEREICHE.indexOf(b), k = [];
     const text = ((E.ausgabe.hoerfassungen || {})[b.daten] || "").trim();
     // Leerfälle und Überfülle: Ohne Aufmacher rückt die erste wichtige Meldung nach oben. Mehr als vier wichtige wandern in „Kurz notiert“,
     // dort klappen sich Meldungen ab der elften ein. Gibt es gar nichts Wichtiges oder gar nichts, sagt das eine ruhige Kachel an gleicher Stelle.
     const auf = t.auf || t.wichtig[0] || null, wichtig = t.wichtig.filter(m => m !== auf), kurz = [...wichtig.splice(4), ...t.kurz];
-    if (auf) k.push(`<a class="k auf" data-ein href="${esc(auf.url)}">${motiv(b.motive[0], "gross")}<span class="etikett">Aufmacher · ${esc(auf.thema)}</span><h2>${esc(auf.titel)}</h2><p>${esc(auf.kurz || "")}</p>${unten(auf)}</a>`);
-    else k.push(`<div class="k auf leer" data-ein>${motiv(b.motive[1] || b.motive[0], "gross")}<span class="etikett">${esc(b.reiter)}</span><h2>${kurz.length ? "Heute nichts Dringendes" : "Heute nichts Neues"}</h2>
-      <p>${kurz.length ? `Für diesen Bereich gab es keine Meldung, die nach oben gehört – weiter unten ${kurz.length === 1 ? "steht eine kurze Meldung" : "stehen " + kurz.length + " kurze Meldungen"}.` : "Alle Quellen wurden abgerufen, für diesen Bereich war nichts Passendes dabei. Frühere Ausgaben findest du im Archiv."}</p>
+    const neuDabei = !!b.ab && !t.alle.length && E.ausgabe.datum < b.ab;   // Bereich startet erst mit einer späteren Ausgabe
+    if (auf) k.push(`<a class="k auf" data-ein href="${esc(auf.url)}">${motiv(b.motive[0], "gross")}<span class="etikett">${auf.hintergrund ? "Hintergrund" : "Aufmacher"} · ${esc(auf.thema)}</span><h2>${esc(auf.titel)}</h2><p>${esc(auf.kurz || "")}</p>${bedeutung(auf)}${unten(auf)}</a>`);
+    else k.push(`<div class="k auf leer" data-ein>${motiv(b.motive[1] || b.motive[0], "gross")}<span class="etikett">${esc(b.reiter)}</span><h2>${neuDabei ? "Neu im Boniblatt" : kurz.length ? "Heute nichts Dringendes" : "Heute nichts Neues"}</h2>
+      <p>${neuDabei ? `${esc(b.lang)} ist als neuer Fachbereich dazugekommen. Die erste Ausgabe mit Meldungen erscheint am ${new Date(b.ab + "T12:00:00").toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" })}.` : kurz.length ? `Für diesen Bereich gab es keine Meldung, die nach oben gehört – weiter unten ${kurz.length === 1 ? "steht eine kurze Meldung" : "stehen " + kurz.length + " kurze Meldungen"}.` : "Alle Quellen wurden abgerufen, für diesen Bereich war nichts Passendes dabei. Frühere Ausgaben findest du im Archiv."}</p>
       <span class="unten"><button type="button" class="leer-archiv">Archiv &amp; Suche öffnen</button></span></div>`);
     k.push(`<div class="k ohr" data-ein data-zustand="aus"><div class="h-glut" aria-hidden="true"></div><span class="h-kopf"><span class="etikett">Anhören · ${esc(b.reiter)}</span><span class="h-ki" title="Die Stimme ist künstlich erzeugt">KI-generiert</span></span>
       <div class="h-buehne"><div class="h-scheibe" aria-hidden="true"><i></i>${motiv("kopfhoerer")}</div>
@@ -167,11 +177,12 @@
       <p class="h-satz">${text ? "Drei Minuten für die Ohren: die Ausgabe zum Hören." : "Für diese Ausgabe gibt es noch keine Hörfassung."}</p>
       <div class="h-leiste"><span class="h-zeit">0:00</span><span class="h-spur" role="slider" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i></i></span><span class="h-dauer">–:––</span><button type="button" class="h-tempo" aria-label="Wiedergabetempo ändern" title="Wiedergabetempo">1×</button></div></div>`);
     k.push(wetterKachel());
-    wichtig.forEach((m, i) => k.push(`<a class="k wichtig n${wichtig.length === 4 ? 2 : wichtig.length}${i === 1 ? " farbe" : ""}" data-ein href="${esc(m.url)}"><span class="etikett">${esc(m.thema)}</span><h2>${esc(m.titel)}</h2><p>${esc(m.kurz || "")}</p>${unten(m)}</a>`));
+    wichtig.forEach((m, i) => k.push(`<a class="k wichtig n${wichtig.length === 4 ? 2 : wichtig.length}${i === 1 ? " farbe" : ""}" data-ein href="${esc(m.url)}"><span class="etikett">${m.hintergrund ? "Hintergrund · " : ""}${esc(m.thema)}</span><h2>${esc(m.titel)}</h2><p>${esc(m.kurz || "")}</p>${bedeutung(m)}${unten(m)}</a>`));
     if (kurz.length) k.push(`<div class="k liste" data-ein>${motiv(ORTE[(tagNr + nr * 4 + 5) % ORTE.length][0], "wz")}<h3>Kurz <i>notiert</i></h3>${kurz.map((m, i) => `<a href="${esc(m.url)}"${i >= 10 ? ' class="spaeter"' : ""}><b>${esc(m.thema)}</b><span class="ti">${esc(m.titel)}</span><span class="qu">${esc(E.quelle(m))}</span><span class="werkzeug">${daumen(m)}${teilen(m)}</span></a>`).join("")}${kurz.length > 10 ? `<button type="button" class="liste-mehr">Alle ${kurz.length} Meldungen zeigen</button>` : ""}</div>`);
     const gk = gremienKachel(b); if (gk) k.push(gk);
     const lk = losKachel(); if (lk) k.push(lk);
     raster.innerHTML = k.join("");
+    if (ruhe) { ruhe.disconnect(); raster.querySelectorAll(".k").forEach(x => ruhe.observe(x)); const f = wurzel.querySelector(".bb-fuss"); if (f) ruhe.observe(f); }
     // Fremde Seiten öffnen immer in einem neuen Tab
     raster.querySelectorAll('a[href^="http"]').forEach(l => { l.target = "_blank"; l.rel = "noopener"; });
     belegen();
@@ -274,6 +285,12 @@
   const motiveBereit = b => Promise.all(b.motive.slice(0, 2).map(motivLaden));
   (window.requestIdleCallback || (f => setTimeout(f, 2500)))(() => BEREICHE.forEach(motiveBereit));
   let aktiv = "", laeuft = false, imWechsel = false, wartet = "";
+  // Bereichswechsel: Das Blatt nimmt die Farben des neuen Bereichs sofort an; weich überblenden nur Leiste und Farbpille im Kopf (blatt/bb.css).
+  // Die alten Kacheln halten ihre bisherigen Farben fest, bis sie weggeklappt sind – sonst sprängen sie im Wegklappen um. Die neuen
+  // kommen gleich in den neuen Farben. So färbt der Browser während der Bewegung keine Kachel neu.
+  const FARBEN = ["--ra", "--rb", "--rc", "--rd", "--re", "--at", "--bt", "--ct", "--dt", "--et"];
+  const farbenHalten = () => { const cs = getComputedStyle(wurzel); FARBEN.forEach(n => raster.style.setProperty(n, cs.getPropertyValue(n))); };
+  const farbenFrei = () => FARBEN.forEach(n => raster.style.removeProperty(n));
   async function wechsel(id, sofort) {
     // Ein Klick mitten im Wechsel geht nicht verloren: Der zuletzt gewünschte Bereich kommt direkt danach.
     if (laeuft) { if (imWechsel) wartet = id; return; }
@@ -282,12 +299,12 @@
     wurzel.querySelectorAll(".bb-reiter button").forEach(x => x.setAttribute("aria-pressed", x.dataset.r === b.id));
     pilleSetzen(true);
     const setzen = () => { history.replaceState(null, "", "#" + b.id); wurzel.dataset.r = b.id; wurzel.dataset.n = nr % 5; };
-    if (!aktiv || q.has("still") || sofort) { setzen(); aktiv = b.id; zeichne(b.id); E.zeigen(raster); return; }
+    if (!aktiv || q.has("still") || sofort) { farbenFrei(); setzen(); aktiv = b.id; zeichne(b.id); E.zeigen(raster); return; }
     laeuft = imWechsel = true;
     raster.querySelectorAll(".k").forEach((el, i) => { el.style.setProperty("--i", i); el.style.setProperty("--dx", zufall(-60, 60) + "vw"); el.style.setProperty("--dy", zufall(30, 90) + "vh"); el.style.setProperty("--dr", zufall(-70, 70) + "deg"); });
-    raster.classList.add("raus"); setzen();
+    farbenHalten(); raster.classList.add("raus"); setzen();
     await E.warte(SPIEL ? 760 : 640);
-    raster.classList.remove("raus"); raster.classList.add("bereit"); aktiv = b.id; zeichne(b.id);
+    raster.classList.remove("raus"); raster.classList.add("bereit"); aktiv = b.id; farbenFrei(); zeichne(b.id);
     raster.querySelectorAll(".k").forEach((el, i) => { el.classList.add("da"); el.style.setProperty("--i", i); el.style.setProperty("--dx", zufall(-30, 30) + "vw"); el.style.setProperty("--dr", zufall(-40, 40) + "deg"); });
     // Erst wenn der Browser die neuen Kacheln fertig gezeichnet hat (zwei Bilder später, Motive geladen), beginnt die Drehung:
     // So fällt die Rechenarbeit nicht mitten in die Bewegung – das ließ die erste Karte auf langsamen Rechnern hängen.
@@ -306,16 +323,15 @@
     const l = x.offsetLeft, r = pi.parentNode.clientWidth - l - x.offsetWidth, nachRechts = l > (parseFloat(pi.style.left) || 0);
     pi.style.setProperty("--tl", nachRechts ? ".68s" : ".4s"); pi.style.setProperty("--tr", nachRechts ? ".4s" : ".68s");   // die vordere Kante läuft voraus, die hintere zieht nach
     pi.style.left = l + "px"; pi.style.right = r + "px"; pi.style.top = x.offsetTop + "px"; pi.style.height = x.offsetHeight + "px"; pi.style.opacity = 1;
+    if (!pi.dataset.hoert) { pi.dataset.hoert = "1"; pi.addEventListener("animationend", () => pi.classList.remove("zieht")); }   // nach dem Lichtschein wieder einfarbig
     if (wechsel === true) { pi.classList.remove("zieht"); void pi.offsetWidth; pi.classList.add("zieht"); } }
   addEventListener("resize", () => pilleSetzen()); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => pilleSetzen());
 
-  // ---- Ausgaben: kleine Karten neben dem Titel wie eine Hand Spielkarten – die gezeigte steht heraus; daneben Archiv und Suche ----
+  // ---- Ausgaben: das Datum der gezeigten Ausgabe unter dem Gruß, mit Pfeilen zur älteren und neueren; Archiv und Suche stehen in der Kopfzeile ----
   const ausgabenZeigen = () => { const alle = E.daten.ausgaben, pos = alle.indexOf(E.ausgabe), aelter = pos >= 0 ? alle[pos + 1] : null, neuer = pos > 0 ? alle[pos - 1] : pos < 0 ? alle[0] : null;
     wurzel.querySelector(".bb-ausgaben").innerHTML = `<span class="au-nav"><button type="button" class="au-pfeil" data-d="${aelter ? aelter.datum : ""}" aria-label="Ältere Ausgabe" title="Ältere Ausgabe"${aelter ? "" : " disabled"}>←</button>
       <span class="au-jetzt"><b>${esc(E.datum({ weekday: "long", day: "numeric", month: "long" }))}</b>${pos === 0 && E.ausgabe.datum < heute && ![0, 6].includes(new Date(heute + "T12:00").getDay()) ? "<small>Ausgabe von heute folgt</small>" : ""}</span>
-      <button type="button" class="au-pfeil" data-d="${neuer ? neuer.datum : ""}" aria-label="Neuere Ausgabe" title="Neuere Ausgabe"${neuer ? "" : " disabled"}>→</button></span>
-      <button type="button" class="au-archiv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Archiv &amp; Suche</button>
-      <a class="au-archiv au-album" href="kalender.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Fundstück-Kalender</a>`; };
+      <button type="button" class="au-pfeil" data-d="${neuer ? neuer.datum : ""}" aria-label="Neuere Ausgabe" title="Neuere Ausgabe"${neuer ? "" : " disabled"}>→</button></span>`; };
   async function ausgabeWechseln(datum, eigene) {
     if (laeuft || datum === E.ausgabe.datum) return; laeuft = true;
     E.setze(datum, eigene);
@@ -348,9 +364,11 @@
     if (!archiv) archiv = await fetch("daten/archiv.json", { cache: "no-cache" }).then(r => r.json()).catch(() => ({ felder: [], ausgaben: [], eintraege: [] }));
     archivSuchen();
   }
-  wurzel.querySelector(".bb-ausgaben").addEventListener("click", e => { const x = e.target.closest(".au-pfeil"); if (x) { if (x.dataset.d) ausgabeWechseln(x.dataset.d); return; } if (e.target.closest("button.au-archiv")) archivOeffnen(); });
+  wurzel.querySelector(".bb-ausgaben").addEventListener("click", e => { const x = e.target.closest(".au-pfeil"); if (x && x.dataset.d) ausgabeWechseln(x.dataset.d); });
+  { const k = document.querySelector(".kopf-archiv"); if (k) k.addEventListener("click", archivOeffnen); }   // Knopf in der Kopfzeile (index.html)
   addEventListener("pageshow", e => { if (e.persisted) document.querySelectorAll("dialog[open]").forEach(d => d.close()); });   // zurück aus dem Browser-Verlauf: kein Fenster offen lassen
   ausgabenZeigen();
+  if (q.has("archiv")) archivOeffnen();   // Verweis „Archiv“ von der Podcast-Seite und vom Kalender (./?ohne&archiv)
   // Teilen: ein kleines Menü am Knopf – Link kopieren, per Mail weiterleiten, und wo es das gibt, das Teilen-Fenster des Geräts
   const tm = document.createElement("div"); tm.className = "teil-menue"; tm.hidden = true; tm.setAttribute("role", "menu"); wurzel.appendChild(tm); let tmVon = null;
   const tmZu = () => { tm.hidden = true; tmVon = null; };
@@ -397,7 +415,14 @@
   wurzel.querySelector(".bb-reiter").addEventListener("click", e => { const x = e.target.closest("button"); if (x) wechsel(x.dataset.r); });
   let h = location.hash.slice(1);
   // Wahl im Startbild (Knöpfe unter dem Titel): sofort auf den Bereich einstellen – die Kacheln liegen dann noch unter dem Bildrand
-  document.addEventListener("boni-bereich", e => { if (!BEREICHE.some(b => b.id === e.detail)) return; h = e.detail; if (aktiv) wechsel(e.detail, true); });
+  document.addEventListener("boni-bereich", e => { if (!BEREICHE.some(b => b.id === e.detail)) return; h = e.detail; if (!aktiv) return;
+    // ohne Übergänge umstellen: Die Farben wechselten sonst 1,1 Sekunden lang – unsichtbar, aber mitten in der Fahrt nach unten gerechnet
+    // und die Kacheln gleich sichtbar schalten statt erst beim Hereinfahren: So kann der Browser sie vorab zeichnen, solange die Fahrt noch
+    // langsam anläuft – sonst fiel das erste Zeichnen aller Kacheln in die Mitte der Fahrt und ließ sie springen.
+    wurzel.classList.add("ohne-uebergang"); wechsel(e.detail, true); raster.querySelectorAll("[data-ein]").forEach(el => el.classList.add("da"));
+    // Der Lichtschein der Reiter-Pille (1,15 s) liefe unsichtbar mitten in der Fahrt und kostete dort am meisten – hier entfällt er.
+    { const pi = wurzel.querySelector(".r-pille"); if (pi) pi.classList.remove("zieht"); }
+    requestAnimationFrame(() => requestAnimationFrame(() => wurzel.classList.remove("ohne-uebergang"))); });
   // Solange das Startbild seinen Auftakt spielt, wartet der Aufbau der Kacheln: Beides zugleich ließ die Bewegung auf langsamen Geräten stottern.
   const intro = document.getElementById("intro");
   if (intro && !intro.hidden && scrollY < 40) await Promise.race([new Promise(r => setTimeout(r, 3600)), ...["scroll", "pointerdown", "keydown", "wheel", "touchstart"].map(n => new Promise(r => addEventListener(n, r, { once: true, passive: true })))]);

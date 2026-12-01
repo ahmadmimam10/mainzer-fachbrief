@@ -33,7 +33,7 @@ angekreuzte und nicht angekreuzte Einzelgänger mit Titeln).
 
 1. **Stand holen:** `git pull --rebase origin main`, dann `node werkzeuge/stimmen.mjs holen` (scheitert es am Netz: mit
    `daten/abgleich-stimmen.json` weiterarbeiten) und `node werkzeuge/stimmen.mjs abgleich --runde=<N>` lesen; für Details
-   `--json`. Lies außerdem in `REDAKTION.md` die Abschnitte „Die drei Ressorts“, „Auswahlregeln“, „Gewichtung“ und
+   `--json`. Lies außerdem in `REDAKTION.md` die Abschnitte „Die Ressorts“, „Auswahlregeln“, „Gewichtung“ und
    „Gremien-Notizen“, dazu `daten/deepseek-hinweise.md` und die bisherigen Rundenberichte unten.
 2. **Muster suchen** – in den Häkchen der Runde:
    - *Nur Claude, soll rein:* DeepSeek hat Gewolltes verpasst.

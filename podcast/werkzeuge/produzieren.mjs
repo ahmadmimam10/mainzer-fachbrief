@@ -10,6 +10,7 @@
 // Aufruf: node podcast/werkzeuge/produzieren.mjs podcast/folgen/02-thema [--ohne-pruefung]
 // Braucht ELEVENLABS_API_KEY, ffmpeg und ffprobe. Commit, Push und Seitenveröffentlichung macht die Action.
 import { spawnSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { readFile, appendFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -36,6 +37,28 @@ if (!KEY) { console.error('Kein ELEVENLABS_API_KEY – ohne Schlüssel keine Auf
 const meta = JSON.parse(await readFile(join(FOLGE, 'folge.json'), 'utf8'));
 const vorher = await konto();
 const bericht = [`## Podcast: Folge ${meta.nummer} – ${meta.titel}`, ''];
+
+// Der Podcast wird nur mit ElevenLabs aufgenommen – es gibt keine Ersatzstimme. Reichen die Credits nicht für die ganze Folge,
+// wird gar nicht erst angefangen (keine halbe Folge, kein Verbrauch): Der Lauf endet rot, das Skript bleibt im Repository und
+// lässt sich nach dem Aufladen über „Run workflow“ produzieren. Ist der Kontostand nicht abfragbar, läuft die Aufnahme wie bisher.
+{
+  const probe = spawnSync(process.execPath, [join(W, 'erzeugen.mjs'), FOLGE, '--probe'], { encoding: 'utf8' });
+  const alt = JSON.parse(await readFile(join(FOLGE, 'audio', 'bericht.json'), 'utf8').catch(() => '{}')).teile || {};
+  const teile = [...String(probe.stdout || '').matchAll(/^Teil (\d+)\s+(\d+) Zeichen/gm)].map((m) => ({ nr: +m[1], zeichen: +m[2] }));
+  const gesamt = +(String(probe.stdout || '').match(/Zeichen insgesamt[^:]*:\s*(\d+)/) || [])[1] || 0;
+  const schonDa = teile.filter((t) => alt[t.nr]?.zeichen === t.zeichen && existsSync(join(FOLGE, 'audio', `teil-${nr2(t.nr)}.mp3`))).reduce((s, t) => s + t.zeichen, 0);
+  const offen = Math.max(0, gesamt - schonDa);
+  // 0,4 Credits je Zeichen (abgerechnet werden rund 0,37), dazu Prüfung per Spracherkennung und ein neu aufgenommener Teil
+  const bedarf = offen ? Math.ceil(offen * 0.4) + (args.includes('--ohne-pruefung') ? 0 : 2000) : 0;
+  const frei = vorher && Number.isFinite(vorher.grenze - vorher.verbraucht) ? vorher.grenze - vorher.verbraucht : null;
+  console.log(`Credits: Bedarf etwa ${bedarf.toLocaleString('de-DE')} (${offen.toLocaleString('de-DE')} Zeichen aufzunehmen), frei ${frei === null ? 'unbekannt' : frei.toLocaleString('de-DE')}.`);
+  if (frei !== null && bedarf > frei) {
+    const text = `Nicht genug ElevenLabs-Credits: Die Folge braucht etwa ${bedarf.toLocaleString('de-DE')}, frei sind ${frei.toLocaleString('de-DE')}. Es wurde nichts aufgenommen. Nach dem Aufladen: Actions → „Podcast produzieren“ → Run workflow.`;
+    console.error(`\n${text}\n`);
+    if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, `${bericht[0]}\n\n⚠ ${text}\n`);
+    process.exit(1);
+  }
+}
 
 lauf('erzeugen.mjs');
 let auffaellig = [];

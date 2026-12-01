@@ -28,23 +28,21 @@ body{margin:0;background:var(--pap);color:var(--tinte);font:16px/1.5 var(--sans)
 a{color:inherit}
 :focus-visible{outline:2px solid #c8102e;outline-offset:3px}
 @keyframes i-ein{from{opacity:0}}@keyframes i-drehen{to{transform:rotate(360deg)}}
-.k-kopf{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;max-width:1320px;margin:0 auto;padding:22px clamp(14px,3vw,34px) 6px}
-.k-heim{justify-self:start;padding:8px 14px;border-radius:99px;font-weight:600;font-size:14px;text-decoration:none;transition:background .3s,color .3s}
-.k-heim:hover{background:var(--tinte);color:var(--pap)}
-.k-marke{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:640 clamp(22px,2.6vw,32px)/1 "Fraunces",serif;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;letter-spacing:-.04em;white-space:nowrap}
-.k-marke img{width:40px;height:40px}.k-marke i{font-weight:420}.k-marke b{color:#c8102e}
 main{max-width:1320px;margin:0 auto;padding:0 clamp(12px,3vw,34px) 80px}
-.k-held{position:relative;display:grid;gap:10px;padding:clamp(28px,6vw,70px) 0 clamp(22px,4vw,44px)}
+/* Seitenkopf unter der Titelleiste: mittig wie diese, der Titel steht auf einer feinen Linie (wie das Datum auf der Ausgabe) */
+.k-held{position:relative;display:grid;justify-items:center;gap:10px;text-align:center;padding:clamp(20px,2.6vw,30px) 0 clamp(26px,4vw,46px)}
 .k-ober{margin:0;font:600 14px/1 var(--sans);opacity:.6;font-variant-numeric:tabular-nums}
-h1{margin:0;font:460 clamp(48px,9.4vw,138px)/.86 "Fraunces",serif;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;letter-spacing:-.045em}
-h1 i{font-weight:320;color:#a8472b}h1 span{display:inline-block;font-style:normal;font-size:.5em;vertical-align:.5em;padding:.08em .3em .12em;border-radius:.3em;background:var(--tinte);color:var(--pap);rotate:-4deg;letter-spacing:-.02em}
-.k-text{margin:8px 0 0;max-width:38em;font-size:clamp(16px,1.5vw,19px);line-height:1.45}
-.k-stand{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:4px 14px;max-width:560px;margin-top:14px}
-.k-stand b{font:460 clamp(44px,5vw,70px)/.9 "Fraunces",serif;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;letter-spacing:-.04em}
+h1{display:flex;align-items:center;gap:clamp(10px,2vw,22px);width:min(100%,980px);margin:0;font:460 clamp(25px,4vw,46px)/1.05 "Fraunces",serif;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;letter-spacing:-.035em}
+h1::before,h1::after{content:"";flex:1;height:1px;background:rgba(31,28,24,.17)}
+.k-wort{flex:none;white-space:nowrap}
+h1 i{font-weight:320;color:#a8472b}#jahrzahl{display:inline-block;font-style:normal;font-size:.52em;vertical-align:.42em;margin-left:.1em;padding:.1em .34em .14em;border-radius:.34em;background:var(--tinte);color:var(--pap);rotate:-4deg;letter-spacing:-.02em}
+.k-text{margin:10px 0 0;max-width:36em;font-size:clamp(15.5px,1.35vw,17.5px);line-height:1.5}
+.k-stand{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:4px 12px;width:min(100%,480px);margin-top:16px;text-align:left}
+.k-stand b{font:460 clamp(34px,3.4vw,44px)/.9 "Fraunces",serif;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;letter-spacing:-.04em}
 .k-stand span{font:600 14px/1.3 var(--sans);opacity:.65;font-variant-numeric:tabular-nums}
-.k-balken{grid-column:1 / -1;display:block;height:10px;border-radius:99px;background:rgba(0,0,0,.08);overflow:hidden}
+.k-balken{grid-column:1 / -1;display:block;height:8px;border-radius:99px;background:rgba(0,0,0,.08);overflow:hidden}
 .k-balken i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#2e4a66,#4f8a5b 33%,#f25c3a 62%,#a8472b);transition:width 1.6s cubic-bezier(.2,.8,.2,1) .3s}
-.k-hinweis{margin:6px 0 0;font-size:14.5px;opacity:.75}
+.k-hinweis{margin:8px 0 0;max-width:40em;font-size:14px;opacity:.72}
 /* Monate */
 .k-jahr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
 .k-monat{position:relative;overflow:hidden;padding:22px 20px 20px;border-radius:30px;background:var(--h);color:var(--tinte);opacity:0;transform:translateY(40px) rotate(var(--kipp,0deg));transition:opacity .7s ease,transform .9s cubic-bezier(.2,1.2,.35,1)}
@@ -94,21 +92,22 @@ svg.k-band{position:absolute;inset:0;width:100%;height:100%}
 .g-nav button:hover:not(:disabled),.g-zu:hover{scale:1.12}.g-nav button:disabled{opacity:.2;cursor:default}
 .g-zu{position:absolute;right:14px;top:14px;z-index:3;background:rgba(31,28,24,.75)}
 footer{max-width:1320px;margin:0 auto;padding:0 clamp(12px,3vw,34px) 46px;font-size:13.5px;opacity:.7}
-@media (max-width:560px){.k-kopf{grid-template-columns:auto 1fr}.k-kopf>span{display:none}.k-marke{justify-self:end}.k-monat{padding:18px 12px 14px;border-radius:24px}.k-tage{gap:4px}.t{border-radius:9px;font-size:11px}}
+@media (max-width:560px){.k-monat{padding:18px 12px 14px;border-radius:24px}.k-tage{gap:4px}.t{border-radius:9px;font-size:11px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.k-monat{opacity:1;transform:none}.t.auf{scale:1}}
 </style>
+<link rel="stylesheet" href="blatt/kopf.css?v=2">
 <script src="blatt/rahmen.js?v=3"></script>
 <script src="blatt/lage.js?v=2"></script>
 </head>
 <body>
-<header class="k-kopf">
-  <a class="k-heim" href="./">← Zur Ausgabe</a>
-  <a class="k-marke" href="./" title="Mainzer Boniblatt"><img src="bilder/zeichen.svg" alt="" width="40" height="40"><span>Mainzer <i>Boniblatt</i><b>.</b></span></a>
-  <span></span>
+<header id="kopf" class="zk"><nav class="kopf-wege" aria-label="Mehr vom Boniblatt"><a class="kopf-info kopf-heim" href="./" title="Zur heutigen Ausgabe"><span><b aria-hidden="true">←</b> Ausgabe</span></a><a class="kopf-podcast" href="podcast.html" title="Zwischen den Zeilen – der Podcast vom Boniblatt"><i class="kp-takt" aria-hidden="true"><i></i><i></i><i></i><i></i></i><span>Podcast</span></a><a class="kopf-info kopf-weg" href="./?ohne&amp;archiv" title="Archiv und Suche: alle Ausgaben, alle Meldungen"><span>Archiv<i> &amp; Suche</i></span></a><a class="kopf-info" href="ueber.html" title="Werkstatt und Geschichte: wie das Boniblatt entsteht"><span>Werkstatt</span></a></nav>
+  <div class="kopf-zeile"><p class="marke bb-marke"><a href="./" title="Zur Ausgabe"><img src="bilder/zeichen.svg" alt="" width="128" height="128"><span class="bb-wort">Mainzer <i>Boniblatt</i><b>.</b></span></a></p></div>
 </header>
+<script src="daten/podcast.js"></script>
+<script>/* Neue Podcast-Folge (daten/podcast.js): Der Verweis tritt am Tag des Erscheinens und am Tag danach (Montag und Dienstag) dezent hervor (blatt/kopf.css) */ if ((window.BONIBLATT_PODCAST || {}).istNeu) document.querySelector(".kopf-podcast").classList.add("neu");</script>
 <main>
   <section class="k-held">
-    <h1>Fundstück-<i>Kalender</i> <span id="jahrzahl">2027</span></h1>
+    <h1><span class="k-wort">Fundstück-<i>Kalender</i> <span id="jahrzahl">2027</span></span></h1>
     <p class="k-text">Im Startbild des Boniblatts taucht an jedem Werktag genau ein Fundstück auf – 261 im Jahr, keines zweimal. Hier klebt jedes an seinem Tag, sobald der Tag da ist. Was noch kommt, bleibt eine Überraschung.</p>
     <div class="k-stand"><b id="zahl">0</b><span id="von">von 261 aufgedeckt</span><i class="k-balken"><i id="balken"></i></i></div>
     <p class="k-hinweis" id="hinweis"></p>

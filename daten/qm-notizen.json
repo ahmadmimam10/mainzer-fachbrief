@@ -1,12 +1,21 @@
 {
   "info": "Notizen des Qualitätsmanagers für die Verwaltung (docs/verwaltung.html). Format und Regeln: QUALITAET.md, Abschnitt „Notizen“. Prüfen: node werkzeuge/qm-notiz.mjs pruefen",
   "lauf": {
-    "datum": "2026-11-23",
-    "kurz": "Alle Quellen laufen technisch, sechs veröffentlichen aber seit Wochen nichts Neues; Bundesrat und Paritätischer hatten Verbindungs-Zeitüberschreitungen. Ich konnte keine Quellseite ansehen.",
-    "geprueft": "57 Quellen (48 in Ordnung, 1 auffällig, 1 gestört, 6 still, 1 pausiert); Stichprobe von Hand nicht möglich",
-    "erledigt": []
+    "datum": "2026-11-30",
+    "kurz": "Alle Quellen laufen. Beim Merkurist wurden die meisten Artikel wegen eines zu engen Linkmusters übersehen; das ist behoben. Das DJI-Feed meldet zeitweise einen Abruffehler (HTTP 415), liefert aber überwiegend.",
+    "geprueft": "57 Quellen (55 in Ordnung, 1 auffällig, 1 pausiert), 8 in der Stichprobe: 1 aktuell, 1 Lücke behoben, 6 nicht prüfbar",
+    "erledigt": [
+      "Merkurist: Linkmuster erweitert (Artikel mit Rubrik im Pfad wurden nicht erkannt; Test: 17 statt 6 Artikel, 3 vom 29.11. neu)",
+      "AGJ: Takt auf 70 Tage gesetzt (veröffentlicht wirklich nur alle paar Wochen, letzter Beitrag 9.10.)"
+    ]
   },
   "laeufe": [
+    {
+      "datum": "2026-11-30",
+      "kurz": "Alle Quellen laufen. Beim Merkurist wurden die meisten Artikel wegen eines zu engen Linkmusters übersehen; das ist behoben. Das DJI-Feed meldet zeitweise einen Abruffehler (HTTP 415), liefert aber überwiegend.",
+      "erledigt": 2,
+      "notizen": 0
+    },
     {
       "datum": "2026-11-23",
       "kurz": "Alle Quellen laufen technisch, sechs veröffentlichen aber seit Wochen nichts Neues; Bundesrat und Paritätischer hatten Verbindungs-Zeitüberschreitungen. Ich konnte keine Quellseite ansehen.",

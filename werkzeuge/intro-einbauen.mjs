@@ -371,6 +371,11 @@ const css = `/* INTRO-START – „Morgen über Mainz“ (nur hell; bei jedem Au
 .i-zr svg{animation:i-blatt 1.6s cubic-bezier(.22,.61,.36,1) .28s both}
 /* Bis Schriften und Bilder geladen sind, steht alles still (Klasse „wartet“ setzt das Skript) – so beginnt die Bewegung erst, wenn nichts mehr nachlädt */
 .intro.wartet *,.intro.wartet *::before,.intro.wartet *::after{animation-play-state:paused!important}
+/* Solange das Startbild den Bildschirm füllt, ruhen die Dauerbewegungen der Ausgabe und der Kopfzeile darunter (Wetter, Wellen, Podcast-Knopf):
+   Man sieht sie nicht, der Browser rechnete sie aber in jedem Bild mit. Die Klasse setzt und löst das Skript unten. Genannt sind bewusst nur
+   die Elemente mit Dauerbewegung (nicht „alles in der Ausgabe“): So kostet das Setzen und Lösen der Klasse fast nichts.
+   Kommt in blatt/bb.css oder im Kopf eine neue Dauerbewegung dazu, hier ergänzen. */
+html.intro-vorn .bb-nieder i,html.intro-vorn .w-tropfen,html.intro-vorn .w-flocke,html.intro-vorn .w-wolke,html.intro-vorn .w-sonne,html.intro-vorn .bb-lieg,html.intro-vorn .bb-welle svg,html.intro-vorn .h-glut,html.intro-vorn .f-bild svg,html.intro-vorn .kopf-podcast,html.intro-vorn .kopf-podcast::before{animation-play-state:paused!important}
 .i-band{position:absolute;left:50%;bottom:39.45%;width:calc(var(--L) * 10);margin-left:calc(var(--L) * -5);transform-origin:50% 100%;
   translate:0 calc(var(--ie,0) * var(--hub,-26vh));scale:calc(var(--nah,1) * (1 + var(--ie,0) * var(--k) * .12));will-change:transform}
 /* Die Lagen steigen langsamer als das Blatt (ferne etwas weniger als nahe): Das Blatt holt die Stadt erst kurz vor dem Ziel ein und deckt sie von unten zu */
@@ -408,16 +413,16 @@ const css = `/* INTRO-START – „Morgen über Mainz“ (nur hell; bei jedem Au
 .i-unter::before{transform-origin:100% 50%}.i-unter::after{transform-origin:0 50%}
 /* Fachbereichswahl: drei kleine farbige Knöpfe direkt unter dem Untertitel – jeder in der Farbe seines Bereichs (wie die Reiter der Ausgabe,
    Farben je Jahreszeit aus blatt/bb.css). Ein Klick stellt die Ausgabe auf den Bereich ein und fährt ruhig hinunter; die anderen beiden treten zurück. */
-.intro{--b0:#a8472b;--s0:#fff4e6;--b1:#6a3e58;--s1:#fbecf2;--b2:#5f6f43;--s2:#f7f3e2}
-.intro[data-zeit="winter"]{--b0:#2e4a66;--s0:#eef4f8;--b1:#b9a0b4;--s1:#231a22;--b2:#4d6b5c;--s2:#eef5f0}
-.intro[data-zeit="fruehling"]{--b0:#4f8a5b;--s0:#f4faef;--b1:#f2dc86;--s1:#2a2410;--b2:#a9cfe8;--s2:#16242e}
-.intro[data-zeit="sommer"]{--b0:#2456c9;--s0:#eff4ff;--b1:#5cc2a0;--s1:#0e2a22;--b2:#f7c63f;--s2:#2a2008}
+.intro{--b0:#a8472b;--s0:#fff4e6;--b1:#6a3e58;--s1:#fbecf2;--b2:#5f6f43;--s2:#f7f3e2;--b3:#dba63f;--s3:#231d14}
+.intro[data-zeit="winter"]{--b0:#2e4a66;--s0:#eef4f8;--b1:#b9a0b4;--s1:#231a22;--b2:#4d6b5c;--s2:#eef5f0;--b3:#c9d8e0;--s3:#1b2630}
+.intro[data-zeit="fruehling"]{--b0:#4f8a5b;--s0:#f4faef;--b1:#f2dc86;--s1:#2a2410;--b2:#a9cfe8;--s2:#16242e;--b3:#f3c1cf;--s3:#2b1a20}
+.intro[data-zeit="sommer"]{--b0:#2456c9;--s0:#eff4ff;--b1:#5cc2a0;--s1:#0e2a22;--b2:#f7c63f;--s2:#2a2008;--b3:#f25c3a;--s3:#fff3ec}
 .i-wahl{position:relative;z-index:3;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:clamp(2px,1vh,10px);padding:0 6px;
   opacity:calc(1 - var(--ip,0) * 5);translate:0 calc(var(--ip,0) * -60px)}
 .i-wahl button{display:inline-flex;align-items:center;gap:6px;padding:6px 11px 6px 7px;border:0;border-radius:999px;background:var(--bf);color:var(--sf);
   font:600 12.5px/1 "Bricolage Grotesque",var(--sans);white-space:nowrap;cursor:pointer;box-shadow:0 6px 12px -10px var(--bf);
   animation:i-wahl .9s cubic-bezier(.16,1,.3,1) calc(2.7s + var(--nr) * .09s) both;transition:opacity .45s ease,filter .3s ease,box-shadow .3s ease}
-.i-wahl button:nth-child(1){--bf:var(--b0);--sf:var(--s0)}.i-wahl button:nth-child(2){--bf:var(--b1);--sf:var(--s1)}.i-wahl button:nth-child(3){--bf:var(--b2);--sf:var(--s2)}
+.i-wahl button:nth-child(1){--bf:var(--b0);--sf:var(--s0)}.i-wahl button:nth-child(2){--bf:var(--b1);--sf:var(--s1)}.i-wahl button:nth-child(3){--bf:var(--b2);--sf:var(--s2)}.i-wahl button:nth-child(4){--bf:var(--b3);--sf:var(--s3)}
 .i-wahl button{position:relative}.i-wahl button::after{content:"";position:absolute;inset:-9px -3px}   /* größere Tippfläche, ohne dass der Knopf größer aussieht */
 .i-wahl button i{flex:none;width:16px;aspect-ratio:1;background:currentColor;-webkit-mask:var(--bild) center/contain no-repeat;mask:var(--bild) center/contain no-repeat}
 .i-wahl button:hover,.i-wahl button:focus-visible{filter:brightness(1.08);box-shadow:0 10px 20px -10px var(--bf)}
@@ -494,7 +499,7 @@ const html = `<!-- INTRO-START -->
     </div>
     <div class="i-titelplatz"><h1 class="i-titel"><span class="i-w">${buchstaben("Mainzer", 0)}</span> <br><span class="i-w">${buchstaben("Boniblatt", 7)}</span><b>.</b></h1></div>
     <p class="i-unter"><span>Deine tagesaktuelle Fachzeitung aus Mainz</span></p>
-    <nav class="i-wahl" aria-label="Fachbereich wählen">${[["jugendhilfeplanung", "Jugendhilfeplanung", "stadtplan"], ["fruehe-hilfen", "Fachstelle", "haende"], ["quartiersmanagement", "Quartiermanagement", "parkbank"]].map(([id, name, bild], i) => `<button type="button" data-r="${id}" style="--nr:${i};--bild:url(bilder/motive/${bild}.webp)"><i aria-hidden="true"></i>${name}</button>`).join("")}</nav>
+    <nav class="i-wahl" aria-label="Fachbereich wählen">${[["jugendhilfeplanung", "Jugendhilfeplanung", "stadtplan"], ["fruehe-hilfen", "Fachstelle", "haende"], ["quartiersmanagement", "Quartiermanagement", "parkbank"], ["drogenhilfe", "Drogenhilfe", "bruecke"]].map(([id, name, bild], i) => `<button type="button" data-r="${id}" style="--nr:${i};--bild:url(bilder/motive/${bild}.webp)"><i aria-hidden="true"></i>${name}</button>`).join("")}</nav>
   </div>
   ${FEST_BUEHNE}
   <div class="i-nieder" aria-hidden="true"><div class="i-wieg"><div class="n n1"></div><div class="n n2"></div><div class="n n5"></div><div class="n n3"></div><div class="n n4"></div></div></div>
@@ -513,6 +518,7 @@ const html = `<!-- INTRO-START -->
 <script src="daten/wetter.js"></script>
 <script src="daten/flieger.js"></script>
 <script src="daten/podcast.js"></script>
+<script src="blatt/lage.js?v=2"></script>
 <script>
 /* Intro bei jedem Aufruf der Ausgabe (auch mit Ressort-Lesezeichen), nur hell und nicht nach der Rückkehr von ueber.html; ?intro erzwingt es. ?zeit=1.5 / ?p=0.5 = Standbilder für Entwürfe. */
 (() => {
@@ -561,6 +567,9 @@ const html = `<!-- INTRO-START -->
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   const buehne = intro.querySelector(".intro-buehne"), logo = intro.querySelector(".i-logo"), platzEl = intro.querySelector(".i-platz"), traeger = intro.querySelector(".i-traeger"), titel = intro.querySelector(".i-titel"), sonneHinten = intro.querySelector(".i-welt .i-sonne");
   let bild, geo = null, fertig = false, ruhe = 0, offen = false, fahrt = 0;
+  // „intro-vorn“: Die Ausgabe liegt noch unter dem Bildrand – ihre Dauerbewegungen ruhen (Regel oben), bis sie ins Bild kommt.
+  const wurzelEl = document.documentElement; let vorn = true; wurzelEl.classList.add("intro-vorn");
+  const vornAus = () => { if (vorn) { vorn = false; wurzelEl.classList.remove("intro-vorn"); } };
   const lagen = [...platzEl.querySelectorAll(".i-l"), sonneHinten].filter(Boolean);
   const grenze = x => Math.min(1, Math.max(0, x)), sanft = x => x * x * (3 - 2 * x);
   const strecke = () => intro.offsetHeight - buehne.offsetHeight;
@@ -607,6 +616,7 @@ const html = `<!-- INTRO-START -->
     const lage = "translate(" + dx + "," + dy + ") scale(" + dss + ")"; for (const x of lagen) x.style.transform = lage;
     titel.style.transform = "scale(" + (1 - e * .14).toFixed(4) + ")"; titel.style.opacity = (1 - grenze((p - .02) / .2)).toFixed(3);
     bild.style.opacity = grenze((t - .3) / .45).toFixed(3);
+    if (vorn && p > .45 && !fahrt) vornAus();   // von Hand gescrollt: Die Ausgabe ist halb im Bild, ihre Bewegungen laufen an (bei der Fahrt erst am Ziel)
     return p;
   };
   const rechne = () => {
@@ -622,7 +632,7 @@ const html = `<!-- INTRO-START -->
     if (!fertig || fahrt || !intro.isConnected) return;
     const rest = Math.max(0, scrollY - strecke());
     if (bild) bild.style.clipPath = bild.style.opacity = "";
-    intro.remove(); scrollTo(0, rest);
+    vornAus(); intro.remove(); scrollTo(0, rest);
   };
   addEventListener("scrollend", einklappen);
   // Solange gescrollt wird, ruhen die kleinen Dauerbewegungen in der Szene (blinkende Fenster und Lichter, Ringe im Wasser, Festschmuck):
@@ -645,14 +655,21 @@ const html = `<!-- INTRO-START -->
   new MutationObserver(() => {
     if (document.documentElement.dataset.thema !== "dunkel" || !intro.isConnected) return;
     const bild = document.querySelector("#kopf .marke .logo-hell"); if (bild) bild.style.clipPath = bild.style.opacity = "";
-    const rest = Math.max(0, scrollY - strecke()); intro.remove(); scrollTo(0, rest);
+    const rest = Math.max(0, scrollY - strecke()); vornAus(); intro.remove(); scrollTo(0, rest);
   }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-thema"] });
   // „Zur Ausgabe“: eine einzige ruhige Fahrt bis genau an den Anfang der Ausgabe. Wer dabei selbst scrollt, übernimmt.
   const halt = () => { if (fahrt) { cancelAnimationFrame(fahrt); fahrt = 0; if (fertig) { clearTimeout(ruhe); ruhe = setTimeout(einklappen, 160); } } };
   addEventListener("wheel", halt, { passive: true }); addEventListener("touchstart", halt, { passive: true });
   const kurve = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  // Während der Fahrt ruht jede Dauerbewegung der Szene (nicht nur die kleinen wie beim Scrollen von Hand): Die Szene bewegt sich als
+  // Ganzes, das Stillstehen einzelner Wolken oder Lichter fällt in den anderthalb Sekunden nicht auf – der Browser hat aber jedes Bild
+  // nur noch die Fahrt selbst zu rechnen. Wer die Fahrt abbricht, bekommt nach einer Viertelsekunde alles zurück (weiter()).
+  const alleRuhen = () => { try {
+    const l = intro.getAnimations({ subtree: true }).filter(a => a.playState === "running" && a.animationName && a.effect && a.effect.target && !(a.effect.target.closest && a.effect.target.closest(".i-woge")));
+    for (const a of l) a.pause(); ruhend = (ruhend || []).concat(l); clearTimeout(weiterZeit); weiterZeit = setTimeout(weiter, 260);
+  } catch (e) {} };
   const fahre = (dauer, unterwegs) => {
-    if (fahrt || fertig) return false; if (!geo) messen();
+    if (fahrt || fertig) return false; if (!geo) messen(); alleRuhen();
     const von = scrollY, bis = strecke(), t0 = performance.now();
     const schritt = jetzt => {
       if (!intro.isConnected) { fahrt = 0; return; }
@@ -666,12 +683,38 @@ const html = `<!-- INTRO-START -->
   // Fachbereich im Startbild wählen: Die Ausgabe stellt sich auf den Bereich ein (Ereignis „boni-bereich“, blatt/bb.js), der gewählte Knopf
   // bleibt stehen, die anderen treten zurück, und die Seite fährt wie bei „Zur Ausgabe“ ruhig hinunter – unten ist der Reiter schon gewählt.
   const wahl = intro.querySelector(".i-wahl");
+  // Die Fahrt beginnt erst zwei Bilder später: Bis dahin hat der Browser die umgestellte Ausgabe (neue Kacheln, neue Farben) fertig
+  // gezeichnet – diese Arbeit fiel sonst mitten in die ersten Bilder der Fahrt und ließ sie stocken.
+  let startet = false;
   wahl.addEventListener("click", e => {
-    const k = e.target.closest("button[data-r]"); if (!k || fahrt || fertig) return;
+    const k = e.target.closest("button[data-r]"); if (!k || fahrt || fertig || startet) return;
+    startet = true; k.classList.add("wahl"); wahl.classList.add("gewaehlt");
     window.BONI_START = k.dataset.r; document.dispatchEvent(new CustomEvent("boni-bereich", { detail: k.dataset.r }));
-    k.classList.add("wahl"); wahl.classList.add("gewaehlt");
-    if (!fahre(1500)) { k.classList.remove("wahl"); wahl.classList.remove("gewaehlt"); }
+    requestAnimationFrame(() => requestAnimationFrame(() => { startet = false; if (!fahre(1500)) { k.classList.remove("wahl"); wahl.classList.remove("gewaehlt"); } }));
   });
+  // Sparstufen: Schafft ein Gerät die ruhende Szene nicht flüssig (im Schnitt weniger als etwa 45 Bilder je Sekunde), ruhen nach und nach
+  // die kleinsten Bewegungen – erst blinkende Lichter und Ringe im Wasser, dann Festschmuck und Balkon, zuletzt alles bis auf Wolken,
+  // Wasser, Wetter und das Fundstück des Tages. Auf schnellen Geräten ändert sich nichts. Gemessen wird nur am ruhenden Startbild.
+  const STUFEN = [n => /^(f-blink|f-glitzer|f-funke|f-flamme|bt-an|bt-flack|bt-glut|bt-faden|bt-hauch|bt-dampf|bt-schluck|i-ring|i-licht|i-fenster|i-schein)/.test(n),
+    n => /^(f-|bt-)/.test(n), n => !/^(i-woge|i-fall|i-flocken|i-zieh|i-wasser|i-flug|i-schiff|fu-)/.test(n)];
+  let stufe = 0;
+  const sparen = () => {
+    if (!intro.isConnected || fertig || stufe >= STUFEN.length) return;
+    if (document.hidden || fahrt || scrollY > 4 || intro.classList.contains("wartet")) { setTimeout(sparen, 1500); return; }
+    let z = 0, letzte = 0, summe = 0;
+    const takt = t => {
+      if (!intro.isConnected || fertig) return;
+      if (document.hidden || fahrt || scrollY > 4) { setTimeout(sparen, 1500); return; }
+      if (letzte) { summe += Math.min(t - letzte, 250); z++; } letzte = t;
+      if (z < 40) { requestAnimationFrame(takt); return; }
+      if (summe / z < 22) return;                                   // läuft flüssig – alles bleibt, wie es ist
+      const passt = STUFEN[stufe++];
+      try { for (const a of intro.getAnimations({ subtree: true })) if (a.animationName && a.playState === "running" && passt(a.animationName)) a.pause(); } catch (e) {}
+      wurzelEl.dataset.introStufe = stufe; setTimeout(sparen, 900);
+    };
+    requestAnimationFrame(takt);
+  };
+  if (!q.has("zeit") && !q.has("p") && q.get("sparen") !== "aus") setTimeout(sparen, 6500);
   messen(); addEventListener("DOMContentLoaded", messen); addEventListener("load", messen);
   // Lädt die Titelschrift nach, verschiebt sich die Logofläche auf der Bühne um ein paar Pixel – der Träger zieht sofort nach.
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(messen);

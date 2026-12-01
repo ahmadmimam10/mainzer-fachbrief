@@ -11,6 +11,11 @@ on:
     # volle Abruf kommt – in quellen.json unter "stuendlich" eingetragen. Welche das sind, prüft die Qualitätssicherung
     # einmal pro Woche mit werkzeuge/abruf-takt.mjs und passt die Liste selbst an (QUALITAET.md, Schritt 6).
     - cron: "17 4-22 * * *"
+  # Anstoß vor der Morgenausgabe: Der Zeitplan oben fällt bei GitHub oft aus oder kommt Stunden zu spät. Ein Push startet den
+  # vollen Abruf sofort – die Morgenroutine lädt dafür daten/anstoss.txt hoch (werkzeuge/abruf-anstossen.mjs) und wartet auf das Ergebnis.
+  push:
+    branches: [main]
+    paths: ["daten/anstoss.txt"]
   workflow_dispatch:
 
 concurrency:
