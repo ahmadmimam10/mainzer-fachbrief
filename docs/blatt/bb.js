@@ -284,7 +284,23 @@
   const geladen = new Map(), motivLaden = name => { const u = "bilder/motive/" + (name.includes(".") ? name : name + ".webp"); if (!geladen.has(u)) { const b = new Image(); b.src = u; geladen.set(u, (b.decode ? b.decode() : Promise.resolve()).catch(() => {})); } return geladen.get(u); };
   const motiveBereit = b => Promise.all(b.motive.slice(0, 2).map(motivLaden));
   (window.requestIdleCallback || (f => setTimeout(f, 2500)))(() => BEREICHE.forEach(motiveBereit));
-  let aktiv = "", laeuft = false, imWechsel = false, wartet = "";
+  // wartet: der zuletzt gewünschte Schritt (anderer Bereich oder andere Ausgabe), solange die Karten noch in Bewegung sind
+  let aktiv = "", laeuft = false, imWechsel = false, wartet = null, tagOffen = false;
+  const weiter = () => { const n = wartet; wartet = null; if (n) n(); };
+  // Die Bewegung selbst, für Bereich und Ausgabe dieselbe: Die Karten klappen weg, „dazwischen“ zeichnet die neuen, dann drehen sie sich herein.
+  async function umklappen(b, dazwischen) {
+    raster.querySelectorAll(".k").forEach((el, i) => { el.style.setProperty("--i", i); el.style.setProperty("--dx", zufall(-60, 60) + "vw"); el.style.setProperty("--dy", zufall(30, 90) + "vh"); el.style.setProperty("--dr", zufall(-70, 70) + "deg"); });
+    raster.classList.add("raus");
+    await E.warte(SPIEL ? 760 : 640);
+    raster.classList.remove("raus"); raster.classList.add("bereit"); dazwischen();
+    raster.querySelectorAll(".k").forEach((el, i) => { el.classList.add("da"); el.style.setProperty("--i", i); el.style.setProperty("--dx", zufall(-30, 30) + "vw"); el.style.setProperty("--dr", zufall(-40, 40) + "deg"); });
+    // Erst wenn der Browser die neuen Kacheln fertig gezeichnet hat (zwei Bilder später, Motive geladen), beginnt die Drehung:
+    // So fällt die Rechenarbeit nicht mitten in die Bewegung – das ließ die erste Karte auf langsamen Rechnern hängen.
+    await Promise.race([motiveBereit(b), E.warte(700)]);
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    raster.classList.remove("bereit"); raster.classList.add("rein");
+    await E.warte(1500); raster.classList.remove("rein");
+  }
   // Bereichswechsel: Das Blatt nimmt die Farben des neuen Bereichs sofort an; weich überblenden nur Leiste und Farbpille im Kopf (blatt/bb.css).
   // Die alten Kacheln halten ihre bisherigen Farben fest, bis sie weggeklappt sind – sonst sprängen sie im Wegklappen um. Die neuen
   // kommen gleich in den neuen Farben. So färbt der Browser während der Bewegung keine Kachel neu.
@@ -293,7 +309,7 @@
   const farbenFrei = () => FARBEN.forEach(n => raster.style.removeProperty(n));
   async function wechsel(id, sofort) {
     // Ein Klick mitten im Wechsel geht nicht verloren: Der zuletzt gewünschte Bereich kommt direkt danach.
-    if (laeuft) { if (imWechsel) wartet = id; return; }
+    if (laeuft) { if (imWechsel) wartet = () => wechsel(id); return; }
     if (id === aktiv) return;
     const b = bereich(id), nr = BEREICHE.indexOf(b);
     wurzel.querySelectorAll(".bb-reiter button").forEach(x => x.setAttribute("aria-pressed", x.dataset.r === b.id));
@@ -301,18 +317,9 @@
     const setzen = () => { history.replaceState(null, "", "#" + b.id); wurzel.dataset.r = b.id; wurzel.dataset.n = nr % 5; };
     if (!aktiv || q.has("still") || sofort) { farbenFrei(); setzen(); aktiv = b.id; zeichne(b.id); E.zeigen(raster); return; }
     laeuft = imWechsel = true;
-    raster.querySelectorAll(".k").forEach((el, i) => { el.style.setProperty("--i", i); el.style.setProperty("--dx", zufall(-60, 60) + "vw"); el.style.setProperty("--dy", zufall(30, 90) + "vh"); el.style.setProperty("--dr", zufall(-70, 70) + "deg"); });
-    farbenHalten(); raster.classList.add("raus"); setzen();
-    await E.warte(SPIEL ? 760 : 640);
-    raster.classList.remove("raus"); raster.classList.add("bereit"); aktiv = b.id; farbenFrei(); zeichne(b.id);
-    raster.querySelectorAll(".k").forEach((el, i) => { el.classList.add("da"); el.style.setProperty("--i", i); el.style.setProperty("--dx", zufall(-30, 30) + "vw"); el.style.setProperty("--dr", zufall(-40, 40) + "deg"); });
-    // Erst wenn der Browser die neuen Kacheln fertig gezeichnet hat (zwei Bilder später, Motive geladen), beginnt die Drehung:
-    // So fällt die Rechenarbeit nicht mitten in die Bewegung – das ließ die erste Karte auf langsamen Rechnern hängen.
-    await Promise.race([motiveBereit(b), E.warte(700)]);
-    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-    raster.classList.remove("bereit"); raster.classList.add("rein");
-    await E.warte(1500); raster.classList.remove("rein"); laeuft = imWechsel = false;
-    const naechster = wartet; wartet = ""; if (naechster && naechster !== aktiv) wechsel(naechster);
+    farbenHalten(); setzen();
+    await umklappen(b, () => { aktiv = b.id; farbenFrei(); zeichne(b.id); });
+    laeuft = imWechsel = false; weiter();
   }
   // ---- Wetter: ein Tag antippen zeigt ihn groß ----
   raster.addEventListener("click", e => { const x = e.target.closest(".w-tag"); if (!x) return; const w = wetter7()[+x.dataset.i]; if (!w) return;
@@ -332,14 +339,20 @@
     wurzel.querySelector(".bb-ausgaben").innerHTML = `<span class="au-nav"><button type="button" class="au-pfeil" data-d="${aelter ? aelter.datum : ""}" aria-label="Ältere Ausgabe" title="Ältere Ausgabe"${aelter ? "" : " disabled"}>←</button>
       <span class="au-jetzt"><b>${esc(E.datum({ weekday: "long", day: "numeric", month: "long" }))}</b>${pos === 0 && E.ausgabe.datum < heute && ![0, 6].includes(new Date(heute + "T12:00").getDay()) ? "<small>Ausgabe von heute folgt</small>" : ""}</span>
       <button type="button" class="au-pfeil" data-d="${neuer ? neuer.datum : ""}" aria-label="Neuere Ausgabe" title="Neuere Ausgabe"${neuer ? "" : " disabled"}>→</button></span>`; };
+  // Andere Ausgabe: dieselbe Bewegung wie beim Bereichswechsel – die Karten klappen weg und drehen sich mit dem anderen Tag herein.
   async function ausgabeWechseln(datum, eigene) {
-    if (laeuft || datum === E.ausgabe.datum) return; laeuft = true;
+    // Mitten in einer Bewegung geht der Klick nicht verloren: Er kommt direkt danach. Nur solange die alten Karten noch wegklappen
+    // (tagOffen), gilt gleich der zuletzt gewählte Tag – wer zweimal auf den Pfeil tippt, sieht die Karten nur einmal drehen.
+    if (laeuft && !tagOffen) { if (imWechsel) wartet = () => ausgabeWechseln(datum, eigene); return; }
+    if (datum === E.ausgabe.datum) return;
     E.setze(datum, eigene);
     const u = new URL(location.href); if (E.ausgabe === E.daten.ausgaben[0]) u.searchParams.delete("ausgabe"); else u.searchParams.set("ausgabe", E.ausgabe.datum); history.replaceState(null, "", u);
     ausgabenZeigen();
-    if (!q.has("still")) { raster.classList.add("blatt"); await E.warte(240); }
-    zeichne(aktiv); raster.classList.remove("blatt"); raster.classList.add("sanft"); E.zeigen(raster);
-    setTimeout(() => raster.querySelectorAll(".k").forEach(el => el.classList.add("da")), 40); setTimeout(() => raster.classList.remove("sanft"), 1100); laeuft = false;
+    if (tagOffen) return;
+    if (q.has("still")) { zeichne(aktiv); E.zeigen(raster); return; }
+    laeuft = imWechsel = tagOffen = true;
+    await umklappen(bereich(aktiv), () => { tagOffen = false; zeichne(aktiv); });
+    laeuft = imWechsel = false; weiter();
   }
   // ---- Archiv und Suche: alle Ausgaben und eine Suche über alle Meldungen (docs/daten/archiv.json) ----
   let archiv = null;
