@@ -76,13 +76,20 @@ Im Mittelpunkt stehen die **Quellen**: Funktioniert jede? Wenn nein: warum – u
    nicht selbst schreiben – Notiz mit dem Tag und dem, was das Laufprotokoll dazu sagt.
    **Betrieb** (seit dem 1.12.2026, Vorgabe des Herausgebers: „bombenfeste Prüfung … und falls nicht, dass ich das erkenne“):
    `node werkzeuge/tagesbericht.mjs --woche` ausführen. Die Übersicht zeigt je Tag die Ampel des Tagesberichts
-   (`daten/tagesbericht.json`), den Weg der Ausgabe (Morgenlauf, Nachlauf), die vollen Abrufe bei GitHub und den geschätzten
-   Anteil am 5-Stunden-Kontingent. Daraus wird eine Notiz, wenn eines davon zutrifft:
+   (`daten/tagesbericht.json`), den Weg der Ausgabe (Morgenlauf, Nachlauf), die vollen Abrufe bei GitHub – seit dem
+   1.12.2026 mit dem Anlass: GitHubs Zeitplan, Ersatz-Zeitgeber (Cloudflare, startet den Abruf, wenn der Zeitplan ihn
+   auslässt), Morgenroutine, von Hand – und den geschätzten Anteil am 5-Stunden-Kontingent; darunter die größte Lücke
+   zwischen zwei vollen Abrufen. Daraus wird eine Notiz, wenn eines davon zutrifft:
    - eine Werktagsausgabe fehlt oder ein Tag steht auf „stoerung“ → Ursache aus Tagesbericht und Laufprotokoll benennen;
    - die Ausgabe kam an zwei oder mehr Tagen nur über einen Umweg (Nachlauf, Notabruf) → der Umweg trägt, aber der
      Hauptweg ist kaputt: sagen, welcher, und seit wann;
-   - an drei oder mehr Tagen weniger als drei volle Abrufe → GitHubs Zeitplan läuft nicht; nennen, ob der Anstoß der
-     Morgenroutine (`werkzeuge/abruf-anstossen.mjs`) die Lücke geschlossen hat;
+   - die größte Lücke liegt über 4,5 Stunden, oder an drei oder mehr Tagen gab es weniger als sechs volle Abrufe → weder
+     GitHubs Zeitplan noch der Ersatz-Zeitgeber haben getragen. Notiz an den Herausgeber: In der Verwaltung unter
+     „Lebenszeichen“ nach dem Ersatz-Zeitgeber sehen – meist ist das GitHub-Token bei Cloudflare abgelaufen
+     (`GITHUB_ANSTOSS_TOKEN`, README „Betriebssicherheit“). Den Schlüssel fasst du nicht an. Nennen, ob der Anstoß der
+     Morgenroutine (`werkzeuge/abruf-anstossen.mjs`) die Lücke vor der Ausgabe geschlossen hat;
+   - kommen die vollen Abrufe überwiegend vom Ersatz-Zeitgeber und die Lücke bleibt unter 4,5 Stunden → der Ersatz trägt,
+     GitHubs Zeitplan nicht: kein Befund, ein Satz im Schlussbericht genügt (mit den beiden Zahlen);
    - ein Lauf über etwa 15 % oder ein Fenster über 30 % des Kontingents im 20-€-Tarif (der Podcast läuft sonntags um 22 Uhr
      für sich; Morgenausgabe, Nachlauf und Qualitätssicherung teilen sich das Fenster am Morgen) → mit den Zahlen und einem
      Vorschlag (weniger Suchen, kleineres Modell für den Podcast);

@@ -563,7 +563,7 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
 
 <section id="ablauf">
   <h2>Was im Hintergrund <i>läuft</i></h2>
-  <p class="unter">Ein Tag im Überblick, Zeiten in Winterzeit (im Sommer eine Stunde später). GitHub startet geplante Läufe oft 30 bis 60 Minuten später als eingetragen. Nichts davon läuft auf einem eigenen Rechner.</p>
+  <p class="unter">Ein Tag im Überblick, Zeiten in Winterzeit (im Sommer eine Stunde später). GitHub startet geplante Läufe oft später als eingetragen, manchmal gar nicht – dann springt beim Quellenabruf der Ersatz-Zeitgeber ein. Nichts davon läuft auf einem eigenen Rechner.</p>
   <div class="karte abstand" id="a-leben"><h3>Lebenszeichen</h3><p class="leer">Lädt …</p></div>
   <div class="raster abstand" id="a-stand"></div>
   <div class="karte"><div class="uhr" id="a-uhr"></div></div>
@@ -600,6 +600,8 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
       <li>Was übrig bleibt, landet auf dem Stapel, aus dem Claude morgens auswählt. Der Abruf selbst bewertet nichts inhaltlich; nur bei wenigen sehr breiten Quellen sortiert er grob nach Stichwörtern vor.</li>
     </ul>
     <p>Zusätzlich jede Stunde: nur die Feeds, die sich schneller drehen als alle drei Stunden (<span data-z="stuendlich">derzeit einer</span>). Welche das sind, misst der Abruf selbst mit.</p>
+    <h3>Und wenn GitHub den Abruf nicht startet?</h3>
+    <p>Das kommt vor: GitHubs Zeitplan lässt Läufe aus oder bringt sie Stunden zu spät. Deshalb schaut ein zweiter Zeitgeber bei Cloudflare alle 30 Minuten nach. Ist der volle Abruf seit dreieinhalb Stunden ausgeblieben – oder tagsüber seit anderthalb Stunden jeder Abruf –, startet er ihn selbst bei GitHub. Kommt GitHub von allein, bleibt er still. Ob er wacht und wann er zuletzt eingesprungen ist, steht oben unter „Lebenszeichen“.</p>
   </div></details>
 
   <details class="erkl"><summary>Auswählen: Wonach Claude entscheidet</summary><div>
@@ -660,7 +662,7 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
       <li><b>GitHub</b> – bewahrt alle Dateien auf, startet Abruf und Veröffentlichung nach Zeitplan, liefert die Webseite aus. Kostenlos.</li>
       <li><b>Claude</b> (Anthropic) – Morgenausgabe und Qualitätsmanager. Läuft über dein Abo, ohne Zusatzkosten je Lauf.</li>
       <li><b>Azure</b> (Microsoft) – die Stimme der Hörfassungen.</li>
-      <li><b>Cloudflare</b> – die anonyme Zählung, die Bestenliste des Spiels und das Passwort dieser Seite. Kostenloser Tarif.</li>
+      <li><b>Cloudflare</b> – die anonyme Zählung, die Bestenliste des Spiels, das Passwort dieser Seite und der Ersatz-Zeitgeber für den Quellenabruf. Kostenloser Tarif.</li>
       <li><b>DeepSeek</b> – nur der Vergleich im Hintergrund, zwei Wochen lang, für wenige Cent je Ausgabe.</li>
     </ul>
   </div></details>
@@ -1133,7 +1135,9 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
     const berlin = ms => { const p = Object.fromEntries(uhr.formatToParts(new Date(ms)).map(x => [x.type, x.value])); return { tag: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday), stunde: (+p.hour % 24) + +p.minute / 60 }; };
     // Letzter Zeitpunkt, zu dem der Lauf fertig sein sollte: Wochentage (0 = Sonntag) und Uhrzeit in Mainz; in Viertelstunden zurückgesucht.
     const soll = (tage, stunde) => { const jetzt = Date.now(); for (let i = 0; i < 8 * 96; i++) { const t = jetzt - i * 9e5, b = berlin(t); if (tage.includes(b.tag) && Math.abs(b.stunde - stunde) < 0.13) return t; } return null; };
-    const [ausgabe, skript, aufnahme, qm, abruf, seite, stimmen] = await Promise.all([stand("daten/ausgaben"), stand("podcast/folgen"), lauf("podcast.yml"), stand("daten/qm-notizen.json"), lauf("sammeln.yml"), lauf("seite.yml"), lauf("stimmen.yml")]);
+    // Ersatz-Zeitgeber (Cloudflare): sein letzter Blick; 404 = der Dienst läuft noch auf dem Stand vor dem Zeitgeber
+    const zeitgeber = fetch(DIENST + "/zeitgeber").then(r => r.ok ? r.json() : r.status === 404 ? { alt: true } : null).catch(() => null);
+    const [ausgabe, skript, aufnahme, qm, abruf, seite, stimmen, zg] = await Promise.all([stand("daten/ausgaben"), stand("podcast/folgen"), lauf("podcast.yml"), stand("daten/qm-notizen.json"), lauf("sammeln.yml"), lauf("seite.yml"), lauf("stimmen.yml"), zeitgeber]);
     const WT = [1, 2, 3, 4, 5], zeilen = [
       ["Morgenausgabe", "Claude · werktags bis 6.30 Uhr", ausgabe, soll(WT, 6.5), 3],
       ["Podcast: Skript", "Claude · sonntags 22 Uhr, spätestens montags 4 Uhr", skript, soll([1], 4), 3],
@@ -1153,6 +1157,17 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
       if (zustand === "stoerung" || (zustand === "achtung" && schlimmstes === "gut")) schlimmstes = zustand;
       return `<li><span><i class="punkt ${zustand}"></i>${esc(name)}<small>${esc(wann)} · zuletzt ${esc(l ? wannGenau(l.zeit) : "unbekannt")}</small></span><b>${wort}</b></li>`;
     });
+    {
+      // Wacht der Ersatz-Zeitgeber? Er schaut alle 30 Minuten nach; „eingesprungen“ heißt: Er hat den Abruf anstelle von GitHubs Zeitplan gestartet.
+      const letzte = zg && Array.isArray(zg.anstoesse) ? zg.anstoesse : [], heute24 = letzte.filter(a => Date.now() - Date.parse(a.zeit) < 864e5).length;
+      let zustand = "gut", wort = "wacht", klein = `zuletzt nachgesehen ${wannGenau(zg && zg.geprueft)} · ${letzte.length ? `zuletzt eingesprungen ${wannGenau(letzte[0].zeit)} (${letzte[0].lauf === "voll" ? "voller Abruf" : "Zwischenabruf"}), in den letzten 24 Stunden ${heute24}-mal` : "musste noch nicht einspringen"}`;
+      if (!zg) { zustand = "achtung"; wort = "nicht abrufbar"; klein = "der Dienst antwortet gerade nicht"; }
+      else if (zg.alt || !zg.eingerichtet) { zustand = "achtung"; wort = "nicht eingerichtet"; klein = zg.alt ? "der Dienst läuft noch auf altem Stand – am PC „npx.cmd wrangler deploy“ ausführen" : "es fehlt der Schlüssel für GitHub (Secret GITHUB_ANSTOSS_TOKEN)"; }
+      else if (zg.ergebnis === "fehler") { zustand = "stoerung"; wort = "gestört"; klein = `${zg.text || "Fehler"} · zuletzt nachgesehen ${wannGenau(zg.geprueft)}`; }
+      else if (!zg.geprueft || Date.now() - Date.parse(zg.geprueft) > 75 * 6e4) { zustand = "stoerung"; wort = "schaut nicht nach"; }
+      if (zustand === "stoerung" || (zustand === "achtung" && schlimmstes === "gut")) schlimmstes = zustand;
+      reihen.splice(5, 0, `<li><span><i class="punkt ${zustand}"></i>Ersatz-Zeitgeber für den Abruf<small>Cloudflare · schaut alle 30 Minuten, ob GitHub den Abruf gestartet hat · ${esc(klein)}</small></span><b>${wort}</b></li>`);
+    }
     $("#a-leben").innerHTML = `<h3>Lebenszeichen</h3><ul class="balken">${reihen.join("")}</ul><p class="leer" style="font-size:13px;margin-top:14px">Stand beim Öffnen dieser Seite. „Überfällig“ heißt: Der Lauf hätte inzwischen fertig sein müssen. Der Dienst hinter Zählung, Bestenliste und Steuerung antwortet – sonst wärst du nicht angemeldet.</p>`;
     if (schlimmstes !== "gut") { const e = document.querySelector('.kachel[data-k="ablauf"] .punkt'), p = document.querySelector('[data-punkt="ablauf"]'); [e, p].forEach(x => { if (x && !(schlimmstes === "achtung" && x.classList.contains("stoerung"))) x.className = "punkt " + schlimmstes; }); }
   }
@@ -1181,6 +1196,7 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
       ["Vertonen und veröffentlichen", "nach jeder Ausgabe – Hörfassungen mit wechselnden Stimmen, Seite neu", "GitHub · ElevenLabs", [5.6], "var(--gruen)"],
       ["Qualitätssicherung", "montags – Quellen reparieren, Abruftakt und Webseite prüfen", "Claude", [6.5], "var(--gold)"],
       ["DeepSeek-Schattenlauf", "Mo–Fr direkt nach der Morgenausgabe, zehn Ausgaben lang – nur zum Vergleich", "GitHub · DeepSeek", [5.75], "var(--blau)"],
+      ["Ersatz-Zeitgeber", "alle 30 Minuten – startet den Abruf, wenn GitHubs Zeitplan ihn auslässt", "Cloudflare", null, "var(--tinte)"],
       ["Zählung und Bestenliste", "durchgehend – antwortet nur, wenn jemand die Seite nutzt", "Cloudflare", null, "var(--rot)"],
     ];
     $("#a-uhr").innerHTML = `<div class="kopf"><span>0 Uhr</span><span>6</span><span>12</span><span>18</span><span>24</span></div>` + zeilen.map(([n, t, wo, punkte, f]) =>

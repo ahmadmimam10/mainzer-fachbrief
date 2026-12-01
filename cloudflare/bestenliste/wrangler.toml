@@ -3,11 +3,23 @@
 # Liste leeren:        npx wrangler kv key delete bestenliste --namespace-id <id unten> --remote
 # Passwort setzen:     npx wrangler secret put ADMIN_PASSWORT      (für docs/verwaltung.html; wird verdeckt abgefragt)
 # Zähl-Tabellen:       npx wrangler d1 execute boniblatt-zaehlung --remote --file schema.sql
+# Zeitgeber-Schlüssel: npx wrangler secret put GITHUB_ANSTOSS_TOKEN   (GitHub-Token nur für dieses Repository, nur „Actions: Lesen und
+#                      Schreiben“; ohne ihn tut der Ersatz-Zeitgeber nichts – Erklärung in worker.js und README.md)
+# Zeitgeber prüfen:    npx wrangler tail   zeigt die Läufe; der letzte Blick steht unter …workers.dev/zeitgeber
 # In der PowerShell „npx.cmd“ statt „npx“ schreiben.
 name = "boniblatt-bestenliste"
 main = "worker.js"
 compatibility_date = "2026-11-01"
 workers_dev = true
+
+# Ersatz-Zeitgeber für den Quellenabruf: alle 30 Minuten nachsehen, ob GitHubs Zeitplan den Abruf gestartet hat (Zeiten in UTC).
+# Bewusst neben GitHubs eigenen Minuten (:47 voller Abruf, :17 Zwischenabruf).
+[triggers]
+crons = ["7,37 * * * *"]
+
+[vars]
+# "an": auch den stündlichen Zwischenabruf absichern · "aus": nur den vollen Abruf
+ZWISCHENABRUF = "an"
 
 [[kv_namespaces]]
 binding = "LISTE"

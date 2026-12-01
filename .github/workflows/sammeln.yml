@@ -1,4 +1,6 @@
 name: Quellen abrufen
+# Titel des Laufs in der Liste bei GitHub. Der Ersatz-Zeitgeber liest daran ab, ob ein Lauf ein voller Abruf oder ein Zwischenabruf war.
+run-name: ${{ (github.event.schedule == '17 4-22 * * *' || inputs.lauf == 'zwischen') && 'Zwischenabruf' || 'Quellen abrufen' }}
 
 # Dokumentiert nur – schlägt nie „rot“ fehl und verschickt daher keine Mails.
 # Fehler landen in daten/laufprotokoll.json und daten/quellen-zustand.json; die Qualitätssicherungs-Routine
@@ -16,7 +18,20 @@ on:
   push:
     branches: [main]
     paths: ["daten/anstoss.txt"]
+  # Ersatz-Zeitgeber: Tagsüber gibt es keinen solchen Anstoß. Deshalb schaut der Cloudflare-Dienst (cloudflare/bestenliste/worker.js,
+  # Cron Trigger alle 30 Minuten) nach und startet diesen Ablauf über die GitHub-Schnittstelle, wenn der volle Abruf seit 3,5 Stunden
+  # oder – zwischen 5 und 23 Uhr UTC – jeder Abruf seit 90 Minuten ausgeblieben ist. Von Hand geht es genauso (Knopf „Run workflow“).
   workflow_dispatch:
+    inputs:
+      lauf:
+        description: "voll = alle Quellen · zwischen = nur die schnellen Feeds"
+        type: choice
+        options: [voll, zwischen]
+        default: voll
+      von:
+        description: "Wer startet: hand oder zeitgeber (steht danach im Laufprotokoll)"
+        type: string
+        default: hand
 
 concurrency:
   group: sammeln
@@ -24,7 +39,7 @@ concurrency:
 
 jobs:
   zwischen:
-    if: github.event.schedule == '17 4-22 * * *'
+    if: github.event.schedule == '17 4-22 * * *' || inputs.lauf == 'zwischen'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -50,9 +65,12 @@ jobs:
           exit 0
 
   abrufen:
-    if: github.event.schedule != '17 4-22 * * *'
+    if: github.event.schedule != '17 4-22 * * *' && inputs.lauf != 'zwischen'
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    env:
+      # Wer hat diesen Lauf gestartet? Steht im Laufprotokoll – daran sieht die Qualitätssicherung, ob GitHubs Zeitplan trägt.
+      ANLASS: ${{ github.event_name == 'schedule' && 'zeitplan' || github.event_name == 'push' && 'anstoss' || inputs.von == 'zeitgeber' && 'zeitgeber' || 'hand' }}
     permissions:
       contents: write
       actions: write

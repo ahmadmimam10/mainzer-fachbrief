@@ -33,6 +33,7 @@
 //   Nach acht falschen Versuchen ist die Anmeldung für 15 Minuten gesperrt.
 //
 // Umweg für den Quellenabruf: GET /hol?u=<Adresse einer Quelle> – siehe UMWEG weiter unten.
+// Ersatz-Zeitgeber für den Quellenabruf: läuft alle 30 Minuten von selbst, GET /zeitgeber zeigt seinen letzten Blick – siehe weiter unten.
 //
 // Leserstimmen (docs/blatt/daumen.js): POST /d → { id: Meldung, w: 1 | -1 | 0, alt: 1 | -1 | 0 } – zählt je Monat und Meldung hoch
 //   bzw. um (alt → w). Gespeichert werden nur Monat, Meldung und die beiden Zahlen – keine Adresse, keine Kennung.
@@ -66,6 +67,49 @@ async function umweg(anfrage, url) {
     if (inhalt.byteLength > 8_000_000) return klar("Seite zu groß.", 502);
     return new Response(inhalt, { status: r.status, headers: { "Content-Type": r.headers.get("Content-Type") || "application/octet-stream", "Cache-Control": "no-store", "X-Umweg": "ja", "X-Umweg-Url": ende.href, "X-Robots-Tag": "noindex" } });
   } catch (f) { return klar("Abruf gescheitert: " + String((f && f.name) || f).slice(0, 80), 504); }
+}
+
+// Ersatz-Zeitgeber für den Quellenabruf (.github/workflows/sammeln.yml): GitHub startet geplante Läufe oft Stunden zu spät oder gar
+// nicht. Dieser Dienst schaut deshalb alle 30 Minuten nach (Cron Trigger in wrangler.toml) und startet den Ablauf selbst, sobald er
+// überfällig ist:
+//   voller Abruf   – der letzte wurde vor mehr als 3,5 Stunden gestartet (GitHubs Plan: alle 3 Stunden, rund um die Uhr)
+//   Zwischenabruf  – zwischen 5 und 23 Uhr (UTC, wie GitHubs Plan) seit 90 Minuten gar kein Abruf; abschaltbar: ZWISCHENABRUF = "aus"
+// Kommt GitHubs eigener Zeitplan, bleibt der Zeitgeber still – es läuft nichts doppelt. Gestartet wird über die GitHub-Schnittstelle
+// („workflow_dispatch“ mit lauf = voll | zwischen, von = zeitgeber). Dafür braucht der Dienst das Secret GITHUB_ANSTOSS_TOKEN: ein fein
+// eingeschränktes Token nur für dieses Repository, nur mit „Actions: Lesen und Schreiben“. Fehlt es, tut der Zeitgeber nichts.
+//   GET /zeitgeber → { eingerichtet, zwischen, geprueft, ergebnis: "ruhig" | "angestossen" | "fehler", lauf, text, letzterVoll, letzterAbruf,
+//                      anstoesse: [{ zeit, lauf }] }   – der letzte Blick des Zeitgebers, für „Lebenszeichen“ in der Verwaltung; ohne Geheimnisse
+const GH_ABLAUF = "https://api.github.com/repos/ahmadmimam10/mainzer-fachbrief/actions/workflows/sammeln.yml";
+const VOLL_NACH_MIN = 210, ZWISCHEN_NACH_MIN = 90, ZWISCHEN_STUNDEN = [5, 22];   // Stunden in UTC, beide eingeschlossen
+const SPERRE_MIN = { voll: 120, zwischen: 50 };   // so lange nach einem eigenen Anstoß nicht noch einmal – auch wenn GitHubs Liste hinterherhinkt
+const zeitgeberLesen = async env => { try { const z = JSON.parse((await env.LISTE.get("zeitgeber")) || "null"); if (z && typeof z === "object") return z; } catch { /* leer */ } return {}; };
+async function zeitgeber(env, jetzt = Date.now()) {
+  const token = env.GITHUB_ANSTOSS_TOKEN;
+  if (!token) return { ergebnis: "kein-schluessel" };
+  const kopf = { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "boniblatt-zeitgeber", "Content-Type": "application/json" };
+  const alt = await zeitgeberLesen(env), min = ms => (jetzt - ms) / 60000, iso = ms => ms ? new Date(ms).toISOString() : "";
+  const stand = { geprueft: iso(jetzt), ergebnis: "ruhig", lauf: "", text: "", letzterVoll: alt.letzterVoll || "", letzterAbruf: alt.letzterAbruf || "", anstoesse: Array.isArray(alt.anstoesse) ? alt.anstoesse : [] };
+  const fertig = async (ergebnis, text, lauf = "") => { Object.assign(stand, { ergebnis, text, lauf }); try { await env.LISTE.put("zeitgeber", JSON.stringify(stand)); } catch { /* nur ein Merkzettel */ } return stand; };
+  try {
+    const r = await fetch(GH_ABLAUF + "/runs?per_page=12", { headers: kopf, signal: AbortSignal.timeout(15_000) });
+    if (!r.ok) return fertig("fehler", r.status === 401 ? "GitHub lehnt den Schlüssel ab – abgelaufen oder widerrufen." : r.status === 403 || r.status === 404 ? `Der Schlüssel darf die Abläufe nicht lesen (Antwort ${r.status}).` : `GitHub antwortet mit ${r.status}.`);
+    // Jeder Lauf zählt, auch ein gescheiterter – sonst würde der Zeitgeber einen kaputten Ablauf alle 30 Minuten neu starten.
+    const laeufe = ((await r.json()).workflow_runs || []).map(l => ({ zeit: Date.parse(l.created_at) || 0, zwischen: /^Zwischenabruf/.test(l.display_title || "") })).filter(l => l.zeit);
+    const voll = Math.max(0, ...laeufe.filter(l => !l.zwischen).map(l => l.zeit)), irgendeiner = Math.max(0, ...laeufe.map(l => l.zeit));
+    stand.letzterVoll = iso(voll); stand.letzterAbruf = iso(irgendeiner);
+    const eigener = art => Math.max(0, ...stand.anstoesse.filter(a => a.lauf === art).map(a => Date.parse(a.zeit) || 0));
+    const stunde = new Date(jetzt).getUTCHours();
+    const lauf = min(voll) > VOLL_NACH_MIN && min(eigener("voll")) > SPERRE_MIN.voll ? "voll"
+      : env.ZWISCHENABRUF !== "aus" && stunde >= ZWISCHEN_STUNDEN[0] && stunde <= ZWISCHEN_STUNDEN[1] && min(irgendeiner) > ZWISCHEN_NACH_MIN && min(Math.max(eigener("voll"), eigener("zwischen"))) > SPERRE_MIN.zwischen ? "zwischen" : "";
+    if (!lauf) return fertig("ruhig", "Kein Anstoß nötig.");
+    const starten = eingaben => fetch(GH_ABLAUF + "/dispatches", { method: "POST", headers: kopf, body: JSON.stringify({ ref: "main", ...(eingaben ? { inputs: eingaben } : {}) }), signal: AbortSignal.timeout(15_000) });
+    let s = await starten({ lauf, von: "zeitgeber" });
+    // 422 = der Ablauf auf main kennt die Eingaben noch nicht (alter Stand): Den vollen Abruf gibt es auch ohne sie.
+    if (s.status === 422 && lauf === "voll") s = await starten(null);
+    if (!s.ok) return fertig("fehler", s.status === 403 || s.status === 404 ? `Der Schlüssel darf den Abruf nicht starten (Antwort ${s.status}) – ihm fehlt „Actions: Lesen und Schreiben“.` : `GitHub hat den Start abgelehnt (Antwort ${s.status}).`, lauf);
+    stand.anstoesse = [{ zeit: iso(jetzt), lauf }, ...stand.anstoesse].slice(0, 30);
+    return fertig("angestossen", lauf === "voll" ? "Voller Abruf gestartet – GitHubs Zeitplan war überfällig." : "Zwischenabruf gestartet – GitHubs Zeitplan war überfällig.", lauf);
+  } catch (f) { return fertig("fehler", "GitHub war nicht erreichbar (" + String((f && f.name) || f).slice(0, 60) + ")."); }
 }
 
 const ERLAUBT = ["https://boniblatt-mainz.de", "https://www.boniblatt-mainz.de", "http://localhost:8766", "http://127.0.0.1:8766", "http://localhost:8765"];
@@ -321,6 +365,11 @@ export default {
     if (anfrage.method === "OPTIONS") return new Response(null, { status: 204, headers: kopf });
 
     if (url.pathname === "/hol") return umweg(anfrage, url);
+    if (url.pathname === "/zeitgeber") {
+      if (anfrage.method !== "GET") return antwort({ fehler: "Nicht erlaubt." }, 405, kopf);
+      if (zuViel(anfrage.headers.get("CF-Connecting-IP") || "?")) return antwort({ fehler: "Zu viele Abrufe." }, 429, kopf);
+      return antwort({ eingerichtet: !!env.GITHUB_ANSTOSS_TOKEN, zwischen: env.ZWISCHENABRUF !== "aus", ...(await zeitgeberLesen(env)) }, 200, kopf);
+    }
     if (url.pathname === "/z") {
       if (anfrage.method === "POST" && ERLAUBT.includes(herkunft)) {
         const text = (await anfrage.text()).slice(0, 2000);   // erst lesen, dann antworten – gezählt wird danach im Hintergrund
@@ -389,5 +438,9 @@ export default {
     await env.LISTE.put(SCHLUESSEL, JSON.stringify(neu));
     const stelle = neu.findIndex(e => e.n.toLowerCase() === klein);
     return antwort({ liste: oeffentlich(neu), name: stelle >= 0 ? neu[stelle].n : name, platz: stelle >= 0 ? stelle + 1 : 0 }, 200, kopf);
+  },
+  // Cron Trigger (wrangler.toml): der Ersatz-Zeitgeber für den Quellenabruf – siehe oben. Scheitert nie laut.
+  async scheduled(ereignis, env, ctx) {
+    try { await zeitgeber(env, ereignis && ereignis.scheduledTime ? ereignis.scheduledTime : Date.now()); } catch { /* beim nächsten Blick wieder */ }
   },
 };

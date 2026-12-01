@@ -133,10 +133,14 @@ async function woche() {
   const heute = berlinDay(), berichte = (await readJson("daten/tagesbericht.json", { berichte: [] })).berichte || [];
   const verbrauch = (await readJson("daten/verbrauch.json", { laeufe: [] })).laeufe || [], protokoll = await readJson("daten/laufprotokoll.json", []);
   console.log(`Betrieb der letzten sieben Tage (Stand ${heute}):\n`);
-  let fehlend = 0, umwege = 0, stoerungen = 0;
+  let fehlend = 0, umwege = 0, stoerungen = 0, ersatz = 0, geplant = 0;
   for (let i = 6; i >= 0; i--) {
     const tag = dayOffset(heute, -i), wt = new Date(tag + "T12:00:00Z").getUTCDay(), werktag = wt >= 1 && wt <= 5;
-    const b = berichte.find(x => x.datum === tag), abrufe = (Array.isArray(protokoll) ? protokoll : []).filter(l => String(l.zeit).slice(0, 10) === tag).length;
+    const amTag = (Array.isArray(protokoll) ? protokoll : []).filter(l => String(l.zeit).slice(0, 10) === tag), b = berichte.find(x => x.datum === tag);
+    // Wer hat die Abrufe gestartet? (Feld „anlass“ im Laufprotokoll, seit dem 1.12.2026) – daran zeigt sich, ob GitHubs Zeitplan trägt
+    const wer = [["zeitplan", "Zeitplan"], ["zeitgeber", "Ersatz-Zeitgeber"], ["anstoss", "Morgenroutine"], ["hand", "von Hand"]].map(([k, n]) => [n, amTag.filter(l => l.anlass === k).length]).filter(([, n]) => n);
+    const abrufe = amTag.length + (wer.length ? ` (${wer.map(([n, z]) => `${n} ${z}`).join(", ")})` : "");
+    ersatz += amTag.filter(l => l.anlass === "zeitgeber").length; geplant += amTag.filter(l => l.anlass === "zeitplan").length;
     // Podcast (Sonntagabend) und die Läufe des Morgens liegen in verschiedenen 5-Stunden-Fenstern: das vollere zählt
     const v = verbrauch.filter(l => l.datum === tag && !l.fehlt), morgens = v.filter(l => l.art !== "podcast").reduce((n, l) => n + anteil(l), 0), abends = v.filter(l => l.art === "podcast").reduce((n, l) => n + anteil(l), 0), summe = Math.max(morgens, abends);
     const ausgabe = await readJson(`daten/ausgaben/${tag}.json`, null);
@@ -150,6 +154,14 @@ async function woche() {
     for (const p of (b?.punkte || []).filter(p => p.a !== "gut")) console.log(`      ${p.a === "stoerung" ? "✗" : "!"} ${p.t}: ${p.x}`);
   }
   console.log(`\nZusammen: ${fehlend} fehlende Ausgaben, ${stoerungen} Tage mit Störung, ${umwege} Tage mit Umweg (Notabruf oder Nachlauf).`);
+  // Größte Lücke zwischen zwei vollen Abrufen (bis jetzt): Trägt der Ersatz-Zeitgeber, bleibt sie unter etwa 4,5 Stunden
+  {
+    const ab = Date.parse(dayOffset(heute, -6) + "T00:00:00Z"), zeiten = (Array.isArray(protokoll) ? protokoll : []).map(l => Date.parse(l.zeit)).filter(t => t >= ab).sort((a, b) => a - b);
+    let luecke = 0, wann = 0;
+    [...zeiten, Date.now()].forEach((t, i, alle) => { if (i && t - alle[i - 1] > luecke) { luecke = t - alle[i - 1]; wann = alle[i - 1]; } });
+    const std = luecke / 36e5;
+    console.log(`Volle Abrufe: ${geplant} über GitHubs Zeitplan, ${ersatz} über den Ersatz-Zeitgeber. Größte Lücke: ${zeiten.length ? `${std.toLocaleString("de-DE", { maximumFractionDigits: 1 })} Stunden (ab ${new Date(wann).toLocaleString("de-DE", { timeZone: "Europe/Berlin", weekday: "short", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" })} Uhr)${std > 4.5 ? " – ZU LANG: weder Zeitplan noch Ersatz-Zeitgeber haben den Abruf gestartet" : ""}` : "kein Abruf im Protokoll"}.`);
+  }
   console.log("Was daraus folgt, steht in QUALITAET.md (Schritt „Ausgaben“, Absatz „Betrieb“).");
 }
 
