@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-01T16:08:00.239Z",
+ "stand": "2026-12-01T20:07:53.094Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -9,7 +9,7 @@
    "ok": true,
    "treffer": 0,
    "zustand": "gestoert",
-   "hinweis": "seit 5 Läufen keine brauchbaren Treffer (zuvor 6) – Seitenstruktur prüfen (Sonderleser)"
+   "hinweis": "seit 6 Läufen keine brauchbaren Treffer (zuvor 6) – Seitenstruktur prüfen (Sonderleser)"
   },
   {
    "id": "stadt-mainz",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 165,
+   "treffer": 171,
    "zustand": "ok",
-   "hinweis": "unauffällig – 165 Treffer"
+   "hinweis": "unauffällig – 171 Treffer"
   },
   {
    "id": "merkurist",
@@ -77,9 +77,9 @@
    "kurz": "SWR Aktuell",
    "ebene": "land",
    "ok": true,
-   "treffer": 40,
+   "treffer": 39,
    "zustand": "ok",
-   "hinweis": "unauffällig – 35 Treffer"
+   "hinweis": "unauffällig – 34 Treffer"
   },
   {
    "id": "landtag",
@@ -416,10 +416,10 @@
    "name": "Deutscher Bildungsserver",
    "kurz": "Bildungsserver",
    "ebene": "fach",
-   "ok": true,
-   "treffer": 12,
+   "ok": false,
+   "treffer": 0,
    "zustand": "ok",
-   "hinweis": "unauffällig – 12 Treffer, 1 neuer Kandidat verworfen (Zeitüberschreitung (10 s))"
+   "hinweis": "letzter Abruf nicht erreichbar (www.bildungsserver.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
   },
   {
    "id": "sozial-de",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 370,
+   "treffer": 381,
    "zustand": "ok",
-   "hinweis": "unauffällig – 370 Treffer"
+   "hinweis": "unauffällig – 381 Treffer"
   },
   {
    "id": "aerztezeitung",
@@ -717,9 +717,9 @@
    "kurz": "Ärzte Zeitung",
    "ebene": "bund",
    "ok": true,
-   "treffer": 52,
+   "treffer": 53,
    "zustand": "ok",
-   "hinweis": "unauffällig – 52 Treffer"
+   "hinweis": "unauffällig – 53 Treffer"
   },
   {
    "id": "dbdd",
