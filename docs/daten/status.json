@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-01T06:50:04.825Z",
+ "stand": "2026-12-01T16:08:00.239Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -9,7 +9,7 @@
    "ok": true,
    "treffer": 0,
    "zustand": "gestoert",
-   "hinweis": "seit 4 Läufen keine brauchbaren Treffer (zuvor 6) – Seitenstruktur prüfen (Sonderleser)"
+   "hinweis": "seit 5 Läufen keine brauchbaren Treffer (zuvor 6) – Seitenstruktur prüfen (Sonderleser)"
   },
   {
    "id": "stadt-mainz",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 152,
+   "treffer": 165,
    "zustand": "ok",
-   "hinweis": "unauffällig – 152 Treffer"
+   "hinweis": "unauffällig – 165 Treffer"
   },
   {
    "id": "merkurist",
@@ -37,9 +37,9 @@
    "kurz": "Merkurist",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 16,
+   "treffer": 20,
    "zustand": "ok",
-   "hinweis": "unauffällig – 16 Treffer"
+   "hinweis": "unauffällig – 20 Treffer"
   },
   {
    "id": "sensor",
@@ -199,7 +199,7 @@
    "ok": true,
    "treffer": 30,
    "zustand": "ok",
-   "hinweis": "unauffällig – 30 Treffer"
+   "hinweis": "unauffällig – 30 Treffer (über den Umweg geholt)"
   },
   {
    "id": "spiegel",
@@ -367,9 +367,9 @@
    "kurz": "Deutscher Verein",
    "ebene": "fach",
    "ok": true,
-   "treffer": 47,
+   "treffer": 46,
    "zustand": "ok",
-   "hinweis": "unauffällig – 47 Treffer"
+   "hinweis": "unauffällig – 46 Treffer"
   },
   {
    "id": "dbjr",
@@ -418,8 +418,8 @@
    "ebene": "fach",
    "ok": true,
    "treffer": 12,
-   "zustand": "auffaellig",
-   "hinweis": "2 von 3 neuen Links nicht erreichbar (Zeitüberschreitung (10 s)), 1. Lauf in Folge"
+   "zustand": "ok",
+   "hinweis": "unauffällig – 12 Treffer, 1 neuer Kandidat verworfen (Zeitüberschreitung (10 s))"
   },
   {
    "id": "sozial-de",
@@ -627,9 +627,9 @@
    "kurz": "GStB RLP",
    "ebene": "land",
    "ok": true,
-   "treffer": 8,
+   "treffer": 7,
    "zustand": "ok",
-   "hinweis": "unauffällig – 8 Treffer"
+   "hinweis": "unauffällig – 7 Treffer"
   },
   {
    "id": "volksfreund",
@@ -686,10 +686,10 @@
    "name": "Bundesgesetzblatt (recht.bund.de)",
    "kurz": "Bundesgesetzblatt",
    "ebene": "bund",
-   "ok": false,
-   "treffer": 0,
+   "ok": true,
+   "treffer": 500,
    "zustand": "ok",
-   "hinweis": "letzter Abruf nicht erreichbar (www.recht.bund.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
+   "hinweis": "unauffällig – 500 Treffer"
   },
   {
    "id": "tagesschau",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 349,
+   "treffer": 370,
    "zustand": "ok",
-   "hinweis": "unauffällig – 349 Treffer"
+   "hinweis": "unauffällig – 370 Treffer"
   },
   {
    "id": "aerztezeitung",
@@ -717,9 +717,9 @@
    "kurz": "Ärzte Zeitung",
    "ebene": "bund",
    "ok": true,
-   "treffer": 51,
+   "treffer": 52,
    "zustand": "ok",
-   "hinweis": "unauffällig – 51 Treffer"
+   "hinweis": "unauffällig – 52 Treffer"
   },
   {
    "id": "dbdd",
