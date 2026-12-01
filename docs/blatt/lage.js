@@ -5,7 +5,7 @@
    • rueck: Der Dienst nimmt Rückmeldungen an – erst dann zeigt die Startseite den Knopf dafür.
    • Bleibt die Ausgabe aus (daten/letzte.json nennt die jüngste): Gezählt werden die Werktage ohne Ausgabe. Am ersten und zweiten steht ein
      Hinweis unter dem Datum (blatt/bb.js fragt window.BONIBLATT_FEHLT). Ab dem dritten pausiert die Seite von selbst – und öffnet von
-     selbst wieder, sobald eine neue Ausgabe da ist. Zum Ansehen: ?fehlt=1, ?fehlt=2, ?fehlt=3.
+     selbst wieder, sobald eine neue Ausgabe da ist. Auf dieser Pause stehen Verweise zu Podcast und Archiv. Zum Ansehen: ?fehlt=1, ?fehlt=2, ?fehlt=3.
    Antwortet der Dienst nicht, gilt der zuletzt bekannte Stand (im Browser gemerkt), sonst: keine Pause, nichts ausgeblendet.
    Andere Skripte warten auf window.BONIBLATT_LAGE (ein Versprechen, das nach spätestens 1,2 Sekunden einen Stand liefert). */
 (() => {
@@ -44,11 +44,15 @@
 #bb-pause h1 b{color:#c8102e;font-weight:inherit}
 #bb-pause p{margin:0;max-width:30em;color:#5b554d;white-space:pre-line}
 #bb-pause a{position:absolute;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));margin:auto;width:max-content;padding:8px 12px;color:#8d867b;font-size:13px;text-decoration:none}
-#bb-pause a:hover,#bb-pause a:focus-visible{color:#141414;text-decoration:underline}</style>
-<img src="bilder/zeichen.svg" alt=""><h1>Kurze Pause<b>.</b></h1><p></p><a href="verwaltung.html">Verwaltung</a>`;
+#bb-pause a:hover,#bb-pause a:focus-visible{color:#141414;text-decoration:underline}
+#bb-pause nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}#bb-pause nav[hidden]{display:none}
+#bb-pause nav a{position:static;margin:0;padding:11px 22px;border-radius:999px;box-shadow:inset 0 0 0 1.5px #141414;color:#141414;font-size:15px;font-weight:600}
+#bb-pause nav a:hover,#bb-pause nav a:focus-visible{background:#141414;color:#f6f4ef;text-decoration:none}</style>
+<img src="bilder/zeichen.svg" alt=""><h1>Kurze Pause<b>.</b></h1><p></p><nav aria-label="Weiter erreichbar" hidden><a href="podcast.html?durch=1">Podcast</a><a href="./?ohne&amp;archiv&amp;durch=1">Archiv</a></nav><a href="verwaltung.html">Verwaltung</a>`;
       (document.body || document.documentElement).appendChild(p);
     }
     p.querySelector("h1").firstChild.textContent = technisch ? "Technische Pause" : "Kurze Pause";
+    p.querySelector("nav").hidden = !technisch;   // Podcast und Archiv bleiben bei der selbst verordneten Pause erreichbar (?durch=1 gilt für diesen Reiter)
     p.querySelector("p").textContent = text || "Das Mainzer Boniblatt ist bald wieder da.";
     document.documentElement.style.overflow = "hidden";
   }
