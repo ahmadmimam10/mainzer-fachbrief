@@ -1,6 +1,6 @@
 {
  "info": "Leserstimmen „relevant ja/nein“ von der Startseite: je Monat und Meldung die Zahl der Daumen hoch und runter (anonym). Geholt von werkzeuge/stimmen.mjs; Auswertung: node werkzeuge/stimmen.mjs leser",
- "stand": "2026-12-01T00:02:28.729Z",
+ "stand": "2026-12-01T11:41:49.779Z",
  "monate": {
   "2026-11": [
    {
@@ -332,6 +332,58 @@
     "ausgabe": "2026-11-20",
     "stufe": "kurz",
     "quelle": "bundesrat"
+   }
+  ],
+  "2026-12": [
+   {
+    "id": "0b7f6e8bdc",
+    "hoch": 2,
+    "runter": 0,
+    "titel": "Städte- und Gemeindebund: Bundeshaushalt blendet kommunale Finanznot aus",
+    "ressort": "jugendhilfeplanung",
+    "ausgabe": "2026-12-01",
+    "stufe": "wichtig",
+    "quelle": "dstgb"
+   },
+   {
+    "id": "4b03055c02",
+    "hoch": 2,
+    "runter": 0,
+    "titel": "Wie Beteiligung von Kindern und Jugendlichen gelingt",
+    "ressort": "jugendhilfeplanung",
+    "ausgabe": "2026-12-01",
+    "stufe": "kurz",
+    "quelle": "jugendhilfeportal"
+   },
+   {
+    "id": "70b2f458f3",
+    "hoch": 2,
+    "runter": 0,
+    "titel": "Wenn Jugendhilfe an Grenzen stößt: Fachtag zu „Gesprengten Systemen“",
+    "ressort": "jugendhilfeplanung",
+    "ausgabe": "2026-12-01",
+    "stufe": "kurz",
+    "quelle": "jugendhilfeportal"
+   },
+   {
+    "id": "c88f76ada8",
+    "hoch": 2,
+    "runter": 0,
+    "titel": "Pflegeeltern bei der Elterngeldreform erneut nicht anspruchsberechtigt",
+    "ressort": "fruehe-hilfen",
+    "ausgabe": "2026-12-01",
+    "stufe": "kurz",
+    "quelle": "igfh"
+   },
+   {
+    "id": "e8351902ce",
+    "hoch": 2,
+    "runter": 0,
+    "titel": "Mainz plant vorerst keine neue Kita in Marienborn",
+    "ressort": "jugendhilfeplanung",
+    "ausgabe": "2026-12-01",
+    "stufe": "aufmacher",
+    "quelle": "az"
    }
   ]
  }
