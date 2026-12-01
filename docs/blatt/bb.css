@@ -795,3 +795,8 @@ body{background:#f6f4ef}
   .bb-innen{padding-top:14px}
 }
 @media (max-width:350px){.bb-reiter button{padding:12px 5px;font-size:13.5px}}
+
+/* ==== Bleibt die Ausgabe aus: ruhiger Hinweis unter dem Datum (blatt/lage.js zählt die Werktage ohne Ausgabe) ==== */
+.au-hinweis{display:flex;align-items:baseline;gap:9px;max-width:min(100%,34em);margin:12px 0 0;padding:8px 16px;border-radius:14px;background:color-mix(in srgb,#c8102e 7%,transparent);font:500 13.5px/1.45 "Bricolage Grotesque",var(--sans);color:var(--tinte);text-wrap:balance}
+.au-hinweis[hidden]{display:none}
+.au-hinweis::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#c8102e;translate:0 -1px}

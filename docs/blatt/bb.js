@@ -77,7 +77,7 @@
   // ---- Gerüst ----
   const welle = `<svg viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V30C100 6 200 6 300 30S500 54 600 30S800 6 900 30S1100 54 1200 30V60Z"/></svg>`;
   // Datum und Bereiche setzen die helle Titelfläche aus index.html (#kopf) fort; die Welle sitzt am unteren Rand dieser Fläche
-  wurzel.innerHTML = `<div class="bb-nieder" aria-hidden="true"></div><header class="bb-oben"><div class="bb-ausgaben"></div>
+  wurzel.innerHTML = `<div class="bb-nieder" aria-hidden="true"></div><header class="bb-oben"><div class="bb-ausgaben"></div><p class="au-hinweis" role="status" hidden></p>
       <nav class="bb-reiter" aria-label="Bereiche"><i class="r-pille" aria-hidden="true"></i>${BEREICHE.map((b, i) => `<button type="button" data-r="${b.id}" aria-pressed="false" style="--nr:${i}"><span>${esc(b.reiter)}</span></button>`).join("")}</nav><div class="bb-welle">${welle}${welle}</div></header>
     <div class="bb-innen">
     <section class="bb-raster" id="kacheln"></section>
@@ -335,10 +335,15 @@
   addEventListener("resize", () => pilleSetzen()); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => pilleSetzen());
 
   // ---- Ausgaben: das Datum der gezeigten Ausgabe unter dem Gruß, mit Pfeilen zur älteren und neueren; Archiv und Suche stehen in der Kopfzeile ----
+  // Bleibt die Ausgabe aus, steht es da (blatt/lage.js zählt die Werktage ohne Ausgabe; ab dem dritten pausiert die Seite von selbst).
   const ausgabenZeigen = () => { const alle = E.daten.ausgaben, pos = alle.indexOf(E.ausgabe), aelter = pos >= 0 ? alle[pos + 1] : null, neuer = pos > 0 ? alle[pos - 1] : pos < 0 ? alle[0] : null;
+    const f = window.BONIBLATT_FEHLT ? window.BONIBLATT_FEHLT(alle[0].datum) : { tage: 0, folgt: alle[0].datum < heute && ![0, 6].includes(new Date(heute + "T12:00").getDay()) };
+    const hinweis = pos !== 0 || !f.tage ? "" : f.tage === 1 && f.heute ? "Die Ausgabe von heute ist noch nicht da. Sie kommt später – oder es gibt ein technisches Problem."
+      : `Seit ${new Date(alle[0].datum + "T12:00").toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" })}, ist keine neue Ausgabe erschienen – vermutlich ein technisches Problem.`;
     wurzel.querySelector(".bb-ausgaben").innerHTML = `<span class="au-nav"><button type="button" class="au-pfeil" data-d="${aelter ? aelter.datum : ""}" aria-label="Ältere Ausgabe" title="Ältere Ausgabe"${aelter ? "" : " disabled"}>←</button>
-      <span class="au-jetzt"><b>${esc(E.datum({ weekday: "long", day: "numeric", month: "long" }))}</b>${pos === 0 && E.ausgabe.datum < heute && ![0, 6].includes(new Date(heute + "T12:00").getDay()) ? "<small>Ausgabe von heute folgt</small>" : ""}</span>
-      <button type="button" class="au-pfeil" data-d="${neuer ? neuer.datum : ""}" aria-label="Neuere Ausgabe" title="Neuere Ausgabe"${neuer ? "" : " disabled"}>→</button></span>`; };
+      <span class="au-jetzt"><b>${esc(E.datum({ weekday: "long", day: "numeric", month: "long" }))}</b>${pos === 0 && f.folgt && !f.tage ? "<small>Ausgabe von heute folgt</small>" : ""}</span>
+      <button type="button" class="au-pfeil" data-d="${neuer ? neuer.datum : ""}" aria-label="Neuere Ausgabe" title="Neuere Ausgabe"${neuer ? "" : " disabled"}>→</button></span>`;
+    const h = wurzel.querySelector(".au-hinweis"); h.textContent = hinweis; h.hidden = !hinweis; };
   // Andere Ausgabe: dieselbe Bewegung wie beim Bereichswechsel – die Karten klappen weg und drehen sich mit dem anderen Tag herein.
   async function ausgabeWechseln(datum, eigene) {
     // Mitten in einer Bewegung geht der Klick nicht verloren: Er kommt direkt danach. Nur solange die alten Karten noch wegklappen

@@ -458,6 +458,8 @@ async function bauen() {
     quellen: Object.fromEntries(quellen.map(q => [q.id, { name: q.name, kurz: q.kurz, ebene: q.ebene, aktiv: q.aktiv !== false }])),
     ausgaben: ausgaben.slice(0, SEITE_TAGE).map(schlank),
   }, false);
+  // Datum der jüngsten Ausgabe für alle Seiten: Bleibt sie drei Werktage aus, pausiert die Seite von selbst (docs/blatt/lage.js)
+  if (ausgaben[0]) await writeJson("docs/daten/letzte.json", { ausgabe: ausgaben[0].datum }, false);
   // Sprüche des Werbefliegers je Tag – das Intro lädt die Datei wie die Wetterlage
   const fliegerAb = dayOffset(berlinDay(), -FLIEGER_TAGE);
   const sprueche = Object.fromEntries(ausgaben.filter(a => a.datum >= fliegerAb && fliegerText(a)).map(a => [a.datum, fliegerText(a)]).reverse());
