@@ -506,5 +506,16 @@
    "✗ bildungsserver           0 gefunden,   0 neu  ⚠ www.bildungsserver.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "1 neue Kandidaten (0 verworfen), 0 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 82 ok, 1 auffällig, 0 gestört."
   ]
+ },
+ {
+  "zeit": "2026-12-01T06:51:26.322Z",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "6 neue Kandidaten (2 verworfen), 0 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 81 ok, 1 auffällig, 1 gestört.",
+  "auffaellig": [
+   "    → gestoert: seit 4 Läufen keine brauchbaren Treffer (zuvor 6) – Seitenstruktur prüfen (Sonderleser)",
+   "✗ bgbl                     0 gefunden,   0 neu  ⚠ www.recht.bund.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "6 neue Kandidaten (2 verworfen), 0 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 81 ok, 1 auffällig, 1 gestört."
+  ]
  }
 ]

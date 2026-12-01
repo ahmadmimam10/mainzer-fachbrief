@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-01T05:45:32.018Z",
+ "stand": "2026-12-01T06:50:04.825Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -8,8 +8,8 @@
    "ebene": "mainz",
    "ok": true,
    "treffer": 0,
-   "zustand": "auffaellig",
-   "hinweis": "keine brauchbaren Treffer (3. Lauf in Folge)"
+   "zustand": "gestoert",
+   "hinweis": "seit 4 Läufen keine brauchbaren Treffer (zuvor 6) – Seitenstruktur prüfen (Sonderleser)"
   },
   {
    "id": "stadt-mainz",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 100,
+   "treffer": 152,
    "zustand": "ok",
-   "hinweis": "unauffällig – 100 Treffer"
+   "hinweis": "unauffällig – 152 Treffer"
   },
   {
    "id": "merkurist",
@@ -199,7 +199,7 @@
    "ok": true,
    "treffer": 30,
    "zustand": "ok",
-   "hinweis": "unauffällig – 30 Treffer (über den Umweg geholt)"
+   "hinweis": "unauffällig – 30 Treffer"
   },
   {
    "id": "spiegel",
@@ -416,10 +416,10 @@
    "name": "Deutscher Bildungsserver",
    "kurz": "Bildungsserver",
    "ebene": "fach",
-   "ok": false,
-   "treffer": 0,
-   "zustand": "ok",
-   "hinweis": "letzter Abruf nicht erreichbar (www.bildungsserver.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
+   "ok": true,
+   "treffer": 12,
+   "zustand": "auffaellig",
+   "hinweis": "2 von 3 neuen Links nicht erreichbar (Zeitüberschreitung (10 s)), 1. Lauf in Folge"
   },
   {
    "id": "sozial-de",
@@ -686,10 +686,10 @@
    "name": "Bundesgesetzblatt (recht.bund.de)",
    "kurz": "Bundesgesetzblatt",
    "ebene": "bund",
-   "ok": true,
-   "treffer": 500,
+   "ok": false,
+   "treffer": 0,
    "zustand": "ok",
-   "hinweis": "unauffällig – 500 Treffer"
+   "hinweis": "letzter Abruf nicht erreichbar (www.recht.bund.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
   },
   {
    "id": "tagesschau",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 345,
+   "treffer": 349,
    "zustand": "ok",
-   "hinweis": "unauffällig – 345 Treffer"
+   "hinweis": "unauffällig – 349 Treffer"
   },
   {
    "id": "aerztezeitung",
