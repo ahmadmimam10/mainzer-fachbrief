@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-02T00:25:35.464Z",
+ "stand": "2026-12-02T04:01:46.050Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -9,7 +9,7 @@
    "ok": true,
    "treffer": 0,
    "zustand": "gestoert",
-   "hinweis": "seit 8 Läufen keine brauchbaren Treffer (zuvor 6) – Seitenstruktur prüfen (Sonderleser)"
+   "hinweis": "seit 9 Läufen keine brauchbaren Treffer (zuvor 6) – Seitenstruktur prüfen (Sonderleser)"
   },
   {
    "id": "stadt-mainz",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 172,
+   "treffer": 175,
    "zustand": "ok",
-   "hinweis": "unauffällig – 172 Treffer"
+   "hinweis": "unauffällig – 175 Treffer"
   },
   {
    "id": "merkurist",
@@ -77,9 +77,9 @@
    "kurz": "SWR Aktuell",
    "ebene": "land",
    "ok": true,
-   "treffer": 38,
+   "treffer": 39,
    "zustand": "ok",
-   "hinweis": "unauffällig – 33 Treffer"
+   "hinweis": "unauffällig – 34 Treffer"
   },
   {
    "id": "landtag",
@@ -686,10 +686,10 @@
    "name": "Bundesgesetzblatt (recht.bund.de)",
    "kurz": "Bundesgesetzblatt",
    "ebene": "bund",
-   "ok": true,
-   "treffer": 500,
+   "ok": false,
+   "treffer": 0,
    "zustand": "ok",
-   "hinweis": "unauffällig – 500 Treffer"
+   "hinweis": "letzter Abruf nicht erreichbar (www.recht.bund.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
   },
   {
    "id": "tagesschau",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 353,
+   "treffer": 359,
    "zustand": "ok",
-   "hinweis": "unauffällig – 353 Treffer"
+   "hinweis": "unauffällig – 359 Treffer"
   },
   {
    "id": "aerztezeitung",
@@ -717,9 +717,9 @@
    "kurz": "Ärzte Zeitung",
    "ebene": "bund",
    "ok": true,
-   "treffer": 53,
+   "treffer": 54,
    "zustand": "ok",
-   "hinweis": "unauffällig – 53 Treffer"
+   "hinweis": "unauffällig – 54 Treffer"
   },
   {
    "id": "dbdd",
