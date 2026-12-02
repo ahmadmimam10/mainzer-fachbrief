@@ -1,0 +1,45 @@
+{
+ "abgerufen": "2026-12-02T23:37:51.256Z",
+ "kandidaten": [
+  {
+   "id": "d2ab1ce081",
+   "url": "https://www.allgemeine-zeitung.de/lokales/rheinland-pfalz/autofahrer-faehrt-auf-stauende-auf-vier-verletzte-7183072",
+   "quelle": "az",
+   "titel": "Autofahrer fährt auf Stauende auf - Vier Verletzte",
+   "teaser": "An einer Autobahnbaustelle staut sich der Verkehr. Doch ein Autofahrer bemerkt das zu spät. Was dann passiert ist.",
+   "datum": "2026-12-02"
+  },
+  {
+   "id": "330002254d",
+   "url": "https://www.allgemeine-zeitung.de/lokales/mainz/stadt-mainz/buecher-zu-weihnachten-spannendes-aus-mainz-und-rheinhessen-5175692",
+   "quelle": "az",
+   "titel": "Bücher zu Weihnachten: Spannendes aus Mainz und Rheinhessen",
+   "teaser": "",
+   "datum": "2026-12-03"
+  },
+  {
+   "id": "b8f2f2418d",
+   "url": "https://www.tagesschau.de/ausland/europa/nato-aussenministertreffen-106.html",
+   "quelle": "swr",
+   "titel": "Wachsende Sorge über eine Ausweitung des Krieges",
+   "teaser": "Die Sorge vor einer Ausweitung von Russlands Krieg nimmt zu - darüber sind sich die NATO-Außenminister in Brüssel einig. Nicht aber in der Frage, ob russische Objekte schon im ukr…",
+   "datum": "2026-12-02"
+  },
+  {
+   "id": "37b2c8babd",
+   "url": "https://www.tagesschau.de/kommentar/spritpreisdeckel-126.html",
+   "quelle": "swr",
+   "titel": "Ein Preisdeckel, der enttäuschen wird",
+   "teaser": "Es ist erstmal gut, dass sich die Bundesregierung auf einen Spritpreisdeckel geeinigt hat, meint Philipp Eckstein. Viele Autofahrerinnen und Autofahrer dürften im Januar aber entt…",
+   "datum": "2026-12-02"
+  },
+  {
+   "id": "5da6df3c32",
+   "url": "https://www.spiegel.de/politik/deutschland/nato-aussenministertreffen-allianz-ringt-um-antwort-auf-russlands-provokationen-a-efa176c8-a4dd-453a-a0b3-733bfc47d72d",
+   "quelle": "spiegel",
+   "titel": "Nato-Außenministertreffen: Allianz ringt um Antwort auf Russlands Provokationen",
+   "teaser": "Russland fordert die Nato mit immer neuen Provokationen heraus. Die Allianz versucht, eine Eskalation zu vermeiden. Drastische Warnungen von US-Außenminister Rubio zeigen, wie ernst die Lage ist.",
+   "datum": "2026-12-02"
+  }
+ ]
+}

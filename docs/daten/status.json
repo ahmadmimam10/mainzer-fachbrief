@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-02T19:37:52.822Z",
+ "stand": "2026-12-02T23:37:51.256Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -9,7 +9,7 @@
    "ok": true,
    "treffer": 0,
    "zustand": "gestoert",
-   "hinweis": "seit 13 Läufen keine brauchbaren Treffer (zuvor 6) – Seitenstruktur prüfen (Sonderleser)"
+   "hinweis": "seit 14 Läufen keine brauchbaren Treffer (zuvor 6) – Seitenstruktur prüfen (Sonderleser)"
   },
   {
    "id": "stadt-mainz",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 177,
+   "treffer": 178,
    "zustand": "ok",
-   "hinweis": "unauffällig – 177 Treffer"
+   "hinweis": "unauffällig – 178 Treffer"
   },
   {
    "id": "merkurist",
@@ -77,9 +77,9 @@
    "kurz": "SWR Aktuell",
    "ebene": "land",
    "ok": true,
-   "treffer": 44,
+   "treffer": 43,
    "zustand": "ok",
-   "hinweis": "unauffällig – 39 Treffer"
+   "hinweis": "unauffällig – 38 Treffer"
   },
   {
    "id": "landtag",
@@ -199,7 +199,7 @@
    "ok": true,
    "treffer": 30,
    "zustand": "ok",
-   "hinweis": "unauffällig – 30 Treffer"
+   "hinweis": "unauffällig – 30 Treffer (über den Umweg geholt)"
   },
   {
    "id": "spiegel",
@@ -529,7 +529,7 @@
    "ok": true,
    "treffer": 30,
    "zustand": "ok",
-   "hinweis": "unauffällig – 30 Treffer"
+   "hinweis": "unauffällig – 30 Treffer (über den Umweg geholt)"
   },
   {
    "id": "bertelsmann",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 365,
+   "treffer": 342,
    "zustand": "ok",
-   "hinweis": "unauffällig – 365 Treffer"
+   "hinweis": "unauffällig – 342 Treffer"
   },
   {
    "id": "aerztezeitung",
