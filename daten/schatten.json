@@ -3767,6 +3767,458 @@
      }
     }
    }
+  },
+  {
+   "datum": "2026-12-02",
+   "erstellt": "2026-12-02T04:11:30.574Z",
+   "kandidaten": 157,
+   "claude": {
+    "jugendhilfeplanung": [
+     {
+      "id": "646a7efa56",
+      "stufe": "aufmacher",
+      "titel": "Mainz weitet das „Pooling-Modell“ für Integrationshilfen aus"
+     },
+     {
+      "id": "808b6a370b",
+      "stufe": "wichtig",
+      "titel": "Rechnungshof legt Kommunalbericht vor"
+     },
+     {
+      "id": "38535df459",
+      "stufe": "wichtig",
+      "titel": "Bundesjugendring: Kinder- und Jugendgipfel braucht eine Grundlage für wirksame Beteiligung"
+     },
+     {
+      "id": "19a3d6b845",
+      "stufe": "wichtig",
+      "titel": "Aktionsplan „Neue Chancen für Kinder in Deutschland“: zweiter Fortschrittsbericht liegt vor"
+     },
+     {
+      "id": "e0d2e2aa4f",
+      "stufe": "kurz",
+      "titel": "Nationaler Bildungsbericht 2026: Erwerbstätigkeit gering qualifizierter Jüngerer zulasten der Bildung gestiegen"
+     },
+     {
+      "id": "85f7eef9b9",
+      "stufe": "kurz",
+      "titel": "Bündnis warnt vor Streichung des Kindersofortzuschlags für armutsbetroffene Kinder"
+     },
+     {
+      "id": "233c606729",
+      "stufe": "kurz",
+      "titel": "Werden die Grundschulbezirke in Mainz neu geordnet?"
+     },
+     {
+      "id": "ac7bd32edb",
+      "stufe": "kurz",
+      "titel": "Internationaler Bund: Startchancen-Gesetz deckt gestiegene Ansprüche an Kitas nicht ab"
+     },
+     {
+      "id": "c4f6cbc2be",
+      "stufe": "kurz",
+      "titel": "Adventskalender als Protest: 24 Geschichten von Alleinerziehenden zum Unterhaltsvorschuss"
+     }
+    ],
+    "fruehe-hilfen": [
+     {
+      "id": "85f7eef9b9",
+      "stufe": "aufmacher",
+      "titel": "Kindersofortzuschlag soll entfallen: Bündnis warnt vor falschen Prioritäten"
+     },
+     {
+      "id": "57ad062096",
+      "stufe": "wichtig",
+      "titel": "Repräsentative Umfrage: Einsamkeit gehört für viele Kinder und Jugendliche zum Alltag"
+     },
+     {
+      "id": "c4f6cbc2be",
+      "stufe": "wichtig",
+      "titel": "Adventskalender als Protest: 24 Geschichten von Alleinerziehenden"
+     },
+     {
+      "id": "19a3d6b845",
+      "stufe": "kurz",
+      "titel": "Aktionsplan „Neue Chancen für Kinder in Deutschland“: zweiter Fortschrittsbericht liegt vor"
+     },
+     {
+      "id": "50cdceb530",
+      "stufe": "kurz",
+      "titel": "„Kein Raum für häusliche Gewalt“: Wohnungswirtschaft, Polizei und Frauenberatungsstelle ziehen an einem Strang"
+     },
+     {
+      "id": "ac7bd32edb",
+      "stufe": "kurz",
+      "titel": "Internationaler Bund: Startchancen-Gesetz deckt gestiegene Ansprüche an Kitas nicht ab"
+     }
+    ],
+    "quartiersmanagement": [
+     {
+      "id": "7509e2d09c",
+      "stufe": "aufmacher",
+      "titel": "So könnte das Mainzer Bleichenviertel aufgewertet werden"
+     },
+     {
+      "id": "8f7dbcc08b",
+      "stufe": "wichtig",
+      "titel": "Ampelschaltung: Was Mainz für eine Grüne Welle auf der Rheinachse tut"
+     },
+     {
+      "id": "18a09c7c62",
+      "stufe": "wichtig",
+      "titel": "Am Stiftswingert: Neuer Nahkauf in der Mainzer Oberstadt"
+     },
+     {
+      "id": "7078d72635",
+      "stufe": "wichtig",
+      "titel": "So geht es mit dem „0-Euro-Samstag“ in Mainz weiter"
+     },
+     {
+      "id": "fa5bdeb730",
+      "stufe": "kurz",
+      "titel": "Warum es kein „Lichtermeer“ im Mainzer Zollhafen gibt"
+     },
+     {
+      "id": "233c606729",
+      "stufe": "kurz",
+      "titel": "Werden die Grundschulbezirke in Mainz neu geordnet?"
+     },
+     {
+      "id": "c5b1e84176",
+      "stufe": "kurz",
+      "titel": "Mainz tauscht alle städtischen Parkscheinautomaten aus"
+     }
+    ],
+    "drogenhilfe": [
+     {
+      "id": "ff9d3a831f",
+      "stufe": "aufmacher",
+      "titel": "Welt-Aids-Tag: HIV in Mainz gut behandelbar, aber noch immer stigmatisiert"
+     },
+     {
+      "id": "797753593a",
+      "stufe": "wichtig",
+      "titel": "Warum HIV heute kein Todesurteil mehr ist, aber die Scham bleibt"
+     },
+     {
+      "id": "hc90f86b98",
+      "stufe": "wichtig",
+      "titel": "Europäischer Drogenbericht 2026: Rascher Wandel auf dem Drogenmarkt bringt neue Risiken"
+     }
+    ]
+   },
+   "claudeHoer": {
+    "jugendhilfeplanung": "Guten Morgen, hier ist das Mainzer Boniblatt für die Jugendhilfeplanung am Mittwoch, 2. Dezember.\n\nDer Aufmacher kommt aus Mainz. Die Stadt weitet das Pooling-Modell für Integrationshilfen aus. An der Feldbergschule teilen sich Integrationskräfte die Unterstützung mehrerer Kinder. Nach positiven Erfahrungen soll das Modell an weiteren Schulen angeboten werden.\n\nDie wichtigen Meldungen. Der Landesrechnungshof legt seinen Kommunalbericht vor. Viele kommunale Kassen in Rheinland-Pfalz sind klamm, vor allem wegen stetig wachsender Sozialausgaben.\n\nDer Deutsche Bundesjugendring begrüßt den Nationalen Kinder- und Jugendgipfel vom 3. bis 5. Dezember in Bonn. Er fordert, dass die Bundesregierung junge Menschen wirksam beteiligt.\n\nAußerdem liegt der zweite Fortschrittsbericht zum Nationalen Aktionsplan Neue Chancen für Kinder in Deutschland als Unterrichtung der Bundesregierung vor.\n\nKurz notiert. Der Nationale Bildungsbericht 2026 zeigt: Die Erwerbstätigkeit gering qualifizierter 20- bis 24-Jähriger ist gegenüber 2014 um 14 Prozentpunkte gestiegen, zulasten der Bildungsbeteiligung. Und das Bündnis Kindergrundsicherung warnt davor, den Kindersofortzuschlag zu streichen.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+    "fruehe-hilfen": "Guten Morgen, hier ist das Mainzer Boniblatt für die Frühen Hilfen, den Kinderschutz und die Familienbildung am Mittwoch, 2. Dezember.\n\nDer Aufmacher: Die Bundesregierung plant, den Kindersofortzuschlag zu streichen. Er beträgt 25 Euro im Monat und erreicht über 3 Millionen armutsbetroffene Kinder. Das Bündnis Kindergrundsicherung warnt vor falschen Prioritäten und fordert die Abgeordneten auf, die Kürzung zu stoppen.\n\nDie wichtigen Meldungen. Laut einer repräsentativen Umfrage des Deutschen Kinderhilfswerks fühlen sich in Deutschland mehr als 4,2 Millionen Kinder und Jugendliche manchmal bis sehr oft einsam. Einsamkeit gehört für viele zum Alltag.\n\nAußerdem ein Adventskalender als Protest: 24 Alleinerziehende erzählen, warum sie die Regelung zum Unterhaltsvorschuss ungerecht finden.\n\nKurz notiert. Der zweite Fortschrittsbericht zum Nationalen Aktionsplan Neue Chancen für Kinder in Deutschland liegt vor. Und: Wohnungswirtschaft, Polizei und eine Frauenberatungsstelle bündeln ihre Kräfte gegen häusliche Gewalt.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+    "quartiersmanagement": "Guten Morgen, hier ist das Mainzer Boniblatt für das Quartiermanagement am Mittwoch, 2. Dezember.\n\nDer Aufmacher: Für das Mainzer Bleichenviertel liegen Überlegungen vor, wie sich das Quartier aufwerten ließe.\n\nDie wichtigen Meldungen. Das Verkehrsdezernat hält fließenden Verkehr auf den Mainzer Hauptachsen für sinnvoll. Das ist Teil der Antwort auf eine FDP-Anfrage, die an der Grünen Welle auf der Rheinachse zweifelt.\n\nAm Stiftswingert in der Oberstadt gibt es nach monatelangem Leerstand wieder einen Supermarkt. Der neue Nahkauf setzt auch auf Angebote für unterwegs.\n\nDer 0-Euro-Samstag soll 2027 weiterlaufen. Sponsoren sichern die ersten vier Monate, für weitere Monate sucht die MVG noch Partner.\n\nKurz notiert. Im Zollhafen fehlt in diesem Advent das Lichtermeer, wegen Baggerarbeiten im Hafenbecken. Und die Stadt erneuert alle städtischen Parkscheinautomaten.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+    "drogenhilfe": "Guten Morgen, hier ist das Mainzer Boniblatt für die Drogenhilfe am Mittwoch, 2. Dezember.\n\nHeute gab es aus den Quellen wenig Neues zu Drogen und Sucht. Deshalb zwei Meldungen zum Welt-Aids-Tag und ein Hintergrundstück.\n\nDer Aufmacher: In Mainz berichten Mediziner von guter Versorgungslage und guter Behandelbarkeit bei HIV. Probleme haben Betroffene eher auf gesellschaftlicher Ebene, denn Stigma bleibt. Das ist für die Drogenhilfe relevant, weil Infektionsprävention zu ihren Aufgaben zählt. Für die Beratungsstellen könnte das bedeuten, dass Stigmaabbau ein Dauerthema bleibt. Niedrigschwellige Test- und Präventionsangebote wären in Abstimmung mit Aidshilfe und Gesundheitswesen zu prüfen.\n\nDie zweite Meldung kommt vom SWR. Aids ist gut behandelbar, doch die Neuinfektionen steigen wieder. Auch in Rheinland-Pfalz erfahren viele Betroffene erst spät von ihrer Infektion, ein Grund ist Scham. Für die Arbeit vor Ort heißt das voraussichtlich: Tests und Beratung müssen niedrigschwellig bleiben, und Träger könnten prüfen, wie sie Scham als Hürde abbauen.\n\nDas Hintergrundstück: Der Europäische Drogenbericht 2026 der Europäischen Drogenagentur vom Juni warnt vor neuen Gesundheitsrisiken in einem sich schnell wandelnden Drogenmarkt. Laufend tauchen neue Substanzen auf. Das könnte bedeuten, dass Beratungsstellen und Kontaktläden ihr Wissen zu neuen Substanzen und Mischkonsum regelmäßig auffrischen.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen."
+   },
+   "claudeTermine": [
+    {
+     "art": "fussball",
+     "tag": "2026-12-02",
+     "wann": "19 Uhr",
+     "titel": "Real Sociedad – Real Madrid",
+     "ort": "La Liga",
+     "url": "https://www.realmadrid.com/en-US/news/football/first-team/latest-news/el-calendario-del-real-madrid-hasta-navidad-11-11-2026"
+    },
+    {
+     "art": "fussball",
+     "tag": "2026-12-02",
+     "wann": "21:30 Uhr",
+     "titel": "FC Barcelona – Atlético Madrid",
+     "ort": "La Liga",
+     "url": "https://www.fcbarcelona.es/es/futbol/primer-equipo/noticias/4608811/cinco-partidos-en-el-spotify-camp-nou-antes-de-cerrar-el-ano"
+    },
+    {
+     "art": "kino",
+     "tag": "2026-12-03",
+     "wann": "",
+     "titel": "Above The Below",
+     "ort": "Kinostart · Sci-Fi-Thriller",
+     "url": "https://www.filmstarts.de/nachrichten/1000228308.html"
+    },
+    {
+     "art": "kino",
+     "tag": "2026-12-03",
+     "wann": "",
+     "titel": "Violent Night 2",
+     "ort": "Kinostart · Action",
+     "url": "https://www.filmstarts.de/filme-vorschau/de/week-2026-12-03/"
+    },
+    {
+     "art": "markt",
+     "tag": "2026-12-02",
+     "wann": "ab 11 Uhr",
+     "titel": "Weihnachtsmarkt auf den Domplätzen",
+     "ort": "Mainz, Domplätze",
+     "url": "https://mainz.de/en/angebote-entdecken/freizeit/feste-und-veranstaltungen/weihnachtsmarkt"
+    }
+   ],
+   "modelle": {
+    "deepseek-flash": {
+     "denken": "max (Suche: high)",
+     "tarif": "Nebenzeit",
+     "sekunden": 279,
+     "usd": 0.05698,
+     "tokens": {
+      "eingabe": 58996,
+      "cache": 199808,
+      "ausgabe": 49234
+     },
+     "erfunden": 0,
+     "verstoesse": [],
+     "ressorts": {
+      "jugendhilfeplanung": [
+       {
+        "id": "646a7efa56",
+        "stufe": "aufmacher",
+        "titel": "Mainz weitet Pooling-Modell für Integrationshilfen an Schulen aus",
+        "kurz": "Nach positiven Erfahrungen an der Feldbergschule will die Stadt das Modell, bei dem sich Integrationskräfte die Unterstützung mehrerer Kinder teilen, auf weitere Schulen ausweiten."
+       },
+       {
+        "id": "233c606729",
+        "stufe": "wichtig",
+        "titel": "Neuordnung der Mainzer Grundschulbezirke rückt näher",
+        "kurz": "Für Bretzenheim liegt nach Gesprächen mit Schulen und Aufsicht eine Variante vor; die Verwaltung will das Thema im neuen Jahr auch für Mainz insgesamt aufgreifen."
+       },
+       {
+        "id": "38535df459",
+        "stufe": "wichtig",
+        "titel": "Bundesjugendring verlangt wirksame Beteiligung am Kinder- und Jugendgipfel",
+        "kurz": "Der Deutsche Bundesjugendring begrüßt den Nationalen Kinder- und Jugendgipfel in Bonn, fordert aber eine belastbare Grundlage und wirksame Beteiligung junger Menschen."
+       },
+       {
+        "id": "ac7bd32edb",
+        "stufe": "wichtig",
+        "titel": "Internationaler Bund kritisiert Finanzierung des Startchancen-Gesetzes",
+        "kurz": "Der Verband bemängelt, dass das Programm nur zehn Prozent der Kitas pro Bundesland erreicht und die gestiegenen Ansprüche an die Einrichtungen nicht abdeckt."
+       },
+       {
+        "id": "85f7eef9b9",
+        "stufe": "kurz",
+        "titel": "Bündnis Kindergrundsicherung warnt vor Streichung des Kindersofortzuschlags"
+       },
+       {
+        "id": "e0d2e2aa4f",
+        "stufe": "kurz",
+        "titel": "Nationaler Bildungsbericht 2026 liegt dem Bundestag vor"
+       },
+       {
+        "id": "19a3d6b845",
+        "stufe": "kurz",
+        "titel": "Fortschrittsbericht zum Aktionsplan Chancen für Kinder im Bundestag"
+       },
+       {
+        "id": "c4f6cbc2be",
+        "stufe": "kurz",
+        "titel": "Adventskalender: Alleinerziehende protestieren gegen Unterhaltsvorschuss-Regelung"
+       },
+       {
+        "id": "808b6a370b",
+        "stufe": "kurz",
+        "titel": "Landesrechnungshof legt Kommunalbericht vor"
+       },
+       {
+        "id": "57ad062096",
+        "stufe": "kurz",
+        "titel": "Umfrage: Mehr als vier Millionen Kinder und Jugendliche oft einsam"
+       }
+      ],
+      "fruehe-hilfen": [
+       {
+        "id": "19a3d6b845",
+        "stufe": "aufmacher",
+        "titel": "Bundesregierung legt Fortschrittsbericht zu Chancen für Kinder vor",
+        "kurz": "Der zweite Fortschrittsbericht zum Nationalen Aktionsplan Neue Chancen für Kinder liegt als Unterrichtung der Bundesregierung im Bundestag vor."
+       },
+       {
+        "id": "50cdceb530",
+        "stufe": "wichtig",
+        "titel": "Wohnungswirtschaft, Polizei und Frauenberatung bündeln Schutz vor häuslicher Gewalt",
+        "kurz": "Die Initiative will Betroffene schneller erreichen und Hilfsangebote bekannter machen; häusliche Gewalt geschieht meist in der eigenen Wohnung."
+       },
+       {
+        "id": "85f7eef9b9",
+        "stufe": "wichtig",
+        "titel": "Bündnis Kindergrundsicherung warnt vor Kürzung des Kindersofortzuschlags",
+        "kurz": "Die Bundesregierung plant, den Zuschlag von 25 Euro monatlich für über drei Millionen armutsbetroffene Kinder ersatzlos zu streichen; das Bündnis fordert die Abgeordneten zum Stopp auf."
+       },
+       {
+        "id": "c4f6cbc2be",
+        "stufe": "wichtig",
+        "titel": "Alleinerziehende machen mit Adventskalender auf Unterhaltsvorschuss aufmerksam",
+        "kurz": "In 24 Geschichten schildern Alleinerziehende, warum sie die Regelung zum Unterhaltsvorschuss als ungerecht empfinden."
+       },
+       {
+        "id": "5a70d08134",
+        "stufe": "kurz",
+        "titel": "Leseförderaktionen Adventskalender und Dezembergeschichten starten"
+       }
+      ],
+      "quartiersmanagement": [
+       {
+        "id": "7509e2d09c",
+        "stufe": "aufmacher",
+        "titel": "Wie das Mainzer Bleichenviertel aufgewertet werden könnte",
+        "kurz": "Die Meldung zeigt Wege auf, wie das Mainzer Bleichenviertel städtebaulich aufgewertet werden könnte."
+       },
+       {
+        "id": "18a09c7c62",
+        "stufe": "wichtig",
+        "titel": "Neuer Nahkauf beendet Leerstand am Stiftswingert in der Oberstadt",
+        "kurz": "Nach monatelangem Leerstand gibt es am Stiftswingert in der Mainzer Oberstadt wieder einen Supermarkt; der neue Nahkauf setzt auch auf Angebote für unterwegs."
+       },
+       {
+        "id": "1cf6bbc8da",
+        "stufe": "kurz",
+        "titel": "0-Euro-Samstag in Mainz bleibt auch 2027"
+       },
+       {
+        "id": "8f7dbcc08b",
+        "stufe": "kurz",
+        "titel": "Ampelschaltung auf der Mainzer Rheinachse: Verkehrsdezernat setzt auf fließenden Verkehr"
+       }
+      ],
+      "drogenhilfe": [
+       {
+        "id": "808b6a370b",
+        "stufe": "aufmacher",
+        "titel": "Landesrechnungshof: Sozialausgaben belasten kommunale Kassen",
+        "kurz": "Viele kommunale Kassen in Rheinland-Pfalz sind klamm, vor allem die wachsenden Sozialausgaben belasten; der Landesrechnungshof legt seinen Kommunalbericht vor."
+       },
+       {
+        "id": "6d3ff2e40c",
+        "stufe": "wichtig",
+        "titel": "Stadt Mainz und Träger bieten Wohnungslosen Schutz vor der Kälte",
+        "kurz": "Im Winter brauchen Menschen ohne festen Wohnsitz Hilfe, um nicht schutzlos der Kälte ausgesetzt zu sein; die Stadt Mainz und mehrere Träger bieten Unterstützung an."
+       },
+       {
+        "id": "797753593a",
+        "stufe": "wichtig",
+        "titel": "Aids: Neuinfektionen steigen, viele erfahren spät von HIV",
+        "kurz": "Aids ist heute gut behandelbar, doch die Neuinfektionen steigen wieder; in Rheinland-Pfalz erfahren viele Betroffene erst spät von ihrer Infektion – auch wegen Scham."
+       },
+       {
+        "id": "c614490755",
+        "stufe": "kurz",
+        "titel": "OB Langner: Kommunen dürfen nicht wieder Leidtragende sein"
+       }
+      ]
+     },
+     "hoer": {
+      "jugendhilfeplanung": "Guten Morgen, hier ist das Mainzer Boniblatt für die Jugendhilfeplanung am Mittwoch, 2. Dezember.\n\nIm Mittelpunkt steht heute ein Mainzer Modell für mehr Inklusion an Schulen. Die Stadt weitet das Pooling-Modell für Integrationshilfen aus. An der Feldbergschule teilen sich Integrationskräfte die Unterstützung mehrerer Kinder. Nach positiven Erfahrungen soll das Modell an weiteren Schulen angeboten werden.\n\nAuch die Grundschulbezirke werden wieder ein Thema. Für Bretzenheim liegt nach Gesprächen mit Schulen und Aufsicht eine Variante vor. Die Verwaltung will die Neuordnung im neuen Jahr auch für Mainz insgesamt aufgreifen.\n\nBeim Nationalen Kinder- und Jugendgipfel in Bonn fordert der Deutsche Bundesjugendring eine belastbare Grundlage. Er begrüßt das Format, verlangt aber, dass junge Menschen wirksam beteiligt werden. Der Gipfel läuft vom 3. bis 5. Dezember.\n\nKritik kommt vom Internationalen Bund am Startchancen-Gesetz. Der Verband sagt, die Finanzierung decke die gestiegenen Ansprüche an Kindertagesstätten nicht ab. Das Programm fördere nur zehn Prozent der Einrichtungen pro Bundesland.\n\nKurz notiert: Das Bündnis Kindergrundsicherung warnt vor der geplanten Streichung des Kindersofortzuschlags von 25 Euro im Monat für über drei Millionen armutsbetroffene Kinder. Der Nationale Bildungsbericht 2026 liegt dem Bundestag vor. Er zeigt, dass die Erwerbstätigkeit formal gering qualifizierter 20- bis unter 25-Jähriger 2024 zulasten der Bildungsbeteiligung um 14 Prozentpunkte gestiegen ist. Und ein Adventskalender macht mit 24 Geschichten Alleinerziehender auf die Regelung zum Unterhaltsvorschuss aufmerksam.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+      "fruehe-hilfen": "Guten Morgen, hier ist das Mainzer Boniblatt für die Frühen Hilfen, den Kinderschutz und die Familienbildung am Mittwoch, 2. Dezember.\n\nDer zweite Fortschrittsbericht zum Nationalen Aktionsplan Neue Chancen für Kinder liegt als Unterrichtung der Bundesregierung im Bundestag vor. Er dokumentiert den Fortschritt bei der Umsetzung des Aktionsplans.\n\nBeim Schutz vor häuslicher Gewalt ziehen Wohnungswirtschaft, Polizei und Frauenberatungsstelle an einem Strang. Die Initiative will Betroffene schneller erreichen und Hilfsangebote bekannter machen. Häusliche Gewalt geschieht meist in der eigenen Wohnung, dort wo niemand hinschaut.\n\nDas Bündnis Kindergrundsicherung warnt vor einer Streichung des Kindersofortzuschlags. Geplant ist, den Zuschlag von 25 Euro monatlich für über drei Millionen armutsbetroffene Kinder ersatzlos zu streichen. Das Bündnis fordert die Abgeordneten auf, die Kürzung zu stoppen.\n\nAuf die Regelung zum Unterhaltsvorschuss machen 24 Alleinerziehende mit einem Adventskalender als Protestaktion aufmerksam. Sie schildern in 24 Geschichten, warum sie die Regelung als ungerecht empfinden.\n\nKurz notiert: In Rheinland-Pfalz starten die Leseförderaktionen Adventskalender und Dezembergeschichten 2026. Das Landesbibliothekszentrum bringt neue Geschichten für Kinder in der Vorweihnachtszeit heraus. Kulturminister Sven Teuber hat die Aktionen offiziell eröffnet.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+      "quartiersmanagement": "Guten Morgen, hier ist das Mainzer Boniblatt für das Quartiermanagement am Mittwoch, 2. Dezember.\n\nIm Mittelpunkt steht heute das Bleichenviertel. Eine Meldung beschreibt, wie das Mainzer Quartier städtebaulich aufgewertet werden könnte. Damit rückt die Frage in den Blick, wie das Viertel künftig entwickelt werden soll.\n\nIn der Oberstadt ist der Leerstand am Stiftswingert beendet. Nach monatelangem Leerstand gibt es dort wieder einen Supermarkt. Der neue Nahkauf setzt auch auf Angebote für unterwegs.\n\nKurz notiert: Der 0-Euro-Samstag in Mainz bleibt auch 2027. Trotz klammer Stadtkasse sichern neue Sponsoren und ein Marketingkonzept den kostenlosen Nahverkehr vorerst. Auf den Mainzer Hauptverkehrsachsen hält das Verkehrsdezernat fließenden Verkehr für sinnvoll. Es antwortet damit auf eine FDP-Anfrage, die die Ampelschaltung auf der Rheinachse bezweifelt.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+      "drogenhilfe": "Guten Morgen, hier ist das Mainzer Boniblatt für die Drogenhilfe am Mittwoch, 2. Dezember.\n\nDer Landesrechnungshof legt seinen Kommunalbericht vor. Viele kommunale Kassen in Rheinland-Pfalz sind klamm, vor allem die wachsenden Sozialausgaben machen den Kommunen zu schaffen. Das ist relevant, weil Suchtberatung und niedrigschwellige Angebote oft aus kommunalen Mitteln mitfinanziert werden. Für die Drogenhilfe vor Ort heißt das voraussichtlich, dass der Druck auf Förderentscheidungen weiter wächst.\n\nIn Mainz bieten die Stadt und mehrere Träger Wohnungslosen Schutz vor der Kälte. Im Winter brauchen Menschen ohne festen Wohnsitz Hilfe, um nicht schutzlos der Kälte ausgesetzt zu sein. Für die Drogenhilfe ist das bedeutsam, weil suchtbelastete wohnungslose Menschen auf niedrigschwellige Schutz- und Beratungsangebote angewiesen sein können. Eine enge Abstimmung mit der Wohnungslosenhilfe könnte Zugänge erleichtern.\n\nAids ist heute gut behandelbar, doch die Neuinfektionen steigen wieder. In Rheinland-Pfalz erfahren viele Betroffene erst spät von ihrer Infektion. Ein Grund dafür ist Scham. Infektionsprävention gehört zur Harm Reduction in der Drogenhilfe. Steigende Neuinfektionen und späte Diagnosen könnten dafür sprechen, niedrigschwellige Test- und Beratungsangebote stärker mit der Suchthilfe zu verzahnen.\n\nKurz notiert: Der Koblenzer Oberbürgermeister Langner warnt davor, dass Kommunen wieder Leidtragende werden. Die schwarz-rote Landesregierung betont zwar, dass sie den Kommunen mehr Geld gibt. Langner ist trotzdem weniger euphorisch.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen."
+     },
+     "gremien": {
+      "tokens": {
+       "eingabe": 4620,
+       "cache": 0,
+       "ausgabe": 783
+      },
+      "usd": 0.00116,
+      "sekunden": 7,
+      "verstoesse": [],
+      "sitzungen": {
+       "5193": {
+        "gremium": "Klimaschutzbeirat",
+        "datum": "2026-12-01",
+        "punkte": 2,
+        "claude": {
+         "ressorts": {}
+        },
+        "deepseek": {
+         "vorschau": true,
+         "ressorts": {}
+        }
+       }
+      }
+     },
+     "termine": {
+      "tokens": {
+       "eingabe": 35557,
+       "cache": 198144,
+       "ausgabe": 15074
+      },
+      "usd": 0.03297,
+      "sekunden": 92.7,
+      "suchen": 18,
+      "abrufe": 6,
+      "verstoesse": [
+       "„Only Murders in the Building“: unbekannte Art „serie“",
+       "„Nothing zeigt erstes KI-Gerät“: unbekannte Art „technik“"
+      ],
+      "termine": [
+       {
+        "art": "fussball",
+        "tag": "2026-12-02",
+        "wann": "19 Uhr",
+        "titel": "Real Sociedad – Real Madrid",
+        "ort": "La Liga",
+        "url": "https://www.laliga.com/clubes/real-madrid/proximos-partidos"
+       },
+       {
+        "art": "fussball",
+        "tag": "2026-12-02",
+        "wann": "21:30 Uhr",
+        "titel": "FC Barcelona – Atlético Madrid",
+        "ort": "La Liga",
+        "url": "https://www.laliga.com/clubes/fc-barcelona/proximos-partidos"
+       },
+       {
+        "art": "kino",
+        "tag": "2026-12-03",
+        "wann": "",
+        "titel": "Above the Below",
+        "ort": "Kinostart · Thriller",
+        "url": "https://www.filmstarts.de/filme-vorschau/de/monat/monat-2026-12/"
+       },
+       {
+        "art": "spiel",
+        "tag": "2026-12-03",
+        "wann": "",
+        "titel": "Rayman Legends Retold",
+        "ort": "PC, Xbox, Switch 2",
+        "url": "https://www.gamespot.com/articles/the-biggest-new-game-releases-of-december-2026/"
+       },
+       {
+        "art": "serie",
+        "tag": "2026-12-08",
+        "wann": "",
+        "titel": "Only Murders in the Building",
+        "ort": "Disney+ · Krimi-Serie",
+        "url": "https://www.premiere.fr/Series/News-Series/Les-films-et-series-a-voir-en-streaming-en-decembre-2026-sur-Netflix-Prime-Video-HBO-Max-Disney"
+       },
+       {
+        "art": "technik",
+        "tag": "2026-12-08",
+        "wann": "",
+        "titel": "Nothing zeigt erstes KI-Gerät",
+        "ort": "Nothing · Vorstellung",
+        "url": "https://www.hwupgrade.it/news/web/nothing-svela-il-suo-primo-gadget-ia-l-8-dicembre_162488.html"
+       },
+       {
+        "art": "markt",
+        "tag": "2026-12-02",
+        "wann": "",
+        "titel": "Weihnachtsmarkt am Dom",
+        "ort": "Mainz, Domplätze",
+        "url": "https://www.mainz.de/pressemeldungen/Mainz/2026/november/manuela-matz-weihnachtsstadt-mainz-zeigt-sich-erneut-von-ihrer-schoensten-seite"
+       },
+       {
+        "art": "restaurant",
+        "tag": "2026-12-02",
+        "wann": "",
+        "titel": "Restaurant Damas",
+        "ort": "Mainz, Holzstraße",
+        "url": "https://www.thefork.de/restaurant/damas-r850918/speisekarte"
+       }
+      ]
+     }
+    }
+   }
   }
  ],
  "info": "DeepSeek-Schattenlauf, geschrieben von werkzeuge/schatten.mjs. Je Ausgabe: Claudes Arbeit und die von DeepSeek aus denselben Vorgaben – Auswahl mit Hörfassung, Gremien-Notizen, „Was geht?“ – mit Tokens und Kosten in US-Dollar."
