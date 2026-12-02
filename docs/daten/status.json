@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-02T00:07:55.885Z",
+ "stand": "2026-12-02T00:25:35.464Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -9,7 +9,7 @@
    "ok": true,
    "treffer": 0,
    "zustand": "gestoert",
-   "hinweis": "seit 7 Läufen keine brauchbaren Treffer (zuvor 6) – Seitenstruktur prüfen (Sonderleser)"
+   "hinweis": "seit 8 Läufen keine brauchbaren Treffer (zuvor 6) – Seitenstruktur prüfen (Sonderleser)"
   },
   {
    "id": "stadt-mainz",
@@ -196,10 +196,10 @@
    "name": "BundesratKompakt",
    "kurz": "Bundesrat",
    "ebene": "bund",
-   "ok": false,
-   "treffer": 0,
+   "ok": true,
+   "treffer": 30,
    "zustand": "ok",
-   "hinweis": "letzter Abruf nicht erreichbar (www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
+   "hinweis": "unauffällig – 30 Treffer (über den Umweg geholt)"
   },
   {
    "id": "spiegel",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 351,
+   "treffer": 353,
    "zustand": "ok",
-   "hinweis": "unauffällig – 351 Treffer"
+   "hinweis": "unauffällig – 353 Treffer"
   },
   {
    "id": "aerztezeitung",
