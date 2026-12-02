@@ -578,5 +578,17 @@
    "✗ bgbl                     0 gefunden,   0 neu  ⚠ www.recht.bund.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "12 neue Kandidaten (0 verworfen), 0 Sitzungstermine, 2 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört."
   ]
+ },
+ {
+  "zeit": "2026-12-02T07:38:59.507Z",
+  "anlass": "zeitgeber",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "17 neue Kandidaten (0 verworfen), 0 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört.",
+  "auffaellig": [
+   "    → gestoert: seit 10 Läufen keine brauchbaren Treffer (zuvor 6) – Seitenstruktur prüfen (Sonderleser)",
+   "✗ bgbl                     0 gefunden,   0 neu  ⚠ www.recht.bund.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "17 neue Kandidaten (0 verworfen), 0 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört."
+  ]
  }
 ]
