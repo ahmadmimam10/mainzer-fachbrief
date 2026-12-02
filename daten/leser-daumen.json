@@ -1,6 +1,6 @@
 {
  "info": "Leserstimmen „relevant ja/nein“ von der Startseite: je Monat und Meldung die Zahl der Daumen hoch und runter (anonym). Geholt von werkzeuge/stimmen.mjs; Auswertung: node werkzeuge/stimmen.mjs leser",
- "stand": "2026-12-01T11:41:49.779Z",
+ "stand": "2026-12-02T08:55:46.772Z",
  "monate": {
   "2026-11": [
    {
@@ -377,7 +377,7 @@
    },
    {
     "id": "e8351902ce",
-    "hoch": 2,
+    "hoch": 3,
     "runter": 0,
     "titel": "Mainz plant vorerst keine neue Kita in Marienborn",
     "ressort": "jugendhilfeplanung",
