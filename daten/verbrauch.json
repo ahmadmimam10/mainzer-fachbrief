@@ -1,6 +1,19 @@
 {
  "laeufe": [
   {
+   "datum": "2026-12-02",
+   "art": "ausgabe",
+   "erfasst": "2026-12-02T04:06:18.269Z",
+   "modell": "claude-sonnet-5-5",
+   "anfragen": 16,
+   "eingabe": 32,
+   "cache_schreiben": 112924,
+   "cache_lesen": 1516638,
+   "ausgabe": 18309,
+   "minuten": 4.9,
+   "usd": 0.617
+  },
+  {
    "datum": "2026-12-01",
    "art": "ausgabe",
    "erfasst": "2026-12-01T04:07:10.312Z",
@@ -109,5 +122,5 @@
    "minuten": 1.5
   }
  ],
- "info": "Tokenverbrauch der Claude-Läufe, geschrieben von werkzeuge/verbrauch.mjs. eingabe = neu gelesene Tokens, cache_schreiben/cache_lesen = Zwischenspeicher, ausgabe = geschriebene Tokens."
+ "info": "Tokenverbrauch der Claude-Läufe, geschrieben von werkzeuge/verbrauch.mjs. eingabe = neu gelesene Tokens, cache_schreiben/cache_lesen = Zwischenspeicher, ausgabe = geschriebene Tokens, usd = Rechenwert nach Listenpreis (Maß für den Anteil am 5-Stunden-Kontingent, siehe werkzeuge/verbrauch.mjs)."
 }

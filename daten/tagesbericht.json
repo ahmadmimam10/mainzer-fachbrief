@@ -1,6 +1,36 @@
 {
  "berichte": [
   {
+   "datum": "2026-12-02",
+   "erstellt": "2026-12-02T04:06:18.250Z",
+   "weg": "morgenlauf",
+   "ampel": "achtung",
+   "kurz": "Lief, mit einem Hinweis: Abruf.",
+   "punkte": [
+    {
+     "t": "Abruf",
+     "a": "achtung",
+     "x": "Stand von 05:01 Uhr, von der Redaktion bei GitHub angestoßen. 82 von 83 Quellen in Ordnung, gestört: ratsinfo. 157 Kandidaten gesichtet. Volle Abrufe in den 24 Stunden davor: 8."
+    },
+    {
+     "t": "Ausgabe",
+     "a": "gut",
+     "x": "Erschienen um 05:06 Uhr. Jugendhilfeplanung 9 · Frühe Hilfen 6 · Quartiermanagement 7 · Drogenhilfe 3 (davon 1 Hintergrund)."
+    },
+    {
+     "t": "Was geht?",
+     "a": "gut",
+     "x": "5 Einträge. Fußball: FC Barcelona, Real Madrid."
+    },
+    {
+     "t": "Verbrauch",
+     "a": "gut",
+     "x": "Morgenausgabe: etwa 4 % des 5-Stunden-Kontingents im 20-€-Tarif (Schätzung; 113 Tsd. Tokens neu gelesen, 18 Tsd. geschrieben, 4,9 Minuten)."
+    }
+   ],
+   "redaktion": "Die Quelle ratsinfo ist weiter gestört; der Sonderleser liefert seit Tagen nichts, ich habe ihn heute nicht repariert. Die Drogenhilfe war dünn: Aus den Kandidaten kamen nur zwei HIV-Meldungen zum Welt-Aids-Tag, dazu ein Hintergrundstück. Die EUDA-Seite ließ sich nicht öffnen, das Stück beruht auf dem Suchtreffer. Bei „Was geht?“ blieben Spiele, Streaming, Technik und Neueröffnungen ohne belegten Termin; der Anstoß von Real Madrid stützt sich auf einen Suchtreffer."
+  },
+  {
    "datum": "2026-12-01",
    "erstellt": "2026-12-01T04:07:10.294Z",
    "weg": "morgenlauf",
