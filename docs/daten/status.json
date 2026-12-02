@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-02T11:37:51.310Z",
+ "stand": "2026-12-02T15:37:51.800Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -9,7 +9,7 @@
    "ok": true,
    "treffer": 0,
    "zustand": "gestoert",
-   "hinweis": "seit 11 Läufen keine brauchbaren Treffer (zuvor 6) – Seitenstruktur prüfen (Sonderleser)"
+   "hinweis": "seit 12 Läufen keine brauchbaren Treffer (zuvor 6) – Seitenstruktur prüfen (Sonderleser)"
   },
   {
    "id": "stadt-mainz",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 178,
+   "treffer": 183,
    "zustand": "ok",
-   "hinweis": "unauffällig – 178 Treffer"
+   "hinweis": "unauffällig – 183 Treffer"
   },
   {
    "id": "merkurist",
@@ -37,9 +37,9 @@
    "kurz": "Merkurist",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 20,
+   "treffer": 22,
    "zustand": "ok",
-   "hinweis": "unauffällig – 20 Treffer"
+   "hinweis": "unauffällig – 22 Treffer"
   },
   {
    "id": "sensor",
@@ -77,9 +77,9 @@
    "kurz": "SWR Aktuell",
    "ebene": "land",
    "ok": true,
-   "treffer": 40,
+   "treffer": 44,
    "zustand": "ok",
-   "hinweis": "unauffällig – 35 Treffer"
+   "hinweis": "unauffällig – 39 Treffer"
   },
   {
    "id": "landtag",
@@ -429,7 +429,7 @@
    "ok": true,
    "treffer": 20,
    "zustand": "ok",
-   "hinweis": "unauffällig – 20 Treffer (über den Umweg geholt)"
+   "hinweis": "unauffällig – 20 Treffer"
   },
   {
    "id": "jadigital",
@@ -547,9 +547,9 @@
    "kurz": "BAJ",
    "ebene": "fach",
    "ok": true,
-   "treffer": 18,
+   "treffer": 19,
    "zustand": "ok",
-   "hinweis": "unauffällig – 18 Treffer"
+   "hinweis": "unauffällig – 19 Treffer"
   },
   {
    "id": "bag-ssg",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 348,
+   "treffer": 362,
    "zustand": "ok",
-   "hinweis": "unauffällig – 348 Treffer"
+   "hinweis": "unauffällig – 362 Treffer"
   },
   {
    "id": "aerztezeitung",
@@ -717,9 +717,9 @@
    "kurz": "Ärzte Zeitung",
    "ebene": "bund",
    "ok": true,
-   "treffer": 56,
+   "treffer": 55,
    "zustand": "ok",
-   "hinweis": "unauffällig – 56 Treffer"
+   "hinweis": "unauffällig – 55 Treffer"
   },
   {
    "id": "dbdd",
