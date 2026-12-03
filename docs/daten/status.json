@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-03T12:37:52.134Z",
+ "stand": "2026-12-03T16:37:53.469Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -9,7 +9,7 @@
    "ok": true,
    "treffer": 0,
    "zustand": "gestoert",
-   "hinweis": "seit 18 Läufen keine brauchbaren Treffer (zuletzt Treffer am 30.11., 13:36) – Seitenstruktur prüfen (Sonderleser)"
+   "hinweis": "seit 19 Läufen keine brauchbaren Treffer (zuletzt Treffer am 30.11., 13:36) – Seitenstruktur prüfen (Sonderleser)"
   },
   {
    "id": "stadt-mainz",
@@ -77,9 +77,9 @@
    "kurz": "SWR Aktuell",
    "ebene": "land",
    "ok": true,
-   "treffer": 41,
+   "treffer": 40,
    "zustand": "ok",
-   "hinweis": "unauffällig – 36 Treffer"
+   "hinweis": "unauffällig – 35 Treffer"
   },
   {
    "id": "landtag",
@@ -297,9 +297,9 @@
    "kurz": "Difu",
    "ebene": "fach",
    "ok": true,
-   "treffer": 116,
+   "treffer": 117,
    "zustand": "ok",
-   "hinweis": "unauffällig – 116 Treffer"
+   "hinweis": "unauffällig – 117 Treffer"
   },
   {
    "id": "nzfh",
@@ -369,7 +369,7 @@
    "ok": true,
    "treffer": 45,
    "zustand": "ok",
-   "hinweis": "unauffällig – 45 Treffer (über den Umweg geholt)"
+   "hinweis": "unauffällig – 45 Treffer"
   },
   {
    "id": "dbjr",
@@ -686,10 +686,10 @@
    "name": "Bundesgesetzblatt (recht.bund.de)",
    "kurz": "Bundesgesetzblatt",
    "ebene": "bund",
-   "ok": true,
-   "treffer": 500,
+   "ok": false,
+   "treffer": 0,
    "zustand": "ok",
-   "hinweis": "unauffällig – 500 Treffer"
+   "hinweis": "letzter Abruf nicht erreichbar (www.recht.bund.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
   },
   {
    "id": "tagesschau",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 375,
+   "treffer": 359,
    "zustand": "ok",
-   "hinweis": "unauffällig – 375 Treffer"
+   "hinweis": "unauffällig – 359 Treffer"
   },
   {
    "id": "aerztezeitung",
@@ -717,9 +717,9 @@
    "kurz": "Ärzte Zeitung",
    "ebene": "bund",
    "ok": true,
-   "treffer": 56,
+   "treffer": 57,
    "zustand": "ok",
-   "hinweis": "unauffällig – 56 Treffer"
+   "hinweis": "unauffällig – 57 Treffer"
   },
   {
    "id": "dbdd",
