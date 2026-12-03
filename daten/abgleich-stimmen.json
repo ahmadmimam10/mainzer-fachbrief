@@ -1,6 +1,6 @@
 {
  "info": "Häkchen aus der Verwaltung (Vergleich Claude ↔ DeepSeek): je Ausgabe die Meldungen und Gremien-Notizen, die nur eine Seite hatte, und ob sie in die Zeitung gehören (rein). Geholt von werkzeuge/stimmen.mjs; Auswertung: node werkzeuge/stimmen.mjs abgleich",
- "stand": "2026-12-01T06:44:17.854Z",
+ "stand": "2026-12-03T13:18:53.792Z",
  "tage": {
   "2026-11-20": {
    "tag": "2026-11-20",
@@ -901,6 +901,266 @@
      "rein": false,
      "id": "70ba3918e3",
      "titel": "0-Euro-Samstag bleibt auch 2027 bestehen"
+    }
+   ]
+  },
+  "2026-12-02": {
+   "tag": "2026-12-02",
+   "gesendet": "2026-12-03T10:35:19.687Z",
+   "stimmen": [
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": true,
+     "id": "57ad062096",
+     "titel": "Umfrage: Mehr als vier Millionen Kinder und Jugendliche oft einsam"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "claude",
+     "rein": true,
+     "id": "57ad062096",
+     "titel": "Repräsentative Umfrage: Einsamkeit gehört für viele Kinder und Jugendliche zum Alltag"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "claude",
+     "rein": true,
+     "id": "ac7bd32edb",
+     "titel": "Internationaler Bund: Startchancen-Gesetz deckt gestiegene Ansprüche an Kitas nicht ab"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "deepseek",
+     "rein": false,
+     "id": "5a70d08134",
+     "titel": "Leseförderaktionen Adventskalender und Dezembergeschichten starten"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": false,
+     "id": "7078d72635",
+     "titel": "So geht es mit dem „0-Euro-Samstag“ in Mainz weiter"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "id": "fa5bdeb730",
+     "titel": "Warum es kein „Lichtermeer“ im Mainzer Zollhafen gibt"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "id": "233c606729",
+     "titel": "Werden die Grundschulbezirke in Mainz neu geordnet?"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": false,
+     "id": "c5b1e84176",
+     "titel": "Mainz tauscht alle städtischen Parkscheinautomaten aus"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "deepseek",
+     "rein": false,
+     "id": "1cf6bbc8da",
+     "titel": "0-Euro-Samstag in Mainz bleibt auch 2027"
+    },
+    {
+     "art": "artikel",
+     "ressort": "drogenhilfe",
+     "von": "claude",
+     "rein": true,
+     "id": "ff9d3a831f",
+     "titel": "Welt-Aids-Tag: HIV in Mainz gut behandelbar, aber noch immer stigmatisiert"
+    },
+    {
+     "art": "artikel",
+     "ressort": "drogenhilfe",
+     "von": "deepseek",
+     "rein": true,
+     "id": "808b6a370b",
+     "titel": "Landesrechnungshof: Sozialausgaben belasten kommunale Kassen"
+    },
+    {
+     "art": "artikel",
+     "ressort": "drogenhilfe",
+     "von": "deepseek",
+     "rein": true,
+     "id": "6d3ff2e40c",
+     "titel": "Stadt Mainz und Träger bieten Wohnungslosen Schutz vor der Kälte"
+    },
+    {
+     "art": "artikel",
+     "ressort": "drogenhilfe",
+     "von": "deepseek",
+     "rein": false,
+     "id": "c614490755",
+     "titel": "OB Langner: Kommunen dürfen nicht wieder Leidtragende sein"
+    }
+   ]
+  },
+  "2026-12-03": {
+   "tag": "2026-12-03",
+   "gesendet": "2026-12-03T10:39:04.919Z",
+   "stimmen": [
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "id": "d654823686",
+     "titel": "Elterngeld-Entwurf: KRFD warnt vor Einschränkung der Wahlfreiheit"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "id": "aed3c62c65",
+     "titel": "JUGENDSCHUTZ-Newsletter Nr. 13 der BAJ"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": false,
+     "id": "8e17579d9d",
+     "titel": "Über 65.000 Schüler*innen entwickeln bei der klicksafe Schulstunde Ideen gegen Mobbing"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": false,
+     "id": "04e9651c9a",
+     "titel": "Bewerbungen für Jugenddelegierte zur UN-Generalversammlung 2027 bis 2029 offen"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": false,
+     "id": "96e990db4d",
+     "titel": "Bewerbungen um den Deutschen Kinder- und Jugendpreis 2027 noch bis Mitte Dezember"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "claude",
+     "rein": true,
+     "id": "d654823686",
+     "titel": "Elterngeld-Entwurf: KRFD warnt vor Einschränkung der Wahlfreiheit"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "claude",
+     "rein": false,
+     "id": "21c2c8c186",
+     "titel": "Adventskalender des VAMV: Einkommensgrenze beim Unterhaltsvorschuss"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "deepseek",
+     "rein": false,
+     "id": "523bc81cf6",
+     "titel": "95 Organisationen fordern mit Rechtsgutachten ein bundesweites Böllerverbot"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "deepseek",
+     "rein": false,
+     "id": "8e17579d9d",
+     "titel": "Klicksafe-Schulstunde erreicht über 65.000 Schülerinnen und Schüler"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": false,
+     "id": "0377c25fa3",
+     "titel": "Sparkassen-Hauptstelle im Heiligkreuz-Viertel nimmt Form an"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "id": "f1a3d3ba33",
+     "titel": "A643: Abfahrt Mainz-Mombach nachts gesperrt"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "id": "0b53275576",
+     "titel": "Brand auf Mainzer ZDF-Gelände am Lerchenberg"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "deepseek",
+     "rein": true,
+     "id": "e43389f67c",
+     "titel": "A643: Abfahrt Mainz-Mombach in Richtung Wiesbaden nachts gesperrt"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "deepseek",
+     "rein": false,
+     "id": "31ecaa08c7",
+     "titel": "Mainzer Netze bauen neues Umspannwerk am Rheinufer"
+    },
+    {
+     "art": "artikel",
+     "ressort": "drogenhilfe",
+     "von": "deepseek",
+     "rein": false,
+     "id": "713d6eb557",
+     "titel": "Rheinland-pfälzische Kommunen schließen 2025 mit Rekorddefizit ab"
+    },
+    {
+     "art": "artikel",
+     "ressort": "drogenhilfe",
+     "von": "deepseek",
+     "rein": true,
+     "id": "5f81f28a3e",
+     "titel": "Großrazzia gegen Schwarzarbeit und illegales Glücksspiel in der Pfalz"
+    },
+    {
+     "art": "artikel",
+     "ressort": "drogenhilfe",
+     "von": "deepseek",
+     "rein": true,
+     "id": "d58e9b76c0",
+     "titel": "Hawala: Kriminelle verschieben Milliarden für Drogen- und Menschenhandel"
+    },
+    {
+     "art": "artikel",
+     "ressort": "drogenhilfe",
+     "von": "deepseek",
+     "rein": true,
+     "id": "aed3c62c65",
+     "titel": "Jugendschutz-Newsletter der BAJ informiert Fachkräfte über aktuelle Schutzregelungen"
     }
    ]
   }
