@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-03T04:37:51.584Z",
+ "stand": "2026-12-03T08:37:52.668Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -9,7 +9,7 @@
    "ok": true,
    "treffer": 0,
    "zustand": "gestoert",
-   "hinweis": "seit 16 Läufen keine brauchbaren Treffer (zuletzt Treffer am 30.11., 13:36) – Seitenstruktur prüfen (Sonderleser)"
+   "hinweis": "seit 17 Läufen keine brauchbaren Treffer (zuletzt Treffer am 30.11., 13:36) – Seitenstruktur prüfen (Sonderleser)"
   },
   {
    "id": "stadt-mainz",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 175,
+   "treffer": 174,
    "zustand": "ok",
-   "hinweis": "unauffällig – 175 Treffer"
+   "hinweis": "unauffällig – 174 Treffer"
   },
   {
    "id": "merkurist",
@@ -77,9 +77,9 @@
    "kurz": "SWR Aktuell",
    "ebene": "land",
    "ok": true,
-   "treffer": 41,
+   "treffer": 42,
    "zustand": "ok",
-   "hinweis": "unauffällig – 36 Treffer"
+   "hinweis": "unauffällig – 37 Treffer"
   },
   {
    "id": "landtag",
@@ -199,7 +199,7 @@
    "ok": true,
    "treffer": 30,
    "zustand": "ok",
-   "hinweis": "unauffällig – 30 Treffer"
+   "hinweis": "unauffällig – 30 Treffer (über den Umweg geholt)"
   },
   {
    "id": "spiegel",
@@ -367,9 +367,9 @@
    "kurz": "Deutscher Verein",
    "ebene": "fach",
    "ok": true,
-   "treffer": 46,
+   "treffer": 45,
    "zustand": "ok",
-   "hinweis": "unauffällig – 46 Treffer"
+   "hinweis": "unauffällig – 45 Treffer"
   },
   {
    "id": "dbjr",
@@ -686,10 +686,10 @@
    "name": "Bundesgesetzblatt (recht.bund.de)",
    "kurz": "Bundesgesetzblatt",
    "ebene": "bund",
-   "ok": false,
-   "treffer": 0,
-   "zustand": "auffaellig",
-   "hinweis": "seit 28 Stunden nicht erreichbar: www.recht.bund.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
+   "ok": true,
+   "treffer": 500,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 500 Treffer"
   },
   {
    "id": "tagesschau",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 346,
+   "treffer": 366,
    "zustand": "ok",
-   "hinweis": "unauffällig – 346 Treffer"
+   "hinweis": "unauffällig – 366 Treffer"
   },
   {
    "id": "aerztezeitung",
@@ -717,9 +717,9 @@
    "kurz": "Ärzte Zeitung",
    "ebene": "bund",
    "ok": true,
-   "treffer": 53,
+   "treffer": 55,
    "zustand": "ok",
-   "hinweis": "unauffällig – 53 Treffer"
+   "hinweis": "unauffällig – 55 Treffer"
   },
   {
    "id": "dbdd",
