@@ -1,6 +1,36 @@
 {
  "berichte": [
   {
+   "datum": "2026-12-03",
+   "erstellt": "2026-12-03T04:04:31.976Z",
+   "weg": "morgenlauf",
+   "ampel": "achtung",
+   "kurz": "Lief, mit einem Hinweis: Abruf.",
+   "punkte": [
+    {
+     "t": "Abruf",
+     "a": "achtung",
+     "x": "Stand von 02:06 Uhr (3 Stunden vor der Ausgabe), kam über GitHubs Zeitplan. 81 von 83 Quellen in Ordnung, gestört: ratsinfo, 1 auffällig. 133 Kandidaten gesichtet. Volle Abrufe in den 24 Stunden davor: 6."
+    },
+    {
+     "t": "Ausgabe",
+     "a": "gut",
+     "x": "Erschienen um 05:04 Uhr. Jugendhilfeplanung 8 · Frühe Hilfen 4 · Quartiermanagement 6 · Drogenhilfe 3 (davon 3 Hintergrund)."
+    },
+    {
+     "t": "Was geht?",
+     "a": "gut",
+     "x": "4 Einträge. Fußball: FC Barcelona, Real Madrid."
+    },
+    {
+     "t": "Verbrauch",
+     "a": "gut",
+     "x": "Morgenausgabe: etwa 4 % des 5-Stunden-Kontingents im 20-€-Tarif (Schätzung; 125 Tsd. Tokens neu gelesen, 20 Tsd. geschrieben, 2,8 Minuten)."
+    }
+   ],
+   "redaktion": "Die Drogenhilfe hatte heute keine passende Meldung aus den Quellen, deshalb drei Hintergrundstücke; zwei der Fachseiten (Ärzteblatt, BIÖG) ließen sich nicht öffnen, dort stützen sich die Angaben auf Suchtreffer. Bei Spanien und Ägypten ist im Zeitraum kein Länderspiel belegt. Spiele- und Technik-Starts sowie Streaming ließen sich nicht belastbar belegen, die Quelle Ratsinfo ist weiter gestört und wurde nicht repariert."
+  },
+  {
    "datum": "2026-12-02",
    "erstellt": "2026-12-02T04:06:18.250Z",
    "weg": "morgenlauf",
