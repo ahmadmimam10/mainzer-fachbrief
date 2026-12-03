@@ -224,6 +224,24 @@ Englische Quellen (z. B. EUDA): `titel`, `kurz` und `bedeutung` auf Deutsch schr
   nicht deshalb, weil sie schon in einem anderen steht. Stufe, Dachzeile und – in der Drogenhilfe – `bedeutung` dürfen je
   Ressort verschieden sein, weil dieselbe Nachricht für jedes Fach etwas anderes heißt. Maßstab bleibt das Profil des
   Ressorts: nicht kopieren, nur um zu füllen.
+- **Keine Wiederholung:** Was in einer der letzten fünf Ausgaben schon stand (Liste „Schon gebracht“ in
+  `arbeit/kandidaten.md`), kommt nicht noch einmal – auch nicht aus einer anderen Quelle oder mit neuem Aufhänger (der
+  Gedenkort nach der Gedenkstele, der Projektabschluss nach dem Endspurt desselben Projekts). Wieder aufnehmen nur mit einer
+  wesentlichen Neuigkeit: Beschluss, Ergebnis, neue Zahlen, neuer Termin.
+- **Forderungen und Appelle** von Verbänden, Stiftungen, Initiativen oder Parteien nur, wenn sie sich auf ein konkretes,
+  laufendes Vorhaben beziehen – einen Gesetzentwurf, eine Reform, einen Haushalt, eine Kürzung bei Leistungen für Familien
+  und junge Menschen (Elterngeld, Regelsätze, Unterhaltsvorschuss, Kindersofortzuschlag) –, dann meist `kurz`. Allgemeine
+  Forderungen ohne solchen Anlass bleiben draußen (Kinderrechte ins Grundgesetz, mehr Mitbestimmung, Zehn-Punkte-Pläne).
+- **Demokratieförderung und kulturelle Bildung:** Meldungen zu Bundesprogrammen wie „Demokratie leben!“ oder „Kultur macht
+  stark“ (Kürzungen, Umbau, Folgen für Träger) gehören nicht in die Jugendhilfeplanung – außer sie betreffen Mainz unmittelbar.
+- **Gewalt gegen Frauen** – häusliche und geschlechtsspezifische Gewalt, Gewalthilfegesetz, Lagebilder, Schutz und
+  Prävention, Sexualstrafrecht – gehört in die Frühen Hilfen (Kinderschutz): Kinder sind fast immer mitbetroffen.
+- **Quartiermanagement – die ganze Stadt, aber kein Kleinkram:** Gesamtstädtisches gehört hinein, auch ohne Bezug zu den
+  vier Stadtteilen: Haushalt und Beschlüsse des Stadtrats, große Bau- und Verkehrsvorhaben mit spürbaren Folgen (Hochbrücke,
+  Straßenbahn, Umleitungen, Parkgebühren), Schulbau und Schulsanierung, große Entwicklungsflächen. Draußen bleiben
+  Alltagsmeldungen aus Stadtteilen außerhalb der vier Programmgebiete (Hundewiese, Grünpflege, Laub, Umzug des
+  Wochenmarkts, Anträge einzelner Ortsparteien) und Service- oder Werbeaktionen (Gratis-Samstag im Nahverkehr, neue
+  Carsharing-Stationen).
 - Keine Stellenanzeigen, Werbung/Advertorials, Wetter, Sport, Promi-, Kultur- oder Freizeitmeldungen ohne Bezug.
 - **Beiträge aus sozialen Netzwerken** (Bluesky, Mastodon) nur aufnehmen, wenn sie eine eigenständige,
   fachlich wichtige Information enthalten. Verweist ein Post nur auf eine Pressemitteilung oder Studie, die schon
@@ -242,6 +260,9 @@ Je Ressort, in dieser Reihenfolge in der Liste:
    Mainz-Bezug, Entscheidungen/Beschlüsse, Geld (Haushalt, Förderung), Gesetzgebung, neue Daten/Studien.
 2. `wichtig` – **höchstens 3** Meldungen, die man heute auch lesen sollte.
 3. `kurz` – alles Weitere („Kurz notiert“), nach Wichtigkeit sortiert.
+
+Aufmacher ist die Sache selbst – der Beschluss, das Gesetz, die Studie –, bei mehreren Fassungen die der handelnden Stelle
+(Ministerium, Stadt, Institut). Die Bewertung eines Verbands zu derselben Sache ist höchstens `wichtig`.
 
 ## Felder je Meldung
 

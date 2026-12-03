@@ -1,8 +1,11 @@
 name: DeepSeek-Schattenlauf
-# Vergleich im Hintergrund: DeepSeek (Flash) macht dieselbe Arbeit wie die Morgenredaktion (Claude) – Auswahl mit Hörfassung,
-# Gremien-Notizen und „Was geht?“ mit eigener Websuche. Nichts davon erscheint
-# auf der Webseite; das Ergebnis liegt in daten/schatten.json und wird in docs/verwaltung.html gezeigt. Hört nach zehn Ausgaben
-# von selbst auf (LAEUFE in werkzeuge/schatten.mjs). Braucht das Repository-Secret DEEPSEEK_API_KEY.
+# Vergleich im Hintergrund: DeepSeek (Flash) macht dieselbe Arbeit wie die Morgenredaktion (Claude) – Auswahl, Hintergrund,
+# Hörfassung, Gremien-Notizen und „Was geht?“ mit eigener Websuche – und wird mit derselben Prüfung gemessen wie Claudes Ausgabe.
+# Nichts davon erscheint auf der Webseite; das Ergebnis liegt in daten/schatten.json und wird in docs/verwaltung.html gezeigt.
+# Hört nach so vielen Ausgaben auf, wie daten/abgleich-runden.json nennt (seit 3.12.2026: 25). Braucht das Secret DEEPSEEK_API_KEY.
+#
+# Nachtest (von Hand, „Run workflow“ mit test = true): die heutigen Anweisungen an früheren Ausgaben ausprobieren und mit Claude
+# und den Häkchen vergleichen. Speichert nichts im Repository – das Ergebnis liegt als Artefakt „nachtest“ am Lauf.
 on:
   # sobald die Morgenausgabe (Claude, werktags gegen 05:30 Uhr Winterzeit) im Repository liegt – also unmittelbar danach,
   # mit denselben Kandidaten
@@ -10,16 +13,26 @@ on:
     branches: [main]
     paths: ["daten/ausgaben/**"]
   schedule:
-    # Auffangnetz, falls der Anstoß ausbleibt: 05:50 und 06:40 Uhr Winterzeit (beides DeepSeek-Nebenzeit). Liegt der
-    # Vergleich des Tages schon vor, endet der Lauf sofort.
+    # Auffangnetz, falls der Anstoß ausbleibt: 05:50 und 06:40 Uhr Winterzeit. Liegt der Vergleich des Tages schon vor, endet
+    # der Lauf sofort.
     - cron: "50 4 * * 1-5"
     - cron: "40 5 * * 1-5"
-    # letzter Versuch am späten Vormittag (wieder Nebenzeit), falls die Morgenausgabe einmal sehr spät kam
+    # letzter Versuch am späten Vormittag, falls die Morgenausgabe einmal sehr spät kam
     - cron: "30 10 * * 1-5"
   workflow_dispatch:
     inputs:
       datum:
         description: "Ausgabe, die verglichen werden soll (JJJJ-MM-TT); leer = heute"
+        required: false
+      test:
+        description: "Nachtest an früheren Ausgaben (nichts wird gespeichert, Ergebnis als Artefakt)"
+        type: boolean
+        default: false
+      daten:
+        description: "Nur Nachtest: Ausgaben, kommagetrennt (JJJJ-MM-TT,JJJJ-MM-TT,…)"
+        required: false
+      teile:
+        description: "Nur Nachtest: Teile (auswahl, hintergrund, hoer, gremien, termine); leer = auswahl,hoer"
         required: false
 
 permissions:
@@ -32,20 +45,23 @@ concurrency:
 jobs:
   vergleichen:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          # von Hand gestartet: der gewählte Zweig (Nachtest von Anweisungen, die noch nicht auf main liegen); sonst main
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.ref || 'main' }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: DeepSeek auswählen lassen
+        if: ${{ github.event.inputs.test != 'true' }}
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           DATUM: ${{ github.event.inputs.datum }}
         run: node werkzeuge/schatten.mjs ${DATUM:+"--datum=$DATUM"} || true
       - name: Ergebnis speichern
+        if: ${{ github.event.inputs.test != 'true' }}
         run: |
           git config user.name "Boniblatt-Schattenlauf"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -53,3 +69,18 @@ jobs:
           if git diff --cached --quiet; then echo "Nichts zu speichern."; exit 0; fi
           git commit -q -m "Schattenlauf $(date -u +'%Y-%m-%d')"
           git push -q origin HEAD:main || { git pull -q --rebase origin main && git push -q origin HEAD:main; } || echo "::warning::Speichern nicht möglich."
+      - name: Nachtest
+        if: ${{ github.event.inputs.test == 'true' }}
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          DATEN: ${{ github.event.inputs.daten }}
+          TEILE: ${{ github.event.inputs.teile }}
+        run: node werkzeuge/schatten.mjs --test "--daten=$DATEN" ${TEILE:+"--teile=$TEILE"} --aus=arbeit/schatten-test.json
+      - name: Nachtest ablegen
+        if: ${{ github.event.inputs.test == 'true' && always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: nachtest
+          path: arbeit/schatten-test.json
+          retention-days: 14
+          if-no-files-found: ignore

@@ -9,6 +9,10 @@
  *   node werkzeuge/redaktion.mjs bauen         nur die Webseiten-Daten aus allen Ausgaben neu bauen
  *
  * Optional: --datum=YYYY-MM-DD (Standard: heutiges Datum in Europe/Berlin)
+ *
+ * Als Modul (seit 3.12.2026): werkzeuge/schatten.mjs nimmt von hier dieselbe Kandidatenliste, dieselben Lage-Angaben
+ * („Was geht?“, Hintergrund, schon Gebrachtes) und dieselbe Prüfung – DeepSeek wird an genau den Regeln gemessen wie Claude.
+ * Beim Import passiert nichts; die Befehle laufen nur, wenn diese Datei selbst aufgerufen wird.
  */
 import { readdir } from "node:fs/promises";
 import path from "node:path";
@@ -48,6 +52,7 @@ const RUBRIKEN = ["mainz", "land", "bund", "fach"];
 const ICONS = ["jugendhilfeplanung", "fruehe-hilfen", "kinderschutz", "familie", "kita", "schule", "quartier", "drogenhilfe",
   "sozialraum", "gremien", "haushalt", "zahl-des-tages", "quellen", "termine"];
 const OFFEN_TAGE = 4;          // Kandidaten bleiben so viele Tage „offen“
+const SCHON_AUSGABEN = 5;      // „Schon gebracht“ in arbeit/kandidaten.md: Überschriften so vieler früherer Ausgaben (Regel „Keine Wiederholung“)
 const SEITE_TAGE = 14;         // so viele Ausgaben lädt die Startseite
 const ARCHIV_TAGE = 400;       // so weit reicht die Archivsuche
 const NOTIZ_TAGE = 21;         // Gremien-Notizen vergangener Sitzungen so lange auf der Seite
@@ -111,26 +116,28 @@ async function ausgabenLesen() {
   return out;
 }
 
-async function vorbereiten() {
-  const quellen = Object.fromEntries((await readJson("quellen.json")).map(q => [q.id, q]));
-  const pool = await poolLesen();
-  const ausgaben = await ausgabenLesen();
-  const gesichtet = new Set(ausgaben.flatMap(a => a.gesichtet || []));
-  const bestehend = ausgaben.find(a => a.datum === DATUM);
-  const grenze = dayOffset(DATUM, -OFFEN_TAGE);
-  const offen = [...pool.values()].filter(k => !gesichtet.has(k.id) && k.gefunden >= grenze && k.gefunden <= DATUM && (!k.datum || k.datum >= grenze));
+// gruppiert nach Ebene und Quelle, damit sich die Liste gut lesen lässt
+const EBENEN = ["mainz", "land", "bund", "fach"];
+const EBENEN_TITEL = { mainz: "Mainz", land: "Rheinland-Pfalz", bund: "Bund und überregionale Medien", fach: "Fachwelt (Portale, Institute, Verbände)" };
+const kandidatenSortieren = (liste, quellen) => liste.sort((a, b) => EBENEN.indexOf(quellen[a.quelle]?.ebene) - EBENEN.indexOf(quellen[b.quelle]?.ebene)
+  || (quellen[a.quelle]?.kurz || "").localeCompare(quellen[b.quelle]?.kurz || "", "de") || (b.datum || "").localeCompare(a.datum || ""));
 
-  // gruppiert nach Ebene und Quelle, damit sich die Liste gut lesen lässt
-  const reihenfolge = ["mainz", "land", "bund", "fach"];
-  offen.sort((a, b) => reihenfolge.indexOf(quellen[a.quelle]?.ebene) - reihenfolge.indexOf(quellen[b.quelle]?.ebene)
-    || (quellen[a.quelle]?.kurz || "").localeCompare(quellen[b.quelle]?.kurz || "", "de") || (b.datum || "").localeCompare(a.datum || ""));
-  await writeJson("arbeit/kandidaten.json", { datum: DATUM, kandidaten: offen });
+/** Die Kandidaten als Liste wie in arbeit/kandidaten.md – nach Ebene und Quelle gruppiert, je Zeile „- [id] Titel (Datum) — Anriss“. */
+export function kandidatenListe(kandidaten, quellen) {
+  let md = "", ebene = "", quelle = "";
+  for (const k of kandidatenSortieren(kandidaten.slice(), quellen)) {
+    const q = quellen[k.quelle] || { kurz: k.quelle, ebene: "fach" };
+    if (q.ebene !== ebene) { ebene = q.ebene; md += `\n## ${EBENEN_TITEL[ebene] || ebene}\n`; quelle = ""; }
+    if (k.quelle !== quelle) { quelle = k.quelle; md += `\n### ${q.name} (Quelle: ${k.quelle})\n`; }
+    const datum = k.termin ? `Termin ${k.termin}` : (k.datum || "ohne Datum");
+    md += `- [${k.id}] ${k.titel} (${datum})${k.teaser ? " — " + cut(k.teaser, 260) : ""}\n`;
+  }
+  return md;
+}
 
-  const titel = { mainz: "Mainz", land: "Rheinland-Pfalz", bund: "Bund und überregionale Medien", fach: "Fachwelt (Portale, Institute, Verbände)" };
-  let md = `# Kandidaten für die Ausgabe vom ${DATUM}\n\n${offen.length} noch nicht gesichtete Meldungen. Format: [id] Titel (Datum) — Kurzbeschreibung der Quelle\n`
-    + `\nDrogenhilfe: die ganze Liste auch mit ihrem Blick lesen – alle Quellen zählen, nicht nur die Suchtfachquellen. Dazu gehören ausdrücklich Sucht bei Kindern und Jugendlichen und Suchtberatung (REDAKTION.md, Ressort Drogenhilfe).\n`;
-  const fl = await fliegerLage(ausgaben), namen = { sonne: "sonnig", bewoelkt: "bewölkt", regen: "Regen", schnee: "Schnee", fruehling: "Frühling", sommer: "Sommer", herbst: "Herbst", winter: "Winter" };
-  md += `\n## Was geht? – Termine vom ${DATUM} bis ${dayOffset(DATUM, HEUTE_TAGE)} (Regeln: REDAKTION.md, Abschnitt „Was geht?“)\n`
+/** Abschnitt „Was geht?“ von arbeit/kandidaten.md: Zeitraum, Pflichtzahl, Abrufadressen, Fußball, Geschmack und Tipps. */
+export function wasGehtLage(ausgaben, DATUM) {
+  let md = `\n## Was geht? – Termine vom ${DATUM} bis ${dayOffset(DATUM, HEUTE_TAGE)} (Regeln: REDAKTION.md, Abschnitt „Was geht?“)\n`
     + `- PFLICHT: Feld „termine“ der Ausgabe mit ${HEUTE_MIN} bis ${HEUTE_MAX} belegten Einträgen der nächsten ${HEUTE_TAGE} Tage, jeder mit „tag“ (JJJJ-MM-TT) – die Prüfung lehnt weniger als ${HEUTE_MIN} und mehr als ${HEUTE_MAX} ab. Aus allem Belegten die ${HEUTE_MAX} besten auswählen, möglichst gemischt (Fußball der vier Mannschaften zuerst). Nicht nach wenigen Suchen aufgeben: je Bereich mindestens eine Suche (Fußball, Kino, Streaming, Spiele, Technik, Essen und Neueröffnungen). Reichen die belegten Termine nicht, mit Tipps auffüllen.\n`
     + `- Direkt abrufbar: Kinostarts ${Array.from({ length: HEUTE_TAGE + 1 }, (_, i) => dayOffset(DATUM, i)).filter(d => new Date(d + "T12:00:00Z").getUTCDay() === 4).map(d => `https://www.filmstarts.de/filme-vorschau/de/week-${d}/`).join(" und ")} · Spiele von Real Madrid: Suche nach der Spielseite auf realmadrid.com (dort steht der Anstoß in deutscher Zeit) · Streaming: Suche „Neu auf Netflix ${new Date(DATUM + "T12:00:00Z").toLocaleDateString("de-DE", { month: "long", year: "numeric", timeZone: "UTC" })} kino.de“ · Spiele: Suche „Spiele-Releases ${new Date(DATUM + "T12:00:00Z").toLocaleDateString("de-DE", { month: "long", year: "numeric", timeZone: "UTC" })}“ · Tipps belegen: Seite im Steam-Shop (store.steampowered.com) bzw. bei justwatch.com. Lässt sich eine Seite nicht öffnen, NICHT abbrechen: Dann genügt der Suchtreffer, und die anderen Bereiche trotzdem abarbeiten.\n`
     + `- ZUERST Fußball, für jede der vier Mannschaften einzeln nachsehen: FC Barcelona, Real Madrid, Spanien und Ägypten (Nationalmannschaften). Von jeder Mannschaft mindestens das NÄCHSTE Spiel im Zeitraum eintragen – auch Spiele unter der Woche (Nachholspiele, Pokal, Champions League der beiden Vereine). Keine anderen Vereine. Spielpläne: https://www.laliga.com/en-GB/clubs/fc-barcelona/next-matches und https://www.laliga.com/en-GB/clubs/real-madrid/next-matches – die Uhrzeiten dort sind UTC, für die deutsche Zeit heute ${berlinVersatz(DATUM)} Stunde(n) dazuzählen; die Spielseiten auf fcbarcelona.com und realmadrid.com nennen den Anstoß schon in deutscher Zeit (CET/CEST). Fehlt eine Mannschaft in der Liste, im Bericht sagen, warum (kein Spiel im Zeitraum).\n`
@@ -144,12 +151,13 @@ async function vorbereiten() {
     md += `- Tipp heute: ${start || tippTag ? `ein Tipp aus dem Bereich „${TIPP_NAMEN[start ? "restaurant" : dran]}“ (art „${start ? "restaurant" : dran}“)` : "heute kein fester Tipp"}; kommen weniger als ${HEUTE_MIN} belegte Einträge zusammen, mit Tipps auf ${HEUTE_MIN} auffüllen.\n`
       + `- Tipps der letzten ${TIPP_WOCHEN} Wochen (nicht wiederholen): ${frueher.length ? frueher.map(x => `${x.am} ${x.art}: ${x.titel} (${x.ort})`).join(" · ") : "noch keine"}\n`;
   }
-  md += `\n## Werbeflieger – Lage für heute (Regeln: REDAKTION.md, Abschnitt „Werbeflieger“)\n`
-    + `- Heute: ${fl.wochentag}, ${namen[fl.zeit]}, Wetter in Mainz: ${namen[fl.wetter] || "unbekannt"}\n`
-    + `- Besondere Tage im Intro heute: ${fl.anlaesse.length ? fl.anlaesse.join(", ") : "keine"}\n`
-    + `- Letzte Flüge: ${fl.fluege.length ? fl.fluege.slice(0, 8).map(f => `${f.datum} „${f.spruch}“`).join(" · ") : "noch keiner"}\n`
-    + `- Empfehlung: ${fl.rat}\n`;
-  { // Hintergrund: Regel in Kurzform und was in den letzten Wochen schon kam (nicht wiederholen)
+  return md;
+}
+
+/** Abschnitt „Hintergrund“ von arbeit/kandidaten.md: Regel in Kurzform und was in den letzten Wochen schon kam (nicht wiederholen). */
+export function hintergrundLage(ausgaben, DATUM) {
+  let md = "";
+  {
     const ab = dayOffset(DATUM, -7 * HINTERGRUND_WOCHEN);
     md += `\n## Hintergrund – jedes Ressort hat mindestens ${MIN_BEITRAEGE} Beiträge (Regeln: REDAKTION.md, Abschnitt „Hintergrund“)\n`
       + `- Erst die Meldungen aus den Kandidaten auswählen. Hat ein Ressort danach weniger als ${MIN_BEITRAEGE}, mit Hintergrundstücken auffüllen, bis es genau ${MIN_BEITRAEGE} sind: ein wichtiges aktuelles Thema, eine Studie oder ein Bericht, eine Methode oder ein Praxisansatz – möglichst gemischt.\n`
@@ -161,14 +169,42 @@ async function vorbereiten() {
       md += `  - ${def.name}: ${alt.length ? alt.join(" · ") : "noch nichts"}\n`;
     }
   }
-  let ebene = "", quelle = "";
-  for (const k of offen) {
-    const q = quellen[k.quelle] || { kurz: k.quelle, ebene: "fach" };
-    if (q.ebene !== ebene) { ebene = q.ebene; md += `\n## ${titel[ebene] || ebene}\n`; quelle = ""; }
-    if (k.quelle !== quelle) { quelle = k.quelle; md += `\n### ${q.name} (Quelle: ${k.quelle})\n`; }
-    const datum = k.termin ? `Termin ${k.termin}` : (k.datum || "ohne Datum");
-    md += `- [${k.id}] ${k.titel} (${datum})${k.teaser ? " — " + cut(k.teaser, 260) : ""}\n`;
+  return md;
+}
+
+/** Abschnitt „Schon gebracht“: Überschriften der letzten Ausgaben – Grundlage der Regel „Keine Wiederholung“ (REDAKTION.md, Auswahlregeln). */
+export function schonGebracht(ausgaben, DATUM, anzahl = SCHON_AUSGABEN) {
+  const frueher = ausgaben.filter(a => a.datum < DATUM && !a.nachtraeglich).sort((a, b) => b.datum.localeCompare(a.datum)).slice(0, anzahl);
+  let md = `\n## Schon gebracht – die letzten ${anzahl} Ausgaben (Regel „Keine Wiederholung“: REDAKTION.md, Abschnitt „Auswahlregeln“)\n`;
+  for (const a of frueher) {
+    const titel = [...new Set(Object.values(a.ressorts || {}).flatMap(r => (r?.meldungen || []).filter(m => !istHg(m)).map(m => String(m.titel || "").trim())).filter(Boolean))];
+    md += `- ${a.datum}: ${titel.length ? titel.join(" · ") : "–"}\n`;
   }
+  return frueher.length ? md : "";
+}
+
+async function vorbereiten() {
+  const quellen = Object.fromEntries((await readJson("quellen.json")).map(q => [q.id, q]));
+  const pool = await poolLesen();
+  const ausgaben = await ausgabenLesen();
+  const gesichtet = new Set(ausgaben.flatMap(a => a.gesichtet || []));
+  const bestehend = ausgaben.find(a => a.datum === DATUM);
+  const grenze = dayOffset(DATUM, -OFFEN_TAGE);
+  const offen = kandidatenSortieren([...pool.values()].filter(k => !gesichtet.has(k.id) && k.gefunden >= grenze && k.gefunden <= DATUM && (!k.datum || k.datum >= grenze)), quellen);
+  await writeJson("arbeit/kandidaten.json", { datum: DATUM, kandidaten: offen });
+
+  let md = `# Kandidaten für die Ausgabe vom ${DATUM}\n\n${offen.length} noch nicht gesichtete Meldungen. Format: [id] Titel (Datum) — Kurzbeschreibung der Quelle\n`
+    + `\nDrogenhilfe: die ganze Liste auch mit ihrem Blick lesen – alle Quellen zählen, nicht nur die Suchtfachquellen. Dazu gehören ausdrücklich Sucht bei Kindern und Jugendlichen und Suchtberatung (REDAKTION.md, Ressort Drogenhilfe).\n`;
+  const fl = await fliegerLage(ausgaben), namen = { sonne: "sonnig", bewoelkt: "bewölkt", regen: "Regen", schnee: "Schnee", fruehling: "Frühling", sommer: "Sommer", herbst: "Herbst", winter: "Winter" };
+  md += wasGehtLage(ausgaben, DATUM);
+  md += `\n## Werbeflieger – Lage für heute (Regeln: REDAKTION.md, Abschnitt „Werbeflieger“)\n`
+    + `- Heute: ${fl.wochentag}, ${namen[fl.zeit]}, Wetter in Mainz: ${namen[fl.wetter] || "unbekannt"}\n`
+    + `- Besondere Tage im Intro heute: ${fl.anlaesse.length ? fl.anlaesse.join(", ") : "keine"}\n`
+    + `- Letzte Flüge: ${fl.fluege.length ? fl.fluege.slice(0, 8).map(f => `${f.datum} „${f.spruch}“`).join(" · ") : "noch keiner"}\n`
+    + `- Empfehlung: ${fl.rat}\n`;
+  md += hintergrundLage(ausgaben, DATUM);
+  md += schonGebracht(ausgaben, DATUM);
+  md += kandidatenListe(offen, quellen);
   await mkdir(path.join(ROOT, "arbeit"), { recursive: true });
   await writeFile(path.join(ROOT, "arbeit/kandidaten.md"), md, "utf8");
   console.log(`${offen.length} offene Kandidaten in arbeit/kandidaten.md (Ausgabe ${DATUM}).`);
@@ -177,7 +213,9 @@ async function vorbereiten() {
   if (!offen.length) console.log("Hinweis: Keine offenen Kandidaten – keine neue Ausgabe anlegen.");
 }
 
-function pruefen(ausgabe, bekannte, ausgaben = []) {
+/** Prüft eine Ausgabe (Format, Grenzen, „Was geht?“, Hintergrund, Hörfassungen). tag: Datum der Ausgabe – Standard: --datum bzw. heute. */
+export function pruefen(ausgabe, bekannte, ausgaben = [], tag = DATUM) {
+  const DATUM = tag;
   const fehler = [];
   if (ausgabe.datum !== DATUM) fehler.push(`„datum“ muss ${DATUM} sein.`);
   // „Was geht?“: 2 bis 8 Einträge der nächsten 7 Tage, jeder mit Art, Tag, Titel, Ort und Quelle
@@ -309,7 +347,7 @@ function pruefen(ausgabe, bekannte, ausgaben = []) {
 }
 
 /** Gremien-Notizen (daten/gremien-notizen.json) prüfen: { notizen: { <Sitzungs-id>: { gremium, datum, url, vorschau?, ressorts } } } */
-function notizenPruefen(datei) {
+export function notizenPruefen(datei) {
   const fehler = [];
   if (!datei || typeof datei.notizen !== "object" || Array.isArray(datei.notizen)) return ["daten/gremien-notizen.json: Objekt „notizen“ fehlt."];
   for (const [id, n] of Object.entries(datei.notizen)) {
@@ -478,9 +516,14 @@ async function bauen() {
   }, false);
 }
 
-const befehle = { vorbereiten, abschliessen, veroeffentlichen, bauen };
-if (!befehle[befehl]) {
-  console.error("Aufruf: node werkzeuge/redaktion.mjs vorbereiten|abschliessen|veroeffentlichen|bauen [--datum=YYYY-MM-DD]");
-  process.exit(1);
+export { RESSORTS, ICONS, STUFEN, HEUTE_ARTEN, TIPP_ARTEN, ERGEBNISSE, MIN_BEITRAEGE, HOER_MIN, HOER_MAX, NOTIZ_MAX, ausgabenLesen, poolLesen, istHg, hgId };
+
+// Befehle nur, wenn diese Datei selbst aufgerufen wird – nicht beim Import (werkzeuge/schatten.mjs)
+if (/redaktion\.mjs$/i.test(process.argv[1] || "")) {
+  const befehle = { vorbereiten, abschliessen, veroeffentlichen, bauen };
+  if (!befehle[befehl]) {
+    console.error("Aufruf: node werkzeuge/redaktion.mjs vorbereiten|abschliessen|veroeffentlichen|bauen [--datum=YYYY-MM-DD]");
+    process.exit(1);
+  }
+  befehle[befehl]().catch(error => { console.error(error); process.exit(1); });
 }
-befehle[befehl]().catch(error => { console.error(error); process.exit(1); });
