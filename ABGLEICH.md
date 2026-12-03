@@ -263,7 +263,7 @@ damalige Schattenlauf mit den alten Anweisungen; „gewollt“ = was beide hatte
   wird zurückgeführt (vermerkt als „korrigiert“) – zweimal kam dieselbe vertippte Kennung vor.
 - Ganzer Ablauf (Auswahl, Hintergrund, Hörfassung, „Was geht?“) am 1. und 3.12. mit Fassung 1: **0 Regelverstöße** nach
   Claudes Prüfung; die Hintergrundstücke stammen von nennbaren Herausgebern (BBSR, DHS, Difu, Bundesdrogenbeauftragter, Liga
-  der Freien Wohlfahrtspflege). Dauer rund sieben Minuten, Kosten rund 9 US-Cent je Ausgabe zur Hauptzeit.
+  der Freien Wohlfahrtspflege). Dauer rund sieben Minuten, Kosten rund 9 US-Cent je Ausgabe (Nebenzeit, wie beim Lauf am Morgen) – im Monat etwa 2 US-Dollar.
 - Kosten aller Nachtests zusammen: rund 1,40 US-Dollar.
 
 **Für die nächsten Runden:** Ab dem 4.12. arbeitet der Schattenlauf mit Fassung 4 (Feld `anweisungen` in
