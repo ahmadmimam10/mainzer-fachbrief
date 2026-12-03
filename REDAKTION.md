@@ -217,8 +217,9 @@ Englische Quellen (z. B. EUDA): `titel`, `kurz` und `bedeutung` auf Deutsch schr
   aufnehmen – die Seite zeigt die nächste Sitzung automatisch im Kasten „Gremien“. Was in den Sitzungen für die
   Ressorts wichtig ist, steht in den **Gremien-Notizen** (Abschnitt unten).
 - **Doppelte Meldungen** (dieselbe Nachricht bei mehreren Quellen, z. B. Bundesministerium und NZFH, Stadt Mainz
-  und Merkurist): nur einmal aufnehmen, bevorzugt die Originalquelle (Ministerium, Stadt, Institut) oder die
-  ergiebigste Fassung.
+  und Merkurist): nur einmal aufnehmen, bevorzugt die Originalquelle (Ministerium, Stadt, Institut). Gibt es keine oder
+  mehrere gleichwertige Fassungen (zum Beispiel zwei Zeitungsberichte), die, die in der Kandidatenliste zuerst steht – so
+  entscheiden beide Redaktionen gleich.
 - **Eine Meldung darf am selben Tag in mehreren Ressorts stehen** – in zwei, drei oder allen vier, wenn sie für jedes davon
   relevant ist (Vorgabe des Herausgebers vom 1.12.2026). Jedes Ressort wird für sich zusammengestellt: Eine Meldung fehlt
   nicht deshalb, weil sie schon in einem anderen steht. Stufe, Dachzeile und – in der Drogenhilfe – `bedeutung` dürfen je
@@ -231,7 +232,8 @@ Englische Quellen (z. B. EUDA): `titel`, `kurz` und `bedeutung` auf Deutsch schr
 - **Demokratieförderung und kulturelle Bildung:** Meldungen zu Bundesprogrammen wie „Demokratie leben!“ oder „Kultur macht
   stark“ (Kürzungen, Umbau, Folgen für Träger) gehören nicht in die Jugendhilfeplanung – außer sie betreffen Mainz unmittelbar.
 - **Gewalt gegen Frauen** – häusliche und geschlechtsspezifische Gewalt, Gewalthilfegesetz, Lagebilder, Schutz und
-  Prävention, Sexualstrafrecht – gehört in die Frühen Hilfen (Kinderschutz): Kinder sind fast immer mitbetroffen.
+  Prävention, Sexualstrafrecht – gehört in die Frühen Hilfen (Kinderschutz): Kinder sind fast immer mitbetroffen. An Tagen
+  mit vielen solchen Meldungen (etwa um den 25. November) nur die wichtigsten zwei bis drei: Zahlen, Gesetze, Studien.
 - **Quartiermanagement – die vier Stadtteile und die ganze Stadt:** Aus Lerchenberg, Neustadt, Mombach und
   Hartenberg-Münchfeld gehört auch Kleines hinein (siehe Profil). Dazu Gesamtstädtisches: Haushalt und Beschlüsse des
   Stadtrats, große Bau- und Verkehrsvorhaben mit spürbaren Folgen (Hochbrücke, Straßenbahn, Umleitungen, Parkgebühren),

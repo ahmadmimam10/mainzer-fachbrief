@@ -372,7 +372,7 @@ if (TEST) {
     if (PROBE) return { tag, probe: Object.values(e.teile).map(t => t.probe).filter(Boolean) };
     return { tag, usd: Math.round(summe(e.teile, t => t.usd) * 1e5) / 1e5, sekunden: Math.round(summe(e.teile, t => t.sekunden)),
       fehler: Object.fromEntries(Object.entries(e.teile).filter(([, t]) => t.fehler).map(([n, t]) => [n, t.fehler])),
-      verstoesse: e.verstoesse, ...(e.teile.auswahl?.korrigiert ? { korrigiert: e.teile.auswahl.korrigiert } : {}), messung: messen(tag, k, e.liste), ressorts: e.ressorts, liste: e.liste, hoer: e.hoer };
+      verstoesse: e.verstoesse, ...(e.teile.auswahl?.korrigiert ? { korrigiert: e.teile.auswahl.korrigiert } : {}), messung: messen(tag, k, e.liste), ressorts: e.ressorts, liste: e.liste, hoer: e.hoer, ...(e.teile.termine ? { termine: e.teile.termine.termine || e.teile.termine } : {}), ...(e.teile.gremien ? { gremien: e.teile.gremien } : {}) };
   }));
   const aus = arg("aus") || "arbeit/schatten-test.json";
   await mkdir(path.dirname(path.join(ROOT, aus)), { recursive: true });

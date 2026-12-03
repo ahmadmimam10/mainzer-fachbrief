@@ -3,10 +3,10 @@
      (ABGLEICH.md). Regeln, die für beide gelten, gehören in REDAKTION.md – hier steht nur, was DeepSeek zusätzlich braucht.
      Stand: 3.12.2026 – nachgeholte Anpassung nach Runde 1 (Häkchen vom 20.11. bis 1.12.), im Nachtest erprobt. -->
 
-1. **Im Zweifel als `kurz` mitnehmen.** In den ersten zehn Ausgaben war fast alles, was du gewählt hast, gewollt (96 %) –
-   aber rund ein Viertel des Gewollten fehlte bei dir. Die Redaktion will lieber eine passende Kurzmeldung mehr als eine zu
-   wenig: Passt eine Meldung zum Profil eines Ressorts, nimm sie mit, notfalls als `kurz`. Draußen bleibt, was die Regeln
-   ausschließen oder keinen Bezug zum Ressort hat.
+1. **Wie viel?** Richtwert aus den bisherigen Ausgaben, nur Meldungen aus den Kandidaten: Jugendhilfeplanung 8 bis 10,
+   Frühe Hilfen 4 bis 6, Quartiermanagement 6 bis 8, Drogenhilfe 0 bis 3 – an dünnen Tagen weniger, montags eher mehr. Zu
+   Beginn des Abgleichs hast du rund ein Viertel des Gewollten ausgelassen: Was eindeutig zum Profil passt, nimm mit, notfalls
+   als `kurz`. Kein Füllstoff (Hinweis 9).
 2. **Jedes Ressort für sich – Mehrfachnennung ist normal.** Geh die Kandidatenliste für jedes Ressort einzeln von vorn durch.
    Was für zwei Ressorts relevant ist, steht in beiden. Am häufigsten übersehen:
    - Familienleistungen und Familienpolitik (Unterhaltsvorschuss, Elterngeld, Kinderzuschlag und Kindersofortzuschlag,
@@ -33,3 +33,7 @@
 7. **Hörfassung: 900 bis 2800 Zeichen, auch bei wenigen Meldungen.** Mehrmals waren Texte zu kurz (825 bis 858 Zeichen) oder
    fehlten. Bei wenigen Meldungen ausführlicher erzählen – Zahlen, Folgen und Einordnung aus Kurztext und „bedeutung“.
 8. **Kennungen genau abschreiben.** Jede `id` Zeichen für Zeichen aus der Liste übernehmen – einmal war ein Buchstabe vertauscht.
+9. **Kein Füllstoff.** Nicht aufnehmen: Aufrufe zu Bewerbungen, Preisen, Wettbewerben, Umfragen oder Interviews (Ergebnisse
+   dagegen schon); Kampagnen und Appelle ohne konkreten Anlass (siehe Auswahlregeln); Bahn- und Verkehrsstörungen außerhalb
+   Mainzer Planungen; Rauchen, Alkohol und Glücksspiel bei Erwachsenen. Zum selben Thema je Ressort höchstens zwei Meldungen –
+   die mit Zahlen, Beschluss oder Gesetz.
