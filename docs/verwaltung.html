@@ -551,7 +551,7 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
 
 <section id="vergleich">
   <h2>DeepSeek <i>im Vergleich</i></h2>
-  <p class="unter">DeepSeek macht direkt nach Claude dieselbe Arbeit, veröffentlicht wird davon nichts. Drei Runden à fünf Ausgaben: Du kreuzt bei jeder Ausgabe an, was von den Unterschieden in die Zeitung gehört. Nach jeder Runde werden die Prompts beider Seiten danach angepasst (ABGLEICH.md).</p>
+  <p class="unter">DeepSeek macht direkt nach Claude dieselbe Arbeit, veröffentlicht wird davon nichts. Fünf Runden à fünf Ausgaben (25 insgesamt): Du kreuzt bei jeder Ausgabe an, was von den Unterschieden in die Zeitung gehört. Nach jeder Runde werden die Anweisungen danach angepasst – vor allem die für DeepSeek (ABGLEICH.md). Hintergrundstücke, die Claude selbst recherchiert, stehen nicht zum Ankreuzen da: Sie stammen nicht aus den Kandidaten.</p>
   <div id="d-inhalt"><div class="karte"><p class="leer">Lädt …</p></div></div>
 </section>
 
@@ -885,13 +885,18 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
     const cl = claude || [], ds = tm.termine || [], li = (x, andere) => `<li${andere.some(y => gleicherTermin(x, y)) ? ' class="gleich"' : ""}>${esc(tagText(x.tag, { weekday: "short", day: "numeric", month: "numeric" }))}${x.wann ? ", " + esc(x.wann) : ""} – ${esc(x.titel)} <span>(${esc(x.ort)})</span></li>`;
     return `<div class="ress"><h3>Was geht? · ${tm.suchen} Suchen, ${tm.abrufe} Seiten gelesen · ${cl.filter(x => ds.some(y => gleicherTermin(x, y))).length} gemeinsame Termine (grün)</h3><div class="termine"><div><strong>Claude · ${cl.length}</strong><ul>${cl.map(x => li(x, ds)).join("") || "<li>keine</li>"}</ul></div><div><strong>${esc(name)} · ${ds.length}</strong><ul>${ds.map(x => li(x, cl)).join("") || "<li>keine</li>"}</ul></div></div></div>`;
   }
+  // Hintergrundstücke (seit 1.12.2026: selbst recherchiert, wenn ein Ressort weniger als drei Meldungen hat) stammen nicht aus
+  // den Kandidaten. Verglichen wird nur die Auswahl aus derselben Kandidatenliste – Hintergrund zählt deshalb nicht mit und steht
+  // auch nicht zum Ankreuzen da (der Dienst nimmt nur Kandidaten-Kennungen an: zehn Zeichen 0–9/a–f).
+  const istHg = x => !!x && (x.hintergrund === true || /^h[0-9a-f]{9}$/.test(String(x.id)));
   function messen(lauf, m) {
     let beide = 0, claude = 0, modell = 0, gleichAuf = 0, ress = [];
-    for (const [r, cl] of Object.entries(lauf.claude)) {
-      const ds = (m.ressorts || {})[r] || [], cId = new Set(cl.map(x => x.id)), dId = new Set(ds.map(x => x.id));
+    for (const [r, alle] of Object.entries(lauf.claude)) {
+      const cl = alle.filter(x => !istHg(x)), hgC = alle.filter(istHg), alleD = (m.ressorts || {})[r] || [], ds = alleD.filter(x => !istHg(x)), hgD = alleD.filter(istHg);
+      const cId = new Set(cl.map(x => x.id)), dId = new Set(ds.map(x => x.id));
       const gem = cl.filter(x => dId.has(x.id)), aC = cl.find(x => x.stufe === "aufmacher"), aD = ds.find(x => x.stufe === "aufmacher");
       beide += gem.length; claude += cl.length; modell += ds.length; if (aC && aD && aC.id === aD.id) gleichAuf++;
-      ress.push({ r, gem, nurC: cl.filter(x => !dId.has(x.id)), nurD: ds.filter(x => !cId.has(x.id)), aC, aD });
+      ress.push({ r, gem, nurC: cl.filter(x => !dId.has(x.id)), nurD: ds.filter(x => !cId.has(x.id)), aC, aD, hgC, hgD });
     }
     return { beide, claude, modell, gleichAuf, ress, anteil: claude ? beide / claude : 0 };
   }
@@ -919,9 +924,12 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
   document.addEventListener("submit", async e => {
     const f = e.target.closest && e.target.closest("form.wahl"); if (!f) return; e.preventDefault();
     const knopf = f.querySelector("button[type=submit]"), stand = f.querySelector(".stand");
+    // Nur, was der Dienst annimmt (dieselben Regeln wie in cloudflare/bestenliste/worker.js) – ein einzelner unpassender Eintrag
+    // ließ sonst das ganze Senden scheitern („unvollständig oder ungültig“).
     const stimmen = [...f.querySelectorAll("input[type=checkbox]")].map(i => i.dataset.art === "artikel"
       ? { art: "artikel", ressort: i.dataset.r, id: i.dataset.id, von: i.dataset.von, titel: i.dataset.t, rein: i.checked }
-      : { art: "gremien", ressort: i.dataset.r, sitzung: i.dataset.s, gremium: i.dataset.g, von: i.dataset.von, text: i.dataset.t, rein: i.checked });
+      : { art: "gremien", ressort: i.dataset.r, sitzung: i.dataset.s, gremium: i.dataset.g, von: i.dataset.von, text: i.dataset.t, rein: i.checked })
+      .filter(s => s.art === "artikel" ? /^[0-9a-f]{10}$/.test(String(s.id)) : /^[A-Za-z0-9_-]{1,40}$/.test(String(s.sitzung)));
     knopf.disabled = true; stand.className = "stand"; stand.textContent = "Wird gesendet …";
     try {
       const r = await fetch(`${DIENST}/admin/wahl`, { method: "POST", headers: { Authorization: "Bearer " + encodeURIComponent(pw), "Content-Type": "application/json" }, body: JSON.stringify({ tag: f.dataset.tag, stimmen }) });
@@ -938,7 +946,9 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
     let d; try { d = await json(ROH + "daten/schatten.json"); } catch { d = null; }
     await wahlLaden(); RUNDEN = await json(ROH + "daten/abgleich-runden.json").catch(() => null);
     const laeufe = (d && d.laeufe || []).slice().sort((a, b) => b.datum.localeCompare(a.datum));
-    if (!laeufe.length) kachel("vergleich", "0 von 15 Ausgaben", "erster Vergleich nach der nächsten Morgenausgabe", "");
+    // Runden und Gesamtzahl aus daten/abgleich-runden.json (seit 3.12.2026: fünf Runden à fünf Ausgaben = 25)
+    const RD = (RUNDEN && RUNDEN.runden) || [], RZ = RD.length || 5, GESAMT = RD.reduce((n, r) => n + (r.ausgaben || []).length, 0) || 25;
+    if (!laeufe.length) kachel("vergleich", `0 von ${GESAMT} Ausgaben`, "erster Vergleich nach der nächsten Morgenausgabe", "");
     if (!laeufe.length) return void ($("#d-inhalt").innerHTML = `<div class="karte"><p class="leer">Noch kein Vergleich. Der erste Vergleich kommt mit der nächsten Morgenausgabe (werktags gegen 5:30 Uhr).</p></div>`);
     const modelle = [...new Set(laeufe.flatMap(l => Object.keys(l.modelle)))];
     const kacheln = modelle.map(mo => {
@@ -947,7 +957,7 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
       const usd = gut.reduce((n, l) => n + (l.modelle[mo].usd || 0), 0) / gut.length, sek = gut.reduce((n, l) => n + (l.modelle[mo].sekunden || 0), 0) / gut.length;
       const anteil = w.reduce((n, x) => n + x.beide, 0) / Math.max(1, w.reduce((n, x) => n + x.claude, 0)), auf = w.reduce((n, x) => n + x.gleichAuf, 0), vst = gut.reduce((n, l) => n + alleVerstoesse(l.modelle[mo]).length, 0);
       return `<div class="karte zahl"><h3>${esc(NAMEN[mo] || mo)}</h3><b>${zahl(anteil * 100)} %</b><span>von Claudes Auswahl ebenfalls gewählt</span>
-        <i>gleicher Aufmacher: ${auf} von ${gut.length * 3}</i><i>Regelverstöße: ${vst ? vst + " in " + gut.length + (gut.length === 1 ? " Ausgabe" : " Ausgaben") : "keine"}</i><i>Kosten je Ausgabe: ${(usd * 100).toLocaleString("de-DE", { maximumFractionDigits: 2 })} US-Cent · im Monat etwa ${(usd * 21).toLocaleString("de-DE", { style: "currency", currency: "USD" })}</i><i>Antwortzeit: ${zahl(sek)} Sekunden</i></div>`;
+        <i>gleicher Aufmacher: ${auf} von ${w.reduce((n, x) => n + x.ress.filter(y => y.aC).length, 0)}</i><i>Regelverstöße: ${vst ? vst + " in " + gut.length + (gut.length === 1 ? " Ausgabe" : " Ausgaben") : "keine"}</i><i>Kosten je Ausgabe: ${(usd * 100).toLocaleString("de-DE", { maximumFractionDigits: 2 })} US-Cent · im Monat etwa ${(usd * 21).toLocaleString("de-DE", { style: "currency", currency: "USD" })}</i><i>Antwortzeit: ${zahl(sek)} Sekunden</i></div>`;
     }).join("");
     const tage = laeufe.map(l => {
       const teile = modelle.filter(mo => l.modelle[mo]).map(mo => { const m = l.modelle[mo]; return m.fehler ? { mo, fehler: m.fehler } : { mo, m, w: messen(l, m) }; });
@@ -956,15 +966,17 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
           ${t.w.ress.map(x => `<p style="margin:12px 0 0;font-weight:600">${esc(RESSORT[x.r] || x.r)}</p>
             <div class="streifen" title="gemeinsam ${x.gem.length}, nur Claude ${x.nurC.length}, nur DeepSeek ${x.nurD.length}"><i style="--n:${x.gem.length};background:var(--gruen)"></i><i style="--n:${x.nurC.length};background:var(--gold)"></i><i style="--n:${x.nurD.length};background:var(--blau)"></i></div>
             <div class="auf"><i>Aufmacher Claude</i><span>${esc(x.aC ? x.aC.titel : "–")}</span><i>Aufmacher DeepSeek</i><span>${esc(x.aD ? x.aD.titel : "–")}${x.aC && x.aD && x.aC.id === x.aD.id ? " (dieselbe Meldung)" : ""}</span></div>
-            <div class="spalten"><div><strong style="color:var(--gruen)">gemeinsam · ${x.gem.length}</strong></div><div><strong style="color:var(--gold)">nur Claude · ${x.nurC.length}</strong><ul>${x.nurC.map(y => `<li>${esc(y.titel)}</li>`).join("")}</ul></div><div><strong style="color:var(--blau)">nur DeepSeek · ${x.nurD.length}</strong><ul>${x.nurD.map(y => `<li>${esc(y.titel)}</li>`).join("")}</ul></div></div>${(t.m.hoer || {})[x.r] ? `<details class="hoer"><summary>Hörfassungen nebeneinander lesen</summary><div><p><strong>Claude</strong>${esc((l.claudeHoer || {})[x.r] || "–")}</p><p><strong>${esc(NAMEN[t.mo] || t.mo)}</strong>${esc(t.m.hoer[x.r])}</p></div></details>` : ""}`).join("")}</div>${gremienTeil(t.m.gremien, NAMEN[t.mo] || t.mo)}${termineTeil(t.m.termine, l.claudeTermine, NAMEN[t.mo] || t.mo)}`).join("")}</details>`;
+            <div class="spalten"><div><strong style="color:var(--gruen)">gemeinsam · ${x.gem.length}</strong></div><div><strong style="color:var(--gold)">nur Claude · ${x.nurC.length}</strong><ul>${x.nurC.map(y => `<li>${esc(y.titel)}</li>`).join("")}</ul></div><div><strong style="color:var(--blau)">nur DeepSeek · ${x.nurD.length}</strong><ul>${x.nurD.map(y => `<li>${esc(y.titel)}</li>`).join("")}</ul></div></div>${x.hgC.length || x.hgD.length ? `<p class="leer" style="font-size:13px;margin:8px 0 0">Hintergrund (selbst recherchiert, nicht im Vergleich) – Claude: ${x.hgC.length ? x.hgC.map(y => esc(y.titel)).join(" · ") : "keiner"}${x.hgD.length ? ` · DeepSeek: ${x.hgD.map(y => esc(y.titel)).join(" · ")}` : ""}</p>` : ""}${(t.m.hoer || {})[x.r] ? `<details class="hoer"><summary>Hörfassungen nebeneinander lesen</summary><div><p><strong>Claude</strong>${esc((l.claudeHoer || {})[x.r] || "–")}</p><p><strong>${esc(NAMEN[t.mo] || t.mo)}</strong>${esc(t.m.hoer[x.r])}</p></div></details>` : ""}`).join("")}</div>${gremienTeil(t.m.gremien, NAMEN[t.mo] || t.mo)}${termineTeil(t.m.termine, l.claudeTermine, NAMEN[t.mo] || t.mo)}`).join("")}</details>`;
     }).join("");
     { const mo = modelle[0], gut = laeufe.filter(l => l.modelle[mo] && !l.modelle[mo].fehler), w = gut.map(l => messen(l, l.modelle[mo]));
-      kachel("vergleich", `${laeufe.length} von 15 Ausgaben`, gut.length ? zahl(w.reduce((n, x) => n + x.beide, 0) / Math.max(1, w.reduce((n, x) => n + x.claude, 0)) * 100) + " % gleiche Auswahl wie Claude" : "bisher nur Fehler", ""); }
-    const nr = Math.min(3, Math.floor(Math.max(0, laeufe.length - 1) / 5) + 1), inRunde = laeufe.length ? (laeufe.length - 1) % 5 + 1 : 0, rd = RUNDEN && (RUNDEN.runden || [])[nr - 1];
-    const rundenText = laeufe.length >= 15 ? "Alle drei Runden verglichen – Abschlussbericht in ABGLEICH.md" : `Runde ${nr} von 3 · Ausgabe ${inRunde} von 5${rd && rd.anpassung ? ` · Anpassung in der Nacht zum ${esc(tagText(rd.anpassung.slice(0, 10), { weekday: "long", day: "numeric", month: "long" }))}` : ""}`;
-    const balken = [1, 2, 3].map(i => `<i class="${i < nr || laeufe.length >= 15 ? "voll" : i === nr ? "halb" : ""}"></i>`).join("");
+      kachel("vergleich", `${laeufe.length} von ${GESAMT} Ausgaben`, gut.length ? zahl(w.reduce((n, x) => n + x.beide, 0) / Math.max(1, w.reduce((n, x) => n + x.claude, 0)) * 100) + " % gleiche Auswahl wie Claude" : "bisher nur Fehler", ""); }
+    // Laufende Runde = die Runde der jüngsten verglichenen Ausgabe (nach Datum, nicht nach Zählung)
+    const ri = Math.max(0, RD.findIndex(r => (r.ausgaben || []).includes(laeufe[0].datum))), rd = RD[ri], nr = ri + 1, fertig = laeufe.length >= GESAMT;
+    const inRunde = rd ? rd.ausgaben.filter(t => laeufe.some(l => l.datum === t)).length : 0, jeRunde = rd ? rd.ausgaben.length : 5;
+    const rundenText = fertig ? `Alle ${RZ} Runden verglichen – Abschlussbericht in ABGLEICH.md` : `Runde ${nr} von ${RZ} · Ausgabe ${inRunde} von ${jeRunde}${rd && rd.anpassung ? ` · Anpassung in der Nacht zum ${esc(tagText(rd.anpassung.slice(0, 10), { weekday: "long", day: "numeric", month: "long" }))}` : ""}`;
+    const balken = Array.from({ length: RZ }, (_, i) => i + 1).map(i => `<i class="${i < nr || fertig ? "voll" : i === nr ? "halb" : ""}"></i>`).join("");
     const offen = laeufe.filter(l => !WAHL[l.datum] && l.modelle[modelle[0]] && !l.modelle[modelle[0]].fehler).length;
-    $("#d-inhalt").innerHTML = `<div class="raster"><div class="karte zahl"><b>${laeufe.length}<span style="display:inline;margin:0;font:inherit;color:var(--leise)"> / 15</span></b><span>Ausgaben verglichen</span><i>${rundenText}</i><div class="runden" aria-hidden="true">${balken}</div><i>${offen ? `${offen} ${offen === 1 ? "Ausgabe wartet" : "Ausgaben warten"} auf deine Häkchen` : "Alle Ausgaben angekreuzt"}</i></div>${kacheln}</div><div class="vgl">${tage}</div>`;
+    $("#d-inhalt").innerHTML = `<div class="raster"><div class="karte zahl"><b>${laeufe.length}<span style="display:inline;margin:0;font:inherit;color:var(--leise)"> / ${GESAMT}</span></b><span>Ausgaben verglichen</span><i>${rundenText}</i><div class="runden" aria-hidden="true">${balken}</div><i>${offen ? `${offen} ${offen === 1 ? "Ausgabe wartet" : "Ausgaben warten"} auf deine Häkchen` : "Alle Ausgaben angekreuzt"}</i></div>${kacheln}</div><div class="vgl">${tage}</div>`;
   }
 
   /* ---------- Tagesbericht: wie Abruf und Ausgabe gelaufen sind ---------- */
@@ -1195,7 +1207,7 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
       ["Podcast", "sonntags 22 Uhr – Themenliste holen, oberstes Thema (sonst selbst gewählt), Recherche, Skript; danach Aufnahme und Veröffentlichung. Die Folge trägt das Datum vom Montag.", "Claude · GitHub · ElevenLabs", [22, 22.6], "var(--rot)"],
       ["Vertonen und veröffentlichen", "nach jeder Ausgabe – Hörfassungen mit wechselnden Stimmen, Seite neu", "GitHub · ElevenLabs", [5.6], "var(--gruen)"],
       ["Qualitätssicherung", "montags – Quellen reparieren, Abruftakt und Webseite prüfen", "Claude", [6.5], "var(--gold)"],
-      ["DeepSeek-Schattenlauf", "Mo–Fr direkt nach der Morgenausgabe, zehn Ausgaben lang – nur zum Vergleich", "GitHub · DeepSeek", [5.75], "var(--blau)"],
+      ["DeepSeek-Schattenlauf", "Mo–Fr direkt nach der Morgenausgabe, 25 Ausgaben lang (bis Ende Dezember) – nur zum Vergleich", "GitHub · DeepSeek", [5.75], "var(--blau)"],
       ["Ersatz-Zeitgeber", "alle 30 Minuten – startet den Abruf, wenn GitHubs Zeitplan ihn auslässt", "Cloudflare", null, "var(--tinte)"],
       ["Zählung und Bestenliste", "durchgehend – antwortet nur, wenn jemand die Seite nutzt", "Cloudflare", null, "var(--rot)"],
     ];

@@ -23,6 +23,7 @@ const wert = n => (argv.find(a => a.startsWith(`--${n}=`)) || "").split("=")[1] 
 const ALS_JSON = argv.includes("--json");
 const RESSORT = { jugendhilfeplanung: "Jugendhilfeplanung", "fruehe-hilfen": "Frühe Hilfen", quartiersmanagement: "Quartiermanagement", drogenhilfe: "Drogenhilfe" };
 const prozent = (a, b) => b ? Math.round(a / b * 100) + " %" : "–";
+const istHg = x => !!x && (x.hintergrund === true || /^h[0-9a-f]{9}$/.test(String(x.id)));
 
 // Alle Meldungen der Ausgaben (für Titel zu Kennungen)
 async function meldungen() {
@@ -102,8 +103,9 @@ async function abgleich() {
       const w = tage[datum], rein = new Map((w ? w.stimmen : []).filter(s => s.art === "artikel").map(s => [`${s.ressort}|${s.id}`, s.rein]));
       if (w) z.gewaehlt++;
       let gem = 0, c = 0, d = 0;
-      for (const [r, cl] of Object.entries(lauf.claude || {})) {
-        const ds = (m.ressorts || {})[r] || [], cId = new Set(cl.map(x => x.id)), dId = new Set(ds.map(x => x.id));
+      for (const [r, alle] of Object.entries(lauf.claude || {})) {
+        // Hintergrundstücke (selbst recherchiert, seit 1.12.2026) stammen nicht aus den Kandidaten – verglichen wird nur die Auswahl
+        const cl = alle.filter(x => !istHg(x)), ds = ((m.ressorts || {})[r] || []).filter(x => !istHg(x)), cId = new Set(cl.map(x => x.id)), dId = new Set(ds.map(x => x.id));
         gem += cl.filter(x => dId.has(x.id)).length; c += cl.length; d += ds.length;
         for (const [liste, von] of [[cl.filter(x => !dId.has(x.id)), z.nurClaude], [ds.filter(x => !cId.has(x.id)), z.nurDeepseek]])
           for (const x of liste) { const e = { datum, ressort: r, id: x.id, titel: x.titel, stufe: x.stufe }, k = rein.get(`${r}|${x.id}`); (!w ? von.offen : k ? von.rein : von.raus).push(e); }

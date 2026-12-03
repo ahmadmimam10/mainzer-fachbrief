@@ -1,8 +1,10 @@
 {
-  "info": "Abgleich Claude ↔ DeepSeek (ABGLEICH.md): drei Runden à fünf Ausgaben. In der Nacht nach jeder Runde passt ein einmaliger Cloud-Lauf die Prompts beider Seiten an die Häkchen an; der dritte schreibt den Abschlussbericht. anpassung = Ortszeit Europe/Berlin.",
+  "info": "Abgleich Claude ↔ DeepSeek (ABGLEICH.md): seit 3.12.2026 fünf Runden à fünf Ausgaben, insgesamt 25 (vorher drei Runden, 15). In der Nacht nach jeder Runde passt ein einmaliger Cloud-Lauf die Anweisungen an die Häkchen an – vor allem die für DeepSeek; der fünfte schreibt den Abschlussbericht. anpassung = Ortszeit Europe/Berlin. Die Anpassung nach Runde 1 fiel aus (Häkchen fehlten im Repository) und wurde am 3.12.2026 nachgeholt.",
   "runden": [
-    { "nr": 1, "ausgaben": ["2026-11-20", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26"], "anpassung": "2026-11-27T02:30" },
+    { "nr": 1, "ausgaben": ["2026-11-20", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26"], "anpassung": "2026-11-27T02:30", "nachgeholt": "2026-12-03" },
     { "nr": 2, "ausgaben": ["2026-11-27", "2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03"], "anpassung": "2026-12-04T02:30" },
-    { "nr": 3, "ausgaben": ["2026-12-04", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10"], "anpassung": "2026-12-11T02:30" }
+    { "nr": 3, "ausgaben": ["2026-12-04", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10"], "anpassung": "2026-12-11T02:30" },
+    { "nr": 4, "ausgaben": ["2026-12-11", "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17"], "anpassung": "2026-12-18T02:30" },
+    { "nr": 5, "ausgaben": ["2026-12-18", "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24"], "anpassung": "2026-12-28T02:30", "abschluss": true }
   ]
 }
