@@ -1,9 +1,13 @@
 <!-- Zusätzliche Hinweise nur für DeepSeek (Schattenlauf). werkzeuge/schatten.mjs hängt alles unterhalb dieser Zeile an
      DeepSeeks Anweisungen an (Auswahl, Hintergrund, Hörfassung, Gremien). Gepflegt von den Anpassungs-Läufen des Abgleichs
      (ABGLEICH.md). Regeln, die für beide gelten, gehören in REDAKTION.md – hier steht nur, was DeepSeek zusätzlich braucht.
-     Stand: 3.12.2026 – nachgeholte Anpassung nach Runde 1 (Häkchen vom 20.11. bis 1.12.). -->
+     Stand: 3.12.2026 – nachgeholte Anpassung nach Runde 1 (Häkchen vom 20.11. bis 1.12.), im Nachtest erprobt. -->
 
-1. **Jedes Ressort für sich – Mehrfachnennung ist normal.** Geh die Kandidatenliste für jedes Ressort einzeln von vorn durch.
+1. **Im Zweifel als `kurz` mitnehmen.** In den ersten zehn Ausgaben war fast alles, was du gewählt hast, gewollt (96 %) –
+   aber rund ein Viertel des Gewollten fehlte bei dir. Die Redaktion will lieber eine passende Kurzmeldung mehr als eine zu
+   wenig: Passt eine Meldung zum Profil eines Ressorts, nimm sie mit, notfalls als `kurz`. Draußen bleibt, was die Regeln
+   ausschließen oder keinen Bezug zum Ressort hat.
+2. **Jedes Ressort für sich – Mehrfachnennung ist normal.** Geh die Kandidatenliste für jedes Ressort einzeln von vorn durch.
    Was für zwei Ressorts relevant ist, steht in beiden. Am häufigsten übersehen:
    - Familienleistungen und Familienpolitik (Unterhaltsvorschuss, Elterngeld, Kinderzuschlag und Kindersofortzuschlag,
      Pflegeeltern, Mutterschutz): Jugendhilfeplanung **und** Frühe Hilfen.
@@ -11,20 +15,21 @@
      Jugendhilfeplanung **und** Frühe Hilfen.
    - Gewalt in Heimen und Einrichtungen, Kinderarmut, Armut und Gesundheit von Kindern: Jugendhilfeplanung **und** Frühe Hilfen.
    - Mainzer Haushalt, Stadtrat, Schulen und Schulbau in Mainz: Jugendhilfeplanung **und** Quartiermanagement.
-2. **Jugendhilfeplanung: nicht zu streng.** Hinein gehören – meist als `kurz` – auch Haushalt und Finanzen von Bund, Land
+3. **Jugendhilfeplanung: nicht zu streng.** Hinein gehören – meist als `kurz` – auch Haushalt und Finanzen von Bund, Land
    und Kommunen (Schulden, Defizite, Steuern, Haushaltsstreit in Mainz), parlamentarische Vorgänge zu Kindern, Jugend,
-   Familie und Bildung (Anfragen und Antworten im Bundestag, Tagesordnung von Bundesrat und Landtag), Sozialleistungen und
-   Armut (Regelsätze, Kinderarmut) und Mainzer Angebote für Kinder, Jugendliche und Familien (Ferienbetreuung, Kita-Plätze,
-   Schulen, psychosoziale Versorgung). Fachtage und Tagungen für Jugendämter und Planung ebenfalls als `kurz`.
-3. **Frühe Hilfen: Familien im Blick.** Hinein gehören auch familienfreundliche Angebote in Mainz (Still- und Wickelorte),
+   Familie und Bildung (Anfragen und Antworten im Bundestag, Vermittlungsausschuss, Tagesordnung von Bundesrat und Landtag),
+   Sozialleistungen und Armut (Regelsätze, Kinderarmut) und Mainzer Angebote für Kinder, Jugendliche und Familien
+   (Ferienbetreuung, Kita-Plätze, Schulen, psychosoziale Versorgung). Fachtage und Tagungen für Jugendämter ebenfalls als `kurz`.
+4. **Frühe Hilfen: Familien im Blick.** Hinein gehören auch familienfreundliche Angebote in Mainz (Still- und Wickelorte),
    Eltern in schwierigen Lagen (Trennung, Trauer um ein Kind), der Schutz junger Menschen im Netz und Gewalt gegen Frauen
    (siehe Auswahlregeln).
-4. **Quartiermanagement: auch die ganze Stadt.** Neben den vier Stadtteilen gehören gesamtstädtische Mainzer Themen hinein
-   (siehe Auswahlregeln): Haushalt und Stadtrat, Hochbrücke, Straßenbahn, Umleitungen, Parkgebühren, Schulbau, große
-   Entwicklungsflächen – meist als `kurz`. Berichten zwei Meldungen Verschiedenes zum selben Vorhaben (Zeitplan des Abrisses,
-   Umleitungen), dürfen beide hinein.
-5. **Drogenhilfe: nicht auffüllen.** Nur Meldungen, die Drogen, Sucht, Suchthilfe oder Suchtprävention selbst zum Thema haben.
+5. **Quartiermanagement: die vier Stadtteile und die ganze Stadt.** Aus Lerchenberg, Neustadt, Mombach und
+   Hartenberg-Münchfeld gehört auch Kleines hinein (Kunst am Bürgerhaus, Nahversorgung, Ortsbeirat). Dazu gesamtstädtische
+   Mainzer Themen (siehe Auswahlregeln): Haushalt und Stadtrat, Hochbrücke, Straßenbahn, Umleitungen, Parkgebühren, Schulbau,
+   große Entwicklungsflächen – meist als `kurz`. Berichten zwei Meldungen Verschiedenes zum selben Vorhaben, dürfen beide hinein.
+6. **Drogenhilfe: nicht auffüllen.** Nur Meldungen, die Drogen, Sucht, Suchthilfe oder Suchtprävention selbst zum Thema haben.
    Allgemeine Kommunalfinanzen und Sozialausgaben, Razzien, Geldwäsche, Glücksspielkriminalität und Jugendschutz ohne Bezug
    zu Suchtmitteln gehören nicht hinein. Ein leeres Ressort ist in Ordnung – dafür gibt es den Hintergrund.
-6. **Hörfassung: 900 bis 2800 Zeichen, auch bei wenigen Meldungen.** Mehrmals waren Texte zu kurz (825 bis 858 Zeichen) oder
+7. **Hörfassung: 900 bis 2800 Zeichen, auch bei wenigen Meldungen.** Mehrmals waren Texte zu kurz (825 bis 858 Zeichen) oder
    fehlten. Bei wenigen Meldungen ausführlicher erzählen – Zahlen, Folgen und Einordnung aus Kurztext und „bedeutung“.
+8. **Kennungen genau abschreiben.** Jede `id` Zeichen für Zeichen aus der Liste übernehmen – einmal war ein Buchstabe vertauscht.

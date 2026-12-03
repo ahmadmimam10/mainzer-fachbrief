@@ -57,12 +57,13 @@ die letzte Ausgabe.
   DeepSeek-Vergleich (`daten/schatten.json`) und die Abläufe im Hintergrund. Das Passwort liegt nur als Secret
   `ADMIN_PASSWORT` im Cloudflare-Dienst. Geschützt sind damit die Besuchszahlen; Verbrauch und Vergleich liegen als
   Dateien in diesem Repository
-- DeepSeek-Schattenlauf: `werkzeuge/schatten.mjs` über `.github/workflows/schatten.yml` (direkt nach jeder Morgenausgabe, 15 Ausgaben
-  lang): DeepSeek Flash macht dieselbe Arbeit wie die Morgenredaktion – Auswahl mit Hörfassung, Gremien-Notizen und „Was geht?“
-  mit eigener Websuche; veröffentlicht wird davon nichts. Braucht das
-  Repository-Secret `DEEPSEEK_API_KEY`
-- Abgleich Claude ↔ DeepSeek (bis 11.12.2026): drei Runden à fünf Ausgaben, Häkchen in der Verwaltung, nach jeder Runde ein
-  einmaliger Cloud-Lauf, der die Prompts anpasst; Ablauf, Rundenberichte und Abschlussbericht in `ABGLEICH.md`.
+- DeepSeek-Schattenlauf: `werkzeuge/schatten.mjs` über `.github/workflows/schatten.yml` (direkt nach jeder Morgenausgabe, 25 Ausgaben
+  lang): DeepSeek Flash macht dieselbe Arbeit wie die Morgenredaktion – Auswahl, Hintergrund, Hörfassung, Gremien-Notizen und
+  „Was geht?“ mit eigener Websuche – und wird mit derselben Prüfung gemessen wie Claudes Ausgabe (`pruefen` aus
+  `werkzeuge/redaktion.mjs`); veröffentlicht wird davon nichts. Nachtest an früheren Ausgaben: Workflow von Hand mit `test`.
+  Braucht das Repository-Secret `DEEPSEEK_API_KEY`
+- Abgleich Claude ↔ DeepSeek (bis Ende Dezember 2026): fünf Runden à fünf Ausgaben, Häkchen in der Verwaltung, nach jeder Runde
+  ein einmaliger Cloud-Lauf, der vor allem DeepSeeks Anweisungen anpasst; Ablauf, Rundenberichte und Abschlussbericht in `ABGLEICH.md`.
 - Stimmen: `werkzeuge/stimmen.mjs` über `.github/workflows/stimmen.yml` (nachts und mittags) holt die Häkchen aus dem Vergleich
   und die Leserstimmen „relevant ja/nein“ der Startseite vom Cloudflare-Dienst nach `daten/abgleich-stimmen.json` und
   `daten/leser-daumen.json`, dazu die Antworten auf Vorschläge des Qualitätsmanagers (`daten/qm-antworten.json`).

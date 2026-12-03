@@ -11,7 +11,7 @@
  * Optional: --datum=YYYY-MM-DD (Standard: heutiges Datum in Europe/Berlin)
  *
  * Als Modul (seit 3.12.2026): werkzeuge/schatten.mjs nimmt von hier dieselbe Kandidatenliste, dieselben Lage-Angaben
- * („Was geht?“, Hintergrund, schon Gebrachtes) und dieselbe Prüfung – DeepSeek wird an genau den Regeln gemessen wie Claude.
+ * („Was geht?“, Hintergrund) und dieselbe Prüfung – DeepSeek wird an genau den Regeln gemessen wie Claude.
  * Beim Import passiert nichts; die Befehle laufen nur, wenn diese Datei selbst aufgerufen wird.
  */
 import { readdir } from "node:fs/promises";
@@ -52,7 +52,6 @@ const RUBRIKEN = ["mainz", "land", "bund", "fach"];
 const ICONS = ["jugendhilfeplanung", "fruehe-hilfen", "kinderschutz", "familie", "kita", "schule", "quartier", "drogenhilfe",
   "sozialraum", "gremien", "haushalt", "zahl-des-tages", "quellen", "termine"];
 const OFFEN_TAGE = 4;          // Kandidaten bleiben so viele Tage „offen“
-const SCHON_AUSGABEN = 5;      // „Schon gebracht“ in arbeit/kandidaten.md: Überschriften so vieler früherer Ausgaben (Regel „Keine Wiederholung“)
 const SEITE_TAGE = 14;         // so viele Ausgaben lädt die Startseite
 const ARCHIV_TAGE = 400;       // so weit reicht die Archivsuche
 const NOTIZ_TAGE = 21;         // Gremien-Notizen vergangener Sitzungen so lange auf der Seite
@@ -172,17 +171,6 @@ export function hintergrundLage(ausgaben, DATUM) {
   return md;
 }
 
-/** Abschnitt „Schon gebracht“: Überschriften der letzten Ausgaben – Grundlage der Regel „Keine Wiederholung“ (REDAKTION.md, Auswahlregeln). */
-export function schonGebracht(ausgaben, DATUM, anzahl = SCHON_AUSGABEN) {
-  const frueher = ausgaben.filter(a => a.datum < DATUM && !a.nachtraeglich).sort((a, b) => b.datum.localeCompare(a.datum)).slice(0, anzahl);
-  let md = `\n## Schon gebracht – die letzten ${anzahl} Ausgaben (Regel „Keine Wiederholung“: REDAKTION.md, Abschnitt „Auswahlregeln“)\n`;
-  for (const a of frueher) {
-    const titel = [...new Set(Object.values(a.ressorts || {}).flatMap(r => (r?.meldungen || []).filter(m => !istHg(m)).map(m => String(m.titel || "").trim())).filter(Boolean))];
-    md += `- ${a.datum}: ${titel.length ? titel.join(" · ") : "–"}\n`;
-  }
-  return frueher.length ? md : "";
-}
-
 async function vorbereiten() {
   const quellen = Object.fromEntries((await readJson("quellen.json")).map(q => [q.id, q]));
   const pool = await poolLesen();
@@ -203,7 +191,6 @@ async function vorbereiten() {
     + `- Letzte Flüge: ${fl.fluege.length ? fl.fluege.slice(0, 8).map(f => `${f.datum} „${f.spruch}“`).join(" · ") : "noch keiner"}\n`
     + `- Empfehlung: ${fl.rat}\n`;
   md += hintergrundLage(ausgaben, DATUM);
-  md += schonGebracht(ausgaben, DATUM);
   md += kandidatenListe(offen, quellen);
   await mkdir(path.join(ROOT, "arbeit"), { recursive: true });
   await writeFile(path.join(ROOT, "arbeit/kandidaten.md"), md, "utf8");
