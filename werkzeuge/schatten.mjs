@@ -106,6 +106,17 @@ async function mitWerkzeugen(z, messages, budget, denken = "high") {
   throw new Error(`keine Antwort nach ${RUNDEN_MAX} Runden (${suchen} Suchen, ${abrufe} Abrufe)`);
 }
 
+/** Abstand zweier Kennungen in Zeichen (Levenshtein: anders, zusätzlich oder fehlend) */
+const abstand = (a, b) => {
+  let z = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const n = [i];
+    for (let j = 1; j <= b.length; j++) n[j] = Math.min(z[j] + 1, n[j - 1] + 1, z[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    z = n;
+  }
+  return z[b.length];
+};
+const woerter = t => new Set(String(t || "").toLowerCase().split(/[^a-z0-9äöüß]+/).filter(w => w.length >= 5));
 /** Eine Meldung aus DeepSeeks Antwort in die Form der Ausgabe bringen (Felder wie bei Claude; Längen prüft pruefen()). */
 const meldung = (m, hintergrund = false) => {
   const e = { ...(hintergrund ? { hintergrund: true } : { id: String(m?.id ?? "") }), stufe: String(m?.stufe ?? ""), thema: text(m?.thema, 200), titel: text(m?.titel, 400) };
@@ -164,13 +175,14 @@ async function auswahl(regelwerk, hinweise, k) {
   if (PROBE) return { probe: `Auswahl: Regeln ${system.length} Zeichen, ${k.kandidaten.length} Kandidaten (${nutzer.length} Zeichen)`, prompt: { system, nutzer } };
   const j = jsonAus((await modell(z, [{ role: "system", content: system }, { role: "user", content: nutzer }], { json: true })).content || "");
   const ressorts = Object.fromEntries(k.ressorts.map(r => [r, listeAus(j.ressorts?.[r]).slice(0, 30).map(m => meldung(m))]));
-  // Abschreibfehler in der Kennung (genau ein Zeichen anders und nur ein Kandidat passt) zurückführen – das könnte das Werkzeug
+  // Abschreibfehler in der Kennung (ein, zwei Zeichen daneben, eindeutig, Überschrift passt) zurückführen – das könnte das Werkzeug
   // bei einer Übernahme genauso; es steht als „korrigiert“ im Ergebnis. Alles andere bleibt ein Regelverstoß.
-  const ids = k.kandidaten.map(c => c.id), korrigiert = [];
+  const ids = new Set(k.kandidaten.map(c => c.id)), korrigiert = [];
   for (const liste of Object.values(ressorts)) for (const m of liste) {
-    if (ids.includes(m.id)) continue;
-    const nah = ids.filter(id => id.length === m.id.length && [...id].filter((c, i) => c !== m.id[i]).length === 1);
-    if (nah.length === 1) { korrigiert.push(`${m.id} → ${nah[0]}`); m.id = nah[0]; }
+    if (ids.has(m.id)) continue;
+    // höchstens zwei Zeichen daneben, nur ein Kandidat so nah, und die Überschrift teilt ein tragendes Wort mit dem Kandidaten
+    const nah = k.kandidaten.filter(c => abstand(c.id, m.id) <= 2);
+    if (nah.length === 1 && [...woerter(nah[0].titel)].some(w => woerter(m.titel).has(w))) { korrigiert.push(`${m.id} → ${nah[0].id}`); m.id = nah[0].id; }
   }
   return { ...runden(z), ressorts, ...(korrigiert.length ? { korrigiert } : {}) };
 }
