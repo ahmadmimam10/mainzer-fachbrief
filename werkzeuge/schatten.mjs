@@ -181,7 +181,7 @@ Ressorts heute: ${k.ressorts.map(r => `${r} (${NAMEN[r]})`).join(", ")}.
 
 ${k.kandidaten.length} Meldungen. Format: [id] Titel (Datum) — Kurzbeschreibung der Quelle
 
-Drogenhilfe: die ganze Liste auch mit ihrem Blick lesen – alle Quellen zählen, nicht nur die Suchtfachquellen. Dazu gehören ausdrücklich Sucht bei Kindern und Jugendlichen und Suchtberatung (REDAKTION.md, Ressort Drogenhilfe).
+Drogenhilfe: die ganze Liste auch mit ihrem Blick lesen – alle Quellen zählen, nicht nur die Suchtfachquellen. Dazu gehören ausdrücklich Sucht bei Kindern und Jugendlichen und Suchtberatung, in Maßen auch, was indirekt passt: Drogenkriminalität, Glücksspiel, Wohnungslosigkeit, Kommunalfinanzen (REDAKTION.md, Ressort Drogenhilfe).
 ${kandidatenListe(k.kandidaten, k.quellen)}`;
   return { system, nutzer };
 }

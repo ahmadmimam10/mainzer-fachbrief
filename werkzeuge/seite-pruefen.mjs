@@ -25,7 +25,10 @@ const DOCS = path.join(ROOT, "docs");
 const SEITEN = ["index.html", "ueber.html", "kalender.html", "podcast.html", "verwaltung.html"];
 // Grenzen in Kilobyte – etwa das Anderthalbfache des Stands vom 22.11.2026. Wird eine überschritten, die Ursache suchen
 // (zu viele Tage in den Seitendaten? versehentlich eingebettete Bilder?), nicht einfach die Grenze anheben.
-const GRENZEN = { "index.html": 520, "blatt/bb.js": 70, "blatt/bb.css": 100, "daten/ausgaben.json": 160, "daten/gremien.json": 220, "daten/archiv.json": 400 };
+// daten/ausgaben.json am 3.12.2026 von 160 auf 280 kB angehoben (mit Zustimmung des Herausgebers): Ursache gesucht und gewollt –
+// vierter Bereich Drogenhilfe (seit 30.11.), Hörfassung je Bereich, Hintergrundstücke und „Was geht?“ (seit 1.12.); 14 volle Ausgaben
+// ergeben rund 230–240 kB. Übertragen werden davon gepackt nur etwa ein Viertel (am 3.12. gemessen: 46 kB bei 182 kB).
+const GRENZEN = { "index.html": 520, "blatt/bb.js": 70, "blatt/bb.css": 100, "daten/ausgaben.json": 280, "daten/gremien.json": 220, "daten/archiv.json": 400 };
 const START = ["index.html", "blatt/schrift.css", "blatt/bb.css", "blatt/gemeinsam.js", "blatt/bb.js", "blatt/zaehlung.js", "daten/wetter.js", "daten/wetter7.js", "daten/flieger.js", "daten/ausgaben.json", "daten/gremien.json", "daten/gremien-notizen.json", "daten/termine.json"];
 const START_GRENZE = 950;
 

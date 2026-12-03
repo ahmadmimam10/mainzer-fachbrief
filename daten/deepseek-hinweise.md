@@ -4,7 +4,7 @@
      Stand: 3.12.2026 – nachgeholte Anpassung nach Runde 1 (Häkchen vom 20.11. bis 1.12.), im Nachtest erprobt. -->
 
 1. **Wie viel?** Richtwert aus den bisherigen Ausgaben, nur Meldungen aus den Kandidaten: Jugendhilfeplanung 8 bis 10,
-   Frühe Hilfen 4 bis 6, Quartiermanagement 6 bis 8, Drogenhilfe meist 0 bis 3 – an dünnen Tagen weniger, an Tagen mit
+   Frühe Hilfen 4 bis 6, Quartiermanagement 6 bis 8, Drogenhilfe meist 1 bis 4 – an dünnen Tagen weniger, an Tagen mit
    vielen passenden Meldungen (montags, große Berichte) mehr. Der Richtwert ist kein Ziel: Maßstab bleibt das Profil. Zu
    Beginn des Abgleichs hast du rund ein Viertel des Gewollten ausgelassen: Was eindeutig zum Profil passt, nimm mit, notfalls
    als `kurz`. Kein Füllstoff (Hinweis 9).
@@ -30,15 +30,15 @@
    Mainzer Themen (siehe Auswahlregeln): Haushalt und Stadtrat, Hochbrücke, Straßenbahn, Umleitungen, Parkgebühren, Schulbau,
    große Entwicklungsflächen – meist als `kurz`. Gemeint ist Mainz: Finanzen des Landes oder aller Kommunen gehören nicht ins
    Quartiermanagement. Berichten zwei Meldungen Verschiedenes zum selben Vorhaben, dürfen beide hinein.
-6. **Drogenhilfe: nicht auffüllen, aber nichts Wichtiges auslassen.** Berichte, Studien, Warnungen und Lagebilder der
-   Suchtfachwelt (REITOX-Bericht, Frühwarnsystem, Drogentodesfälle, RKI, DHS, konturen.de, Drogenbeauftragter) gehören immer
-   hinein. Sonst nur Meldungen, die Drogen, Sucht, Suchthilfe oder Suchtprävention selbst zum Thema haben.
-   Allgemeine Kommunalfinanzen und Sozialausgaben, Razzien, Geldwäsche, Glücksspielkriminalität und Jugendschutz ohne Bezug
-   zu Suchtmitteln gehören nicht hinein. Ein leeres Ressort ist in Ordnung – dafür gibt es den Hintergrund.
+6. **Drogenhilfe: direkt und in Maßen indirekt.** Berichte und Warnungen der Suchtfachwelt (REITOX, Frühwarnsystem,
+   Drogentodesfälle, RKI, DHS, konturen.de, Drogenbeauftragter) immer. Dazu – meist `kurz`, höchstens zwei bis drei am Tag –
+   was indirekt passt (Profil, Vorgabe vom 3.12.): größere Razzien und Verfahren gegen Drogenhandel, Glücksspiel,
+   Wohnungslosigkeit, Kommunalfinanzen mit Folgen für soziale Träger. Nicht: kleine Polizei-Einzelmeldungen, Jugendschutz
+   ohne Suchtmittel. Ein dünnes Ressort ist in Ordnung – dafür gibt es den Hintergrund.
 7. **Hörfassung: 900 bis 2800 Zeichen, auch bei wenigen Meldungen.** Mehrmals waren Texte zu kurz (825 bis 858 Zeichen) oder
    fehlten. Bei wenigen Meldungen ausführlicher erzählen – Zahlen, Folgen und Einordnung aus Kurztext und „bedeutung“.
 8. **Kennungen genau abschreiben.** Jede `id` Zeichen für Zeichen aus der Liste übernehmen – einmal war ein Buchstabe vertauscht.
 9. **Kein Füllstoff.** Nicht aufnehmen: Aufrufe zu Bewerbungen, Preisen, Wettbewerben, Umfragen oder Interviews (Ergebnisse
    dagegen schon); Kampagnen und Appelle ohne konkreten Anlass (siehe Auswahlregeln); Bahn- und Verkehrsstörungen außerhalb
-   Mainzer Planungen; Rauchen, Alkohol und Glücksspiel bei Erwachsenen. Zum selben Thema je Ressort höchstens zwei Meldungen –
+   Mainzer Planungen; Rauchen und Alkohol bei Erwachsenen (außer es geht um die Suchthilfe). Zum selben Thema je Ressort höchstens zwei Meldungen –
    die mit Zahlen, Beschluss oder Gesetz.

@@ -182,7 +182,7 @@ async function vorbereiten() {
   await writeJson("arbeit/kandidaten.json", { datum: DATUM, kandidaten: offen });
 
   let md = `# Kandidaten für die Ausgabe vom ${DATUM}\n\n${offen.length} noch nicht gesichtete Meldungen. Format: [id] Titel (Datum) — Kurzbeschreibung der Quelle\n`
-    + `\nDrogenhilfe: die ganze Liste auch mit ihrem Blick lesen – alle Quellen zählen, nicht nur die Suchtfachquellen. Dazu gehören ausdrücklich Sucht bei Kindern und Jugendlichen und Suchtberatung (REDAKTION.md, Ressort Drogenhilfe).\n`;
+    + `\nDrogenhilfe: die ganze Liste auch mit ihrem Blick lesen – alle Quellen zählen, nicht nur die Suchtfachquellen. Dazu gehören ausdrücklich Sucht bei Kindern und Jugendlichen und Suchtberatung, in Maßen auch, was indirekt passt: Drogenkriminalität, Glücksspiel, Wohnungslosigkeit, Kommunalfinanzen (REDAKTION.md, Ressort Drogenhilfe).\n`;
   const fl = await fliegerLage(ausgaben), namen = { sonne: "sonnig", bewoelkt: "bewölkt", regen: "Regen", schnee: "Schnee", fruehling: "Frühling", sommer: "Sommer", herbst: "Herbst", winter: "Winter" };
   md += wasGehtLage(ausgaben, DATUM);
   md += `\n## Werbeflieger – Lage für heute (Regeln: REDAKTION.md, Abschnitt „Werbeflieger“)\n`

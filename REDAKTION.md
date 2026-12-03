@@ -185,16 +185,28 @@ Besonderes Augenmerk – das soll der Fachbereich früh erkennen:
 - fachpolitische Kontroversen (Verbände wie akzept, fdr, DHS, Deutsche Aidshilfe, Paritätischer),
 - alles aus Mainz und Rheinland-Pfalz: Landesmittel, Landesstelle für Suchtfragen, Kommunalfinanzen, Stadtrat.
 
+**Auch aufnehmen, was indirekt passt** (Vorgabe des Herausgebers vom 3.12.2026: leicht auflockern, ohne Übertreibung) –
+meist als `kurz`, zusammen höchstens zwei bis drei solcher Meldungen am Tag. Ist eine davon `wichtig` oder Aufmacher, sagt
+`bedeutung`, worin der Bezug zur Drogenhilfe liegt:
+- **Drogenkriminalität:** größere Razzien, Ermittlungen und Prozesse gegen Drogenhandel, Banden und Geldwäsche aus dem
+  Drogengeschäft – vor allem in Mainz, Rheinland-Pfalz und der Region –, weil sie zeigen, was auf dem Markt passiert.
+- **Glücksspiel:** Spielsucht, Regeln für Glücksspiel, Spielhallen und Wettbüros, illegales Glücksspiel – auch bei Erwachsenen.
+- **Wohnungslosigkeit:** Hilfen für wohnungslose Menschen, Kältehilfe, Notunterkünfte, Straßenobdachlosigkeit – auch ohne
+  ausdrücklichen Suchtbezug, weil sich die Zielgruppen stark überschneiden.
+- **Kommunalfinanzen:** die Haushaltslage von Land, Kommunen und Stadt Mainz, wenn sie freiwillige soziale Leistungen,
+  Zuschüsse an Träger oder Beratungsangebote treffen kann – nicht jede allgemeine Haushaltszahl.
+
 Nicht aufnehmen:
-- einzelne Polizei- und Gerichtsmeldungen (Festnahme, Fund, Kontrolle, Fahrt unter Drogeneinfluss, Urteil) ohne
-  strukturelle Aussage. Aufnehmen dagegen: Lagebilder, Warnungen vor gefährlichen Substanzen oder Streckmitteln,
-  auffällige Häufungen von Notfällen, Entwicklungen an bekannten Szenetreffpunkten in Mainz.
+- einzelne kleine Polizei- und Gerichtsmeldungen (eine Festnahme, ein Fund, eine Kontrolle, eine Fahrt unter
+  Drogeneinfluss, ein Einzelurteil) ohne strukturelle Aussage. Aufnehmen dagegen: Lagebilder, Warnungen vor gefährlichen
+  Substanzen oder Streckmitteln, auffällige Häufungen von Notfällen, Entwicklungen an bekannten Szenetreffpunkten in Mainz,
+  größere Razzien (siehe oben).
 - Schmuggel-, Kartell- und Promi-Geschichten ohne Bezug zu Versorgung, Markt oder Politik in Deutschland.
-- Alkohol, Tabak, Glücksspiel und Mediennutzung **bei Erwachsenen** für sich genommen. Sie gehören hinein, wenn es um
-  Kinder und Jugendliche geht (siehe oben) oder um die Suchthilfe als Ganzes (Finanzierung der Suchtberatung, Strukturen,
-  Fachkräfte, landesweite Prävention).
-- allgemeine Gesundheits- und Sozialpolitik ohne erkennbaren Bezug zu Sucht oder Drogen; Wohnungslosigkeit nur im
-  Zusammenhang mit Sucht oder mit Hilfen, die die Drogenhilfe mitnutzt.
+- Alkohol, Tabak und Mediennutzung **bei Erwachsenen** für sich genommen. Sie gehören hinein, wenn es um Kinder und
+  Jugendliche geht (siehe oben) oder um die Suchthilfe als Ganzes (Finanzierung der Suchtberatung, Strukturen, Fachkräfte,
+  landesweite Prävention).
+- allgemeine Gesundheits- und Sozialpolitik ohne erkennbaren Bezug zu Sucht, Drogen, Wohnungslosigkeit oder zur
+  Finanzierung sozialer Träger.
 - Ratgeber und Einzelschicksale ohne strukturelle Frage.
 
 Englische Quellen (z. B. EUDA): `titel`, `kurz` und `bedeutung` auf Deutsch schreiben, Fachbegriffe wie
@@ -636,8 +648,9 @@ Stadtrat 14 Tage) – ohne Obergrenze, die drei Kern-Gremien zuerst.
   Ortsbeiräte), Soziale Stadt / Sozialer Zusammenhalt, Städtebauförderung, Sozialraumanalyse. Ortsbeiräte anderer
   Stadtteile nur bei ausdrücklichem Bezug.
   **Drogenhilfe** – Punkte zu Drogen, Sucht und Suchthilfe: Drogen- und Suchtberatung, Substitution, Drogenkonsumraum,
-  Streetwork, Szenetreffpunkte und Sicherheit im öffentlichen Raum mit Drogenbezug, Wohnungslosenhilfe mit Suchtbezug,
-  Zuschüsse an Träger der Suchthilfe, Cannabis (Verbotszonen, Prävention). Allgemeine Sozial- oder Ordnungsthemen ohne
+  Streetwork, Szenetreffpunkte und Sicherheit im öffentlichen Raum mit Drogenbezug, Wohnungslosenhilfe (auch ohne
+  ausdrücklichen Suchtbezug), Spielhallen und Glücksspiel, Zuschüsse an Träger der Suchthilfe und Kürzungen bei
+  freiwilligen sozialen Leistungen, Cannabis (Verbotszonen, Prävention). Allgemeine Sozial- oder Ordnungsthemen ohne
   diesen Bezug nicht.
 - `vorschau: true` – die Notiz beruht nur auf der Tagesordnung (kommende Sitzung oder noch keine Ergebnisse
   veröffentlicht). Dann ohne Ergebnis formulieren („auf der Tagesordnung“, „Anfragen zu …“).

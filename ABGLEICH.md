@@ -271,3 +271,14 @@ damalige Schattenlauf mit den alten Anweisungen; „gewollt“ = was beide hatte
 parlamentarischen Anfragen und Kommunalfinanzen, Gewalt gegen Frauen an Aktionstagen, die Drogenhilfe mit eigenem
 Hintergrund, Ausfälle und Wiederholungen. Wiederholungen derselben Nachricht an Folgetagen (Muster 7) bleiben offen – eine
 neue Regel dazu nur mit mehr Belegen und im Nachtest erprobt.
+
+**Nachtrag 3. Dezember, nachmittags – Vorgaben des Herausgebers:**
+- *Drogenhilfe leicht gelockert* („leicht auflockern, ohne Übertreibung“): Im Profil (`REDAKTION.md`, Ressort Drogenhilfe)
+  gehört jetzt in Maßen auch hinein, was indirekt passt – größere Razzien und Verfahren gegen Drogenhandel, Glücksspiel,
+  Wohnungslosigkeit, Kommunalfinanzen mit Folgen für soziale Träger –, meist als `kurz`, höchstens zwei bis drei solcher
+  Meldungen am Tag; Gremien-Notizen entsprechend. DeepSeek-Hinweis 6 und der Richtwert (Drogenhilfe meist 1 bis 4) sind
+  angepasst, die Hinweiszeile über der Kandidatenliste ist für beide gleich erweitert. Das ist eine Entscheidung des
+  Herausgebers, kein Muster aus Häkchen: Die Anpassungs-Läufe nehmen sie nicht zurück, sie schärfen nur nach, wenn die
+  Häkchen zeigen, dass zu viel oder das Falsche hineinkommt.
+- *Seitenprüfung:* Die Grenze für `docs/daten/ausgaben.json` ist von 160 auf 280 kB angehoben (Ursache gewollt: vierter
+  Bereich, Hörfassungen je Bereich, Hintergrund, „Was geht?“; gepackt übertragen werden nur rund 46 kB).
