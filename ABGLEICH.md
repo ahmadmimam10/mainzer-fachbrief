@@ -216,18 +216,58 @@ alles, was zum Profil passt, gehört hinein.
 `arbeit/kandidaten.md` ist Zeichen für Zeichen gleich (verglichen für den 3., 4. und 7.12.), und die veröffentlichten
 Ausgaben vom 30.11. bis 3.12. bestehen die ausgelagerte Prüfung.
 
-*`REDAKTION.md`, Abschnitt „Auswahlregeln“* (neu, nach der Regel zur Mehrfachnennung): „Forderungen und Appelle“ (Muster 5), „Demokratieförderung und kulturelle Bildung“ (Muster 5), „Gewalt gegen Frauen“
-(Muster 6), „Quartiermanagement – die vier Stadtteile und die ganze Stadt“ (Muster 2 und 4). *Abschnitt „Gewichtung“* (neu):
+*`REDAKTION.md`, Abschnitt „Auswahlregeln“* (neu, nach der Regel zur Mehrfachnennung): „Forderungen und Appelle“
+(Muster 5), „Demokratieförderung und kulturelle Bildung“ (Muster 5), „Gewalt gegen Frauen“ mit höchstens zwei bis drei
+Meldungen an Tagen mit vielen solchen Meldungen (Muster 6 und Nachtest), „Quartiermanagement – die vier Stadtteile und die
+ganze Stadt“ (Muster 2 und 4). Geändert: „Doppelte Meldungen“ – bei gleichwertigen Fassungen die, die in der Kandidatenliste
+zuerst steht (vorher „die ergiebigste Fassung“; im Nachtest nahmen beide oft dieselbe Nachricht aus verschiedenen Quellen).
+*Abschnitt „Gewichtung“* (neu):
 „Aufmacher ist die Sache selbst – … die Bewertung eines Verbands zu derselben Sache ist höchstens `wichtig`.“ (Nicht aus
 Häkchen, sondern zur Angleichung: In zwei der 15 abweichenden Aufmacher – Kindschaftsrecht und Gewalthilfegesetz – nahm
 Claude die Stellungnahme eines Verbands, DeepSeek die Meldung der Regierung zur selben Sache.)
 
-*`daten/deepseek-hinweise.md`* (vorher leer): acht Hinweise – im Zweifel als `kurz` mitnehmen (Kennzahlen: DeepSeek
-verpasste ein Viertel des Gewollten), Mehrfachnennung mit den häufigsten Paaren (Muster 1), Jugendhilfeplanung nicht zu
-streng (Muster 3), Frühe Hilfen mit Familienangeboten (Muster 1 und 6), Quartiermanagement mit den vier Stadtteilen und
-der ganzen Stadt (Muster 2), Drogenhilfe nicht auffüllen (Muster 8), Hörfassung 900 bis 2800 Zeichen (Muster 9),
-Kennungen genau abschreiben (Nachtest).
+*`daten/deepseek-hinweise.md`* (vorher leer): neun Hinweise – Richtwerte für die Menge je Ressort (aus Claudes Ausgaben:
+Jugendhilfeplanung 8 bis 10, Frühe Hilfen 4 bis 6, Quartiermanagement 6 bis 8, Drogenhilfe meist 0 bis 3), Mehrfachnennung
+mit den häufigsten Paaren (Muster 1), Jugendhilfeplanung nicht zu streng (Muster 3), Frühe Hilfen mit Familienangeboten
+(Muster 1 und 6), Quartiermanagement mit den vier Stadtteilen und Mainz als Ganzem (Muster 2), Drogenhilfe nicht auffüllen,
+aber Berichte der Suchtfachwelt immer (Muster 8), Hörfassung 900 bis 2800 Zeichen (Muster 9), Kennungen genau abschreiben,
+kein Füllstoff (Bewerbungsaufrufe, Kampagnen, höchstens zwei Meldungen zum selben Thema je Ressort).
 
 *Verwaltung:* Seit dem 1.12. ließ sich keine Auswahl mehr senden („unvollständig oder ungültig“): Claudes Hintergrundstücke
 (Kennung `h…`) standen in der Ankreuzliste, der Dienst nimmt aber nur Kandidaten-Kennungen an und lehnte dann die ganze
 Sendung ab. Behoben in `docs/verwaltung.html` (Hintergrund steht nicht mehr zum Ankreuzen da und zählt nicht mit).
+
+**Nachtest** (Workflow mit `test`, Auswahl und Hörfassung an den acht Ausgaben vom 24.11. bis 3.12.; „vorher“ = der
+damalige Schattenlauf mit den alten Anweisungen; „gewollt“ = was beide hatten plus angekreuzte Einzelgänger):
+
+| Fassung | DeepSeek wählt von Claudes Meldungen | Gewolltes getroffen | Ungewolltes | Regelverstöße |
+|---|---|---|---|---|
+| vorher (alte Anweisungen) | 65 % | 80 % | 3 | 4 echte (Hörfassung zu kurz oder fehlend), dazu 6 Fehlalarme der alten Prüfung |
+| 1: neue Regeln mit „Keine Wiederholung“ | 49 % | 62 % | 0 | 1 (Kennung vertippt) |
+| 2: ohne Wiederholungs-Regel, „im Zweifel mitnehmen“ | 79 % | 89 % | 1 | 0 |
+| 3: Richtwerte, kein Füllstoff, Regel für doppelte Meldungen | 74 % | 82 % | 1 | 1 (Kennung vertippt) |
+| 4: Drogenhilfe-Berichte, Haushaltszahlen, Kennungs-Korrektur | 72 % (7 Ausgaben) | 80 % | 1 | 0 – aber 1 Ausfall (kaputtes JSON am 24.11.) |
+
+- Fassung 1 zeigte: Die Regel „Keine Wiederholung“ (mit einer Liste der Überschriften der letzten fünf Ausgaben) ließ
+  DeepSeek viele gewollte Folgemeldungen weglassen, etwa den beschlossenen Haushalt nach der Beratung am Vortag. Sie ist
+  wieder gestrichen (auch für Claude), ebenso die Liste.
+- Fassung 2 wählte deutlich mehr als Claude (Jugendhilfeplanung im Schnitt 11 statt 9, Frühe Hilfen 8 statt 5) – an Tagen
+  um den 25. November fünf Meldungen zu Gewalt gegen Frauen in einem Ressort. Daraus die Richtwerte und „kein Füllstoff“.
+- Fassung 4 ist der Stand für den 4. Dezember. Gegenüber vorher: keine Regelverstöße mehr, gleich viel Gewolltes, weniger
+  Ungewolltes, ausgewogene Menge (je Ressort etwa wie Claude). Die Übereinstimmung in beide Richtungen (gemeinsame Meldungen
+  geteilt durch alle Meldungen beider) liegt unverändert bei rund 57 %, ohne die abgelehnten Meldungen bei 61 % – die
+  Unterschiede sind überwiegend Grenzfälle bei Kurzmeldungen. Ein Teil verschwindet von selbst, weil Claude ab dem 4.12.
+  dieselben neuen Regeln befolgt: 13 der Claude-Einzelgänger im Nachtest waren Meldungen, die die Redaktion abgelehnt hatte.
+- Ausfall-Schutz: Ist DeepSeeks Antwort kein gültiges JSON, fragt der Schattenlauf einmal neu (vermerkt als „wiederholt“).
+  Eine Kennung, die ein oder zwei Zeichen danebenliegt und eindeutig zu einem Kandidaten mit passender Überschrift gehört,
+  wird zurückgeführt (vermerkt als „korrigiert“) – zweimal kam dieselbe vertippte Kennung vor.
+- Ganzer Ablauf (Auswahl, Hintergrund, Hörfassung, „Was geht?“) am 1. und 3.12. mit Fassung 1: **0 Regelverstöße** nach
+  Claudes Prüfung; die Hintergrundstücke stammen von nennbaren Herausgebern (BBSR, DHS, Difu, Bundesdrogenbeauftragter, Liga
+  der Freien Wohlfahrtspflege). Dauer rund sieben Minuten, Kosten rund 9 US-Cent je Ausgabe zur Hauptzeit.
+- Kosten aller Nachtests zusammen: rund 1,40 US-Dollar.
+
+**Für die nächsten Runden:** Ab dem 4.12. arbeitet der Schattenlauf mit Fassung 4 (Feld `anweisungen` in
+`daten/schatten.json`); Runde 3 ist die erste ganze Runde damit. Zu beobachten: Menge je Ressort (Richtwerte), Grenzfälle bei
+parlamentarischen Anfragen und Kommunalfinanzen, Gewalt gegen Frauen an Aktionstagen, die Drogenhilfe mit eigenem
+Hintergrund, Ausfälle und Wiederholungen. Wiederholungen derselben Nachricht an Folgetagen (Muster 7) bleiben offen – eine
+neue Regel dazu nur mit mehr Belegen und im Nachtest erprobt.
