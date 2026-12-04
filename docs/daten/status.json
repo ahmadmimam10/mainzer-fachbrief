@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-04T11:07:51.093Z",
+ "stand": "2026-12-04T14:06:02.697Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -9,7 +9,7 @@
    "ok": true,
    "treffer": 0,
    "zustand": "gestoert",
-   "hinweis": "seit 24 Läufen keine brauchbaren Treffer (zuletzt Treffer am 30.11., 13:36) – Seitenstruktur prüfen (Sonderleser)"
+   "hinweis": "seit 25 Läufen keine brauchbaren Treffer (zuletzt Treffer am 30.11., 13:36) – Seitenstruktur prüfen (Sonderleser)"
   },
   {
    "id": "stadt-mainz",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 164,
+   "treffer": 167,
    "zustand": "ok",
-   "hinweis": "unauffällig – 164 Treffer"
+   "hinweis": "unauffällig – 167 Treffer"
   },
   {
    "id": "merkurist",
@@ -77,9 +77,9 @@
    "kurz": "SWR Aktuell",
    "ebene": "land",
    "ok": true,
-   "treffer": 41,
+   "treffer": 39,
    "zustand": "ok",
-   "hinweis": "unauffällig – 36 Treffer"
+   "hinweis": "unauffällig – 34 Treffer"
   },
   {
    "id": "landtag",
@@ -199,7 +199,7 @@
    "ok": true,
    "treffer": 30,
    "zustand": "ok",
-   "hinweis": "unauffällig – 30 Treffer (über den Umweg geholt)"
+   "hinweis": "unauffällig – 30 Treffer"
   },
   {
    "id": "spiegel",
@@ -297,9 +297,9 @@
    "kurz": "Difu",
    "ebene": "fach",
    "ok": true,
-   "treffer": 115,
+   "treffer": 116,
    "zustand": "ok",
-   "hinweis": "unauffällig – 115 Treffer"
+   "hinweis": "unauffällig – 116 Treffer"
   },
   {
    "id": "nzfh",
@@ -426,10 +426,10 @@
    "name": "sozial.de",
    "kurz": "sozial.de",
    "ebene": "fach",
-   "ok": false,
-   "treffer": 0,
+   "ok": true,
+   "treffer": 20,
    "zustand": "ok",
-   "hinweis": "letzter Abruf nicht erreichbar (www.sozial.de: Zeitüberschreitung) – wird beim nächsten Lauf nachgeholt"
+   "hinweis": "unauffällig – 20 Treffer (über den Umweg geholt)"
   },
   {
    "id": "jadigital",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 359,
+   "treffer": 367,
    "zustand": "ok",
-   "hinweis": "unauffällig – 359 Treffer"
+   "hinweis": "unauffällig – 367 Treffer"
   },
   {
    "id": "aerztezeitung",
@@ -717,9 +717,9 @@
    "kurz": "Ärzte Zeitung",
    "ebene": "bund",
    "ok": true,
-   "treffer": 53,
+   "treffer": 56,
    "zustand": "ok",
-   "hinweis": "unauffällig – 53 Treffer"
+   "hinweis": "unauffällig – 56 Treffer"
   },
   {
    "id": "dbdd",
