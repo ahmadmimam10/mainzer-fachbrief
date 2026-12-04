@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-04T14:06:02.697Z",
+ "stand": "2026-12-04T17:37:52.403Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -9,7 +9,7 @@
    "ok": true,
    "treffer": 0,
    "zustand": "gestoert",
-   "hinweis": "seit 25 Läufen keine brauchbaren Treffer (zuletzt Treffer am 30.11., 13:36) – Seitenstruktur prüfen (Sonderleser)"
+   "hinweis": "seit 26 Läufen keine brauchbaren Treffer (zuletzt Treffer am 30.11., 13:36) – Seitenstruktur prüfen (Sonderleser)"
   },
   {
    "id": "stadt-mainz",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 167,
+   "treffer": 171,
    "zustand": "ok",
-   "hinweis": "unauffällig – 167 Treffer"
+   "hinweis": "unauffällig – 171 Treffer"
   },
   {
    "id": "merkurist",
@@ -429,7 +429,7 @@
    "ok": true,
    "treffer": 20,
    "zustand": "ok",
-   "hinweis": "unauffällig – 20 Treffer (über den Umweg geholt)"
+   "hinweis": "unauffällig – 20 Treffer"
   },
   {
    "id": "jadigital",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 367,
+   "treffer": 364,
    "zustand": "ok",
-   "hinweis": "unauffällig – 367 Treffer"
+   "hinweis": "unauffällig – 364 Treffer"
   },
   {
    "id": "aerztezeitung",
