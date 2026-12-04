@@ -4606,7 +4606,477 @@
      }
     }
    }
+  },
+  {
+   "datum": "2026-12-04",
+   "erstellt": "2026-12-04T04:10:03.611Z",
+   "kandidaten": 157,
+   "claude": {
+    "jugendhilfeplanung": [
+     {
+      "id": "bf4c156364",
+      "stufe": "aufmacher",
+      "titel": "Ausgaben im Mainzer Jugend- und Familienamt steigen deutlich"
+     },
+     {
+      "id": "fc9ed1359e",
+      "stufe": "wichtig",
+      "titel": "Kommunalbericht 2026 des Rechnungshofs: Finanznot der Kommunen bleibt dramatisch"
+     },
+     {
+      "id": "9e39b32af6",
+      "stufe": "wichtig",
+      "titel": "Erste Befunde aus der neuen Trägerstatistik zu stationären Angeboten der Kinder- und Jugendhilfe"
+     },
+     {
+      "id": "e35ca96ff6",
+      "stufe": "wichtig",
+      "titel": "SVR begrüßt Startchancen- und Qualitätsentwicklungsgesetz für Kitas"
+     },
+     {
+      "id": "10db90023d",
+      "stufe": "kurz",
+      "titel": "OECD-Studie: Kita-Personal in Deutschland fühlt sich gestresster als in anderen Ländern"
+     },
+     {
+      "id": "399bf0ac4c",
+      "stufe": "kurz",
+      "titel": "Paritätischer ordnet Referentenentwurf des Rechtsvereinfachungsgesetzes ein"
+     },
+     {
+      "id": "86928eac7b",
+      "stufe": "kurz",
+      "titel": "Prien eröffnet ersten Nationalen Kinder- und Jugendgipfel mit rund 500 jungen Menschen"
+     },
+     {
+      "id": "fe6cb1b9f6",
+      "stufe": "kurz",
+      "titel": "Förderschulen in Rheinland-Pfalz unter Druck – Unterrichtsausfall an der Peter-Jordan-Schule in Mainz"
+     }
+    ],
+    "fruehe-hilfen": [
+     {
+      "id": "4dd22ce4bf",
+      "stufe": "aufmacher",
+      "titel": "Neuer Beirat der Bundesstiftung Frühe Hilfen und des NZFH konstituiert sich"
+     },
+     {
+      "id": "98ef4011ed",
+      "stufe": "wichtig",
+      "titel": "Caritas und SkF: Bei häuslicher Gewalt muss der Schutz von Kindern Vorrang haben"
+     },
+     {
+      "id": "d1924430d1",
+      "stufe": "wichtig",
+      "titel": "Kinderärzt*innen fordern bildschirmfreies Aufwachsen in den ersten drei Lebensjahren"
+     },
+     {
+      "id": "414b4b2435",
+      "stufe": "wichtig",
+      "titel": "ECPAT-Studie „Beyond the surface“: Kinderhandel und Ausbeutung im digitalen Raum"
+     },
+     {
+      "id": "82cabdfc42",
+      "stufe": "kurz",
+      "titel": "Bundesjugendring nimmt Stellung zum EU KIDS Act"
+     }
+    ],
+    "quartiersmanagement": [
+     {
+      "id": "c3b176403b",
+      "stufe": "aufmacher",
+      "titel": "Land gibt 1,9 Millionen Euro für Innenstadt und Rheinufer in Mainz"
+     },
+     {
+      "id": "111f721b15",
+      "stufe": "wichtig",
+      "titel": "Stadtwerke kündigen wegen hohen Defizits Einsparungen bei der MVG an"
+     },
+     {
+      "id": "cce21b3e3a",
+      "stufe": "wichtig",
+      "titel": "IHK warnt vor höherer Gewerbesteuer in Mainz"
+     },
+     {
+      "id": "d96306f2df",
+      "stufe": "kurz",
+      "titel": "Altes ADAC-Haus in der Großen Langgasse: Platz für Wohnen, Gastronomie und Gewerbe geplant"
+     },
+     {
+      "id": "2545976934",
+      "stufe": "kurz",
+      "titel": "Aus Karstadt-Sport wird Kulturhaus am Gutenbergplatz"
+     },
+     {
+      "id": "87e07f9ef8",
+      "stufe": "kurz",
+      "titel": "Neubau des Hochkreisels in Kastel: Busterminal infrage, Änderungen für Mainzer Verkehrsteilnehmer wahrscheinlich"
+     },
+     {
+      "id": "628479a1bf",
+      "stufe": "kurz",
+      "titel": "Kommunalministerium unterstützt Koblenz mit rund 2,9 Millionen Euro für die Stadtentwicklung"
+     },
+     {
+      "id": "60cda46dac",
+      "stufe": "kurz",
+      "titel": "Rund 8,5 Millionen Euro Städtebauförderung für Projekte in St. Goar und Bingen"
+     }
+    ],
+    "drogenhilfe": [
+     {
+      "id": "f5129fbe53",
+      "stufe": "aufmacher",
+      "titel": "RKI-Daten zeigen Handlungsbedarf bei HIV und Virushepatitis unter Menschen mit injizierendem Drogengebrauch"
+     },
+     {
+      "id": "17f5865c04",
+      "stufe": "wichtig",
+      "titel": "Obdachlosigkeit im Winter: Kälteiglus und Angebote in rheinland-pfälzischen Kommunen"
+     },
+     {
+      "id": "496d0792ba",
+      "stufe": "wichtig",
+      "titel": "Innenministerkonferenz: Wohlfahrtsverbände kritisieren Abschiebepläne für obdachlose EU-Ausländer"
+     },
+     {
+      "id": "95e53c975b",
+      "stufe": "wichtig",
+      "titel": "Kinder- und Jugendschutz bei Nikotin und Cannabis: BAJ sensibilisiert Fachkräfte"
+     },
+     {
+      "id": "fc9ed1359e",
+      "stufe": "kurz",
+      "titel": "Kommunalbericht 2026: Finanznot der Kommunen bleibt dramatisch, Spitzenverbände fordern Entlastung"
+     }
+    ]
+   },
+   "claudeHoer": {
+    "jugendhilfeplanung": "Guten Morgen, hier ist das Mainzer Boniblatt für die Jugendhilfeplanung am Freitag, den 4. Dezember.\n\nDie Ausgaben im Mainzer Jugend- und Familienamt steigen deutlich. Vor allem die Personalkosten belasten den Haushalt. Sozialdezernentin Jana Schmöller fordert deshalb mehr Geld von Bund und Land.\n\nZur Finanzlage der Kommunen passt der Kommunalbericht 2026 des Rechnungshofs. Die Finanznot der Kommunen bleibt demnach dramatisch. Die kommunalen Spitzenverbände fordern, die Haushalte auch bei den Ausgaben zu entlasten. Der Bericht zeigt, wie stark die Ausgaben unter anderem für die Eingliederungshilfe steigen.\n\nDie Arbeitsstelle Kinder- und Jugendhilfestatistik stellt erste Befunde aus der neuen Trägerstatistik vor. Sie betreffen die Angebotsstrukturen der stationären Kinder- und Jugendhilfe und beleuchten sie aus zwei Blickwinkeln.\n\nDer Sachverständigenrat begrüßt das Startchancen- und Qualitätsentwicklungsgesetz für Kitas. Es stärke frühe Diagnostik und Förderung in benachteiligten Einrichtungen. Vorgesehen sind bundesweite Sprachstandstests für Vierjährige.\n\nKurz notiert: Eine OECD-Studie zeigt, dass sich Kita-Personal in Deutschland gestresster fühlt als in anderen Ländern. Und in Bonn hat Bundesministerin Karin Prien den ersten Nationalen Kinder- und Jugendgipfel mit rund 500 jungen Menschen eröffnet.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Ein schönes Wochenende, bis Montag.",
+    "fruehe-hilfen": "Guten Morgen, hier ist das Mainzer Boniblatt für die Frühen Hilfen, den Kinderschutz und die Familienbildung am Freitag, den 4. Dezember.\n\nBeim Nationalen Zentrum Frühe Hilfen hat sich der neue Beirat der Bundesstiftung Frühe Hilfen konstituiert. Staatssekretärin Doktor Petra Bahr eröffnete die erste Sitzung.\n\nCaritas und der Sozialdienst katholischer Frauen begrüßen die Reform des Kindschaftsrechts. Bei häuslicher Gewalt müsse der Schutz von Kindern Vorrang haben. Die Verbände fordern verbindliche Fortbildungen für Richterinnen und Richter und den Ausschluss des Umgangsrechts, wenn Gewalt festgestellt ist.\n\nKinderärztinnen und Kinderärzte fordern ein bildschirmfreies Aufwachsen in den ersten drei Lebensjahren. Frühe Mediennutzung gefährde Sprachentwicklung, Bindung und psychische Gesundheit. Der Berufsverband der Kinder- und Jugendärzte und der Drogenbeauftragte Streeck unterstützen die Initiative.\n\nECPAT Deutschland veröffentlicht die Studie Beyond the surface. Sie untersucht die digitale Dimension von Menschenhandel und Ausbeutung von Kindern. Sie zeigt, wie digitale Technologien solche Verbrechen ermöglichen.\n\nKurz notiert: Der Bundesjugendring hat Stellung zum EU KIDS Act genommen, dem Verordnungsvorschlag der Europäischen Kommission zu digitalen Räumen.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Ein schönes Wochenende, bis Montag.",
+    "quartiersmanagement": "Guten Morgen, hier ist das Mainzer Boniblatt für das Quartiermanagement am Freitag, den 4. Dezember.\n\nDas Land Rheinland-Pfalz fördert die Entwicklung der Innenstadt und des Rheinufers in Mainz mit rund 1,9 Millionen Euro. Geplant sind mehr Grünflächen, neue Aufenthaltsangebote und Impulse für eine lebendige Innenstadt.\n\nDie Mainzer Stadtwerke kündigen wegen des hohen Defizits der MVG Einsparungen für 2027 an. Das Defizit wächst seit Jahren stark. Betroffen sein soll auch das Fahrplanangebot.\n\nDie IHK für Rheinhessen warnt vor der geplanten Anhebung der Gewerbesteuer. Mainz würde damit seine Nachbarstädte Frankfurt und Wiesbaden überflügeln. Die Kritik der IHK fällt deutlich aus.\n\nKurz notiert: Der Automobilclub plant am alten ADAC-Haus in der Großen Langgasse Wohnungen, Gastronomie und Gewerbe. Aus Karstadt-Sport am Gutenbergplatz wird ein Kulturhaus. Und beim Neubau des Hochkreisels in Kastel ist das zentrale Busterminal infrage gestellt, was Mainzer Verkehrsteilnehmer treffen dürfte.\n\nAußerdem fließt Städtebauförderung in die Region: rund 2,9 Millionen Euro für Koblenz und rund 8,5 Millionen Euro für St. Goar und Bingen.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Ein schönes Wochenende, bis Montag.",
+    "drogenhilfe": "Guten Morgen, hier ist das Mainzer Boniblatt für die Drogenhilfe am Freitag, den 4. Dezember.\n\nDer Fachverband Drogen- und Suchthilfe verweist auf Daten des Robert Koch-Instituts. Sie zeigen Handlungsbedarf bei HIV und Virushepatitis unter Menschen mit injizierendem Drogengebrauch. Das ist relevant, weil es um Infektionsprävention bei einer besonders gefährdeten Gruppe geht. Für die Drogenhilfe vor Ort heißt das voraussichtlich: Tests, Spritzentausch und Infektionsprävention könnten stärker in den Blick rücken, und eine Abstimmung mit dem Gesundheitswesen wäre zu prüfen.\n\nIn Rheinland-Pfalz ist die Kälte für Menschen ohne Wohnung gefährlich. In der Pfalz stehen wieder Kälteiglus bereit, und auch andere Kommunen haben spezielle Angebote. Weil sich die Zielgruppen überschneiden, dürften Kontaktläden und Streetwork im Winter mit mehr Anfragen rechnen. Absprachen mit der Wohnungslosenhilfe wären zu prüfen.\n\nDie Innenminister der Länder sind sich laut SPIEGEL über einen Vorschlag einig, der die Abschiebung obdachloser EU-Bürger erleichtern soll. Wohlfahrtsverbände kritisieren das, Experten warnen. Das könnte bedeuten, dass obdachlose Menschen für Hilfeangebote schwerer erreichbar werden. Träger der Wohnungslosen- und Suchthilfe sollten die Debatte beobachten.\n\nDie Bundesarbeitsgemeinschaft Kinder- und Jugendschutz informiert zu Nikotin und Cannabis. Fachkräfte der Jugendhilfe sollen junge Menschen im Umgang mit Gefahren stärken. Für die Suchtprävention könnte das eine Grundlage für Fortbildungen und für die Zusammenarbeit mit der Jugendhilfe sein.\n\nKurz notiert: Der Kommunalbericht 2026 des Rechnungshofs sieht die Finanznot der Kommunen weiter als dramatisch an. Die Spitzenverbände fordern Entlastung.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Ein schönes Wochenende, bis Montag."
+   },
+   "claudeTermine": [
+    {
+     "art": "fussball",
+     "tag": "2026-12-05",
+     "wann": "21 Uhr",
+     "titel": "FC Barcelona – Celta de Vigo",
+     "ort": "La Liga",
+     "url": "https://www.fcbarcelona.com/en/football/first-team/matches"
+    },
+    {
+     "art": "fussball",
+     "tag": "2026-12-06",
+     "wann": "16:15 Uhr",
+     "titel": "Athletic Club – Real Madrid",
+     "ort": "La Liga",
+     "url": "https://www.realmadrid.com/de-DE/news/fussball/erste-mannshaft/latest-news/el-athletic-club-real-madrid-se-jugara-el-domingo-6-de-diciembre-a-las-16-15-h-15-11-2026"
+    },
+    {
+     "art": "kino",
+     "tag": "2026-12-10",
+     "wann": "",
+     "titel": "April X",
+     "ort": "Kinostart · Action",
+     "url": "https://www.filmstarts.de/filme-vorschau/de/week-2026-12-10/"
+    },
+    {
+     "art": "markt",
+     "tag": "2026-12-04",
+     "wann": "ab 11 Uhr",
+     "titel": "Weihnachtsmarkt auf den Domplätzen",
+     "ort": "Mainz, Domplätze",
+     "url": "https://mainz.de/en/angebote-entdecken/freizeit/feste-und-veranstaltungen/weihnachtsmarkt"
+    },
+    {
+     "art": "filmtipp",
+     "tag": "2026-12-04",
+     "wann": "",
+     "titel": "Mindhunter",
+     "ort": "Netflix · Krimi-Serie",
+     "url": "https://www.justwatch.com/ch/Serie/Mindhunter"
+    }
+   ],
+   "modelle": {
+    "deepseek-flash": {
+     "denken": "max (Suche: high)",
+     "tarif": "Nebenzeit",
+     "anweisungen": "8cc22aff",
+     "sekunden": 305,
+     "usd": 0.06632,
+     "tokens": {
+      "eingabe": 50199,
+      "cache": 176768,
+      "ausgabe": 70848
+     },
+     "verstoesse": [],
+     "ressorts": {
+      "jugendhilfeplanung": [
+       {
+        "id": "bf4c156364",
+        "stufe": "aufmacher",
+        "titel": "Ausgaben im Mainzer Jugend- und Familienamt steigen deutlich",
+        "thema": "Jugendamtsbudget"
+       },
+       {
+        "id": "9e39b32af6",
+        "stufe": "wichtig",
+        "titel": "Erste Befunde der neuen Trägerstatistik zur stationären Kinder- und Jugendhilfe",
+        "thema": "Trägerstatistik"
+       },
+       {
+        "id": "e35ca96ff6",
+        "stufe": "wichtig",
+        "titel": "SVR begrüßt Startchancen- und Qualitätsentwicklungsgesetz für Kitas",
+        "thema": "Kita-Gesetz"
+       },
+       {
+        "id": "10db90023d",
+        "stufe": "wichtig",
+        "titel": "OECD-Studie: Kita-Personal in Deutschland fühlt sich gestresster als in anderen Ländern",
+        "thema": "Kita-Personal"
+       },
+       {
+        "id": "95e53c975b",
+        "stufe": "kurz",
+        "titel": "BAJ: Kinder- und Jugendschutz bei Nikotin und Cannabis",
+        "thema": "Jugendschutz"
+       },
+       {
+        "id": "fe6cb1b9f6",
+        "stufe": "kurz",
+        "titel": "Förderschulen unter Druck: Unterrichtsausfall an der Peter-Jordan-Schule in Mainz",
+        "thema": "Förderschulen"
+       },
+       {
+        "id": "cce21b3e3a",
+        "stufe": "kurz",
+        "titel": "Höhere Gewerbesteuer: IHK warnt vor Nachteilen für Mainz",
+        "thema": "Gewerbesteuer"
+       },
+       {
+        "id": "fc9ed1359e",
+        "stufe": "kurz",
+        "titel": "Kommunalbericht 2026: Städtetag RLP fordert Entlastung der Kommunen",
+        "thema": "Kommunalfinanzen"
+       },
+       {
+        "id": "9b92aa2a30",
+        "stufe": "kurz",
+        "titel": "Empfehlungen zur Gestaltung inklusiver Sozialräume zum Tag der Menschen mit Behinderung",
+        "thema": "Inklusion"
+       },
+       {
+        "id": "809b6a5b27",
+        "stufe": "kurz",
+        "titel": "Landtagsausschuss befasst sich mit Freundschaftsvertrag der Jugendbeiräte RLP und Oppeln",
+        "thema": "Jugendbeiräte"
+       }
+      ],
+      "fruehe-hilfen": [
+       {
+        "id": "98ef4011ed",
+        "stufe": "aufmacher",
+        "titel": "Bei häuslicher Gewalt muss der Schutz von Kindern Vorrang haben",
+        "thema": "Häusliche Gewalt"
+       },
+       {
+        "id": "d1924430d1",
+        "stufe": "wichtig",
+        "titel": "Kinderärzte fordern bildschirmfreies Aufwachsen in den ersten drei Lebensjahren",
+        "thema": "Mediennutzung"
+       },
+       {
+        "id": "e35ca96ff6",
+        "stufe": "wichtig",
+        "titel": "SVR begrüßt Startchancen- und Qualitätsentwicklungsgesetz für Kitas",
+        "thema": "Kita-Gesetz"
+       },
+       {
+        "id": "10db90023d",
+        "stufe": "wichtig",
+        "titel": "OECD-Studie: Kita-Personal in Deutschland fühlt sich gestresster als in anderen Ländern",
+        "thema": "Kita-Personal"
+       },
+       {
+        "id": "4dd22ce4bf",
+        "stufe": "kurz",
+        "titel": "Neuer Beirat der Bundesstiftung Frühe Hilfen und des NZFH konstituiert",
+        "thema": "Frühe-Hilfen-Beirat"
+       },
+       {
+        "id": "414b4b2435",
+        "stufe": "kurz",
+        "titel": "ECPAT-Studie untersucht Kinderhandel und Ausbeutung im digitalen Raum",
+        "thema": "Kinderhandel"
+       },
+       {
+        "id": "82cabdfc42",
+        "stufe": "kurz",
+        "titel": "DBJR nimmt Stellung zum EU KIDS Act",
+        "thema": "EU KIDS Act"
+       }
+      ],
+      "quartiersmanagement": [
+       {
+        "id": "cee296ae14",
+        "stufe": "aufmacher",
+        "titel": "1,9 Millionen Euro für die Entwicklung von Innenstadt und Rheinufer in Mainz",
+        "thema": "Innenstadt und Rheinufer"
+       },
+       {
+        "id": "60cda46dac",
+        "stufe": "wichtig",
+        "titel": "Rund 8,5 Millionen Euro Städtebauförderung für St. Goar und Bingen",
+        "thema": "BUGA-Förderung"
+       },
+       {
+        "id": "111f721b15",
+        "stufe": "wichtig",
+        "titel": "Hohes Defizit: Stadtwerke kündigen Einsparungen bei der MVG an",
+        "thema": "MVG-Einsparungen"
+       },
+       {
+        "id": "628479a1bf",
+        "stufe": "kurz",
+        "titel": "Kommunalministerium unterstützt Koblenz mit rund 2,9 Millionen Euro",
+        "thema": "Städtebauförderung"
+       },
+       {
+        "id": "87e07f9ef8",
+        "stufe": "kurz",
+        "titel": "Neubau des Hochkreisels in Mainz-Kastel: Was das für Mainz bedeutet",
+        "thema": "Hochkreisel"
+       },
+       {
+        "id": "cce21b3e3a",
+        "stufe": "kurz",
+        "titel": "Höhere Gewerbesteuer: IHK warnt vor Nachteilen für Mainz",
+        "thema": "Gewerbesteuer"
+       }
+      ],
+      "drogenhilfe": [
+       {
+        "id": "f5129fbe53",
+        "stufe": "aufmacher",
+        "titel": "RKI-Daten zeigen Handlungsbedarf bei HIV und Virushepatitis unter injizierenden Drogengebrauchenden",
+        "thema": "HIV und Virushepatitis"
+       },
+       {
+        "id": "95e53c975b",
+        "stufe": "wichtig",
+        "titel": "BAJ sensibilisiert Fachkräfte für Kinder- und Jugendschutz bei Nikotin und Cannabis",
+        "thema": "Nikotin und Cannabis"
+       },
+       {
+        "id": "d1924430d1",
+        "stufe": "kurz",
+        "titel": "Kinderärzte fordern bildschirmfreies Aufwachsen in den ersten drei Lebensjahren",
+        "thema": "Mediennutzung"
+       },
+       {
+        "id": "17f5865c04",
+        "stufe": "kurz",
+        "titel": "Kältehilfe in Rheinland-Pfalz: Wie Obdachlosen im Winter geholfen wird",
+        "thema": "Kältehilfe"
+       },
+       {
+        "id": "496d0792ba",
+        "stufe": "kurz",
+        "titel": "Wohlfahrtsverbände kritisieren Abschiebepläne für obdachlose EU-Ausländer",
+        "thema": "Wohnungslosigkeit"
+       }
+      ]
+     },
+     "hoer": {
+      "jugendhilfeplanung": "Guten Morgen, hier ist das Mainzer Boniblatt für die Jugendhilfeplanung am Freitag, dem 4. Dezember.\n\nDie Ausgaben im Jugend- und Familienamt steigen deutlich. Vor allem die Personalkosten belasten den Haushalt. Sozialdezernentin Jana Schmöller fordert mehr Geld von Bund und Land. Ohne zusätzliche Mittel von dort lassen sich die wachsenden Aufgaben der Kinder- und Jugendhilfe vor Ort kaum noch stemmen.\n\nDie aktuelle Ausgabe von Kom Dat Jugendhilfe nimmt die stationäre Kinder- und Jugendhilfe in den Blick. Sie beleuchtet die vielfältigen Strukturen dieses Feldes und stellt erste Befunde aus der neuen Trägerstatistik vor. Damit wird sichtbar, wie unterschiedlich die Träger aufgestellt sind und wo Vergleichbarkeit erst noch entsteht.\n\nBeim Kita-Gesetz meldet sich der Sachverständigenrat zu Wort. Er begrüßt das Startchancen- und Qualitätsentwicklungsgesetz, das frühe Diagnostik und gezielte Förderung in benachteiligten Einrichtungen stärkt. Sprachstandstests für Vierjährige sollen dazu beitragen, Bildungsungleichheit zu verringern.\n\nAuch die OECD-Studie TALIS Starting Strong 2024 gehört zu den wichtigen Meldungen. Sie zeigt, dass sich das Kita-Personal in Deutschland gestresster fühlt als in anderen Ländern. Die Untersuchung benennt die Faktoren, die pädagogisch Tätige im Berufsalltag besonders belasten.\n\nKurz notiert. An der Peter-Jordan-Schule in Mainz fällt Unterricht aus, die Förderschule steht unter Druck. Die Industrie- und Handelskammer warnt vor Nachteilen für Mainz, sollte die Gewerbesteuer steigen. Und der Städtetag Rheinland-Pfalz fordert im Kommunalbericht 2026 eine spürbare Entlastung der Kommunen.\n\nAlle Meldungen und Quellen stehen auf der Seite. Bis Montag.",
+      "fruehe-hilfen": "Guten Morgen, hier ist das Mainzer Boniblatt für die Frühen Hilfen, den Kinderschutz und die Familienbildung am Freitag, dem 4. Dezember.\n\nBei häuslicher Gewalt muss der Schutz von Kindern Vorrang haben. Caritas und Sozialdienst katholischer Frauen begrüßen die Reform des Kindschaftsrechts, die die Kinderrechte stärkt. Sie fordern verbindliche Fortbildungen für Richterinnen und Richter. Und sie verlangen, dass das Umgangsrecht ausgeschlossen wird, wenn Gewalt festgestellt wurde.\n\nKinderärzte setzen sich für ein bildschirmfreies Aufwachsen in den ersten drei Lebensjahren ein. Der Berufsverband der Kinder- und Jugendärzte und der Drogenbeauftragte unterstützen die Initiative. Sie warnen, dass frühe Mediennutzung Sprachentwicklung, Bindung und psychische Gesundheit gefährdet.\n\nBeim Kita-Gesetz meldet sich der Sachverständigenrat zu Wort. Er begrüßt das Startchancen- und Qualitätsentwicklungsgesetz, das frühe Diagnostik und Förderung in benachteiligten Einrichtungen stärkt. Sprachstandstests für Vierjährige sollen Bildungsungleichheit verringern.\n\nDazu kommt die OECD-Studie TALIS Starting Strong 2024. Sie zeigt, dass sich das Kita-Personal in Deutschland gestresster fühlt als in anderen Ländern. Die Studie benennt die Faktoren, die pädagogisch Tätige im Berufsalltag besonders belasten.\n\nKurz notiert. Der neue Beirat der Bundesstiftung Frühe Hilfen und des Nationalen Zentrums Frühe Hilfen hat sich konstituiert. Eine Studie der Organisation ECPAT untersucht Kinderhandel und Ausbeutung im digitalen Raum. Und der Deutsche Bundesjugendring nimmt Stellung zum EU KIDS Act.\n\nAlle Meldungen und Quellen stehen auf der Seite. Bis Montag.",
+      "quartiersmanagement": "Guten Morgen, hier ist das Mainzer Boniblatt für das Quartiermanagement am Freitag, dem 4. Dezember.\n\n1,9 Millionen Euro für die Entwicklung von Innenstadt und Rheinufer. Das Land fördert Mainz mit rund 1,9 Millionen Euro. Das Geld soll mehr Grünflächen, neue Aufenthaltsangebote und Impulse für eine lebendige Innenstadt bringen. Für die City und die angrenzenden Stadtteile ist das ein deutliches Signal, dass die Aufwertung öffentlicher Räume weitergeht.\n\nRund 8,5 Millionen Euro Städtebauförderung gehen nach St. Goar und Bingen. Staatssekretärin Vanessa Fischer übergab die Förderbescheide im Rahmen der Tour zur Bundesgartenschau. Damit werden Projekte in beiden Städten unterstützt.\n\nDie Mainzer Stadtwerke kündigen Einsparungen bei der Mainzer Verkehrsgesellschaft an. Das Defizit der Verkehrsgesellschaft wächst seit Jahren stark an. Für 2027 sind Einsparungen geplant, die auch das Fahrplanangebot betreffen sollen. Das trifft alle, die in den Stadtteilen auf Bus und Straßenbahn angewiesen sind.\n\nKurz notiert. Der Hochkreisel in Mainz-Kastel wird neu gebaut, und die Meldung ordnet ein, was das für Mainz bedeutet. Außerdem warnt die Industrie- und Handelskammer vor Nachteilen für Mainz, sollte die Gewerbesteuer steigen.\n\nAlle Meldungen und Quellen stehen auf der Seite. Bis Montag.",
+      "drogenhilfe": "Guten Morgen, hier ist das Mainzer Boniblatt für die Drogenhilfe am Freitag, dem 4. Dezember.\n\nDer Fachverband Drogen- und Suchthilfe verweist auf Daten des Robert Koch-Instituts. Diese zeigen bei Menschen mit injizierendem Drogengebrauch Handlungsbedarf bei HIV und Virushepatitis. Relevant ist das, weil Infektionen in dieser Gruppe oft spät erkannt werden und die Angebote viele Menschen nur schwer erreichen. Für die Drogenhilfe vor Ort heißt das voraussichtlich: Harm Reduction gewinnt weiter an Bedeutung. Spritzentausch, Safer-Use-Angebote sowie niedrigschwellige Test- und Impfangebote könnten ausgebaut werden.\n\nDie Bundesarbeitsgemeinschaft Kinder- und Jugendschutz informiert über die gesetzlichen Schutzregelungen bei Nikotin und Cannabis. Sie will Fachkräfte der Jugendhilfe befähigen, junge Menschen im Umgang mit den Gefahren zu stärken. Wichtig ist das, weil sich Konsumformen und Bezugswege verändern und Fachkräfte früh ansprechbar sein müssen. Das könnte bedeuten, dass Suchtprävention in Schule, Kita und Jugendarbeit ihre Materialien und Fortbildungen stärker an den Schutzregeln für Nikotin und Cannabis ausrichtet. Die Verzahnung mit dem Jugendschutz wäre ein Handlungsfeld für Beratungsstellen.\n\nKurz notiert. In Rheinland-Pfalz zeigt sich, wie obdachlosen Menschen im Winter mit Kältehilfe geholfen wird. Und die Wohlfahrtsverbände kritisieren Abschiebepläne für obdachlose EU-Ausländer.\n\nAlle Meldungen und Quellen stehen auf der Seite. Bis Montag."
+     },
+     "hintergrund": {
+      "suchen": 0,
+      "abrufe": 0,
+      "hinweis": "alle Ressorts haben mindestens 3 Meldungen – kein Hintergrund nötig"
+     },
+     "gremien": {
+      "hinweis": "keine neue Sitzung zum Vergleichen"
+     },
+     "termine": {
+      "tokens": {
+       "eingabe": 29960,
+       "cache": 170752,
+       "ausgabe": 16149
+      },
+      "usd": 0.03045,
+      "sekunden": 76.1,
+      "suchen": 15,
+      "abrufe": 6,
+      "verstoesse": [],
+      "termine": [
+       {
+        "art": "fussball",
+        "tag": "2026-12-06",
+        "wann": "16:15 Uhr",
+        "titel": "Athletic Bilbao – Real Madrid",
+        "ort": "La Liga",
+        "url": "https://www.laliga.com/en-ES/match/temporada-2026-2027-laliga-ea-sports-athletic-club-real-madrid-15"
+       },
+       {
+        "art": "fussball",
+        "tag": "2026-12-06",
+        "wann": "21 Uhr",
+        "titel": "FC Barcelona – Celta de Vigo",
+        "ort": "La Liga",
+        "url": "https://www.fcbarcelona.com/en/news/4615401/"
+       },
+       {
+        "art": "kino",
+        "tag": "2026-12-10",
+        "wann": "",
+        "titel": "Avengers 5: Doomsday",
+        "ort": "Kinostart · Action",
+        "url": "https://www.filmstarts.de/filme-vorschau/de/monat/monat-2026-12/"
+       },
+       {
+        "art": "serie",
+        "tag": "2026-12-09",
+        "wann": "",
+        "titel": "Rauls – Die Scammer",
+        "ort": "Netflix · Krimi-Serie",
+        "url": "https://kinocheck.de/news/ugv5th/alle-neuheiten-im-streaming-dezember-2026-kinocheck-streaming-guide"
+       },
+       {
+        "art": "spiel",
+        "tag": "2026-12-04",
+        "wann": "",
+        "titel": "Monster Hunter Wilds",
+        "ort": "Nintendo Switch 2",
+        "url": "https://www.gamereactor.nl/nintendo-dateert-de-switch-line-up-van-december-2026-monster-hunter-wilds/"
+       },
+       {
+        "art": "spiel",
+        "tag": "2026-12-11",
+        "wann": "",
+        "titel": "Path of Exile 2",
+        "ort": "PC, Xbox Series X|S",
+        "url": "https://algvets.org/all-news/december-2026-video-game-releases/"
+       },
+       {
+        "art": "filmtipp",
+        "tag": "2026-12-04",
+        "wann": "",
+        "titel": "Wer ermordete die Witwe des Bankers?",
+        "ort": "Netflix · True-Crime-Doku",
+        "url": "https://www.fernsehserien.de/filme/wer-ermordete-die-witwe-des-bankers"
+       }
+      ]
+     }
+    }
+   }
   }
  ],
- "info": "DeepSeek-Schattenlauf, geschrieben von werkzeuge/schatten.mjs. Je Ausgabe: Claudes Arbeit und die von DeepSeek aus denselben Vorgaben – Auswahl mit Hörfassung, Gremien-Notizen, „Was geht?“ – mit Tokens und Kosten in US-Dollar."
+ "info": "DeepSeek-Schattenlauf, geschrieben von werkzeuge/schatten.mjs. Je Ausgabe: Claudes Arbeit und die von DeepSeek aus denselben Vorgaben – Auswahl, Hintergrund, Hörfassung, Gremien-Notizen, „Was geht?“ – mit Tokens, Kosten in US-Dollar und den Regelverstößen nach derselben Prüfung wie bei Claude (redaktion.mjs)."
 }
