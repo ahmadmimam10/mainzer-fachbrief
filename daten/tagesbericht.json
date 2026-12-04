@@ -1,6 +1,36 @@
 {
  "berichte": [
   {
+   "datum": "2026-12-04",
+   "erstellt": "2026-12-04T04:03:54.449Z",
+   "weg": "morgenlauf",
+   "ampel": "achtung",
+   "kurz": "Lief, mit einem Hinweis: Abruf.",
+   "punkte": [
+    {
+     "t": "Abruf",
+     "a": "achtung",
+     "x": "Stand von 04:35 Uhr, kam über GitHubs Zeitplan. 82 von 83 Quellen in Ordnung, gestört: ratsinfo. 157 Kandidaten gesichtet. Volle Abrufe in den 24 Stunden davor: 7."
+    },
+    {
+     "t": "Ausgabe",
+     "a": "gut",
+     "x": "Erschienen um 05:03 Uhr. Jugendhilfeplanung 8 · Frühe Hilfen 5 · Quartiermanagement 8 · Drogenhilfe 5."
+    },
+    {
+     "t": "Was geht?",
+     "a": "gut",
+     "x": "5 Einträge, davon 1 Tipp. Fußball: FC Barcelona, Real Madrid."
+    },
+    {
+     "t": "Verbrauch",
+     "a": "gut",
+     "x": "Morgenausgabe: etwa 4 % des 5-Stunden-Kontingents im 20-€-Tarif (Schätzung; 112 Tsd. Tokens neu gelesen, 20 Tsd. geschrieben, 2,6 Minuten)."
+    }
+   ],
+   "redaktion": "Im Quartiermanagement und in den Frühen Hilfen reichten die Kandidaten, auch in der Drogenhilfe; es war kein Hintergrund nötig. Spanien und Ägypten haben im Zeitraum kein Länderspiel belegt (keine Suche nach Terminen gefunden), Technik und Spiele ließen sich nicht belegen. Ratsinfo steht auf gestört, weil die Seite im Dezember nur zwei nicht gesuchte Sitzungen zeigt; kein Strukturfehler."
+  },
+  {
    "datum": "2026-12-03",
    "erstellt": "2026-12-03T04:04:31.976Z",
    "weg": "morgenlauf",

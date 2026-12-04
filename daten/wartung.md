@@ -4,6 +4,8 @@ Protokoll der Quellenreparaturen durch die Morgenroutine (REDAKTION.md, Abschnit
 Neueste Einträge oben, eine Zeile je Quelle und Eingriff:
 `- JJJJ-MM-TT · <id> · was geändert wurde (alt → neu) · Ergebnis`
 
+- 2026-12-04 · ratsinfo · nicht geändert · Probe offline: Seite lädt, zeigt im Dezember nur Klimaschutzbeirat und Vergabeausschuss (kein gesuchtes Gremium); keine Strukturstörung, Leser unverändert
+
 ## 2026-11-30 · Qualitätsprüfung
 
 - Lage: 55 ok, 1 auffällig (dji, HTTP 415 wechselhaft; Probe von hier liefert 30 Einträge – Netzaussetzer, nicht angefasst), 1 still (agj), startchancen pausiert. Keine Versuche, keine Schnappschüsse.
