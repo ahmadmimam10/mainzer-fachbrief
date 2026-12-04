@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-04T17:37:52.403Z",
+ "stand": "2026-12-04T21:37:52.598Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -9,7 +9,7 @@
    "ok": true,
    "treffer": 0,
    "zustand": "gestoert",
-   "hinweis": "seit 26 Läufen keine brauchbaren Treffer (zuletzt Treffer am 30.11., 13:36) – Seitenstruktur prüfen (Sonderleser)"
+   "hinweis": "seit 27 Läufen keine brauchbaren Treffer (zuletzt Treffer am 30.11., 13:36) – Seitenstruktur prüfen (Sonderleser)"
   },
   {
    "id": "stadt-mainz",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 171,
+   "treffer": 173,
    "zustand": "ok",
-   "hinweis": "unauffällig – 171 Treffer"
+   "hinweis": "unauffällig – 173 Treffer"
   },
   {
    "id": "merkurist",
@@ -416,10 +416,10 @@
    "name": "Deutscher Bildungsserver",
    "kurz": "Bildungsserver",
    "ebene": "fach",
-   "ok": true,
-   "treffer": 12,
+   "ok": false,
+   "treffer": 0,
    "zustand": "ok",
-   "hinweis": "unauffällig – 12 Treffer, 1 neuer Kandidat verworfen (Zeitüberschreitung (10 s))"
+   "hinweis": "letzter Abruf nicht erreichbar (www.bildungsserver.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
   },
   {
    "id": "sozial-de",
@@ -688,8 +688,8 @@
    "ebene": "bund",
    "ok": false,
    "treffer": 0,
-   "zustand": "ok",
-   "hinweis": "letzter Abruf nicht erreichbar (www.recht.bund.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
+   "zustand": "auffaellig",
+   "hinweis": "seit 25 Stunden nicht erreichbar: www.recht.bund.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
   },
   {
    "id": "tagesschau",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 364,
+   "treffer": 372,
    "zustand": "ok",
-   "hinweis": "unauffällig – 364 Treffer"
+   "hinweis": "unauffällig – 372 Treffer"
   },
   {
    "id": "aerztezeitung",
