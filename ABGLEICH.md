@@ -282,3 +282,108 @@ neue Regel dazu nur mit mehr Belegen und im Nachtest erprobt.
   Häkchen zeigen, dass zu viel oder das Falsche hineinkommt.
 - *Seitenprüfung:* Die Grenze für `docs/daten/ausgaben.json` ist von 160 auf 280 kB angehoben (Ursache gewollt: vierter
   Bereich, Hörfassungen je Bereich, Hintergrund, „Was geht?“; gepackt übertragen werden nur rund 46 kB).
+
+### Runde 2 (27. November – 3. Dezember 2026) – Anpassung am 4. Dezember
+
+Alle fünf Ausgaben entstanden noch mit den alten Anweisungen (Schattenlauf vor dem Umbau vom 3.12., Claude vor den Regeln
+vom 3.12.) – ihre Wirkung zeigt erst Runde 3. Die Häkchen vom 27.11., 30.11. und 1.12. hat die nachgeholte Anpassung schon
+ausgewertet; neu sind die vom 2. und 3.12. (erstmals mit der Drogenhilfe). Der Dienst war aus der Cloud nicht erreichbar
+(`stimmen.mjs holen`: „fetch failed“) – ausgewertet wurde der Stand von `daten/abgleich-stimmen.json` (alle fünf Ausgaben
+mit Häkchen).
+
+**Kennzahlen** (`node werkzeuge/stimmen.mjs abgleich --runde=2`):
+
+| | Runde 1 | Runde 2 (alle 5) | davon 2. und 3.12. |
+|---|---|---|---|
+| Übereinstimmung (DeepSeek wählt, was Claude wählt) | 64 % | 65 % (69 von 106; DeepSeek 92) | 64 % (27 von 42; DeepSeek 43) |
+| Treffer | Claude 90 % · DeepSeek 96 % | Claude 87 % · DeepSeek 88 % | Claude 88 % · DeepSeek 79 % |
+| Vollständigkeit | Claude 91 % · DeepSeek 74 % | Claude 88 % · DeepSeek 78 % | Claude 84 % · DeepSeek 77 % |
+| Einzelgänger, die rein sollen | nur Claude 73 % · nur DeepSeek 77 % | nur Claude 62 % · nur DeepSeek 52 % | nur Claude 67 % · nur DeepSeek 44 % |
+| Gremien-Notizen angekreuzt | 11 von 11 je Seite | keine abweichenden Notizen (0 von 0) | – |
+
+Je Ausgabe gemeinsam/Claude/DeepSeek: 27.11. 19/25/22 · 30.11. 14/22/16 · 1.12. 9/17/11 · 2.12. 17/24/23 · 3.12. 10/18/20.
+DeepSeeks Treffer fiel am 2. und 3.12. auf 79 %: 9 nicht gewollte Einzelgänger (vorher 2), vor allem Füllstoff und
+Kommunalfinanzen in der Drogenhilfe – beides mit den alten Anweisungen, die noch „mindestens drei Beiträge“ verlangten.
+
+**Regelverstöße DeepSeeks** (nachgeprüft mit `pruefen` aus `redaktion.mjs`, soweit es die alten Ausgaben zulassen –
+Format, Dachzeile und Icon gab es im alten Schattenlauf noch nicht):
+- 1.12.: Hörfassung fehlt (Frühe Hilfen, Drogenhilfe) – 2 Verstöße. Abgedeckt durch Hinweis 7 und die Wiederholung bei
+  kaputten Antworten (seit 3.12.). Knapp: 2.12. Quartiermanagement 931 Zeichen (Grenze 900).
+- „Was geht?“: 27.11. fünf und 30.11. sechs Einträge mit Arten, die es nicht mehr gibt; 1.12. 11 statt höchstens 8 Termine.
+  Ursache war die alte Vorgabe des Schattenlaufs (6 bis 14 Termine, alte Artenliste), seit 3.12. ersetzt durch dieselbe Lage
+  wie bei Claude. 2. und 3.12.: keine Verstöße. „serie“, „technik“, „cafe“ (alte Prüfung) sind keine Verstöße.
+- Fußball: nur die vier Mannschaften ✓. Gremien: keine Verstöße. Keine erfundenen Kennungen.
+
+**Muster in den neuen Häkchen (2. und 3.12.)**
+
+1. *Aktionen und Mitmachformate – beide Seiten zu großzügig* (3 nicht angekreuzt): klicksafe-Schulstunde mit 65.000
+   Teilnehmenden (3.12., Claude in der Jugendhilfeplanung und DeepSeek in den Frühen Hilfen), Start der Leseförderaktionen
+   „Adventskalender“ und „Dezembergeschichten“ (2.12., DeepSeek). Gewollt dagegen der Protest-Adventskalender der
+   Alleinerziehenden zur Einkommensgrenze beim Unterhaltsvorschuss (2.12., beide) – eine Stellungnahme zu einem laufenden
+   Vorhaben. Keine bestehende Regel deckte das ab (die zu Forderungen und Appellen meint Positionen, nicht Aktionen) →
+   neue Auswahlregel.
+2. *Kommunalfinanzen in der Drogenhilfe – DeepSeek zu großzügig* (2 nicht, 1 angekreuzt): gewollt der Kommunalbericht des
+   Landesrechnungshofs mit den Sozialausgaben als Belastung (2.12.); nicht gewollt die Forderung eines Oberbürgermeisters,
+   Kommunen dürften nicht wieder Leidtragende sein (2.12.), und das Rekorddefizit der Kommunen als Aufmacher (3.12. – eine
+   Folgemeldung zum selben Bericht, in der Jugendhilfeplanung bei beiden gemeinsam). Die Vorgabe des Herausgebers vom 3.12.
+   bleibt; Hinweis 6 ist geschärft.
+3. *Indirektes in der Drogenhilfe bestätigt* (6 DeepSeek-Meldungen angekreuzt, die Claude damals noch nicht nehmen sollte):
+   Kälteschutz für Wohnungslose, Großrazzia gegen Schwarzarbeit und illegales Glücksspiel, Geldwäsche über Hawala für den
+   Drogenhandel, Jugendschutz-Newsletter der BAJ, dazu der Kommunalbericht. Das bestätigt die Lockerung vom 3.12. – keine
+   Änderung, Claude befolgt sie seit dem 4.12.
+4. *Mehrfachnennung* (beide Seiten): die Einsamkeits-Umfrage unter Kindern und Jugendlichen setzte Claude nur in die Frühen
+   Hilfen, DeepSeek nur in die Jugendhilfeplanung – angekreuzt für beide; den BAJ-Newsletter ließ Claude in der Drogenhilfe,
+   DeepSeek in der Jugendhilfeplanung aus; die Stellungnahme eines Familienverbands zum Elterngeld-Entwurf fehlte bei
+   DeepSeek ganz (gewollt in beiden Ressorts). Abgedeckt durch die Regel zur Mehrfachnennung, „Forderungen und Appelle“ und
+   Hinweis 2 (alle seit 3.12.) – Hinweis 2 um Einsamkeit, Studien und Umfragen ergänzt.
+5. *Quartiermanagement:* DeepSeek verpasste Kleines aus den vier Stadtteilen, das nur einen Ort nennt (kein „Lichtermeer“ im
+   Zollhafen – Neustadt; Brand auf dem ZDF-Gelände – Lerchenberg) und die Neuordnung der Grundschulbezirke (nur in der
+   Jugendhilfeplanung). Abgedeckt durch Hinweise 2 und 5 (seit 4.12.); Hinweis 5 nennt jetzt Orte als Beispiele. Zu
+   großzügig waren beide bei Bauten von Unternehmen und Service-Technik: Sparkassen-Hauptstelle (Claude), Umspannwerk der
+   Mainzer Netze (DeepSeek), Austausch der Parkscheinautomaten (Claude) → Regel „Quartiermanagement“ um Beispiele ergänzt.
+   Den „0-Euro-Samstag“ nahmen beide (nicht gewollt) – seit 3.12. geregelt.
+6. *Füllstoff, schon geregelt:* Bewerbungsaufrufe (UN-Jugenddelegierte, Kinder- und Jugendpreis) und die Böllerverbot-Forderung
+   von 95 Organisationen (3.12., DeepSeek, nicht gewollt) – Hinweis 9 und „Forderungen und Appelle“ kamen erst danach.
+7. *Wiederholungen* (offen seit Runde 1): neue Belege – der VAMV-Adventskalender in den Frühen Hilfen am Tag nach dem
+   Protest-Adventskalender (Claude, nicht gewollt) und das Rekorddefizit nach dem Kommunalbericht (DeepSeek, Drogenhilfe, nicht
+   gewollt); dagegen war die Einsamkeits-Umfrage am Folgetag in der Jugendhilfeplanung gewollt. Weiter keine Regel: Der erste
+   Versuch hat im Nachtest viel Gewolltes gekostet, ein neuer braucht einen Nachtest (von Hand, siehe oben).
+8. *Gremien:* keine abweichenden Notizen in der Runde, nichts auszuwerten.
+
+**Änderungen** (eine neue Regel, drei geschärfte; Gewichtung und Gremien-Notizen unverändert)
+
+- `REDAKTION.md`, „Auswahlregeln“, **neu** (vor „Demokratieförderung“, Muster 1):
+  „**Aktionen und Mitmachformate** von Ministerien, Verbänden und Initiativen (Schulstunden, Lese- und Adventsaktionen,
+  Mitmach- und Ideenwettbewerbe) bleiben draußen – ihr Start ebenso wie ihre Teilnehmerzahlen. Hinein gehört eine Aktion
+  nur, wenn sie eine fachliche Neuigkeit trägt (Stellungnahme zu einem laufenden Vorhaben, neue Daten) oder in Mainz
+  stattfindet.“
+- `REDAKTION.md`, „Auswahlregeln“, Regel „Quartiermanagement“, geschärft (Muster 5):
+  vorher „… und Service- oder Werbeaktionen (Gratis-Samstag im Nahverkehr, neue Carsharing-Stationen).“ → nachher „…,
+  Service- oder Werbeaktionen (Gratis-Samstag im Nahverkehr, neue Carsharing-Stationen, Austausch von Parkscheinautomaten)
+  und Bauten einzelner Unternehmen und Versorger (Bankgebäude, Umspannwerk), die keine Stadtteil- oder Stadtentwicklung der
+  Stadt berühren.“
+- `daten/deepseek-hinweise.md`, Hinweis 2, geschärft (Muster 4): vorher „Gewalt in Heimen und Einrichtungen, Kinderarmut,
+  Armut und Gesundheit von Kindern: …“ → nachher „Gewalt in Heimen und Einrichtungen, Kinderarmut, Armut, Gesundheit und
+  Einsamkeit von Kindern (auch Studien und Umfragen dazu): Jugendhilfeplanung **und** Frühe Hilfen.“
+- `daten/deepseek-hinweise.md`, Hinweis 5, geschärft (Muster 5): neu „… (Kunst am Bürgerhaus, Nahversorgung, Ortsbeirat,
+  ein Brand) – auch wenn nur ein Ort darin genannt ist (Zollhafen = Neustadt, ZDF-Gelände = Lerchenberg)“ und „Schulen und
+  Schulbezirke“ statt „Schulbau“; sonst gleicher Inhalt, kürzer gefasst.
+- `daten/deepseek-hinweise.md`, Hinweis 6, geschärft (Muster 2): vorher „… Glücksspiel, Wohnungslosigkeit, Kommunalfinanzen
+  mit Folgen für soziale Träger.“ → nachher „… größere Razzien und Verfahren (Drogenhandel, Geldwäsche), Glücksspiel,
+  Wohnungslosigkeit. Kommunalfinanzen höchstens eine, nur wenn sie Sozialausgaben, Träger oder Beratung ausdrücklich nennt –
+  nicht Defizite allein, Folgemeldungen zum selben Bericht, Appelle von Politikern.“ Außerdem „HIV und Hepatitis“ bei den
+  Berichten, die immer hineingehören (Profil: Infektionsprävention; am 2.12. verpasste DeepSeek die Mainzer Meldung zum
+  Welt-Aids-Tag).
+
+Nicht geändert: keine neuen Richtwerte, keine Regel zu Wiederholungen (Muster 7), nichts zur Hörfassung (Hinweis 7 reicht,
+seit 2.12. keine Verstöße), Gremien-Notizen (keine Belege). Die Datei hat weiter neun Hinweise.
+
+**Prüfung:** `redaktion.mjs vorbereiten` ✓ (153 Kandidaten für den 4.12.), `schatten.mjs --probe` ✓ (heute noch keine
+Ausgabe; mit `--datum=2026-12-03`: Auswahl 27 018 Zeichen Regeln / 133 Kandidaten, Hintergrund Drogenhilfe, Hörfassung
+3 Ressorts, „Was geht?“ ✓; die neuen Hinweise stehen in den Anweisungen), `seite-pruefen.mjs`: keine Befunde. Kein Nachtest
+(nur von Hand startbar).
+
+**Für Runde 3** (erste ganze Runde mit den Anweisungen vom 3./4.12.): Fällt DeepSeeks Füllstoff weg (Treffer wieder über
+90 %)? Steigt die Vollständigkeit über 80 % (Mehrfachnennung, Quartiermanagement)? Wie viel Indirektes nimmt die Drogenhilfe –
+und bleibt es bei höchstens einer Meldung zu Kommunalfinanzen? Stimmen beide bei Aktionen überein? Weitere Belege zu
+Wiederholungen sammeln; ein Nachtest dazu vor Runde 4 wäre sinnvoll.

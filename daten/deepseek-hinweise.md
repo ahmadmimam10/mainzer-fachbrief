@@ -1,7 +1,7 @@
 <!-- Zusätzliche Hinweise nur für DeepSeek (Schattenlauf). werkzeuge/schatten.mjs hängt alles unterhalb dieser Zeile an
      DeepSeeks Anweisungen an (Auswahl, Hintergrund, Hörfassung, Gremien). Gepflegt von den Anpassungs-Läufen des Abgleichs
      (ABGLEICH.md). Regeln, die für beide gelten, gehören in REDAKTION.md – hier steht nur, was DeepSeek zusätzlich braucht.
-     Stand: 3.12.2026 – nachgeholte Anpassung nach Runde 1 (Häkchen vom 20.11. bis 1.12.), im Nachtest erprobt. -->
+     Stand: 4.12.2026 – Anpassung nach Runde 2 (Häkchen bis 3.12.); Hinweise 2, 5 und 6 geschärft. -->
 
 1. **Wie viel?** Richtwert aus den bisherigen Ausgaben, nur Meldungen aus den Kandidaten: Jugendhilfeplanung 8 bis 10,
    Frühe Hilfen 4 bis 6, Quartiermanagement 6 bis 8, Drogenhilfe meist 1 bis 4 – an dünnen Tagen weniger, an Tagen mit
@@ -14,7 +14,8 @@
      Pflegeeltern, Mutterschutz): Jugendhilfeplanung **und** Frühe Hilfen.
    - Kita-Versorgung für Familien mit kleinen Kindern (fehlende Plätze, Kita-Preis, Kita-Fachkräfte, Kindertagespflege):
      Jugendhilfeplanung **und** Frühe Hilfen.
-   - Gewalt in Heimen und Einrichtungen, Kinderarmut, Armut und Gesundheit von Kindern: Jugendhilfeplanung **und** Frühe Hilfen.
+   - Gewalt in Heimen und Einrichtungen, Kinderarmut, Armut, Gesundheit und Einsamkeit von Kindern (auch Studien und
+     Umfragen dazu): Jugendhilfeplanung **und** Frühe Hilfen.
    - Mainzer Haushalt, Stadtrat, Schulen und Schulbau in Mainz: Jugendhilfeplanung **und** Quartiermanagement.
 3. **Jugendhilfeplanung: nicht zu streng.** Hinein gehören – meist als `kurz` – auch die Finanzlage der Kommunen und der
    Stadt Mainz (Defizite, Schulden, Steuern, Haushaltsstreit) und Haushaltsposten für Kinder, Jugend und Familie – nicht
@@ -26,15 +27,15 @@
    Eltern in schwierigen Lagen (Trennung, Trauer um ein Kind), der Schutz junger Menschen im Netz und Gewalt gegen Frauen
    (siehe Auswahlregeln).
 5. **Quartiermanagement: die vier Stadtteile und die ganze Stadt.** Aus Lerchenberg, Neustadt, Mombach und
-   Hartenberg-Münchfeld gehört auch Kleines hinein (Kunst am Bürgerhaus, Nahversorgung, Ortsbeirat). Dazu gesamtstädtische
-   Mainzer Themen (siehe Auswahlregeln): Haushalt und Stadtrat, Hochbrücke, Straßenbahn, Umleitungen, Parkgebühren, Schulbau,
-   große Entwicklungsflächen – meist als `kurz`. Gemeint ist Mainz: Finanzen des Landes oder aller Kommunen gehören nicht ins
-   Quartiermanagement. Berichten zwei Meldungen Verschiedenes zum selben Vorhaben, dürfen beide hinein.
-6. **Drogenhilfe: direkt und in Maßen indirekt.** Berichte und Warnungen der Suchtfachwelt (REITOX, Frühwarnsystem,
-   Drogentodesfälle, RKI, DHS, konturen.de, Drogenbeauftragter) immer. Dazu – meist `kurz`, höchstens zwei bis drei am Tag –
-   was indirekt passt (Profil, Vorgabe vom 3.12.): größere Razzien und Verfahren gegen Drogenhandel, Glücksspiel,
-   Wohnungslosigkeit, Kommunalfinanzen mit Folgen für soziale Träger. Nicht: kleine Polizei-Einzelmeldungen, Jugendschutz
-   ohne Suchtmittel. Ein dünnes Ressort ist in Ordnung – dafür gibt es den Hintergrund.
+   Hartenberg-Münchfeld gehört auch Kleines hinein (Kunst am Bürgerhaus, Nahversorgung, Ortsbeirat, ein Brand) – auch wenn nur
+   ein Ort darin genannt ist (Zollhafen = Neustadt, ZDF-Gelände = Lerchenberg). Dazu Gesamtstädtisches (siehe Auswahlregeln):
+   Haushalt und Stadtrat, Hochbrücke, Straßenbahn, Umleitungen, Parkgebühren, Schulen und Schulbezirke, große
+   Entwicklungsflächen – meist `kurz`. Nicht: Finanzen des Landes oder aller Kommunen. Verschiedenes zum selben Vorhaben: beide.
+6. **Drogenhilfe: direkt und in Maßen indirekt.** Berichte der Suchtfachwelt (REITOX, Frühwarnsystem, Drogentote, RKI, DHS,
+   konturen.de, Drogenbeauftragter, HIV und Hepatitis) immer. Dazu meist `kurz`, höchstens zwei bis drei am Tag, was indirekt
+   passt: größere Razzien und Verfahren (Drogenhandel, Geldwäsche), Glücksspiel, Wohnungslosigkeit. Kommunalfinanzen höchstens
+   eine, nur wenn sie Sozialausgaben, Träger oder Beratung ausdrücklich nennt – nicht Defizite allein, Folgemeldungen zum
+   selben Bericht, Appelle von Politikern. Nicht: Polizei-Einzelmeldungen, Jugendschutz ohne Suchtmittel. Dünn ist erlaubt.
 7. **Hörfassung: 900 bis 2800 Zeichen, auch bei wenigen Meldungen.** Mehrmals waren Texte zu kurz (825 bis 858 Zeichen) oder
    fehlten. Bei wenigen Meldungen ausführlicher erzählen – Zahlen, Folgen und Einordnung aus Kurztext und „bedeutung“.
 8. **Kennungen genau abschreiben.** Jede `id` Zeichen für Zeichen aus der Liste übernehmen – einmal war ein Buchstabe vertauscht.

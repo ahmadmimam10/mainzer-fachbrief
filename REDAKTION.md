@@ -241,6 +241,9 @@ Englische Quellen (z. B. EUDA): `titel`, `kurz` und `bedeutung` auf Deutsch schr
   Anlass bleiben draußen (Kinderrechte ins Grundgesetz, mehr Mitbestimmung, Zehn-Punkte-Pläne). Stellungnahmen zu einem
   laufenden Vorhaben – Gesetzentwurf, Reform, Haushalt, Kürzung bei Leistungen für Familien und junge Menschen (Elterngeld,
   Regelsätze, Unterhaltsvorschuss, Startchancen) – gehören dagegen hinein, meist als `kurz`.
+- **Aktionen und Mitmachformate** von Ministerien, Verbänden und Initiativen (Schulstunden, Lese- und Adventsaktionen,
+  Mitmach- und Ideenwettbewerbe) bleiben draußen – ihr Start ebenso wie ihre Teilnehmerzahlen. Hinein gehört eine Aktion nur,
+  wenn sie eine fachliche Neuigkeit trägt (Stellungnahme zu einem laufenden Vorhaben, neue Daten) oder in Mainz stattfindet.
 - **Demokratieförderung und kulturelle Bildung:** Meldungen zu Bundesprogrammen wie „Demokratie leben!“ oder „Kultur macht
   stark“ (Kürzungen, Umbau, Folgen für Träger) gehören nicht in die Jugendhilfeplanung – außer sie betreffen Mainz unmittelbar.
 - **Gewalt gegen Frauen** – häusliche und geschlechtsspezifische Gewalt, Gewalthilfegesetz, Lagebilder, Schutz und
@@ -250,8 +253,9 @@ Englische Quellen (z. B. EUDA): `titel`, `kurz` und `bedeutung` auf Deutsch schr
   Hartenberg-Münchfeld gehört auch Kleines hinein (siehe Profil). Dazu Gesamtstädtisches: Haushalt und Beschlüsse des
   Stadtrats, große Bau- und Verkehrsvorhaben mit spürbaren Folgen (Hochbrücke, Straßenbahn, Umleitungen, Parkgebühren),
   Schulbau und Schulsanierung, große Entwicklungsflächen. Nicht: Alltagsmeldungen aus anderen Stadtteilen (Hundewiese,
-  Grünpflege, Laub, Umzug des Wochenmarkts) und Service- oder Werbeaktionen (Gratis-Samstag im Nahverkehr, neue
-  Carsharing-Stationen).
+  Grünpflege, Laub, Umzug des Wochenmarkts), Service- oder Werbeaktionen (Gratis-Samstag im Nahverkehr, neue
+  Carsharing-Stationen, Austausch von Parkscheinautomaten) und Bauten einzelner Unternehmen und Versorger (Bankgebäude,
+  Umspannwerk), die keine Stadtteil- oder Stadtentwicklung der Stadt berühren.
 - Keine Stellenanzeigen, Werbung/Advertorials, Wetter, Sport, Promi-, Kultur- oder Freizeitmeldungen ohne Bezug.
 - **Beiträge aus sozialen Netzwerken** (Bluesky, Mastodon) nur aufnehmen, wenn sie eine eigenständige,
   fachlich wichtige Information enthalten. Verweist ein Post nur auf eine Pressemitteilung oder Studie, die schon
