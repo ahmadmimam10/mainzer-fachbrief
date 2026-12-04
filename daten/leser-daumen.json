@@ -1,6 +1,6 @@
 {
  "info": "Leserstimmen „relevant ja/nein“ von der Startseite: je Monat und Meldung die Zahl der Daumen hoch und runter (anonym). Geholt von werkzeuge/stimmen.mjs; Auswertung: node werkzeuge/stimmen.mjs leser",
- "stand": "2026-12-02T08:55:46.772Z",
+ "stand": "2026-12-04T11:29:47.204Z",
  "monate": {
   "2026-11": [
    {
@@ -374,6 +374,16 @@
     "ausgabe": "2026-12-01",
     "stufe": "kurz",
     "quelle": "igfh"
+   },
+   {
+    "id": "d1924430d1",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Kinderärzt*innen fordern bildschirmfreies Aufwachsen in den ersten drei Lebensjahren",
+    "ressort": "fruehe-hilfen",
+    "ausgabe": "2026-12-04",
+    "stufe": "wichtig",
+    "quelle": "jugendhilfeportal"
    },
    {
     "id": "e8351902ce",

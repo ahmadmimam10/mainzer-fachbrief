@@ -1,6 +1,6 @@
 {
  "info": "Häkchen aus der Verwaltung (Vergleich Claude ↔ DeepSeek): je Ausgabe die Meldungen und Gremien-Notizen, die nur eine Seite hatte, und ob sie in die Zeitung gehören (rein). Geholt von werkzeuge/stimmen.mjs; Auswertung: node werkzeuge/stimmen.mjs abgleich",
- "stand": "2026-12-03T13:18:53.792Z",
+ "stand": "2026-12-04T11:29:47.204Z",
  "tage": {
   "2026-11-20": {
    "tag": "2026-11-20",
@@ -1161,6 +1161,124 @@
      "rein": true,
      "id": "aed3c62c65",
      "titel": "Jugendschutz-Newsletter der BAJ informiert Fachkräfte über aktuelle Schutzregelungen"
+    }
+   ]
+  },
+  "2026-12-04": {
+   "tag": "2026-12-04",
+   "gesendet": "2026-12-04T08:29:25.303Z",
+   "stimmen": [
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "id": "399bf0ac4c",
+     "titel": "Paritätischer ordnet Referentenentwurf des Rechtsvereinfachungsgesetzes ein"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": false,
+     "id": "86928eac7b",
+     "titel": "Prien eröffnet ersten Nationalen Kinder- und Jugendgipfel mit rund 500 jungen Menschen"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": false,
+     "id": "95e53c975b",
+     "titel": "BAJ: Kinder- und Jugendschutz bei Nikotin und Cannabis"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": false,
+     "id": "cce21b3e3a",
+     "titel": "Höhere Gewerbesteuer: IHK warnt vor Nachteilen für Mainz"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": true,
+     "id": "9b92aa2a30",
+     "titel": "Empfehlungen zur Gestaltung inklusiver Sozialräume zum Tag der Menschen mit Behinderung"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": false,
+     "id": "809b6a5b27",
+     "titel": "Landtagsausschuss befasst sich mit Freundschaftsvertrag der Jugendbeiräte RLP und Oppeln"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "deepseek",
+     "rein": true,
+     "id": "e35ca96ff6",
+     "titel": "SVR begrüßt Startchancen- und Qualitätsentwicklungsgesetz für Kitas"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "deepseek",
+     "rein": true,
+     "id": "10db90023d",
+     "titel": "OECD-Studie: Kita-Personal in Deutschland fühlt sich gestresster als in anderen Ländern"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "id": "c3b176403b",
+     "titel": "Land gibt 1,9 Millionen Euro für Innenstadt und Rheinufer in Mainz"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "id": "d96306f2df",
+     "titel": "Altes ADAC-Haus in der Großen Langgasse: Platz für Wohnen, Gastronomie und Gewerbe geplant"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "id": "2545976934",
+     "titel": "Aus Karstadt-Sport wird Kulturhaus am Gutenbergplatz"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "deepseek",
+     "rein": true,
+     "id": "cee296ae14",
+     "titel": "1,9 Millionen Euro für die Entwicklung von Innenstadt und Rheinufer in Mainz"
+    },
+    {
+     "art": "artikel",
+     "ressort": "drogenhilfe",
+     "von": "claude",
+     "rein": true,
+     "id": "fc9ed1359e",
+     "titel": "Kommunalbericht 2026: Finanznot der Kommunen bleibt dramatisch, Spitzenverbände fordern Entlastung"
+    },
+    {
+     "art": "artikel",
+     "ressort": "drogenhilfe",
+     "von": "deepseek",
+     "rein": false,
+     "id": "d1924430d1",
+     "titel": "Kinderärzte fordern bildschirmfreies Aufwachsen in den ersten drei Lebensjahren"
     }
    ]
   }
