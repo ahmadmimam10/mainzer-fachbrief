@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-05T15:07:50.375Z",
+ "stand": "2026-12-05T19:07:50.686Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -9,7 +9,7 @@
    "ok": true,
    "treffer": 0,
    "zustand": "gestoert",
-   "hinweis": "seit 33 Läufen keine brauchbaren Treffer (zuletzt Treffer am 30.11., 13:36) – Seitenstruktur prüfen (Sonderleser)"
+   "hinweis": "seit 34 Läufen keine brauchbaren Treffer (zuletzt Treffer am 30.11., 13:36) – Seitenstruktur prüfen (Sonderleser)"
   },
   {
    "id": "stadt-mainz",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 154,
+   "treffer": 153,
    "zustand": "ok",
-   "hinweis": "unauffällig – 154 Treffer"
+   "hinweis": "unauffällig – 153 Treffer"
   },
   {
    "id": "merkurist",
@@ -37,9 +37,9 @@
    "kurz": "Merkurist",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 19,
+   "treffer": 18,
    "zustand": "ok",
-   "hinweis": "unauffällig – 19 Treffer"
+   "hinweis": "unauffällig – 18 Treffer"
   },
   {
    "id": "sensor",
@@ -79,7 +79,7 @@
    "ok": true,
    "treffer": 39,
    "zustand": "ok",
-   "hinweis": "unauffällig – 32 Treffer, 2 neue Kandidaten verworfen (Link auf fremden Host (www.sportschau.de))"
+   "hinweis": "unauffällig – 34 Treffer"
   },
   {
    "id": "landtag",
@@ -367,9 +367,9 @@
    "kurz": "Deutscher Verein",
    "ebene": "fach",
    "ok": true,
-   "treffer": 43,
+   "treffer": 42,
    "zustand": "ok",
-   "hinweis": "unauffällig – 43 Treffer"
+   "hinweis": "unauffällig – 42 Treffer"
   },
   {
    "id": "dbjr",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 354,
+   "treffer": 357,
    "zustand": "ok",
-   "hinweis": "unauffällig – 354 Treffer"
+   "hinweis": "unauffällig – 357 Treffer"
   },
   {
    "id": "aerztezeitung",
