@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-05T19:31:33.865Z",
+ "stand": "2026-12-05T23:07:50.358Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -9,7 +9,7 @@
    "ok": true,
    "treffer": 0,
    "zustand": "gestoert",
-   "hinweis": "seit 35 Läufen keine brauchbaren Treffer (zuletzt Treffer am 30.11., 13:36) – Seitenstruktur prüfen (Sonderleser)"
+   "hinweis": "seit 36 Läufen keine brauchbaren Treffer (zuletzt Treffer am 30.11., 13:36) – Seitenstruktur prüfen (Sonderleser)"
   },
   {
    "id": "stadt-mainz",
@@ -419,7 +419,7 @@
    "ok": true,
    "treffer": 12,
    "zustand": "ok",
-   "hinweis": "unauffällig – 12 Treffer (über den Umweg geholt)"
+   "hinweis": "unauffällig – 12 Treffer"
   },
   {
    "id": "sozial-de",
@@ -489,7 +489,7 @@
    "ok": true,
    "treffer": 5,
    "zustand": "ok",
-   "hinweis": "unauffällig – 5 Treffer (über den Umweg geholt)"
+   "hinweis": "unauffällig – 5 Treffer"
   },
   {
    "id": "liga-kind",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 356,
+   "treffer": 336,
    "zustand": "ok",
-   "hinweis": "unauffällig – 356 Treffer"
+   "hinweis": "unauffällig – 336 Treffer"
   },
   {
    "id": "aerztezeitung",
