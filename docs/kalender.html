@@ -138,7 +138,10 @@ footer{max-width:1320px;margin:0 auto;padding:0 clamp(12px,3vw,34px) 46px;font-s
   const stueck = Object.fromEntries(F.map(x => { const k = KB[x.n] || {}, c = x.o === "titel" ? x.c.replace(/\.intro \.i-titel/g, ".fu-" + x.n + " .k-titel") : x.c;
     return [x.n, { ...x, o: k.o || x.o, m: k.m || x.m, c: [c, k.c].filter(Boolean).join("\n"), ms: (k.z ?? 5) * 1000, h: k.h, g: k.g }]; }));
   const mittag = d => new Date(d + "T12:00:00"), zwei = n => String(n).padStart(2, "0");
-  const fundName = n => n.split("-").map(w => { w = ({ weisser: "weißer", strassenmusiker: "straßenmusiker", strassenkehrer: "straßenkehrer", e: "E" })[w] || w.replace(/ae/g, "ä").replace(/oe/g, "ö").replace(/([^aeq])ue/g, "$1ü"); return w.charAt(0).toUpperCase() + w.slice(1); }).join(" ").replace("E Roller", "E-Roller").replace("Nordic Walking", "Nordic Walking");
+  // Anzeigename aus dem Kennwort (ae → ä, oe → ö, ue → ü); wo das nicht stimmt (ß, Bindestrich, echtes „ue“), steht er ausgeschrieben
+  const NAME = { heissluftballon: "Heißluftballon", floss: "Floß", litfass: "Litfaßsäule", "lebende-statue": "Lebende Statue", "moewe-brezel": "Möwe mit Brezel", taichi: "Tai-Chi",
+    "e-roller": "E-Roller", "weisser-wal": "Weißer Wal", strassenmusiker: "Straßenmusiker", strassenkehrer: "Straßenkehrer" };
+  const fundName = n => NAME[n] || n.split("-").map(w => { w = w.replace(/ae/g, "ä").replace(/oe/g, "ö").replace(/([^aeq])ue/g, "$1ü"); return w.charAt(0).toUpperCase() + w.slice(1); }).join(" ");
   const GRUPPE = x => ({ himmel: "am Himmel", vorn: "am Himmel", ufer: "am Ufer", wasser: "auf dem Rhein", stadt: "in der Stadt", turm: "an den Türmen", boni: "an den Türmen", fern: "in der Ferne", ferne: "in der Ferne", huegel: "auf dem Hügel", titel: "auf dem Blatt", unter: "auf dem Blatt", buehne: "auf dem Blatt", logo: "auf dem Dom", fest: "im Bild" })[x.o] || "";
   const HINTER = { ufer: '<rect x="-99" y="-99" width="2999" height="157.4" fill="#d9d1c5"/><rect x="-99" y="57.95" width="2999" height=".5" fill="#8fc474"/><rect x="-99" y="58.4" width="2999" height="99" fill="#a8a092"/>',
     wasser: '<rect x="-99" y="-99" width="2999" height="99" fill="#f3e2d8"/><rect x="-99" y="0" width="2999" height="99" fill="#c9dfee"/>', huegel: '<rect x="-99" y="-99" width="2999" height="299" fill="#cfe3bf"/>',

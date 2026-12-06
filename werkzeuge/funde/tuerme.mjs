@@ -15,6 +15,11 @@ const DOPPELDECKER = F("M-1 -.02Q-.2 -.42 .8 -.2L1.05 0L.8 .2Q-.2 .3 -1 .02Z", "
   + `<ellipse class="fu-flimmer2" cx="1.1" cy="0" rx=".06" ry=".42" fill="${TINTE}" opacity=".6"/>`;
 const kreisflug = kl => `<g class="${kl}"><g transform="translate(${f(MAST + .6)} ${f(ao - 6)}) scale(1 .42)">` + dreh("fu-dreh", 0, 0, `<g transform="translate(5.2 0)">` + dreh("fu-dreh", 0, 0, `<g transform="scale(1 2.38)"><g class="fu-ra-wende">${DOPPELDECKER}</g></g>`, "--d:7s;animation-direction:reverse") + `</g>`, "--d:7s") + `</g></g>`;
 const DUNKEL = n => `.intro[data-funde~="${n}"] .bt-b .bt-licht{display:none}`;   // die übrigen Lichter in Turm B aus, damit das Bild zu erkennen ist
+// Im Kalender-Vorschaubild steht oben links das Datum; bei Bildern aus Fenstern verdeckte es die oberste Reihe. Dort zwei Reihen Luft
+// darüber (unsichtbar, zählt beim Einpassen mit); in der Großansicht ohne Datum fällt sie weg.
+const luft = (n, bild) => ({ bild: bild + `<path class="fu-${n}-luft" fill="none" d="${fenster(BT, 20, 2)}"/>`, css: `.g-bild .fu-${n}-luft{display:none}` });
+const HERZ = muster({ 18: [1, 3], 17: [0, 1, 2, 3, 4], 16: [0, 1, 2, 3, 4], 15: [1, 2, 3], 14: [2] }, "#ff8fab", "fu-herzf");
+const SMILEY = muster({ 18: [1], 16: [0, 4], 15: [1, 2, 3] }, "#ffe27a") + muster({ 18: [3] }, "#ffe27a", "fu-zwinker");
 
 export default [
   // Diese beiden Szenen sind schon in der Seite gezeichnet (intro-boni.mjs)
@@ -23,13 +28,15 @@ export default [
 
   // Fenster leuchten als Herz (immer am Valentinstag, sonst ab und zu)
   { n: "herzfenster", ort: "turm", platz: "turm-b-fenster", wetter: "sbrn", stufe: 2,
-    bild: muster({ 18: [1, 3], 17: [0, 1, 2, 3, 4], 16: [0, 1, 2, 3, 4], 15: [1, 2, 3], 14: [2] }, "#ff8fab", "fu-herzf"),
-    css: DUNKEL("herzfenster") + `.fu-herzf{animation:fu-herzf 1.5s ease-in-out infinite}@keyframes fu-herzf{0%,100%{opacity:.5}10%{opacity:1}22%{opacity:.62}34%{opacity:1}62%{opacity:.5}}` },
+    bild: HERZ,
+    css: DUNKEL("herzfenster") + `.fu-herzf{animation:fu-herzf 1.5s ease-in-out infinite}@keyframes fu-herzf{0%,100%{opacity:.5}10%{opacity:1}22%{opacity:.62}34%{opacity:1}62%{opacity:.5}}`,
+    kalender: luft("herzfenster", HERZ) },
 
   // Ein Smiley aus Fenstern, das zwinkert
   { n: "smiley", ort: "turm", platz: "turm-b-fenster", wetter: "sbrn", stufe: 2,
-    bild: muster({ 18: [1], 16: [0, 4], 15: [1, 2, 3] }, "#ffe27a") + muster({ 18: [3] }, "#ffe27a", "fu-zwinker"),
-    css: DUNKEL("smiley") + `.fu-zwinker{transform-box:fill-box;transform-origin:50% 60%;animation:fu-zwinker 4s ease-in-out infinite}@keyframes fu-zwinker{0%,78%,93%,100%{scale:1 1}82%,89%{scale:1 .14}}` },
+    bild: SMILEY,
+    css: DUNKEL("smiley") + `.fu-zwinker{transform-box:fill-box;transform-origin:50% 60%;animation:fu-zwinker 4s ease-in-out infinite}@keyframes fu-zwinker{0%,78%,93%,100%{scale:1 1}82%,89%{scale:1 .14}}`,
+    kalender: luft("smiley", SMILEY) },
 
   // „Snake“ in den Bürofenstern
   { n: "fensterschlange", ort: "turm", platz: "turm-b-fenster", wetter: "sbrn", stufe: 3,
