@@ -963,5 +963,16 @@
    "    → gestoert: seit 41 Läufen keine brauchbaren Treffer (zuletzt Treffer am 30.11., 13:36) – Seitenstruktur prüfen (Sonderleser)",
    "7 neue Kandidaten (0 verworfen), 0 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört."
   ]
+ },
+ {
+  "zeit": "2026-12-06T18:39:31.408Z",
+  "anlass": "zeitgeber",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "13 neue Kandidaten (0 verworfen), 0 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört.",
+  "auffaellig": [
+   "    → gestoert: seit 42 Läufen keine brauchbaren Treffer (zuletzt Treffer am 30.11., 13:36) – Seitenstruktur prüfen (Sonderleser)",
+   "13 neue Kandidaten (0 verworfen), 0 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört."
+  ]
  }
 ]
