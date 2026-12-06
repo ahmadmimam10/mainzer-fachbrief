@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-06T18:37:50.476Z",
+ "stand": "2026-12-06T19:30:20.280Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -9,7 +9,7 @@
    "ok": true,
    "treffer": 0,
    "zustand": "gestoert",
-   "hinweis": "seit 42 Läufen keine brauchbaren Treffer (zuletzt Treffer am 30.11., 13:36) – Seitenstruktur prüfen (Sonderleser)"
+   "hinweis": "seit 43 Läufen keine brauchbaren Treffer (zuletzt Treffer am 30.11., 13:36) – Seitenstruktur prüfen (Sonderleser)"
   },
   {
    "id": "stadt-mainz",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 127,
+   "treffer": 126,
    "zustand": "ok",
-   "hinweis": "unauffällig – 127 Treffer"
+   "hinweis": "unauffällig – 126 Treffer"
   },
   {
    "id": "merkurist",
@@ -419,7 +419,7 @@
    "ok": true,
    "treffer": 12,
    "zustand": "ok",
-   "hinweis": "unauffällig – 12 Treffer"
+   "hinweis": "unauffällig – 12 Treffer (über den Umweg geholt)"
   },
   {
    "id": "sozial-de",
@@ -529,7 +529,7 @@
    "ok": true,
    "treffer": 30,
    "zustand": "ok",
-   "hinweis": "unauffällig – 30 Treffer (über den Umweg geholt)"
+   "hinweis": "unauffällig – 30 Treffer"
   },
   {
    "id": "bertelsmann",
@@ -686,10 +686,10 @@
    "name": "Bundesgesetzblatt (recht.bund.de)",
    "kurz": "Bundesgesetzblatt",
    "ebene": "bund",
-   "ok": true,
-   "treffer": 500,
+   "ok": false,
+   "treffer": 0,
    "zustand": "ok",
-   "hinweis": "unauffällig – 500 Treffer"
+   "hinweis": "letzter Abruf nicht erreichbar (www.recht.bund.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
   },
   {
    "id": "tagesschau",
