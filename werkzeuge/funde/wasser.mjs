@@ -71,7 +71,8 @@ export default [
         + F("M-.25 -.5Q.15 -1 .5 -.42Z", "#7f9aad") + `<circle cx=".72" cy="-.1" r=".1" fill="${TINTE}"/>` + L("M.38 -.3Q.3 0 .4 .22", "#7f9aad", .06) + `</g>`), 8, 1.3),
     css: `.fu-fi{animation:fu-fi 5.5s linear infinite}@keyframes fu-fi{${FISCHBOGEN}}
 .fu-fi-r{transform-box:fill-box;transform-origin:50% 50%;animation:fu-fi-r 5.5s ease-out infinite}@keyframes fu-fi-r{0%,60%{scale:.2;opacity:0}63%{opacity:.9}82%,100%{scale:1.5;opacity:0}}
-.fu-fi-t{animation:fu-fi-t 5.5s ease-out infinite}@keyframes fu-fi-t{0%,60%{translate:0 0;opacity:0}61%{opacity:1}66%{translate:var(--x) -1.1px;opacity:1}73%,100%{translate:calc(var(--x) * 1.6) .1px;opacity:0}}` },
+.fu-fi-t{animation:fu-fi-t 5.5s ease-out infinite}@keyframes fu-fi-t{0%,60%{translate:0 0;opacity:0}61%{opacity:1}66%{translate:var(--x) -1.1px;opacity:1}73%,100%{translate:calc(var(--x) * 1.6) .1px;opacity:0}}`,
+    kalender: { zeit: 3.9 } },                                                   // im Kalender: der Fisch mitten im Sprung
 
   // Flaschenpost: Die Flasche steht schräg im Wasser und dümpelt
   { n: "flaschenpost", ort: "wasser", platz: "wasser-*", wetter: "sbr", stufe: 2,
@@ -155,14 +156,14 @@ export default [
 
   // Feuerlöschboot übt mit den Wasserwerfern
   { n: "loeschboot", ort: "wasser", platz: "wasser-*", stufe: 2,
-    bild: aufWasser(spiegel(5.6, 1) + L("M3.4 -2.1Q7 -8.6 9.6 0", "#fff", .34, `class="fu-lb" opacity=".95"`) + L("M3.5 -2.1Q7.1 -8 9.9 0", "#eaf4fb", .16, `class="fu-lb" style="animation-duration:.6s" opacity=".9"`)
-      + L("M-.6 -3.9Q-4.4 -9.6 -8.4 0", "#fff", .3, `class="fu-lb" opacity=".95"`) + L("M-.7 -3.9Q-4.5 -9 -8.7 0", "#eaf4fb", .16, `class="fu-lb" style="animation-duration:.6s" opacity=".9"`)
+    bild: aufWasser(spiegel(5.6, 1) + L("M3.4 -2.1Q7 -8.6 9.6 0", "#fff", .34, `class="fu-lsb" opacity=".95"`) + L("M3.5 -2.1Q7.1 -8 9.9 0", "#eaf4fb", .16, `class="fu-lsb" style="animation-duration:.6s" opacity=".9"`)
+      + L("M-.6 -3.9Q-4.4 -9.6 -8.4 0", "#fff", .3, `class="fu-lsb" opacity=".95"`) + L("M-.7 -3.9Q-4.5 -9 -8.7 0", "#eaf4fb", .16, `class="fu-lsb" style="animation-duration:.6s" opacity=".9"`)
       + ring(9.7, 1.3, "--d:1.3s") + ring(-8.5, 1.3, "--d:1.3s;--v:-.6s") + tropfen(3, i => `--d:1s;--v:${f(-i * .33)}s;--x:${f((i - 1) * .9)}px;--h:-1.2px;--o:.9`, 9.7, -.1, .22) + tropfen(3, i => `--d:1s;--v:${f(-i * .33 - .15)}s;--x:${f((i - 1) * .9)}px;--h:-1.2px;--o:.9`, -8.5, -.1, .22)
       + schaukel(F("M-5.8 -1.3H4.6L6.2 -.3L5 .5H-5.4Z", "#c8102e", `stroke="#8e1a2a" stroke-width=".1" stroke-linejoin="round"`) + F("M-5.7 -.72H5.6L5.3 -.4H-5.6Z", "#fdfcf9") + F(kreis(-3.6, -.1, .22) + kreis(-1.2, -.1, .22) + kreis(1.2, -.1, .22) + kreis(3.6, -.1, .22), "#3d3934")
         + F("M-3.2 -3H1.4V-1.3H-3.2Z", "#f3f1ea", `stroke="#8f9aa1" stroke-width=".1"`) + F("M-2.8 -2.6H-1.6V-1.9H-2.8ZM-1.2 -2.6H0V-1.9H-1.2ZM.2 -2.6H1V-1.9H.2Z", "#6f93b0")
         + F("M-2 -3.8H.4V-3H-2Z", "#c8102e") + F("M-3.4 -3.12H1.6v.2H-3.4Z", "#dcd8cf") + L("M3 -1.3L3.4 -2.1M-.3 -3.8L-.6 -3.95", "#5f564c", .34) + L("M-1.4 -3.8V-5", "#8f9aa1", .1)
         + `<circle class="fu-blink" style="--d:.4s" cx="-1.4" cy="-5.1" r=".22" fill="#3d7bff"/>`, 3.8), 10),
-    css: `.fu-lb{stroke-dasharray:.8 .5;animation:fu-lb .45s linear infinite}@keyframes fu-lb{to{stroke-dashoffset:-1.3}}` },
+    css: `.fu-lsb{stroke-dasharray:.8 .5;animation:fu-lsb .45s linear infinite}@keyframes fu-lsb{to{stroke-dashoffset:-1.3}}` },
 
   // Floß mit Zelt und Fahne
   { n: "floss", ort: "wasser", platz: "wasser-*", zeit: "s", stufe: 2,

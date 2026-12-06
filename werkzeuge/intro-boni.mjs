@@ -255,6 +255,22 @@ export const BONI_CSS = `
   42%{translate:21px 7.8px;rotate:9deg}54%{translate:27px 12.5px;rotate:14deg;opacity:1}60%,100%{translate:30px 15px;rotate:16deg;opacity:0}}
 `;
 
+// ---- Für den Fundstück-Kalender (über intro-funde.mjs): die Türme als ruhiges Bild (docs/bilder/kalender-tuerme.svg, ohne
+//      Bewegung) als Hintergrund der Stücke an den Türmen, dazu die Turm-Szenen putzer und flieger als eigene Bilder.
+//      Regeln und Keyframes kommen aus BONI_CSS, damit Kalender und Startbild gleich laufen.
+export const TUERME_RAHMEN = [698, -1, 44, 61.5];                                   // Ausschnitt des Bilds in Einheiten des Stadtbands
+export const TUERME_BILD = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${TUERME_RAHMEN.join(" ")}" width="${TUERME_RAHMEN[2] * 8}" height="${TUERME_RAHMEN[3] * 8}">`
+  + `<style>.bt-licht{fill:#f7da97}.bt-baum,.bt-raucher,.bt-kaffee,.bt-putzer,.bt-flieger,.bt-schnee,.bt-mehr,.bt-flack{display:none}.bt-warn{fill:#e8463c}.bt-hof{opacity:.22}.bt-tuer{fill:#ffe2a0}</style>${BONI_SVG}</svg>\n`;
+// dasselbe ohne die Lichter in Turm B (docs/bilder/kalender-tuerme-b.svg) – für Bilder aus Fenstern, die im Startbild die übrigen Lichter dort ausschalten
+export const TUERME_BILD_B = TUERME_BILD.replace("</style>", ".bt-b .bt-licht{display:none}</style>");
+const regel =(sel, neu = sel) => { const i = BONI_CSS.lastIndexOf(sel + "{"); if (i < 0) throw new Error(`intro-boni.mjs: Regel „${sel}“ fehlt`); return neu + BONI_CSS.slice(i + sel.length, BONI_CSS.indexOf("}", i) + 1); };
+const bewegung = (...namen) => namen.map(n => { const m = new RegExp(`@keyframes ${n}\\{(?:[^{}]*\\{[^{}]*\\})*[^{}]*\\}`).exec(BONI_CSS); if (!m) throw new Error(`intro-boni.mjs: Keyframes „${n}“ fehlen`); return m[0]; }).join("\n");
+export const BONI_BILDER = {
+  putzer: { o: "turm", m: PUTZER, c: [regel('.intro[data-boni~="putzer"] .bt-putzer', ".bt-putzer"), regel(".bt-gondel"), regel(".bt-seil"), ".bt-wisch{transform-box:view-box}" + regel(".bt-wisch"), bewegung("bt-an", "bt-gondel", "bt-seil", "bt-wisch")].join("\n") },
+  // Der Flieger mitten im Flug, eingerahmt zusammen mit dem Fenster, aus dem er kommt (unsichtbares Rechteck)
+  flieger: { o: "turm", m: FLIEGER + `<path fill="none" d="${rechteck(FENSTER.x, FENSTER.y, A.cw, A.gh)}"/>`, c: regel('.intro[data-boni~="flieger"] .bt-flieger', ".bt-flieger") + "\n" + bewegung("bt-flieger") },
+};
+
 // Läuft im Browser: Auf dem Balkon stehen je Aufruf die Raucher oder die Kaffeerunde (?boni=raucher / ?boni=kaffee,
 // ?boni=aus = niemand). Weitere Szenen an den Türmen (putzer, flieger) kommen über die Fundstücke des Tages dazu.
 export function boniSzene(intro, q) {

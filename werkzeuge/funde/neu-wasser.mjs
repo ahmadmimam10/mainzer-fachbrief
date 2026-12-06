@@ -231,7 +231,8 @@ export default [
       + ueberWasser("delfin", `<g class="fu-df">${DELFIN}</g><g class="fu-df fu-df2"><g transform="scale(.8)">${DELFIN}</g></g>`), 10),
     css: `.fu-df{animation:fu-df 6s linear infinite}@keyframes fu-df{${bogen(-3.4, 3.4, 3.4, 1.2, 50, 80, 5.4)}}.fu-df2{animation-name:fu-df2;animation-delay:-5.1s}@keyframes fu-df2{${bogen(-5, 1.4, 2.5, 1.2, 50, 80, 4.6)}}
 .fu-df-r{transform-box:fill-box;transform-origin:50% 50%;animation:fu-df-r 6s ease-out infinite}@keyframes fu-df-r{0%,50%{scale:.2;opacity:0}53%{opacity:.9}72%,100%{scale:1.5;opacity:0}}
-.fu-df-t{animation:fu-df-t 6s ease-out infinite}@keyframes fu-df-t{0%,50%{translate:0 0;opacity:0}51%{opacity:1}57%{translate:var(--x) -1.5px;opacity:1}64%,100%{translate:calc(var(--x) * 1.7) .1px;opacity:0}}` },
+.fu-df-t{animation:fu-df-t 6s ease-out infinite}@keyframes fu-df-t{0%,50%{translate:0 0;opacity:0}51%{opacity:1}57%{translate:var(--x) -1.5px;opacity:1}64%,100%{translate:calc(var(--x) * 1.7) .1px;opacity:0}}`,
+    kalender: { zeit: 4.3 } },                                                   // im Kalender: beide Delfine in der Luft
 
   // Eisscholle mit Möwe (im Winter)
   { n: "eisscholle", ort: "wasser", platz: "wasser-weg", zeit: "w", wetter: "nsb",

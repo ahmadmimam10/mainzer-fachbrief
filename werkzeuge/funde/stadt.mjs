@@ -16,6 +16,9 @@ const schornstein = (x, y, h = 2.2) => F(rechteck(x, y - h, 1.2, h), "#a8705a") 
 const hang = (y, x1, x2, innen) => `<g transform="translate(${x1} ${f(y(x1))}) rotate(${f(Math.atan2(y(x2) - y(x1), x2 - x1) * 180 / Math.PI)})">${innen}</g>`;
 const DUNST = "#7d8a78";                                                         // Farbe von allem, was weit weg auf dem Hügel steht
 const DACH = 47, KAMIN = [579.7, 45.6];                                           // das Walmdach 573…584 und sein Schornstein
+// Schornsteinrauch: Schnee auf dem Schornstein, darüber Wölkchen, die größer werden und mit dem Wind davontreiben
+const RAUCH = F(rechteck(KAMIN[0] - .52, KAMIN[1] - .16, 1.04, .2), "#fdfcf9")
+  + [0, 1, 2, 3, 4].map(i => `<circle class="fu-sr" style="--v:${f(-i * 1.2)}s;--x:${f(2.6 + (i % 2) * 1.3)}px" cx="${KAMIN[0]}" cy="${f(KAMIN[1] - .5)}" r="${f(.5 + (i % 3) * .12)}" fill="#fff"/>`).join("");
 
 // Windrad auf dem Kamm: Mast und Flügel laufen spitz zu
 const windrad = (x, h, r, d, v) => { const y0 = huegelFern(x) + .3, y = y0 - h;
@@ -125,9 +128,13 @@ export default [
 
   // Winter: Der Schornstein raucht – die Wölkchen werden größer und treiben mit dem Wind davon
   { n: "schornsteinrauch", ort: "stadt", platz: "dach-l3", zeit: "w", wetter: "sbn",
-    bild: F(rechteck(KAMIN[0] - .52, KAMIN[1] - .16, 1.04, .2), "#fdfcf9")
-      + [0, 1, 2, 3, 4].map(i => `<circle class="fu-sr" style="--v:${f(-i * 1.2)}s;--x:${f(2.6 + (i % 2) * 1.3)}px" cx="${KAMIN[0]}" cy="${f(KAMIN[1] - .5)}" r="${f(.5 + (i % 3) * .12)}" fill="#fff"/>`).join(""),
-    css: `.fu-sr{transform-box:fill-box;transform-origin:50% 50%;animation:fu-sr 6s ease-out var(--v,0s) infinite}@keyframes fu-sr{0%{translate:0 0;scale:.45;opacity:0}10%{opacity:.8}100%{translate:var(--x,3px) -9px;scale:1.9;opacity:0}}` },
+    bild: RAUCH,
+    css: `.fu-sr{transform-box:fill-box;transform-origin:50% 50%;animation:fu-sr 6s ease-out var(--v,0s) infinite}@keyframes fu-sr{0%{translate:0 0;scale:.45;opacity:0}10%{opacity:.8}100%{translate:var(--x,3px) -9px;scale:1.9;opacity:0}}`,
+    // im Kalender: das Walmdach mit seinem Schornstein (wie im Stadtband, mit eingepasst) vor einem kühlen Winterhimmel, damit der Rauch zu sehen ist;
+    // Wände und Nachbardächer als Hintergrund
+    kalender: { bild: F("M573 50L575.42 47H581.58L584 50ZM579.25 47.3V45.6h.9v1.7Z", "#a89d90") + F("M579.82 47H581.58L584 50H579.82Z", "#3d3428", `opacity=".075"`) + RAUCH,
+      hinter: F("M564 60V52H573V50H584V54H598V60Z", "#bcb3a6") + F("M564 52L568.5 49L573 52Z", "#a89d90") + L("M563.8 52H573.2M572.8 50H584.2M583.8 54H598", "#9e9386", .12),
+      css: `svg.k-band:has(.fu-schornsteinrauch)>rect{fill:#c8d1d9}` } },
 
   // Die Stadtfahne weht auf der Kuppel: Die Welle läuft vom Mast nach außen
   { n: "kuppelfahne", ort: "stadt", platz: "dach-kuppel", wetter: "sbr",
@@ -151,7 +158,7 @@ export default [
   // ---- Hügel und ferne Stadt ----
   // Windräder auf dem fernen Hügel (drei links der Türme – die sieht man auch auf dem Handy –, drei rechts davon)
   { n: "windraeder", ort: "ferne", platz: "huegel-r", wetter: "sbrn",
-    bild: [[679.2, 8, 2.8, 5.6, -.8], [686.2, 10.6, 3.3, 6.6, -1.4], [693.4, 7.4, 2.6, 4.8, -3], [741.6, 8.6, 3, 5.2, 0], [748.4, 10.4, 3.3, 6.4, -2.2], [754.6, 7.8, 2.7, 4.6, -3.4]].map(w => windrad(...w)).join("") },
+    bild: [[679.2, 8, 2.8, 5.6, -.8], [686.2, 10.6, 3.3, 6.6, -1.4], [693.4, 7.4, 2.6, 4.8, -3], [741.6, 8.6, 3, 5.2, 0], [748.4, 10.4, 3.3, 6.4, -2.2], [754.6, 7.8, 2.7, 4.6, -3.4]].map((w, i) => (i === 3 ? `<g class="k-ohne">` : "") + windrad(...w) + (i === 5 ? "</g>" : "")).join("") },
 
   // Sendemast mit Warnlicht
   { n: "sendemast", ort: "ferne", platz: "huegel-r", wetter: "sbrn",
@@ -180,7 +187,7 @@ export default [
   // Schafe am Hang: Sie grasen, das Lamm springt
   { n: "schafe", ort: "ferne", platz: "huegel-r", zeit: "fs",
     bild: [[685.3, 1.8, 1, "", 0], [679, 2.4, 1, "kopf", 0], [692.4, 2.6, -1, "", 0], [689.4, 2.4, 1, "huepf", -1, true], [687.6, 4.2, 1, "kopf", -4.4], [682.4, 4.6, -1, "kopf", -2.6], [695.6, 4.6, 1, "kopf", -5.5], [690.8, 6.6, -1, "kopf", -1.2]].map(schaf).join(""),
-    css: `.fu-sch-kopf{animation:fu-sch 7s ease-in-out var(--v,0s) infinite}@keyframes fu-sch{0%,12%{rotate:0deg}22%,50%{rotate:var(--w)}54%{rotate:calc(var(--w) * .8)}58%,80%{rotate:var(--w)}90%,100%{rotate:0deg}}` },
+    css: `.fu-sch-kopf{animation:fu-schaf 7s ease-in-out var(--v,0s) infinite}@keyframes fu-schaf{0%,12%{rotate:0deg}22%,50%{rotate:var(--w)}54%{rotate:calc(var(--w) * .8)}58%,80%{rotate:var(--w)}90%,100%{rotate:0deg}}` },
 
   // Weinlese: Der Traktor tuckert durch die Reben, zwei Leute schneiden Trauben
   { n: "weinlese", ort: "ferne", platz: "huegel-r", zeit: "h",

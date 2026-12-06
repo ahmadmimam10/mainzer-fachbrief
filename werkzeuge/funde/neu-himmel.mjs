@@ -121,7 +121,7 @@ export default [
 
   // Lenkdrachen zieht Achten, die Nase immer voran
   { n: "lenkdrachen", ort: "himmel", platz: "himmel-l", zeit: "fsh", wetter: "sb",
-    bild: himmel(-34, -56, .4, "0 0 70 44", `<g style="animation:fu-lk-l 9s linear infinite">` + L("M0 0L-1.6 130M0 0L1.6 130", "#7a6a58", .12) + `</g><g style="animation:fu-lk 9s linear infinite">`
+    bild: himmel(-34, -56, .4, "0 0 70 44", `<g class="k-ohne" style="animation:fu-lk-l 9s linear infinite">` + L("M0 0L-1.6 130M0 0L1.6 130", "#7a6a58", .12) + `</g><g style="animation:fu-lk 9s linear infinite">`
       + pendel(-4, -6.5, L("M-4 -6.5Q-7 -5.6 -9.4 -7Q-11.4 -8 -13.4 -6.8", "#6fb0e6", .45), 10, .5) + pendel(-4, 6.5, L("M-4 6.5Q-7 5.6 -9.4 7Q-11.4 8 -13.4 6.8", "#6fb0e6", .45), 10, .5, -.25)
       + F("M5 0L-4 -6.5L-1.6 0L-4 6.5Z", "#e9506b") + F("M5 0L-4 -6.5L-1.6 0Z", "#f4c542") + F("M5 0L1 -1.4L-1.6 0L1 1.4Z", "#fdfcf9") + L("M5 0H-1.6", "#7a6a58", .15) + `</g>`),
     css: bahn("fu-lk", LENK) + LEINEN },

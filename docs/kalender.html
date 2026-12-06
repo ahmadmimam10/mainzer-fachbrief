@@ -28,6 +28,7 @@ body{margin:0;background:var(--pap);color:var(--tinte);font:16px/1.5 var(--sans)
 a{color:inherit}
 :focus-visible{outline:2px solid #c8102e;outline-offset:3px}
 @keyframes i-ein{from{opacity:0}}@keyframes i-drehen{to{transform:rotate(360deg)}}
+@font-face{font-family:"Source Serif 4";src:url(schriften/source-serif-4.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
 main{max-width:1320px;margin:0 auto;padding:0 clamp(12px,3vw,34px) 80px}
 /* Seitenkopf unter der Titelleiste: mittig wie diese, der Titel steht auf einer feinen Linie (wie das Datum auf der Ausgabe) */
 .k-held{position:relative;display:grid;justify-items:center;gap:10px;text-align:center;padding:clamp(20px,2.6vw,30px) 0 clamp(26px,4vw,46px)}
@@ -70,12 +71,14 @@ h1 i{font-weight:320;color:#a8472b}#jahrzahl{display:inline-block;font-style:nor
 @keyframes k-heute{50%{outline-offset:5px}}
 .t-bild{position:absolute;inset:0;display:block;background:#f6e6dc}
 .t-bild[data-o="himmel"],.t-bild[data-o="vorn"],.g-bild[data-o="himmel"],.g-bild[data-o="vorn"]{background:linear-gradient(#bcd9ea,#e3eef2)}
-.t-bild[data-o="fest"],.t-bild[data-o="boni"]{background:#f1e6c8}
-/* Zeichnungen */
+/* Zeichnungen: Stücke aus einem Band des Startbilds (Ufer, Wasser, Stadt, Türme …) als SVG, der Ausschnitt passt sich dem Stück an (passen);
+   alle anderen stehen frei und werden nach ihrem sichtbaren Inhalt eingepasst (einpassen). Titelstücke sitzen auf ihren Buchstaben. */
 svg.k-band{position:absolute;inset:0;width:100%;height:100%}
-.k-frei{position:absolute;inset:14% 8% 6%;--L:70px;font:760 16px/1 Georgia,serif}
-.k-frei .fu-h{position:static;width:100%;translate:none;opacity:1}.k-frei .fu-b,.k-frei .fu-u{position:static;width:60%;opacity:1}.k-frei svg{max-height:100%}.k-frei>svg{position:static;width:60%;height:auto}
-.k-frei .fu-t{position:static;width:auto;height:auto}.k-frei .fu-t>svg{position:static;width:60%;height:auto}
+.k-frei{position:absolute;inset:14% 8% 6%;--L:70px;font:760 16px/1 Georgia,serif;text-align:left;letter-spacing:normal;white-space:normal;color:var(--tinte)}
+.k-frei .fu-h{position:static;width:100%;translate:none;opacity:1}.k-frei .fu-b,.k-frei .fu-u{position:static;width:60%;opacity:1}.k-stueck>svg{display:block;width:60%;height:auto}
+.k-titel{position:relative;display:inline-block;white-space:nowrap;font:760 1em/1 "Source Serif 4",Georgia,serif;letter-spacing:-.025em;color:var(--tinte)}
+.k-titel i{display:inline-block;font-style:normal}.k-titel b{display:inline-block;color:#c8102e;transform-origin:50% 85%}.t-bild .k-rand{visibility:hidden}
+.k-buehne{position:fixed;left:-9999px;top:0;pointer-events:none}
 .k-schmuck{position:absolute;inset:0;display:grid;place-items:center;font-size:20px}
 .fu-fahrt,.fu-hinher,.fu-weg{animation:none!important;translate:0 0!important;rotate:0deg!important;scale:1!important;opacity:1!important}
 .fu-hinher{translate:var(--a,0px) 0!important}.t-bild .fu-weg>svg{translate:none!important}
@@ -83,7 +86,7 @@ svg.k-band{position:absolute;inset:0;width:100%;height:100%}
 .k-gross{width:min(720px,94vw);padding:0;border:0;border-radius:30px;background:#fffdf8;color:var(--tinte);overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
 .k-gross::backdrop{background:rgba(24,20,16,.55);backdrop-filter:blur(4px)}
 .k-gross[open]{animation:k-auf .5s cubic-bezier(.3,1.4,.5,1)}@keyframes k-auf{from{opacity:0;transform:translateY(30px) rotate(-3deg) scale(.9)}}
-.g-bild{position:relative;aspect-ratio:1.5;background:#f6e6dc}.g-bild .k-frei{--L:320px;font-size:60px}
+.g-bild{position:relative;aspect-ratio:1.5;background:#f6e6dc;overflow:hidden}.g-bild .k-frei{--L:320px;font-size:60px}
 .g-text{display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px 16px;padding:20px 26px 24px}
 .g-text p{grid-column:1 / -1;margin:0;font:600 13.5px/1.3 var(--sans);opacity:.6;font-variant-numeric:tabular-nums}
 .g-text h3{margin:0;font:460 clamp(32px,5vw,52px)/.95 "Fraunces",serif;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;letter-spacing:-.03em}
@@ -122,22 +125,103 @@ footer{max-width:1320px;margin:0 auto;padding:0 clamp(12px,3vw,34px) 46px;font-s
   <div class="g-text"><p id="g-tag"></p><div><h3 id="g-name"></h3><span id="g-mehr"></span></div><div class="g-nav"><button type="button" id="g-vor" aria-label="Voriges Fundstück">←</button><button type="button" id="g-nach" aria-label="Nächstes Fundstück">→</button></div></div>
 </dialog>
 <script src="intro-funde.js"></script>
+<script src="kalender-bilder.js"></script>
 <script>
 (() => {
-  const B = window.BONI_FUNDSTUECKE || {}, F = B.F || [], PLAN = B.PLAN || {}, q = new URLSearchParams(location.search);
+  const B = window.BONI_FUNDSTUECKE || {}, F = B.F || [], PLAN = B.PLAN || {}, KAL = window.BONI_KALENDER || {}, KB = KAL.B || {}, q = new URLSearchParams(location.search);
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const heute = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(q.get("heute") || "") ? q.get("heute") : new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date());
   const tage = Object.keys(PLAN).sort(), JAHR = +(tage[0] || "2027").slice(0, 4), offen = tage.filter(t => t <= heute);
-  const stueck = Object.fromEntries(F.map(x => [x.n, x])), mittag = d => new Date(d + "T12:00:00"), zwei = n => String(n).padStart(2, "0");
+  // Kalenderbilder (kalender-bilder.js): Feste und Turm-Szenen bekommen hier ein eigenes Bild, manche Stücke einen anderen Zeitpunkt (z, in Sekunden),
+  // an dem das Vorschaubild stehen bleibt und die Großansicht beginnt, einen eigenen Hintergrund (g) oder Turm B ohne Lichter (h).
+  // Titelstücke: Regeln für den Titel des Startbilds gelten hier für den kleinen Titel.
+  const stueck = Object.fromEntries(F.map(x => { const k = KB[x.n] || {}, c = x.o === "titel" ? x.c.replace(/\.intro \.i-titel/g, ".fu-" + x.n + " .k-titel") : x.c;
+    return [x.n, { ...x, o: k.o || x.o, m: k.m || x.m, c: [c, k.c].filter(Boolean).join("\n"), ms: (k.z ?? 5) * 1000, h: k.h, g: k.g }]; }));
+  const mittag = d => new Date(d + "T12:00:00"), zwei = n => String(n).padStart(2, "0");
   const fundName = n => n.split("-").map(w => { w = ({ weisser: "weißer", strassenmusiker: "straßenmusiker", strassenkehrer: "straßenkehrer", e: "E" })[w] || w.replace(/ae/g, "ä").replace(/oe/g, "ö").replace(/([^aeq])ue/g, "$1ü"); return w.charAt(0).toUpperCase() + w.slice(1); }).join(" ").replace("E Roller", "E-Roller").replace("Nordic Walking", "Nordic Walking");
   const GRUPPE = x => ({ himmel: "am Himmel", vorn: "am Himmel", ufer: "am Ufer", wasser: "auf dem Rhein", stadt: "in der Stadt", turm: "an den Türmen", boni: "an den Türmen", fern: "in der Ferne", ferne: "in der Ferne", huegel: "auf dem Hügel", titel: "auf dem Blatt", unter: "auf dem Blatt", buehne: "auf dem Blatt", logo: "auf dem Dom", fest: "im Bild" })[x.o] || "";
   const HINTER = { ufer: '<rect x="-99" y="-99" width="2999" height="157.4" fill="#d9d1c5"/><rect x="-99" y="57.95" width="2999" height=".5" fill="#8fc474"/><rect x="-99" y="58.4" width="2999" height="99" fill="#a8a092"/>',
-    wasser: '<rect x="-99" y="-99" width="2999" height="99" fill="#f3e2d8"/><rect x="-99" y="0" width="2999" height="99" fill="#c9dfee"/>', huegel: '<rect x="-99" y="-99" width="2999" height="299" fill="#cfe3bf"/>' };
-  const bild = x => ["ufer", "wasser", "stadt", "turm", "fern", "ferne", "huegel", "logo"].includes(x.o) ? `<svg class="k-band">${HINTER[x.o] || '<rect x="-99" y="-99" width="2999" height="299" fill="#f6e6dc"/>'}<g class="fu-${x.n}">${x.m}</g></svg>`
-    : x.m ? `<div class="k-frei fu-${x.n}">${x.m.replace("{{TAG}}", "")}</div>` : `<span class="k-schmuck">✦</span>`;
-  const passen = wurzel => { for (const s of wurzel.querySelectorAll("svg.k-band")) { let b; try { b = s.lastElementChild.getBBox(); } catch (e) { continue; } const r = 1.4; let w = Math.max(b.width + 2 * r, 9), h = Math.max(b.height + 2 * r, 6), v = s.closest(".g-bild") ? 1.5 : 1;
+    wasser: '<rect x="-99" y="-99" width="2999" height="99" fill="#f3e2d8"/><rect x="-99" y="0" width="2999" height="99" fill="#c9dfee"/>', huegel: '<rect x="-99" y="-99" width="2999" height="299" fill="#cfe3bf"/>',
+    sonst: '<rect x="-99" y="-99" width="2999" height="299" fill="#f6e6dc"/>' };
+  const tuerme = n => HINTER.sonst + `<image href="bilder/${n}.svg" x="${KAL.T[0]}" y="${KAL.T[1]}" width="${KAL.T[2]}" height="${KAL.T[3]}"/>`;
+  if (KAL.T) { HINTER.turm = tuerme("kalender-tuerme"); HINTER["turm-b"] = tuerme("kalender-tuerme-b"); }     // die Türme, ruhig, als Hintergrund (b: Turm B ohne Lichter)
+  HINTER.logo = HINTER.sonst + '<image href="bilder/zeichen.svg" x="0" y="0" width="128" height="128"/>';        // Stücke am Logo: das Zeichen dahinter
+  if (KAL.H) HINTER.ferne = HINTER.sonst + `<path fill="#dfe4dc" d="${KAL.H}"/>`;                                   // Stücke am fernen Hügel: sein Umriss
+  const hinter = x => (HINTER[x.h ? x.o + "-" + x.h : x.o] || HINTER[x.o] || HINTER.sonst) + (x.g || "");
+  const BAND = ["ufer", "wasser", "stadt", "turm", "fern", "ferne", "huegel", "logo"], TITEL = "MainzerBoniblatt";
+  // Titelstück: das Wort mit seinem Buchstaben (dazu = Nummer, 0 = M … 15 = letztes t; am letzten t gehört der Punkt dazu). Eingepasst wird im
+  // Vorschaubild auf diesen Buchstaben, in der Großansicht auch auf seine Nachbarn (k-nb); die übrigen (k-rand) stehen im Vorschaubild unsichtbar
+  // an ihrem Platz, in der Großansicht laufen sie über den Rand hinaus.
+  const titel = x => { const nr = Math.min(15, Math.max(0, +x.x || 0)), [a, e] = nr < 7 ? [0, 7] : [7, 16], art = d => d === 0 ? "k-an" : Math.abs(d) === 1 ? "k-nb" : "k-rand"; let w = "";
+    for (let i = a; i < e; i++) w += `<i class="${art(i - nr)}">${TITEL[i]}</i>`;
+    return `<span class="k-titel">${w}${e === 16 ? `<b class="${art(nr === 15 ? 0 : 16 - nr)}">.</b>` : ""}<span class="fu-t">${x.m}</span></span>`; };
+  const bild = (x, tag) => BAND.includes(x.o) ? `<svg class="k-band">${hinter(x)}<g class="k-stueck"><g class="fu-${x.n}">${x.m}</g></g></svg>`
+    : x.m ? `<div class="k-frei${x.o === "titel" ? " k-ti" : ""}" data-ms="${x.ms}"><div class="k-stueck fu-${x.n}">${x.o === "titel" ? titel(x) : x.m.replace("{{TAG}}", tag.split("-").reverse().join("."))}</div></div>` : `<span class="k-schmuck">✦</span>`;
+  // Ausschnitt eines Bandes: der Kasten um das Stück, ohne was die Klasse k-ohne trägt (Leinen, Fäden, Nachbarn …) und ohne was ein
+  // clip-path abschneidet (was gerade unter Wasser ist)
+  const NICHT = "defs,clipPath,mask,pattern,marker,symbol,linearGradient,radialGradient,filter,.k-ohne,.k-rand", FORM = "path,rect,circle,ellipse,line,polyline,polygon,text,image,use";
+  const ecken = (b, m) => { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;            // Rechteck b mit der Matrix m umgerechnet → [links, oben, rechts, unten]
+    for (const [px, py] of [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]]) { const X = m.a * px + m.c * py + m.e, Y = m.b * px + m.d * py + m.f;
+      x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y); }
+    return [x0, y0, x1, y1]; };
+  const schnitt = (g, cl) => { const id = /url\(\s*["']?#([^"')\s]+)/.exec(cl.getAttribute("clip-path") || ""), cp = id && g.ownerSVGElement.querySelector("#" + CSS.escape(id[1])); if (!cp) return null;
+    const m = g.getCTM().inverse().multiply(cl.getCTM()); let k = null;
+    for (const f of cp.querySelectorAll(FORM)) { const t = f.transform.baseVal.consolidate(), e = ecken(f.getBBox(), t ? m.multiply(t.matrix) : m);
+      k = k ? [Math.min(k[0], e[0]), Math.min(k[1], e[1]), Math.max(k[2], e[2]), Math.max(k[3], e[3])] : e; }
+    return k; };
+  const kasten = g => { if (!g.querySelector(".k-ohne,[clip-path]")) return g.getBBox();
+    const m0 = g.getCTM().inverse(), schnitte = new Map(); let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const el of g.querySelectorAll(FORM)) { if (el.closest(NICHT)) continue;
+      const b = el.getBBox(); if (!b.width && !b.height) continue; let [l, o, r, u] = ecken(b, m0.multiply(el.getCTM())); const cl = el.closest("[clip-path]");
+      if (cl && g.contains(cl)) { if (!schnitte.has(cl)) schnitte.set(cl, schnitt(g, cl)); const s = schnitte.get(cl);
+        if (s) { l = Math.max(l, s[0]); o = Math.max(o, s[1]); r = Math.min(r, s[2]); u = Math.min(u, s[3]); if (l > r || o > u) continue; } }
+      x0 = Math.min(x0, l); y0 = Math.min(y0, o); x1 = Math.max(x1, r); y1 = Math.max(y1, u); }
+    return x0 < Infinity ? { x: x0, y: y0, width: x1 - x0, height: y1 - y0 } : g.getBBox(); };
+  // In der Großansicht (ms, proben) über die ersten Sekunden gemessen, damit was sich bewegt im Bild bleibt
+  const passen = (wurzel, ms, proben) => { for (const s of wurzel.querySelectorAll("svg.k-band")) { const g = s.querySelector(".k-stueck"), an = proben ? s.getAnimations({ subtree: true }) : []; let b = null;
+    for (const t of proben || [0]) { if (proben) an.forEach(a => { a.currentTime = ms + t; }); let k; try { k = kasten(g); } catch (e) { continue; } if (!k.width && !k.height) continue;
+      b = !b ? k : { x: Math.min(b.x, k.x), y: Math.min(b.y, k.y), width: Math.max(b.x + b.width, k.x + k.width) - Math.min(b.x, k.x), height: Math.max(b.y + b.height, k.y + k.height) - Math.min(b.y, k.y) }; }
+    if (proben) an.forEach(a => { a.currentTime = ms; }); if (!b) continue;
+    const r = 1.4; let w = Math.max(b.width + 2 * r, 9), h = Math.max(b.height + 2 * r, 6), v = s.closest(".g-bild") ? 1.5 : 1;
     if (w / h > v) h = w / v; else w = h * v; s.setAttribute("viewBox", [b.x + b.width / 2 - w / 2, b.y + b.height / 2 - h / 2, w, h].join(" ")); } };
-  const halt = el => el.getAnimations({ subtree: true }).forEach(a => { a.pause(); a.currentTime = 5000; });
+  const halt = (el, ms) => el.getAnimations({ subtree: true }).forEach(a => { a.pause(); a.currentTime = ms; });
+  // Titelstücke an ihren Buchstaben heften (wie im Startbild: Maße in em der Titelschrift)
+  const heften = wurzel => wurzel.querySelectorAll(".k-titel").forEach(t => { const an = t.querySelector("i.k-an"), d = t.querySelector(".fu-t"), fs = parseFloat(getComputedStyle(t).fontSize); if (!an || !d || !fs) return;
+    for (const [n, v] of [["--tl", an.offsetLeft + an.offsetWidth / 2], ["--tt", an.offsetTop], ["--tb", an.offsetWidth], ["--tw", t.offsetWidth]]) d.style.setProperty(n, (v / fs).toFixed(3) + "em"); });
+  // Frei stehende Stücke einpassen: eine Abschrift ohne Drehung und Zoom (k-buehne, außerhalb des Fensters) zum selben Zeitpunkt anhalten, den Kasten um alles
+  // Sichtbare messen (in der Großansicht über die ersten Sekunden, damit Bewegung im Bild bleibt) und das Stück so verschieben und vergrößern, dass er die Fläche füllt.
+  const buehne = document.body.appendChild(document.createElement("div")); buehne.className = "k-buehne"; buehne.setAttribute("aria-hidden", "true");
+  const leer = c => c === "transparent" || /^rgba\(.*,\s*0\)$/.test(c);
+  const malt = el => { if (el instanceof SVGElement) return el instanceof SVGGeometryElement || el instanceof SVGTextContentElement || el instanceof SVGImageElement || el instanceof SVGUseElement;
+    const cs = getComputedStyle(el); if (cs.backgroundImage !== "none" || !leer(cs.backgroundColor)) return true;
+    if (["Top", "Right", "Bottom", "Left"].some(s => parseFloat(cs["border" + s + "Width"]) > 0 && !leer(cs["border" + s + "Color"]))) return true;
+    if ([...el.childNodes].some(n => n.nodeType === 3 && n.data.trim())) return true;
+    return ["::before", "::after"].some(p => !["none", "normal"].includes(getComputedStyle(el, p).content)); };
+  const umriss = (wurzel, deck, nicht) => { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; const dk = new Map();
+    const deckkraft = el => { if (!el || el === wurzel) return 1; let v = dk.get(el); if (v === undefined) { v = +getComputedStyle(el).opacity * deckkraft(el.parentElement); dk.set(el, v); } return v; };
+    for (const el of wurzel.querySelectorAll("*")) { if (el.closest(nicht) || !malt(el)) continue; const cs = getComputedStyle(el);
+      if (cs.visibility !== "visible" || el instanceof SVGGeometryElement && cs.fill === "none" && cs.stroke === "none" || deck && deckkraft(el) < .04) continue;
+      const r = el.getBoundingClientRect(); if (r.width + r.height < .02) continue; let o = r.top, u = r.bottom;
+      if (el.parentElement.classList.contains("k-titel")) { const em = parseFloat(cs.fontSize); o += .2 * em; u = r.top + .88 * em; }   // Titelbuchstaben: nur Ober- bis Grundlinie
+      x0 = Math.min(x0, r.left); y0 = Math.min(y0, o); x1 = Math.max(x1, r.right); y1 = Math.max(y1, u); }
+    return x0 < Infinity ? { l: x0, t: y0, r: x1, b: y1 } : null; };
+  // Rand oben, rechts, unten, links (Anteil der Fläche); Titel in der Großansicht als Ausschnitt (der Buchstabe mit Nachbarn füllt nur die Mitte)
+  const RAND = { t: [.17, .11, .09, .11], tt: [.3, .07, .06, .16], g: [.1, .1, .1, .1], gt: [.25, .28, .25, .28] }, PROBEN = [0, 1000, 2000, 3000, 4000, 5000, 6000], PROBEN_BAND = [0, 1000, 2000, 3000];
+  const freiIn = wurzel => [...wurzel.querySelectorAll(".k-frei")];
+  const einpassen = (liste, proben = [0]) => { if (!liste.length) return;
+    const st = liste.map(el => { const tb = el.parentElement, W = tb.offsetWidth, H = tb.offsetHeight, box = document.createElement("div"), k = el.cloneNode(true);
+      box.className = tb.className; if (tb.dataset.o) box.dataset.o = tb.dataset.o; box.style.cssText = `position:relative;inset:auto;width:${W}px;height:${H}px`;
+      k.style.transform = ""; box.appendChild(k); buehne.appendChild(box); return { el, box, k, W, H, ms: +el.dataset.ms || 5000, u: null }; });
+    const anim = st.map(s => s.box.getAnimations({ subtree: true }));
+    for (const t of proben) { st.forEach((s, i) => anim[i].forEach(a => { a.pause(); a.currentTime = s.ms + t; }));
+      st.forEach(s => { const n = s.box.classList.contains("g-bild") ? NICHT : NICHT + ",.k-nb", u = umriss(s.k, true, n) || umriss(s.k, false, n); if (u) s.u = s.u ? { l: Math.min(s.u.l, u.l), t: Math.min(s.u.t, u.t), r: Math.max(s.u.r, u.r), b: Math.max(s.u.b, u.b) } : u; }); }
+    st.forEach(s => { if (!s.u || !s.W || !s.H) { s.el.style.transform = ""; return; }
+      const kr = s.k.getBoundingClientRect(), br = s.box.getBoundingClientRect(), ti = s.el.classList.contains("k-ti"), z = s.box.classList.contains("g-bild") ? (ti ? RAND.gt : RAND.g) : ti ? RAND.tt : RAND.t;
+      const T = [s.W * z[3], s.H * z[0], s.W * (1 - z[1] - z[3]), s.H * (1 - z[0] - z[2])], f = Math.min(T[2] / Math.max(s.u.r - s.u.l, .5), T[3] / Math.max(s.u.b - s.u.t, .5));
+      const x = T[0] + T[2] / 2 - (kr.left - br.left) - f * ((s.u.l + s.u.r) / 2 - kr.left), y = T[1] + T[3] / 2 - (kr.top - br.top) - f * ((s.u.t + s.u.b) / 2 - kr.top);
+      s.el.style.transformOrigin = "0 0"; s.el.style.transform = `translate(${x.toFixed(2)}px,${y.toFixed(2)}px) scale(${f.toFixed(4)})`; });
+    buehne.textContent = ""; };
+  const SCHRIFT = '760 16px "Source Serif 4"';
 
   // Stand
   document.getElementById("jahrzahl").textContent = JAHR; document.title = "Fundstück-Kalender " + JAHR + " – Mainzer Boniblatt";
@@ -157,16 +241,19 @@ footer{max-width:1320px;margin:0 auto;padding:0 clamp(12px,3vw,34px) 46px;font-s
     for (let d = 1; d <= letzter; d++) { const tag = `${JAHR}-${zwei(m + 1)}-${zwei(d)}`, x = stueck[PLAN[tag]];
       if (!PLAN[tag]) { zellen += `<span class="t we">${d}</span>`; continue; } alle++;
       if (tag > heute || !x) { zellen += `<span class="t zu">${d}</span>`; continue; } da++;
-      zellen += `<button type="button" class="t auf${tag === heute ? " heute" : ""}" data-tag="${tag}" style="--dr:${((lauf * 37) % 9 - 4) * .9}deg;--i:${da}" aria-label="${d}. ${name}: ${esc(fundName(x.n))}"><span class="t-bild" data-o="${x.o}">${bild(x)}</span><b>${d}</b>${x.s > 1 ? `<u>${"★".repeat(x.s - 1)}</u>` : ""}</button>`; lauf++; }
+      zellen += `<button type="button" class="t auf${tag === heute ? " heute" : ""}" data-tag="${tag}" style="--dr:${((lauf * 37) % 9 - 4) * .9}deg;--i:${da}" aria-label="${d}. ${name}: ${esc(fundName(x.n))}"><span class="t-bild" data-o="${x.o}" data-ms="${x.ms}">${bild(x, tag)}</span><b>${d}</b>${x.s > 1 ? `<u>${"★".repeat(x.s - 1)}</u>` : ""}</button>`; lauf++; }
     return `<article class="k-monat" data-zeit="${zeit}" style="--kipp:${m % 2 ? 1.2 : -1.2}deg"><span class="k-nr">${zwei(m + 1)}</span><header><h2>${name}</h2><small>${da} / ${alle}</small></header><div class="k-tage">${zellen}</div></article>`; }).join("");
-  halt(jahr); passen(jahr);
+  jahr.querySelectorAll(".t-bild").forEach(b => halt(b, +b.dataset.ms)); passen(jahr); heften(jahr); einpassen(freiIn(jahr));
+  const titelNeu = wurzel => { heften(wurzel); einpassen(freiIn(wurzel).filter(el => el.querySelector(".k-titel")), wurzel === jahr ? [0] : PROBEN); };
+  if (jahr.querySelector(".k-titel") && document.fonts) document.fonts.load(SCHRIFT).then(() => titelNeu(jahr), () => {});    // Titelschrift geladen: neu heften und einpassen
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("da"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
   jahr.querySelectorAll(".k-monat").forEach(el => io.observe(el));
 
   // Großansicht
-  const gross = document.getElementById("gross"); let akt = -1;
+  const gross = document.getElementById("gross"), gb = document.getElementById("g-bild"); let akt = -1;
   const zeige = i => { akt = i; const tag = offen[i], x = stueck[PLAN[tag]]; if (!x) return;
-    const gb = document.getElementById("g-bild"); gb.innerHTML = bild(x); gb.dataset.o = x.o; gb.getAnimations({ subtree: true }).forEach(a => { a.currentTime = 5000; }); passen(gross);
+    gb.innerHTML = bild(x, tag); gb.dataset.o = x.o; gb.getAnimations({ subtree: true }).forEach(a => { a.currentTime = x.ms; }); passen(gross, x.ms, PROBEN_BAND); heften(gb); einpassen(freiIn(gb), PROBEN);
+    if (x.o === "titel" && document.fonts) document.fonts.load(SCHRIFT).then(() => { if (gross.open && akt === i) titelNeu(gb); }, () => {});
     document.getElementById("g-tag").textContent = mittag(tag).toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     document.getElementById("g-name").textContent = fundName(x.n);
     document.getElementById("g-mehr").textContent = GRUPPE(x) + (x.s > 2 ? " · selten" : x.s > 1 ? " · besonders" : "") + " · Nr. " + (tage.indexOf(tag) + 1) + " von " + tage.length;
@@ -177,6 +264,10 @@ footer{max-width:1320px;margin:0 auto;padding:0 clamp(12px,3vw,34px) 46px;font-s
   gross.addEventListener("click", e => { if (e.target === gross) gross.close(); });
   gross.addEventListener("close", () => { document.getElementById("g-bild").innerHTML = ""; });
   addEventListener("keydown", e => { if (!gross.open) return; if (e.key === "ArrowLeft" && akt > 0) zeige(akt - 1); if (e.key === "ArrowRight" && akt < offen.length - 1) zeige(akt + 1); });
+  // Neue Fenstergröße: frei stehende Stücke neu einpassen (die Bänder passen sich über ihren Ausschnitt von selbst an)
+  let breite = (jahr.querySelector(".t-bild") || {}).offsetWidth, warte = 0;
+  addEventListener("resize", () => { clearTimeout(warte); warte = setTimeout(() => { const b = (jahr.querySelector(".t-bild") || {}).offsetWidth;
+    if (b && b !== breite) { breite = b; heften(jahr); einpassen(freiIn(jahr)); } if (gross.open) { heften(gb); einpassen(freiIn(gb), PROBEN); } }, 150); });
 })();
 </script>
 <script src="blatt/zaehlung.js" data-seite="kalender" defer></script>

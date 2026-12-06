@@ -41,7 +41,8 @@ export default [
   // Lichtwelle: Etage für Etage geht in Turm A das Licht an
   { n: "lichtwelle", ort: "turm", platz: "turm-a-fenster", wetter: "sbrn", stufe: 2,
     bild: Array.from({ length: 24 }, (_, i) => `<path class="fu-welle" style="animation-delay:${f(i * .16 - 8)}s" d="${[0, 1, 2, 3, 4, 5].map(c => fenster(A, i + 1, c)).join("")}"/>`).join(""),
-    css: `.fu-welle{fill:#ffe9ae;opacity:0;animation:fu-welle 8s ease-out infinite}@keyframes fu-welle{0%{opacity:0}3%{opacity:.95}14%,100%{opacity:0}}` },
+    css: `.fu-welle{fill:#ffe9ae;opacity:0;animation:fu-welle 8s ease-out infinite}@keyframes fu-welle{0%{opacity:0}3%{opacity:.95}14%,100%{opacity:0}}`,
+    kalender: { zeit: 2.6, css: `svg.k-band:has(.fu-lichtwelle)>rect{fill:#3f4b5c}svg.k-band:has(.fu-lichtwelle)>image{filter:brightness(.5) saturate(.75)}` } },
 
   // Ein Riesenaffe am Antennenmast, ein Doppeldecker umkreist ihn
   { n: "riesenaffe", ort: "turm", platz: "turm-a-dach", stufe: 3,
@@ -53,7 +54,7 @@ export default [
 
   // Fassadenkletterer am Seil
   { n: "fassadenkletterer", ort: "turm", platz: "turm-b-wand", stufe: 2,
-    bild: L(`M${f(BT.x + BT.w + 1.25)} ${f(BT.oben)}V46`, "#d6243a", .07) + `<g class="fu-klett">` + am(BT.x + BT.w + 1.25, 43, .4, figur({ gehen: true, mantel: "#f4c542", hose: "#3f4654", kopf: "helm", hut: "#d6243a", armV: [.3, -5.3], armH: [-.3, -5.4], schatten: false }), "fu-geht", "--fg:.4;--takt:.6s;--fw:.6") + `</g>`,
+    bild: `<g class="k-ohne">` + L(`M${f(BT.x + BT.w + 1.25)} ${f(BT.oben)}V46`, "#d6243a", .07) + `</g><g class="fu-klett">` + am(BT.x + BT.w + 1.25, 43, .4, figur({ gehen: true, mantel: "#f4c542", hose: "#3f4654", kopf: "helm", hut: "#d6243a", armV: [.3, -5.3], armH: [-.3, -5.4], schatten: false }), "fu-geht", "--fg:.4;--takt:.6s;--fw:.6") + `</g>`,
     css: `.fu-klett{animation:fu-klett 44s ease-in-out infinite alternate}@keyframes fu-klett{from{translate:0 0}to{translate:0 -24px}}` },
 
   // Yoga auf dem Dach
@@ -108,11 +109,11 @@ export default [
 
   // Die Kaffee-Drohne beliefert den Balkon
   { n: "kaffeedrohne", ort: "turm", platz: "turm-a-wand", stufe: 2,
-    bild: `<g class="fu-drohne"><g transform="translate(700.3 17.4)"><g class="fu-wipp" style="--d:.7s;--h:-.14px">` + pendel(0, .15, L("M0 .15V1.1", "#857d70", .05) + `<g class="fu-drohne-becher">` + F("M-.2 1.1h.4l-.06 .5h-.28Z", "#fbf8f2") + F(rechteck(-.23, 1.04, .46, .08), "#5f564c") + `</g>`, 7, .9)
+    bild: `<g class="fu-kdrohne"><g transform="translate(700.3 17.4)"><g class="fu-wipp" style="--d:.7s;--h:-.14px">` + pendel(0, .15, L("M0 .15V1.1", "#857d70", .05) + `<g class="fu-kdrohne-becher">` + F("M-.2 1.1h.4l-.06 .5h-.28Z", "#fbf8f2") + F(rechteck(-.23, 1.04, .46, .08), "#5f564c") + `</g>`, 7, .9)
       + L("M-.8 -.05H.8M-.4 .1L-.55 .34M.4 .1L.55 .34", "#3d3934", .1) + F(rechteck(-.34, -.16, .68, .3), "#4a5560") + `<ellipse class="fu-flimmer2" cx="-.8" cy="-.2" rx=".5" ry=".06" fill="${TINTE}" opacity=".7"/><ellipse class="fu-flimmer2" cx=".8" cy="-.2" rx=".5" ry=".06" fill="${TINTE}" opacity=".7"/>`
       + `<circle class="fu-blink" style="--d:.4s" cx="0" cy="0" r=".08" fill="#8ccf7e"/></g></g></g>`,
-    css: `.fu-drohne{animation:fu-drohne 18s ease-in-out infinite}@keyframes fu-drohne{0%{translate:-12px -7px;opacity:0}6%{opacity:1}22%,62%{translate:0 0;opacity:1}68%{translate:-.6px -.8px}90%{opacity:1}100%{translate:-13px -9px;opacity:0}}
-.fu-drohne-becher{animation:fu-drohne-b 18s steps(1,end) infinite}@keyframes fu-drohne-b{0%{opacity:1}64%,100%{opacity:0}}` },
+    css: `.fu-kdrohne{animation:fu-kdrohne 18s ease-in-out infinite}@keyframes fu-kdrohne{0%{translate:-12px -7px;opacity:0}6%{opacity:1}22%,62%{translate:0 0;opacity:1}68%{translate:-.6px -.8px}90%{opacity:1}100%{translate:-13px -9px;opacity:0}}
+.fu-kdrohne-becher{animation:fu-kdrohne-b 18s steps(1,end) infinite}@keyframes fu-kdrohne-b{0%{opacity:1}64%,100%{opacity:0}}` },
 
   // Im Kopierraum blitzt es
   { n: "kopierer", ort: "turm", platz: "turm-a-fenster", wetter: "sbrn",

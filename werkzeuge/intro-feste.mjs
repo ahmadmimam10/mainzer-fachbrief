@@ -172,7 +172,8 @@ export const FEST_HIMMEL = [
 ].join("\n      ");
 
 // vor der Stadt, hinter dem Logo
-export const FEST_VORN = [[-24, 40, "#f19a4a", "#fff3c4"], [108, 43, "#f4c542", "#e9506b"], [127, 35, "#7fb4e6", "#fff"], [-4, 47, "#e9506b", "#f4c542"]]
+const FALTER_VORN = [[-24, 40, "#f19a4a", "#fff3c4"], [108, 43, "#f4c542", "#e9506b"], [127, 35, "#7fb4e6", "#fff"], [-4, 47, "#e9506b", "#f4c542"]];
+export const FEST_VORN = FALTER_VORN
   .map(([l, t, c, p], i) => `<div class="f f-h f-schmetterlinge" style="--l:${l}%;--t:${t}%;--g:.075;--fx:${l < 50 ? "-" : ""}30vw"><svg viewBox="0 0 12 10" class="f-gaukel" style="animation-delay:${-i * 1.7}s">${FALTER(c, p)}</svg></div>`).join("\n      ");
 
 // ---- Stadtband: Nikolausmütze auf der Kuppel der Christuskirche (Kuppelmitte x = 550, Laterne bis y ≈ 27.5) ----
@@ -271,11 +272,28 @@ export const FEST_UFER = [
 
 // ---- Wasser (y = 0 ist der Horizont) ----
 const schwan = (x, y, g, grau) => am(x, y, g, `<path stroke="#fff" stroke-width=".35" opacity=".7" d="M-2.600 .9h5M-1.400 1.700h2.800"/><path fill="${grau ? "#b9b4ac" : "#fdfdfd"}" stroke="#9fb0bb" stroke-width=".12" d="M-3 0C-3.400 -1 -2.600 -1.900 -1 -2C-.2 -2.600 1 -2.400 1.600 -1.600C2.400 -1.400 3 -.8 3 0ZM-3 0L-4 -1.600L-2.400 -1.200Z"/><path fill="none" stroke="#c9d3db" stroke-width=".18" d="M-1.900 -.6Q0 -1.900 1.900 -.6"/><path fill="none" stroke="#9fb0bb" stroke-width=".95" stroke-linecap="round" d="M2.200 -.9C3.600 -1.200 3.900 -2.400 3.200 -3.300C2.700 -3.900 2.800 -4.600 3.500 -4.700"/><path fill="none" stroke="${grau ? "#b9b4ac" : "#fdfdfd"}" stroke-width=".7" stroke-linecap="round" d="M2.200 -.9C3.600 -1.200 3.900 -2.400 3.200 -3.300C2.700 -3.900 2.800 -4.600 3.500 -4.700"/><circle cx="3.700" cy="-4.650" r=".58" fill="${grau ? "#b9b4ac" : "#fdfdfd"}" stroke="#9fb0bb" stroke-width=".1"/><path fill="#e8862c" d="M4.150 -4.800l1.250 .45l-1.250 .3Z"/><circle cx="3.950" cy="-4.800" r=".13" fill="#3d3934"/>`, "f-wiege");
-export const FEST_WASSER = [
-  `<g class="f f-segelboot"><g transform="translate(548 4.200) scale(1.45) translate(-548 -4.200)"><g class="f-schaukel"><path fill="#fdfcf9" stroke="#8f9aa1" stroke-width=".2" d="M543 3.300h10.400l-1.500 1.900h-7.400Z"/><path fill="#c8102e" d="M543.400 3.900h9.500l-.3.400h-8.900Z"/><path stroke="#7d756a" stroke-width=".25" d="M548 3.300V-7"/><path fill="#fdfcf9" stroke="#b9c2c9" stroke-width=".15" d="M548.400 -6.600Q551.600 -2.600 554.200 2.600h-5.800Z"/><path fill="#e9506b" d="M547.600 -5Q545.400 -1.600 543.800 2.600h3.800Z"/><path fill="#d6243a" d="M548 -7l1.800.5-1.800.6Z"/></g><path class="s-spiegel" d="M544 5.900h8M546 6.800h4.600"/></g></g>`,
-  `<g class="f f-schwaene"><g class="f-treib">${schwan(560, 3.6, 1.35)}${schwan(570, 5, 1.05)}${schwan(576.5, 5.6, .55, true)}</g></g>`,
-  `<g class="f f-frachtschiff"><g class="f-treib2"><path stroke="#fff" stroke-width=".4" opacity=".6" d="M540 6h30M546 6.900h18"/><path fill="#55626e" d="M538 2.900h36.500l-1.300 2.300h-33.500Z"/><path fill="#a8432f" d="M538.700 4.300h34.900l-.5.900h-33.700Z"/><path fill="#c9704a" d="M542 1.300h5.600v1.600H542Z"/><path fill="#5f8fb5" d="M548 1.300h5.600v1.600H548ZM551 -.3h5.600v1.600H551Z"/><path fill="#d9b45a" d="M554 1.300h5.600v1.600H554Z"/><path fill="#7f9a78" d="M560 1.300h5.600v1.600H560Z"/><path fill="none" stroke="#000" stroke-width=".08" opacity=".25" d="M543.900 1.300v1.600M545.800 1.300v1.600M549.900 1.300v1.600M551.800 1.300v1.600M555.900 1.300v1.600M557.800 1.300v1.600M561.900 1.300v1.600M563.800 1.300v1.600"/><path fill="#fdfcf9" stroke="#8f9aa1" stroke-width=".15" d="M567.600 .3h4.400v2.600h-4.400Z"/><path fill="#7f8f99" d="M568.300 .8h3v.7h-3Z"/><path stroke="#7d756a" stroke-width=".2" d="M569.800 .3v-1.500"/><path fill="#d6243a" d="M569.800 -1.200l1.300.3-1.300.4Z"/></g></g>`,
-].join("");
+const WASSER = {
+  segelboot: `<g class="f f-segelboot"><g transform="translate(548 4.200) scale(1.45) translate(-548 -4.200)"><g class="f-schaukel"><path fill="#fdfcf9" stroke="#8f9aa1" stroke-width=".2" d="M543 3.300h10.400l-1.500 1.900h-7.400Z"/><path fill="#c8102e" d="M543.400 3.900h9.500l-.3.400h-8.900Z"/><path stroke="#7d756a" stroke-width=".25" d="M548 3.300V-7"/><path fill="#fdfcf9" stroke="#b9c2c9" stroke-width=".15" d="M548.400 -6.600Q551.600 -2.600 554.200 2.600h-5.800Z"/><path fill="#e9506b" d="M547.600 -5Q545.400 -1.600 543.800 2.600h3.800Z"/><path fill="#d6243a" d="M548 -7l1.800.5-1.800.6Z"/></g><path class="s-spiegel" d="M544 5.900h8M546 6.800h4.600"/></g></g>`,
+  schwaene: `<g class="f f-schwaene"><g class="f-treib">${schwan(560, 3.6, 1.35)}${schwan(570, 5, 1.05)}${schwan(576.5, 5.6, .55, true)}</g></g>`,
+  frachtschiff: `<g class="f f-frachtschiff"><g class="f-treib2"><path stroke="#fff" stroke-width=".4" opacity=".6" d="M540 6h30M546 6.900h18"/><path fill="#55626e" d="M538 2.900h36.500l-1.300 2.300h-33.500Z"/><path fill="#a8432f" d="M538.700 4.300h34.900l-.5.900h-33.700Z"/><path fill="#c9704a" d="M542 1.300h5.600v1.600H542Z"/><path fill="#5f8fb5" d="M548 1.300h5.600v1.600H548ZM551 -.3h5.600v1.600H551Z"/><path fill="#d9b45a" d="M554 1.300h5.600v1.600H554Z"/><path fill="#7f9a78" d="M560 1.300h5.600v1.600H560Z"/><path fill="none" stroke="#000" stroke-width=".08" opacity=".25" d="M543.900 1.300v1.600M545.800 1.300v1.600M549.900 1.300v1.600M551.800 1.300v1.600M555.900 1.300v1.600M557.800 1.300v1.600M561.900 1.300v1.600M563.800 1.300v1.600"/><path fill="#fdfcf9" stroke="#8f9aa1" stroke-width=".15" d="M567.600 .3h4.400v2.600h-4.400Z"/><path fill="#7f8f99" d="M568.300 .8h3v.7h-3Z"/><path stroke="#7d756a" stroke-width=".2" d="M569.800 .3v-1.500"/><path fill="#d6243a" d="M569.800 -1.200l1.300.3-1.300.4Z"/></g></g>`,
+};
+export const FEST_WASSER = Object.values(WASSER).join("");
+
+// ---- Für den Fundstück-Kalender (über intro-funde.mjs → docs/kalender-bilder.js): die Feste, die auch Fundstück des Tages
+//      sind, je als eigenes Bild. o wie bei den Fundstücken (himmel = frei gezeichnet, wasser = im Wasserband); ohne die
+//      Hüllen der Szene (f, f-h), sonst blieben sie unsichtbar. Was beim Einpassen nicht zählt, trägt die Klasse k-ohne.
+const streifen = FLUGZEUG.replace('<path fill="url(#f-streif)"', '<path class="k-ohne" fill="url(#f-streif)"');
+if (streifen === FLUGZEUG) throw new Error("intro-feste.mjs: Kondensstreifen des Flugzeugs nicht gefunden");
+export const FEST_BILDER = {
+  heissluftballon: { o: "himmel", m: `<svg viewBox="0 0 30 43">${HEISSLUFT}</svg>` },
+  regenbogen: { o: "himmel", m: `<svg viewBox="0 0 200 100"><g opacity=".62">${REGENBOGEN}</g></svg>` },
+  flugzeug: { o: "himmel", m: `<svg viewBox="0 0 80 6">${streifen}</svg>` },
+  papierflieger: { o: "himmel", m: `<svg viewBox="0 0 24 12">${FLIEGER}</svg>` },
+  luftballons: { o: "himmel", m: `<svg viewBox="0 0 43 57">${LUFTBALLONS}</svg>` },
+  drachen: { o: "himmel", m: `<svg viewBox="0 0 30 52">${DRACHEN}</svg>` },
+  schmetterlinge: { o: "himmel", m: `<svg viewBox="0 0 36 24">${[[1, 11], [14, 1], [23, 12]].map(([x, y], i) => `<g transform="translate(${x} ${y}) rotate(${[-12, 8, -4][i]} 6 5)">${FALTER(FALTER_VORN[i][2], FALTER_VORN[i][3]).replace('class="f-flatter"', `class="f-flatter" style="animation-delay:${-i * .11}s"`)}</g>`).join("")}</svg>` },
+  ...Object.fromEntries(Object.entries(WASSER).map(([n, m]) => [n, { o: "wasser", m: m.replace('class="f f-', 'class="f-') }])),
+};
 
 // ---- Wimpelkette und Luftschlangen am oberen Bildrand (als gekachelter Hintergrund) ----
 const packe = t => t.replace(/[%#<>]/g, c => "%" + c.charCodeAt(0).toString(16).toUpperCase());

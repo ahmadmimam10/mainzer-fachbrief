@@ -49,8 +49,8 @@ const rikscha = (d = 1.05) => rad(1.45, -1, .95, { d }) + F(kreis(1.45, -1, .13)
 const HK = (() => { let k = ""; const N = 4, W = 1.2 / .95;
   for (let i = 0; i < 2 * N; i++) { const vor = i < N, a = vor ? i * W : (2 * N - i) * W, b = vor ? (i + 1) * W : (2 * N - i - 1) * W, s = vor ? 1 : -1, p = i * 12.5;
     k += `${f(p)}%{translate:${f(a)}px 0;scale:${s} 1}${f(p + 3.75)}%{translate:${f(a)}px 0;scale:${s} 1}${f(p + 12.49)}%{translate:${f(b)}px 0;scale:${s} 1}`; }
-  return `.fu-hk{animation:fu-hk 6.4s linear infinite}@keyframes fu-hk{${k}100%{translate:0px 0;scale:1 1}}
-.fu-hk-h{animation:fu-hk-h .8s linear infinite}@keyframes fu-hk-h{0%,30%{translate:0 0;animation-timing-function:cubic-bezier(.33,.67,.67,1)}65%{translate:0 -1px;animation-timing-function:cubic-bezier(.33,0,.67,.33)}100%{translate:0 0}}`; })();
+  return `.fu-hkk{animation:fu-hkk 6.4s linear infinite}@keyframes fu-hkk{${k}100%{translate:0px 0;scale:1 1}}
+.fu-hkk-h{animation:fu-hkk-h .8s linear infinite}@keyframes fu-hkk-h{0%,30%{translate:0 0;animation-timing-function:cubic-bezier(.33,.67,.67,1)}65%{translate:0 -1px;animation-timing-function:cubic-bezier(.33,0,.67,.33)}100%{translate:0 0}}`; })();
 
 export default [
   // Postbotin wirft einen Brief in den gelben Kasten
@@ -195,7 +195,7 @@ export default [
   // Hüpfkästchen: auf einem Bein von Feld zu Feld und wieder zurück
   { n: "huepfkaestchen", ort: "ufer", platz: "ufer-*", zeit: "fsh", wetter: "sb",
     bild: amUfer(L("M-3.6 -.06H3.4M-3.6 -.2V.06M-2.4 -.2V.06M-1.2 -.2V.06M0 -.2V.06M1.2 -.2V.06M2.4 -.2V.06M3.4 -.2V.06", "#fdfcf9", .1)
-      + am(-3, 0, .95, dreh("fu-hk", 0, 0, `<g class="fu-hk-h">` + figur({ mantel: "#e9506b", hose: "#2f3542", kopf: "zopf", haar: "#262321", haut: HAUT[3], armV: [1, -3.4], armH: [-1, -3.3], schatten: false,
+      + am(-3, 0, .95, dreh("fu-hkk", 0, 0, `<g class="fu-hkk-h">` + figur({ mantel: "#e9506b", hose: "#2f3542", kopf: "zopf", haar: "#262321", haut: HAUT[3], armV: [1, -3.4], armH: [-1, -3.3], schatten: false,
           beine: L("M-.1 -2.05L-.5 -1.3L-1.15 -1.5", "#2f3542", .44) + E(-1.26, -1.56, .17, .3, TINTE) + L("M0 -2.05V-.2", "#2f3542", .5) + E(.16, -.1, .42, .17, TINTE) }) + `</g>`))
       + am(4.6, 0, .95, figur({ s: -1, mantel: "#8ccf7e", hose: "#4b5261", kopf: "kappe", hut: "#f19a4a", armV: [-.9, -3.6], armH: [-.7, -3.5] }), "fu-huepf", "--d:3.2s;--h:-.3px")),
     css: HK },

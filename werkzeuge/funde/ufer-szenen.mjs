@@ -170,9 +170,9 @@ export default [
       + am(-6, 0, 1, figur({ mantel: "#d6243a", hose: "#3f4654", kopf: "muetze", hut: "#f4c542", armV: [.9, -4.6], klV: "fu-sb-a" }))
       + am(6.3, 0, 1, figur({ s: -1, mantel: "#4f8fd0", hose: "#3f3a44", kopf: "muetze", hut: "#8ccf7e", armV: [-.9, -4.6], klV: "fu-sb-b" }), "fu-sb-duck", "")
       + `<circle class="fu-sb-1" cx="-5" cy="-4.8" r=".34" fill="#fff" stroke="#b3c0cc" stroke-width=".08"/><circle class="fu-sb-2" cx="5.3" cy="-4.8" r=".34" fill="#fff" stroke="#b3c0cc" stroke-width=".08"/>`),
-    css: `.fu-sb-1{animation:fu-sb1 3.2s linear infinite}.fu-sb-2{animation:fu-sb2 3.2s linear infinite}
-@keyframes fu-sb1{0%,8%{translate:0 0;opacity:1}18%{translate:3.4px -2.3px}28%{translate:6.8px -2.6px}38%{translate:10px -.6px;opacity:1}41%,100%{translate:10.4px .4px;opacity:0}}
-@keyframes fu-sb2{0%,50%{translate:0 0;opacity:0}52%,58%{translate:0 0;opacity:1}68%{translate:-3.4px -2.3px}78%{translate:-6.8px -2.6px}88%{translate:-9.8px -.4px;opacity:1}91%,100%{translate:-10.2px .5px;opacity:0}}
+    css: `.fu-sb-1{animation:fu-sbs1 3.2s linear infinite}.fu-sb-2{animation:fu-sbs2 3.2s linear infinite}
+@keyframes fu-sbs1{0%,8%{translate:0 0;opacity:1}18%{translate:3.4px -2.3px}28%{translate:6.8px -2.6px}38%{translate:10px -.6px;opacity:1}41%,100%{translate:10.4px .4px;opacity:0}}
+@keyframes fu-sbs2{0%,50%{translate:0 0;opacity:0}52%,58%{translate:0 0;opacity:1}68%{translate:-3.4px -2.3px}78%{translate:-6.8px -2.6px}88%{translate:-9.8px -.4px;opacity:1}91%,100%{translate:-10.2px .5px;opacity:0}}
 .fu-sb-a{animation:fu-sba 3.2s ease-out infinite}@keyframes fu-sba{0%{rotate:-50deg}8%,100%{rotate:20deg}}
 .fu-sb-b{animation:fu-sbb 3.2s ease-out infinite}@keyframes fu-sbb{0%,50%{rotate:-20deg}51%{rotate:50deg}58%,100%{rotate:-20deg}}
 .fu-sb-duck{animation:fu-sbd 3.2s ease-in-out infinite}@keyframes fu-sbd{0%,26%,48%,100%{translate:0 0}36%{translate:0 .9px}}` },

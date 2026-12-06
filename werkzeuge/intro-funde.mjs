@@ -9,8 +9,10 @@
 // Danach node werkzeuge/intro-einbauen.mjs (trägt die neue Fassung in die Seite ein).
 // Im Browser: ?fund=name,name zeigt bestimmte, ?fund=aus keine, ?tag=2027-06-18 einen anderen Tag.
 import { writeFileSync, renameSync, existsSync, readFileSync } from "node:fs";
-import { CSS_ALLE, BELEGT, MIT, zufall } from "./funde/hilfen.mjs";
+import { CSS_ALLE, BELEGT, MIT, zufall, f, huegelFern } from "./funde/hilfen.mjs";
 import { FLUGZEUG } from "./funde/himmel.mjs";
+import { FEST_BILDER, FEST_CSS } from "./intro-feste.mjs";
+import { BONI_BILDER, TUERME_BILD, TUERME_BILD_B, TUERME_RAHMEN } from "./intro-boni.mjs";
 
 const MODULE = ["himmel", "stadt", "tuerme", "ufer-leute", "ufer-szenen", "wasser", "blatt", "neu-ufer", "neu-wasser", "neu-himmel"];
 const ORTE = ["himmel", "vorn", "ferne", "huegel", "fern", "stadt", "turm", "ufer", "wasser", "buehne", "titel", "unter", "logo", "fest", "boni"];
@@ -33,9 +35,70 @@ const daten = funde.map(x => {
   if (String(x.platz).endsWith("-*") && !["ufer", "wasser"].includes(x.ort)) fehler("freie Plätze gibt es nur am Ufer und auf dem Wasser");
   // Das Stück selbst trägt im Startbild die Klasse fu-<name>. Trägt innen etwas dieselbe Klasse, gilt deren Bewegung auch fürs ganze Stück.
   if (new RegExp(`class="[^"]*\\bfu-${x.n}(?![-\\w])|\\.fu-${x.n}(?![-\\w])\\s*\\{`).test((x.bild || "") + " " + (x.css || ""))) console.warn(`Hinweis: „${x.n}“ (${x.modul}) benutzt innen die Klasse fu-${x.n} – die trägt schon das Stück selbst.`);
+  if (x.kalender) { const k = x.kalender, falsch = Object.keys(k).filter(s => !["bild", "css", "ort", "zeit", "hinter"].includes(s));
+    if (falsch.length) fehler(`kalender: unbekannt ${falsch.join(", ")} (erlaubt: bild, css, ort, zeit, hinter)`);
+    if (k.hinter !== undefined && typeof k.hinter !== "string") fehler("kalender.hinter: SVG-Zeichnung als Text");
+    if (k.zeit !== undefined && !(k.zeit >= 0 && k.zeit <= 60)) fehler("kalender.zeit: Sekunde zwischen 0 und 60");
+    if (k.ort && !ORTE.includes(k.ort)) fehler(`kalender.ort: unbekannter Ort ${k.ort}`); }
   return { n: x.n, o: x.ort, p: [].concat(x.platz), z: x.zeit || "fshw", w: x.wetter || "sb", t: x.tage || "1234567", s: x.stufe || 1, a: x.am ? [].concat(x.am) : 0,
     m: x.bild || "", c: (x.css || "").trim(), x: x.dazu || 0, sp: x.spiegeln ? 1 : 0 };
 });
+
+// ---- Fundstück-Kalender (docs/kalender.html): was dort anders gezeigt wird als im Startbild → docs/kalender-bilder.js.
+// Feste und Turm-Szenen haben im Startbild keine eigene Zeichnung (sie schalten Teile der Szene ein); im Kalender bekommen sie
+// ihr Bild aus intro-feste.mjs bzw. intro-boni.mjs. Jedes Stück kann außerdem angeben: kalender: { bild, css, ort, zeit, hinter }
+// (zeit = Sekunde, in der das Vorschaubild stehen bleibt und die Großansicht beginnt; sonst 5; hinter = was im Startbild schon
+// dasteht und im Kalender als Hintergrund fehlt, etwa Dach und Schornstein – liegt hinter dem Stück und zählt beim Einpassen
+// nicht mit). Beim Einpassen zählt auch nicht mit, was die Klasse k-ohne trägt (Leinen, Fäden, Kondensstreifen …).
+const regelnVon = css => { const r = []; let tiefe = 0, start = 0;
+  for (let i = 0; i < css.length; i++) { if (css[i] === "{") tiefe++; else if (css[i] === "}" && !--tiefe) { r.push(css.slice(start, i + 1).trim()); start = i + 1; } }
+  return r.filter(Boolean); };
+const FEST_REGELN = regelnVon(FEST_CSS.replace(/\/\*[\s\S]*?\*\//g, ""));
+const festRegeln = m => {                                          // die Regeln aus FEST_CSS, die diese Zeichnung braucht, samt Keyframes
+  const klassen = new Set([...m.matchAll(/class="([^"]+)"/g)].flatMap(t => t[1].split(/\s+/)));
+  const passt = s => s.trim().split(/\s*[\s>]\s*/).every(teil => /^(\.[\w-]+)+$/.test(teil) && teil.slice(1).split(".").every(k => klassen.has(k)));
+  const regeln = [];
+  for (const r of FEST_REGELN) { if (r.startsWith("@")) continue; const i = r.indexOf("{"), sel = r.slice(0, i).split(",").filter(passt); if (sel.length) regeln.push(sel.join(",") + r.slice(i)); }
+  const namen = new Set(regeln.flatMap(r => [...r.matchAll(/animation(?:-name)?:([^;}]+)/g)].flatMap(t => t[1].split(",").map(a => a.trim().split(/\s+/)[0]))));
+  return regeln.concat(FEST_REGELN.filter(r => { const t = /^@keyframes ([\w-]+)/.exec(r); return t && namen.has(t[1]); })).join("\n");
+};
+const KALENDER = {};
+for (const x of funde) {
+  const szene = x.ort === "fest" ? FEST_BILDER[x.dazu[0]] : x.ort === "boni" ? BONI_BILDER[x.dazu[0]] : null;
+  if (["fest", "boni"].includes(x.ort) && !szene && !(x.kalender || {}).bild) throw new Error(`Fundstück „${x.n}“: kein Bild für den Kalender (${x.dazu[0]} fehlt in ${x.ort === "fest" ? "FEST_BILDER" : "BONI_BILDER"})`);
+  const k = { ...(szene ? { o: szene.o, m: szene.m, c: szene.c || festRegeln(szene.m), z: szene.z } : {}) }, e = x.kalender || {};
+  if (e.ort) k.o = e.ort; if (e.bild) k.m = e.bild; if (e.css) k.c = ((k.c || "") + "\n" + e.css).trim(); if (e.zeit !== undefined) k.z = e.zeit; if (e.hinter) k.g = e.hinter;
+  if ((x.css || "").includes(".bt-b .bt-licht{display:none}")) k.h = "b";   // schaltet im Startbild die übrigen Lichter in Turm B aus → im Kalender Turm B dunkel
+  for (const s in k) if (k[s] === undefined || k[s] === "") delete k[s];
+  if (Object.keys(k).length) KALENDER[x.n] = k;
+}
+
+// ---- Im Startbild gilt nur das CSS des einen Stücks des Tages, im Kalender das aller Stücke zugleich. Darum darf kein Stück
+// @keyframes eines anderen (oder des gemeinsamen CSS) anders festlegen, und keine seiner Regeln darf – ungebunden, also nicht
+// unter .fu-<name> – Teile eines anderen Stücks treffen: Dort liefe sonst die fremde Bewegung.
+if (!nur) {
+  const KF = /@keyframes\s+([\w-]+)\s*\{((?:[^{}]*\{[^{}]*\})*[^{}]*)\}/g, eng = s => s.replace(/\s+/g, "");
+  const alle = daten.map(x => { const k = KALENDER[x.n] || {}; return { n: x.n, css: [x.c, k.c].filter(Boolean).join("\n").replace(/\/\*[\s\S]*?\*\//g, ""), m: x.m + (k.m || "") + (k.g || "") }; });
+  const kf = new Map();
+  for (const s of [{ n: "gemeinsames CSS", css: CSS_ALLE }, ...alle]) for (const [, name, inhalt] of s.css.matchAll(KF)) {
+    const da = kf.get(name);
+    if (!da) kf.set(name, [s.n, eng(inhalt)]);
+    else if (da[0] !== s.n && da[1] !== eng(inhalt)) throw new Error(`@keyframes ${name}: „${da[0]}“ und „${s.n}“ legen sie verschieden fest (im Kalender gelten beide zugleich) – bitte in einem Stück umbenennen`);
+  }
+  const regeln = css => regelnVon(css.replace(KF, "")).flatMap(r => r.startsWith("@media") ? regelnVon(r.slice(r.indexOf("{") + 1, -1)) : r.startsWith("@") ? [] : [r]);
+  const elemente = new Map(alle.map(s => [s.n, [...s.m.matchAll(/class="([^"]*)"/g)].map(t => new Set(t[1].split(/\s+/).filter(Boolean)))]));
+  const gleich = new Map(alle.map(s => [s.n, new Set(regeln(s.css).flatMap(r => { const i = r.indexOf("{"); return r.slice(0, i).split(/,(?![^(]*\))/).map(t => t.trim() + eng(r.slice(i))); }))]));
+  const wer = new Map();                                                          // Klasse → Stücke, in deren Bild sie vorkommt
+  for (const [n, el] of elemente) for (const e of el) for (const c of e) { if (!wer.has(c)) wer.set(c, new Set()); wer.get(c).add(n); }
+  for (const s of alle) { const eigen = new RegExp(`\\.fu-${s.n}(?![\\w-])|"${s.n}"`);
+    for (const r of regeln(s.css)) { const i = r.indexOf("{");
+      for (const sel of r.slice(0, i).split(/,(?![^(]*\))/)) { const t = sel.trim(); if (!t || eigen.test(t)) continue;
+        const teile = t.split(/\s*[\s>+~]\s*/).map(z => [...z.replace(/::?[\w-]+(\([^)]*\))?/g, "").matchAll(/\.(fu-[\w-]+)/g)].map(q => q[1])), subjekt = teile[teile.length - 1];
+        if (!subjekt.length) continue;
+        for (const q of wer.get(subjekt[0]) || []) { if (q === s.n || gleich.get(q).has(t + eng(r.slice(i)))) continue; const el = elemente.get(q);
+          if (el.some(e => subjekt.every(c => e.has(c))) && teile.slice(0, -1).flat().every(c => el.some(e => e.has(c))))
+            throw new Error(`Fundstück „${s.n}“: die Regel „${t}“ trifft auch Teile von „${q}“ (im Kalender gelten beide zugleich) – bitte unter .fu-${s.n} binden oder die Klasse umbenennen`); } } } }
+}
 
 // ---- Jahreskalender: An jedem Werktag (Mo–Fr) des Kalenderjahres erscheint genau ein Fundstück, jedes genau einmal.
 // Feste Tage (am) bleiben fest, Jahreszeiten werden beachtet (das Wetter nicht mehr – der Kalender steht vorher fest);
@@ -225,4 +288,11 @@ addEventListener("load", () => { for (const a of document.getAnimations()) { a.p
   const ziel = nur ? `docs/_funde-${nur}.js` : "docs/intro-funde.js";
   writeFileSync(ziel + ".neu", js); renameSync(ziel + ".neu", ziel);
   console.log(`${ziel}: ${daten.length} Fundstücke, ${js.length} Zeichen`);
+  if (!nur) {                                                      // nur zum vollständigen Bau: Bilder für den Fundstück-Kalender
+    // H: der ferne Hügel (x 600…780) als Umriss – Hintergrund der Stücke dort (Schafe, Hirsch, Windräder …)
+    const H = "M600 61" + Array.from({ length: 91 }, (_, i) => `L${600 + i * 2} ${f(huegelFern(600 + i * 2))}`).join("") + "L780 61Z";
+    const kal = `/* Mainzer Boniblatt – Bilder für den Fundstück-Kalender (docs/kalender.html). Erzeugt von werkzeuge/intro-funde.mjs, nicht von Hand ändern. */\nwindow.BONI_KALENDER = ${JSON.stringify({ B: KALENDER, T: TUERME_RAHMEN, H })};\n`;
+    for (const [datei, inhalt] of [["docs/kalender-bilder.js", kal], ["docs/bilder/kalender-tuerme.svg", TUERME_BILD], ["docs/bilder/kalender-tuerme-b.svg", TUERME_BILD_B]]) { writeFileSync(datei + ".neu", inhalt); renameSync(datei + ".neu", datei); }
+    console.log(`docs/kalender-bilder.js: ${Object.keys(KALENDER).length} Stücke mit eigenem Kalenderbild oder -zeitpunkt, ${kal.length} Zeichen`);
+  }
 }

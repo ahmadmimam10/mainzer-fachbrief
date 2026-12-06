@@ -208,10 +208,11 @@ export default [
 
   // Wetterleuchten hinter den Hügeln: ein Blitz mit Nachzucken, später ein fernes Flackern
   { n: "wetterleuchten", ort: "himmel", platz: "himmel-r", zeit: "fsh", wetter: "r", stufe: 2,
-    bild: `<div class="fu-wl-himmel"></div>` + himmel(116, -32, .14, "0 0 14 30", F("M8 0L2.4 13.6H6.6L4 30L12.6 11H8.2L11 0Z", "#fffbe0", `stroke="#f4e38a" stroke-width=".3" stroke-linejoin="round" class="fu-wl-blitz"`) + L("M5.6 20L1.6 25.4L2.8 25.6L.8 29", "#fffbe0", .4, `class="fu-wl-blitz"`)),
+    bild: `<div class="fu-wl-himmel k-ohne"></div>` + himmel(116, -32, .14, "0 0 14 30", F("M8 0L2.4 13.6H6.6L4 30L12.6 11H8.2L11 0Z", "#fffbe0", `stroke="#f4e38a" stroke-width=".3" stroke-linejoin="round" class="fu-wl-blitz"`) + L("M5.6 20L1.6 25.4L2.8 25.6L.8 29", "#fffbe0", .4, `class="fu-wl-blitz"`)),
     css: `.fu-wl-himmel{--wx:calc(60vw + var(--L) * 1.2);position:absolute;left:-60vw;right:-60vw;top:-200vh;bottom:39.45%;background:radial-gradient(ellipse 70vw 60vh at var(--wx) 100%,#fffdf0 0,rgba(255,253,240,.55) 35%,rgba(255,253,240,.12) 100%);opacity:0;animation:fu-wl 11s linear infinite}
 @media (min-aspect-ratio:1/1){.fu-wl-himmel{--wx:calc(60vw + var(--L) * 1.8)}}
-.fu-wl-blitz{opacity:0;animation:fu-wl2 11s linear infinite}@keyframes fu-wl{0%,29%,37%,71%,78%,100%{opacity:0}30%{opacity:.62}31%{opacity:.14}32.5%{opacity:.5}72.5%{opacity:.2}74%{opacity:.05}75.5%{opacity:.26}}@keyframes fu-wl2{0%,29%,35%,100%{opacity:0}30%{opacity:1}31%{opacity:.2}32.5%{opacity:1}}` },
+.fu-wl-blitz{opacity:0;animation:fu-wl2 11s linear infinite}@keyframes fu-wl{0%,29%,37%,71%,78%,100%{opacity:0}30%{opacity:.62}31%{opacity:.14}32.5%{opacity:.5}72.5%{opacity:.2}74%{opacity:.05}75.5%{opacity:.26}}@keyframes fu-wl2{0%,29%,35%,100%{opacity:0}30%{opacity:1}31%{opacity:.2}32.5%{opacity:1}}`,
+    kalender: { zeit: 3.3, css: `.t-bild:has(.fu-wetterleuchten),.g-bild:has(.fu-wetterleuchten){background:linear-gradient(#8494a5,#c6cfd6)}.t-bild .fu-wl-himmel{display:none}` } },
 
   // 1. April: Fische schwimmen durch den Himmel
   { n: "himmelsfische", ort: "himmel", platz: "himmel-zug", wetter: "sbr", am: "04-01", stufe: 3,

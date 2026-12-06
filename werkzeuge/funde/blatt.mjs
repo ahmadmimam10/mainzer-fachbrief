@@ -53,7 +53,8 @@ export default [
   { n: "huepfpunkt", ort: "titel", platz: "titel", dazu: 15,
     bild: `<svg viewBox="0 0 1 1" style="width:0"></svg>`,
     css: `.intro .i-titel b{animation:i-punkt .55s cubic-bezier(.3,1.7,.5,1) 2.5s both,fu-punkt 6s linear 4.5s infinite}
-@keyframes fu-punkt{0%,62%{translate:0 0;scale:1 1;animation-timing-function:ease-in-out}66.5%{translate:0 0;scale:1.14 .82;animation-timing-function:cubic-bezier(.2,.7,.4,1)}70%{translate:0 -.3em;scale:.9 1.14;animation-timing-function:cubic-bezier(.2,.5,.5,1)}75%{translate:0 -.5em;scale:1 1;animation-timing-function:cubic-bezier(.5,0,.8,.5)}80.5%{translate:0 0;scale:.94 1.1;animation-timing-function:ease-out}82.5%{translate:0 0;scale:1.16 .8;animation-timing-function:cubic-bezier(.2,.7,.4,1)}87%{translate:0 -.15em;scale:.97 1.04;animation-timing-function:cubic-bezier(.5,0,.8,.5)}91%{translate:0 0;scale:1.07 .92;animation-timing-function:ease-out}95%,100%{translate:0 0;scale:1 1}}` },
+@keyframes fu-punkt{0%,62%{translate:0 0;scale:1 1;animation-timing-function:ease-in-out}66.5%{translate:0 0;scale:1.14 .82;animation-timing-function:cubic-bezier(.2,.7,.4,1)}70%{translate:0 -.3em;scale:.9 1.14;animation-timing-function:cubic-bezier(.2,.5,.5,1)}75%{translate:0 -.5em;scale:1 1;animation-timing-function:cubic-bezier(.5,0,.8,.5)}80.5%{translate:0 0;scale:.94 1.1;animation-timing-function:ease-out}82.5%{translate:0 0;scale:1.16 .8;animation-timing-function:cubic-bezier(.2,.7,.4,1)}87%{translate:0 -.15em;scale:.97 1.04;animation-timing-function:cubic-bezier(.5,0,.8,.5)}91%{translate:0 0;scale:1.07 .92;animation-timing-function:ease-out}95%,100%{translate:0 0;scale:1 1}}`,
+    kalender: { zeit: 9 } },
 
   // Ein Marienkäfer krabbelt über die Unterzeile
   { n: "marienkaefer", ort: "unter", platz: "unter", zeit: "fs",
@@ -79,7 +80,7 @@ export default [
 
   // Herbst: Eine Spinne seilt sich vom oberen Rand ab, hält inne und klettert wieder hinauf
   { n: "spinne", ort: "buehne", platz: "rand-o", zeit: "h", stufe: 2,
-    bild: `<div class="fu-b" style="top:0;left:78%;width:24px"><svg viewBox="0 0 10 11"><g class="fu-spi">` + L("M5 -200V2.6", "#8f9aa3", .14) + `<g class="fu-pendel" style="transform-box:view-box;transform-origin:5px 2.6px;--w:5deg;--d:1.1s">`
+    bild: `<div class="fu-b" style="top:0;left:78%;width:24px"><svg viewBox="0 0 10 11"><g class="fu-spi"><g class="k-ohne">` + L("M5 -200V2.6", "#8f9aa3", .14) + `</g><g class="fu-pendel" style="transform-box:view-box;transform-origin:5px 2.6px;--w:5deg;--d:1.1s">`
       + pendel(5, 7.2, beine(0), 5, .32) + pendel(5, 7.2, beine(1), 5, .32, -.32)
       + E(5, 4.7, 1.9, 2.2, "#2f2b28") + F(kreis(5, 3.9, .24) + kreis(5, 4.8, .28) + kreis(4.25, 4.5, .19) + kreis(5.75, 4.5, .19) + kreis(5, 5.6, .2), "#bfa98b", `opacity=".8"`) + E(4.3, 3.9, .45, .8, "#fff", `opacity=".1"`)
       + `<circle cx="5" cy="7.3" r="1.12" fill="${TINTE}"/></g></g></svg></div>`,
@@ -108,7 +109,8 @@ export default [
     css: `.fu-flg{animation:fu-flg 19s linear 3s infinite both}@keyframes fu-flg{0%{translate:40vw -50vh;rotate:200deg;opacity:0}3%{opacity:1}7%{translate:18vw -22vh;rotate:240deg}11%{translate:6vw -30vh;rotate:150deg}15%{translate:3vw -6vh;rotate:200deg}19%,40%{translate:0 0;rotate:25deg}41%{translate:0 0;rotate:70deg}44%,60%{translate:26px 14px;rotate:70deg}61%{translate:26px 14px;rotate:-40deg}64%,80%{translate:8px 30px;rotate:-40deg}86%{translate:-10vw -16vh;rotate:-30deg}93%{translate:-34vw -8vh;rotate:-80deg;opacity:1}97%,100%{translate:-70vw -40vh;rotate:-60deg;opacity:0}}
 .fu-fl-putz{transform-box:fill-box;transform-origin:50% 100%;animation:fu-fl-p .3s ease-in-out infinite alternate}@keyframes fu-fl-p{from{scale:1 1}to{scale:.3 1}}
 .fu-fl-flug{animation:fu-fl-f 19s steps(1,end) 3s infinite both}@keyframes fu-fl-f{0%,81%{opacity:1}19%{opacity:0}}
-.fu-fl-ruhe{animation:fu-fl-r 19s steps(1,end) 3s infinite both}@keyframes fu-fl-r{0%,81%{opacity:0}19%{opacity:1}}` },
+.fu-fl-ruhe{animation:fu-fl-r 19s steps(1,end) 3s infinite both}@keyframes fu-fl-r{0%,81%{opacity:0}19%{opacity:1}}`,
+    kalender: { zeit: 9 } },
 
   // Eingangsstempel mit dem Datum von heute – wird aufgedrückt
   { n: "eingangsstempel", ort: "buehne", platz: "rand-ur", stufe: 2,
@@ -122,7 +124,7 @@ export default [
   { n: "pfoten", ort: "buehne", platz: "rand-ul", stufe: 2,
     bild: `<div class="fu-b" style="left:max(8px,5%);bottom:9%;width:clamp(130px,22vw,220px);opacity:calc(.5 - var(--ip,0) * 3)"><svg viewBox="0 0 80 40">` + [[6, 32, 0], [15, 24, 1], [25, 27, 0], [34, 18, 1], [44, 21, 0], [53, 12, 1], [63, 15, 0], [72, 6, 1]].map(([x, y, s], i) =>
       `<g class="fu-pfote" style="animation-delay:${f(i * .45 - 9)}s" transform="translate(${x} ${y}) rotate(${52 + (s ? 9 : -9)}) scale(.82)">${PFOTE}</g>`).join("") + `</svg></div>`,
-    css: `.fu-pfote{opacity:0;animation:fu-pfote 9s linear infinite}@keyframes fu-pfote{0%{opacity:0}1.5%{opacity:1}55%{opacity:1}75%,100%{opacity:0}}` },
+    css: `.fu-pfote{opacity:0;animation:fu-pfotenspur 9s linear infinite}@keyframes fu-pfotenspur{0%{opacity:0}1.5%{opacity:1}55%{opacity:1}75%,100%{opacity:0}}` },
 
   // Büroklammer am oberen Rand
   { n: "bueroklammer", ort: "buehne", platz: "rand-ol",
