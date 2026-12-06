@@ -55,11 +55,13 @@ export function figur({ s = 1, mantel = "#6b7fa3", hose = "#4b5261", haut = HAUT
     : gehen ? dreh(`fu-o${nr}`, x, HUEFTE, `<path fill="none" stroke="${bf}" stroke-width="${bw}" stroke-linecap="round" d="M${x} ${HUEFTE}V${KNIE}"/>`
         + dreh(`fu-u${nr}`, x, KNIE, `<path fill="none" stroke="${bf}" stroke-width="${f(bw * .94)}" stroke-linecap="round" d="M${x} ${KNIE}V-.24"/>` + fuss(x)), `--fs:${s}`)
       : `<path fill="none" stroke="${bf}" stroke-width="${bw}" stroke-linecap="round" d="M${x} ${HUEFTE}V-.24"/>` + fuss(x);
-  // Arm mit Ellbogen: Ober- und Unterarm sind gleich lang; liegt die Hand näher an der Schulter, knickt der Ellbogen nach hinten unten aus
+  // Arm mit Ellbogen: Ober- und Unterarm sind gleich lang; liegt die Hand näher an der Schulter, knickt der Ellbogen ein.
+  // Hand unter der Schulter: Ellbogen nach hinten unten. Hand auf Schulterhöhe oder darüber (vor dem Mund, an der Kamera, erhoben):
+  // Der Ellbogen hängt nach unten – sonst stünde er bei einer Hand vor dem Gesicht oben im Gesicht.
   const hv = armV || [s * .6, -2.22], hh = armH || [-s * .46, -2.26], LANG = .84;
   const arm = (von, bis, kl, dunkel, mit = "") => { const dx = bis[0] - von[0], dy = bis[1] - von[1], d = Math.hypot(dx, dy) || .01; let weg = `M${f(von[0])} ${f(von[1])}`, eb = null;
     if (d < LANG * 2 - .03) { const h = Math.sqrt(LANG * LANG - d * d / 4), mx = von[0] + dx / 2, my = von[1] + dy / 2, nx = -dy / d * h, ny = dx / d * h, wert = p => -s * p[0] + p[1] * .7, a = [mx + nx, my + ny], b = [mx - nx, my - ny];
-      eb = wert(a) > wert(b) ? a : b; weg += `L${f(eb[0])} ${f(eb[1])}`; }
+      eb = dy > 0 ? (wert(a) > wert(b) ? a : b) : a[1] > b[1] ? a : b; weg += `L${f(eb[0])} ${f(eb[1])}`; }
     weg += `L${f(bis[0])} ${f(bis[1])}`;
     const mi = eb || [von[0] + dx / 2, von[1] + dy / 2], ober = `M${f(von[0])} ${f(von[1])}L${f(mi[0])} ${f(mi[1])}`;
     const p = `<path fill="none" stroke="${mantel}" stroke-width=".46" stroke-linecap="round" stroke-linejoin="round" d="${kurzarm ? ober : weg}"/>`

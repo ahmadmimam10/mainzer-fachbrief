@@ -610,7 +610,7 @@ html.intro-vorn .bb-nieder i,html.intro-vorn .w-tropfen,html.intro-vorn .w-flock
   // ?fund=name,name zeigt bestimmte, ?fund=aus keine; ?fq=ufer lädt einen Entwurf (docs/_funde-ufer.js).
   // Dieselbe Datei zeichnet auch den Werbeflieger mit dem Spruch des Tages (daten/flieger.js); ?spruch=Text zeigt einen beliebigen.
   const fq = /^[a-z-]+$/.test(q.get("fq") || "") ? q.get("fq") : "", fundSkript = document.createElement("script");
-  fundSkript.src = fq ? "_funde-" + fq + ".js?" + Date.now() : "intro-funde.js?v=e6ed31ad";
+  fundSkript.src = fq ? "_funde-" + fq + ".js?" + Date.now() : "intro-funde.js?v=6b2a008c";
   // Für Standbilder (?zeit, ?p) wird die Datei sofort mitgeladen, damit das Bild verlässlich alles enthält.
   if (q.get("fund") === "aus" && !q.has("spruch") && !(window.BONIBLATT_FLIEGER || {})[heute]) ; else if (q.has("zeit") || q.has("p")) document.write('<script src="' + fundSkript.src + '"><' + '/script>'); else document.head.appendChild(fundSkript);
   intro.hidden = false;
