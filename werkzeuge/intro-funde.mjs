@@ -31,6 +31,8 @@ const daten = funde.map(x => {
   if (!x.platz) fehler("Platz fehlt");
   if (!["fest", "boni"].includes(x.ort) && !x.bild) fehler("Zeichnung (bild) fehlt");
   if (String(x.platz).endsWith("-*") && !["ufer", "wasser"].includes(x.ort)) fehler("freie Plätze gibt es nur am Ufer und auf dem Wasser");
+  // Das Stück selbst trägt im Startbild die Klasse fu-<name>. Trägt innen etwas dieselbe Klasse, gilt deren Bewegung auch fürs ganze Stück.
+  if (new RegExp(`class="[^"]*\\bfu-${x.n}(?![-\\w])|\\.fu-${x.n}(?![-\\w])\\s*\\{`).test((x.bild || "") + " " + (x.css || ""))) console.warn(`Hinweis: „${x.n}“ (${x.modul}) benutzt innen die Klasse fu-${x.n} – die trägt schon das Stück selbst.`);
   return { n: x.n, o: x.ort, p: [].concat(x.platz), z: x.zeit || "fshw", w: x.wetter || "sb", t: x.tage || "1234567", s: x.stufe || 1, a: x.am ? [].concat(x.am) : 0,
     m: x.bild || "", c: (x.css || "").trim(), x: x.dazu || 0, sp: x.spiegeln ? 1 : 0 };
 });
@@ -120,13 +122,33 @@ function fundeZeigen(F, CSS, BELEGT, MIT, FLUGZEUG, PLAN) {
   const NS = "http://www.w3.org/2000/svg", welt = intro.querySelector(".i-welt"), buehne = intro.querySelector(".intro-buehne"), titel = intro.querySelector(".i-titel");
   const ZIEL = { stadt: ".i-stadt svg", turm: ".i-stadt .bt", ufer: ".i-ufer svg", wasser: ".i-boden svg", huegel: ".i-huegel2 svg", ferne: ".i-huegel svg", fern: ".i-fern svg" };
   const amTitel = [], GROSS = { ufer: 1.3, wasser: 1.3 }, MITTE = { "ufer-l1": 537, "ufer-l2": 562, "ufer-r1": 717, "ufer-r2": 743, "wasser-l": 548, "wasser-r": 736 };
+  // Ins Bild rücken: Auf schmalen Bildschirmen (Handy, Hochformat) liegt ein Teil der Plätze am Ufer und auf dem Wasser
+  // außerhalb des Fensters. Was dort steht oder hin- und hergeht, rückt dann gerade so weit zur Mitte, dass es ganz zu
+  // sehen ist – am Ufer höchstens bis an den Dom des Logos. Durchfahrende Stücke (fu-fahrt) brauchen das nicht.
+  const ruecker = [];
+  const ruecken = () => { const nah = parseFloat(getComputedStyle(intro).getPropertyValue("--nah")) || 1;
+    ruecker.forEach(r => { const svg = r.g.ownerSVGElement, breite = parseFloat(getComputedStyle(svg).width) || 0; if (!breite) return;
+      const k = breite / 1280 * (r.ufer ? nah : 1), halb = innerWidth / 2 / k, rand = r.ufer ? 4.5 : 5;
+      let a = r.von, b = r.bis; if (a === undefined) { let q; try { q = r.innen.getBBox(); } catch (e) { return; } if (!q.width) return; a = r.cx + (q.x - r.cx) * r.k; b = r.cx + (q.x + q.width - r.cx) * r.k; }
+      if (r.g.hasAttribute("transform")) { const t = a; a = 1280 - b; b = 1280 - t; }                 // gespiegelt
+      const links = (a + b) / 2 < 640, frei = r.ufer ? (links ? [640 - halb + rand, 638 - 31 / nah] : [642 + 35 / nah, 640 + halb - rand]) : [640 - halb + rand, 640 + halb - rand];
+      let d = 0; if (a < 640 - halb + rand || b > 640 + halb - rand) d = b - a > frei[1] - frei[0] ? (frei[0] + frei[1]) / 2 - (a + b) / 2 : a < frei[0] ? frei[0] - a : b > frei[1] ? frei[1] - b : 0;
+      r.innen.setAttribute("transform", "translate(" + ((r.g.hasAttribute("transform") ? -d : d) / r.k).toFixed(2) + " 0)"); }); };
   wahl.forEach(x => {
     if (x.o === "fest") { D.fest = ((D.fest || "") + " " + x.x.join(" ")).trim(); return; }
     if (x.o === "boni") { D.boni = ((D.boni || "") + " " + x.x.join(" ")).trim(); return; }
-    if (ZIEL[x.o]) { const g = document.createElementNS(NS, "g"); g.setAttribute("class", "fu fu-" + x.n); const innen = x.dx ? '<g transform="translate(' + x.dx + ' 0)">' + x.m + "</g>" : x.m, k = GROSS[x.o];
-      // Vordergrund größer: um den Standpunkt des Stücks (Platzmitte, Boden bzw. Wasserlinie), damit nichts verrutscht
-      if (k) { const cx = x.dx || MITTE[pl(x)[0]] || 640, cy = x.o === "ufer" ? 58.4 : 0; g.innerHTML = '<g transform="translate(' + (cx * (1 - k)).toFixed(2) + " " + (cy * (1 - k)).toFixed(2) + ") scale(" + k + ')">' + innen + "</g>"; } else g.innerHTML = innen;
-      if (x.gespiegelt) g.setAttribute("transform", "translate(1280 0) scale(-1 1)"); intro.querySelector(ZIEL[x.o]).appendChild(g); return; }
+    if (ZIEL[x.o]) { const g = document.createElementNS(NS, "g"); g.setAttribute("class", "fu fu-" + x.n); const innen = '<g class="fu-rueck">' + (x.dx ? '<g transform="translate(' + x.dx + ' 0)">' + x.m + "</g>" : x.m) + "</g>", k = GROSS[x.o];
+      // Vordergrund größer: um den Standpunkt des Stücks (Platzmitte, Boden bzw. Wasserlinie), damit nichts verrutscht.
+      // Was hin- und hergeht, wird um die Mitte seiner Strecke vergrößert (sonst wandert die Strecke nach außen).
+      const hh = /fu-hinher"[^>]*--a:([-0-9.]+)px;--b:([-0-9.]+)px/.exec(x.m), strecke = hh && [+hh[1], +hh[2]].sort((a, b) => a - b);
+      const cx = k ? x.dx || (strecke ? (strecke[0] + strecke[1]) / 2 : MITTE[pl(x)[0]] || 640) : 0;
+      if (k) { const cy = x.o === "ufer" ? 58.4 : 0; g.innerHTML = '<g transform="translate(' + (cx * (1 - k)).toFixed(2) + " " + (cy * (1 - k)).toFixed(2) + ") scale(" + k + ')">' + innen + "</g>"; } else g.innerHTML = innen;
+      if (x.gespiegelt) g.setAttribute("transform", "translate(1280 0) scale(-1 1)"); intro.querySelector(ZIEL[x.o]).appendChild(g);
+      if (k && !/fu-fahrt/.test(x.m)) { const r = { g, innen: g.querySelector(".fu-rueck"), ufer: x.o === "ufer", k, cx };
+        if (strecke) { let q = { x: -8, width: 16 }; try { q = g.querySelector(".fu-hinher").getBBox(); } catch (e) { /* noch nicht gezeichnet */ } const w = Math.max(Math.abs(q.x), Math.abs(q.x + q.width)), ab = x.dx || 0;      // mit Platz (dx) zählt die Strecke ab dem Platz
+          r.von = cx + (ab + strecke[0] - w - cx) * k; r.bis = cx + (ab + strecke[1] + w - cx) * k; }
+        ruecker.push(r); }
+      return; }
     const d = document.createElement(x.o === "titel" || x.o === "unter" ? "span" : "div"); d.setAttribute("aria-hidden", "true");
     if (x.o === "logo") {                                              // eigene Lage über dem Logo (wandert und schrumpft mit ihm)
       d.className = "i-l fu-logo fu-" + x.n; d.innerHTML = '<svg viewBox="0 0 128 128">' + x.m + "</svg>";
@@ -139,6 +161,7 @@ function fundeZeigen(F, CSS, BELEGT, MIT, FLUGZEUG, PLAN) {
     else if (x.o === "unter") intro.querySelector(".i-unter").appendChild(d);
     else if (x.o === "titel") { titel.appendChild(d); amTitel.push([d, x.x || 0]); }
   });
+  if (ruecker.length) { ruecken(); addEventListener("resize", ruecken); addEventListener("load", ruecken); }
   if (spruch) {
     const d = document.createElement("div"); d.className = "fu-w fu-spruchflieger"; d.setAttribute("aria-hidden", "true");
     d.innerHTML = '<div class="fu-h fu-spruch" style="--l:50%;--lb:50%;--t:-58%;--tb:-26%;--fx:0vw"><div class="fu-sp-flug fu-weg"><svg viewBox="0 0 120 17"><g class="fu-sp-tuch"><path class="fu-sp-stoff"/><text x="7" y="10.2"></text></g><path class="fu-sp-seil"/><g class="fu-sp-fz">' + FLUGZEUG + "</g></svg></div></div>";
@@ -178,7 +201,7 @@ figure{margin:0;background:#f6e6dc;position:relative;aspect-ratio:3/2;overflow:h
 svg.band{position:absolute;inset:0;width:100%;height:100%}.frei{position:absolute;inset:14% 6% 4%;--L:300px;--p:0;--e:0;font:760 60px/1 Georgia,serif}
 .frei .fu-h{position:static;width:100%;translate:none}.frei .fu-b,.frei .fu-u{position:static;width:60%}.frei svg{max-height:100%}.frei>svg{position:static;width:60%;height:auto}
 @keyframes i-ein{from{opacity:0}}@keyframes i-drehen{to{transform:rotate(360deg)}}
-${CSS_ALLE}.fu-fahrt,.fu-hinher,.fu-weg{animation:none!important;translate:0 0!important;rotate:0deg!important;scale:1!important;opacity:1!important}
+${CSS_ALLE}.fu-fahrt,.fu-hinher,.fu-weg{animation:none!important;translate:0 0!important;rotate:0deg!important;scale:1!important;opacity:1!important}.fu-hinher{translate:var(--a,0px) 0!important}
 ${daten.map(x => x.c).join("\n")}</style>${zellen}
 <script>
 for (const s of document.querySelectorAll("svg.band")) { const g = s.lastElementChild, b = g.getBBox(), r = 1.2; let w = Math.max(b.width + 2 * r, 9), h = Math.max(b.height + 2 * r, 6);

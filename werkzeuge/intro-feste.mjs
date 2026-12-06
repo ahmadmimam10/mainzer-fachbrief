@@ -155,7 +155,7 @@ const FLEDER = `<path fill="#3d3934" d="M16 5.200l1-2 .800 1.600c2.600-1.600 6.2
 
 export const FEST_HIMMEL = [
   `<div class="f f-regenbogen"><svg viewBox="0 0 200 100">${REGENBOGEN}</svg></div>`,
-  himmel("heissluftballon", 108, -76, .2, "34vw", HEISSLUFT, "0 0 30 43"),
+  himmel("heissluftballon", 108, -68, .2, "34vw", HEISSLUFT, "0 0 30 43"),
   himmel("feuerwerk", -36, -42, .5, "-30vw", feuerwerk("#f4c542", "#fff3c4", "#f19a4a"), "-24 -24 48 56"),
   himmel("feuerwerk f2", 88, -64, .46, "30vw", feuerwerk("#e9506b", "#ffd0d6", "#f4c542"), "-24 -24 48 56"),
   himmel("feuerwerk f3", 27, -72, .34, "0vw", feuerwerk("#6fb0e6", "#e1f0fb", "#b07cd8"), "-24 -24 48 56"),
