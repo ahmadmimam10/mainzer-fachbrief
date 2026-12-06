@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-06T01:54:27.226Z",
+ "stand": "2026-12-06T05:37:50.230Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -9,7 +9,7 @@
    "ok": true,
    "treffer": 0,
    "zustand": "gestoert",
-   "hinweis": "seit 37 Läufen keine brauchbaren Treffer (zuletzt Treffer am 30.11., 13:36) – Seitenstruktur prüfen (Sonderleser)"
+   "hinweis": "seit 38 Läufen keine brauchbaren Treffer (zuletzt Treffer am 30.11., 13:36) – Seitenstruktur prüfen (Sonderleser)"
   },
   {
    "id": "stadt-mainz",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 153,
+   "treffer": 100,
    "zustand": "ok",
-   "hinweis": "unauffällig – 153 Treffer"
+   "hinweis": "unauffällig – 100 Treffer"
   },
   {
    "id": "merkurist",
@@ -77,9 +77,9 @@
    "kurz": "SWR Aktuell",
    "ebene": "land",
    "ok": true,
-   "treffer": 36,
+   "treffer": 35,
    "zustand": "ok",
-   "hinweis": "unauffällig – 31 Treffer"
+   "hinweis": "unauffällig – 30 Treffer"
   },
   {
    "id": "landtag",
@@ -529,7 +529,7 @@
    "ok": true,
    "treffer": 30,
    "zustand": "ok",
-   "hinweis": "unauffällig – 30 Treffer (über den Umweg geholt)"
+   "hinweis": "unauffällig – 30 Treffer"
   },
   {
    "id": "bertelsmann",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 340,
+   "treffer": 344,
    "zustand": "ok",
-   "hinweis": "unauffällig – 340 Treffer"
+   "hinweis": "unauffällig – 344 Treffer"
   },
   {
    "id": "aerztezeitung",
@@ -717,9 +717,9 @@
    "kurz": "Ärzte Zeitung",
    "ebene": "bund",
    "ok": true,
-   "treffer": 56,
+   "treffer": 50,
    "zustand": "ok",
-   "hinweis": "unauffällig – 56 Treffer"
+   "hinweis": "unauffällig – 50 Treffer"
   },
   {
    "id": "dbdd",
