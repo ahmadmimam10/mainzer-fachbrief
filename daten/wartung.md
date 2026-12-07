@@ -6,6 +6,12 @@ Neueste Einträge oben, eine Zeile je Quelle und Eingriff:
 
 - 2026-12-04 · ratsinfo · nicht geändert · Probe offline: Seite lädt, zeigt im Dezember nur Klimaschutzbeirat und Vergabeausschuss (kein gesuchtes Gremium); keine Strukturstörung, Leser unverändert
 
+## 2026-12-07 · Qualitätsprüfung
+
+- Lage: 82 ok, 1 gestört (ratsinfo: Seite lädt, im Dezember nur Klimaschutzbeirat, Vergabeausschuss, Mobilitätsbeirat; „Stadtrat (Sondersitzung Haushalt)“ fällt durch den Gremienfilter – Notiz), startchancen pausiert. Keine Versuche, keine Schnappschuss-Anfragen.
+- Stichprobe: 7 aktuell (bm-rlp, masffj, mkbwk, lsjv, kita-rlp, staedtetag-rlp, netzwerk-familie-rlp; die beiden letzten Artikel älter als drei Tage), statistik-rlp nicht prüfbar.
+- Abruftakt: 31 Empfehlungen, keine übernommen (Notiz). Ausgaben 1.–4.12. und 7.12. vorhanden (Mo–Fr lückenlos); Betrieb: Lücke 9,3 h am 1.12. (Notiz). Gremien: keine fehler-Felder. Webseite: keine Befunde. Keine Änderungen an quellen.json.
+
 ## 2026-11-30 · Qualitätsprüfung
 
 - Lage: 55 ok, 1 auffällig (dji, HTTP 415 wechselhaft; Probe von hier liefert 30 Einträge – Netzaussetzer, nicht angefasst), 1 still (agj), startchancen pausiert. Keine Versuche, keine Schnappschüsse.

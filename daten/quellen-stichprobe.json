@@ -94,5 +94,48 @@
   "ergebnis": "nicht pruefbar",
   "neuester": "",
   "notiz": "API-Quelle, keine Webseite zum Vergleich."
+ },
+ "bm-rlp": {
+  "am": "2026-12-07",
+  "ergebnis": "aktuell",
+  "neuester": "Lehrkräftepreis: Gratulation an Angela Schneider (30.11.)"
+ },
+ "masffj": {
+  "am": "2026-12-07",
+  "ergebnis": "aktuell",
+  "neuester": "Familienpolitik im Dialog: Landesbeirat (04.12.)"
+ },
+ "mkbwk": {
+  "am": "2026-12-07",
+  "ergebnis": "aktuell",
+  "neuester": "222.000 Euro für lebendige Innenstadt in Adenau (04.12.)"
+ },
+ "lsjv": {
+  "am": "2026-12-07",
+  "ergebnis": "aktuell",
+  "neuester": "Chancen entdecken: inklusive Arbeitsplätze (03.12.)"
+ },
+ "kita-rlp": {
+  "am": "2026-12-07",
+  "ergebnis": "aktuell",
+  "neuester": "Vorlesetag (20.11.)",
+  "notiz": "Älter als drei Tage, deshalb zu Recht übergangen."
+ },
+ "staedtetag-rlp": {
+  "am": "2026-12-07",
+  "ergebnis": "aktuell",
+  "neuester": "Kommunalbericht 2026 bestätigt: Kommunen brauchen Entlastung (03.12.)"
+ },
+ "netzwerk-familie-rlp": {
+  "am": "2026-12-07",
+  "ergebnis": "aktuell",
+  "neuester": "Kinderrechtepreis RLP 2027 (13.11.)",
+  "notiz": "Älter als drei Tage, zu Recht übergangen."
+ },
+ "statistik-rlp": {
+  "am": "2026-12-07",
+  "ergebnis": "nicht pruefbar",
+  "neuester": "",
+  "notiz": "Sammel-Feed, keine Webseitenliste zum Vergleichen."
  }
 }

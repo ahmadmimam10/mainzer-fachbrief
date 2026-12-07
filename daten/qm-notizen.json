@@ -1,15 +1,20 @@
 {
   "info": "Notizen des Qualitätsmanagers für die Verwaltung (docs/verwaltung.html). Format und Regeln: QUALITAET.md, Abschnitt „Notizen“. Prüfen: node werkzeuge/qm-notiz.mjs pruefen",
   "lauf": {
-    "datum": "2026-11-30",
-    "kurz": "Alle Quellen laufen. Beim Merkurist wurden die meisten Artikel wegen eines zu engen Linkmusters übersehen; das ist behoben. Das DJI-Feed meldet zeitweise einen Abruffehler (HTTP 415), liefert aber überwiegend.",
-    "geprueft": "57 Quellen (55 in Ordnung, 1 auffällig, 1 pausiert), 8 in der Stichprobe: 1 aktuell, 1 Lücke behoben, 6 nicht prüfbar",
+    "datum": "2026-12-07",
+    "kurz": "Alle Quellen außer dem Ratsinformationssystem laufen; dort fehlt nur ein passendes Gremium im Dezember. Die Stichprobe zeigt: Das Aktuelle kommt an. Am 1.12. gab es eine lange Pause im Abruf, seither läuft es wieder regelmäßig.",
+    "geprueft": "84 Quellen (82 in Ordnung, 1 gestört, 1 pausiert), 8 in der Stichprobe: 7 aktuell, 1 nicht prüfbar",
     "erledigt": [
-      "Merkurist: Linkmuster erweitert (Artikel mit Rubrik im Pfad wurden nicht erkannt; Test: 17 statt 6 Artikel, 3 vom 29.11. neu)",
-      "AGJ: Takt auf 70 Tage gesetzt (veröffentlicht wirklich nur alle paar Wochen, letzter Beitrag 9.10.)"
+      "Stichprobe eingetragen (Landesministerien, LSJV, Städtetag, Netzwerk Familie: alle aktuell)"
     ]
   },
   "laeufe": [
+    {
+      "datum": "2026-12-07",
+      "kurz": "Alle Quellen außer dem Ratsinformationssystem laufen; dort fehlt nur ein passendes Gremium im Dezember. Die Stichprobe zeigt: Das Aktuelle kommt an. Am 1.12. gab es eine lange Pause im Abruf, seither läuft es wieder regelmäßig.",
+      "erledigt": 1,
+      "notizen": 3
+    },
     {
       "datum": "2026-11-30",
       "kurz": "Alle Quellen laufen. Beim Merkurist wurden die meisten Artikel wegen eines zu engen Linkmusters übersehen; das ist behoben. Das DJI-Feed meldet zeitweise einen Abruffehler (HTTP 415), liefert aber überwiegend.",
@@ -23,5 +28,42 @@
       "notizen": 2
     }
   ],
-  "notizen": []
+  "notizen": [
+    {
+      "id": "quelle-ratsinfo-stadtrat-sonder",
+      "seit": "2026-12-07",
+      "zuletzt": "2026-12-07",
+      "bereich": "quelle",
+      "titel": "Ratsinformationssystem steht auf „gestört“, ist aber nur ein ruhiger Dezember",
+      "lage": "Die Seite des Ratsinformationssystems lädt einwandfrei. Im Dezember stehen dort aber nur Klimaschutzbeirat, Vergabeausschuss, Mobilitätsbeirat und – am 16.12. – ein Stadtrat „Sondersitzung Haushalt“. Der Filter nimmt nur Gremien, die exakt „Stadtrat“ heißen; die Sondersitzung fällt deshalb heraus. Seit dem 30.11. kommt kein Treffer mehr, die Ampel steht auf gestört.",
+      "versucht": "Seite live und offline angesehen; keine Strukturänderung gefunden. Nichts verändert, weil der Gremienfilter nicht zu meinen Aufgaben gehört.",
+      "vorschlag": "Entscheiden, ob Sondersitzungen des Stadtrats ins Blatt sollen. Wenn ja: Gremienfilter so erweitern, dass „Stadtrat (Sondersitzung …)“ passt (kleiner Eingriff). Wenn nein: nichts tun, im Januar kommen wieder reguläre Sitzungen; die Ampel schlägt bis dahin weiter an.",
+      "aufwand": "klein",
+      "dringend": false
+    },
+    {
+      "id": "abruf-luecke-1-dezember",
+      "seit": "2026-12-07",
+      "zuletzt": "2026-12-07",
+      "bereich": "abruf",
+      "titel": "Am 1.12. lief der Abruf fast neun Stunden lang nicht",
+      "lage": "In der Woche gab es zwischen Dienstag 7:51 Uhr und dem Nachmittag eine Lücke von 9,3 Stunden ohne vollen Abruf; GitHubs Zeitplan hatte seit dem Vortag 16:24 Uhr nichts gestartet. Die Morgenausgabe vom 1.12. kam nur über den Notabruf (Stand 5:01 Uhr, Drogenhilfe und Frühe Hilfen zunächst dünn, später ergänzt). Seit dem 2.12. kamen sechs bis acht volle Abrufe pro Tag, die Ausgaben erschienen regulär.",
+      "versucht": "Tagesbericht und Laufprotokoll ausgewertet. Ersatz-Zeitgeber und Zeitplan nicht angefasst.",
+      "vorschlag": "Einmal in der Verwaltung unter „Lebenszeichen“ nach dem Ersatz-Zeitgeber sehen (meist ist das GitHub-Token bei Cloudflare abgelaufen). Wenn er seit dem 2.12. wieder meldet, ist nichts weiter zu tun.",
+      "aufwand": "klein",
+      "dringend": false
+    },
+    {
+      "id": "abruftakt-empfehlungen",
+      "seit": "2026-12-07",
+      "zuletzt": "2026-12-07",
+      "bereich": "abruf",
+      "titel": "Abruftakt schlägt 31 Feeds für den Stundenabruf vor – ich habe keinen übernommen",
+      "lage": "Die Messung empfiehlt viele Feeds (Ärzte Zeitung, Bundestag Gesundheit, Deutschlandfunk, Volksfreund, Wochenblatt-Reporter …) für den Stundenabruf, weil sie bei den dreistündigen Abständen oft ohne Überlappung sind. Erlaubt sind höchstens vier Adressen; drei sind schon belegt (Allgemeine Zeitung).",
+      "versucht": "Liste geprüft; die meisten Vorschläge sind für ein Mainzer Sozialblatt wenig relevant.",
+      "vorschlag": "So lassen: Ein Platz ist frei. Wer ihn belegen will: Wochenblatt-Reporter Kaiserslautern oder Deutschlandfunk (je 44–45 Läufe ohne Überlappung) – eher nicht nötig.",
+      "aufwand": "klein",
+      "dringend": false
+    }
+  ]
 }
