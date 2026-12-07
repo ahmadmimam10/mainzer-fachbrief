@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-07T12:09:35.401Z",
+ "stand": "2026-12-07T16:07:52.720Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -9,7 +9,7 @@
    "ok": true,
    "treffer": 0,
    "zustand": "gestoert",
-   "hinweis": "seit 48 Läufen keine brauchbaren Treffer (zuletzt Treffer am 30.11., 13:36) – Seitenstruktur prüfen (Sonderleser)"
+   "hinweis": "seit 49 Läufen keine brauchbaren Treffer (zuletzt Treffer am 30.11., 13:36) – Seitenstruktur prüfen (Sonderleser)"
   },
   {
    "id": "stadt-mainz",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 128,
+   "treffer": 132,
    "zustand": "ok",
-   "hinweis": "unauffällig – 128 Treffer"
+   "hinweis": "unauffällig – 132 Treffer"
   },
   {
    "id": "merkurist",
@@ -37,9 +37,9 @@
    "kurz": "Merkurist",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 17,
+   "treffer": 18,
    "zustand": "ok",
-   "hinweis": "unauffällig – 17 Treffer"
+   "hinweis": "unauffällig – 18 Treffer"
   },
   {
    "id": "sensor",
@@ -77,9 +77,9 @@
    "kurz": "SWR Aktuell",
    "ebene": "land",
    "ok": true,
-   "treffer": 44,
+   "treffer": 45,
    "zustand": "ok",
-   "hinweis": "unauffällig – 39 Treffer"
+   "hinweis": "unauffällig – 40 Treffer"
   },
   {
    "id": "landtag",
@@ -297,9 +297,9 @@
    "kurz": "Difu",
    "ebene": "fach",
    "ok": true,
-   "treffer": 116,
+   "treffer": 117,
    "zustand": "ok",
-   "hinweis": "unauffällig – 115 Treffer, 1 neuer Kandidat verworfen (Titel zu kurz (9 Zeichen))"
+   "hinweis": "unauffällig – 116 Treffer, 1 neuer Kandidat verworfen (Titel zu kurz (9 Zeichen))"
   },
   {
    "id": "nzfh",
@@ -417,9 +417,9 @@
    "kurz": "Bildungsserver",
    "ebene": "fach",
    "ok": true,
-   "treffer": 11,
+   "treffer": 10,
    "zustand": "ok",
-   "hinweis": "unauffällig – 11 Treffer"
+   "hinweis": "unauffällig – 10 Treffer"
   },
   {
    "id": "sozial-de",
@@ -529,7 +529,7 @@
    "ok": true,
    "treffer": 30,
    "zustand": "ok",
-   "hinweis": "unauffällig – 30 Treffer"
+   "hinweis": "unauffällig – 30 Treffer (über den Umweg geholt)"
   },
   {
    "id": "bertelsmann",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 352,
+   "treffer": 358,
    "zustand": "ok",
-   "hinweis": "unauffällig – 352 Treffer"
+   "hinweis": "unauffällig – 358 Treffer"
   },
   {
    "id": "aerztezeitung",
