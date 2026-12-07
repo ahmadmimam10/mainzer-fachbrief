@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-06T23:07:54.541Z",
+ "stand": "2026-12-07T02:05:26.520Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -9,7 +9,7 @@
    "ok": true,
    "treffer": 0,
    "zustand": "gestoert",
-   "hinweis": "seit 44 Läufen keine brauchbaren Treffer (zuletzt Treffer am 30.11., 13:36) – Seitenstruktur prüfen (Sonderleser)"
+   "hinweis": "seit 45 Läufen keine brauchbaren Treffer (zuletzt Treffer am 30.11., 13:36) – Seitenstruktur prüfen (Sonderleser)"
   },
   {
    "id": "stadt-mainz",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 124,
+   "treffer": 123,
    "zustand": "ok",
-   "hinweis": "unauffällig – 124 Treffer"
+   "hinweis": "unauffällig – 123 Treffer"
   },
   {
    "id": "merkurist",
@@ -416,10 +416,10 @@
    "name": "Deutscher Bildungsserver",
    "kurz": "Bildungsserver",
    "ebene": "fach",
-   "ok": false,
-   "treffer": 0,
+   "ok": true,
+   "treffer": 12,
    "zustand": "ok",
-   "hinweis": "letzter Abruf nicht erreichbar (www.bildungsserver.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
+   "hinweis": "unauffällig – 12 Treffer"
   },
   {
    "id": "sozial-de",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 343,
+   "treffer": 346,
    "zustand": "ok",
-   "hinweis": "unauffällig – 343 Treffer"
+   "hinweis": "unauffällig – 346 Treffer"
   },
   {
    "id": "aerztezeitung",
