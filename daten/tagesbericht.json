@@ -1,6 +1,41 @@
 {
  "berichte": [
   {
+   "datum": "2026-12-07",
+   "erstellt": "2026-12-07T04:03:29.430Z",
+   "weg": "morgenlauf",
+   "ampel": "achtung",
+   "kurz": "Lief, mit 2 Hinweisen: Abruf, Verbrauch.",
+   "punkte": [
+    {
+     "t": "Abruf",
+     "a": "achtung",
+     "x": "Stand von 03:05 Uhr (2 Stunden vor der Ausgabe), kam über GitHubs Zeitplan. 82 von 83 Quellen in Ordnung, gestört: ratsinfo. 234 Kandidaten gesichtet. Volle Abrufe in den 24 Stunden davor: 8."
+    },
+    {
+     "t": "Ausgabe",
+     "a": "gut",
+     "x": "Erschienen um 05:03 Uhr. Jugendhilfeplanung 7 · Frühe Hilfen 5 · Quartiermanagement 6 · Drogenhilfe 4."
+    },
+    {
+     "t": "Was geht?",
+     "a": "gut",
+     "x": "5 Einträge, davon 1 Tipp. Fußball: FC Barcelona, Real Madrid."
+    },
+    {
+     "t": "Podcast",
+     "a": "gut",
+     "x": "Folge 3 „Was ist eigentlich Bedarf? Die Planung und ihr schwierigstes Wort“ ist erschienen."
+    },
+    {
+     "t": "Verbrauch",
+     "a": "achtung",
+     "x": "Morgenausgabe: etwa 4 % des 5-Stunden-Kontingents im 20-€-Tarif (Schätzung; 126 Tsd. Tokens neu gelesen, 15 Tsd. geschrieben, 2,2 Minuten). Podcast am Sonntagabend, in einem eigenen Fenster: etwa 26 %. Beide liegen unter der Grenze von 30 % je Fenster."
+    }
+   ],
+   "redaktion": "Die Lage war breit genug, alle vier Ressorts kommen ohne Hintergrundstücke aus. Die Drogenhilfe stützt sich auf nur drei Meldungen plus einen Kurzhinweis; zu REITOX-Bericht und NEWS-Update lagen nur Kurzbeschreibungen vor, deshalb bleibt die Einordnung vorsichtig. Das Ratsinformationssystem ist weiter gestört; eine Reparatur ließe sich nur im Sonderleser lösen. Bei Spielen, Technik und Neueröffnungen ergab die Suche keine belegten Termine, die Seite zeigt deshalb Fußball, einen Kinostart, den Weihnachtsmarkt und einen Technik-Tipp. Spanien und Ägypten haben im Zeitraum kein Länderspiel."
+  },
+  {
    "datum": "2026-12-04",
    "erstellt": "2026-12-04T04:03:54.449Z",
    "weg": "morgenlauf",
