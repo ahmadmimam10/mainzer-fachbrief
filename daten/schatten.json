@@ -5076,6 +5076,456 @@
      }
     }
    }
+  },
+  {
+   "datum": "2026-12-07",
+   "erstellt": "2026-12-07T04:08:03.969Z",
+   "kandidaten": 234,
+   "claude": {
+    "jugendhilfeplanung": [
+     {
+      "id": "b07d99c9e7",
+      "stufe": "aufmacher",
+      "titel": "7,4 Millionen junge Menschen in öffentlich geförderter Jugendarbeit 2025"
+     },
+     {
+      "id": "1996bd9cb4",
+      "stufe": "wichtig",
+      "titel": "Bistum Mainz schließt Kita Liebfrauen in der Neustadt"
+     },
+     {
+      "id": "52284b30bc",
+      "stufe": "wichtig",
+      "titel": "Jugendämter der Stadtkreise Baden-Württembergs legen Strategiepapier „Jugendhilfe neu gestalten“ vor"
+     },
+     {
+      "id": "152986e81c",
+      "stufe": "wichtig",
+      "titel": "Jugendamt Herford: Wie ein neues Team im Allgemeinen Sozialen Dienst wirksam wird"
+     },
+     {
+      "id": "6bb46b31cb",
+      "stufe": "kurz",
+      "titel": "Rauschtrinken bei Kindern und Jugendlichen in Rheinland-Pfalz nimmt wieder zu"
+     },
+     {
+      "id": "475a7c4d1a",
+      "stufe": "kurz",
+      "titel": "Deutscher Verein: Zwei Publikationen zur Lage sozialer Berufe"
+     },
+     {
+      "id": "9e7c5cc89a",
+      "stufe": "kurz",
+      "titel": "Jugendschutz Mainz informiert zu Schönheitsidealen in der Reihe „Medienschutz des Monats“"
+     }
+    ],
+    "fruehe-hilfen": [
+     {
+      "id": "a84844d372",
+      "stufe": "aufmacher",
+      "titel": "Kinder- und Jugendgipfel: Missbrauchsbeauftragte Claus diskutiert mit Jugendlichen über Schutz vor digitaler sexueller Gewalt"
+     },
+     {
+      "id": "f63d65b405",
+      "stufe": "wichtig",
+      "titel": "Katholische Jugendverbände lassen sexualisierte Gewalt in ihren Reihen unabhängig erforschen"
+     },
+     {
+      "id": "be680d000c",
+      "stufe": "wichtig",
+      "titel": "Familienpolitik auf dem Prüfstand: Themenheft zieht Bilanz seit dem Siebten Familienbericht"
+     },
+     {
+      "id": "bebffc47c1",
+      "stufe": "kurz",
+      "titel": "Familienministerin trifft Landesbeirat für Familienpolitik in neuer Zusammensetzung"
+     },
+     {
+      "id": "9e7c5cc89a",
+      "stufe": "kurz",
+      "titel": "Jugendschutz Mainz informiert zu Schönheitsidealen in der Reihe „Medienschutz des Monats“"
+     }
+    ],
+    "quartiersmanagement": [
+     {
+      "id": "1996bd9cb4",
+      "stufe": "aufmacher",
+      "titel": "Bistum Mainz schließt Kita Liebfrauen in der Mainzer Neustadt"
+     },
+     {
+      "id": "6ab9630b98",
+      "stufe": "wichtig",
+      "titel": "Bürgerbeteiligung zur Zukunft des Mainzer Regierungsviertels startet"
+     },
+     {
+      "id": "4de384fbca",
+      "stufe": "wichtig",
+      "titel": "Alter Friedhof Weisenau: Stadt sucht Ideen für einen neuen Stadtteilpark"
+     },
+     {
+      "id": "a4078a23ba",
+      "stufe": "wichtig",
+      "titel": "Straßenbahn-Ausbau: Bürger in der Mainzer Oberstadt gespalten"
+     },
+     {
+      "id": "6aeed66df2",
+      "stufe": "kurz",
+      "titel": "Stadtrat legt beim MVG-Betriebshof keinen Standort fest"
+     },
+     {
+      "id": "ffb9cc8ba4",
+      "stufe": "kurz",
+      "titel": "222.000 Euro für lebendige Innenstadt in Adenau, davon 114.000 Euro aus der Städtebauförderung"
+     }
+    ],
+    "drogenhilfe": [
+     {
+      "id": "6bb46b31cb",
+      "stufe": "aufmacher",
+      "titel": "Rauschtrinken bei Kindern und Jugendlichen in Rheinland-Pfalz nimmt wieder zu"
+     },
+     {
+      "id": "1d8c529e52",
+      "stufe": "wichtig",
+      "titel": "REITOX-Bericht 2026 der Deutschen Beobachtungsstelle für Drogen und Drogensucht veröffentlicht"
+     },
+     {
+      "id": "5805f69848",
+      "stufe": "wichtig",
+      "titel": "13. Update aus dem nationalen NEWS-Projekt der Beobachtungsstelle erschienen"
+     },
+     {
+      "id": "fcefb004f4",
+      "stufe": "kurz",
+      "titel": "Hells-Angels-Rocker in Spanien wegen Mordes an V-Mann im Kokain-Geschäft schuldig gesprochen"
+     }
+    ]
+   },
+   "claudeHoer": {
+    "jugendhilfeplanung": "Guten Morgen, hier ist das Mainzer Boniblatt für die Jugendhilfeplanung am Montag, dem 7. Dezember. Die Ausgabe enthält auch die Meldungen vom Wochenende.\n\nZuerst eine Zahl aus der Jugendarbeit. Im Jahr 2025 haben Bund, Länder und Gemeinden knapp 132 000 Angebote der Jugendarbeit gefördert. Daran nahmen gut 7,4 Millionen Kinder, Jugendliche und junge Erwachsene teil. Das teilt das Statistische Bundesamt mit.\n\nDann eine Nachricht aus der Mainzer Neustadt. Das Bistum Mainz schließt die Kita Liebfrauen zum Ende des Kita-Jahres 2026/2027. Für Eltern im Stadtteil wird die Suche nach Betreuungsplätzen damit schwieriger.\n\nZwei fachliche Beiträge aus anderen Kommunen. Die Jugendämter der Stadtkreise in Baden-Württemberg haben das Strategiepapier „Jugendhilfe neu gestalten“ vorgelegt. Es fragt, wie die Kinder- und Jugendhilfe bei steigenden Bedarfen, Fachkräftemangel und knapper werdenden Ressourcen zukunftsfähig bleibt.\n\nDas Jugendamt Herford berichtet über eine Organisationsuntersuchung von 2024 bis 2026. Anlass waren hohe Fluktuation im Allgemeinen Sozialen Dienst, wachsende Fallkomplexität und verlorenes Wissen an den Schnittstellen.\n\nKurz notiert: Die Zahl der Schülerinnen und Schüler in Rheinland-Pfalz, die wegen einer Alkoholvergiftung ins Krankenhaus kamen, liegt 2025 bei 574. Das Rauschtrinken nimmt damit wieder zu. Außerdem widmet sich der Jugendschutz der Stadt Mainz in seiner Reihe „Medienschutz des Monats“ den Schönheitsidealen.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+    "fruehe-hilfen": "Guten Morgen, hier ist das Mainzer Boniblatt für Frühe Hilfen, Kinderschutz und Familienbildung am Montag, dem 7. Dezember. Mit dabei sind die Meldungen vom Wochenende.\n\nZum Kinderschutz im Netz. Beim Nationalen Kinder- und Jugendgipfel in Bonn hat die Missbrauchsbeauftragte Kerstin Claus mit Jugendlichen über besseren Schutz vor digitaler sexueller Gewalt gesprochen. Im Mittelpunkt standen die Erfahrungen und Lösungsansätze der jungen Teilnehmenden.\n\nZur Aufarbeitung. Katholische Jugendverbände lassen sexualisierte Gewalt in ihren Reihen wissenschaftlich untersuchen. Die unabhängige Studie betrachtet den Zeitraum von 1945 bis 2025. Betroffene und Zeitzeugen werden für anonymisierte Interviews gesucht.\n\nZur Familienpolitik. Der Siebte Familienbericht prägte 2006 die lebenslaufbezogene Familienpolitik. Ein neues Themenheft zeigt, dass Ziele wie Vereinbarkeit und Sorgearbeit noch nicht vollständig umgesetzt sind, und beschreibt Handlungsbedarfe.\n\nKurz notiert: Familienministerin Sabine Bätzing-Lichtenthäler hat den Landesbeirat für Familienpolitik in neuer Zusammensetzung zum ersten Mal getroffen. Und der Jugendschutz der Stadt Mainz widmet seine Reihe „Medienschutz des Monats“ diesmal den Schönheitsidealen.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+    "quartiersmanagement": "Guten Morgen, hier ist das Mainzer Boniblatt für das Quartiermanagement am Montag, dem 7. Dezember. Die Ausgabe umfasst auch das Wochenende.\n\nZuerst die Neustadt. Das Bistum Mainz schließt die Kita Liebfrauen zum Ende des Kita-Jahres 2026/2027. Für Eltern im Stadtteil wird die Suche nach Betreuungsplätzen schwieriger.\n\nZur Stadtentwicklung. Für das Mainzer Regierungsviertel hat der Ideenwettbewerb einen Sieger. Über die Umsetzung ist damit noch nicht entschieden. Es fehlen das Feedback der Bürger und Geld.\n\nIn Weisenau sucht die Stadt Ideen für den Alten Friedhof, der ein Stadtteilpark werden soll. Alle Bürgerinnen und Bürger können sich beteiligen.\n\nBeim Straßenbahn-Ausbau Richtung Frankenhöhe und Weisenau bleibt die Stimmung gespalten. Das zeigte sich an einem Infostand der Grünen in der Oberstadt.\n\nKurz notiert: Der Stadtrat legt beim neuen Betriebshof der Mainzer Verkehrsgesellschaft keinen Standort fest. Und in Adenau übergab das Land Förderbescheide über 222.000 Euro für die Innenstadt, davon 114.000 Euro aus der Städtebauförderung.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+    "drogenhilfe": "Guten Morgen, hier ist das Mainzer Boniblatt für die Drogenhilfe am Montag, dem 7. Dezember. Die Ausgabe enthält auch die Meldungen vom Wochenende.\n\nDer Aufmacher kommt aus Rheinland-Pfalz. Das Rauschtrinken bei Kindern und Jugendlichen nimmt wieder zu. 574 Schülerinnen und Schüler kamen 2025 mit einer Alkoholvergiftung ins Krankenhaus. Besorgniserregend ist die Entwicklung bei den Mädchen. Für die Drogenhilfe vor Ort heißt das voraussichtlich, dass der Bedarf an Frühintervention und Suchtprävention bei Jugendlichen steigt. Beratungsstellen und Jugendhilfe könnten zielgenaue Angebote, besonders für Mädchen, prüfen.\n\nZwei Veröffentlichungen der Deutschen Beobachtungsstelle für Drogen und Drogensucht. Der REITOX-Bericht 2026 gibt einen aktuellen Überblick über die Datenlage rund um illegale Drogen. Das könnte der kommunalen Drogenhilfe als Grundlage für Bedarfseinschätzungen dienen.\n\nAußerdem ist am 3. Dezember das dreizehnte Update aus dem nationalen NEWS-Projekt erschienen. Das könnte Hinweise auf neue Substanzen und Risiken liefern. Beratungsstellen sollten prüfen, ob sich daraus Warnungen oder Schulungsbedarf ergeben.\n\nKurz notiert: In Spanien wurde ein deutscher Hells-Angels-Rocker wegen des Mordes an einem V-Mann der Frankfurter Polizei schuldig gesprochen. Der Mann war im Kokain-Geschäft eingesetzt.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen."
+   },
+   "claudeTermine": [
+    {
+     "art": "fussball",
+     "tag": "2026-12-08",
+     "wann": "21 Uhr",
+     "titel": "FC Barcelona – Manchester City",
+     "ort": "Champions League",
+     "url": "https://www.fcbarcelona.com/en/football/first-team/calendar"
+    },
+    {
+     "art": "fussball",
+     "tag": "2026-12-09",
+     "wann": "21 Uhr",
+     "titel": "Arsenal – Real Madrid",
+     "ort": "Champions League",
+     "url": "https://www.laliga.com/en-GB/clubs/real-madrid/next-matches"
+    },
+    {
+     "art": "kino",
+     "tag": "2026-12-10",
+     "wann": "",
+     "titel": "April X",
+     "ort": "Kinostart · Action",
+     "url": "https://www.filmstarts.de/filme-vorschau/de/week-2026-12-10/"
+    },
+    {
+     "art": "markt",
+     "tag": "2026-12-07",
+     "wann": "ab 11 Uhr",
+     "titel": "Mainzer Weihnachtsmarkt",
+     "ort": "Mainz, Domplätze",
+     "url": "https://mainz.de/en/angebote-entdecken/freizeit/feste-und-veranstaltungen/weihnachtsmarkt"
+    },
+    {
+     "art": "techtipp",
+     "tag": "2026-12-07",
+     "wann": "",
+     "titel": "Sony WH-1000XM6",
+     "ort": "Kopfhörer",
+     "url": "https://hifi.de/test/sony-wh-1000xm6-im-test-232215"
+    }
+   ],
+   "modelle": {
+    "deepseek-flash": {
+     "denken": "max (Suche: high)",
+     "tarif": "Nebenzeit",
+     "anweisungen": "8cc22aff",
+     "sekunden": 221,
+     "usd": 0.05133,
+     "tokens": {
+      "eingabe": 51059,
+      "cache": 94976,
+      "ausgabe": 48556
+     },
+     "verstoesse": [],
+     "ressorts": {
+      "jugendhilfeplanung": [
+       {
+        "id": "1996bd9cb4",
+        "stufe": "aufmacher",
+        "titel": "Bistum Mainz schließt Kita Liebfrauen in der Neustadt zum Ende des Kita-Jahres 2026/27",
+        "thema": "Kita-Schließung"
+       },
+       {
+        "id": "b07d99c9e7",
+        "stufe": "wichtig",
+        "titel": "7,4 Millionen junge Menschen nutzten 2025 Angebote der öffentlich geförderten Jugendarbeit",
+        "thema": "Jugendarbeit"
+       },
+       {
+        "id": "6bb46b31cb",
+        "stufe": "wichtig",
+        "titel": "Rauschtrinken bei Kindern und Jugendlichen nimmt wieder zu",
+        "thema": "Rauschtrinken"
+       },
+       {
+        "id": "be680d000c",
+        "stufe": "wichtig",
+        "titel": "Familienpolitik auf dem Prüfstand: Themenheft zu Vereinbarkeit und Sorgearbeit",
+        "thema": "Familienpolitik"
+       },
+       {
+        "id": "52284b30bc",
+        "stufe": "kurz",
+        "titel": "Jugendämter der Stadtkreise Baden-Württembergs fordern mit Strategiepapier eine zukunftsfähige Jugendhilfe",
+        "thema": "Strategiepapier"
+       },
+       {
+        "id": "152986e81c",
+        "stufe": "kurz",
+        "titel": "Kommune360: Wie das Jugendamt Herford mit einem neuen Team den Allgemeinen Sozialdienst wirksamer aufstellt",
+        "thema": "ASD-Organisation"
+       },
+       {
+        "id": "f63d65b405",
+        "stufe": "kurz",
+        "titel": "Katholische Jugendverbände lassen sexualisierte Gewalt in ihren Reihen wissenschaftlich aufarbeiten",
+        "thema": "Aufarbeitung"
+       },
+       {
+        "id": "bebffc47c1",
+        "stufe": "kurz",
+        "titel": "Familienministerin Bätzing-Lichtenthäler trifft den Landesbeirat für Familienpolitik in neuer Zusammensetzung",
+        "thema": "Familienbeirat"
+       },
+       {
+        "id": "475a7c4d1a",
+        "stufe": "kurz",
+        "titel": "Deutscher Verein beleuchtet die Lage sozialer Berufe zwischen professionellen Anforderungen und Belastungen",
+        "thema": "Soziale Berufe"
+       },
+       {
+        "id": "ccb017cdd5",
+        "stufe": "kurz",
+        "titel": "Bundesjugendring: Forderungen zur Stärkung des Ehrenamts im Bundestagsantrag aufgegriffen",
+        "thema": "Ehrenamt"
+       }
+      ],
+      "fruehe-hilfen": [
+       {
+        "id": "1996bd9cb4",
+        "stufe": "aufmacher",
+        "titel": "Bistum Mainz schließt Kita Liebfrauen in der Neustadt",
+        "thema": "Kita-Schließung"
+       },
+       {
+        "id": "be680d000c",
+        "stufe": "wichtig",
+        "titel": "Familienpolitik auf dem Prüfstand: Themenheft zu Vereinbarkeit und Sorgearbeit",
+        "thema": "Familienpolitik"
+       },
+       {
+        "id": "f63d65b405",
+        "stufe": "wichtig",
+        "titel": "Katholische Jugendverbände suchen Betroffene und Zeitzeuginnen für Studie zu sexualisierter Gewalt",
+        "thema": "Aufarbeitung"
+       },
+       {
+        "id": "bebffc47c1",
+        "stufe": "kurz",
+        "titel": "Familienministerin Bätzing-Lichtenthäler trifft den Landesbeirat für Familienpolitik in neuer Zusammensetzung",
+        "thema": "Familienbeirat"
+       },
+       {
+        "id": "a84844d372",
+        "stufe": "kurz",
+        "titel": "Kinder- und Jugendgipfel: Jugendliche diskutieren mit Missbrauchsbeauftragter über Schutz vor digitaler Gewalt",
+        "thema": "Medienschutz"
+       },
+       {
+        "id": "9e7c5cc89a",
+        "stufe": "kurz",
+        "titel": "Jugendschutz Mainz informiert im Rahmen der Reihe Medienschutz des Monats über Schönheitsideale",
+        "thema": "Jugendmedienschutz"
+       }
+      ],
+      "quartiersmanagement": [
+       {
+        "id": "6ab9630b98",
+        "stufe": "aufmacher",
+        "titel": "Bürgerbeteiligung zur Zukunft des Mainzer Regierungsviertels startet",
+        "thema": "Regierungsviertel"
+       },
+       {
+        "id": "1996bd9cb4",
+        "stufe": "wichtig",
+        "titel": "Kita Liebfrauen in der Mainzer Neustadt schließt zum Ende des Kita-Jahres 2026/27",
+        "thema": "Kita-Schließung"
+       },
+       {
+        "id": "a4078a23ba",
+        "stufe": "wichtig",
+        "titel": "Straßenbahn-Ausbau Richtung Frankenhöhe und Weisenau: Bürger in der Oberstadt gespalten",
+        "thema": "Straßenbahn"
+       },
+       {
+        "id": "4de384fbca",
+        "stufe": "wichtig",
+        "titel": "Alter Friedhof Weisenau soll Stadtteilpark werden: Stadt sucht Ideen der Bürger",
+        "thema": "Stadtteilpark"
+       },
+       {
+        "id": "6aeed66df2",
+        "stufe": "kurz",
+        "titel": "Stadtrat legt bei der Suche nach einem neuen MVG-Betriebshof keinen Standort fest",
+        "thema": "MVG-Betriebshof"
+       },
+       {
+        "id": "ffb9cc8ba4",
+        "stufe": "kurz",
+        "titel": "222.000 Euro für eine lebendige Innenstadt in Adenau aus Städtebauförderung und Modellvorhaben",
+        "thema": "Städtebauförderung"
+       },
+       {
+        "id": "ce36e3f466",
+        "stufe": "kurz",
+        "titel": "Karte zeigt, wo in den letzten Jahren genügend Wohnungen gebaut wurden",
+        "thema": "Wohnungsbau"
+       },
+       {
+        "id": "cc67c2050e",
+        "stufe": "kurz",
+        "titel": "23-jährige gehörlose Frau aus Hartenberg-Münchfeld vermisst",
+        "thema": "Vermisstenfall"
+       }
+      ],
+      "drogenhilfe": [
+       {
+        "id": "6bb46b31cb",
+        "stufe": "aufmacher",
+        "titel": "Rauschtrinken bei Kindern und Jugendlichen nimmt wieder zu",
+        "thema": "Rauschtrinken"
+       },
+       {
+        "id": "1d8c529e52",
+        "stufe": "wichtig",
+        "titel": "REITOX-Bericht 2026 veröffentlicht: Überblick über die Datenlage zu illegalen Drogen",
+        "thema": "REITOX-Bericht"
+       },
+       {
+        "id": "137e621e1d",
+        "stufe": "kurz",
+        "titel": "JIM-Studie 2026: Viele Jugendliche nutzen Social Media vor allem passiv",
+        "thema": "JIM-Studie"
+       },
+       {
+        "id": "5805f69848",
+        "stufe": "kurz",
+        "titel": "DBDD veröffentlicht 13. NEWS-Update des nationalen Frühwarnsystems",
+        "thema": "Frühwarnsystem"
+       }
+      ]
+     },
+     "hoer": {
+      "jugendhilfeplanung": "Guten Morgen, hier ist das Mainzer Boniblatt für die Jugendhilfeplanung am Montag, 7. Dezember. Die Ausgabe umfasst auch die Meldungen vom Wochenende.\n\nDas Bistum Mainz schließt die Kita Liebfrauen in der Mainzer Neustadt. Die Kita endet zum Ende des Kita-Jahres 2026/2027. Sanierungsbedarf und knappe Kassen nennt das Bistum als Gründe. Für Eltern im Stadtteil wird die Suche nach Betreuungsplätzen damit schwieriger.\n\nBund, Länder und Gemeinden förderten im Jahr 2025 knapp 132 000 Angebote der Jugendarbeit. Daran nahmen gut 7,4 Millionen Kinder, Jugendliche und junge Erwachsene teil. Damit erreichten die Angebote viele junge Menschen im Land.\n\n574 Schülerinnen und Schüler aus Rheinland-Pfalz kamen im Jahr 2025 mit einer Alkoholvergiftung ins Krankenhaus. Besorgniserregend ist die Entwicklung bei den Mädchen. Rauschtrinken bei Kindern und Jugendlichen nimmt wieder zu.\n\nEin Themenheft zur Familienpolitik nimmt den Siebten Familienbericht aus dem Jahr 2006 als Ausgangspunkt. Anhand aktueller Studien untersucht es, welche Ziele bei Vereinbarkeit und Sorgearbeit erreicht wurden und wo Handlungsbedarfe bleiben.\n\nKurz notiert: Die Jugendämter der Stadtkreise in Baden-Württemberg fordern mit einem Strategiepapier eine zukunftsfähige Jugendhilfe. Die Katholischen Jugendverbände lassen sexualisierte Gewalt in ihren Reihen wissenschaftlich aufarbeiten. Das Jugendamt Herford stellt mit einem neuen Team den Allgemeinen Sozialdienst wirksamer auf.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+      "fruehe-hilfen": "Guten Morgen, hier ist das Mainzer Boniblatt für die Frühen Hilfen, den Kinderschutz und die Familienbildung am Montag, 7. Dezember. Die Ausgabe enthält auch die Meldungen vom Wochenende.\n\nDas Bistum Mainz schließt die Kita Liebfrauen in der Mainzer Neustadt zum Ende des Kita-Jahres 2026/2027. Sanierungsbedarf und knappe Kassen nennt das Bistum als Gründe. Für Familien in der Neustadt entfällt damit eine wichtige Betreuungsmöglichkeit.\n\nEin Themenheft zur Familienpolitik nimmt den Siebten Familienbericht aus dem Jahr 2006 als Ausgangspunkt. Anhand aktueller Studien zeigt es, dass Vereinbarkeit und Sorgearbeit noch nicht vollständig umgesetzt sind. Das Heft benennt außerdem, wo Handlungsbedarfe bleiben.\n\nDie Katholischen Jugendverbände lassen sexualisierte Gewalt in ihren eigenen Reihen wissenschaftlich aufarbeiten. Untersucht wird der Zeitraum von 1945 bis 2025. Für die unabhängige Studie suchen die Verbände Betroffene und Zeitzeuginnen, die zu anonymisierten Interviews bereit sind.\n\nKurz notiert: Familienministerin Bätzing-Lichtenthäler trifft den Landesbeirat für Familienpolitik in neuer Zusammensetzung. Beim Kinder- und Jugendgipfel diskutieren Jugendliche mit der Missbrauchsbeauftragten über Schutz vor digitaler Gewalt. Das Jugendschutz Mainz informiert in der Reihe Medienschutz des Monats über Schönheitsideale.\n\nAlle Meldungen und Quellen stehen auf der Seite. Bis morgen.",
+      "quartiersmanagement": "Hier ist das Mainzer Boniblatt für das Quartiermanagement am Montag, 7. Dezember. Die Ausgabe umfasst auch die Meldungen vom Wochenende.\n\nDie Bürgerbeteiligung zur Zukunft des Mainzer Regierungsviertels startet. Der Ideenwettbewerb für das Regierungsviertel hat einen Sieger, über die Umsetzung ist damit aber nicht entschieden. Jetzt ist das Feedback der Bürgerinnen und Bürger gefragt.\n\nIn der Neustadt schließt das Bistum Mainz die Kita Liebfrauen zum Ende des Kita-Jahres 2026/2027. Sanierungsbedarf und knappe Kassen nennt das Bistum als Gründe. Für Familien im Stadtteil entfällt damit ein Betreuungsangebot.\n\nDer geplante Ausbau der Straßenbahn Richtung Frankenhöhe und Weisenau bleibt umstritten. Ein Infostand der Grünen in der Mainzer Oberstadt zeigt, dass die Bürger gespalten sind.\n\nDer Alte Friedhof in Weisenau soll ein Stadtteilpark werden. Die Landeshauptstadt lädt alle Bürgerinnen und Bürger ein, sich an der Entwicklung des Alten Friedhofs in Weisenau zu einem Stadtteilpark für alle Altersgruppen zu beteiligen. Ideen der Bürger sind gefragt.\n\nKurz notiert: Der Stadtrat hat bei der Suche nach einem neuen Betriebshof für die Mainzer Verkehrsgesellschaft keinen Standort festgelegt. Eine Karte zeigt, wo in den letzten Jahren genügend Wohnungen gebaut wurden. Eine 23-jährige gehörlose Frau aus Hartenberg-Münchfeld wird vermisst.\n\nAlle Meldungen und Quellen gibt es auf der Seite. Bis morgen.",
+      "drogenhilfe": "Guten Morgen, hier ist das Mainzer Boniblatt für die Drogenhilfe am Montag, 7. Dezember. Die Ausgabe umfasst auch die Meldungen vom Wochenende.\n\n574 Schülerinnen und Schüler aus Rheinland-Pfalz kamen im Jahr 2025 mit einer Alkoholvergiftung ins Krankenhaus. Besorgniserregend ist die Entwicklung bei den Mädchen. Rauschtrinken bei Kindern und Jugendlichen nimmt wieder zu. Der Anstieg betrifft die Suchtprävention in Schule und Jugendarbeit. Für die Drogenhilfe vor Ort heißt das voraussichtlich: Steigende Fallzahlen könnten den Bedarf an Suchtprävention erhöhen. Beratungsstellen sollten prüfen, ob Frühinterventionsangebote gerade für Mädchen ausgebaut werden sollten.\n\nDer REITOX-Bericht 2026 ist veröffentlicht. Er bietet einen aktuellen Überblick über die Datenlage rund um illegale Drogen. Für die Drogenhilfe vor Ort heißt das voraussichtlich: Der Bericht der Deutschen Beobachtungsstelle für Drogen und Drogensucht bündelt Trends bei Substanzen und Konsummustern und liefert damit eine Grundlage für die Planung von Prävention und Beratung. Ein Blick in die Ergebnisse könnte sich für die kommunale Suchthilfe lohnen.\n\nKurz notiert: Die JIM-Studie 2026 zeigt, dass viele Jugendliche Social Media vor allem passiv nutzen. Die Deutsche Beobachtungsstelle für Drogen und Drogensucht hat außerdem das 13. Update des nationalen Frühwarnsystems veröffentlicht.\n\nAlle Meldungen und Quellen finden sich auf der Seite. Bis morgen."
+     },
+     "hintergrund": {
+      "suchen": 0,
+      "abrufe": 0,
+      "hinweis": "alle Ressorts haben mindestens 3 Meldungen – kein Hintergrund nötig"
+     },
+     "gremien": {
+      "hinweis": "keine neue Sitzung zum Vergleichen"
+     },
+     "termine": {
+      "tokens": {
+       "eingabe": 28590,
+       "cache": 83840,
+       "ausgabe": 6962
+      },
+      "usd": 0.02297,
+      "sekunden": 37.2,
+      "suchen": 15,
+      "abrufe": 4,
+      "verstoesse": [],
+      "termine": [
+       {
+        "art": "fussball",
+        "tag": "2026-12-08",
+        "wann": "21 Uhr",
+        "titel": "FC Barcelona – Manchester City",
+        "ort": "Champions League",
+        "url": "https://www.fcbarcelona.com/en/football/first-team/news/4619798/when-and-where-to-watch-fc-barcelona-v-manchester-city"
+       },
+       {
+        "art": "fussball",
+        "tag": "2026-12-09",
+        "wann": "21 Uhr",
+        "titel": "Arsenal – Real Madrid",
+        "ort": "Champions League",
+        "url": "https://www.laliga.com/clubes/real-madrid/proximos-partidos"
+       },
+       {
+        "art": "kino",
+        "tag": "2026-12-10",
+        "wann": "",
+        "titel": "April X",
+        "ort": "Kinostart · Sci-Fi-Thriller",
+        "url": "https://www.kinocast.net/podcast/april-x-945/"
+       },
+       {
+        "art": "serie",
+        "tag": "2026-12-10",
+        "wann": "",
+        "titel": "The Murder of JonBenét Ramsey",
+        "ort": "Netflix · Krimi-Miniserie",
+        "url": "https://thefutoncritic.com/video/2026/11/24/video-the-murder-of-jonbenet-ramsey-official-trailer-netflix-912111/20261124netflix03/"
+       },
+       {
+        "art": "spiel",
+        "tag": "2026-12-11",
+        "wann": "",
+        "titel": "Path of Exile 2",
+        "ort": "PC, Xbox",
+        "url": "https://www.pcgames.de/Spiele-Thema-239104/Specials/Spiele-Releases-im-Dezember-2026-die-wichtigsten-Spiele-fuer-PC-und-Konsolen-1561212/3/"
+       },
+       {
+        "art": "spiel",
+        "tag": "2026-12-14",
+        "wann": "",
+        "titel": "Silver Palace",
+        "ort": "PC, PS5",
+        "url": "https://www.pcgames.de/Spiele-Thema-239104/Specials/Spiele-Releases-im-Dezember-2026-die-wichtigsten-Spiele-fuer-PC-und-Konsolen-1561212/3/"
+       },
+       {
+        "art": "techtipp",
+        "tag": "2026-12-07",
+        "wann": "",
+        "titel": "iOS 26.2",
+        "ort": "Apple · Software-Update",
+        "url": "https://support.apple.com/de-ch/125073"
+       }
+      ]
+     }
+    }
+   }
   }
  ],
  "info": "DeepSeek-Schattenlauf, geschrieben von werkzeuge/schatten.mjs. Je Ausgabe: Claudes Arbeit und die von DeepSeek aus denselben Vorgaben – Auswahl, Hintergrund, Hörfassung, Gremien-Notizen, „Was geht?“ – mit Tokens, Kosten in US-Dollar und den Regelverstößen nach derselben Prüfung wie bei Claude (redaktion.mjs)."
