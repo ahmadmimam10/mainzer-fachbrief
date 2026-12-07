@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-07T05:37:54.211Z",
+ "stand": "2026-12-07T09:37:52.156Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -9,7 +9,7 @@
    "ok": true,
    "treffer": 0,
    "zustand": "gestoert",
-   "hinweis": "seit 46 Läufen keine brauchbaren Treffer (zuletzt Treffer am 30.11., 13:36) – Seitenstruktur prüfen (Sonderleser)"
+   "hinweis": "seit 47 Läufen keine brauchbaren Treffer (zuletzt Treffer am 30.11., 13:36) – Seitenstruktur prüfen (Sonderleser)"
   },
   {
    "id": "stadt-mainz",
@@ -37,9 +37,9 @@
    "kurz": "Merkurist",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 18,
+   "treffer": 17,
    "zustand": "ok",
-   "hinweis": "unauffällig – 18 Treffer"
+   "hinweis": "unauffällig – 17 Treffer"
   },
   {
    "id": "sensor",
@@ -77,9 +77,9 @@
    "kurz": "SWR Aktuell",
    "ebene": "land",
    "ok": true,
-   "treffer": 42,
+   "treffer": 36,
    "zustand": "ok",
-   "hinweis": "unauffällig – 37 Treffer"
+   "hinweis": "unauffällig – 31 Treffer"
   },
   {
    "id": "landtag",
@@ -299,7 +299,7 @@
    "ok": true,
    "treffer": 116,
    "zustand": "ok",
-   "hinweis": "unauffällig – 116 Treffer"
+   "hinweis": "unauffällig – 115 Treffer, 1 neuer Kandidat verworfen (Titel zu kurz (9 Zeichen))"
   },
   {
    "id": "nzfh",
@@ -417,9 +417,9 @@
    "kurz": "Bildungsserver",
    "ebene": "fach",
    "ok": true,
-   "treffer": 12,
+   "treffer": 11,
    "zustand": "ok",
-   "hinweis": "unauffällig – 12 Treffer"
+   "hinweis": "unauffällig – 11 Treffer"
   },
   {
    "id": "sozial-de",
@@ -547,9 +547,9 @@
    "kurz": "BAJ",
    "ebene": "fach",
    "ok": true,
-   "treffer": 20,
+   "treffer": 21,
    "zustand": "ok",
-   "hinweis": "unauffällig – 20 Treffer"
+   "hinweis": "unauffällig – 21 Treffer"
   },
   {
    "id": "bag-ssg",
@@ -686,10 +686,10 @@
    "name": "Bundesgesetzblatt (recht.bund.de)",
    "kurz": "Bundesgesetzblatt",
    "ebene": "bund",
-   "ok": false,
-   "treffer": 0,
+   "ok": true,
+   "treffer": 500,
    "zustand": "ok",
-   "hinweis": "letzter Abruf nicht erreichbar (www.recht.bund.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
+   "hinweis": "unauffällig – 500 Treffer"
   },
   {
    "id": "tagesschau",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 349,
+   "treffer": 348,
    "zustand": "ok",
-   "hinweis": "unauffällig – 349 Treffer"
+   "hinweis": "unauffällig – 348 Treffer"
   },
   {
    "id": "aerztezeitung",
