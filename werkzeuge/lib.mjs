@@ -115,6 +115,21 @@ export function idOf(url) {
   return createHash("sha1").update(urlKey(url)).digest("hex").slice(0, 10);
 }
 
+/**
+ * Feste Artikelnummer einer Quelle als Schlüssel „<quelle>#<nummer>“ – nur wenn quellen.json für sie "artikelnummer" angibt (Muster mit
+ * einer Gruppe, gesucht im Pfad) und die Adresse auf ihrem eigenen Host liegt; sonst "". Die Allgemeine Zeitung ändert den Adress-Text
+ * alter Artikel und spielt sie mit neuem Datum wieder aus (z. B. „Flussbestattung …-6449470“ unter vier Adressen), die Nummer bleibt dieselbe.
+ */
+export function artikelNummer(quelle, url) {
+  if (!quelle?.artikelnummer || !url) return "";
+  try {
+    const u = new URL(url), host = h => h.replace(/^www\./, "");
+    if (!(quelle.urls || []).some(q => host(new URL(q).hostname) === host(u.hostname))) return "";
+    const m = u.pathname.replace(/\/+$/, "").match(new RegExp(quelle.artikelnummer));
+    return m?.[1] ? `${quelle.id}#${m[1]}` : "";
+  } catch { return ""; }
+}
+
 export async function readJson(file, fallback) {
   try {
     return JSON.parse(await readFile(path.join(ROOT, file), "utf8"));

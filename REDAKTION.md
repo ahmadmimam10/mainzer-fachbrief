@@ -515,7 +515,7 @@ Tipps auf zwei auf – sie brauchen kein Datum. Nur wenn die Websuche gar nicht 
 **Für wen:** Die Auswahl folgt allein dem Geschmack des Herausgebers (Rückmeldung vom 30.11.2026: „gerade ist alles Theater
 und komische Sachen, die ich eigentlich nicht mag“; schon am 27.11.2026: „nicht so viel Theater und Konzerte“). Es ist kein
 Veranstaltungskalender für alle. Gedacht ist an einen Erwachsenen, der allein oder zu zweit unterwegs ist: gut essen gehen,
-Technik, Videospiele, Filme und Serien, Fußball. Aus allem Belegten die acht besten auswählen, möglichst gemischt – lieber vier, die wirklich passen, als acht zum Auffüllen.
+Technik, Videospiele, Filme und Serien, Fußball. Aus allem Belegten die acht besten auswählen – lieber wenige, die wirklich passen, als acht zum Auffüllen, aber immer **gemischt** (siehe „Mischung“ unten).
 
 **Was hineingehört**
 
@@ -530,10 +530,10 @@ Technik, Videospiele, Filme und Serien, Fußball. Aus allem Belegten die acht be
   „Ägypten“. Anstoß immer in deutscher Zeit (Europe/Berlin); `ort` nennt den Wettbewerb.
 - **Kinostarts** (`art: "kino"`): große Filme, die in den 7 Tagen in Deutschland anlaufen – vor allem Action, Thriller, Krimi
   und Dokumentarfilme oder wahre Geschichten. `tag` ist der Starttag, `ort` nennt die Art („Kinostart · Thriller“).
-  Höchstens zwei je Ausgabe. Keine Kinderfilme, keine Romanzen, keine Musicals.
+  Kino, Streaming und Filmtipp zusammen höchstens zwei je Ausgabe (siehe „Mischung“). Keine Kinderfilme, keine Romanzen, keine Musicals.
 - **Streaming-Starts** (`art: "serie"`): große Serien-, Film- und Doku-Starts bei Netflix, Prime Video, Disney+, Apple TV+,
   WOW und Co. – dieselben Vorlieben wie im Kino. `tag` ist der Starttag, `ort` nennt Dienst und Art („Netflix · Doku-Serie“).
-  Höchstens zwei je Ausgabe.
+  Zählt mit Kino und Filmtipp zusammen: höchstens zwei je Ausgabe.
 - **Spiele-Neuheiten** (`art: "spiel"`): Videospiel-Veröffentlichungen der 7 Tage für **PC, Xbox oder Nintendo Switch** –
   große Titel, über die breit berichtet wird, und gut besprochene Indie-Spiele. Bevorzugt Fußball und Sport,
   Action und Abenteuer. `tag` ist der Erscheinungstag, `titel` der Name des Spiels, `ort` die Plattformen
@@ -560,8 +560,16 @@ Außerdem nichts Nischiges, keine Werbung, keine Dauerangebote ohne Anlass.
 **Wo:** Mainz zuerst, dann Wiesbaden und Frankfurt. Für ein besonderes Restaurant oder ein besonderes Ziel darf es auch
 weiter weg sein (eine Stunde und mehr) – dann steht die Stadt im `ort`.
 
-**Mischung:** Jede Art höchstens zweimal (Fußball ausgenommen; Wein einmal). Fußball der vier Mannschaften hat Vorrang. Nicht alles aus
-einer Fundstelle holen.
+**Mischung** (Pflicht seit 9.12.2026 – der Herausgeber am 8.12.: „Bei den Empfehlungen kommen aktuell fast nur Fußball und Netflix.
+Ich will etwas Mischung. Fußball ist aber immer dabei, falls die Mannschaften anstehende Spiele haben.“):
+- Fußball der vier Mannschaften hat Vorrang und ist immer dabei, wenn sie in den 7 Tagen spielen.
+- Alles andere gehört zu einem von fünf Bereichen: **Film & Serie** (`kino`, `serie`, `filmtipp`) · **Spiele** (`spiel`,
+  `spieltipp`) · **Technik & KI** (`technik`, `techtipp`) · **Essen & Café** (`neu`, `essen`, `restaurant`, `cafe`) ·
+  **Märkte, Feste & Ausflüge** (`markt`, `fest`, `fastnacht`, `wein`, `entdecken`).
+- Außer Fußball **mindestens drei verschiedene Bereiche**, jeder Bereich **höchstens zwei** Einträge – Film und Serie also
+  zusammen höchstens zwei. Dazu bleibt: jede Art höchstens zweimal, Wein einmal.
+- Fehlt ein Bereich, füllt ihn ein Tipp aus genau diesem Bereich (siehe „Empfehlungen“) – dafür sind Tipps an jedem Tag erlaubt.
+- Nicht alles aus einer Fundstelle holen. Die Prüfung in `redaktion.mjs` lehnt eine Liste ohne diese Mischung ab.
 
 **Empfehlungen** – **montags, mittwochs und freitags kommt ein Tipp dazu**, reihum aus sechs Bereichen (welcher dran ist,
 steht in `arbeit/kandidaten.md`):
@@ -580,7 +588,8 @@ Beginnt die Reihe neu (in den letzten acht Wochen noch kein Tipp aus diesen Bere
 Tipps, egal welcher Wochentag ist – welche, steht unter „Tipp heute“ in `arbeit/kandidaten.md`.
 
 Die Tipps müssen nicht neu sein, aber besonders – und sie sollen Spaß machen. Kommen zu wenige belegte Termine
-zusammen – also weniger als zwei –, füllen Tipps auf zwei Einträge auf. Kein Tipp, der in den letzten acht
+zusammen – also weniger als zwei –, füllen Tipps auf zwei Einträge auf. Fehlt der Liste ein Bereich der Mischung, kommt an jedem
+Tag ein Tipp aus diesem Bereich dazu (zum Beispiel `spieltipp`, wenn diese Woche kein passendes Spiel erscheint). Kein Tipp, der in den letzten acht
 Wochen schon kam (die Liste steht in `arbeit/kandidaten.md`; die Prüfung lehnt einen Tipp mit demselben Titel ab). Nur Orte und Angebote, die es nachweislich gibt und die geöffnet haben bzw.
 erhältlich sind (eigene Seite oder ein seriöser Führer, siehe „Fundstellen“), keine Ketten, keine Werbung, keine
 Verkaufslinks zu Großhändlern. `tag` ist der Erscheinungstag, `wann` bleibt leer; die Seite schreibt statt des Tages

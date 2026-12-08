@@ -1152,8 +1152,9 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
     const [ausgabe, skript, aufnahme, qm, abruf, seite, stimmen, zg] = await Promise.all([stand("daten/ausgaben"), stand("podcast/folgen"), lauf("podcast.yml"), stand("daten/qm-notizen.json"), lauf("sammeln.yml"), lauf("seite.yml"), lauf("stimmen.yml"), zeitgeber]);
     const WT = [1, 2, 3, 4, 5], zeilen = [
       ["Morgenausgabe", "Claude · werktags bis 6.30 Uhr", ausgabe, soll(WT, 6.5), 3],
-      ["Podcast: Skript", "Claude · sonntags 22 Uhr, spätestens montags 4 Uhr", skript, soll([1], 4), 3],
-      ["Podcast: Aufnahme und Veröffentlichung", "GitHub · montags bis 5 Uhr", aufnahme, soll([1], 5), 4],
+      // Der Podcast läuft seit 1.12.2026 schon sonntags ab 22 Uhr (Aufnahme direkt danach): Der Lauf zählt, wenn er nach Sonntag 20 Uhr kam
+      ["Podcast: Skript", "Claude · sonntags 22 Uhr, spätestens montags 4 Uhr", skript, soll([1], 4), 8],
+      ["Podcast: Aufnahme und Veröffentlichung", "GitHub · direkt nach dem Skript, spätestens montags 5 Uhr", aufnahme, soll([1], 5), 9],
       ["Qualitätssicherung", "Claude · montags bis 8 Uhr", qm, soll([1], 8), 2],
       ["Quellen abrufen", "GitHub · mindestens alle acht Stunden", abruf, Date.now(), 8],
       ["Stimmen und Themen holen", "GitHub · mindestens einmal am Tag", stimmen, Date.now(), 30],

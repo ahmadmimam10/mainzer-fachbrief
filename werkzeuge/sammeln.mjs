@@ -26,7 +26,7 @@
 import { readdir, unlink, readFile, writeFile, mkdir, appendFile } from "node:fs/promises";
 import path from "node:path";
 import {
-  ROOT, UA, text, attr, parseDate, cleanUrl, urlKey, idOf, berlinDay, dayOffset, readJson, writeJson, cut,
+  ROOT, UA, text, attr, parseDate, cleanUrl, urlKey, idOf, artikelNummer, berlinDay, dayOffset, readJson, writeJson, cut,
 } from "./lib.mjs";
 import { gremienAbrufen } from "./gremien.mjs";
 
@@ -257,21 +257,32 @@ function jadigitalLesen(html, quelle, basis) {
 }
 
 // ---------- Ratsinformationssystem Mainz: Sitzungstermine ----------
+// Liest jede Zeile des Sitzungskalenders, auch Sitzungen ohne freigegebene Tagesordnung: Dann fehlt der Link „Details anzeigen“, Gremium
+// und Tag stehen aber in der Zeile (der Tag nur in der ersten Zeile eines Tages, sonst im Kalender-Link „Termin übernehmen“). Welche
+// Gremien als Termin übernommen werden, entscheidet erst der Gremienfilter ("gremien" in quellen.json) im Hauptlauf. So zählt für die
+// Ampel, ob der Kalender lesbar ist – nicht, ob im Monat gerade eines der gewählten Gremien tagt (im Dezember 2026 stand sie deshalb
+// eine Woche lang auf „gestört“, obwohl die Seite einwandfrei lud).
 function ratsinfoLesen(html, quelle, basis) {
-  const gremien = new RegExp(quelle.gremien || "Jugendhilfeausschuss|Stadtrat", "i");
   const out = [];
-  for (const m of html.matchAll(/<a\b([^>]*title="Details anzeigen:[^"]*"[^>]*)>([\s\S]*?)<\/a>/gi)) {
-    const titelAttr = text(attr(m[1], "title")).replace(/^Details anzeigen:\s*/i, "");
-    const datum = parseDate(titelAttr);
-    const gremium = titelAttr.replace(/\s*\d{1,2}\.\d{1,2}\.20\d{2}\s*$/, "").trim();
-    if (!datum || !gremien.test(gremium)) continue;
-    const nach = html.slice(m.index + m[0].length, m.index + m[0].length + 900).split(/<\/td>/i)[0];
-    const angaben = [...nach.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)].map(x => text(x[1]));
+  let tag = "";
+  for (const z of html.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
+    const zeile = z[1];
+    const tagZelle = zeile.match(/<td\b[^>]*class="[^"]*\bsidat_tag\b[^"]*"[^>]*>([\s\S]*?)<\/td>/i);
+    if (tagZelle && parseDate(text(tagZelle[1]))) tag = parseDate(text(tagZelle[1]));
+    const kopf = zeile.match(/<div\b[^>]*class="[^"]*\bsmc-el-h\b[^"]*"[^>]*>([\s\S]*?)<\/div>/i);
+    if (!kopf) continue;                                   // keine Sitzungszeile
+    const details = zeile.match(/<a\b([^>]*title="Details anzeigen:[^"]*"[^>]*)>/i);
+    const termin = zeile.match(/<a\b([^>]*title="Termin [^"]*bernehmen:[^"]*"[^>]*)>/i);
+    const datum = parseDate(text(attr((details || termin)?.[1] || "", "title"))) || tag;
+    const gremium = text(kopf[1]);
+    if (!datum || !gremium) continue;
+    const angaben = [...zeile.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)].map(x => text(x[1]));
     const zeit = (angaben.find(x => /\d{1,2}:\d{2}/.test(x)) || "").match(/\d{1,2}:\d{2}/)?.[0] || "";
     const ort = angaben.find(x => !/\d{1,2}:\d{2}\s*(?:-|Uhr)/.test(x) && x.length > 4) || "";
-    out.push({ url: cleanUrl(attr(m[1], "href"), basis), titel: gremium, datum, zeit, ort: cut(ort, 120) });
+    // ohne Tagesordnung gibt es noch keine Sitzungsseite: dann führt der Link zum Kalender des Monats
+    out.push({ url: details ? cleanUrl(attr(details[1], "href"), basis) : basis, titel: gremium, datum, zeit, ort: cut(ort, 120) });
   }
-  return [...new Map(out.map(x => [x.url, x])).values()];
+  return [...new Map(out.map(x => [`${x.datum} ${x.titel} ${x.zeit}`, x])).values()];
 }
 
 const MUELL = /captcha|cookie|javascript|typoscript|bitte aktivieren|enable js/i;
@@ -330,6 +341,8 @@ async function quelleAbrufen(quelle) {
   // selten – GitHubs Zeitplan fällt oft stundenlang aus –, kann dort etwas durchrutschen. Die Sitemap führt alle Artikel der letzten
   // zwei Tage; was unter den Pfaden der Feeds liegt und im Feed schon fehlt, kommt von hier dazu. Fällt die Sitemap aus, ist das kein
   // Fehler der Quelle: Dann bleibt es bei den Feeds, wie bisher.
+  // Vorsicht: Die AZ führt dort auch alte Artikel mit neuem Datum (am 7.12.2026 einen Artikel vom 17.11.). Solche Einträge tragen deshalb
+  // „ausSitemap“; vor der Aufnahme liest der Abruf ihr Erscheinungsdatum auf der Artikelseite nach (siehe erscheinungsdatum).
   let ausSitemap = 0;
   if (quelle.sitemap && !DATEI) {
     try {
@@ -338,7 +351,7 @@ async function quelleAbrufen(quelle) {
       const da = new Set(ergebnisse.map(e => e.url));
       for (const it of sitemapLesen(r.body, r.finalUrl || quelle.sitemap)) {
         if (da.has(it.url) || !pfade.some(p => new URL(it.url).pathname.startsWith(p))) continue;
-        da.add(it.url); ergebnisse.push(it); ausSitemap++;     // ohne „adr“: zählt nicht für den Abruftakt der Feeds
+        da.add(it.url); ergebnisse.push({ ...it, ausSitemap: true }); ausSitemap++;     // ohne „adr“: zählt nicht für den Abruftakt der Feeds
       }
     } catch { /* ohne Sitemap geht es weiter wie bisher */ }
   }
@@ -486,6 +499,37 @@ async function linkPruefen(url) {
   const fehlerPfad = /\/(?:404|fehler(?:seite)?|error|not[-_]?found|seite[-_]nicht[-_]gefunden)(?:[/._-]|$)/i;
   if (fehlerPfad.test(ziel.pathname) && !fehlerPfad.test(start.pathname)) return { ok: false, weich: false, grund: "leitet auf eine Fehlerseite um" };
   return { ok: true, status: res.status };
+}
+
+/**
+ * Erscheinungsdatum laut Artikelseite (schema.org „datePublished“, sonst „article:published_time“) als JJJJ-MM-TT, sonst "".
+ * Für Einträge, die nur aus einer Nachrichten-Sitemap kommen: Deren Datum ist bei der AZ das der letzten Ausspielung, nicht das des
+ * Artikels (Sitemap 7.12.2026 18 Uhr, Artikelseite 17.11.2026).
+ */
+async function erscheinungsdatum(url) {
+  try {
+    const res = await fetch(url, { headers: { "User-Agent": UA, Accept: "text/html,application/xhtml+xml;q=0.9,*/*;q=0.5", "Accept-Language": "de-DE,de;q=0.9" },
+      redirect: "follow", signal: AbortSignal.timeout(LINK_TIMEOUT) });
+    if (!res.ok) return "";
+    const html = (await res.text()).slice(0, 1_500_000);
+    const m = html.match(/"datePublished"\s*:\s*"([^"]{8,40})"/)
+      || html.match(/<meta\b[^>]*property=["']article:published_time["'][^>]*content=["']([^"']{8,40})["']/i)
+      || html.match(/<meta\b[^>]*content=["']([^"']{8,40})["'][^>]*property=["']article:published_time["']/i);
+    return m ? parseDate(m[1]) : "";
+  } catch { return ""; }
+}
+
+/** Artikelnummern („az#6728758“) aus allen Ausgaben und dem Pool – nur für Quellen mit "artikelnummer" in quellen.json. */
+async function bekannteNummern(quellen) {
+  const mit = quellen.filter(q => q.artikelnummer), nummern = new Set();
+  if (!mit.length) return nummern;
+  for (const ordner of ["daten/ausgaben", "daten/pool"]) {
+    for (const datei of (await readdir(path.join(ROOT, ordner)).catch(() => [])).filter(d => d.endsWith(".json"))) {
+      const roh = await readFile(path.join(ROOT, ordner, datei), "utf8").catch(() => "");
+      for (const m of roh.matchAll(/"url"\s*:\s*"(https?:[^"]+)"/g)) for (const q of mit) { const nr = artikelNummer(q, m[1]); if (nr) nummern.add(nr); }
+    }
+  }
+  return nummern;
 }
 
 /** fn für alle Einträge, höchstens n gleichzeitig (Reihenfolge bleibt erhalten). */
@@ -822,6 +866,11 @@ async function main() {
   if (unbekannt.length) console.log(`Unbekannte Quelle(n) in --nur: ${unbekannt.join(", ")}`);
   if (DATEI && !quellen.length) { console.error(`Keine Quelle „${ONLY[0]}“ in quellen.json.`); process.exit(1); }
   const gesehen = await readJson("daten/gesehen.json", { stand: "", links: {} });
+  // Artikelnummern (nur Quellen mit "artikelnummer" in quellen.json, derzeit die AZ): Eine Nummer ist bekannt, wenn sie unter den bekannten
+  // Links steht („az#6728758“, seit 8.12.2026) oder in einer Ausgabe bzw. im Pool vorkommt. So greift die Sperre sofort – auch für die
+  // Rückblick-Ausgaben vom 13.–19.11., die nie durch den Abruf liefen (daher kam am 8.12. ein Artikel vom 17.11. erneut).
+  const nummernBekannt = await bekannteNummern(alleQuellen);
+  let gesehenNeu = false;          // etwas als bekannt gemerkt, ohne dass ein Kandidat dazukam (der Zwischenabruf speichert sonst nicht)
   const jetzt = new Date();
 
   const status = {};
@@ -841,8 +890,10 @@ async function main() {
       juengstes: "", neuTitel: "",   // für die Quellen-Kontrolle: jüngstes Datum, das die Quelle zeigt, und der Titel der letzten neuen Meldung
     };
     if (q.typ === "ratsinfo") {
+      // Gremienfilter erst hier (der Leser liefert alle Sitzungen); Zusätze wie „Stadtrat (Sondersitzung Haushalt)“ lässt das Muster zu
+      const gremien = new RegExp(q.gremien || "Jugendhilfeausschuss|Stadtrat", "i");
       for (const t of abruf.ergebnisse) {
-        if (t.datum >= dayOffset(HEUTE, -1) && t.datum <= dayOffset(HEUTE, 28)) termine.push({ ...t, quelle: q.id });
+        if (gremien.test(t.titel) && t.datum >= dayOffset(HEUTE, -1) && t.datum <= dayOffset(HEUTE, 28)) termine.push({ ...t, quelle: q.id });
       }
       continue;
     }
@@ -856,11 +907,12 @@ async function main() {
       const zukunft = it.datum && it.datum > dayOffset(HEUTE, 1);
       const zuAlt = it.datum && !zukunft && it.datum < dayOffset(HEUTE, -ALTER_MAX);
       if (it.datum && !zukunft && it.datum > p.juengstes) p.juengstes = it.datum;
-      const bekannt = Boolean(id && gesehen.links[id]);
+      const nr = artikelNummer(q, it.url);   // dieselbe Nummer unter neuer Adresse = derselbe Artikel
+      const bekannt = Boolean(id && gesehen.links[id]) || Boolean(nr && (gesehen.links[nr] || nummernBekannt.has(nr)));
       if (q.typ === "rss" && it.adr) { const m = takt[it.adr] ||= { quelle: q.id, gezeigt: 0, unbekannt: 0 }; m.gezeigt++; if (id && !bekannt && !zuAlt) m.unbekannt++; }
       if (DATEI) p.eintraege.push({ titel, url: it.url || "", datum: it.datum || "", grund, bekannt, zuAlt });
       if (zuAlt && !bekannt && it.url) (p.zuAlt ||= []).push({ url: it.url, datum: it.datum });
-      if (!id || zuAlt || bekannt || vergeben.has(id)) continue;
+      if (!id || zuAlt || bekannt || vergeben.has(id) || (nr && vergeben.has(nr))) continue;
       if (q.filter && !new RegExp(q.filter, "i").test(it.titel + " " + it.teaser + " " + it.url)) continue;
       if (grund) {
         p.verworfen[grund.startsWith("Link") ? "link" : "titel"]++;
@@ -868,24 +920,49 @@ async function main() {
         p.verworfenListe.push({ titel, url: it.url, grund });
         continue;
       }
-      vergeben.add(id);
+      vergeben.add(id); if (nr) vergeben.add(nr);
       // Grundstand: undatierte Meldungen nur als bekannt merken – per --grundstand oder, für eine neu eingeschaltete Übersichtsseite,
       // mit "grundstand": "JJJJ-MM-TT" in quellen.json (gilt bis einschließlich diesem Tag, also für den ersten Abruf danach)
-      if ((GRUNDSTAND || (q.grundstand && HEUTE <= q.grundstand)) && !it.datum) { gesehen.links[id] = HEUTE; continue; }
-      vorgemerkt.push({ p, k: {
+      if ((GRUNDSTAND || (q.grundstand && HEUTE <= q.grundstand)) && !it.datum) { gesehen.links[id] = HEUTE; if (nr) gesehen.links[nr] = HEUTE; continue; }
+      vorgemerkt.push({ p, nr, sitemap: Boolean(it.ausSitemap), k: {
         id, url: it.url, quelle: q.id, titel, teaser: MUELL.test(it.teaser || "") ? "" : cut(it.teaser, 420),
         datum: zukunft ? "" : (it.datum || ""), ...(zukunft ? { termin: it.datum } : {}),
       } });
     }
   }
 
-  // 2. Linkprüfung für jeden neuen Kandidaten: Status ≥ 400 oder Netzfehler → verwerfen (offline mit --datei übersprungen)
+  // 2a. Einträge, die nur aus einer Nachrichten-Sitemap kommen: Erscheinungsdatum auf der Artikelseite nachlesen. Ist es älter als
+  //     ALTER_MAX Tage, ist es ein alter Artikel mit neuem Sitemap-Datum – als bekannt merken (sonst würde er bei jedem Lauf neu geladen)
+  //     und nicht vorschlagen. Lässt sich die Seite nicht lesen, gilt wie bisher das Datum der Sitemap.
+  const seitenDatum = new Map();
+  if (!DATEI) {
+    const urls = [...new Set(vorgemerkt.filter(v => v.sitemap).map(v => v.k.url))];
+    await parallel(urls, LINK_PARALLEL, async u => seitenDatum.set(u, await erscheinungsdatum(u)));
+  }
+  const frisch = [];
+  for (const v of vorgemerkt) {
+    const echt = seitenDatum.get(v.k.url);
+    if (echt && echt < dayOffset(HEUTE, -ALTER_MAX)) {
+      gesehen.links[v.k.id] = HEUTE; if (v.nr) gesehen.links[v.nr] = HEUTE; gesehenNeu = true;
+      (v.p.zuAlt ||= []).push({ url: v.k.url, datum: echt });
+      (v.p.sitemapAlt ||= []).push(`${cut(v.k.titel, 60)} (${echt})`);
+      continue;
+    }
+    if (echt) v.k.datum = echt;
+    frisch.push(v);
+  }
+  for (const [id, p] of Object.entries(pruefung)) if (p.sitemapAlt) {
+    console.log(`${id}: ${p.sitemapAlt.length} alte Artikel aus der Nachrichten-Sitemap übergangen (laut Artikelseite älter als ${ALTER_MAX} Tage), z. B. ${p.sitemapAlt.slice(0, 3).join(" · ")}`);
+  }
+
+  // 2b. Linkprüfung für jeden neuen Kandidaten: Status ≥ 400 oder Netzfehler → verwerfen (offline mit --datei übersprungen)
   const linkErgebnis = new Map();
   if (!DATEI) {
-    const urls = [...new Set(vorgemerkt.map(v => v.k.url))];
+    const urls = [...new Set(frisch.map(v => v.k.url))];
     await parallel(urls, LINK_PARALLEL, async u => linkErgebnis.set(u, await linkPruefen(u)));
   }
-  for (const { p, k } of vorgemerkt) {
+  const nummerVon = new Map();     // Kandidat → Artikelnummer, damit auch die Nummer als bekannt gilt
+  for (const { p, k, nr } of frisch) {
     const r = linkErgebnis.get(k.url);
     if (r) {
       p.linkGeprueft++;
@@ -899,6 +976,7 @@ async function main() {
       }
     }
     kandidaten.push(k);
+    if (nr) nummerVon.set(k.id, nr);
     p.neu++; p.neuTitel = k.titel;
   }
   for (const [q, { ergebnisse: items, fehler }] of ergebnisse) {
@@ -954,7 +1032,7 @@ async function main() {
   if (kandidaten.length) {
     await writeJson(`daten/pool/${stempel}.json`, { abgerufen: jetzt.toISOString(), kandidaten });
   }
-  for (const k of kandidaten) gesehen.links[k.id] = HEUTE;
+  for (const k of kandidaten) { gesehen.links[k.id] = HEUTE; if (nummerVon.has(k.id)) gesehen.links[nummerVon.get(k.id)] = HEUTE; }
   // Abruftakt: je Feed-Adresse festhalten, wie viele Einträge der Feed zeigte und wie viele davon noch unbekannt waren. Waren (fast) alle
   // unbekannt, gab es keine Überlappung mit dem vorigen Abruf – dann können Meldungen durchgerutscht sein. Wertet werkzeuge/abruf-takt.mjs aus.
   if (!ONLY.length && (!ZWISCHEN || kandidaten.length)) {
@@ -969,7 +1047,7 @@ async function main() {
   }
   if (ZWISCHEN) {
     // Zwischenabruf: nur speichern, wenn es etwas Neues gibt – sonst entsteht kein Commit; Status, Zustand und Webseite bleiben unberührt
-    if (kandidaten.length) { gesehen.stand = jetzt.toISOString(); await writeJson("daten/gesehen.json", gesehen, false); }
+    if (kandidaten.length || gesehenNeu) { gesehen.stand = jetzt.toISOString(); await writeJson("daten/gesehen.json", gesehen, false); }
     console.log(`Zwischenabruf: ${kandidaten.length} neue Kandidaten aus ${quellen.map(q => q.id).join(", ")}.`);
     return;
   }

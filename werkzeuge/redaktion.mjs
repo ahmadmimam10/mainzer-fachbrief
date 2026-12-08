@@ -19,7 +19,7 @@ import path from "node:path";
 import { writeFile, mkdir, readFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { ROOT, berlinDay, dayOffset, readJson, writeJson, cut } from "./lib.mjs";
+import { ROOT, berlinDay, dayOffset, readJson, writeJson, cut, artikelNummer } from "./lib.mjs";
 import { FERIEN, TERMINE, festeFuer } from "./intro-feste.mjs";
 
 const [befehl = "", ...rest] = process.argv.slice(2);
@@ -74,6 +74,14 @@ const ERGEBNISSE = ["beschlossen", "einstimmig", "mehrheitlich", "abgelehnt", "v
 const HEUTE_MAX = 8, HEUTE_TAGE = 7;   // Vorgabe des Herausgebers vom 1.12.2026: mindestens 2, höchstens 8 Einträge
 const HEUTE_MIN = 2, HEUTE_PFLICHT_AB = "2026-12-02";   // „Was geht?“ ist Pflicht: mindestens zwei Einträge, notfalls Tipps
 const ART_MAX = 2, ART_ENGER = { wein: 1 };   // „Was geht?“: jede Art (außer Fußball) höchstens 2, Wein 1 – so bleibt die Liste gemischt
+// Mischung nach Bereichen (Vorgabe des Herausgebers vom 8.12.2026: „aktuell fast nur Fußball und Netflix – ich will etwas Mischung“; Fußball
+// bleibt immer dabei, wenn die Mannschaften spielen). Außer Fußball: mindestens 3 verschiedene Bereiche, jeder Bereich höchstens 2 Einträge –
+// Kino, Streaming und Filmtipp zählen zusammen. Fehlt ein Bereich, füllt ein Tipp ihn auf (an jedem Tag erlaubt).
+const LOS_BEREICHE = { film: ["kino", "serie", "filmtipp"], spiele: ["spiel", "spieltipp"], technik: ["technik", "techtipp"], essen: ["neu", "essen", "restaurant", "cafe"], ausgehen: ["markt", "fest", "fastnacht", "wein", "entdecken"] };
+const LOS_BEREICH_NAMEN = { film: "Film & Serie", spiele: "Spiele", technik: "Technik & KI", essen: "Essen & Café", ausgehen: "Märkte, Feste & Ausflüge" };
+const BEREICH_MAX = 2, BEREICHE_MIN = 3, MISCHUNG_AB = "2026-12-09";
+const losBereich = art => Object.keys(LOS_BEREICHE).find(b => LOS_BEREICHE[b].includes(art)) || "";
+const BEREICHE_TEXT = Object.entries(LOS_BEREICHE).map(([b, arten]) => `${LOS_BEREICH_NAMEN[b]} (${arten.join(", ")})`).join(" · ");
 const heuteListe = a => Array.isArray(a?.termine) ? a.termine.filter(x => x && typeof x === "object").map(x => Object.fromEntries(["art", "tag", "wann", "titel", "ort", "url"].map(f => [f, String(x[f] ?? "").replace(/\s+/g, " ").trim()]))) : [];
 /** Stunden, die Berlin an diesem Tag vor UTC liegt (1 im Winter, 2 im Sommer) */
 const berlinVersatz = tag => Number(new Date(tag + "T12:00:00Z").toLocaleString("en-GB", { timeZone: "Europe/Berlin", hour: "2-digit", hour12: false })) - 12;
@@ -140,14 +148,15 @@ export function wasGehtLage(ausgaben, DATUM) {
     + `- PFLICHT: Feld „termine“ der Ausgabe mit ${HEUTE_MIN} bis ${HEUTE_MAX} belegten Einträgen der nächsten ${HEUTE_TAGE} Tage, jeder mit „tag“ (JJJJ-MM-TT) – die Prüfung lehnt weniger als ${HEUTE_MIN} und mehr als ${HEUTE_MAX} ab. Aus allem Belegten die ${HEUTE_MAX} besten auswählen, möglichst gemischt (Fußball der vier Mannschaften zuerst). Nicht nach wenigen Suchen aufgeben: je Bereich mindestens eine Suche (Fußball, Kino, Streaming, Spiele, Technik, Essen und Neueröffnungen). Reichen die belegten Termine nicht, mit Tipps auffüllen.\n`
     + `- Direkt abrufbar: Kinostarts ${Array.from({ length: HEUTE_TAGE + 1 }, (_, i) => dayOffset(DATUM, i)).filter(d => new Date(d + "T12:00:00Z").getUTCDay() === 4).map(d => `https://www.filmstarts.de/filme-vorschau/de/week-${d}/`).join(" und ")} · Spiele von Real Madrid: Suche nach der Spielseite auf realmadrid.com (dort steht der Anstoß in deutscher Zeit) · Streaming: Suche „Neu auf Netflix ${new Date(DATUM + "T12:00:00Z").toLocaleDateString("de-DE", { month: "long", year: "numeric", timeZone: "UTC" })} kino.de“ · Spiele: Suche „Spiele-Releases ${new Date(DATUM + "T12:00:00Z").toLocaleDateString("de-DE", { month: "long", year: "numeric", timeZone: "UTC" })}“ · Tipps belegen: Seite im Steam-Shop (store.steampowered.com) bzw. bei justwatch.com. Lässt sich eine Seite nicht öffnen, NICHT abbrechen: Dann genügt der Suchtreffer, und die anderen Bereiche trotzdem abarbeiten.\n`
     + `- ZUERST Fußball, für jede der vier Mannschaften einzeln nachsehen: FC Barcelona, Real Madrid, Spanien und Ägypten (Nationalmannschaften). Von jeder Mannschaft mindestens das NÄCHSTE Spiel im Zeitraum eintragen – auch Spiele unter der Woche (Nachholspiele, Pokal, Champions League der beiden Vereine). Keine anderen Vereine. Spielpläne: https://www.laliga.com/en-GB/clubs/fc-barcelona/next-matches und https://www.laliga.com/en-GB/clubs/real-madrid/next-matches – die Uhrzeiten dort sind UTC, für die deutsche Zeit heute ${berlinVersatz(DATUM)} Stunde(n) dazuzählen; die Spielseiten auf fcbarcelona.com und realmadrid.com nennen den Anstoß schon in deutscher Zeit (CET/CEST). Fehlt eine Mannschaft in der Liste, im Bericht sagen, warum (kein Spiel im Zeitraum).\n`
-    + `- Dazu nach dem Geschmack des Herausgebers: Kinostarts und Streaming-Starts (Action, Thriller, Krimi, Dokus), Spiele-Neuheiten für PC, Xbox, Switch (auch Indie), Technik (KI, Software, Geräte), Neueröffnungen und Essens-Ereignisse, dazu nur große Märkte und Feste. NICHT: Theater, Kabarett, Comedy, Konzerte, Kinder- und Familienprogramm, anderer Sport, Ausstellungen, Vereine, kleine Märkte (die Prüfung lehnt diese Arten ab). Je Art höchstens ${ART_MAX}, Wein 1. Nur mit Quelle – ein unbelegter Eintrag bleibt weg, das Feld selbst nie.\n`;
+    + `- Dazu nach dem Geschmack des Herausgebers: Kinostarts und Streaming-Starts (Action, Thriller, Krimi, Dokus), Spiele-Neuheiten für PC, Xbox, Switch (auch Indie), Technik (KI, Software, Geräte), Neueröffnungen und Essens-Ereignisse, dazu nur große Märkte und Feste. NICHT: Theater, Kabarett, Comedy, Konzerte, Kinder- und Familienprogramm, anderer Sport, Ausstellungen, Vereine, kleine Märkte (die Prüfung lehnt diese Arten ab). Je Art höchstens ${ART_MAX}, Wein 1. Nur mit Quelle – ein unbelegter Eintrag bleibt weg, das Feld selbst nie.\n`
+    + `- PFLICHT MISCHUNG (Herausgeber am 8.12.2026: „fast nur Fußball und Netflix – ich will etwas Mischung“): Fußball bleibt immer dabei, wenn die Mannschaften spielen. Außer Fußball mindestens ${BEREICHE_MIN} verschiedene Bereiche, jeder höchstens ${BEREICH_MAX} Einträge: ${BEREICHE_TEXT}. Film und Serie also zusammen höchstens ${BEREICH_MAX} (Kino, Streaming und Filmtipp zählen gemeinsam). Fehlt ein Bereich, ihn mit einem Tipp füllen – Tipps sind dafür an jedem Tag erlaubt (nicht aus den letzten acht Wochen, Liste unten). Die Prüfung lehnt eine Liste ohne diese Mischung ab.\n`;
   { // Empfehlungen: Tipp-Tag? Welcher Bereich ist dran? Was kam in den letzten acht Wochen schon?
     const frueher = ausgaben.filter(a => a.datum < DATUM && a.datum >= dayOffset(DATUM, -7 * TIPP_WOCHEN)).sort((a, b) => b.datum.localeCompare(a.datum))
       .flatMap(a => (Array.isArray(a.termine) ? a.termine : []).filter(x => TIPP_ARTEN.includes(x.art)).map(x => ({ ...x, am: a.datum })));
     const dran = TIPP_ARTEN[(TIPP_ARTEN.indexOf(frueher[0]?.art) + 1) % TIPP_ARTEN.length], tippTag = TIPP_TAGE.includes(new Date(DATUM + "T12:00:00Z").getUTCDay());
     // Neustart: Gab es in den letzten acht Wochen noch keinen Tipp aus den heutigen Bereichen, beginnt die Reihe gleich heute – mit drei Tipps, egal welcher Wochentag ist
     const start = !frueher.length;   // noch kein Tipp in den letzten acht Wochen: die Reihe beginnt heute, egal welcher Wochentag ist
-    md += `- Tipp heute: ${start || tippTag ? `ein Tipp aus dem Bereich „${TIPP_NAMEN[start ? "restaurant" : dran]}“ (art „${start ? "restaurant" : dran}“)` : "heute kein fester Tipp"}; kommen weniger als ${HEUTE_MIN} belegte Einträge zusammen, mit Tipps auf ${HEUTE_MIN} auffüllen.\n`
+    md += `- Tipp heute: ${start || tippTag ? `ein Tipp aus dem Bereich „${TIPP_NAMEN[start ? "restaurant" : dran]}“ (art „${start ? "restaurant" : dran}“)` : "heute kein fester Tipp"}; dazu weitere Tipps, wo der Mischung ein Bereich fehlt (siehe PFLICHT MISCHUNG) – und immer mindestens ${HEUTE_MIN} Einträge.\n`
       + `- Tipps der letzten ${TIPP_WOCHEN} Wochen (nicht wiederholen): ${frueher.length ? frueher.map(x => `${x.am} ${x.art}: ${x.titel} (${x.ort})`).join(" · ") : "noch keine"}\n`;
   }
   return md;
@@ -176,9 +185,14 @@ async function vorbereiten() {
   const pool = await poolLesen();
   const ausgaben = await ausgabenLesen();
   const gesichtet = new Set(ausgaben.flatMap(a => a.gesichtet || []));
+  // Was schon in einer früheren Ausgabe stand, ist nie wieder neu – auch nicht unter neuer Adresse oder mit neuem Datum der Quelle
+  // (am 8.12.2026 kam ein AZ-Artikel vom 17.11. erneut, weil die AZ ihn neu datiert hatte und die Rückblick-Ausgaben keine Gesichtet-Liste haben)
+  const erschienen = new Set(ausgaben.filter(a => a.datum < DATUM).flatMap(a => Object.values(a.ressorts || {}).flatMap(r => (r.meldungen || [])
+    .flatMap(m => [m.id, artikelNummer(quellen[m.quelle], m.url)]))).filter(Boolean));
+  const schonErschienen = k => erschienen.has(k.id) || erschienen.has(artikelNummer(quellen[k.quelle], k.url) || "-");
   const bestehend = ausgaben.find(a => a.datum === DATUM);
   const grenze = dayOffset(DATUM, -OFFEN_TAGE);
-  const offen = kandidatenSortieren([...pool.values()].filter(k => !gesichtet.has(k.id) && k.gefunden >= grenze && k.gefunden <= DATUM && (!k.datum || k.datum >= grenze)), quellen);
+  const offen = kandidatenSortieren([...pool.values()].filter(k => !gesichtet.has(k.id) && !schonErschienen(k) && k.gefunden >= grenze && k.gefunden <= DATUM && (!k.datum || k.datum >= grenze)), quellen);
   await writeJson("arbeit/kandidaten.json", { datum: DATUM, kandidaten: offen });
 
   let md = `# Kandidaten für die Ausgabe vom ${DATUM}\n\n${offen.length} noch nicht gesichtete Meldungen. Format: [id] Titel (Datum) — Kurzbeschreibung der Quelle\n`
@@ -218,6 +232,14 @@ export function pruefen(ausgabe, bekannte, ausgaben = [], tag = DATUM) {
       // Mischung: jede Art höchstens zweimal (Fußball ausgenommen), Wein einmal – siehe REDAKTION.md, „Was geht?“
       const jeArt = termine.reduce((z, x) => (z[x.art] = (z[x.art] || 0) + 1, z), {});
       for (const [art, n] of Object.entries(jeArt)) { const max = ART_ENGER[art] || ART_MAX; if (n > max && art !== "fussball") fehler.push(`„termine“: ${n}-mal „${art}“ – höchstens ${max}.`); }
+      // Mischung nach Bereichen (seit 9.12.2026): außer Fußball mindestens drei Bereiche, jeder höchstens zwei Einträge
+      if (String(ausgabe.datum) >= MISCHUNG_AB && termine.length) {
+        const jeBereich = {};
+        for (const x of termine) { const b = losBereich(x.art); if (b) jeBereich[b] = (jeBereich[b] || 0) + 1; }
+        for (const [b, n] of Object.entries(jeBereich)) if (n > BEREICH_MAX) fehler.push(`„termine“: ${n} Einträge aus „${LOS_BEREICH_NAMEN[b]}“ (${LOS_BEREICHE[b].join(", ")} zählen zusammen) – höchstens ${BEREICH_MAX}, damit die Liste gemischt bleibt.`);
+        const da = Object.keys(jeBereich);
+        if (da.length < BEREICHE_MIN) fehler.push(`„termine“: außer Fußball ${da.length ? `nur ${da.length} Bereich${da.length > 1 ? "e" : ""} (${da.map(b => LOS_BEREICH_NAMEN[b]).join(", ")})` : "kein weiterer Bereich"} – nötig sind mindestens ${BEREICHE_MIN} verschiedene: ${BEREICHE_TEXT}. Fehlende Bereiche mit einem Tipp auffüllen (${TIPP_ARTEN.join(", ")} – an jedem Tag erlaubt, nicht aus den letzten acht Wochen).`);
+      }
       termine.forEach((x, i) => {
         const wo = `„termine“ Nr. ${i + 1}`;
         if (!HEUTE_ARTEN.includes(x.art)) fehler.push(`${wo}: „art“ muss eines von ${HEUTE_ARTEN.join(", ")} sein – Theater, Konzerte, Familienprogramm, anderer Sport, Ausstellungen und Vereine gehören nicht mehr in „Was geht?“ (streichen, nicht umbenennen).`);
