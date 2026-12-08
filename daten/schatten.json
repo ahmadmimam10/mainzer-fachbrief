@@ -5526,6 +5526,427 @@
      }
     }
    }
+  },
+  {
+   "datum": "2026-12-08",
+   "erstellt": "2026-12-08T04:08:12.323Z",
+   "kandidaten": 114,
+   "claude": {
+    "jugendhilfeplanung": [
+     {
+      "id": "a2c62f727e",
+      "stufe": "aufmacher",
+      "titel": "Stadt Mainz legt Schutzkonzept gegen Gewalt in Kitas vor"
+     },
+     {
+      "id": "1771357138",
+      "stufe": "wichtig",
+      "titel": "OECD-Studie: Was Kita-Fachkräfte stärkt – und was sie herausfordert"
+     },
+     {
+      "id": "53e4cbd091",
+      "stufe": "wichtig",
+      "titel": "Fachverbände fordern: Kinder- und Jugendhilfe gemeinsam von Bund, Ländern und Kommunen zukunftsfähig gestalten"
+     },
+     {
+      "id": "f380358003",
+      "stufe": "kurz",
+      "titel": "Städtetag fordert, die Finanzkrise der Kommunen zur Chefsache zu machen"
+     },
+     {
+      "id": "2f403e51b5",
+      "stufe": "kurz",
+      "titel": "VBE begrüßt Startchancen-Gesetz, Länder fordern dauerhafte Finanzierung"
+     },
+     {
+      "id": "6574504a5f",
+      "stufe": "kurz",
+      "titel": "Elterngeldstelle Mainz: Wartezeiten sollen mit zwei neuen Kräften sinken"
+     },
+     {
+      "id": "780f737d6a",
+      "stufe": "kurz",
+      "titel": "Fast jedes vierte Kind in der EU von Armut oder Ausgrenzung bedroht"
+     }
+    ],
+    "fruehe-hilfen": [
+     {
+      "id": "a2c62f727e",
+      "stufe": "aufmacher",
+      "titel": "Stadt Mainz legt Schutzkonzept gegen Gewalt in Kitas vor"
+     },
+     {
+      "id": "ad2f56f4d2",
+      "stufe": "wichtig",
+      "titel": "Sachverständige: Nachholbedarf bei der Bekämpfung von Gewalt gegen Frauen"
+     },
+     {
+      "id": "6574504a5f",
+      "stufe": "wichtig",
+      "titel": "Mainzer Elterngeldstelle: Verzögerungen sollen abnehmen"
+     },
+     {
+      "id": "f3a896294f",
+      "stufe": "kurz",
+      "titel": "BAJ lädt Mitglieder zum Austausch über Kinder- und Jugendschutz in der digitalen Welt"
+     }
+    ],
+    "quartiersmanagement": [
+     {
+      "id": "927f8238c4",
+      "stufe": "aufmacher",
+      "titel": "Hartenberg Höfe: 126 neue Wohnungen entstehen in Hartenberg-Münchfeld"
+     },
+     {
+      "id": "74677a92f7",
+      "stufe": "wichtig",
+      "titel": "Straßenbahn-Ausbau: Bürger in der Mainzer Oberstadt gespalten"
+     },
+     {
+      "id": "e99e636ac4",
+      "stufe": "wichtig",
+      "titel": "Transferwerkstatt zu Bildung im Programm Sozialer Zusammenhalt am 5. März 2027"
+     },
+     {
+      "id": "59b56c01c6",
+      "stufe": "kurz",
+      "titel": "Waldböckelheim erhält 100.000 Euro Städtebauförderung für den Ortskern"
+     },
+     {
+      "id": "14aaf3822d",
+      "stufe": "kurz",
+      "titel": "PMG erhöht ab Januar Tarife in 25 Mainzer Parkanlagen"
+     },
+     {
+      "id": "c0d8d20a82",
+      "stufe": "kurz",
+      "titel": "Polizeiinspektion Lerchenberg zieht nach drei Jahren aus dem Containerdorf"
+     }
+    ],
+    "drogenhilfe": [
+     {
+      "id": "c6a9ccd501",
+      "stufe": "aufmacher",
+      "titel": "Nationales Early Warning System: 13. Update zu neuen Entwicklungen beim Substanzkonsum erschienen"
+     },
+     {
+      "id": "f380358003",
+      "stufe": "kurz",
+      "titel": "Städtetag: Finanzkrise der Kommunen zur Chefsache machen"
+     },
+     {
+      "id": "4b284fa40a",
+      "stufe": "kurz",
+      "titel": "Schuldnerberatung: Land fordert verlässliche Beratungsstrukturen und qualifizierte Fachkräfte"
+     }
+    ]
+   },
+   "claudeHoer": {
+    "jugendhilfeplanung": "Guten Morgen, hier ist das Mainzer Boniblatt für die Jugendhilfeplanung am Dienstag, den 8. Dezember.\n\nDie Stadt Mainz hat ein Schutzkonzept gegen Gewalt in Kitas vorgelegt. Das berichtet die Allgemeine Zeitung. Für die Jugendhilfeplanung ist das ein Schritt in Richtung verbindlicher Schutzstandards in den städtischen Einrichtungen.\n\nZwei weitere Meldungen sind heute wichtig. Erstens: Die OECD-Studie TALIS Starting Strong 2024 zeigt, dass 90 Prozent der Kita-Fachkräfte zufrieden sind. Gehalt und Stress bleiben aber Herausforderungen. Personalmangel und Dokumentation belasten den Alltag. Gute Leitungen, Teamarbeit und Fortbildungen stärken die Zufriedenheit.\n\nZweitens: Die vier Fachverbände für Erziehungshilfen wenden sich mit einem gemeinsamen Appell an Bund, Länder und Kommunen. Sie fordern, die Kinder- und Jugendhilfe gemeinsam zukunftsfähig zu gestalten.\n\nKurz notiert: Der Deutsche Städtetag fordert, die Finanzkrise der Kommunen zur Chefsache zu machen. Der Verband der Bildung und Erziehung begrüßt das Startchancen-Gesetz, die Länder fordern eine dauerhafte Finanzierung. Und in Mainz sollen zwei neue Kräfte die Wartezeiten an der Elterngeldstelle verkürzen.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+    "fruehe-hilfen": "Guten Morgen, hier ist das Mainzer Boniblatt für die Frühen Hilfen, den Kinderschutz und die Familienbildung am Dienstag, den 8. Dezember.\n\nDie Stadt Mainz hat ein Schutzkonzept gegen Gewalt in Kitas vorgelegt. Das berichtet die Allgemeine Zeitung. Für den Kinderschutz ist das ein wichtiger Baustein, weil Schutzkonzepte in Einrichtungen Gefährdungen früh erkennbar machen sollen.\n\nZwei weitere Meldungen sind heute wichtig. Erstens: Bei einer Anhörung im Bundestag haben Sachverständige der Forderung der Grünen zugestimmt, die Istanbul-Konvention mit einer ganzheitlichen Gewaltschutzstrategie konsequent umzusetzen. Sie sehen Nachholbedarf bei der Bekämpfung von Gewalt gegen Frauen. Kinder sind in solchen Situationen fast immer mitbetroffen.\n\nZweitens: Mainzer Eltern warten weiter deutlich länger als vorgesehen auf Elterngeld. Zwei neue Kräfte verkürzen die Bearbeitung. Die telefonische Beratung bleibt aber offen.\n\nKurz notiert: Die Bundesarbeitsgemeinschaft Kinder- und Jugendschutz lädt Mitglieder zu einem digitalen Austausch über Kinder- und Jugendschutz in der digitalen Welt ein.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+    "quartiersmanagement": "Guten Morgen, hier ist das Mainzer Boniblatt für das Quartiermanagement am Dienstag, den 8. Dezember.\n\nIn Hartenberg-Münchfeld entstehen an den Hartenberg Höfen 126 neue Wohnungen. Das Quartier verbindet familienfreundliches Wohnen mit einem nachhaltigen Energiekonzept. Auch bezahlbarer Wohnraum ist von Anfang an vorgesehen, wie die Stadt Mainz mitteilt.\n\nZwei weitere Meldungen sind heute wichtig. Erstens: Der geplante Ausbau der Straßenbahn Richtung Frankenhöhe und Weisenau bleibt umstritten. An einem Infostand der Grünen in der Oberstadt zeigte sich, dass die Bürger gespalten sind.\n\nZweitens: Im März 2027 findet eine digitale Transferwerkstatt statt. Sie widmet sich Bildung als Handlungsfeld im Städtebauförderungsprogramm Sozialer Zusammenhalt, auch der außerschulischen Bildung in den Quartieren.\n\nKurz notiert: Die Gemeinde Waldböckelheim erhält 100.000 Euro aus der Städtebauförderung für ihren Ortskern. Die städtische Parkraumgesellschaft hebt ab Januar die Tarife in 25 Mainzer Parkanlagen an. Und die Polizeiinspektion auf dem Lerchenberg ist nach rund drei Jahren aus dem Containerdorf in ein festes Gebäude zurückgekehrt.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+    "drogenhilfe": "Guten Morgen, hier ist das Mainzer Boniblatt für die Drogenhilfe am Dienstag, den 8. Dezember.\n\nDer Aufmacher: Am 3. Dezember ist das 13. Update des Nationalen Early Warning Systems erschienen. Das Projekt ist das nationale Frühwarnsystem für gesundheitsrelevante Neuentwicklungen beim Substanzkonsum und beim Medikamentenmissbrauch.\n\nWarum ist das relevant? Frühwarnsysteme zeigen, welche Substanzen und Konsummuster gerade an Bedeutung gewinnen. Für die Drogenhilfe vor Ort heißt das voraussichtlich: Beratungsstellen und Kontaktläden könnten das Update nutzen, um Warnhinweise und Beratung an aktuelle Substanzen anzupassen. Welche Inhalte genau im Update stehen, wäre für die Praxis zu prüfen.\n\nKurz notiert: Der Deutsche Städtetag fordert, die Finanzkrise der Kommunen zur Chefsache zu machen. Das betrifft mittelbar auch Zuschüsse an soziale Träger. Und die Sozialministerin des Landes betont bei der Schuldnerberatung, wie wichtig verlässliche Beratungsstrukturen und qualifizierte Fachkräfte sind.\n\nAus den Quellen kamen heute nur wenige Meldungen mit Bezug zur Drogenhilfe. Alle Meldungen und Quellen finden Sie auf der Seite. Bis morgen."
+   },
+   "claudeTermine": [
+    {
+     "art": "fussball",
+     "tag": "2026-12-08",
+     "wann": "21 Uhr",
+     "titel": "FC Barcelona – Manchester City",
+     "ort": "Champions League",
+     "url": "https://www.fcbarcelona.com/en/football/first-team/matches"
+    },
+    {
+     "art": "fussball",
+     "tag": "2026-12-09",
+     "wann": "21 Uhr",
+     "titel": "Arsenal – Real Madrid",
+     "ort": "Champions League",
+     "url": "https://www.realmadrid.com/en-US/news/football/first-team/latest-news/los-seis-partidos-de-diciembre-29-11-2026"
+    },
+    {
+     "art": "kino",
+     "tag": "2026-12-10",
+     "wann": "",
+     "titel": "April X",
+     "ort": "Kinostart · Sci-Fi-Thriller",
+     "url": "https://www.kino.de/film/april-x--01M88SSCZGK4KYNBVAFD5REQH3"
+    },
+    {
+     "art": "serie",
+     "tag": "2026-12-10",
+     "wann": "",
+     "titel": "The Murder of JonBenét Ramsey",
+     "ort": "Netflix · Drama-Serie",
+     "url": "https://www.kino.de/streaming/neu-auf-netflix-filme-und-serien-im-dezember-2026--01K1GB0JT3VJ7T23ET11VYG7A4"
+    },
+    {
+     "art": "serie",
+     "tag": "2026-12-11",
+     "wann": "",
+     "titel": "Im Namen der Anderen",
+     "ort": "Netflix · Krimi",
+     "url": "https://www.kino.de/streaming/neu-auf-netflix-filme-und-serien-im-dezember-2026--01K1GB0JT3VJ7T23ET11VYG7A4"
+    }
+   ],
+   "modelle": {
+    "deepseek-flash": {
+     "denken": "max (Suche: high)",
+     "tarif": "Nebenzeit",
+     "anweisungen": "8cc22aff",
+     "sekunden": 236,
+     "usd": 0.06135,
+     "tokens": {
+      "eingabe": 54399,
+      "cache": 234112,
+      "ausgabe": 52462
+     },
+     "verstoesse": [],
+     "ressorts": {
+      "jugendhilfeplanung": [
+       {
+        "id": "a2c62f727e",
+        "stufe": "aufmacher",
+        "titel": "Stadt Mainz legt Schutzkonzept gegen Gewalt in Kitas vor",
+        "thema": "Kinderschutz"
+       },
+       {
+        "id": "6574504a5f",
+        "stufe": "wichtig",
+        "titel": "Elterngeldstelle Mainz: Bearbeitung bleibt verzögert",
+        "thema": "Elterngeld"
+       },
+       {
+        "id": "1771357138",
+        "stufe": "wichtig",
+        "titel": "OECD-Studie: Kita-Fachkräfte sind zufrieden, aber stark belastet",
+        "thema": "Kita-Fachkräfte"
+       },
+       {
+        "id": "780f737d6a",
+        "stufe": "wichtig",
+        "titel": "Fast jedes vierte Kind in der EU von Armut bedroht",
+        "thema": "Kinderarmut"
+       },
+       {
+        "id": "2f403e51b5",
+        "stufe": "kurz",
+        "titel": "VBE begrüßt Startchancen-Gesetz und mahnt dauerhafte Finanzierung an",
+        "thema": "Startchancen"
+       },
+       {
+        "id": "8bda52eaa8",
+        "stufe": "kurz",
+        "titel": "Mainzer OB Haase wirbt in Berlin für mehr Geld für Kommunen",
+        "thema": "Kommunalfinanzen"
+       },
+       {
+        "id": "f380358003",
+        "stufe": "kurz",
+        "titel": "Städtetag: Finanzkrise der Kommunen zur Chefsache machen",
+        "thema": "Kommunalfinanzen"
+       },
+       {
+        "id": "c76012607d",
+        "stufe": "kurz",
+        "titel": "Sammelband beleuchtet Jugendbeteiligung auf Bundesebene",
+        "thema": "Jugendbeteiligung"
+       }
+      ],
+      "fruehe-hilfen": [
+       {
+        "id": "a2c62f727e",
+        "stufe": "aufmacher",
+        "titel": "Stadt Mainz legt Schutzkonzept gegen Gewalt in Kitas vor",
+        "thema": "Kinderschutz"
+       },
+       {
+        "id": "ad2f56f4d2",
+        "stufe": "wichtig",
+        "titel": "Sachverständige unterstützen konsequentere Umsetzung der Istanbul-Konvention",
+        "thema": "Gewaltschutz"
+       },
+       {
+        "id": "6574504a5f",
+        "stufe": "wichtig",
+        "titel": "Elterngeldstelle Mainz: Bearbeitung bleibt verzögert",
+        "thema": "Elterngeld"
+       },
+       {
+        "id": "1771357138",
+        "stufe": "wichtig",
+        "titel": "OECD-Studie: Kita-Fachkräfte sind zufrieden, aber stark belastet",
+        "thema": "Kita-Fachkräfte"
+       },
+       {
+        "id": "780f737d6a",
+        "stufe": "kurz",
+        "titel": "Fast jedes vierte Kind in der EU von Armut bedroht",
+        "thema": "Kinderarmut"
+       }
+      ],
+      "quartiersmanagement": [
+       {
+        "id": "d982eec3a4",
+        "stufe": "aufmacher",
+        "titel": "126 neue Wohnungen entstehen auf dem Mainzer Hartenberg",
+        "thema": "Hartenberg"
+       },
+       {
+        "id": "74677a92f7",
+        "stufe": "wichtig",
+        "titel": "Straßenbahn-Ausbau in Mainz: Oberstädter Bürger gespalten",
+        "thema": "Straßenbahn"
+       },
+       {
+        "id": "14aaf3822d",
+        "stufe": "wichtig",
+        "titel": "PMG erhöht Parktarife in 25 Mainzer Parkanlagen",
+        "thema": "Parktarife"
+       },
+       {
+        "id": "8bda52eaa8",
+        "stufe": "wichtig",
+        "titel": "Mainzer OB Haase wirbt in Berlin für mehr Geld für Kommunen",
+        "thema": "Kommunalfinanzen"
+       },
+       {
+        "id": "59b56c01c6",
+        "stufe": "kurz",
+        "titel": "Waldböckelheim erhält 100.000 Euro aus der Städtebauförderung",
+        "thema": "Städtebauförderung"
+       },
+       {
+        "id": "0bd31a9422",
+        "stufe": "kurz",
+        "titel": "Transferwerkstatt zu kleinen Städten im Programm Sozialer Zusammenhalt",
+        "thema": "Transferwerkstatt"
+       },
+       {
+        "id": "e99e636ac4",
+        "stufe": "kurz",
+        "titel": "Transferwerkstatt: Bildung als Handlungsfeld des Sozialen Zusammenhalts",
+        "thema": "Bildung im Quartier"
+       },
+       {
+        "id": "c0d8d20a82",
+        "stufe": "kurz",
+        "titel": "Polizeiinspektion Lerchenberg zieht aus Containern zurück",
+        "thema": "Lerchenberg"
+       }
+      ],
+      "drogenhilfe": [
+       {
+        "id": "c6a9ccd501",
+        "stufe": "aufmacher",
+        "titel": "Nationales Frühwarnsystem NEWS veröffentlicht Dezember-Update",
+        "thema": "Frühwarnsystem"
+       },
+       {
+        "id": "h03c20bddd",
+        "stufe": "wichtig",
+        "titel": "DHS-Umfrage 2026: Nur 12,7 Prozent der Suchtberatungsstellen halten ihre Finanzierung für gesichert",
+        "thema": "Finanzierung Suchtberatung",
+        "hintergrund": true,
+        "url": "https://www.dhs.de/service/aktuelles/meldung/finanzierung-der-suchtberatung-ergebnisse-der-umfrage-2026-erschienen",
+        "quelle": "Deutsche Hauptstelle für Suchtfragen"
+       },
+       {
+        "id": "h12740638f",
+        "stufe": "wichtig",
+        "titel": "Nürnberger Studie EviDriN sieht hohe Nutzungsbereitschaft für Drug-Checking und empfiehlt Pilotphase",
+        "thema": "Drug-Checking",
+        "hintergrund": true,
+        "url": "https://www.klinikum-nuernberg.de/news/drug-checking-studie-von-klinikum-pmu-und-ohm-sieht-chancen/",
+        "quelle": "Klinikum Nürnberg"
+       }
+      ]
+     },
+     "hoer": {
+      "jugendhilfeplanung": "Guten Morgen, hier ist das Mainzer Boniblatt für die Jugendhilfeplanung am Dienstag, 8. Dezember.\n\nDie Stadt Mainz legt ein Schutzkonzept gegen Gewalt in Kitas vor. Das Konzept soll Gewalt vorbeugen und die Sicherheit der betreuten Kinder verbessern.\n\nWeiterhin warten Eltern in Mainz deutlich länger als vorgesehen auf ihr Elterngeld. Zwei neue Kräfte sollen die Bearbeitung in der Elterngeldstelle verkürzen. Die telefonische Beratung bleibt eingeschränkt. Wer sein Geld beantragt, muss also weiter mit Verzögerungen rechnen.\n\nDie OECD-Studie TALIS Starting Strong 2024 zeigt, dass 90 Prozent der Kita-Fachkräfte mit ihrer Arbeit zufrieden sind. Belastet werden sie von Gehalt, Personalmangel und Dokumentation. Zufriedenheit und Belastung stehen dabei dicht nebeneinander.\n\nIm Jahr 2025 war fast jedes vierte Kind in der Europäischen Union von Armut oder sozialer Ausgrenzung bedroht. Eurochild fordert anlässlich des Weltkindertags nachhaltige Investitionen in die Kinderrechte.\n\nKurz notiert: Der Verband Bildung und Erziehung begrüßt das Startchancen-Gesetz und mahnt zugleich eine dauerhafte Finanzierung an. Der Mainzer Oberbürgermeister Nino Haase wirbt in Berlin für mehr Geld für die Kommunen. Der Städtetag will die Finanzkrise der Kommunen zur Chefsache machen. Und ein Sammelband beleuchtet die Jugendbeteiligung auf Bundesebene.\n\nAlle Meldungen und Quellen stehen auf der Seite. Bis morgen.",
+      "fruehe-hilfen": "Guten Morgen, hier ist das Mainzer Boniblatt für Frühe Hilfen, Kinderschutz und Familienbildung am Dienstag, 8. Dezember.\n\nDie Stadt Mainz legt ein Schutzkonzept gegen Gewalt in Kitas vor. Es soll Gewalt vorbeugen und die Sicherheit der betreuten Kinder verbessern.\n\nBei einer Anhörung im Bundestag stieß die Forderung nach einer ganzheitlichen Gewaltschutzstrategie und nach einer konsequenteren Umsetzung der Istanbul-Konvention bei den Sachverständigen auf Zustimmung. Gefordert ist damit ein Schutz, der über einzelne Maßnahmen hinausgeht und Frauen und Kinder zusammen denkt.\n\nIn Mainz warten Eltern weiterhin deutlich länger als vorgesehen auf ihr Elterngeld. Zwei neue Kräfte sollen die Bearbeitung in der Elterngeldstelle verkürzen. Die telefonische Beratung bleibt eingeschränkt. Familien mit kleinen Kindern müssen deshalb weiter mit Verzögerungen rechnen.\n\nDie OECD-Studie TALIS Starting Strong 2024 zeigt, dass 90 Prozent der Kita-Fachkräfte mit ihrer Arbeit zufrieden sind. Zugleich belasten Gehalt, Personalmangel und Dokumentation den Alltag. Beides gehört zur Lage der Kitas dazu.\n\nKurz notiert: Im Jahr 2025 war fast jedes vierte Kind in der Europäischen Union von Armut oder sozialer Ausgrenzung bedroht. Eurochild fordert anlässlich des Weltkindertags nachhaltige Investitionen in die Kinderrechte.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+      "quartiersmanagement": "Guten Morgen, hier ist das Mainzer Boniblatt für das Quartiermanagement am Dienstag, 8. Dezember.\n\nAuf dem Hartenberg entsteht am Fort Gonsenheim ein neues Quartier mit 126 Eigentumswohnungen. Das Quartier will mit Geothermie, Begrünung und Sharing-Angeboten punkten.\n\nDer geplante Ausbau der Straßenbahn Richtung Frankenhöhe und Weisenau bleibt umstritten. An einem Infostand in der Oberstadt zeigte sich die Bürgerschaft gespalten.\n\nIn 25 Parkanlagen in Mainz erhöht der zentrale Parkraumbetreiber ab Januar die Tarife. Wer dort lange parkt, zahlt mehr.\n\nDer Mainzer Oberbürgermeister Nino Haase wirbt in Berlin für mehr Geld für die Kommunen. Beim Kommunaldialog im Bundeskanzleramt setzte er sich mit anderen Oberbürgermeistern dafür ein.\n\nKurz notiert: Die Polizeiinspektion Lerchenberg zieht aus ihren Containern zurück. Waldböckelheim erhält 100.000 Euro aus der Städtebauförderung. Zwei Transferwerkstätten im Programm Sozialer Zusammenhalt beschäftigen sich mit kleinen Städten und mit Bildung als Handlungsfeld.\n\nAlle Meldungen und Quellen stehen auf der Seite. Bis morgen.",
+      "drogenhilfe": "Guten Morgen, hier ist das Mainzer Boniblatt für die Drogenhilfe am Dienstag, 8. Dezember.\n\nWas passiert ist: Das Nationale Frühwarnsystem hat sein 13. Update veröffentlicht. Es führt gesundheitsrelevante Neuentwicklungen bei Substanzkonsum und Medikamentenmissbrauch zusammen. Warum es relevant ist: In dem Update bündeln sich Hinweise auf neue Substanzen und auf den Missbrauch von Medikamenten, und die kommen in der Beratung an, lange bevor sie Alltagswissen sind. Für die Drogenhilfe vor Ort heißt das voraussichtlich: Das Frühwarnsystem liefert wichtige Hinweise auf neue Substanzen und Konsummuster. Beratungsstellen könnten ihre Informationen zur Schadensminderung und ihre Präventionsangebote danach ausrichten.\n\nWas passiert ist: Die zweite bundesweite Umfrage der Deutschen Hauptstelle für Suchtfragen zeigt, wie es um die Finanzierung der Suchtberatung steht. Nur 12,7 Prozent der Suchtberatungsstellen halten ihre Finanzierung für gesichert. Bei 76,9 Prozent der Rückmeldungen sind die Kosten nicht gedeckt oder die Finanzierung ungeklärt. Erste Folgen sind verkürzte Sprechzeiten und Schließungen. Warum es relevant ist: Wenn selbst die Beratungsstellen ihre eigene Finanzierung nicht mehr als gesichert ansehen, steht die Versorgung der Ratsuchenden zur Debatte. Für die kommunale Drogenhilfe heißt das voraussichtlich: Beratungsstellen müssen mit weiterem Spardruck und Personalengpässen rechnen. Nötig könnte werden, niedrigschwellige Zugänge wie offene Sprechstunden und aufsuchende Angebote gezielt abzusichern.\n\nWas passiert ist: Die vom Bund geförderte Nürnberger Studie EviDriN belegt einen Bedarf für Drug-Checking. 85 Prozent der Befragten würden ein solches Angebot nutzen, 65 Prozent würden eine unerwartete Probe entsorgen. Die Studie empfiehlt eine Pilotphase. Warum es relevant ist: Damit liegen erstmals belastbare Zahlen zur Nutzungsbereitschaft vor. Das könnte bedeuten: Kommunale Drogenhilfe prüft Drug-Checking als Baustein der Schadensminderung. Laut der Studie setzt das eine wissenschaftliche Begleitung und eine enge Abstimmung von Suchthilfe, Medizin, Politik und Strafverfolgung voraus.\n\nAlle Meldungen und Quellen stehen auf der Seite. Bis morgen."
+     },
+     "hintergrund": {
+      "suchen": 2,
+      "abrufe": 2
+     },
+     "gremien": {
+      "hinweis": "keine neue Sitzung zum Vergleichen"
+     },
+     "termine": {
+      "tokens": {
+       "eingabe": 31440,
+       "cache": 199424,
+       "ausgabe": 10288
+      },
+      "usd": 0.02949,
+      "sekunden": 51.7,
+      "suchen": 15,
+      "abrufe": 9,
+      "verstoesse": [],
+      "termine": [
+       {
+        "art": "fussball",
+        "tag": "2026-12-08",
+        "wann": "21 Uhr",
+        "titel": "FC Barcelona – Manchester City",
+        "ort": "Champions League",
+        "url": "https://www.fcbarcelona.com/en/news/4615401/"
+       },
+       {
+        "art": "fussball",
+        "tag": "2026-12-09",
+        "wann": "21 Uhr",
+        "titel": "Arsenal – Real Madrid",
+        "ort": "Champions League",
+        "url": "https://www.laliga.com/clubes/real-madrid/proximos-partidos"
+       },
+       {
+        "art": "kino",
+        "tag": "2026-12-10",
+        "wann": "",
+        "titel": "April X",
+        "ort": "Kinostart · Thriller",
+        "url": "https://www.kinocast.net/podcast/april-x-945/"
+       },
+       {
+        "art": "serie",
+        "tag": "2026-12-08",
+        "wann": "",
+        "titel": "Only Murders in the Building (Staffel 6)",
+        "ort": "Disney+ · Krimi-Serie",
+        "url": "https://press.disney.co.uk/news/murder-crosses-the-pond-in-the-trailer-and-key-art-of-only-murders-in-the-building-season-six-premiering-december-8-on-disneyplus"
+       },
+       {
+        "art": "spiel",
+        "tag": "2026-12-10",
+        "wann": "",
+        "titel": "Attack on Titan 3",
+        "ort": "PC, Xbox, Switch",
+        "url": "https://algvets.org/all-news/december-2026-video-game-releases/"
+       },
+       {
+        "art": "spiel",
+        "tag": "2026-12-11",
+        "wann": "",
+        "titel": "Path of Exile 2",
+        "ort": "PC, Xbox",
+        "url": "https://www.pcgames.de/Spiele-Thema-239104/Specials/Spiele-Releases-im-Dezember-2026-die-wichtigsten-Spiele-fuer-PC-und-Konsolen-1561212/3/"
+       },
+       {
+        "art": "neu",
+        "tag": "2026-12-08",
+        "wann": "",
+        "titel": "Wilde Feige",
+        "ort": "Mainz, Goetheplatz",
+        "url": "https://www.merkurist.de/mainz/gastronomie/restaurant-wilde-feige-am-mainzer-goetheplatz-eroeffnet-art-29498"
+       }
+      ]
+     }
+    }
+   }
   }
  ],
  "info": "DeepSeek-Schattenlauf, geschrieben von werkzeuge/schatten.mjs. Je Ausgabe: Claudes Arbeit und die von DeepSeek aus denselben Vorgaben – Auswahl, Hintergrund, Hörfassung, Gremien-Notizen, „Was geht?“ – mit Tokens, Kosten in US-Dollar und den Regelverstößen nach derselben Prüfung wie bei Claude (redaktion.mjs)."
