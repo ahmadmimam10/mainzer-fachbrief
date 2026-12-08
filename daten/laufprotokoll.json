@@ -1068,5 +1068,16 @@
    "✗ bundesrat                0 gefunden,   0 neu  ⚠ www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "15 neue Kandidaten (1 verworfen), 0 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört."
   ]
+ },
+ {
+  "zeit": "2026-12-08T00:08:38.406Z",
+  "anlass": "zeitgeber",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "4 neue Kandidaten (1 verworfen), 0 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört.",
+  "auffaellig": [
+   "    → gestoert: seit 51 Läufen keine brauchbaren Treffer (zuletzt Treffer am 30.11., 13:36) – Seitenstruktur prüfen (Sonderleser)",
+   "4 neue Kandidaten (1 verworfen), 0 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört."
+  ]
  }
 ]
