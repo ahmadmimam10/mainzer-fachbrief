@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-08T11:37:51.741Z",
+ "stand": "2026-12-08T14:30:55.741Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -7,9 +7,9 @@
    "kurz": "Ratsinfo Mainz",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 0,
-   "zustand": "gestoert",
-   "hinweis": "seit 54 Läufen keine brauchbaren Treffer (zuletzt Treffer am 30.11., 13:36) – Seitenstruktur prüfen (Sonderleser)"
+   "treffer": 37,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 37 Treffer"
   },
   {
    "id": "stadt-mainz",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 141,
+   "treffer": 143,
    "zustand": "ok",
-   "hinweis": "unauffällig – 141 Treffer"
+   "hinweis": "unauffällig – 143 Treffer"
   },
   {
    "id": "merkurist",
@@ -37,9 +37,9 @@
    "kurz": "Merkurist",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 19,
+   "treffer": 20,
    "zustand": "ok",
-   "hinweis": "unauffällig – 19 Treffer"
+   "hinweis": "unauffällig – 20 Treffer"
   },
   {
    "id": "sensor",
@@ -418,8 +418,8 @@
    "ebene": "fach",
    "ok": true,
    "treffer": 12,
-   "zustand": "auffaellig",
-   "hinweis": "2 von 2 neuen Links nicht erreichbar (Zeitüberschreitung (10 s)), 1. Lauf in Folge"
+   "zustand": "ok",
+   "hinweis": "unauffällig – 12 Treffer, 1 neuer Kandidat verworfen (Zeitüberschreitung (10 s))"
   },
   {
    "id": "sozial-de",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 356,
+   "treffer": 363,
    "zustand": "ok",
-   "hinweis": "unauffällig – 356 Treffer"
+   "hinweis": "unauffällig – 363 Treffer"
   },
   {
    "id": "aerztezeitung",
@@ -717,9 +717,9 @@
    "kurz": "Ärzte Zeitung",
    "ebene": "bund",
    "ok": true,
-   "treffer": 55,
+   "treffer": 56,
    "zustand": "ok",
-   "hinweis": "unauffällig – 55 Treffer"
+   "hinweis": "unauffällig – 56 Treffer"
   },
   {
    "id": "dbdd",
