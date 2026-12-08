@@ -1,6 +1,36 @@
 {
  "berichte": [
   {
+   "datum": "2026-12-08",
+   "erstellt": "2026-12-08T04:03:19.742Z",
+   "weg": "morgenlauf",
+   "ampel": "achtung",
+   "kurz": "Lief, mit einem Hinweis: Abruf.",
+   "punkte": [
+    {
+     "t": "Abruf",
+     "a": "achtung",
+     "x": "Stand von 04:49 Uhr, kam über GitHubs Zeitplan. 82 von 83 Quellen in Ordnung, gestört: ratsinfo. 114 Kandidaten gesichtet. Volle Abrufe in den 24 Stunden davor: 7."
+    },
+    {
+     "t": "Ausgabe",
+     "a": "gut",
+     "x": "Erschienen um 05:03 Uhr. Jugendhilfeplanung 7 · Frühe Hilfen 4 · Quartiermanagement 6 · Drogenhilfe 3."
+    },
+    {
+     "t": "Was geht?",
+     "a": "gut",
+     "x": "5 Einträge. Fußball: FC Barcelona, Real Madrid."
+    },
+    {
+     "t": "Verbrauch",
+     "a": "gut",
+     "x": "Morgenausgabe: etwa 4 % des 5-Stunden-Kontingents im 20-€-Tarif (Schätzung; 110 Tsd. Tokens neu gelesen, 14 Tsd. geschrieben, 2,1 Minuten)."
+    }
+   ],
+   "redaktion": "Ratsinfo bleibt gestört gemeldet, ist aber unauffällig: Im Dezember tagt kein gesuchtes Gremium, die Quelle wurde nicht geändert. Die Drogenhilfe kam nur mit drei dünnen Kandidaten zusammen, ohne Hintergrundsuche. Spanien und Ägypten haben im Zeitraum kein Länderspiel. Bei Real Madrid stützt sich die Uhrzeit auf einen Suchtreffer der Vereinsseite, die Seite selbst ließ sich nicht öffnen."
+  },
+  {
    "datum": "2026-12-07",
    "erstellt": "2026-12-07T04:03:29.430Z",
    "weg": "morgenlauf",
