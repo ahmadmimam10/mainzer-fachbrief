@@ -1,6 +1,6 @@
 {
  "info": "Häkchen aus der Verwaltung (Vergleich Claude ↔ DeepSeek): je Ausgabe die Meldungen und Gremien-Notizen, die nur eine Seite hatte, und ob sie in die Zeitung gehören (rein). Geholt von werkzeuge/stimmen.mjs; Auswertung: node werkzeuge/stimmen.mjs abgleich",
- "stand": "2026-12-04T11:29:47.204Z",
+ "stand": "2026-12-08T22:20:52.068Z",
  "tage": {
   "2026-11-20": {
    "tag": "2026-11-20",
@@ -1279,6 +1279,194 @@
      "rein": false,
      "id": "d1924430d1",
      "titel": "Kinderärzte fordern bildschirmfreies Aufwachsen in den ersten drei Lebensjahren"
+    }
+   ]
+  },
+  "2026-12-07": {
+   "tag": "2026-12-07",
+   "gesendet": "2026-12-08T17:25:33.845Z",
+   "stimmen": [
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "id": "9e7c5cc89a",
+     "titel": "Jugendschutz Mainz informiert zu Schönheitsidealen in der Reihe „Medienschutz des Monats“"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": true,
+     "id": "be680d000c",
+     "titel": "Familienpolitik auf dem Prüfstand: Themenheft zu Vereinbarkeit und Sorgearbeit"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": true,
+     "id": "f63d65b405",
+     "titel": "Katholische Jugendverbände lassen sexualisierte Gewalt in ihren Reihen wissenschaftlich aufarbeiten"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": false,
+     "id": "bebffc47c1",
+     "titel": "Familienministerin Bätzing-Lichtenthäler trifft den Landesbeirat für Familienpolitik in neuer Zusammensetzung"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": false,
+     "id": "ccb017cdd5",
+     "titel": "Bundesjugendring: Forderungen zur Stärkung des Ehrenamts im Bundestagsantrag aufgegriffen"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "deepseek",
+     "rein": true,
+     "id": "1996bd9cb4",
+     "titel": "Bistum Mainz schließt Kita Liebfrauen in der Neustadt"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "deepseek",
+     "rein": true,
+     "id": "ce36e3f466",
+     "titel": "Karte zeigt, wo in den letzten Jahren genügend Wohnungen gebaut wurden"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "deepseek",
+     "rein": true,
+     "id": "cc67c2050e",
+     "titel": "23-jährige gehörlose Frau aus Hartenberg-Münchfeld vermisst"
+    },
+    {
+     "art": "artikel",
+     "ressort": "drogenhilfe",
+     "von": "claude",
+     "rein": true,
+     "id": "fcefb004f4",
+     "titel": "Hells-Angels-Rocker in Spanien wegen Mordes an V-Mann im Kokain-Geschäft schuldig gesprochen"
+    },
+    {
+     "art": "artikel",
+     "ressort": "drogenhilfe",
+     "von": "deepseek",
+     "rein": false,
+     "id": "137e621e1d",
+     "titel": "JIM-Studie 2026: Viele Jugendliche nutzen Social Media vor allem passiv"
+    }
+   ]
+  },
+  "2026-12-08": {
+   "tag": "2026-12-08",
+   "gesendet": "2026-12-08T17:26:47.616Z",
+   "stimmen": [
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "id": "53e4cbd091",
+     "titel": "Fachverbände fordern: Kinder- und Jugendhilfe gemeinsam von Bund, Ländern und Kommunen zukunftsfähig gestalten"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": true,
+     "id": "8bda52eaa8",
+     "titel": "Mainzer OB Haase wirbt in Berlin für mehr Geld für Kommunen"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": false,
+     "id": "c76012607d",
+     "titel": "Sammelband beleuchtet Jugendbeteiligung auf Bundesebene"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "claude",
+     "rein": true,
+     "id": "f3a896294f",
+     "titel": "BAJ lädt Mitglieder zum Austausch über Kinder- und Jugendschutz in der digitalen Welt"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "deepseek",
+     "rein": true,
+     "id": "1771357138",
+     "titel": "OECD-Studie: Kita-Fachkräfte sind zufrieden, aber stark belastet"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "deepseek",
+     "rein": false,
+     "id": "780f737d6a",
+     "titel": "Fast jedes vierte Kind in der EU von Armut bedroht"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "id": "927f8238c4",
+     "titel": "Hartenberg Höfe: 126 neue Wohnungen entstehen in Hartenberg-Münchfeld"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "deepseek",
+     "rein": true,
+     "id": "d982eec3a4",
+     "titel": "126 neue Wohnungen entstehen auf dem Mainzer Hartenberg"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "deepseek",
+     "rein": true,
+     "id": "8bda52eaa8",
+     "titel": "Mainzer OB Haase wirbt in Berlin für mehr Geld für Kommunen"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "deepseek",
+     "rein": true,
+     "id": "0bd31a9422",
+     "titel": "Transferwerkstatt zu kleinen Städten im Programm Sozialer Zusammenhalt"
+    },
+    {
+     "art": "artikel",
+     "ressort": "drogenhilfe",
+     "von": "claude",
+     "rein": true,
+     "id": "f380358003",
+     "titel": "Städtetag: Finanzkrise der Kommunen zur Chefsache machen"
+    },
+    {
+     "art": "artikel",
+     "ressort": "drogenhilfe",
+     "von": "claude",
+     "rein": true,
+     "id": "4b284fa40a",
+     "titel": "Schuldnerberatung: Land fordert verlässliche Beratungsstrukturen und qualifizierte Fachkräfte"
     }
    ]
   }

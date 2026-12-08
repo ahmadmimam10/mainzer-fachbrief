@@ -1,6 +1,6 @@
 {
  "info": "Leserstimmen „relevant ja/nein“ von der Startseite: je Monat und Meldung die Zahl der Daumen hoch und runter (anonym). Geholt von werkzeuge/stimmen.mjs; Auswertung: node werkzeuge/stimmen.mjs leser",
- "stand": "2026-12-04T11:29:47.204Z",
+ "stand": "2026-12-08T22:20:52.068Z",
  "monate": {
   "2026-11": [
    {
@@ -346,6 +346,26 @@
     "quelle": "dstgb"
    },
    {
+    "id": "1771357138",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "OECD-Studie: Was Kita-Fachkräfte stärkt – und was sie herausfordert",
+    "ressort": "jugendhilfeplanung",
+    "ausgabe": "2026-12-08",
+    "stufe": "wichtig",
+    "quelle": "jugendhilfeportal"
+   },
+   {
+    "id": "2f403e51b5",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "VBE begrüßt Startchancen-Gesetz, Länder fordern dauerhafte Finanzierung",
+    "ressort": "jugendhilfeplanung",
+    "ausgabe": "2026-12-08",
+    "stufe": "kurz",
+    "quelle": "jugendhilfeportal"
+   },
+   {
     "id": "4b03055c02",
     "hoch": 2,
     "runter": 0,
@@ -356,6 +376,16 @@
     "quelle": "jugendhilfeportal"
    },
    {
+    "id": "53e4cbd091",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Fachverbände fordern: Kinder- und Jugendhilfe gemeinsam von Bund, Ländern und Kommunen zukunftsfähig gestalten",
+    "ressort": "jugendhilfeplanung",
+    "ausgabe": "2026-12-08",
+    "stufe": "wichtig",
+    "quelle": "igfh"
+   },
+   {
     "id": "70b2f458f3",
     "hoch": 2,
     "runter": 0,
@@ -364,6 +394,16 @@
     "ausgabe": "2026-12-01",
     "stufe": "kurz",
     "quelle": "jugendhilfeportal"
+   },
+   {
+    "id": "a2c62f727e",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Stadt Mainz legt Schutzkonzept gegen Gewalt in Kitas vor",
+    "ressort": "fruehe-hilfen",
+    "ausgabe": "2026-12-08",
+    "stufe": "aufmacher",
+    "quelle": "az"
    },
    {
     "id": "c88f76ada8",
