@@ -1188,5 +1188,16 @@
   "auffaellig": [
    "29 neue Kandidaten (3 verworfen), 1 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 82 ok, 1 auffällig, 0 gestört."
   ]
+ },
+ {
+  "zeit": "2026-12-09T14:39:25.584Z",
+  "anlass": "zeitgeber",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "38 neue Kandidaten (3 verworfen), 1 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört.",
+  "auffaellig": [
+   "    → gestoert: 2 von 2 neuen Links nicht erreichbar (Zeitüberschreitung (10 s)), 3. Lauf in Folge",
+   "38 neue Kandidaten (3 verworfen), 1 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört."
+  ]
  }
 ]
