@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-09T01:07:54.553Z",
+ "stand": "2026-12-09T02:55:01.677Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 162,
+   "treffer": 164,
    "zustand": "ok",
-   "hinweis": "unauffällig – 162 Treffer"
+   "hinweis": "unauffällig – 164 Treffer"
   },
   {
    "id": "merkurist",
@@ -198,8 +198,8 @@
    "ebene": "bund",
    "ok": true,
    "treffer": 30,
-   "zustand": "auffaellig",
-   "hinweis": "4 von 6 neuen Links nicht erreichbar (Zeitüberschreitung (10 s)), 1. Lauf in Folge"
+   "zustand": "ok",
+   "hinweis": "unauffällig – 30 Treffer (über den Umweg geholt), 2 neue Kandidaten verworfen (Zeitüberschreitung (10 s))"
   },
   {
    "id": "spiegel",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 340,
+   "treffer": 344,
    "zustand": "ok",
-   "hinweis": "unauffällig – 340 Treffer"
+   "hinweis": "unauffällig – 344 Treffer"
   },
   {
    "id": "aerztezeitung",
