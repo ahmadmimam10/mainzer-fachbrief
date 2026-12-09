@@ -1178,5 +1178,15 @@
    "✗ jugendgerecht            0 gefunden,   0 neu  ⚠ www.jugendgerecht.de: fetch failed (ECONNREFUSED)",
    "10 neue Kandidaten (3 verworfen), 1 Sitzungstermine, 2 Quellen mit Fehlern. Zustand: 82 ok, 1 auffällig, 0 gestört."
   ]
+ },
+ {
+  "zeit": "2026-12-09T10:39:15.796Z",
+  "anlass": "zeitgeber",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "29 neue Kandidaten (3 verworfen), 1 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 82 ok, 1 auffällig, 0 gestört.",
+  "auffaellig": [
+   "29 neue Kandidaten (3 verworfen), 1 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 82 ok, 1 auffällig, 0 gestört."
+  ]
  }
 ]
