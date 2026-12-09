@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-09T18:37:55.398Z",
+ "stand": "2026-12-09T19:27:49.273Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 166,
+   "treffer": 168,
    "zustand": "ok",
-   "hinweis": "unauffällig – 166 Treffer"
+   "hinweis": "unauffällig – 168 Treffer"
   },
   {
    "id": "merkurist",
@@ -77,9 +77,9 @@
    "kurz": "SWR Aktuell",
    "ebene": "land",
    "ok": true,
-   "treffer": 47,
+   "treffer": 46,
    "zustand": "ok",
-   "hinweis": "unauffällig – 42 Treffer"
+   "hinweis": "unauffällig – 41 Treffer"
   },
   {
    "id": "landtag",
@@ -199,7 +199,7 @@
    "ok": true,
    "treffer": 30,
    "zustand": "gestoert",
-   "hinweis": "2 von 2 neuen Links nicht erreichbar (Zeitüberschreitung (10 s)), 4. Lauf in Folge"
+   "hinweis": "2 von 2 neuen Links nicht erreichbar (Zeitüberschreitung (10 s)), 5. Lauf in Folge"
   },
   {
    "id": "spiegel",
