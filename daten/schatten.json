@@ -5947,6 +5947,415 @@
      }
     }
    }
+  },
+  {
+   "datum": "2026-12-09",
+   "erstellt": "2026-12-09T04:09:47.595Z",
+   "kandidaten": 163,
+   "claude": {
+    "jugendhilfeplanung": [
+     {
+      "id": "56a8afcb5a",
+      "stufe": "aufmacher",
+      "titel": "Sinkende Kinderzahlen als Chance für bessere frühe Bildung in Kitas und Ganztag nutzen"
+     },
+     {
+      "id": "705738e8b8",
+      "stufe": "wichtig",
+      "titel": "Weniger Kinder, bessere Betreuung? Die Zukunft der Kitas in Rheinland-Pfalz"
+     },
+     {
+      "id": "cabe4bc205",
+      "stufe": "wichtig",
+      "titel": "Fachverbände fordern Strukturreform der Kinder- und Jugendhilfe"
+     },
+     {
+      "id": "e3260ae682",
+      "stufe": "wichtig",
+      "titel": "Kommunen beim Bundeskanzler: Auch OB Haase ist enttäuscht"
+     },
+     {
+      "id": "467dca6727",
+      "stufe": "kurz",
+      "titel": "Strategiepapier „Jugendhilfe neu gestalten“ der Jugendamtsleitungen Baden-Württemberg"
+     },
+     {
+      "id": "985ba7a12d",
+      "stufe": "kurz",
+      "titel": "Kita-Fachkräfte-Studie: zufrieden, aber im internationalen Vergleich besonders gestresst"
+     },
+     {
+      "id": "f01aff18ff",
+      "stufe": "kurz",
+      "titel": "Mehr Jugendliche mit Alkoholvergiftung in Rheinland-Pfalz behandelt"
+     }
+    ],
+    "fruehe-hilfen": [
+     {
+      "id": "03c17914e4",
+      "stufe": "aufmacher",
+      "titel": "Bundeslagebild: Häusliche Gewalt gegen Frauen und Mädchen nimmt weiter zu"
+     },
+     {
+      "id": "96c6eb72cb",
+      "stufe": "wichtig",
+      "titel": "Kinderschutzbund fordert verbindliche Schutzstandards für KI-Anwendungen"
+     },
+     {
+      "id": "40b9e3873e",
+      "stufe": "kurz",
+      "titel": "Rückblick Fachkongress: Psychische Belastungen von Kindern im Spiegel der Praxis"
+     }
+    ],
+    "quartiersmanagement": [
+     {
+      "id": "413dd82909",
+      "stufe": "aufmacher",
+      "titel": "Neustadt beschließt Tests für Sprühnebelanlagen gegen Hitze"
+     },
+     {
+      "id": "e3260ae682",
+      "stufe": "wichtig",
+      "titel": "Kommunen beim Bundeskanzler: Auch OB Haase ist enttäuscht"
+     },
+     {
+      "id": "be10bf9725",
+      "stufe": "wichtig",
+      "titel": "Mainz beauftragt vier weitere Polleranlagen für die Altstadt"
+     },
+     {
+      "id": "5ce198769b",
+      "stufe": "wichtig",
+      "titel": "Tarife für Mainzer Parkhäuser werden geändert"
+     },
+     {
+      "id": "cb0d1c921a",
+      "stufe": "kurz",
+      "titel": "meinRad übertrifft mit 500.000 Fahrten die eigene Bestmarke"
+     }
+    ],
+    "drogenhilfe": [
+     {
+      "id": "f01aff18ff",
+      "stufe": "aufmacher",
+      "titel": "Rauschtrinken in Rheinhessen: Wieder mehr Jugendliche mit Alkoholvergiftung"
+     },
+     {
+      "id": "e3260ae682",
+      "stufe": "wichtig",
+      "titel": "Kommunen beim Bundeskanzler: Auch OB Haase ist enttäuscht"
+     },
+     {
+      "id": "80a3708ffa",
+      "stufe": "kurz",
+      "titel": "Waffen, Drogen und Geld bei Razzia im Rockermilieu in der Südpfalz gefunden"
+     }
+    ]
+   },
+   "claudeHoer": {
+    "jugendhilfeplanung": "Guten Morgen, hier ist das Mainzer Boniblatt für die Jugendhilfeplanung am Mittwoch, 9. Dezember.\n\nDie Bertelsmann Stiftung hat eine neue Prognose vorgelegt. Sie zeigt, wie sich sinkende Kinderzahlen bis 2035 auf Kitas und die Ganztagsbetreuung an Grundschulen auswirken. Je nach Szenario ergibt sich bei den Kindern ab drei Jahren ein Überhang an Plätzen oder zusätzlicher Bedarf. Die Stiftung wirbt dafür, den Rückgang für bessere frühe Bildung zu nutzen.\n\nDazu passt ein Bericht aus Rheinland-Pfalz. Sinkende Geburtenzahlen lassen auch hier Kita-Plätze leer stehen. Das bringt Kommunen finanziell in Not. Experten sehen im Geburtenrückgang aber auch Chancen.\n\nBundesweit melden sich die Fachverbände für Erziehungshilfen zu Wort. Sie fordern eine Strukturreform der Kinder- und Jugendhilfe. Die Reform soll die Handlungsfähigkeit der Kommunen sichern und die Rechte aller jungen Menschen stärken.\n\nZur Lage der Kommunalfinanzen: Beim Dialog im Bundeskanzleramt sind die Erwartungen der Kommunen erneut nicht erfüllt worden. Soforthilfen gab es nicht. Der Mainzer Oberbürgermeister Nino Haase zieht ein ernüchtertes Fazit.\n\nKurz notiert: Die Jugendamtsleitungen in Baden-Württemberg haben ein Strategiepapier zur Neugestaltung der Jugendhilfe veröffentlicht. Und eine Studie zeigt, dass Kita-Fachkräfte in Deutschland zufrieden, im internationalen Vergleich aber besonders gestresst sind.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+    "fruehe-hilfen": "Guten Morgen, hier ist das Mainzer Boniblatt für die Frühen Hilfen und den Kinderschutz am Mittwoch, 9. Dezember.\n\nDas Bundeslagebild zu häuslicher Gewalt zeigt: Gewalt gegen Frauen und Mädchen hat 2025 in allen Deliktsbereichen zugenommen, obwohl die allgemeine Gewaltkriminalität sank. Häusliche Gewalt erreichte mit über 280.000 Opfern einen Höchststand. 292 Menschen starben. Besonders betroffen sind Minderjährige.\n\nDer Kinderschutzbund hat am 5. Dezember ein Positionspapier zu künstlicher Intelligenz, Kinderrechten und Kinderschutz veröffentlicht. Er fordert verbindliche Schutzstandards für KI-Anwendungen. Im Fokus stehen KI-Chatbots und sogenannte KI-Begleiter, die für viele Kinder und Jugendliche bereits zum Alltag gehören.\n\nKurz notiert: Die Kinderschutz-Zentren blicken auf ihren Fachkongress in Stuttgart zurück. Dort ging es um psychische Belastungen von Kindern im Spiegel der Praxis.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen. Heute war es ein knappes Ressort, deshalb nur drei Beiträge, dafür ohne Füllstoff. Das ist keine Auswahl aus einer langen Liste, sondern die ganze Lage des Tages in diesem Fach.",
+    "quartiersmanagement": "Guten Morgen, hier ist das Mainzer Boniblatt für das Quartiermanagement am Mittwoch, 9. Dezember.\n\nIn der Neustadt hat der Ortsbeirat Tests für mobile Sprühnebelanlagen gegen Hitze beschlossen. Sie sollen im Sommer für Abkühlung sorgen. Der Ortsbeirat will klären, wo sie sinnvoll sind und was sie kosten.\n\nBeim Dialog zur Kommunalfinanzierung im Bundeskanzleramt sind die Erwartungen der Kommunen erneut nicht erfüllt worden. Soforthilfen gab es nicht. Oberbürgermeister Nino Haase war in Berlin dabei und zieht ein ernüchtertes Fazit.\n\nDie Stadt Mainz hat vier weitere Polleranlagen für die Altstadt in Auftrag gegeben. Sie gehören zum vom Stadtrat beschlossenen Zufahrtsschutzkonzept.\n\nUnd bei den Parkhäusern der PMG steigt ab Januar die Tageshöchstgebühr. Gleichzeitig beginnt der Nachttarif früher als bisher.\n\nKurz notiert: Das Mainzer Fahrradvermietsystem meinRad hat in diesem Jahr schon mehr als 500.000 Fahrten gezählt und damit seine eigene Bestmarke übertroffen.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+    "drogenhilfe": "Guten Morgen, hier ist das Mainzer Boniblatt für die Drogenhilfe am Mittwoch, 9. Dezember.\n\nIn Rheinland-Pfalz werden wieder mehr Jugendliche wegen Alkoholvergiftungen behandelt. Besonders bei Mädchen ist die Zahl hoch. Das beobachtet ein Experte in Rheinhessen. Das ist relevant, weil Rauschtrinken früh in Suchtberatung und Prävention ankommen sollte. Für die Drogenhilfe vor Ort heißt das voraussichtlich: Jugend- und Suchtberatungsstellen könnten mehr Bedarf an Frühintervention und Prävention in Schule und Jugendarbeit sehen. Eine Abstimmung mit der Jugendhilfe wäre zu prüfen.\n\nBeim Dialog zur Kommunalfinanzierung im Bundeskanzleramt sind die Erwartungen der Kommunen nicht erfüllt worden. Soforthilfen gab es nicht. Das trifft auch Mainz, dessen Oberbürgermeister Nino Haase enttäuscht zurückkehrte. Das könnte bedeuten: Der Spardruck auf freiwillige Leistungen steigt, und Träger der Suchthilfe müssen mit härteren Verhandlungen um Zuschüsse rechnen.\n\nKurz notiert: In der Südpfalz hat die Polizei bei einer Razzia im Rockermilieu Waffen, Drogen und Geld gefunden. Sechs Wohnungen, eine Lagerhalle und ein Vereinsheim wurden durchsucht.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen."
+   },
+   "claudeTermine": [
+    {
+     "art": "fussball",
+     "tag": "2026-12-09",
+     "wann": "21 Uhr",
+     "titel": "Arsenal – Real Madrid",
+     "ort": "Champions League",
+     "url": "https://www.t-online.de/sport/live-ticker/fussball/champions-league-m/sdc_fm-62374/arsenal-real-madrid-champions-league-m-im-liveticker.html"
+    },
+    {
+     "art": "fussball",
+     "tag": "2026-12-13",
+     "wann": "",
+     "titel": "Málaga – FC Barcelona",
+     "ort": "La Liga",
+     "url": "https://www.fcbarcelona.com/en/matches/138436/malaga-fc-barcelona-la-liga-2026-2027"
+    },
+    {
+     "art": "kino",
+     "tag": "2026-12-16",
+     "wann": "",
+     "titel": "Avengers: Doomsday",
+     "ort": "Kinostart · Action",
+     "url": "https://www.filmstarts.de/filme-vorschau/de/week-2026-12-10/"
+    },
+    {
+     "art": "markt",
+     "tag": "2026-12-12",
+     "wann": "ab 11 Uhr",
+     "titel": "Historischer Weihnachtsmarkt Mainz",
+     "ort": "Mainz, Domplätze",
+     "url": "https://mainz.de/en/angebote-entdecken/freizeit/feste-und-veranstaltungen/weihnachtsmarkt"
+    },
+    {
+     "art": "restaurant",
+     "tag": "2026-12-09",
+     "wann": "",
+     "titel": "Le Cedre du Liban",
+     "ort": "Mainz, Emmeransstraße",
+     "url": "https://www.tripadvisor.com/--d1341016.html"
+    }
+   ],
+   "modelle": {
+    "deepseek-flash": {
+     "denken": "max (Suche: high)",
+     "tarif": "Nebenzeit",
+     "anweisungen": "4ebcc3fd",
+     "sekunden": 302,
+     "usd": 0.06709,
+     "tokens": {
+      "eingabe": 67601,
+      "cache": 264576,
+      "ausgabe": 53591
+     },
+     "verstoesse": [
+      "drogenhilfe[2]: „bedeutung“ ist länger als 280 Zeichen."
+     ],
+     "ressorts": {
+      "jugendhilfeplanung": [
+       {
+        "id": "56a8afcb5a",
+        "stufe": "aufmacher",
+        "titel": "Bertelsmann-Prognose: Sinkende Kinderzahlen als Chance für Kitas und Ganztag",
+        "thema": "Kita und Ganztag"
+       },
+       {
+        "id": "623dafe3e5",
+        "stufe": "wichtig",
+        "titel": "Fachverbände fordern Strukturreform für zukunftsfähige Erziehungshilfen",
+        "thema": "Erziehungshilfen"
+       },
+       {
+        "id": "985ba7a12d",
+        "stufe": "wichtig",
+        "titel": "Kita-Fachkräfte-Studie: zufrieden, aber im internationalen Vergleich besonders belastet",
+        "thema": "Kita-Fachkräfte"
+       },
+       {
+        "id": "f01aff18ff",
+        "stufe": "kurz",
+        "titel": "Mehr Jugendliche in Rheinland-Pfalz wegen Alkoholvergiftungen behandelt",
+        "thema": "Suchtprävention"
+       },
+       {
+        "id": "e3260ae682",
+        "stufe": "kurz",
+        "titel": "Kommunal-Dialog im Bundeskanzleramt: Auch Mainzer OB Haase ist enttäuscht",
+        "thema": "Kommunalfinanzen"
+       },
+       {
+        "id": "467dca6727",
+        "stufe": "kurz",
+        "titel": "Strategiepapier aus Baden-Württemberg: Jugendhilfe neu gestalten",
+        "thema": "Strategiepapier"
+       },
+       {
+        "id": "5510c10f4b",
+        "stufe": "kurz",
+        "titel": "DJI-Forschung: Junge Menschen sind nicht nur Wähler von morgen",
+        "thema": "Jugendbeteiligung"
+       },
+       {
+        "id": "86e9603b96",
+        "stufe": "kurz",
+        "titel": "Bundesregierung informiert über Unterhaltsansprüche im Ausland",
+        "thema": "Unterhalt"
+       }
+      ],
+      "fruehe-hilfen": [
+       {
+        "id": "03c17914e4",
+        "stufe": "aufmacher",
+        "titel": "Bundeslagebild: Häusliche Gewalt gegen Frauen und Mädchen erreicht Höchststand",
+        "thema": "Häusliche Gewalt"
+       },
+       {
+        "id": "56a8afcb5a",
+        "stufe": "wichtig",
+        "titel": "Bertelsmann-Prognose: Sinkende Kinderzahlen verändern Kitas und Ganztag bis 2035",
+        "thema": "Kita und Ganztag"
+       },
+       {
+        "id": "96c6eb72cb",
+        "stufe": "wichtig",
+        "titel": "Kinderschutzbund fordert verbindliche Schutzstandards für KI-Anwendungen",
+        "thema": "KI-Schutzstandards"
+       },
+       {
+        "id": "985ba7a12d",
+        "stufe": "kurz",
+        "titel": "Kita-Fachkräfte-Studie: zufrieden, aber im internationalen Vergleich besonders belastet",
+        "thema": "Kita-Fachkräfte"
+       },
+       {
+        "id": "40b9e3873e",
+        "stufe": "kurz",
+        "titel": "Fachkongress: Psychische Belastungen von Kindern im Spiegel professioneller Praxis",
+        "thema": "Kinderschutz"
+       }
+      ],
+      "quartiersmanagement": [
+       {
+        "id": "413dd82909",
+        "stufe": "aufmacher",
+        "titel": "Neustadt testet mobile Sprühnebelanlagen gegen Sommerhitze",
+        "thema": "Sprühnebel-Test"
+       },
+       {
+        "id": "be10bf9725",
+        "stufe": "wichtig",
+        "titel": "Mainz beauftragt vier weitere Polleranlagen für die Altstadt",
+        "thema": "Altstadt-Poller"
+       },
+       {
+        "id": "5ce198769b",
+        "stufe": "kurz",
+        "titel": "PMG-Parkhäuser: Tageshöchstgebühr steigt, Nachttarif startet früher",
+        "thema": "Parkgebühren"
+       }
+      ],
+      "drogenhilfe": [
+       {
+        "id": "f01aff18ff",
+        "stufe": "aufmacher",
+        "titel": "Rauschtrinken in Rheinhessen: Wieder mehr Jugendliche mit Alkoholvergiftungen",
+        "thema": "Rauschtrinken"
+       },
+       {
+        "id": "80a3708ffa",
+        "stufe": "kurz",
+        "titel": "Razzia im Rockermilieu: Waffen, Drogen und Geld in der Südpfalz sichergestellt",
+        "thema": "Drogenhandel"
+       },
+       {
+        "id": "h03c20bddd",
+        "stufe": "wichtig",
+        "titel": "DHS-Umfrage 2026: Nur 12,7 Prozent der Suchtberatungsstellen sehen ihre Finanzierung gesichert",
+        "thema": "Suchtberatung-Finanzierung",
+        "hintergrund": true,
+        "url": "https://www.dhs.de/service/aktuelles/meldung/finanzierung-der-suchtberatung-ergebnisse-der-umfrage-2026-erschienen",
+        "quelle": "Deutsche Hauptstelle für Suchtfragen"
+       }
+      ]
+     },
+     "hoer": {
+      "jugendhilfeplanung": "Guten Morgen, hier ist das Mainzer Boniblatt für die Jugendhilfeplanung am Mittwoch, 9. Dezember.\n\nDie Bertelsmann Stiftung legt eine neue Prognose vor. Sie beschreibt, wie sich der demografische Wandel bis 2035 auf Kitas und auf die Ganztagsbetreuung an Grundschulen auswirkt. Die Zahl der Kinder sinkt. Darin liegt nach der Analyse eine Chance: Wo weniger Plätze gebraucht werden, lässt sich die Qualität der Betreuung verbessern. Damit rücken die Ausstattung der Teams und ein verlässlicher Ganztag in den Vordergrund. Die Prognose reicht bis zum Jahr 2035. Für die Jugendhilfeplanung vor Ort heißt das, den Bedarf nicht allein an steigenden Kinderzahlen auszurichten, sondern an einer guten Versorgung bei sinkenden Zahlen.\n\nEin zweiter Punkt betrifft die Erziehungshilfen. Die Fachverbände für Erziehungshilfen fordern in einem Appell eine Strukturreform. Sie soll die Handlungsfähigkeit der Kommunen sichern und die Rechte aller jungen Menschen stärken. Der Appell richtet sich damit an Bund, Länder und die Verantwortlichen vor Ort.\n\nAuch die Beschäftigten in den Kitas stehen im Blick. Eine internationale Vergleichsstudie zeigt: Deutsche Kita-Fachkräfte sind mit ihrer Arbeit zufrieden. Besonders belastet sind sie aber durch Bürokratie und Personalmangel. Fortbildungen werden im Vergleich vergleichsweise häufig gefördert. Bürokratie und Personalmangel bleiben damit die beiden größten Belastungen, die die Studie benennt.\n\nKurz notiert: In Rheinland-Pfalz werden wieder mehr Jugendliche wegen Alkoholvergiftungen behandelt. Beim Kommunal-Dialog im Bundeskanzleramt zeigt sich auch der Mainzer Oberbürgermeister Haase enttäuscht. Aus Baden-Württemberg kommt ein Strategiepapier, das die Jugendhilfe neu gestalten will. Das Deutsche Jugendinstitut erinnert in einer Forschungsarbeit daran, dass junge Menschen nicht nur Wähler von morgen sind. Und die Bundesregierung informiert über Unterhaltsansprüche im Ausland.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+      "fruehe-hilfen": "Guten Morgen, hier ist das Mainzer Boniblatt für die Frühen Hilfen, den Kinderschutz und die Familienbildung am Mittwoch, 9. Dezember.\n\nDas neue Bundeslagebild zu häuslicher Gewalt gegen Frauen und Mädchen markiert einen Höchststand. Im Jahr 2025 nahm die Gewalt in allen Deliktsbereichen zu. Mehr als 280.000 Menschen wurden Opfer. Besonders viele davon sind minderjährig. 292 Menschen starben. Das Lagebild beschreibt damit eine Entwicklung, die bis in die Familien reicht, mit denen es die Frühen Hilfen und der Kinderschutz zu tun haben.\n\nEin zweiter Befund kommt von der Bertelsmann Stiftung. Ihre neue Prognose beschreibt die möglichen Folgen des Geburtenrückgangs für Kitas und für die Ganztagsbetreuung an Grundschulen bis zum Jahr 2035. Verändert sich die Zahl der Kinder, verändert sich auch der Bedarf an Plätzen und an Personal. Für Familien mit kleinen Kindern bleibt entscheidend, ob sie vor Ort einen Platz finden, der zu ihrem Alltag passt.\n\nDer Kinderschutzbund fordert verbindliche Schutzstandards für KI-Anwendungen. Sein Positionspapier nimmt KI-Chatbots und sogenannte KI-Begleiter in den Blick. Solche Anwendungen sind für viele Kinder und Jugendliche Alltag. Verbindliche Standards sollen die jungen Nutzerinnen und Nutzer schützen.\n\nKurz notiert: Eine internationale Vergleichsstudie zeigt, dass deutsche Kita-Fachkräfte zufrieden, aber besonders durch Bürokratie und Personalmangel belastet sind. Fortbildungen werden vergleichsweise häufig gefördert. Ein Fachkongress befasst sich mit psychischen Belastungen von Kindern im Spiegel professioneller Praxis.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+      "quartiersmanagement": "Guten Morgen, hier ist das Mainzer Boniblatt für das Quartiermanagement am Mittwoch, 9. Dezember.\n\nIn der Neustadt soll ein Test klären, wo mobile Sprühnebelanlagen im Sommer für Abkühlung sorgen können und was sie kosten. Der Ortsbeirat Neustadt will das prüfen lassen. Gefragt sind damit zwei Dinge zugleich: mögliche Standorte im Stadtteil und der Preis. Der Beschluss schiebt die Frage nach vorn, an welchen Stellen im Quartier eine Abkühlung im Sommer überhaupt ankommen soll.\n\nIn der Altstadt geht es unterdessen um den Zufahrtsschutz. Die Stadt Mainz beauftragt vier weitere Polleranlagen. Sie sind Teil des Konzepts, das der Stadtrat beschlossen hat. Der erste Einbau beginnt noch in diesem Jahr. Vier Anlagen kommen damit zu den bestehenden hinzu.\n\nKurz notiert: Bei den Parkhäusern der PMG steigt die Tageshöchstgebühr. Der Nachttarif startet künftig früher.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+      "drogenhilfe": "Guten Morgen, hier ist das Mainzer Boniblatt für die Drogenhilfe am Mittwoch, 9. Dezember.\n\nWas passiert ist: In Rheinland-Pfalz werden wieder mehr Jugendliche wegen einer Alkoholvergiftung behandelt. Besonders häufig betroffen sind Mädchen. Ein Experte aus Rheinhessen beobachtet diesen Trend. Warum das relevant ist: Die Zahlen stammen aus der Region, aus dem Umfeld, in dem auch die Mainzer Angebote arbeiten. Für die Drogenhilfe vor Ort heißt das voraussichtlich: Steigende Fallzahlen könnten die Suchtprävention in Schule und Jugendarbeit stärker in den Fokus rücken. Für Beratungsstellen wäre zu prüfen, ob niedrigschwellige Angebote für Minderjährige und ihre Eltern ausgebaut werden sollten.\n\nEin zweiter Punkt betrifft die Finanzierung. Was passiert ist: Die Deutsche Hauptstelle für Suchtfragen hat ihre zweite Umfrage zur Finanzierung der Suchtberatung vorgelegt. 76,9 Prozent der Rückmeldenden geben an, die Suchtberatung sei 2026 nicht kostendeckend oder noch ungeklärt finanziert. Nur 12,7 Prozent halten sie für gesichert. Warum das relevant ist: Es geht um die Grundlage der Beratungsarbeit, um Stellen und Öffnungszeiten. Das könnte bedeuten, dass Träger Öffnungszeiten und Stellen kaum noch verlässlich planen können. Bereits jetzt führen die Lücken laut Bericht zu verkürzten Sprechzeiten und Schließungen. Für die kommunale Drogenhilfe wäre zu prüfen, wie eine auskömmliche Finanzierung von Land und Kommune abgesichert werden kann.\n\nKurz notiert: Bei einer Razzia im Rockermilieu in der Südpfalz sind Waffen, Drogen und Geld sichergestellt worden.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen."
+     },
+     "hintergrund": {
+      "suchen": 7,
+      "abrufe": 1
+     },
+     "gremien": {
+      "tokens": {
+       "eingabe": 6367,
+       "cache": 0,
+       "ausgabe": 1596
+      },
+      "usd": 0.00191,
+      "sekunden": 7.7,
+      "verstoesse": [],
+      "sitzungen": {
+       "5097": {
+        "gremium": "Vergabeausschuss",
+        "datum": "2026-12-08",
+        "punkte": 1,
+        "claude": {
+         "ressorts": {}
+        },
+        "deepseek": {
+         "vorschau": true,
+         "ressorts": {}
+        }
+       }
+      }
+     },
+     "termine": {
+      "tokens": {
+       "eingabe": 35317,
+       "cache": 173184,
+       "ausgabe": 12022
+      },
+      "usd": 0.03103,
+      "sekunden": 55,
+      "suchen": 15,
+      "abrufe": 9,
+      "verstoesse": [],
+      "termine": [
+       {
+        "art": "fussball",
+        "tag": "2026-12-09",
+        "wann": "21 Uhr",
+        "titel": "Arsenal – Real Madrid",
+        "ort": "Champions League",
+        "url": "https://www.realmadrid.com/de-DE/news/fussball/erste-mannshaft/vorberichte/arsenal-real-madrid-exigente-salida-champions-09-12-2026"
+       },
+       {
+        "art": "fussball",
+        "tag": "2026-12-12",
+        "wann": "18:30 Uhr",
+        "titel": "Málaga – FC Barcelona",
+        "ort": "LaLiga",
+        "url": "https://www.diariosur.es/malagacf/malaga-barcelona-fecha-hora-futbol-20261123111235-nt.html"
+       },
+       {
+        "art": "technik",
+        "tag": "2026-12-10",
+        "wann": "",
+        "titel": "Google-KI-Brillen im Verkauf",
+        "ort": "Google, Samsung · Verkaufsstart",
+        "url": "https://www.heise.de/news/Googles-KI-Brillen-starten-im-Dezember-ab-395-US-Dollar-11523374.html"
+       },
+       {
+        "art": "kino",
+        "tag": "2026-12-10",
+        "wann": "",
+        "titel": "April X",
+        "ort": "Kinostart · Sci-Fi-Thriller",
+        "url": "https://www.kinocast.net/podcast/april-x-945/"
+       },
+       {
+        "art": "serie",
+        "tag": "2026-12-11",
+        "wann": "",
+        "titel": "Im Namen der Anderen",
+        "ort": "Netflix · Krimi-Thriller",
+        "url": "https://www.film-rezensionen.de/2026/12/neue-filme-und-serien-bei-netflix-dezember-2026/"
+       },
+       {
+        "art": "spiel",
+        "tag": "2026-12-11",
+        "wann": "",
+        "titel": "Path of Exile 2",
+        "ort": "PC, Xbox",
+        "url": "https://www.pcgames.de/Spiele-Thema-239104/Specials/Spiele-Releases-im-Dezember-2026-die-wichtigsten-Spiele-fuer-PC-und-Konsolen-1561212/3/"
+       },
+       {
+        "art": "spiel",
+        "tag": "2026-12-15",
+        "wann": "",
+        "titel": "Elements Destiny",
+        "ort": "PC, Xbox, Switch",
+        "url": "https://www.gamespress.com/zh-TW/The-Wait-Is-Finally-Over-Elements-Destiny-Is-Out-Now"
+       },
+       {
+        "art": "restaurant",
+        "tag": "2026-12-09",
+        "wann": "",
+        "titel": "Wilde Feige – Restaurant",
+        "ort": "Mainz, Goetheplatz",
+        "url": "https://www.merkurist.de/mainz/gastronomie/restaurant-wilde-feige-am-mainzer-goetheplatz-eroeffnet-art-29498"
+       }
+      ]
+     }
+    }
+   }
   }
  ],
  "info": "DeepSeek-Schattenlauf, geschrieben von werkzeuge/schatten.mjs. Je Ausgabe: Claudes Arbeit und die von DeepSeek aus denselben Vorgaben – Auswahl, Hintergrund, Hörfassung, Gremien-Notizen, „Was geht?“ – mit Tokens, Kosten in US-Dollar und den Regelverstößen nach derselben Prüfung wie bei Claude (redaktion.mjs)."
