@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-09T02:55:01.677Z",
+ "stand": "2026-12-09T06:37:53.614Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 164,
+   "treffer": 163,
    "zustand": "ok",
-   "hinweis": "unauffällig – 164 Treffer"
+   "hinweis": "unauffällig – 163 Treffer"
   },
   {
    "id": "merkurist",
@@ -77,9 +77,9 @@
    "kurz": "SWR Aktuell",
    "ebene": "land",
    "ok": true,
-   "treffer": 46,
+   "treffer": 47,
    "zustand": "ok",
-   "hinweis": "unauffällig – 41 Treffer"
+   "hinweis": "unauffällig – 42 Treffer"
   },
   {
    "id": "landtag",
@@ -198,8 +198,8 @@
    "ebene": "bund",
    "ok": true,
    "treffer": 30,
-   "zustand": "ok",
-   "hinweis": "unauffällig – 30 Treffer (über den Umweg geholt), 2 neue Kandidaten verworfen (Zeitüberschreitung (10 s))"
+   "zustand": "auffaellig",
+   "hinweis": "2 von 2 neuen Links nicht erreichbar (Zeitüberschreitung (10 s)), 1. Lauf in Folge"
   },
   {
    "id": "spiegel",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 344,
+   "treffer": 350,
    "zustand": "ok",
-   "hinweis": "unauffällig – 344 Treffer"
+   "hinweis": "unauffällig – 350 Treffer"
   },
   {
    "id": "aerztezeitung",
@@ -717,9 +717,9 @@
    "kurz": "Ärzte Zeitung",
    "ebene": "bund",
    "ok": true,
-   "treffer": 57,
+   "treffer": 53,
    "zustand": "ok",
-   "hinweis": "unauffällig – 57 Treffer"
+   "hinweis": "unauffällig – 53 Treffer"
   },
   {
    "id": "dbdd",
