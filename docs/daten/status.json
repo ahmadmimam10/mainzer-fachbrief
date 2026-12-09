@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-09T19:27:49.273Z",
+ "stand": "2026-12-09T23:07:57.770Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -9,7 +9,7 @@
    "ok": true,
    "treffer": 37,
    "zustand": "ok",
-   "hinweis": "unauffällig – 37 Treffer"
+   "hinweis": "unauffällig – 37 Treffer (über den Umweg geholt)"
   },
   {
    "id": "stadt-mainz",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 168,
+   "treffer": 169,
    "zustand": "ok",
-   "hinweis": "unauffällig – 168 Treffer"
+   "hinweis": "unauffällig – 169 Treffer"
   },
   {
    "id": "merkurist",
@@ -77,9 +77,9 @@
    "kurz": "SWR Aktuell",
    "ebene": "land",
    "ok": true,
-   "treffer": 46,
+   "treffer": 48,
    "zustand": "ok",
-   "hinweis": "unauffällig – 41 Treffer"
+   "hinweis": "unauffällig – 43 Treffer"
   },
   {
    "id": "landtag",
@@ -198,8 +198,8 @@
    "ebene": "bund",
    "ok": true,
    "treffer": 30,
-   "zustand": "gestoert",
-   "hinweis": "2 von 2 neuen Links nicht erreichbar (Zeitüberschreitung (10 s)), 5. Lauf in Folge"
+   "zustand": "ok",
+   "hinweis": "unauffällig – 30 Treffer"
   },
   {
    "id": "spiegel",
@@ -286,10 +286,10 @@
    "name": "Deutsches Jugendinstitut",
    "kurz": "DJI",
    "ebene": "fach",
-   "ok": true,
-   "treffer": 30,
-   "zustand": "ok",
-   "hinweis": "unauffällig – 30 Treffer"
+   "ok": false,
+   "treffer": 0,
+   "zustand": "auffaellig",
+   "hinweis": "Abruffehler (1. Lauf in Folge): www.dji.de: HTTP 415"
   },
   {
    "id": "difu",
@@ -606,10 +606,10 @@
    "name": "Landesstelle für Suchtfragen Rheinland-Pfalz (LIGA) – Aktuelles",
    "kurz": "Landesstelle Sucht RLP",
    "ebene": "land",
-   "ok": true,
-   "treffer": 10,
-   "zustand": "ok",
-   "hinweis": "unauffällig – 10 Treffer"
+   "ok": false,
+   "treffer": 0,
+   "zustand": "auffaellig",
+   "hinweis": "Abruffehler (1. Lauf in Folge): www.liga-rlp.de: HTTP 415"
   },
   {
    "id": "landkreistag-rlp",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 374,
+   "treffer": 337,
    "zustand": "ok",
-   "hinweis": "unauffällig – 374 Treffer"
+   "hinweis": "unauffällig – 337 Treffer"
   },
   {
    "id": "aerztezeitung",
@@ -717,9 +717,9 @@
    "kurz": "Ärzte Zeitung",
    "ebene": "bund",
    "ok": true,
-   "treffer": 53,
+   "treffer": 52,
    "zustand": "ok",
-   "hinweis": "unauffällig – 53 Treffer"
+   "hinweis": "unauffällig – 52 Treffer"
   },
   {
    "id": "dbdd",
