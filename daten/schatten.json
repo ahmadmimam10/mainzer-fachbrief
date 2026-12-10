@@ -6356,6 +6356,421 @@
      }
     }
    }
+  },
+  {
+   "datum": "2026-12-10",
+   "erstellt": "2026-12-10T04:11:57.306Z",
+   "kandidaten": 134,
+   "claude": {
+    "jugendhilfeplanung": [
+     {
+      "id": "7da98099e5",
+      "stufe": "aufmacher",
+      "titel": "Bundeskabinett beschließt vierten Bericht zum Ganztagsausbau"
+     },
+     {
+      "id": "164d1ec22a",
+      "stufe": "wichtig",
+      "titel": "Kommunal-Dialog im Kanzleramt: Städte fordern weiter Soforthilfe für ihre Haushalte"
+     },
+     {
+      "id": "ebdb50911c",
+      "stufe": "wichtig",
+      "titel": "Gesetzesfolgenevaluation zum KJSG: Bundesweite Online-Befragungen gestartet"
+     },
+     {
+      "id": "cbc63627bf",
+      "stufe": "wichtig",
+      "titel": "Alleinerziehende lehnen Einkommensgrenze beim Unterhaltsvorschuss ab"
+     },
+     {
+      "id": "2404f7046a",
+      "stufe": "kurz",
+      "titel": "Bildungsausschuss diskutiert erste Befunde aus dem Ganztagsbericht"
+     },
+     {
+      "id": "b1e8d1a4cd",
+      "stufe": "kurz",
+      "titel": "Regionale Unterschiede prägen die Chancen junger Menschen"
+     },
+     {
+      "id": "14e847be90",
+      "stufe": "kurz",
+      "titel": "Interview zu internationalen Adoptionen und Herkunft"
+     }
+    ],
+    "fruehe-hilfen": [
+     {
+      "id": "9d8cede7ad",
+      "stufe": "aufmacher",
+      "titel": "Familienausschuss lehnt Grünen-Antrag zur Istanbul-Konvention ab"
+     },
+     {
+      "id": "cbc63627bf",
+      "stufe": "wichtig",
+      "titel": "Alleinerziehende lehnen Einkommensgrenze beim Unterhaltsvorschuss ab"
+     },
+     {
+      "id": "552426f81b",
+      "stufe": "kurz",
+      "titel": "Nordrhein-Westfalen überarbeitet Bildungsgrundsätze für Kinder bis zehn Jahre"
+     }
+    ],
+    "quartiersmanagement": [
+     {
+      "id": "df679a7552",
+      "stufe": "aufmacher",
+      "titel": "OB Haase und Opposition kritisieren geplante Streichung der Stadtrats-Livestreams"
+     },
+     {
+      "id": "89ff98e89d",
+      "stufe": "wichtig",
+      "titel": "Einsparungen im ÖPNV: Welche Folgen hat das für Mainz?"
+     },
+     {
+      "id": "0f6067dd55",
+      "stufe": "wichtig",
+      "titel": "Mehr Bäume für die Koblenzer Straße: Entsiegelung soll Stadtklima verbessern"
+     },
+     {
+      "id": "1b9ea6a163",
+      "stufe": "wichtig",
+      "titel": "Wie unterschiedlich Straßenausbaubeiträge Bürger belasten"
+     },
+     {
+      "id": "164d1ec22a",
+      "stufe": "kurz",
+      "titel": "Städte fordern nach Kommunal-Dialog weiter Soforthilfe für ihre Haushalte"
+     },
+     {
+      "id": "0d5b9c5b53",
+      "stufe": "kurz",
+      "titel": "Difu-Studie: Klimawirkung von On-Demand-Verkehren im ÖPNV begrenzt"
+     }
+    ],
+    "drogenhilfe": [
+     {
+      "id": "ff94116717",
+      "stufe": "aufmacher",
+      "titel": "Bundesregierung beschließt Wohnungslosenbericht 2026"
+     },
+     {
+      "id": "579cf67013",
+      "stufe": "wichtig",
+      "titel": "520.664 Menschen ohne Wohnung: BAG Wohnungslosenhilfe sieht keinen Grund zur Entwarnung"
+     },
+     {
+      "id": "30822d20fb",
+      "stufe": "wichtig",
+      "titel": "Stadt Mainz unterstützt Menschen mit Mietschulden"
+     },
+     {
+      "id": "77bbcf4f42",
+      "stufe": "kurz",
+      "titel": "Fünf Jahre Strategie für ein tabakfreies Deutschland 2040: Höchste Zeit zur Umsetzung"
+     },
+     {
+      "id": "164d1ec22a",
+      "stufe": "kurz",
+      "titel": "Städte fordern nach Kommunal-Dialog weiter Soforthilfe für ihre Haushalte"
+     }
+    ]
+   },
+   "claudeHoer": {
+    "jugendhilfeplanung": "Guten Morgen, hier ist das Mainzer Boniblatt für die Jugendhilfeplanung am Donnerstag, 10. Dezember.\n\nDas Bundeskabinett hat den vierten Bericht zum Ganztagsausbau beschlossen. Der Ausbau für Grundschulkinder macht Fortschritte. Der Rechtsanspruch soll bis zum Schuljahr 2029/30 umgesetzt sein. Im Bildungsausschuss wurden bereits erste Befunde aus dem Bericht vorgestellt.\n\nZum Thema Geld: Beim Kommunal-Dialog im Bundeskanzleramt sind die kommunalen Spitzenverbände enttäuscht herausgegangen. Sie bekräftigen ihre dringende Forderung nach einer Soforthilfe für die kommunalen Haushalte.\n\nDas Institut für Kinder- und Jugendhilfe in Mainz meldet den Start bundesweiter Online-Befragungen für die Gesetzesfolgenevaluation zum Kinder- und Jugendstärkungsgesetz.\n\nBeim Unterhaltsvorschuss lehnt der Verband alleinerziehender Mütter und Väter die geplante Einkommensgrenze von Ministerin Prien ab. Eine Grenze bestrafe Vollzeitarbeit, argumentiert der Verband.\n\nKurz notiert: Regionale Unterschiede prägen die Chancen junger Menschen. Und ein Interview beleuchtet internationale Adoptionen, Herkunft und Identität.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+    "fruehe-hilfen": "Guten Morgen, hier ist das Mainzer Boniblatt für die Frühen Hilfen, den Kinderschutz und die Familienbildung am Donnerstag, 10. Dezember.\n\nDer Familienausschuss des Bundestags hat einen Antrag der Grünen zur vollständigen Umsetzung der Istanbul-Konvention abgelehnt. Die Konvention soll Frauen vor Gewalt schützen. Für den Antrag gab es keine Mehrheit.\n\nBeim Unterhaltsvorschuss wendet sich der Verband alleinerziehender Mütter und Väter gegen die von Bundesfamilienministerin Prien geplante Einkommensgrenze. Alleinerziehende müssten sonst trotz höheren Einkommens weniger Geld haben, weil die Kosten für Kinder gleich bleiben. Eine Grenze bestrafe Vollzeitarbeit, so der Verband.\n\nKurz notiert: In Nordrhein-Westfalen wurden die Bildungsgrundsätze für Kinder bis zehn Jahre überarbeitet. Schwerpunkte sind Inklusion, Digitalisierung und Demokratieförderung.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+    "quartiersmanagement": "Guten Morgen, hier ist das Mainzer Boniblatt für das Quartiermanagement am Donnerstag, 10. Dezember.\n\nDie Mainzer Kenia-Koalition will im Rahmen von Sparmaßnahmen das Streaming der Stadtratssitzungen streichen. Daran gibt es deutliche Kritik von der Opposition und von Oberbürgermeister Haase.\n\nAuch beim Nahverkehr wird gespart. Die hohen Defizite der Mainzer Verkehrsgesellschaft können die Stadtwerke nicht mehr ausgleichen. Ab nächstem Jahr muss deshalb gespart werden. Die Frage lautet, welche Folgen das für Mainz hat.\n\nIn der Koblenzer Straße sollen entsiegelte Flächen mehr Platz für Bäume schaffen. Das könnte das Stadtklima verbessern und Hitzeperioden abmildern.\n\nZum Thema Straßenausbaubeiträge: Die Landesregierung will sie abschaffen. Wie spürbar das für Bürger wäre, variiert nach einem Bericht äußerst stark.\n\nKurz notiert: Die Städte fordern nach dem Kommunal-Dialog im Kanzleramt weiter eine Soforthilfe für ihre Haushalte. Und eine Studie des Deutschen Instituts für Urbanistik schätzt die Klimawirkung von On-Demand-Verkehren im Nahverkehr ein.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+    "drogenhilfe": "Guten Morgen, hier ist das Mainzer Boniblatt für die Drogenhilfe am Donnerstag, 10. Dezember.\n\nDie Bundesregierung hat den Wohnungslosenbericht 2026 beschlossen, den dritten seiner Art. Wohnungslosigkeit und Sucht überschneiden sich stark. Für die Drogenhilfe vor Ort heißt das voraussichtlich: Die Zahlen können Trägern und Beratungsstellen bei Bedarfsplanung und Förderanträgen als Argumentationsgrundlage dienen.\n\nDie Bundesarbeitsgemeinschaft Wohnungslosenhilfe nennt die Zahlen. Anfang 2026 waren 520.664 Menschen in Deutschland wohnungslos, 2024 waren es 531.600. Die Fachverbände sehen keinen Grund zur Entwarnung und warnen davor, den Rückgang als Trendwende zu lesen. Das könnte bedeuten, dass der Bedarf an niedrigschwelligen Hilfen hoch bleibt.\n\nIn Mainz unterstützt die Fachstelle Wohnraumhilfen Menschen mit Mietschulden. Die Schulden können unter bestimmten Voraussetzungen übernommen werden. Wer den Wohnungsverlust früh abwendet, entlastet voraussichtlich auch die Suchthilfe. Beratungsstellen könnten gezielt auf das Angebot hinweisen.\n\nKurz notiert: Fünf Jahre nach dem Start der Strategie für ein tabakfreies Deutschland 2040 fordern die Träger die Umsetzung. Und die Städte verlangen nach dem Kommunal-Dialog im Kanzleramt weiter eine Soforthilfe für ihre Haushalte.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen."
+   },
+   "claudeTermine": [
+    {
+     "art": "fussball",
+     "tag": "2026-12-12",
+     "wann": "18:30 Uhr",
+     "titel": "FC Barcelona – Málaga CF",
+     "ort": "La Liga",
+     "url": "https://www.laliga.com/en-GB/clubs/fc-barcelona/next-matches"
+    },
+    {
+     "art": "fussball",
+     "tag": "2026-12-13",
+     "wann": "21 Uhr",
+     "titel": "Real Madrid – Osasuna",
+     "ort": "La Liga",
+     "url": "https://www.laliga.com/en-GB/clubs/real-madrid/next-matches"
+    },
+    {
+     "art": "spiel",
+     "tag": "2026-12-11",
+     "wann": "",
+     "titel": "Path of Exile 2 – Version 1.0",
+     "ort": "PC, Xbox · Action-RPG",
+     "url": "https://news.instant-gaming.com/de/artikel/23386-die-neuerscheinungen-in-der-woche-vom-7-bis-13-dezember-2026"
+    },
+    {
+     "art": "kino",
+     "tag": "2026-12-16",
+     "wann": "",
+     "titel": "Avengers: Doomsday",
+     "ort": "Kinostart · Action",
+     "url": "https://www.filmstarts.de/filme-vorschau/de/week-2026-12-10/"
+    },
+    {
+     "art": "markt",
+     "tag": "2026-12-10",
+     "wann": "ab 11 Uhr",
+     "titel": "Weihnachtsmarkt auf den Domplätzen",
+     "ort": "Mainz, Domplätze",
+     "url": "https://mainz.de/en/angebote-entdecken/freizeit/feste-und-veranstaltungen/weihnachtsmarkt"
+    },
+    {
+     "art": "cafe",
+     "tag": "2026-12-10",
+     "wann": "",
+     "titel": "Café Lina",
+     "ort": "Mainz, Neustadt",
+     "url": "https://www.mainz.de/en/angebote-entdecken/freizeit/essen-und-trinken/mainzmagazin-empfiehlt-das-caf-lina"
+    }
+   ],
+   "modelle": {
+    "deepseek-flash": {
+     "denken": "max (Suche: high)",
+     "tarif": "Nebenzeit",
+     "anweisungen": "4ebcc3fd",
+     "sekunden": 377,
+     "usd": 0.07352,
+     "tokens": {
+      "eingabe": 50177,
+      "cache": 337920,
+      "ausgabe": 77066
+     },
+     "verstoesse": [],
+     "ressorts": {
+      "jugendhilfeplanung": [
+       {
+        "id": "ebdb50911c",
+        "stufe": "aufmacher",
+        "titel": "KJSG-Evaluation: Bundesweite Online-Befragungen gestartet",
+        "thema": "KJSG-Evaluation"
+       },
+       {
+        "id": "7da98099e5",
+        "stufe": "wichtig",
+        "titel": "Vierter Bericht zum Ganztagsausbau: Rechtsanspruch soll bis 2029/30 umgesetzt sein",
+        "thema": "Ganztagsausbau"
+       },
+       {
+        "id": "cbc63627bf",
+        "stufe": "wichtig",
+        "titel": "VAMV lehnt geplante Einkommensgrenze beim Unterhaltsvorschuss ab",
+        "thema": "Unterhaltsvorschuss"
+       },
+       {
+        "id": "b1e8d1a4cd",
+        "stufe": "wichtig",
+        "titel": "DJI-Jahrestagung: Regionale Unterschiede prägen die Chancen junger Menschen",
+        "thema": "Regionale Ungleichheit"
+       },
+       {
+        "id": "bbaddbb900",
+        "stufe": "kurz",
+        "titel": "Offene Kinder- und Jugendarbeit warnt vor antidemokratischen Tendenzen",
+        "thema": "Offene Jugendarbeit"
+       },
+       {
+        "id": "1917ff1a96",
+        "stufe": "kurz",
+        "titel": "DJI-Fachtagung: Lebensrealität junger Menschen auf dem Land",
+        "thema": "Landjugend"
+       },
+       {
+        "id": "495781d76c",
+        "stufe": "kurz",
+        "titel": "Zahl der neu abgeschlossenen Ausbildungsverträge 2026 gesunken",
+        "thema": "Ausbildungsmarkt"
+       },
+       {
+        "id": "552426f81b",
+        "stufe": "kurz",
+        "titel": "NRW überarbeitet Bildungsgrundsätze für Kinder bis zehn Jahre",
+        "thema": "Bildungsgrundsätze"
+       },
+       {
+        "id": "14e847be90",
+        "stufe": "kurz",
+        "titel": "Interview: Auslandsadoptionen, Herkunft und Identität",
+        "thema": "Adoption"
+       },
+       {
+        "id": "164d1ec22a",
+        "stufe": "kurz",
+        "titel": "Städtetag fordert nach Kommunal-Dialog Soforthilfe für die Haushalte",
+        "thema": "Kommunalfinanzen"
+       },
+       {
+        "id": "df679a7552",
+        "stufe": "kurz",
+        "titel": "Kritik an geplanter Streichung der Stadtrat-Livestreams",
+        "thema": "Stadtrat"
+       }
+      ],
+      "fruehe-hilfen": [
+       {
+        "id": "9d8cede7ad",
+        "stufe": "aufmacher",
+        "titel": "Familienausschuss: Keine Mehrheit für Grünen-Antrag zur Istanbul-Konvention",
+        "thema": "Istanbul-Konvention"
+       },
+       {
+        "id": "cbc63627bf",
+        "stufe": "wichtig",
+        "titel": "VAMV lehnt geplante Einkommensgrenze beim Unterhaltsvorschuss ab",
+        "thema": "Unterhaltsvorschuss"
+       },
+       {
+        "id": "ebdb50911c",
+        "stufe": "wichtig",
+        "titel": "KJSG-Evaluation: Bundesweite Online-Befragungen gestartet",
+        "thema": "KJSG-Evaluation"
+       },
+       {
+        "id": "552426f81b",
+        "stufe": "kurz",
+        "titel": "NRW überarbeitet Bildungsgrundsätze für Kinder bis zehn Jahre",
+        "thema": "Bildungsgrundsätze"
+       }
+      ],
+      "quartiersmanagement": [
+       {
+        "id": "89ff98e89d",
+        "stufe": "aufmacher",
+        "titel": "Einsparungen im Mainzer ÖPNV: MVG-Defizite zwingen zum Sparen",
+        "thema": "ÖPNV-Finanzen"
+       },
+       {
+        "id": "053566ef55",
+        "stufe": "wichtig",
+        "titel": "Sodexo verlegt Deutschlandzentrale in den Mainzer Zollhafen",
+        "thema": "Zollhafen"
+       },
+       {
+        "id": "0f6067dd55",
+        "stufe": "wichtig",
+        "titel": "Mehr Bäume für die Koblenzer Straße durch entsiegelte Flächen",
+        "thema": "Stadtklima"
+       },
+       {
+        "id": "b86677d274",
+        "stufe": "wichtig",
+        "titel": "Steht die Mainzer Galeria-Filiale vor dem Aus?",
+        "thema": "Leerstand"
+       },
+       {
+        "id": "df679a7552",
+        "stufe": "kurz",
+        "titel": "Kritik an geplanter Streichung der Stadtrat-Livestreams",
+        "thema": "Stadtrat"
+       }
+      ],
+      "drogenhilfe": [
+       {
+        "id": "579cf67013",
+        "stufe": "aufmacher",
+        "titel": "Wohnungslosenbericht: 520.664 Menschen ohne Wohnung",
+        "thema": "Wohnungslosigkeit"
+       },
+       {
+        "id": "77bbcf4f42",
+        "stufe": "wichtig",
+        "titel": "DHS: Fünf Jahre Strategie für ein tabakfreies Deutschland 2040",
+        "thema": "Tabakkontrolle"
+       },
+       {
+        "id": "30822d20fb",
+        "stufe": "kurz",
+        "titel": "Stadt Mainz unterstützt Menschen mit Mietschulden",
+        "thema": "Mietschulden"
+       }
+      ]
+     },
+     "hoer": {
+      "jugendhilfeplanung": "Guten Morgen, hier ist das Mainzer Boniblatt für die Jugendhilfeplanung am Donnerstag, 10. Dezember.\n\nDas Institut für Kinder- und Jugendhilfe in Mainz hat die bundesweiten Online-Befragungen zur Gesetzesfolgenevaluation des Kinder- und Jugendstärkungsgesetzes gestartet. Die Befragungen sind Teil der Evaluation. Sie soll zeigen, wie das Gesetz in der Praxis ankommt. Das Kinder- und Jugendstärkungsgesetz betrifft die Arbeit mit jungen Menschen und Familien. Für die Jugendhilfeplanung ist wichtig, wie die Regelungen vor Ort umgesetzt werden. Die Ergebnisse sollen dabei helfen, die Praxis weiterzuentwickeln.\n\nDer Bericht der Bundesregierung zum Ganztagsausbau zeigt Fortschritte. Der Rechtsanspruch für Grundschulkinder soll bis zum Schuljahr 2029/30 umgesetzt sein. Bis dahin müssen die Angebote ausgebaut werden. Es geht um verlässliche Betreuung über den Unterricht hinaus. Für die Jugendhilfeplanung ist wichtig, dass Ganztag und Jugendhilfe zusammen gedacht werden. Nur so entstehen Angebote, die Kinder und Familien erreichen.\n\nDer Verband alleinerziehender Mütter und Väter lehnt die von Bundesfamilienministerin Prien geplante Einkommensgrenze beim Unterhaltsvorschuss ab. Der Verband kritisiert, dass Alleinerziehende trotz höherem Einkommen weniger Geld hätten. Der Unterhaltsvorschuss ist eine wichtige Leistung für Alleinerziehende. Wird eine Einkommensgrenze eingeführt, könnte sie Familien treffen, die knapp oberhalb der Schwelle liegen. Für die Jugendhilfeplanung ist die Debatte relevant, weil sie die finanzielle Lage von Familien berührt.\n\nDie Jahrestagung des Deutschen Jugendinstituts analysiert regionale Unterschiede in den Chancen junger Menschen. Ungleichheiten entstehen auch durch fehlende Abstimmung zwischen Bund, Ländern und Kommunen. Die Tagung fragt, wie Politik und Kommunen auf lokale Bedarfe reagieren können. Damit rückt die Abstimmung zwischen den Ebenen in den Mittelpunkt.\n\nKurz notiert: Die Offene Kinder- und Jugendarbeit warnt vor antidemokratischen Tendenzen. Die Zahl der neu abgeschlossenen Ausbildungsverträge ist 2026 gesunken. Der Städtetag fordert nach dem Kommunal-Dialog Soforthilfe für die Haushalte.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+      "fruehe-hilfen": "Guten Morgen, hier ist das Mainzer Boniblatt für Frühe Hilfen, Kinderschutz und Familienbildung am Donnerstag, 10. Dezember.\n\nDer Familienausschuss des Bundestags hat einen Antrag der Grünen zur vollständigen Umsetzung der Istanbul-Konvention abgelehnt. Die Konvention soll Frauen vor Gewalt schützen. Der Antrag zielte auf die vollständige Umsetzung. Eine Mehrheit im Ausschuss kam nicht zustande. Der Schutz von Frauen vor Gewalt bleibt damit ein Thema, das weiter auf der Tagesordnung steht. Für die Frühen Hilfen ist die Entscheidung bedeutsam, weil Gewalt gegen Frauen auch Familien betrifft. Beratung, Schutz und Unterstützung sind Aufgaben, die zusammenwirken müssen.\n\nDer Verband alleinerziehender Mütter und Väter lehnt die von Bundesfamilienministerin Prien geplante Einkommensgrenze beim Unterhaltsvorschuss ab. Der Verband kritisiert, dass Alleinerziehende trotz höherem Einkommen weniger Geld hätten. Der Unterhaltsvorschuss sichert für viele Alleinerziehende einen Teil des Einkommens. Eine Einkommensgrenze würde die Leistung für Familien verändern, die knapp oberhalb der Schwelle liegen. Für die Frühen Hilfen ist die finanzielle Lage von Familien ein wichtiges Thema. Eine Verschlechterung der Lage kann sich auf die Kinder auswirken.\n\nDas Mainzer Institut für Kinder- und Jugendhilfe hat die bundesweiten Online-Befragungen zur Gesetzesfolgenevaluation des Kinder- und Jugendstärkungsgesetzes gestartet. Das Gesetz betrifft die Kinder- und Jugendhilfe und damit auch Familien mit kleinen Kindern. Die Evaluation soll zeigen, wie die Regelungen in der Praxis ankommen. Für die Frühen Hilfen ist das ein wichtiger Hinweis darauf, dass die Umsetzung vor Ort beobachtet wird. Die Ergebnisse können auch für die Arbeit mit Familien in schwierigen Lagen Anhaltspunkte liefern.\n\nKurz notiert: Nordrhein-Westfalen überarbeitet die Bildungsgrundsätze für Kinder bis zehn Jahre. Die Grundsätze betreffen die frühe Bildung und die Arbeit mit Kindern in diesem Alter.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+      "quartiersmanagement": "Guten Morgen, hier ist das Mainzer Boniblatt für das Quartiermanagement am Donnerstag, 10. Dezember.\n\nDie hohen Defizite der Mainzer Verkehrsgesellschaft zwingen den öffentlichen Personennahverkehr zum Sparen. Weil die Verluste nicht mehr von den Stadtwerken ausgeglichen werden können, muss der Nahverkehr ab dem nächsten Jahr mit weniger Mitteln auskommen. Die Entscheidung betrifft die ganze Stadt und damit auch die Stadtteile. Busse und Straßenbahnen sind für viele Menschen der tägliche Weg zur Arbeit, zur Schule und zum Arzt. Wie sich das Sparen auf einzelne Linien und Takte auswirkt, ist eine der Fragen, die in den kommenden Monaten zu klären sein wird.\n\nIm Zollhafen setzt sich der Wandel fort. Das internationale Unternehmen Sodexo will im nächsten Jahr seine Deutschlandzentrale von Rüsselsheim in den Mainzer Zollhafen verlegen. Der Zollhafen gehört zur Neustadt. Die Verlagerung bringt zusätzliche Arbeitsplätze in den Stadtteil. Für das Quartiermanagement ist das ein Thema, weil Arbeitsplätze, Wege und Versorgung im Stadtteil zusammenwirken.\n\nMehr Bäume soll es in der Koblenzer Straße geben. Entsiegelte Flächen sollen dort Platz für Bäume schaffen und so das Stadtklima verbessern. Die Maßnahme setzt an einer stark befahrenen Straße an. Für die Anwohnerinnen und Anwohner zählt, dass die Arbeiten zügig vorangehen und die Wege nutzbar bleiben.\n\nUnsicherheit gibt es um die Mainzer Galeria-Filiale. Nach Medienberichten steht das Haus in der Schusterstraße auf einer internen Streichliste des Warenhauskonzerns. Die Filiale liegt in der Innenstadt. Eine Schließung hätte Folgen für den Einzelhandel und für die Wege in der Stadt. Das Quartiermanagement beobachtet die Entwicklung.\n\nKurz notiert: Es gibt Kritik an der geplanten Streichung der Stadtrat-Livestreams. Damit wäre der Blick in die Ratssitzungen für viele Bürgerinnen und Bürger erschwert.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+      "drogenhilfe": "Guten Morgen, hier ist das Mainzer Boniblatt für die Drogenhilfe am Donnerstag, 10. Dezember.\n\nDie Bundesregierung hat den dritten Wohnungslosenbericht beschlossen. Anfang 2026 waren 520.664 Menschen wohnungslos. Die Bundesarbeitsgemeinschaft Wohnungslosenhilfe warnt vor einer Entwarnung. Die Zahl bleibt also hoch. Wohnungslosigkeit und Sucht treffen häufig dieselben Menschen. Für die Drogenhilfe vor Ort heißt das voraussichtlich, dass Beratungsstellen und Träger wohnungslose Menschen mit Suchtproblemen weiterhin verstärkt im Blick behalten müssen. Das ist die Einschätzung aus der Meldung.\n\nFünf Jahre nach dem Start der Strategie für ein tabakfreies Deutschland 2040 mahnt die Deutsche Hauptstelle für Suchtfragen die Umsetzung an. Die Strategie ist ein langfristiger Plan für weniger Tabakkonsum. Die Fachstelle sieht fünf Jahre nach dem Start Umsetzungsbedarf. Für die Suchthilfe bleibt Tabakkontrolle ein wichtiges Präventionsfeld. Für die Drogenhilfe vor Ort heißt das voraussichtlich, dass eine konsequentere Umsetzung Beratungs- und Entwöhnungsangebote stärker in den Blick rücken könnte. Auch das ist eine Einschätzung aus der Meldung.\n\nKurz notiert: Die Stadt Mainz unterstützt Menschen mit Mietschulden. Das Angebot richtet sich an Menschen in finanziellen Notlagen.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen."
+     },
+     "hintergrund": {
+      "suchen": 0,
+      "abrufe": 0,
+      "hinweis": "alle Ressorts haben mindestens 3 Meldungen – kein Hintergrund nötig"
+     },
+     "gremien": {
+      "hinweis": "keine neue Sitzung zum Vergleichen"
+     },
+     "termine": {
+      "tokens": {
+       "eingabe": 37049,
+       "cache": 326784,
+       "ausgabe": 10828
+      },
+      "usd": 0.03178,
+      "sekunden": 60.9,
+      "suchen": 15,
+      "abrufe": 10,
+      "verstoesse": [],
+      "termine": [
+       {
+        "art": "fussball",
+        "tag": "2026-12-13",
+        "wann": "15 Uhr",
+        "titel": "Málaga – FC Barcelona",
+        "ort": "La Liga",
+        "url": "https://www.laliga.com/es-MX/partido/temporada-2026-2027-laliga-ea-sports-malaga-cf-fc-barcelona-16"
+       },
+       {
+        "art": "fussball",
+        "tag": "2026-12-14",
+        "wann": "21 Uhr",
+        "titel": "Real Madrid – CA Osasuna",
+        "ort": "La Liga",
+        "url": "https://www.laliga.com/es-GB/noticias/horarios-de-la-decimosexta-jornada-de-laliga-ea-sports-2026-27"
+       },
+       {
+        "art": "kino",
+        "tag": "2026-12-10",
+        "wann": "",
+        "titel": "Ein Abend im Dezember",
+        "ort": "Kinostart · Thriller",
+        "url": "https://www.cinema.de/index%2Ephp/film/ein-abend-im-dezember,13494826.html"
+       },
+       {
+        "art": "serie",
+        "tag": "2026-12-10",
+        "wann": "",
+        "titel": "The Murder of JonBenét Ramsey",
+        "ort": "Netflix · Krimi-Serie",
+        "url": "https://www.filmdienst.de/artikel/82973/neu-bei-netflix-im-dezember-2026"
+       },
+       {
+        "art": "spiel",
+        "tag": "2026-12-10",
+        "wann": "",
+        "titel": "Attack on Titan 3",
+        "ort": "Xbox, Switch 2",
+        "url": "https://www.maniac.de/news/neue-spiele-der-woche-7-bis-13-dezember-2026/"
+       },
+       {
+        "art": "markt",
+        "tag": "2026-12-12",
+        "wann": "",
+        "titel": "Mainzer Weihnachtsmarkt",
+        "ort": "Mainz, Domplätze",
+        "url": "https://internet.mainz.de/angebote-entdecken/freizeit/feste-und-veranstaltungen/weihnachtsmarkt"
+       }
+      ]
+     }
+    }
+   }
   }
  ],
  "info": "DeepSeek-Schattenlauf, geschrieben von werkzeuge/schatten.mjs. Je Ausgabe: Claudes Arbeit und die von DeepSeek aus denselben Vorgaben – Auswahl, Hintergrund, Hörfassung, Gremien-Notizen, „Was geht?“ – mit Tokens, Kosten in US-Dollar und den Regelverstößen nach derselben Prüfung wie bei Claude (redaktion.mjs)."
