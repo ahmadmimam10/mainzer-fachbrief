@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-10T03:08:00.297Z",
+ "stand": "2026-12-10T07:07:54.413Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 168,
+   "treffer": 161,
    "zustand": "ok",
-   "hinweis": "unauffällig – 168 Treffer"
+   "hinweis": "unauffällig – 161 Treffer"
   },
   {
    "id": "merkurist",
@@ -77,9 +77,9 @@
    "kurz": "SWR Aktuell",
    "ebene": "land",
    "ok": true,
-   "treffer": 48,
+   "treffer": 50,
    "zustand": "ok",
-   "hinweis": "unauffällig – 43 Treffer"
+   "hinweis": "unauffällig – 45 Treffer"
   },
   {
    "id": "landtag",
@@ -196,10 +196,10 @@
    "name": "BundesratKompakt",
    "kurz": "Bundesrat",
    "ebene": "bund",
-   "ok": true,
-   "treffer": 30,
+   "ok": false,
+   "treffer": 0,
    "zustand": "ok",
-   "hinweis": "unauffällig – 30 Treffer"
+   "hinweis": "letzter Abruf nicht erreichbar (www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
   },
   {
    "id": "spiegel",
@@ -296,10 +296,10 @@
    "name": "Deutsches Institut für Urbanistik",
    "kurz": "Difu",
    "ebene": "fach",
-   "ok": true,
-   "treffer": 117,
+   "ok": false,
+   "treffer": 0,
    "zustand": "ok",
-   "hinweis": "unauffällig – 116 Treffer, 1 neuer Kandidat verworfen (Titel zu kurz (9 Zeichen))"
+   "hinweis": "letzter Abruf nicht erreichbar (difu.de: HTTP 503) – wird beim nächsten Lauf nachgeholt"
   },
   {
    "id": "nzfh",
@@ -529,7 +529,7 @@
    "ok": true,
    "treffer": 30,
    "zustand": "ok",
-   "hinweis": "unauffällig – 30 Treffer"
+   "hinweis": "unauffällig – 30 Treffer (über den Umweg geholt)"
   },
   {
    "id": "bertelsmann",
@@ -686,10 +686,10 @@
    "name": "Bundesgesetzblatt (recht.bund.de)",
    "kurz": "Bundesgesetzblatt",
    "ebene": "bund",
-   "ok": false,
-   "treffer": 0,
+   "ok": true,
+   "treffer": 500,
    "zustand": "ok",
-   "hinweis": "letzter Abruf nicht erreichbar (www.recht.bund.de: Zeitüberschreitung) – wird beim nächsten Lauf nachgeholt"
+   "hinweis": "unauffällig – 500 Treffer"
   },
   {
    "id": "tagesschau",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 345,
+   "treffer": 347,
    "zustand": "ok",
-   "hinweis": "unauffällig – 345 Treffer"
+   "hinweis": "unauffällig – 347 Treffer"
   },
   {
    "id": "aerztezeitung",
@@ -717,9 +717,9 @@
    "kurz": "Ärzte Zeitung",
    "ebene": "bund",
    "ok": true,
-   "treffer": 52,
+   "treffer": 54,
    "zustand": "ok",
-   "hinweis": "unauffällig – 52 Treffer"
+   "hinweis": "unauffällig – 54 Treffer"
   },
   {
    "id": "dbdd",
