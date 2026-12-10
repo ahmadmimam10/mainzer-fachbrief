@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-10T16:37:53.241Z",
+ "stand": "2026-12-10T20:37:52.623Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -419,7 +419,7 @@
    "ok": true,
    "treffer": 12,
    "zustand": "ok",
-   "hinweis": "unauffällig – 12 Treffer"
+   "hinweis": "unauffällig – 12 Treffer (über den Umweg geholt)"
   },
   {
    "id": "sozial-de",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 360,
+   "treffer": 364,
    "zustand": "ok",
-   "hinweis": "unauffällig – 360 Treffer"
+   "hinweis": "unauffällig – 364 Treffer"
   },
   {
    "id": "aerztezeitung",
@@ -717,9 +717,9 @@
    "kurz": "Ärzte Zeitung",
    "ebene": "bund",
    "ok": true,
-   "treffer": 56,
+   "treffer": 57,
    "zustand": "ok",
-   "hinweis": "unauffällig – 56 Treffer"
+   "hinweis": "unauffällig – 57 Treffer"
   },
   {
    "id": "dbdd",
