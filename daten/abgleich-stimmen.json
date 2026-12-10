@@ -1,6 +1,6 @@
 {
  "info": "Häkchen aus der Verwaltung (Vergleich Claude ↔ DeepSeek): je Ausgabe die Meldungen und Gremien-Notizen, die nur eine Seite hatte, und ob sie in die Zeitung gehören (rein). Geholt von werkzeuge/stimmen.mjs; Auswertung: node werkzeuge/stimmen.mjs abgleich",
- "stand": "2026-12-08T22:20:52.068Z",
+ "stand": "2026-12-10T01:27:40.518Z",
  "tage": {
   "2026-11-20": {
    "tag": "2026-11-20",
@@ -1467,6 +1467,92 @@
      "rein": true,
      "id": "4b284fa40a",
      "titel": "Schuldnerberatung: Land fordert verlässliche Beratungsstrukturen und qualifizierte Fachkräfte"
+    }
+   ]
+  },
+  "2026-12-09": {
+   "tag": "2026-12-09",
+   "gesendet": "2026-12-09T13:55:40.216Z",
+   "stimmen": [
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "id": "705738e8b8",
+     "titel": "Weniger Kinder, bessere Betreuung? Die Zukunft der Kitas in Rheinland-Pfalz"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "id": "cabe4bc205",
+     "titel": "Fachverbände fordern Strukturreform der Kinder- und Jugendhilfe"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": true,
+     "id": "623dafe3e5",
+     "titel": "Fachverbände fordern Strukturreform für zukunftsfähige Erziehungshilfen"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": false,
+     "id": "5510c10f4b",
+     "titel": "DJI-Forschung: Junge Menschen sind nicht nur Wähler von morgen"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": false,
+     "id": "86e9603b96",
+     "titel": "Bundesregierung informiert über Unterhaltsansprüche im Ausland"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "deepseek",
+     "rein": true,
+     "id": "56a8afcb5a",
+     "titel": "Bertelsmann-Prognose: Sinkende Kinderzahlen verändern Kitas und Ganztag bis 2035"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "deepseek",
+     "rein": true,
+     "id": "985ba7a12d",
+     "titel": "Kita-Fachkräfte-Studie: zufrieden, aber im internationalen Vergleich besonders belastet"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "id": "e3260ae682",
+     "titel": "Kommunen beim Bundeskanzler: Auch OB Haase ist enttäuscht"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": false,
+     "id": "cb0d1c921a",
+     "titel": "meinRad übertrifft mit 500.000 Fahrten die eigene Bestmarke"
+    },
+    {
+     "art": "artikel",
+     "ressort": "drogenhilfe",
+     "von": "claude",
+     "rein": true,
+     "id": "e3260ae682",
+     "titel": "Kommunen beim Bundeskanzler: Auch OB Haase ist enttäuscht"
     }
    ]
   }
