@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-11T08:37:51.873Z",
+ "stand": "2026-12-11T12:37:51.876Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 100,
+   "treffer": 158,
    "zustand": "ok",
-   "hinweis": "unauffällig – 100 Treffer"
+   "hinweis": "unauffällig – 158 Treffer"
   },
   {
    "id": "merkurist",
@@ -37,9 +37,9 @@
    "kurz": "Merkurist",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 21,
+   "treffer": 22,
    "zustand": "ok",
-   "hinweis": "unauffällig – 21 Treffer"
+   "hinweis": "unauffällig – 22 Treffer"
   },
   {
    "id": "sensor",
@@ -77,9 +77,9 @@
    "kurz": "SWR Aktuell",
    "ebene": "land",
    "ok": true,
-   "treffer": 48,
+   "treffer": 49,
    "zustand": "ok",
-   "hinweis": "unauffällig – 43 Treffer"
+   "hinweis": "unauffällig – 43 Treffer, 1 neuer Kandidat verworfen (Link auf fremden Host (www1.wdr.de))"
   },
   {
    "id": "landtag",
@@ -199,7 +199,7 @@
    "ok": true,
    "treffer": 30,
    "zustand": "ok",
-   "hinweis": "unauffällig – 30 Treffer (über den Umweg geholt)"
+   "hinweis": "unauffällig – 30 Treffer"
   },
   {
    "id": "spiegel",
@@ -547,9 +547,9 @@
    "kurz": "BAJ",
    "ebene": "fach",
    "ok": true,
-   "treffer": 21,
+   "treffer": 22,
    "zustand": "ok",
-   "hinweis": "unauffällig – 21 Treffer"
+   "hinweis": "unauffällig – 22 Treffer"
   },
   {
    "id": "bag-ssg",
@@ -657,9 +657,9 @@
    "kurz": "Bundesgesundheitsministerium",
    "ebene": "bund",
    "ok": true,
-   "treffer": 417,
+   "treffer": 418,
    "zustand": "ok",
-   "hinweis": "unauffällig – 417 Treffer"
+   "hinweis": "unauffällig – 418 Treffer"
   },
   {
    "id": "drogenbeauftragter",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 355,
+   "treffer": 363,
    "zustand": "ok",
-   "hinweis": "unauffällig – 355 Treffer"
+   "hinweis": "unauffällig – 363 Treffer"
   },
   {
    "id": "aerztezeitung",
@@ -717,9 +717,9 @@
    "kurz": "Ärzte Zeitung",
    "ebene": "bund",
    "ok": true,
-   "treffer": 55,
+   "treffer": 54,
    "zustand": "ok",
-   "hinweis": "unauffällig – 55 Treffer"
+   "hinweis": "unauffällig – 54 Treffer"
   },
   {
    "id": "dbdd",
