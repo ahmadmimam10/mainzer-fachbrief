@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-11T16:37:53.862Z",
+ "stand": "2026-12-11T20:37:51.694Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 163,
+   "treffer": 167,
    "zustand": "ok",
-   "hinweis": "unauffällig – 163 Treffer"
+   "hinweis": "unauffällig – 167 Treffer"
   },
   {
    "id": "merkurist",
@@ -37,9 +37,9 @@
    "kurz": "Merkurist",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 21,
+   "treffer": 20,
    "zustand": "ok",
-   "hinweis": "unauffällig – 21 Treffer"
+   "hinweis": "unauffällig – 20 Treffer"
   },
   {
    "id": "sensor",
@@ -79,7 +79,7 @@
    "ok": true,
    "treffer": 49,
    "zustand": "ok",
-   "hinweis": "unauffällig – 43 Treffer, 1 neuer Kandidat verworfen (Link auf fremden Host (www1.wdr.de))"
+   "hinweis": "unauffällig – 42 Treffer, 2 neue Kandidaten verworfen (Link auf fremden Host (www1.wdr.de))"
   },
   {
    "id": "landtag",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 357,
+   "treffer": 358,
    "zustand": "ok",
-   "hinweis": "unauffällig – 357 Treffer"
+   "hinweis": "unauffällig – 358 Treffer"
   },
   {
    "id": "aerztezeitung",
