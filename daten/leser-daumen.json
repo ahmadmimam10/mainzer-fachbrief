@@ -1,6 +1,6 @@
 {
  "info": "Leserstimmen „relevant ja/nein“ von der Startseite: je Monat und Meldung die Zahl der Daumen hoch und runter (anonym). Geholt von werkzeuge/stimmen.mjs; Auswertung: node werkzeuge/stimmen.mjs leser",
- "stand": "2026-12-08T22:20:52.068Z",
+ "stand": "2026-12-11T04:22:01.795Z",
  "monate": {
   "2026-11": [
    {
@@ -386,6 +386,16 @@
     "quelle": "igfh"
    },
    {
+    "id": "552426f81b",
+    "hoch": 0,
+    "runter": 1,
+    "titel": "Nordrhein-Westfalen überarbeitet Bildungsgrundsätze für Kinder bis zehn Jahre",
+    "ressort": "fruehe-hilfen",
+    "ausgabe": "2026-12-10",
+    "stufe": "kurz",
+    "quelle": "jugendhilfeportal"
+   },
+   {
     "id": "70b2f458f3",
     "hoch": 2,
     "runter": 0,
@@ -414,6 +424,16 @@
     "ausgabe": "2026-12-01",
     "stufe": "kurz",
     "quelle": "igfh"
+   },
+   {
+    "id": "cbc63627bf",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Alleinerziehende lehnen Einkommensgrenze beim Unterhaltsvorschuss ab",
+    "ressort": "fruehe-hilfen",
+    "ausgabe": "2026-12-10",
+    "stufe": "wichtig",
+    "quelle": "jugendhilfeportal"
    },
    {
     "id": "d1924430d1",

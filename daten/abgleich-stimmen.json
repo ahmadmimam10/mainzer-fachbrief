@@ -1,6 +1,6 @@
 {
  "info": "Häkchen aus der Verwaltung (Vergleich Claude ↔ DeepSeek): je Ausgabe die Meldungen und Gremien-Notizen, die nur eine Seite hatte, und ob sie in die Zeitung gehören (rein). Geholt von werkzeuge/stimmen.mjs; Auswertung: node werkzeuge/stimmen.mjs abgleich",
- "stand": "2026-12-10T01:27:40.518Z",
+ "stand": "2026-12-11T04:22:01.795Z",
  "tage": {
   "2026-11-20": {
    "tag": "2026-11-20",
@@ -1553,6 +1553,124 @@
      "rein": true,
      "id": "e3260ae682",
      "titel": "Kommunen beim Bundeskanzler: Auch OB Haase ist enttäuscht"
+    }
+   ]
+  },
+  "2026-12-10": {
+   "tag": "2026-12-10",
+   "gesendet": "2026-12-10T20:29:16.959Z",
+   "stimmen": [
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "id": "2404f7046a",
+     "titel": "Bildungsausschuss diskutiert erste Befunde aus dem Ganztagsbericht"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": false,
+     "id": "bbaddbb900",
+     "titel": "Offene Kinder- und Jugendarbeit warnt vor antidemokratischen Tendenzen"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": false,
+     "id": "1917ff1a96",
+     "titel": "DJI-Fachtagung: Lebensrealität junger Menschen auf dem Land"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": true,
+     "id": "495781d76c",
+     "titel": "Zahl der neu abgeschlossenen Ausbildungsverträge 2026 gesunken"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": false,
+     "id": "552426f81b",
+     "titel": "NRW überarbeitet Bildungsgrundsätze für Kinder bis zehn Jahre"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": false,
+     "id": "df679a7552",
+     "titel": "Kritik an geplanter Streichung der Stadtrat-Livestreams"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "deepseek",
+     "rein": false,
+     "id": "ebdb50911c",
+     "titel": "KJSG-Evaluation: Bundesweite Online-Befragungen gestartet"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "id": "1b9ea6a163",
+     "titel": "Wie unterschiedlich Straßenausbaubeiträge Bürger belasten"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "id": "164d1ec22a",
+     "titel": "Städte fordern nach Kommunal-Dialog weiter Soforthilfe für ihre Haushalte"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": false,
+     "id": "0d5b9c5b53",
+     "titel": "Difu-Studie: Klimawirkung von On-Demand-Verkehren im ÖPNV begrenzt"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "deepseek",
+     "rein": false,
+     "id": "053566ef55",
+     "titel": "Sodexo verlegt Deutschlandzentrale in den Mainzer Zollhafen"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "deepseek",
+     "rein": false,
+     "id": "b86677d274",
+     "titel": "Steht die Mainzer Galeria-Filiale vor dem Aus?"
+    },
+    {
+     "art": "artikel",
+     "ressort": "drogenhilfe",
+     "von": "claude",
+     "rein": true,
+     "id": "ff94116717",
+     "titel": "Bundesregierung beschließt Wohnungslosenbericht 2026"
+    },
+    {
+     "art": "artikel",
+     "ressort": "drogenhilfe",
+     "von": "claude",
+     "rein": true,
+     "id": "164d1ec22a",
+     "titel": "Städte fordern nach Kommunal-Dialog weiter Soforthilfe für ihre Haushalte"
     }
    ]
   }
