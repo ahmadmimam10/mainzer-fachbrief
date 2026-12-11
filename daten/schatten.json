@@ -6771,6 +6771,485 @@
      }
     }
    }
+  },
+  {
+   "datum": "2026-12-11",
+   "erstellt": "2026-12-11T04:10:37.115Z",
+   "kandidaten": 151,
+   "claude": {
+    "jugendhilfeplanung": [
+     {
+      "id": "4d6255bf1a",
+      "stufe": "aufmacher",
+      "titel": "Bundesregierung: Adoptionshilfegesetz von 2021 ist ein Erfolg"
+     },
+     {
+      "id": "8ee36d3ec4",
+      "stufe": "wichtig",
+      "titel": "Dezember-Plenum: Landtag bringt Haushalt 2027/2028 ein"
+     },
+     {
+      "id": "56534470a8",
+      "stufe": "wichtig",
+      "titel": "Land unterstreicht Stellenwert der Kindertagespflege"
+     },
+     {
+      "id": "fef514cf7c",
+      "stufe": "wichtig",
+      "titel": "Mehr als sparen: Wie Oberhausen Jugendhilfekosten besser steuern will"
+     },
+     {
+      "id": "b45d6a49f9",
+      "stufe": "kurz",
+      "titel": "„Pakt für Pirmasens“ gewinnt den Deutschen Kita-Preis 2026"
+     },
+     {
+      "id": "96dbdd77a0",
+      "stufe": "kurz",
+      "titel": "Kinderhilfswerk fordert bessere Qualität in Kitas und Ganztag"
+     },
+     {
+      "id": "5471931810",
+      "stufe": "kurz",
+      "titel": "Langzeitstudie zu Bildungswegen geflüchteter Kinder und Jugendlicher"
+     },
+     {
+      "id": "3a6c3a590f",
+      "stufe": "kurz",
+      "titel": "Bertelsmann: Junge Menschen fühlen sich in politischen Entscheidungen zu wenig berücksichtigt"
+     },
+     {
+      "id": "131012e269",
+      "stufe": "kurz",
+      "titel": "Bundesregierung hält an Altersgrenze für Social Media fest"
+     }
+    ],
+    "fruehe-hilfen": [
+     {
+      "id": "56534470a8",
+      "stufe": "aufmacher",
+      "titel": "Land unterstreicht Stellenwert der Kindertagespflege"
+     },
+     {
+      "id": "96dbdd77a0",
+      "stufe": "wichtig",
+      "titel": "Kinderhilfswerk fordert bessere Qualität in Kitas und Ganztag"
+     },
+     {
+      "id": "131012e269",
+      "stufe": "wichtig",
+      "titel": "Bundesregierung hält an Altersgrenze für Social Media fest"
+     },
+     {
+      "id": "4d6255bf1a",
+      "stufe": "wichtig",
+      "titel": "Bundesregierung: Adoptionshilfegesetz von 2021 ist ein Erfolg"
+     },
+     {
+      "id": "b45d6a49f9",
+      "stufe": "kurz",
+      "titel": "„Pakt für Pirmasens“ gewinnt den Deutschen Kita-Preis 2026"
+     }
+    ],
+    "quartiersmanagement": [
+     {
+      "id": "829764ba08",
+      "stufe": "aufmacher",
+      "titel": "Stadtrat beschleunigt kleinere Bauvorhaben"
+     },
+     {
+      "id": "0073a5208e",
+      "stufe": "wichtig",
+      "titel": "Über 15,6 Millionen Euro Städtebauförderung für Lahnstein, Oberwesel und Boppard"
+     },
+     {
+      "id": "f315f480fa",
+      "stufe": "wichtig",
+      "titel": "Binger Straße: Radfahrer ziehen vier Monate nach Eröffnung Bilanz"
+     },
+     {
+      "id": "145dd8b61a",
+      "stufe": "wichtig",
+      "titel": "OECD-Studien vergleichen Förderansätze für benachteiligte Quartiere"
+     },
+     {
+      "id": "ecbf795eee",
+      "stufe": "kurz",
+      "titel": "Mombach: LED-Flutlicht auf der Bezirkssportanlage, Solaranlage liefert weiter keinen Strom"
+     },
+     {
+      "id": "4cd2b6637c",
+      "stufe": "kurz",
+      "titel": "Neun Millionen Euro Förderbescheide für Stadtentwicklung in Trier"
+     },
+     {
+      "id": "dea371e387",
+      "stufe": "kurz",
+      "titel": "Fachveranstaltung in Cork: Impulse für den Sozialen Zusammenhalt"
+     },
+     {
+      "id": "d6fea66256",
+      "stufe": "kurz",
+      "titel": "Baugesetzbuch-Upgrade: schnellere Verfahren und handlungsstarke Kommunen"
+     },
+     {
+      "id": "fa931c15e3",
+      "stufe": "kurz",
+      "titel": "Livestream des Stadtrats: Koalition wirft OB falsche Kostenangaben vor"
+     },
+     {
+      "id": "7e039d89c9",
+      "stufe": "kurz",
+      "titel": "Weisenauer Brücke: Warum die Reparaturen so lange dauern"
+     }
+    ],
+    "drogenhilfe": [
+     {
+      "id": "65ec5592af",
+      "stufe": "aufmacher",
+      "titel": "REITOX-Bericht 2026 gibt Überblick zur Drogenlage in Deutschland"
+     },
+     {
+      "id": "fa2f2d4527",
+      "stufe": "wichtig",
+      "titel": "Wohnungslosenbericht 2026: Rund 520.000 Menschen in Deutschland wohnungslos"
+     },
+     {
+      "id": "9ebd500569",
+      "stufe": "kurz",
+      "titel": "Wohnungslosenbericht: Verbände warnen, Zahlen nicht als Entspannung zu deuten"
+     },
+     {
+      "id": "d12936cb4b",
+      "stufe": "kurz",
+      "titel": "DG-SAS-Newsletter Dezember 2026 mit Downloads im Überblick"
+     }
+    ]
+   },
+   "claudeHoer": {
+    "jugendhilfeplanung": "Guten Morgen, hier ist das Mainzer Boniblatt für die Jugendhilfeplanung am Freitag, 11. Dezember.\n\nDie Bundesregierung zieht eine positive Bilanz zum Adoptionshilfegesetz. Das Kabinett hat seine Stellungnahme zum Evaluationsbericht beschlossen. Das Ergebnis: Die Neuregelungen aus dem Jahr 2021 sind ein Erfolg.\n\nIm Landtag in Mainz geht es nächste Woche ums Geld. Am Mittwoch, 16. Dezember, und Donnerstag, 17. Dezember, tagt das Plenum. Im Mittelpunkt steht die Einbringung des Haushalts 2027 und 2028.\n\nZur Kindertagespflege: Beim dritten Fachtag in Mainz kamen rund 250 Fachleute zusammen. Staatssekretärin Jenny Groß sprach über Zukunftsperspektiven statt Existenzängste.\n\nAus Oberhausen kommt ein Blick auf steigende Jugendhilfekosten. Der Kämmerer setzt zuerst auf Sozialberichte und Prognosen, nicht allein auf Sparvorgaben.\n\nKurz notiert: Der Pakt für Pirmasens hat den Deutschen Kita-Preis 2026 in der Kategorie Kita-Bündnis gewonnen. Und eine Langzeitstudie zeigt die Bildungswege geflüchteter Kinder und Jugendlicher in Deutschland.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Schönes Wochenende, bis Montag.",
+    "fruehe-hilfen": "Guten Morgen, hier ist das Mainzer Boniblatt für die Frühen Hilfen, den Kinderschutz und die Familienbildung am Freitag, 11. Dezember.\n\nZuerst nach Mainz: Beim dritten Fachtag zur Kindertagespflege kamen rund 250 Kindertagespflegepersonen, Fachberatungen, Politik, Verwaltung und Wissenschaft zusammen. Staatssekretärin Jenny Groß unterstrich den Stellenwert der Kindertagespflege und sprach über Zukunftsperspektiven statt Existenzängste.\n\nDas Deutsche Kinderhilfswerk verlangt von Bund, Ländern und Kommunen größere Anstrengungen für Betreuung und Bildung in Kitas und im Ganztag an Grundschulen.\n\nBeim Medienschutz bleibt die Bundesregierung bei ihrer Linie. Sie hält an einer Altersgrenze für die Social-Media-Nutzung von Kindern und Jugendlichen fest, wie aus einer Antwort auf eine parlamentarische Anfrage hervorgeht.\n\nAußerdem hat das Kabinett seine Stellungnahme zum Evaluationsbericht über das Adoptionshilfegesetz beschlossen. Das Ergebnis: Die Neuregelungen aus dem Jahr 2021 sind ein Erfolg.\n\nKurz notiert: Der Pakt für Pirmasens hat den Deutschen Kita-Preis 2026 in der Kategorie Kita-Bündnis gewonnen.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Schönes Wochenende, bis Montag.",
+    "quartiersmanagement": "Guten Morgen, hier ist das Mainzer Boniblatt für das Quartiermanagement am Freitag, 11. Dezember.\n\nDer Mainzer Stadtrat hat kleinere Bauvorhaben beschleunigt. Über Vorhaben mit bis zu drei Wohnungen, etwa Aufstockung, Dach- oder Kellerausbau, soll die Stadt künftig selbst entscheiden, statt das zuständige Gremium zu befassen.\n\nZur Städtebauförderung: Staatssekretärin Vanessa Fischer hat im Rahmen der BUGA-Tour über 15 Millionen Euro an Lahnstein, Oberwesel und Boppard übergeben. Die Mittel stammen aus Städtebauförderung und Investitionsstock.\n\nIn der Binger Straße ziehen Radfahrer vier Monate nach der Eröffnung Bilanz. Es gibt Lob für die Stadt, aber auch Irritationen und Wünsche.\n\nDie OECD hat zwei Studien zu benachteiligten Quartieren veröffentlicht. Sie vergleichen gebietsbezogene Förderprogramme, darunter Sozialer Zusammenhalt und BIWAQ.\n\nKurz notiert: In Mombach leuchtet auf der Bezirkssportanlage jetzt LED-Flutlicht, die Solaranlage auf dem Tribünendach liefert aber noch keinen Strom. Trier erhält rund neun Millionen Euro für die Stadtentwicklung. Und zur Weisenauer Brücke ist unklar, wann der Verkehr wieder normal läuft.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Schönes Wochenende, bis Montag.",
+    "drogenhilfe": "Guten Morgen, hier ist das Mainzer Boniblatt für die Drogenhilfe am Freitag, 11. Dezember.\n\nDer Aufmacher: Die Deutsche Beobachtungsstelle für Drogen und Drogensucht hat am 23. November den REITOX-Bericht 2026 veröffentlicht. Er bietet einen umfassenden Überblick über die Datenlage zu illegalen Substanzen in Deutschland. Für die Arbeit vor Ort könnte das heißen: Der Bericht dient als Planungsgrundlage. Kommunale Drogenhilfe und Träger sollten prüfen, ob sich daraus Hinweise auf Konsummuster und Bedarfe ihrer Angebote ableiten lassen.\n\nDann der Wohnungslosenbericht 2026 der Bundesregierung. Danach sind rund 520.000 Menschen in Deutschland wohnungslos. Das Deutsche Institut für Urbanistik hat an dem Bericht mitgearbeitet. Weil sich die Zielgruppen von Wohnungslosen- und Suchthilfe stark überschneiden, dürfte der Bericht für die Abstimmung und Bedarfsplanung zwischen beiden Hilfesystemen relevant sein.\n\nKurz notiert: Betroffenenverbände warnen, die Zahlen des Wohnungslosenberichts nicht als Entspannung zu deuten. Außerdem ist der Dezember-Newsletter der Deutschen Gesellschaft für Soziale Arbeit in der Suchthilfe erschienen, mit Downloads im Überblick.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Schönes Wochenende, bis Montag."
+   },
+   "claudeTermine": [
+    {
+     "art": "fussball",
+     "tag": "2026-12-12",
+     "wann": "18:30 Uhr",
+     "titel": "FC Málaga – FC Barcelona",
+     "ort": "La Liga",
+     "url": "https://www.netzwelt.de/livestream/fussball/fc-barcelona.html"
+    },
+    {
+     "art": "fussball",
+     "tag": "2026-12-13",
+     "wann": "21 Uhr",
+     "titel": "Real Madrid – Osasuna",
+     "ort": "La Liga",
+     "url": "https://www.realmadrid.com/de-DE/news/fussball/erste-mannshaft/latest-news/los-seis-partidos-de-diciembre-29-11-2026"
+    },
+    {
+     "art": "kino",
+     "tag": "2026-12-17",
+     "wann": "",
+     "titel": "Dune: Part Three",
+     "ort": "Kinostart · Sci-Fi-Action",
+     "url": "https://www.filmstarts.de/filme-vorschau/de/week-2026-12-17/"
+    },
+    {
+     "art": "markt",
+     "tag": "2026-12-12",
+     "wann": "11 bis 21 Uhr",
+     "titel": "Historischer Mainzer Weihnachtsmarkt",
+     "ort": "Mainz, Domplätze",
+     "url": "https://mainz.de/en/angebote-entdecken/freizeit/feste-und-veranstaltungen/weihnachtsmarkt"
+    },
+    {
+     "art": "entdecken",
+     "tag": "2026-12-11",
+     "wann": "",
+     "titel": "Aussichtspunkt Brudersberg",
+     "ort": "Nierstein, Rheinhessen",
+     "url": "https://www.rheinhessen.de/en/a-viewpoint-brudersberg-quotmost-beautiful-wine-viewquot"
+    },
+    {
+     "art": "spieltipp",
+     "tag": "2026-12-11",
+     "wann": "",
+     "titel": "Balatro",
+     "ort": "PC, Switch · Indie",
+     "url": "https://www.pcgames.de/Balatro-Spiel-74544/Tests/Review-Wertung-Rogue-Like-Poker-Steam-1441510/2/"
+    }
+   ],
+   "modelle": {
+    "deepseek-flash": {
+     "denken": "max (Suche: high)",
+     "tarif": "Nebenzeit",
+     "anweisungen": "af947ab7",
+     "sekunden": 279,
+     "usd": 0.06947,
+     "tokens": {
+      "eingabe": 58545,
+      "cache": 215424,
+      "ausgabe": 68816
+     },
+     "verstoesse": [],
+     "ressorts": {
+      "jugendhilfeplanung": [
+       {
+        "id": "4d6255bf1a",
+        "stufe": "aufmacher",
+        "titel": "Bundeskabinett: Adoptionshilfegesetz hat sich bewährt",
+        "thema": "Adoptionshilfe"
+       },
+       {
+        "id": "3a6c3a590f",
+        "stufe": "wichtig",
+        "titel": "Bertelsmann-Studie: Junge Menschen fühlen sich politisch zu wenig berücksichtigt",
+        "thema": "Jugendbeteiligung"
+       },
+       {
+        "id": "56534470a8",
+        "stufe": "wichtig",
+        "titel": "Fachtag in Mainz: Staatssekretärin Groß betont Stellenwert der Kindertagespflege",
+        "thema": "Kindertagespflege"
+       },
+       {
+        "id": "fef514cf7c",
+        "stufe": "wichtig",
+        "titel": "Oberhausen will Jugendhilfekosten mit Sozialberichten und Prognosen steuern",
+        "thema": "Jugendhilfekosten"
+       },
+       {
+        "id": "5471931810",
+        "stufe": "kurz",
+        "titel": "Langzeitstudie zeigt Bildungswege geflüchteter Kinder und Jugendlicher",
+        "thema": "Bildungsintegration"
+       },
+       {
+        "id": "b45d6a49f9",
+        "stufe": "kurz",
+        "titel": "Deutscher Kita-Preis 2026 geht an den Pakt für Pirmasens",
+        "thema": "Deutscher Kita-Preis"
+       },
+       {
+        "id": "96dbdd77a0",
+        "stufe": "kurz",
+        "titel": "Deutsches Kinderhilfswerk fordert mehr Qualität in Kitas und Ganztagsbetreuung",
+        "thema": "Kita-Qualität"
+       },
+       {
+        "id": "d4def8b3f8",
+        "stufe": "kurz",
+        "titel": "Expertise: Traditionelle Männerbilder erschweren den Umgang mit Einsamkeit",
+        "thema": "Einsamkeit"
+       }
+      ],
+      "fruehe-hilfen": [
+       {
+        "id": "56534470a8",
+        "stufe": "aufmacher",
+        "titel": "Fachtag in Mainz: Kindertagespflege als Zukunftsperspektive für Familien",
+        "thema": "Kindertagespflege"
+       },
+       {
+        "id": "131012e269",
+        "stufe": "wichtig",
+        "titel": "Bundesregierung hält an Altersgrenze für Social Media fest",
+        "thema": "Jugendmedienschutz"
+       },
+       {
+        "id": "b45d6a49f9",
+        "stufe": "wichtig",
+        "titel": "Pakt für Pirmasens gewinnt Deutschen Kita-Preis 2026",
+        "thema": "Deutscher Kita-Preis"
+       },
+       {
+        "id": "96dbdd77a0",
+        "stufe": "kurz",
+        "titel": "Deutsches Kinderhilfswerk fordert mehr Qualität in Kitas und Ganztagsbetreuung",
+        "thema": "Kita-Qualität"
+       }
+      ],
+      "quartiersmanagement": [
+       {
+        "id": "829764ba08",
+        "stufe": "aufmacher",
+        "titel": "Stadtrat beschließt schnellere Genehmigung kleinerer Bauvorhaben",
+        "thema": "Bauvorhaben"
+       },
+       {
+        "id": "7e039d89c9",
+        "stufe": "wichtig",
+        "titel": "Reparaturen auf der Weisenauer Brücke dauern länger",
+        "thema": "Weisenauer Brücke"
+       },
+       {
+        "id": "0073a5208e",
+        "stufe": "wichtig",
+        "titel": "15,6 Millionen Euro Städtebauförderung für Lahnstein, Oberwesel und Boppard",
+        "thema": "Städtebauförderung"
+       },
+       {
+        "id": "145dd8b61a",
+        "stufe": "wichtig",
+        "titel": "OECD-Studien vergleichen gebietsbezogene Förderansätze für benachteiligte Quartiere",
+        "thema": "OECD-Studien"
+       },
+       {
+        "id": "ecbf795eee",
+        "stufe": "kurz",
+        "titel": "Mombacher Bezirkssportanlage leuchtet jetzt mit LED-Flutlicht",
+        "thema": "Mombach"
+       },
+       {
+        "id": "4cd2b6637c",
+        "stufe": "kurz",
+        "titel": "Neun Millionen Euro Städtebauförderung für Trier",
+        "thema": "Städtebauförderung"
+       },
+       {
+        "id": "dea371e387",
+        "stufe": "kurz",
+        "titel": "Internationaler Fachaustausch zu Quartiersentwicklung in Cork",
+        "thema": "Sozialer Zusammenhalt"
+       },
+       {
+        "id": "f315f480fa",
+        "stufe": "kurz",
+        "titel": "Radfahrer ziehen Bilanz zur neuen Binger Straße",
+        "thema": "Binger Straße"
+       }
+      ],
+      "drogenhilfe": [
+       {
+        "id": "65ec5592af",
+        "stufe": "aufmacher",
+        "titel": "REITOX-Bericht 2026: Überblick über die Datenlage zu illegalen Substanzen",
+        "thema": "REITOX-Bericht"
+       },
+       {
+        "id": "fa2f2d4527",
+        "stufe": "wichtig",
+        "titel": "Wohnungslosenbericht 2026: Rund 520.000 Menschen in Deutschland wohnungslos",
+        "thema": "Wohnungslosigkeit"
+       },
+       {
+        "id": "2476f5e437",
+        "stufe": "kurz",
+        "titel": "Sachsen-Anhalt: Finanzminister erlässt Haushaltssperre",
+        "thema": "Haushaltssperre"
+       }
+      ]
+     },
+     "hoer": {
+      "jugendhilfeplanung": "Guten Morgen, hier ist das Mainzer Boniblatt für die Jugendhilfeplanung am Freitag, 11. Dezember.\n\nDas Bundeskabinett hat seine Stellungnahme zum Evaluationsbericht des Adoptionshilfegesetzes beschlossen. Die Bundesregierung bewertet die Neuregelungen aus dem Jahr 2021 als Erfolg. Das Fazit zu den Regeln für Adoptionen fällt damit positiv aus. Grundlage ist der Evaluationsbericht, der die Neuregelungen unter die Lupe genommen hat.\n\nEine neue Studie der Bertelsmann-Stiftung richtet den Blick auf junge Menschen. Sie zeigt, dass sich viele von ihnen bei politischen Entscheidungen zu wenig berücksichtigt sehen. Laut der Studie hat das Folgen für ihre Demokratiezufriedenheit.\n\nIn Mainz kamen rund 250 Kindertagespflegepersonen, Fachberatungen sowie Vertreter aus Politik, Verwaltung und Wissenschaft zusammen. Der Fachtag drehte sich um die Zukunft der Kindertagespflege. Staatssekretärin Groß betonte dabei den Stellenwert dieses Angebots.\n\nAus Oberhausen kommt ein Ansatz für die Steuerung der Jugendhilfekosten. Der Kämmerer der Stadt setzt auf Sozialberichte und Prognosen. Statt allein mit Sparvorgaben zu reagieren, sollen Daten und Vorausschau die Entscheidungen tragen.\n\nKurz notiert: Der Deutsche Kita-Preis 2026 geht an den Pakt für Pirmasens. Das Deutsche Kinderhilfswerk fordert mehr Qualität in Kitas und in der Ganztagsbetreuung. Eine Expertise zeigt, dass traditionelle Männerbilder den Umgang mit Einsamkeit erschweren. Und eine Langzeitstudie zeichnet die Bildungswege geflüchteter Kinder und Jugendlicher nach.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis Montag.",
+      "fruehe-hilfen": "Guten Morgen, hier ist das Mainzer Boniblatt für die Frühen Hilfen, den Kinderschutz und die Familienbildung am Freitag, 11. Dezember.\n\nIn Mainz haben rund 250 Kindertagespflegepersonen, Fachberatungen sowie Vertreter aus Politik und Verwaltung beraten, wie Kindertagespflege Familien unterstützt und Zukunftsperspektiven sichert. Der Fachtag rückte die Frage in den Mittelpunkt, was Kindertagespflege für Familien leistet und wie sie sich weiterentwickeln kann. Vertreter aus Politik und Verwaltung tauschten sich mit Fachberatungen und Kindertagespflegepersonen aus.\n\nBeim Schutz junger Menschen im Netz bleibt die Bundesregierung bei ihrer Linie. Sie hält an einer Altersgrenze für die Social-Media-Nutzung von Kindern und Jugendlichen fest. Das geht aus einer Antwort an den Bundestag hervor.\n\nDer Pakt für Pirmasens erhält den Deutschen Kita-Preis 2026. Ausgezeichnet wird er in der Kategorie Kita-Bündnis. Das Preisgeld liegt bei 25.000 Euro. In dieser Kategorie werden Bündnisse gewürdigt, die sich für Kitas und frühe Bildung engagieren.\n\nKurz notiert: Das Deutsche Kinderhilfswerk fordert mehr Qualität in Kitas und in der Ganztagsbetreuung.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis Montag.",
+      "quartiersmanagement": "Guten Morgen, hier ist das Mainzer Boniblatt für das Quartiermanagement am Freitag, 11. Dezember.\n\nDer Stadtrat hat beschlossen, dass die Stadt Bauvorhaben mit bis zu drei Wohnungen künftig selbst genehmigt. Das gilt etwa für Aufstockungen, für den Dachausbau oder für den Ausbau von Kellern. Für solche Vorhaben entscheidet Mainz damit schneller als bisher.\n\nAuf der Weisenauer Brücke dauern die Reparaturen länger. Seit einem schweren Unfall im Juli ist der Radweg auf der Brücke gesperrt, und der Autobahnverkehr ist eingeschränkt. Ein Ende der Arbeiten ist noch nicht absehbar.\n\n15,6 Millionen Euro Städtebauförderung gehen an Lahnstein, Oberwesel und Boppard. Staatssekretärin Vanessa Fischer übergab die Mittel im Rahmen der Tour zur Bundesgartenschau. Das Geld soll die weitere Entwicklung der drei Städte im Oberen Mittelrheintal tragen.\n\nZwei neue Studien der OECD vergleichen gebietsbezogene Förderansätze für benachteiligte Quartiere. Sie geben einen internationalen Überblick über solche Programme, darunter das Programm Sozialer Zusammenhalt und BIWAQ.\n\nKurz notiert: Die Mombacher Bezirkssportanlage leuchtet jetzt mit LED-Flutlicht. Trier erhält neun Millionen Euro Städtebauförderung. In Cork tauschten sich Fachleute international über Quartiersentwicklung aus. Und Radfahrer ziehen eine Bilanz zur neuen Binger Straße.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis Montag.",
+      "drogenhilfe": "Guten Morgen, hier ist das Mainzer Boniblatt für die Drogenhilfe am Freitag, 11. Dezember.\n\nDer REITOX-Bericht 2026 bietet einen umfassenden Überblick über die Datenlage zu illegalen Substanzen und zum Drogenkonsum in Deutschland. Er stammt von der Deutschen Beobachtungsstelle für Drogen und Drogensucht. Relevant ist er, weil er Konsummuster und Marktentwicklungen für Deutschland zusammenträgt. Für die Drogenhilfe vor Ort heißt das voraussichtlich: Der Bericht liefert eine aktuelle Grundlage, um diese Entwicklungen einzuordnen. Ob sich daraus neue Bedarfe für Beratung und Prävention ergeben, wäre zu prüfen.\n\nDer Wohnungslosenbericht 2026 der Bundesregierung beziffert die Zahl der wohnungslosen Menschen in Deutschland auf rund 520.000. An dem Bericht hat das Deutsche Institut für Urbanistik mitgearbeitet. Für die Suchthilfe ist er relevant, weil sich Wohnungslosigkeit und Sucht in der Praxis häufig überschneiden. Das könnte bedeuten, dass der Bericht die Diskussion um niedrigschwellige Hilfen und um die Kältehilfe belebt. Für die kommunale Drogenhilfe spricht er dafür, die Zusammenarbeit mit der Wohnungslosenhilfe zu prüfen.\n\nKurz notiert: Der Finanzminister von Sachsen-Anhalt hat eine Haushaltssperre erlassen.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis Montag."
+     },
+     "hintergrund": {
+      "suchen": 0,
+      "abrufe": 0,
+      "hinweis": "alle Ressorts haben mindestens 3 Meldungen – kein Hintergrund nötig"
+     },
+     "gremien": {
+      "tokens": {
+       "eingabe": 1915,
+       "cache": 4736,
+       "ausgabe": 3409
+      },
+      "usd": 0.00235,
+      "sekunden": 14,
+      "verstoesse": [],
+      "sitzungen": {
+       "4962": {
+        "gremium": "Stadtrat",
+        "datum": "2026-12-16",
+        "punkte": 3,
+        "claude": {
+         "vorschau": true,
+         "ressorts": {
+          "jugendhilfeplanung": "Auf der Tagesordnung: Haushaltssatzung und Stellenplan 2027.",
+          "quartiersmanagement": "Auf der Tagesordnung: Haushaltssatzung und Stellenplan 2027.",
+          "drogenhilfe": "Auf der Tagesordnung: Haushalt 2027 und Änderung der Vergnügungssteuersatzung zum 1.1.2027."
+         }
+        },
+        "deepseek": {
+         "vorschau": true,
+         "ressorts": {
+          "jugendhilfeplanung": "Auf der Tagesordnung: Haushaltsplan 2027 – Beschluss über Haushaltssatzung und Stellenplan, Jugendhilfeetat betroffen.",
+          "quartiersmanagement": "Auf der Tagesordnung: Haushaltsplan 2027 (Haushaltssatzung, Stellenplan); Änderung der Vergnügungssteuersatzung zum 1.1.2027."
+         }
+        }
+       }
+      }
+     },
+     "termine": {
+      "tokens": {
+       "eingabe": 34847,
+       "cache": 205056,
+       "ausgabe": 13668
+      },
+      "usd": 0.03279,
+      "sekunden": 67.1,
+      "suchen": 15,
+      "abrufe": 10,
+      "verstoesse": [],
+      "termine": [
+       {
+        "art": "fussball",
+        "tag": "2026-12-12",
+        "wann": "18:30 Uhr",
+        "titel": "Málaga – FC Barcelona",
+        "ort": "La Liga",
+        "url": "https://www.si.com/es-us/el-calendario-de-los-proximos-5-partidos-del-barcelona-tras-vencer-2-1-al-man-city"
+       },
+       {
+        "art": "fussball",
+        "tag": "2026-12-13",
+        "wann": "21 Uhr",
+        "titel": "Real Madrid – Osasuna",
+        "ort": "La Liga",
+        "url": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/el-real-madrid-osasuna-se-jugara-el-domingo-13-de-diciembre-a-las-21-00-h-23-11-2026"
+       },
+       {
+        "art": "serie",
+        "tag": "2026-12-16",
+        "wann": "",
+        "titel": "A Deadly Affair: Der Fall Pamela Smart",
+        "ort": "Netflix · Doku",
+        "url": "https://www.tvspielfilm.de/news/streaming/neu-bei-netflix-diese-serien-und-filme-lohnen-sich,8941871,ApplicationArticle.html"
+       },
+       {
+        "art": "neu",
+        "tag": "2026-12-11",
+        "wann": "",
+        "titel": "Piano Piano – neues Café Gonsenheim",
+        "ort": "Mainz-Gonsenheim",
+        "url": "https://www.merkurist.de/mainz/gastronomie"
+       },
+       {
+        "art": "markt",
+        "tag": "2026-12-12",
+        "wann": "",
+        "titel": "Weihnachtsmarkt am Mainzer Dom",
+        "ort": "Mainz, Domplätze",
+        "url": "https://www.mainz.de/angebote-entdecken/freizeit/feste-und-veranstaltungen/weihnachtsmarkt"
+       },
+       {
+        "art": "entdecken",
+        "tag": "2026-12-11",
+        "wann": "",
+        "titel": "XXL-Bank am Niersteiner Wartturm",
+        "ort": "Nierstein, Rheinhessen",
+        "url": "https://www.rlp-tourismus.com/de/infosystem/infosystem/XXL-Bank_Nierstein/infosystem.html"
+       }
+      ]
+     }
+    }
+   }
   }
  ],
  "info": "DeepSeek-Schattenlauf, geschrieben von werkzeuge/schatten.mjs. Je Ausgabe: Claudes Arbeit und die von DeepSeek aus denselben Vorgaben – Auswahl, Hintergrund, Hörfassung, Gremien-Notizen, „Was geht?“ – mit Tokens, Kosten in US-Dollar und den Regelverstößen nach derselben Prüfung wie bei Claude (redaktion.mjs)."
