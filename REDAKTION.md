@@ -229,14 +229,20 @@ Englische Quellen (z. B. EUDA): `titel`, `kurz` und `bedeutung` auf Deutsch schr
   aufnehmen – die Seite zeigt die nächste Sitzung automatisch im Kasten „Gremien“. Was in den Sitzungen für die
   Ressorts wichtig ist, steht in den **Gremien-Notizen** (Abschnitt unten).
 - **Doppelte Meldungen** (dieselbe Nachricht bei mehreren Quellen, z. B. Bundesministerium und NZFH, Stadt Mainz
-  und Merkurist): nur einmal aufnehmen, bevorzugt die Originalquelle (Ministerium, Stadt, Institut). Gibt es keine oder
-  mehrere gleichwertige Fassungen (zum Beispiel zwei Zeitungsberichte), die, die in der Kandidatenliste zuerst steht – so
-  entscheiden beide Redaktionen gleich.
+  und Merkurist): nur einmal aufnehmen, bevorzugt die Originalquelle (Ministerium, Stadt, Institut). Veröffentlichen mehrere
+  Stellen selbst, gilt die **handelnde**: wer fördert, beschließt, die Studie oder den Appell herausgibt (Landesförderung für
+  Mainz: das Land; Appell mehrerer Verbände: ein Verband, der ihn unterzeichnet hat, nicht ein Portal, das darüber berichtet).
+  Ein Beitrag aus sozialen Netzwerken zählt nur, wenn es keine andere Fassung gibt. Gibt es keine oder mehrere gleichwertige
+  Fassungen (zum Beispiel zwei Zeitungsberichte), die, die in der Kandidatenliste zuerst steht – so entscheiden beide
+  Redaktionen gleich.
 - **Eine Meldung darf am selben Tag in mehreren Ressorts stehen** – in zwei, drei oder allen vier, wenn sie für jedes davon
   relevant ist (Vorgabe des Herausgebers vom 1.12.2026). Jedes Ressort wird für sich zusammengestellt: Eine Meldung fehlt
   nicht deshalb, weil sie schon in einem anderen steht. Stufe, Dachzeile und – in der Drogenhilfe – `bedeutung` dürfen je
   Ressort verschieden sein, weil dieselbe Nachricht für jedes Fach etwas anderes heißt. Maßstab bleibt das Profil des
-  Ressorts: nicht kopieren, nur um zu füllen.
+  Ressorts: nicht kopieren, nur um zu füllen. Fast immer in beide gehören: **Kita** (Kita-Gesetze, Kita-Plätze, Schließung
+  einer Kita, Kita-Fachkräfte und Studien dazu, Prognosen zu Kinderzahlen) und Familienleistungen (Elterngeld,
+  Unterhaltsvorschuss) – Jugendhilfeplanung **und** Frühe Hilfen; Mainzer Haushalt und Schulen – Jugendhilfeplanung **und**
+  Quartiermanagement.
 - **Forderungen und Appelle** von Verbänden, Stiftungen, Initiativen oder Parteien: Allgemeine Forderungen ohne konkreten
   Anlass bleiben draußen (Kinderrechte ins Grundgesetz, mehr Mitbestimmung, Zehn-Punkte-Pläne). Stellungnahmen zu einem
   laufenden Vorhaben – Gesetzentwurf, Reform, Haushalt, Kürzung bei Leistungen für Familien und junge Menschen (Elterngeld,

@@ -387,3 +387,124 @@ Ausgabe; mit `--datum=2026-12-03`: Auswahl 27 018 Zeichen Regeln / 133 Kandidate
 90 %)? Steigt die Vollständigkeit über 80 % (Mehrfachnennung, Quartiermanagement)? Wie viel Indirektes nimmt die Drogenhilfe –
 und bleibt es bei höchstens einer Meldung zu Kommunalfinanzen? Stimmen beide bei Aktionen überein? Weitere Belege zu
 Wiederholungen sammeln; ein Nachtest dazu vor Runde 4 wäre sinnvoll.
+
+### Runde 3 (4.–10. Dezember 2026) – Anpassung am 11. Dezember
+
+Die erste Runde mit den Anweisungen vom 3./4.12. (Feld `anweisungen`: `8cc22aff` am 4., 7. und 8.12., `4ebcc3fd` am 9. und
+10.12. – der Wechsel kam nur vom neuen Abschnitt „Mischung“ in „Was geht?“ vom 8.12., die Auswahlregeln waren gleich). Der
+Dienst war aus der Cloud nicht erreichbar (`stimmen.mjs holen`: „fetch failed“); ausgewertet wurde
+`daten/abgleich-stimmen.json` (Stand 10.12., 01:27 UTC): 4 von 5 Ausgaben mit Häkchen, der 10.12. ohne.
+
+**Kennzahlen** (`node werkzeuge/stimmen.mjs abgleich --runde=3`):
+
+| | Runde 1 | Runde 2 | Runde 3 |
+|---|---|---|---|
+| Übereinstimmung (DeepSeek wählt, was Claude wählt) | 64 % | 65 % | **78 %** (83 von 107; DeepSeek 119) |
+| Treffer | Claude 90 % · DeepSeek 96 % | Claude 87 % · DeepSeek 88 % | Claude **98 %** · DeepSeek **89 %** |
+| Vollständigkeit | Claude 91 % · DeepSeek 74 % | Claude 88 % · DeepSeek 78 % | Claude **83 %** · DeepSeek **84 %** |
+| Einzelgänger, die rein sollen | nur Claude 73 % · nur DeepSeek 77 % | nur Claude 62 % · nur DeepSeek 52 % | nur Claude 89 % (16 von 18) · nur DeepSeek 61 % (17 von 28) |
+| Gremien-Notizen angekreuzt | 11 von 11 je Seite | – | – (eine Sitzung verglichen, keine abweichende Notiz) |
+
+Je Ausgabe gemeinsam/Claude/DeepSeek: 4.12. 20/26/28 · 7.12. 20/22/28 · 8.12. 15/20/22 · 9.12. 13/18/18 · 10.12. 15/21/23.
+
+Die Anweisungen haben gewirkt: Die Übereinstimmung stieg um 13 Punkte, DeepSeeks Vollständigkeit erstmals über 80 %
+(Mehrfachnennung), kein Füllstoff aus Aktionen und Bewerbungsaufrufen mehr, in der Drogenhilfe keine Kommunalfinanzen als
+Lückenfüller. Nicht erreicht: DeepSeeks Treffer (89 %, Ziel über 90 %) – die 11 nicht gewollten Meldungen sind fast alle
+Kleinkram in der Jugendhilfeplanung (Muster 3), wo DeepSeek mit 8 bis 11 Meldungen mehr nimmt als Claude (7 bis 8).
+Claudes Vollständigkeit sank, weil Claude Kita-Themen nicht in die Frühen Hilfen setzte (Muster 1) und weil bei doppelten
+Meldungen die Fassung DeepSeeks als „verpasst“ zählt (Muster 2).
+
+**Regelverstöße DeepSeeks** (`verstoesse`, `gremien.verstoesse`, `termine.verstoesse`, keine `fehler`): **1 in 5 Ausgaben**
+(Runde 2: 2 echte in 5). 9.12.: „drogenhilfe[2]: „bedeutung“ ist länger als 280 Zeichen“ – im selbst recherchierten
+Hintergrundstück (DHS-Umfrage zur Finanzierung der Suchtberatung); die Hintergrund-Anweisung nennt die Länge nur über den
+Abschnitt „Felder je Meldung“. Hörfassungen 934 bis 2223 Zeichen (✓), „Was geht?“ 6 bis 8 Termine ohne Verstoß (auch nach der
+neuen Mischungspflicht ab 9.12.), Gremien ohne Verstoß, keine Ausfälle, keine vertippten Kennungen.
+
+**Muster in den Häkchen**
+
+1. *Claude setzt Kita-Themen nur in die Jugendhilfeplanung* (6 DeepSeek-Meldungen in den Frühen Hilfen angekreuzt): SVR zum
+   Kita-Qualitätsgesetz und OECD-Studie zu Kita-Fachkräften (4.12.), Schließung der Kita Liebfrauen in der Neustadt (7.12.,
+   Claude in Jugendhilfeplanung und Quartiermanagement), die OECD-Studie erneut (8. und 9.12.), Bertelsmann-Prognose zu
+   sinkenden Kinderzahlen (9.12.). DeepSeek hat das seit dem 3.12. in Hinweis 2, Claude nur die allgemeine Regel zur
+   Mehrfachnennung → Regel für beide geschärft.
+2. *Verschiedene Fassungen derselben Nachricht* (3 Paare, je beide angekreuzt – kein inhaltlicher Unterschied, aber 6
+   Einzelgänger): Landesförderung von 1,9 Mio. Euro für Innenstadt und Rheinufer (4.12.: Claude die Meldung des Ministeriums,
+   DeepSeek die gleichlautende der Stadt, die zuerst steht), 126 Wohnungen am Hartenberg (8.12.: Claude den Mastodon-Beitrag
+   der Stadt, DeepSeek den AZ-Bericht, der zuerst steht), Appell der Fachverbände für Erziehungshilfen (9.12.: Claude die
+   Fassung eines Fachportals, DeepSeek die des unterzeichnenden Verbands, die zuerst steht). Die Regel „Doppelte Meldungen“
+   sagt nicht, welche Stelle die Originalquelle ist, wenn mehrere selbst veröffentlichen, und nichts zu Beiträgen aus
+   sozialen Netzwerken → geschärft.
+3. *DeepSeek nimmt in der Jugendhilfeplanung Kleinkram* (8 nicht angekreuzt, dazu 1 bei Claude): Landtagsausschuss zum
+   Freundschaftsvertrag der Jugendbeiräte mit Oppeln, IHK warnt vor höherer Gewerbesteuer, BAJ-Meldung zu Nikotin und Cannabis
+   (in der Drogenhilfe gemeinsam), Ministerin trifft neu besetzten Landesbeirat, Bundesjugendring sieht Forderungen
+   aufgegriffen, Sammelband zur Jugendbeteiligung, DJI-Forschungsnotiz „nicht nur Wähler von morgen“, Bundesregierung
+   informiert über Unterhalt im Ausland; bei Claude der Nationale Kinder- und Jugendgipfel. Hinweis 3 („nicht zu streng“)
+   und der Richtwert 8 bis 10 schieben DeepSeek nach oben; keine Regel sagt, wo die Grenze nach unten liegt → Hinweis 10 neu,
+   Richtwert gesenkt. (Am 10.12., ohne Häkchen, nahm DeepSeek 11 Meldungen, darunter eine DJI-Fachtagung und Ausbildungszahlen.)
+4. *DeepSeek ist bei Kommunalfinanzen jetzt zu streng* (Claude 3× in der Drogenhilfe angekreuzt, DeepSeek 0×): Kommunalbericht
+   mit Forderung nach Entlastung (4.12.), Städtetag „Finanzkrise zur Chefsache“ (8.12.), „Kommunen beim Bundeskanzler: Auch OB
+   Haase ist enttäuscht“ (9.12., dazu im Quartiermanagement). Die Schärfung vom 4.12. („nicht Folgemeldungen zum selben Bericht,
+   Appelle von Politikern“) ist damit widerlegt – nicht gewollt waren in Runde 2 eine Defizitzahl als Aufmacher und eine
+   zweite Meldung am selben Tag. Claude hält „höchstens eine am Tag“ ein. Umgekehrt nahm DeepSeek am 8.12. „OB Haase wirbt in
+   Berlin“ in Jugendhilfeplanung und Quartiermanagement (angekreuzt), Claude nicht → Hinweise 2 und 6 geschärft.
+5. *Mediennutzung in der Drogenhilfe* (DeepSeek, 2 nicht angekreuzt): Kinderärzte für bildschirmfreies Aufwachsen (4.12.),
+   JIM-Studie zur passiven Social-Media-Nutzung (7.12.). Das Profil nennt Mediensucht, nicht Mediennutzung → Hinweis 6 geschärft.
+6. *Quartiermanagement:* DeepSeek verpasste zwei Umnutzungen großer Gebäude in der Innenstadt (ADAC-Haus, Karstadt-Sport wird
+   Kulturhaus, 4.12.) → Hinweis 5 um ein Beispiel ergänzt. Claude verpasste Einzelnes, das das Profil schon nennt (Vermisste aus
+   Hartenberg-Münchfeld, Transferwerkstatt „Sozialer Zusammenhalt“, Karte zum Wohnungsbau) und nahm einen Ausleih-Rekord von
+   meinRad (nicht gewollt, schon geregelt) – Einzelfälle, keine Änderung.
+7. *Wiederholungen* (offen seit Runde 1): diesmal Belege **für** Folgemeldungen – die OECD-Kita-Studie am 4., 8. und 9.12. aus
+   verschiedenen Quellen jedes Mal angekreuzt, der Fachverbände-Appell am 8. und 9.12. ebenso. Zusammen mit Runde 1 und 2 gibt
+   es keine Linie, die eine Regel tragen würde – weiter keine; ein Nachtest dazu ist nicht nötig.
+8. *Aktionen* (neue Regel vom 4.12.): keine abweichende Wahl mehr – beide halten sich daran. *Indirektes in der Drogenhilfe:*
+   DeepSeek nahm 0 bis 2 am Tag (Kältehilfe, Obdachlose EU-Bürger, Razzia im Rockermilieu) – im Rahmen. Einzelfall ohne Regel:
+   Claudes Urteil gegen Hells Angels in Spanien (Kokain) war gewollt.
+
+**Änderungen** (eine neue Regel, sieben geschärfte; Gewichtung und Gremien-Notizen unverändert – keine Belege)
+
+- `REDAKTION.md`, „Auswahlregeln“, Regel zur Mehrfachnennung, geschärft (Muster 1): vorher endete sie mit „… Maßstab bleibt
+  das Profil des Ressorts: nicht kopieren, nur um zu füllen.“ → nachher ergänzt um „Fast immer in beide gehören: **Kita**
+  (Kita-Gesetze, Kita-Plätze, Schließung einer Kita, Kita-Fachkräfte und Studien dazu, Prognosen zu Kinderzahlen) und
+  Familienleistungen (Elterngeld, Unterhaltsvorschuss) – Jugendhilfeplanung **und** Frühe Hilfen; Mainzer Haushalt und
+  Schulen – Jugendhilfeplanung **und** Quartiermanagement.“
+- `REDAKTION.md`, „Auswahlregeln“, „Doppelte Meldungen“, geschärft (Muster 2): nach „… bevorzugt die Originalquelle
+  (Ministerium, Stadt, Institut).“ neu: „Veröffentlichen mehrere Stellen selbst, gilt die **handelnde**: wer fördert,
+  beschließt, die Studie oder den Appell herausgibt (Landesförderung für Mainz: das Land; Appell mehrerer Verbände: ein
+  Verband, der ihn unterzeichnet hat, nicht ein Portal, das darüber berichtet). Ein Beitrag aus sozialen Netzwerken zählt nur,
+  wenn es keine andere Fassung gibt.“ Der Rest (bei Gleichwertigem die zuerst stehende) bleibt.
+- `daten/deepseek-hinweise.md`, Hinweis 1, geschärft (Muster 3): „Jugendhilfeplanung 8 bis 10“ → „Jugendhilfeplanung 7 bis 9“
+  (Claude in Runde 3: 7 bis 8 bei 98 % Treffer).
+- Hinweis 2, geschärft (Muster 4): „Mainzer Haushalt, Stadtrat, Schulen und Schulbau in Mainz: …“ → „Mainzer Haushalt,
+  Stadtrat, Schulen und Schulbau in Mainz, Mainzer Stimmen zur Finanznot der Kommunen (OB, Kämmerer): Jugendhilfeplanung
+  **und** Quartiermanagement.“
+- Hinweis 5, geschärft (Muster 6): „… große Entwicklungsflächen – meist `kurz`“ → „… große Entwicklungsflächen, neue Nutzung
+  großer Gebäude in der Innenstadt (Kaufhaus, Bürohaus) – meist `kurz`“.
+- Hinweis 6, geschärft (Muster 4 und 5): vorher „Kommunalfinanzen höchstens eine, nur wenn sie Sozialausgaben, Träger oder
+  Beratung ausdrücklich nennt – nicht Defizite allein, Folgemeldungen zum selben Bericht, Appelle von Politikern. Nicht:
+  Polizei-Einzelmeldungen, Jugendschutz ohne Suchtmittel.“ → nachher „… – und eine Meldung zu Kommunalfinanzen, wenn es Neues
+  gibt (Kommunalbericht, Städtetag, Treffen mit Bund oder Land, Mainzer OB; nie Aufmacher). Nicht: Polizei-Einzelmeldungen,
+  Jugendschutz ohne Suchtmittel, Mediennutzung und Bildschirmzeit ohne Sucht (Social Media, Bildschirmfrei-Appelle).“ Sonst
+  gleicher Inhalt, kürzer gefasst (fünf Zeilen).
+- Hinweis 8, geschärft (Regelverstoß 9.12.): „Kennungen genau abschreiben.“ → „Kennungen und Längen genau.“ mit dem Zusatz
+  „Die Längen aus „Felder je Meldung“ gelten auch für Hintergrundstücke: „bedeutung“ 40 bis 280 Zeichen, „kurz“ 30 bis 220 –
+  zähle nach (am 9.12. war eine „bedeutung“ im Hintergrund zu lang).“
+- Hinweis 10, **neu** (Muster 3): „**Jugendhilfeplanung: Steuerung statt Kleinkram.** Nicht aufnehmen: Antrittsbesuche und
+  Sitzungen ohne Ergebnis zu Randthemen (Ministerin trifft Beirat, Ausschuss „befasst sich“ mit einer Partnerschaft),
+  Verbandsleben, Sammelbände und kurze Forschungsnotizen, Verbände, die sich für Aufgegriffenes loben, Service-Hinweise der
+  Bundesregierung. Beteiligung junger Menschen gehört hinein, wenn es einen Beschluss, neue Daten oder ein Mainzer Vorhaben
+  gibt.“
+
+Nicht geändert: Hinweis 3 („nicht zu streng“) bleibt – das Verpasste aus Runde 1 kam nicht wieder; Hinweis 10 zieht nur die
+Grenze nach unten. Keine Regel zu Wiederholungen (Muster 7), nichts zu Hörfassung, Aktionen oder Gremien. Die Datei hat jetzt
+zehn Hinweise.
+
+**Prüfung:** `redaktion.mjs vorbereiten` ✓ (141 Kandidaten für den 11.12.), `schatten.mjs --probe` ✓ (heute noch keine
+Ausgabe; mit `--datum=2026-12-10`: Auswahl 28 499 Zeichen Regeln / 134 Kandidaten, Hörfassung 4 Ressorts, „Was geht?“ ✓;
+die geschärften Regeln und Hinweis 10 stehen in DeepSeeks Anweisungen), `seite-pruefen.mjs`: keine Befunde. Kein Nachtest
+(nur von Hand startbar).
+
+**Für Runde 4:** Steigt DeepSeeks Treffer wieder über 90 % (weniger Kleinkram in der Jugendhilfeplanung, 7 bis 9 Meldungen),
+ohne dass die Vollständigkeit unter 80 % fällt? Setzt Claude Kita-Themen jetzt auch in die Frühen Hilfen (Claudes
+Vollständigkeit wieder bei 90 %)? Wählen beide bei doppelten Meldungen dieselbe Fassung (Übereinstimmung über 80 %)? Nimmt
+DeepSeek eine Meldung zu Kommunalfinanzen in der Drogenhilfe, wenn es Neues gibt – und nicht mehr? Bleibt es bei null
+Regelverstößen im Hintergrund? Die Häkchen für den 10.12. fehlen noch – nachtragen lohnt; die Anpassung nach Runde 4 kann sie mit auswerten.
