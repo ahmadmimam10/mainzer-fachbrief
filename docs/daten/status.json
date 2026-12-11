@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-11T04:01:40.343Z",
+ "stand": "2026-12-11T04:47:28.451Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 164,
+   "treffer": 158,
    "zustand": "ok",
-   "hinweis": "unauffällig – 164 Treffer"
+   "hinweis": "unauffällig – 158 Treffer"
   },
   {
    "id": "merkurist",
@@ -77,9 +77,9 @@
    "kurz": "SWR Aktuell",
    "ebene": "land",
    "ok": true,
-   "treffer": 49,
+   "treffer": 50,
    "zustand": "ok",
-   "hinweis": "unauffällig – 44 Treffer"
+   "hinweis": "unauffällig – 45 Treffer"
   },
   {
    "id": "landtag",
@@ -426,10 +426,10 @@
    "name": "sozial.de",
    "kurz": "sozial.de",
    "ebene": "fach",
-   "ok": false,
-   "treffer": 0,
+   "ok": true,
+   "treffer": 21,
    "zustand": "ok",
-   "hinweis": "letzter Abruf nicht erreichbar (www.sozial.de: HTTP 503) – wird beim nächsten Lauf nachgeholt"
+   "hinweis": "unauffällig – 21 Treffer"
   },
   {
    "id": "jadigital",
