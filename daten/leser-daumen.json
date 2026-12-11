@@ -1,6 +1,6 @@
 {
  "info": "Leserstimmen „relevant ja/nein“ von der Startseite: je Monat und Meldung die Zahl der Daumen hoch und runter (anonym). Geholt von werkzeuge/stimmen.mjs; Auswertung: node werkzeuge/stimmen.mjs leser",
- "stand": "2026-12-11T04:22:01.795Z",
+ "stand": "2026-12-11T11:59:04.462Z",
  "monate": {
   "2026-11": [
    {
@@ -344,6 +344,16 @@
     "ausgabe": "2026-12-01",
     "stufe": "wichtig",
     "quelle": "dstgb"
+   },
+   {
+    "id": "131012e269",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Bundesregierung hält an Altersgrenze für Social Media fest",
+    "ressort": "fruehe-hilfen",
+    "ausgabe": "2026-12-11",
+    "stufe": "wichtig",
+    "quelle": "bundestag"
    },
    {
     "id": "1771357138",

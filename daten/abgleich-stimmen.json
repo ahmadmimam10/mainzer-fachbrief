@@ -1,6 +1,6 @@
 {
  "info": "Häkchen aus der Verwaltung (Vergleich Claude ↔ DeepSeek): je Ausgabe die Meldungen und Gremien-Notizen, die nur eine Seite hatte, und ob sie in die Zeitung gehören (rein). Geholt von werkzeuge/stimmen.mjs; Auswertung: node werkzeuge/stimmen.mjs abgleich",
- "stand": "2026-12-11T04:22:01.795Z",
+ "stand": "2026-12-11T11:59:04.462Z",
  "tage": {
   "2026-11-20": {
    "tag": "2026-11-20",
@@ -1671,6 +1671,129 @@
      "rein": true,
      "id": "164d1ec22a",
      "titel": "Städte fordern nach Kommunal-Dialog weiter Soforthilfe für ihre Haushalte"
+    }
+   ]
+  },
+  "2026-12-11": {
+   "tag": "2026-12-11",
+   "gesendet": "2026-12-11T08:32:07.061Z",
+   "stimmen": [
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "id": "8ee36d3ec4",
+     "titel": "Dezember-Plenum: Landtag bringt Haushalt 2027/2028 ein"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "id": "131012e269",
+     "titel": "Bundesregierung hält an Altersgrenze für Social Media fest"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": false,
+     "id": "d4def8b3f8",
+     "titel": "Expertise: Traditionelle Männerbilder erschweren den Umgang mit Einsamkeit"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "claude",
+     "rein": true,
+     "id": "4d6255bf1a",
+     "titel": "Bundesregierung: Adoptionshilfegesetz von 2021 ist ein Erfolg"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "id": "d6fea66256",
+     "titel": "Baugesetzbuch-Upgrade: schnellere Verfahren und handlungsstarke Kommunen"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": false,
+     "id": "fa931c15e3",
+     "titel": "Livestream des Stadtrats: Koalition wirft OB falsche Kostenangaben vor"
+    },
+    {
+     "art": "artikel",
+     "ressort": "drogenhilfe",
+     "von": "claude",
+     "rein": true,
+     "id": "9ebd500569",
+     "titel": "Wohnungslosenbericht: Verbände warnen, Zahlen nicht als Entspannung zu deuten"
+    },
+    {
+     "art": "artikel",
+     "ressort": "drogenhilfe",
+     "von": "claude",
+     "rein": true,
+     "id": "d12936cb4b",
+     "titel": "DG-SAS-Newsletter Dezember 2026 mit Downloads im Überblick"
+    },
+    {
+     "art": "artikel",
+     "ressort": "drogenhilfe",
+     "von": "deepseek",
+     "rein": false,
+     "id": "2476f5e437",
+     "titel": "Sachsen-Anhalt: Finanzminister erlässt Haushaltssperre"
+    },
+    {
+     "art": "gremien",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "sitzung": "4962",
+     "gremium": "Stadtrat",
+     "text": "Auf der Tagesordnung: Haushaltssatzung und Stellenplan 2027."
+    },
+    {
+     "art": "gremien",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": true,
+     "sitzung": "4962",
+     "gremium": "Stadtrat",
+     "text": "Auf der Tagesordnung: Haushaltsplan 2027 – Beschluss über Haushaltssatzung und Stellenplan, Jugendhilfeetat betroffen."
+    },
+    {
+     "art": "gremien",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "sitzung": "4962",
+     "gremium": "Stadtrat",
+     "text": "Auf der Tagesordnung: Haushaltssatzung und Stellenplan 2027."
+    },
+    {
+     "art": "gremien",
+     "ressort": "quartiersmanagement",
+     "von": "deepseek",
+     "rein": true,
+     "sitzung": "4962",
+     "gremium": "Stadtrat",
+     "text": "Auf der Tagesordnung: Haushaltsplan 2027 (Haushaltssatzung, Stellenplan); Änderung der Vergnügungssteuersatzung zum 1.1.2027."
+    },
+    {
+     "art": "gremien",
+     "ressort": "drogenhilfe",
+     "von": "claude",
+     "rein": true,
+     "sitzung": "4962",
+     "gremium": "Stadtrat",
+     "text": "Auf der Tagesordnung: Haushalt 2027 und Änderung der Vergnügungssteuersatzung zum 1.1.2027."
     }
    ]
   }
