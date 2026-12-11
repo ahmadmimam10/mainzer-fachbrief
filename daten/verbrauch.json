@@ -1,6 +1,19 @@
 {
  "laeufe": [
   {
+   "datum": "2026-12-11",
+   "art": "ausgabe",
+   "erfasst": "2026-12-11T04:04:59.531Z",
+   "modell": "claude-sonnet-5-5",
+   "anfragen": 14,
+   "eingabe": 30,
+   "cache_schreiben": 107930,
+   "cache_lesen": 1405646,
+   "ausgabe": 13782,
+   "minuten": 3.7,
+   "usd": 0.548
+  },
+  {
    "datum": "2026-12-10",
    "art": "ausgabe",
    "erfasst": "2026-12-10T04:03:18.431Z",

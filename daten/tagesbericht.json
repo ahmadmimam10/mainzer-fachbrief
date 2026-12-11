@@ -1,6 +1,36 @@
 {
  "berichte": [
   {
+   "datum": "2026-12-11",
+   "erstellt": "2026-12-11T04:04:59.506Z",
+   "weg": "morgenlauf",
+   "ampel": "gut",
+   "kurz": "Alles lief wie geplant.",
+   "punkte": [
+    {
+     "t": "Abruf",
+     "a": "gut",
+     "x": "Stand von 05:01 Uhr, von der Redaktion bei GitHub angestoßen. 83 von 83 Quellen in Ordnung. 151 Kandidaten gesichtet. Volle Abrufe in den 24 Stunden davor: 7."
+    },
+    {
+     "t": "Ausgabe",
+     "a": "gut",
+     "x": "Erschienen um 05:04 Uhr. Jugendhilfeplanung 9 · Frühe Hilfen 5 · Quartiermanagement 10 · Drogenhilfe 4."
+    },
+    {
+     "t": "Was geht?",
+     "a": "gut",
+     "x": "6 Einträge, davon 2 Tipps. Fußball: FC Barcelona, Real Madrid."
+    },
+    {
+     "t": "Verbrauch",
+     "a": "gut",
+     "x": "Morgenausgabe: etwa 4 % des 5-Stunden-Kontingents im 20-€-Tarif (Schätzung; 108 Tsd. Tokens neu gelesen, 14 Tsd. geschrieben, 3,7 Minuten)."
+    }
+   ],
+   "redaktion": "Alle vier Ressorts kamen aus den Kandidaten auf mindestens drei Beiträge, daher keine Hintergrundstücke; die Drogenhilfe bleibt dünn und stützt sich auf Bericht und Wohnungslosigkeit. Bei „Was geht?“ waren die Treffer der Websuche teils widersprüchlich oder dünn (keine belegten Termine für Spanien und Ägypten, wenig zu Streaming, Spielen, Technik und Neueröffnungen; serienjunkies.de nicht erreichbar), daher nur belegte Einträge und zwei Tipps. Kein Werbeflieger."
+  },
+  {
    "datum": "2026-12-10",
    "erstellt": "2026-12-10T04:03:18.398Z",
    "weg": "morgenlauf",

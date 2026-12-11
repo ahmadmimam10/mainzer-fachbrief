@@ -19,6 +19,17 @@
         ]
       }
     },
+    "4962": {
+      "gremium": "Stadtrat",
+      "datum": "2026-12-16",
+      "url": "https://bi.mainz.de/si0057.php?__ksinr=4962",
+      "vorschau": true,
+      "ressorts": {
+        "jugendhilfeplanung": "Auf der Tagesordnung: Haushaltssatzung und Stellenplan 2027.",
+        "quartiersmanagement": "Auf der Tagesordnung: Haushaltssatzung und Stellenplan 2027.",
+        "drogenhilfe": "Auf der Tagesordnung: Haushalt 2027 und Änderung der Vergnügungssteuersatzung zum 1.1.2027."
+      }
+    },
     "4975": {
       "gremium": "Haupt- und Personalausschuss",
       "datum": "2026-11-18",
