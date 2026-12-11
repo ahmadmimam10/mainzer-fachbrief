@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-11T12:37:51.876Z",
+ "stand": "2026-12-11T16:37:53.862Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 158,
+   "treffer": 163,
    "zustand": "ok",
-   "hinweis": "unauffällig – 158 Treffer"
+   "hinweis": "unauffällig – 163 Treffer"
   },
   {
    "id": "merkurist",
@@ -37,9 +37,9 @@
    "kurz": "Merkurist",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 22,
+   "treffer": 21,
    "zustand": "ok",
-   "hinweis": "unauffällig – 22 Treffer"
+   "hinweis": "unauffällig – 21 Treffer"
   },
   {
    "id": "sensor",
@@ -327,9 +327,9 @@
    "kurz": "AGJ",
    "ebene": "fach",
    "ok": true,
-   "treffer": 25,
+   "treffer": 26,
    "zustand": "ok",
-   "hinweis": "unauffällig – 25 Treffer"
+   "hinweis": "unauffällig – 26 Treffer"
   },
   {
    "id": "akjstat",
@@ -416,10 +416,10 @@
    "name": "Deutscher Bildungsserver",
    "kurz": "Bildungsserver",
    "ebene": "fach",
-   "ok": false,
-   "treffer": 0,
+   "ok": true,
+   "treffer": 12,
    "zustand": "ok",
-   "hinweis": "letzter Abruf nicht erreichbar (www.bildungsserver.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
+   "hinweis": "unauffällig – 12 Treffer"
   },
   {
    "id": "sozial-de",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 363,
+   "treffer": 357,
    "zustand": "ok",
-   "hinweis": "unauffällig – 363 Treffer"
+   "hinweis": "unauffällig – 357 Treffer"
   },
   {
    "id": "aerztezeitung",
@@ -717,9 +717,9 @@
    "kurz": "Ärzte Zeitung",
    "ebene": "bund",
    "ok": true,
-   "treffer": 54,
+   "treffer": 53,
    "zustand": "ok",
-   "hinweis": "unauffällig – 54 Treffer"
+   "hinweis": "unauffällig – 53 Treffer"
   },
   {
    "id": "dbdd",
