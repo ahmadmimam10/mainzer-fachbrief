@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-12T02:07:51.365Z",
+ "stand": "2026-12-12T06:07:52.205Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 167,
+   "treffer": 163,
    "zustand": "ok",
-   "hinweis": "unauffällig – 167 Treffer"
+   "hinweis": "unauffällig – 163 Treffer"
   },
   {
    "id": "merkurist",
@@ -77,9 +77,9 @@
    "kurz": "SWR Aktuell",
    "ebene": "land",
    "ok": true,
-   "treffer": 49,
+   "treffer": 48,
    "zustand": "ok",
-   "hinweis": "unauffällig – 43 Treffer, 1 neuer Kandidat verworfen (Link auf fremden Host (www1.wdr.de))"
+   "hinweis": "unauffällig – 42 Treffer, 1 neuer Kandidat verworfen (Link auf fremden Host (www1.wdr.de))"
   },
   {
    "id": "landtag",
@@ -199,7 +199,7 @@
    "ok": true,
    "treffer": 30,
    "zustand": "auffaellig",
-   "hinweis": "4 von 4 neuen Links nicht erreichbar (Zeitüberschreitung (10 s)), 1. Lauf in Folge"
+   "hinweis": "4 von 4 neuen Links nicht erreichbar (Zeitüberschreitung (10 s)), 2. Lauf in Folge"
   },
   {
    "id": "spiegel",
@@ -419,7 +419,7 @@
    "ok": true,
    "treffer": 12,
    "zustand": "ok",
-   "hinweis": "unauffällig – 12 Treffer (über den Umweg geholt)"
+   "hinweis": "unauffällig – 12 Treffer"
   },
   {
    "id": "sozial-de",
@@ -427,9 +427,9 @@
    "kurz": "sozial.de",
    "ebene": "fach",
    "ok": true,
-   "treffer": 21,
+   "treffer": 20,
    "zustand": "ok",
-   "hinweis": "unauffällig – 21 Treffer"
+   "hinweis": "unauffällig – 20 Treffer"
   },
   {
    "id": "jadigital",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 345,
+   "treffer": 347,
    "zustand": "ok",
-   "hinweis": "unauffällig – 345 Treffer"
+   "hinweis": "unauffällig – 347 Treffer"
   },
   {
    "id": "aerztezeitung",

@@ -1,0 +1,93 @@
+{
+ "abgerufen": "2026-12-12T06:07:52.205Z",
+ "kandidaten": [
+  {
+   "id": "daba5f3183",
+   "url": "https://www.allgemeine-zeitung.de/lokales/rheinland-pfalz/frau-faehrt-gegen-betonwand-schwer-verletzt-7408813",
+   "quelle": "az",
+   "titel": "Frau fährt gegen Betonwand - schwer verletzt",
+   "teaser": "In Idar-Oberstein beginnt das Wochenende für eine Autofahrerin im Krankenhaus. Die Polizei ermittelt zur Ursache des Unfalls.",
+   "datum": "2026-12-12"
+  },
+  {
+   "id": "2192101446",
+   "url": "https://www.swr.de/swraktuell/rheinland-pfalz/mainz/mit-phantombild-auf-verbrecherjagad-zeichner-uwe-kinn-vom-lka-100.html",
+   "quelle": "swr",
+   "titel": "Mainzer Phantombildzeichner macht Erinnerung zum Bild",
+   "teaser": "Wer einem Verbrecher gegenüberstand, vergisst das Gesicht oft nicht - und kann es trotzdem kaum beschreiben. Hier beginnt die Arbeit von Phantombildzeichner Uwe Kinn aus Mainz.",
+   "datum": "2026-12-12"
+  },
+  {
+   "id": "bf342d7def",
+   "url": "https://www.swr.de/swraktuell/rheinland-pfalz/fahrplanwechsel-deutsche-bahn-2026-das-aendert-sich-fuer-rheinland-pfalz-100.html",
+   "quelle": "swr",
+   "titel": "Fahrplanwechsel - Das ändert sich ab Sonntag für Reisende in Rheinland-Pfalz",
+   "teaser": "Auf der rechten Rheinstrecke verkehren wieder Züge und von Koblenz nach Berlin gibt es eine zweite ICE-Direktverbindung. Das ändert sich für Reisende beim neuen Bahnfahrplan 2027.",
+   "datum": "2026-12-12"
+  },
+  {
+   "id": "b6d5509dc7",
+   "url": "https://www.tagesschau.de/ausland/amerika/usa-kein-shutdown-100.html",
+   "quelle": "swr",
+   "titel": "US-Kongress wendet Shutdown ab - Haushalt beschlossen",
+   "teaser": "Der von Republikanern geführte US-Senat verhinderte einen drohenden Stillstand der Regierungsgeschäfte. In letzter Sekunde wurde ein Haushaltsgesetz verabschiedet. US-Präsident Tr…",
+   "datum": "2026-12-12"
+  },
+  {
+   "id": "511e4f00bd",
+   "url": "https://www.tagesschau.de/ausland/amerika/trump-putin-feuerpause-100.html",
+   "quelle": "swr",
+   "titel": "Putin stimmt laut Trump zwei Feuerpausen zu",
+   "teaser": "US-Präsident Trump zufolge hat Kremlchef Putin zwei zeitlich begrenzten Feuerpausen im Krieg gegen die Ukraine zugestimmt. Beide hätten ein \"sehr produktives\" Telefonat geführt. A…",
+   "datum": "2026-12-11"
+  },
+  {
+   "id": "82b6c7a168",
+   "url": "https://www.tagesschau.de/ausland/europa/russland-sportler-eu-sanktionen-100.html",
+   "quelle": "swr",
+   "titel": "EU verbannt russische Teams aus Sportwettbewerben",
+   "teaser": "Die neuen EU-Sanktionen gegen Russland treffen jetzt auch den Sport. Russische Mannschaften dürfen künftig nicht mehr bei Wettbewerben in der EU antreten. Für Einzelsportler soll …",
+   "datum": "2026-12-11"
+  },
+  {
+   "id": "3dcbc661e6",
+   "url": "https://www.tagesschau.de/ausland/amerika/milwaukee-islamisches-zentrum-schuesse-100.html",
+   "quelle": "swr",
+   "titel": "Anschlag auf islamisches Zentrum in den USA",
+   "teaser": "In Milwaukee im US-Bundesstaat Wisconsin hat ein Bewaffneter mit einer Hakenkreuzweste einen Menschen vor einer Moschee getötet. Eine weitere Person wurde verletzt. Die Polizei sp…",
+   "datum": "2026-12-12"
+  },
+  {
+   "id": "5997cafef9",
+   "url": "https://www.spiegel.de/politik/deutschland/die-afd-gewinnt-weil-sie-klueger-agiert-als-ihre-gegner-kolumne-a-14c779a9-240e-4955-9c1a-6a157d655006",
+   "quelle": "spiegel",
+   "titel": "Die AfD gewinnt, weil sie klüger agiert als ihre Gegner - Kolumne",
+   "teaser": "Fast so deprimierend wie die Wahl des ersten rechtsradikalen Ministerpräsidenten ist die penetrante Selbstgewissheit des linken Lagers.",
+   "datum": "2026-12-12"
+  },
+  {
+   "id": "100612efb0",
+   "url": "https://www.spiegel.de/politik/deutschland/manuela-schwesig-wie-die-spd-politikerin-gegen-die-afd-aufholte-a-72b04f04-656e-4d59-995d-f7b3a8c16fa0",
+   "quelle": "spiegel",
+   "titel": "Manuela Schwesig: Wie die SPD-Politikerin gegen die AfD aufholte",
+   "teaser": "Sie kämpft, sie weint, sie kann auch Populismus: Manuela Schwesig soll die SPD retten. In Mecklenburg-Vorpommern ist es ihr schon einmal gelungen. Die Geschichte einer Aufholjagd.",
+   "datum": "2026-12-12"
+  },
+  {
+   "id": "bd60608109",
+   "url": "https://www.spiegel.de/politik/deutschland/news-afd-verbot-regierungswechsel-in-israel-vormarsch-der-huthis-a-9b063c71-3c2f-46b3-a060-4a1ef287549b",
+   "quelle": "spiegel",
+   "titel": "News: AfD-Verbot, Regierungswechsel in Israel, Vormarsch der Huthis",
+   "teaser": "Die Siegmund-Wahl entfacht die Debatte um ein AfD-Verbot neu. Benjamin Netanyahu stachelt die Israelis gegen seinen Nachfolger auf. Und die Huthi-Miliz ist auf dem Vormarsch im Jemen. Das ist die Lage am Samstagmorgen.",
+   "datum": "2026-12-12"
+  },
+  {
+   "id": "51bb30bdbc",
+   "url": "https://www.sozial.de/2026/spenden-in-der-weihnachtszeit-so-kommt-die-hilfe-wirklich-an.html",
+   "quelle": "sozial-de",
+   "titel": "Spenden in der Weihnachtszeit: So kommt die Hilfe wirklich an",
+   "teaser": "12.12.2026 Worauf Verbraucher:innen achten sollten, damit ihre Spende in guten Händen ist. Lesen Sie die Tipps der Verbraucherzentrale NRW. Weiterlesen.",
+   "datum": "2026-12-12"
+  }
+ ]
+}
