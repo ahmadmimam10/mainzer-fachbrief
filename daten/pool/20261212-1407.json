@@ -1,0 +1,133 @@
+{
+ "abgerufen": "2026-12-12T14:07:51.770Z",
+ "kandidaten": [
+  {
+   "id": "3473762fab",
+   "url": "https://www.allgemeine-zeitung.de/lokales/mainz/stadt-mainz/flugplatz-mainz-neuer-betreiber-alte-konflikte-6667423",
+   "quelle": "az",
+   "titel": "Flugplatz Mainz: Neuer Betreiber, alte Konflikte",
+   "teaser": "Beim Thema Flugplatz Mainz prallen gegensätzliche Interessen aufeinander. Der neue Geschäftsführer Frank Schmidt möchte die gesamtheitliche Bedeutung in den Fokus stellen.",
+   "datum": "2026-12-12"
+  },
+  {
+   "id": "23eab73ff3",
+   "url": "https://www.allgemeine-zeitung.de/lokales/rheinhessen/greenpeace-bewertet-33-rechenzentren-nierstein-auf-5-platz-7345472",
+   "quelle": "az",
+   "titel": "Greenpeace bewertet 33 Rechenzentren: Nierstein auf 5. Platz",
+   "teaser": "Mithilfe einer KI-basierten Informationsrecherche hat Greenpeace die größten Rechenzentren in Deutschland bewertet. So steht der in Nierstein geplante Campus da.",
+   "datum": "2026-12-12"
+  },
+  {
+   "id": "442673ddf1",
+   "url": "https://www.merkurist.de/mainz/blaulicht/auf-drei-reifen-durch-mainz-polizei-ermittelt-gegen-autofahrer-art-29679",
+   "quelle": "merkurist",
+   "titel": "Auf drei Reifen: Autofahrer irrt nach Unfall durch Mainz",
+   "teaser": "Ein Zeuge hörte ein lautes Schleifen, als ein Auto durch die Mainzer Altstadt fuhr. Die Polizei fand den demolierten Wagen später an einer Tankstelle.",
+   "datum": "2026-12-12"
+  },
+  {
+   "id": "6122933ebf",
+   "url": "https://www.merkurist.de/mainz/gastronomie/mainz-auf-platz-2-der-veggiefreundlichsten-staedte-in-deutschland-art-29677",
+   "quelle": "merkurist",
+   "titel": "Mainz auf Platz 2 der veggiefreundlichsten Städte in Deutschland",
+   "teaser": "Im Ranking der Häufigkeit veganer und vegetarischer Restaurants in deutschen Städten gibt es mehrere Überraschungen. Mainz belegt einen Spitzenplatz.",
+   "datum": "2026-12-12"
+  },
+  {
+   "id": "eb6ef13dc9",
+   "url": "https://www.swr.de/swraktuell/rheinland-pfalz/mainz/glaette-unfall-elf-fahrzeuge-idar-oberstein-100.html",
+   "quelle": "swr",
+   "titel": "Unfallserie auf der B41 bei Idar-Oberstein wegen Straßenglätte",
+   "teaser": "Straßenglätte hat am Samstagmorgen zu mehreren Unfällen in Rheinland-Pfalz geführt. Auf der B41 bei Idar-Oberstein waren auch Rettungsdienste darin verwickelt.",
+   "datum": "2026-12-12"
+  },
+  {
+   "id": "464b6f1aa1",
+   "url": "https://www.swr.de/swraktuell/rheinland-pfalz/widerspruchsloesung-organspende-beschlossen-betroffene-erzaehlt-100.html",
+   "quelle": "swr",
+   "titel": "Dominique aus Mainz lebt mit zwei Spenderorganen",
+   "teaser": "Fast 400 Menschen in RLP warten derzeit auf ein Spenderorgan. Wir treffen Dominique Burakow aus Mainz, die mit Spenderniere und -lunge lebt. Die 36-Jährige erzählt uns ihre Geschichte.",
+   "datum": "2026-12-11"
+  },
+  {
+   "id": "3eda3f45bd",
+   "url": "https://www.tagesschau.de/inland/innenpolitik/spd-vorsitz-suche-100.html",
+   "quelle": "swr",
+   "titel": "Schwesig darf ihren Co-Chef selbst vorschlagen",
+   "teaser": "Die Chefsuche in der SPD geht weiter. Auch eine Sitzung des SPD-Präsidium brachte keine komplette Lösung. Allerdings wurde Manuela Schwesig nominiert und soll nun einen Vorschlag …",
+   "datum": "2026-12-12"
+  },
+  {
+   "id": "522e81caa3",
+   "url": "https://www.tagesschau.de/inland/innenpolitik/kanzler-merz-rueckhalt-cdu-csu-spd-100.html",
+   "quelle": "swr",
+   "titel": "Der Stuhl des Kanzlers wackelt",
+   "teaser": "Es verändert sich gerade etwas in der Stimmung bei der CDU. Nach der Ministerpräsidentenwahl in Sachsen-Anhalt gibt es die zunehmende Meinung, dass die Union mit Merz als Kanzler …",
+   "datum": "2026-12-12"
+  },
+  {
+   "id": "2a391c23ad",
+   "url": "https://www.tagesschau.de/ausland/europa/serbien-explosion-ruestungsfabrik-tote-verletzte-100.html",
+   "quelle": "swr",
+   "titel": "Tote und mehr als 1.600 Verletzte bei Explosionen in Serbien",
+   "teaser": "Apokalyptische Bilder in Serbien: Bei Explosionen in einer Sprengstofffabrik nahe Belgrad hat es mehrere Todesopfer gegeben. Mehr als 1.600 Menschen wurden verletzt. Der Verteidig…",
+   "datum": "2026-12-12"
+  },
+  {
+   "id": "d261e0bffa",
+   "url": "https://www.tagesschau.de/ausland/europa/russland-inszenierte-bedrohung-100.html",
+   "quelle": "swr",
+   "titel": "Der Kreml und die inszenierte Bedrohung",
+   "teaser": "Anfang des Monats tauchte ein angeblich geleaktes Telefonat zwischen Frankreichs Präsident Macron und dem britischen Premier Burnham auf. Seitdem dient die Geschichte dem Kreml da…",
+   "datum": "2026-12-12"
+  },
+  {
+   "id": "73d9d53dec",
+   "url": "https://www.spiegel.de/politik/deutschland/ulrich-siegmund-woidke-stellt-ost-buendnisinfrage-a-36cffba5-e52d-4563-9e15-6f082fb50f5f",
+   "quelle": "spiegel",
+   "titel": "Ulrich Siegmund: Woidke stellt Ost-Bündnisinfrage",
+   "teaser": "Bisher haben die Regierungschefs der östlichen Bundesländer ihre Interessen gemeinsam vertreten. Doch Brandenburgs Ministerpräsident glaubt nicht an eine Gesprächsgrundlage mit AfD-Ministerpräsident Siegmund.",
+   "datum": "2026-12-12"
+  },
+  {
+   "id": "c504d39c64",
+   "url": "https://www.spiegel.de/politik/deutschland/sachsen-anhalt-und-die-cdu-der-deutungskampf-um-die-wahl-von-ulrich-siegmund-a-6000be81-3ad7-4177-86c3-ca9f671f1b07",
+   "quelle": "spiegel",
+   "titel": "Sachsen-Anhalt und die CDU: Der Deutungskampf um die Wahl von Ulrich Siegmund",
+   "teaser": "Viele sind überzeugt: CDU-Stimmen verhalfen dem AfD-Mann Ulrich Siegmund an die Macht. Doch Kanzler Merz gibt sich sicher, dass es anders war. Das ist das Szenario, auf das die CDU sich stützt.",
+   "datum": "2026-12-12"
+  },
+  {
+   "id": "0cef87ae76",
+   "url": "https://www.spiegel.de/politik/deutschland/boris-rhein-wenn-markus-soeder-und-hendrik-wuest-einander-blockieren-schlaegt-seine-stunde-a-ca133c3a-5f74-4f0c-b8c4-d0612dcb1e0c",
+   "quelle": "spiegel",
+   "titel": "Boris Rhein: Wenn Markus Söder und Hendrik Wüst einander blockieren, schlägt seine Stunde",
+   "teaser": "Hessens Ministerpräsident Boris Rhein wird immer wieder für höchste politische Ämter ins Gespräch gebracht. Was hat der CDU-Politiker vor? Zwei Theorien machen die Runde.",
+   "datum": "2026-12-12"
+  },
+  {
+   "id": "3f4adb68a0",
+   "url": "https://www.spiegel.de/politik/deutschland/spd-praesidium-nominiert-manuela-schwesig-als-parteichefin-a-1dc70335-c38f-4e1d-a970-40240b3e05a3",
+   "quelle": "spiegel",
+   "titel": "SPD-Präsidium nominiert Manuela Schwesig als Parteichefin",
+   "teaser": "Manuela Schwesig soll SPD-Vorsitzende werden, dieses Vorhaben hat das Parteipräsidium geschlossen abgesegnet. Wer zusammen mit ihr die Partei führt, kann Mecklenburg-Vorpommerns Ministerpräsidentin nun selbst vorschlagen.",
+   "datum": "2026-12-12"
+  },
+  {
+   "id": "2be28975c2",
+   "url": "https://www.spiegel.de/panorama/gesellschaft/gen-z-regelt-demonstrationen-wir-sind-nicht-gefaehrlich-sondern-ziemlich-normal-a-0b4fb54d-2dab-4d24-994f-84fb4a426c44",
+   "quelle": "spiegel",
+   "titel": "Gen Z regelt«-Demonstrationen: »Wir sind nicht gefährlich, sondern ziemlich normal",
+   "teaser": "»Gen Z regelt« ruft erneut zu Demonstrationen auf. Tatsächlich kämpft die Bewegung gegen den Bedeutungsverlust. Sprecherin Emma Hübner über eigene Fehler, die richtige Protestform und Vorurteile gegenüber ihrer Generation.",
+   "datum": "2026-12-11"
+  },
+  {
+   "id": "ba001add95",
+   "url": "https://www.staedtetag.de/presse/pressemeldungen/2026/vergebliche-planungen-auf-bundeswehrflaechen-bund-sollte-mit-betroffenen-staedten-ueber-entschaedigungen-sprechen",
+   "quelle": "staedtetag",
+   "titel": "Vergebliche Planungen auf Bundeswehrflächen Bund sollte mit betroffenen Städten über Entschädigungen sprechen",
+   "teaser": "Christian Schuchardt, Hauptgeschäftsführer des Deutschen Städtetages, gegenüber dem Redaktionsnetzwerk Deutschland (RND)",
+   "datum": "2026-12-11"
+  }
+ ]
+}

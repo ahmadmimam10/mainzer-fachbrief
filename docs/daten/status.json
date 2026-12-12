@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-12T10:07:50.410Z",
+ "stand": "2026-12-12T14:07:51.770Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 159,
+   "treffer": 155,
    "zustand": "ok",
-   "hinweis": "unauffällig – 159 Treffer"
+   "hinweis": "unauffällig – 155 Treffer"
   },
   {
    "id": "merkurist",
@@ -77,9 +77,9 @@
    "kurz": "SWR Aktuell",
    "ebene": "land",
    "ok": true,
-   "treffer": 48,
+   "treffer": 49,
    "zustand": "ok",
-   "hinweis": "unauffällig – 42 Treffer, 1 neuer Kandidat verworfen (Link auf fremden Host (www1.wdr.de))"
+   "hinweis": "unauffällig – 43 Treffer, 1 neuer Kandidat verworfen (Link auf fremden Host (www1.wdr.de))"
   },
   {
    "id": "landtag",
@@ -196,10 +196,10 @@
    "name": "BundesratKompakt",
    "kurz": "Bundesrat",
    "ebene": "bund",
-   "ok": true,
-   "treffer": 30,
-   "zustand": "gestoert",
-   "hinweis": "3 von 4 neuen Links nicht erreichbar (Zeitüberschreitung (10 s)), 3. Lauf in Folge"
+   "ok": false,
+   "treffer": 0,
+   "zustand": "ok",
+   "hinweis": "letzter Abruf nicht erreichbar (www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
   },
   {
    "id": "spiegel",
@@ -419,7 +419,7 @@
    "ok": true,
    "treffer": 12,
    "zustand": "ok",
-   "hinweis": "unauffällig – 12 Treffer"
+   "hinweis": "unauffällig – 12 Treffer (über den Umweg geholt)"
   },
   {
    "id": "sozial-de",
@@ -529,7 +529,7 @@
    "ok": true,
    "treffer": 30,
    "zustand": "ok",
-   "hinweis": "unauffällig – 30 Treffer"
+   "hinweis": "unauffällig – 30 Treffer (über den Umweg geholt)"
   },
   {
    "id": "bertelsmann",
@@ -717,9 +717,9 @@
    "kurz": "Ärzte Zeitung",
    "ebene": "bund",
    "ok": true,
-   "treffer": 53,
+   "treffer": 52,
    "zustand": "ok",
-   "hinweis": "unauffällig – 53 Treffer"
+   "hinweis": "unauffällig – 52 Treffer"
   },
   {
    "id": "dbdd",
