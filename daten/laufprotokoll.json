@@ -1458,5 +1458,16 @@
    "✗ bildungsserver           0 gefunden,   0 neu  ⚠ www.bildungsserver.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "2 neue Kandidaten (0 verworfen), 1 Sitzungstermine, 2 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört."
   ]
+ },
+ {
+  "zeit": "2026-12-13T05:09:29.557Z",
+  "anlass": "zeitgeber",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "9 neue Kandidaten (0 verworfen), 1 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört.",
+  "auffaellig": [
+   "✗ bildungsserver           0 gefunden,   0 neu  ⚠ www.bildungsserver.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "9 neue Kandidaten (0 verworfen), 1 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört."
+  ]
  }
 ]
