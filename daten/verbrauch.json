@@ -1,6 +1,19 @@
 {
  "laeufe": [
   {
+   "datum": "2026-12-14",
+   "art": "podcast",
+   "erfasst": "2026-12-13T21:20:30.886Z",
+   "modell": "claude-opus-5-5",
+   "anfragen": 63,
+   "eingabe": 120,
+   "cache_schreiben": 301427,
+   "cache_lesen": 13299626,
+   "ausgabe": 76185,
+   "minuten": 14,
+   "usd": 5.691
+  },
+  {
    "datum": "2026-12-11",
    "art": "ausgabe",
    "erfasst": "2026-12-11T04:04:59.531Z",
