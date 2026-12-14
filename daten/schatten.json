@@ -7250,6 +7250,466 @@
      }
     }
    }
+  },
+  {
+   "datum": "2026-12-14",
+   "erstellt": "2026-12-14T04:16:40.412Z",
+   "kandidaten": 231,
+   "claude": {
+    "jugendhilfeplanung": [
+     {
+      "id": "d46a5c1d50",
+      "stufe": "aufmacher",
+      "titel": "Kinderschutzorganisationen warnen vor gesetzlichem Vorrang von Regelangeboten vor individuellen Hilfen"
+     },
+     {
+      "id": "e5ae31bb62",
+      "stufe": "wichtig",
+      "titel": "AGJ-Diskussionspapier: Allianz für Gesundes Aufwachsen in jeder Kommune"
+     },
+     {
+      "id": "19435cbe9f",
+      "stufe": "wichtig",
+      "titel": "Orientierungsdaten 2027: Land gibt Kommunen Grundlage für die Haushaltsplanung"
+     },
+     {
+      "id": "970b38fa02",
+      "stufe": "wichtig",
+      "titel": "BAJ nimmt Stellung zum Evaluationsbericht der Bundesregierung zum Jugendschutzgesetz"
+     },
+     {
+      "id": "6a54f39685",
+      "stufe": "kurz",
+      "titel": "Bremen verstärkt Suchtprävention mit drei zusätzlichen Fachkräften"
+     },
+     {
+      "id": "4143af64da",
+      "stufe": "kurz",
+      "titel": "Städtetag: Millionenverluste mitten in der Haushaltsplanung"
+     },
+     {
+      "id": "c136caeaee",
+      "stufe": "kurz",
+      "titel": "Protest gegen IGS-Ausbaupläne im Kreis Mainz-Bingen"
+     },
+     {
+      "id": "1b9c280dd9",
+      "stufe": "kurz",
+      "titel": "Junge Schwerbehinderte starten oft ohne Abschluss ins Berufsleben"
+     }
+    ],
+    "fruehe-hilfen": [
+     {
+      "id": "e5ae31bb62",
+      "stufe": "aufmacher",
+      "titel": "AGJ-Diskussionspapier: Allianz für Gesundes Aufwachsen in jeder Kommune"
+     },
+     {
+      "id": "970b38fa02",
+      "stufe": "wichtig",
+      "titel": "BAJ nimmt Stellung zum Evaluationsbericht der Bundesregierung zum Jugendschutzgesetz"
+     },
+     {
+      "id": "d46a5c1d50",
+      "stufe": "wichtig",
+      "titel": "Kinderschutzorganisationen warnen vor gesetzlichem Vorrang von Regelangeboten vor individuellen Hilfen"
+     },
+     {
+      "id": "fefdbb507a",
+      "stufe": "kurz",
+      "titel": "Grundschulen und Kitas in Waldfischbach-Burgalben bekommen Klimaanlagen"
+     }
+    ],
+    "quartiersmanagement": [
+     {
+      "id": "880a904ec3",
+      "stufe": "aufmacher",
+      "titel": "Mombacher Grundschüler wehren sich gegen Baumfällungen im Schulzentrum"
+     },
+     {
+      "id": "1773305fa9",
+      "stufe": "wichtig",
+      "titel": "Stadt und MVG feiern zehn Jahre Mainzelbahn als Erfolgsmodell"
+     },
+     {
+      "id": "136c815992",
+      "stufe": "wichtig",
+      "titel": "Tag der Städtebauförderung am 12. Juni 2027: Anmeldung läuft"
+     },
+     {
+      "id": "2c170e8f72",
+      "stufe": "kurz",
+      "titel": "Altbauaktivierung braucht Mut und Rückhalt: Rückblick auf den Regionalworkshop in Witzenhausen"
+     },
+     {
+      "id": "5c8f60ef75",
+      "stufe": "kurz",
+      "titel": "Bezirkssportanlage Mombach erhält neue LED-Flutlichtanlage"
+     },
+     {
+      "id": "23374b33e6",
+      "stufe": "kurz",
+      "titel": "Sodexo verlegt Deutschlandzentrale im Sommer 2027 in den Mainzer Zollhafen"
+     },
+     {
+      "id": "040275d2de",
+      "stufe": "kurz",
+      "titel": "Monitoring: Mainz hat eine „sehr lebendige Innenstadt“, aber mehr Dienstleister und weniger Einzelhandel"
+     }
+    ],
+    "drogenhilfe": [
+     {
+      "id": "8f97228fa7",
+      "stufe": "aufmacher",
+      "titel": "Bilanz der Ermittlungsgruppe „Szene“: Viel Amphetamin, kein Heroin am Mainzer Hauptbahnhof"
+     },
+     {
+      "id": "a3f386cd25",
+      "stufe": "wichtig",
+      "titel": "Fachtag in Landau: Neue Wege zwischen Suchthilfe, Psychiatrie und Wohnungslosenhilfe"
+     },
+     {
+      "id": "6a54f39685",
+      "stufe": "wichtig",
+      "titel": "Bremen verstärkt Suchtprävention: drei zusätzliche Fachkräfte, über 12.000 Schüler erreicht"
+     },
+     {
+      "id": "4143af64da",
+      "stufe": "kurz",
+      "titel": "Städtetag: Millionenverluste mitten in der Haushaltsplanung"
+     }
+    ]
+   },
+   "claudeHoer": {
+    "jugendhilfeplanung": "Guten Morgen, hier ist das Mainzer Boniblatt für die Jugendhilfeplanung am Montag, 14. Dezember. Die Ausgabe umfasst auch die Meldungen vom Wochenende.\n\nDie wichtigste Meldung betrifft die geplante Reform. Kinderschutzorganisationen warnen vor der Vorrangregelung in Paragraf 27 Absatz 5 des Entwurfs zum Sozialgesetzbuch Acht. Infrastruktur- und Regelangebote sollen zwar gestärkt werden. Individuelle Hilfen könnten dadurch aber benachteiligt werden, fürchten die Organisationen.\n\nDann drei wichtige Meldungen. Die Arbeitsgemeinschaft für Kinder- und Jugendhilfe schlägt in einem Diskussionspapier eine Allianz für Gesundes Aufwachsen vor. Jugendhilfe, Gesundheitsdienst und Familien sollen in jeder Kommune gesundheitsförderliche Lebenswelten gestalten. Soziale Infrastruktur sei dafür keine nachgeordnete Aufgabe, sondern eine notwendige Investition.\n\nDas Kommunalministerium in Rheinland-Pfalz hat den Städten, Gemeinden und Landkreisen die Orientierungsdaten für die Haushaltsplanung 2027 übermittelt. Das geschah, obwohl parallel die Reform des Finanzausgleichs läuft.\n\nDie Bundesarbeitsgemeinschaft Kinder- und Jugendschutz hat Stellung zum Evaluationsbericht der Bundesregierung zum Jugendschutzgesetz genommen.\n\nKurz notiert: Bremen verstärkt seine Suchtprävention mit drei zusätzlichen Fachkräften. Und im Kreis Mainz-Bingen wächst der Protest gegen die Pläne, die Gesamtschulen in Nieder-Olm und Ingelheim zu vergrößern, statt in Mommenheim eine neue zu bauen.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+    "fruehe-hilfen": "Guten Morgen, hier ist das Mainzer Boniblatt für die Frühen Hilfen, den Kinderschutz und die Familienbildung am Montag, 14. Dezember, mit den Meldungen seit Freitag.\n\nDer Aufmacher kommt von der Arbeitsgemeinschaft für Kinder- und Jugendhilfe. In einem Diskussionspapier wirbt sie für eine Allianz für Gesundes Aufwachsen. Kinder- und Jugendhilfe, der öffentliche Kinder- und Jugendgesundheitsdienst und Familien sollen in jeder Kommune gesundheitsförderliche Lebenswelten gestalten. Soziale Infrastruktur sei dafür keine nachgeordnete Aufgabe, sondern eine notwendige Investition.\n\nZwei wichtige Meldungen folgen. Die Bundesarbeitsgemeinschaft Kinder- und Jugendschutz hat Stellung zum Bericht der Bundesregierung über die Evaluation des Jugendschutzgesetzes genommen.\n\nUnd Kinderschutzorganisationen warnen vor der geplanten Vorrangregelung in Paragraf 27 Absatz 5 des Entwurfs zum Sozialgesetzbuch Acht. Infrastruktur- und Regelangebote sollen zwar gestärkt werden, aber nicht zulasten bedarfsgerechter Unterstützung im Einzelfall.\n\nKurz notiert: Nach dem Hitzesommer bekommen in der Verbandsgemeinde Waldfischbach-Burgalben Grundschulen und Kitas Klimaanlagen. Kinder sollen dort künftig in gekühlten Räumen lernen und spielen.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+    "quartiersmanagement": "Guten Morgen, hier ist das Mainzer Boniblatt für das Quartiermanagement am Montag, 14. Dezember. Die Ausgabe enthält auch die Meldungen vom Wochenende.\n\nDer Aufmacher kommt aus Mombach. Im Schulzentrum geht seit Jahren wenig voran. Nun sollen weitere Teile des Schulhofs und Bäume weichen. Die Grundschüler wehren sich dagegen, denn auch der Ersatz sei nicht ideal.\n\nZwei wichtige Meldungen. Die Mainzelbahn auf den Lerchenberg feiert zehnten Geburtstag. Sie ging am 11. Dezember 2016 in Betrieb, und Stadt und Mainzer Mobilität ziehen eine Bilanz. Sie nennen sie ein Erfolgsmodell.\n\nUnd der Tag der Städtebauförderung findet am 12. Juni 2027 statt. Städte und Gemeinden können sich ab sofort online anmelden. Die Frist endet am 9. April 2027.\n\nKurz notiert: Die Bezirkssportanlage in Mombach hat eine neue LED-Flutlichtanlage. Das Unternehmen Sodexo verlegt im Sommer 2027 seine Deutschlandzentrale in den Zollhafen. Und das Innenstadtmonitoring zeigt mehr Dienstleister, weniger Einzelhandel und eine sehr lebendige Innenstadt.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+    "drogenhilfe": "Guten Morgen, hier ist das Mainzer Boniblatt für die Drogenhilfe am Montag, 14. Dezember. Die Ausgabe umfasst auch die Meldungen vom Wochenende.\n\nDer Aufmacher kommt aus Mainz. Die Ermittlungsgruppe Szene der Polizei hat Bilanz gezogen. Sie kontrollierte rund um den Hauptbahnhof und in der Innenstadt mehr als 1.600 Personen, erstattete 231 Strafanzeigen und stellte mehrere Kilogramm Drogen sicher. Gefunden wurde viel Amphetamin, aber kein Heroin. Die Gruppe setzt ihre Arbeit fort. Das ist relevant, weil es zeigt, was am Markt gerade passiert. Für die Drogenhilfe vor Ort heißt das voraussichtlich: Beratungsstellen und Streetwork könnten ihre Angebote an diesen Stoffen messen, und der Kontrolldruck dürfte anhalten.\n\nZwei wichtige Meldungen. Die Landesstelle für Suchtfragen in Rheinland-Pfalz berichtet von einem Fachtag in Landau. Über 120 Fachkräfte aus Suchthilfe, Psychiatrie und Wohnungslosenhilfe suchten neue Wege zwischen den Systemen. Das könnte bedeuten, dass Träger ihre Zusammenarbeit prüfen, denn die Zielgruppen überschneiden sich stark.\n\nIn Bremen gibt es drei zusätzliche Fachkräfte für Suchtprävention. Seit 2025 wurden dort über 12.000 Schülerinnen und Schüler erreicht. Die neue Konzeption stärkt junge Menschen gezielt in Schulen und Berufsausbildung. Das Modell könnte kommunalen Trägern als Vergleich dienen.\n\nKurz notiert: Der Städtetag Rheinland-Pfalz warnt vor Millionenverlusten mitten in der Haushaltsplanung.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen."
+   },
+   "claudeTermine": [
+    {
+     "art": "fussball",
+     "tag": "2026-12-17",
+     "wann": "",
+     "titel": "Real Ávila – Real Madrid",
+     "ort": "Copa del Rey",
+     "url": "https://www.laliga.com/en-GB/clubs/real-madrid/next-matches"
+    },
+    {
+     "art": "fussball",
+     "tag": "2026-12-19",
+     "wann": "",
+     "titel": "FC Barcelona – Real Sociedad",
+     "ort": "LaLiga",
+     "url": "https://www.fcbarcelona.es/es/futbol/primer-equipo/noticias/4615401/un-diciembre-con-tres-competiciones"
+    },
+    {
+     "art": "kino",
+     "tag": "2026-12-17",
+     "wann": "",
+     "titel": "Dune: Part Three",
+     "ort": "Kinostart · Sci-Fi-Action",
+     "url": "https://www.filmstarts.de/filme-vorschau/de/week-2026-12-17/"
+    },
+    {
+     "art": "serie",
+     "tag": "2026-12-16",
+     "wann": "",
+     "titel": "A Deadly Affair: Der Fall Pamela Smart",
+     "ort": "Netflix · Doku",
+     "url": "https://www.kino.de/streaming/neu-auf-netflix-filme-und-serien-im-dezember-2026--01K1GB0JT3VJ7T23ET11VYG7A4"
+    },
+    {
+     "art": "spieltipp",
+     "tag": "2026-12-14",
+     "wann": "",
+     "titel": "Dead Cells",
+     "ort": "PC · Action-Indie",
+     "url": "https://store.steampowered.com/app/588650/Dead_Cells/"
+    },
+    {
+     "art": "cafe",
+     "tag": "2026-12-14",
+     "wann": "",
+     "titel": "Willems im Altstadtcafé",
+     "ort": "Mainz, Altstadt",
+     "url": "https://www.meininger.de/gastronomie/locations/willems-im-altstadtcafe-mainz"
+    }
+   ],
+   "modelle": {
+    "deepseek-flash": {
+     "denken": "max (Suche: high)",
+     "tarif": "Nebenzeit",
+     "anweisungen": "af947ab7",
+     "sekunden": 542,
+     "usd": 0.11509,
+     "wiederholt": 1,
+     "tokens": {
+      "eingabe": 59028,
+      "cache": 268544,
+      "ausgabe": 145717
+     },
+     "verstoesse": [],
+     "ressorts": {
+      "jugendhilfeplanung": [
+       {
+        "id": "e5ae31bb62",
+        "stufe": "aufmacher",
+        "titel": "AGJ-Diskussionspapier: Gesundheitsförderliche Lebenswelten brauchen soziale Infrastruktur",
+        "thema": "Gesundes Aufwachsen"
+       },
+       {
+        "id": "d46a5c1d50",
+        "stufe": "wichtig",
+        "titel": "Kinderschutzorganisationen warnen vor Vorrangregelung in § 27 Abs. 5 SGB VIII-E",
+        "thema": "SGB VIII-Reform"
+       },
+       {
+        "id": "19435cbe9f",
+        "stufe": "wichtig",
+        "titel": "Kommunalministerium übermittelt Orientierungsdaten für die Haushaltsplanung 2027",
+        "thema": "Haushalt 2027"
+       },
+       {
+        "id": "6dceaaf3eb",
+        "stufe": "wichtig",
+        "titel": "Tafeln verzeichnen steigende Nachfrage – Armut in Deutschland nimmt zu",
+        "thema": "Kinderarmut"
+       },
+       {
+        "id": "ed203ac2ff",
+        "stufe": "kurz",
+        "titel": "Nicht alle Kommunen profitieren vom neuen Finanzausgleich",
+        "thema": "Finanzausgleich"
+       },
+       {
+        "id": "6a54f39685",
+        "stufe": "kurz",
+        "titel": "Bremen verstärkt Suchtprävention mit drei zusätzlichen Fachkräften",
+        "thema": "Suchtprävention"
+       },
+       {
+        "id": "92c3ae4cd6",
+        "stufe": "kurz",
+        "titel": "Gericht: Überstunden werden beim Unterhalt angerechnet – aber nur begrenzt",
+        "thema": "Unterhalt"
+       },
+       {
+        "id": "dc43c77ce5",
+        "stufe": "kurz",
+        "titel": "Neue Hoffnung für die Mainzer Kindertafel nach Gespräch mit dem Baudezernat",
+        "thema": "Kindertafel"
+       },
+       {
+        "id": "1b9c280dd9",
+        "stufe": "kurz",
+        "titel": "Junge Menschen mit Schwerbehinderung starten oft ohne Schulabschluss ins Berufsleben",
+        "thema": "Inklusion"
+       }
+      ],
+      "fruehe-hilfen": [
+       {
+        "id": "e5ae31bb62",
+        "stufe": "aufmacher",
+        "titel": "AGJ-Diskussionspapier: Gesundheitsförderliche Lebenswelten brauchen soziale Infrastruktur",
+        "thema": "Gesundes Aufwachsen"
+       },
+       {
+        "id": "d46a5c1d50",
+        "stufe": "wichtig",
+        "titel": "Kinderschutzorganisationen warnen vor Vorrangregelung in § 27 Abs. 5 SGB VIII-E",
+        "thema": "SGB VIII-Reform"
+       },
+       {
+        "id": "970b38fa02",
+        "stufe": "wichtig",
+        "titel": "BAJ nimmt Stellung zum Evaluationsbericht des Jugendschutzgesetzes",
+        "thema": "Jugendschutz"
+       },
+       {
+        "id": "6dceaaf3eb",
+        "stufe": "wichtig",
+        "titel": "Tafeln verzeichnen steigende Nachfrage – Armut in Deutschland nimmt zu",
+        "thema": "Kinderarmut"
+       },
+       {
+        "id": "92c3ae4cd6",
+        "stufe": "kurz",
+        "titel": "Gericht: Überstunden werden beim Unterhalt angerechnet – aber nur begrenzt",
+        "thema": "Unterhalt"
+       },
+       {
+        "id": "9686ee7f9d",
+        "stufe": "kurz",
+        "titel": "Fachtag: Bildungsbegleitung als Aufgabe der Familienförderung",
+        "thema": "Familienbildung"
+       }
+      ],
+      "quartiersmanagement": [
+       {
+        "id": "23374b33e6",
+        "stufe": "aufmacher",
+        "titel": "Sodexo verlegt Deutschlandzentrale in den Mainzer Zollhafen",
+        "thema": "Zollhafen"
+       },
+       {
+        "id": "1773305fa9",
+        "stufe": "wichtig",
+        "titel": "Stadt und MVG feiern zehn Jahre Mainzelbahn als Erfolgsmodell",
+        "thema": "Mainzelbahn"
+       },
+       {
+        "id": "880a904ec3",
+        "stufe": "wichtig",
+        "titel": "Mombacher Grundschüler wehren sich gegen Baumfällungen am Schulzentrum",
+        "thema": "Schulhof Mombach"
+       },
+       {
+        "id": "e7249ff6c2",
+        "stufe": "wichtig",
+        "titel": "Galeria vor dem Aus in Mainz: Stadt reagiert auf Schließungsliste",
+        "thema": "Galeria-Aus"
+       },
+       {
+        "id": "040275d2de",
+        "stufe": "kurz",
+        "titel": "Innenstadtmonitoring: Mainz hat eine „sehr lebendige Innenstadt“",
+        "thema": "Innenstadtmonitoring"
+       },
+       {
+        "id": "136c815992",
+        "stufe": "kurz",
+        "titel": "Tag der Städtebauförderung 2027: Kommunen können sich bis 9. April anmelden",
+        "thema": "Städtebauförderung"
+       },
+       {
+        "id": "5c8f60ef75",
+        "stufe": "kurz",
+        "titel": "Neue LED-Flutlichtanlage für die Bezirkssportanlage Mombach",
+        "thema": "Mombach"
+       }
+      ],
+      "drogenhilfe": [
+       {
+        "id": "8f97228fa7",
+        "stufe": "aufmacher",
+        "titel": "Viel Amphetamin, kein Heroin: Mainzer Ermittlungsgruppe „Szene“ zieht Bilanz",
+        "thema": "Drogenszene"
+       },
+       {
+        "id": "6a54f39685",
+        "stufe": "wichtig",
+        "titel": "Bremen verstärkt Suchtprävention mit drei zusätzlichen Fachkräften",
+        "thema": "Suchtprävention"
+       },
+       {
+        "id": "a3f386cd25",
+        "stufe": "kurz",
+        "titel": "Fachtag in Landau: Suchthilfe, Psychiatrie und Wohnungslosenhilfe gestalten neue Wege",
+        "thema": "Suchthilfe"
+       },
+       {
+        "id": "ed203ac2ff",
+        "stufe": "kurz",
+        "titel": "Nicht alle Kommunen profitieren vom neuen Finanzausgleich",
+        "thema": "Kommunalfinanzen"
+       }
+      ]
+     },
+     "hoer": {
+      "jugendhilfeplanung": "Hier ist das Mainzer Boniblatt für die Jugendhilfeplanung am Montag, dem 14. Dezember. Die Montagsausgabe umfasst auch die Meldungen vom Wochenende.\n\nDie Arbeitsgemeinschaft für Kinder- und Jugendhilfe hat ein Diskussionspapier zu gesundheitsförderlichen Lebenswelten vorgelegt. Darin fordert sie, Kinder- und Jugendhilfe, Kinder- und Jugendgesundheitsdienst und Familien in jeder Kommune zusammenzubringen. So sollen Gesundheitsförderung und soziale Infrastruktur vor Ort gemeinsam gedacht werden, statt nebeneinander zu laufen.\n\nKinderschutzorganisationen warnen unterdessen vor einer geplanten Vorrangregelung in Paragraf 27 Absatz 5 des Entwurfs zum Sozialgesetzbuch Acht. Die Regelung soll Infrastruktur- und Regelangebote stärken. Nach Ansicht der Organisationen könnte sie aber individuelle Hilfen benachteiligen. Für die Jugendhilfeplanung geht es damit um die Frage, wie Regelangebote und Einzelfallhilfe zusammenwirken.\n\nDas Kommunalministerium hat Orientierungsdaten für die Haushaltsplanung 2027 übermittelt. Städte, Gemeinden und Landkreise erhalten trotz der parallel laufenden Finanzausgleichsreform Berechnungsgrundlagen für ihre Haushalte. Für Mainz sind das wichtige Eckwerte, auch für die Planung von Angeboten für Kinder, Jugendliche und Familien.\n\nDie Tafeln verzeichnen eine steigende Nachfrage. Ihr Vorsitzender beschreibt die Ausgabestellen als Seismografen für eine wachsende Armut. Die Nachfrage sei deutlich gestiegen. Das betrifft auch Familien und junge Menschen, die auf Unterstützung angewiesen sind.\n\nKurz notiert: Nicht alle Kommunen profitieren vom neuen Finanzausgleich. Bremen verstärkt die Suchtprävention mit drei zusätzlichen Fachkräften. Ein Gericht hat entschieden, dass Überstunden beim Unterhalt angerechnet werden, aber nur begrenzt. Nach einem Gespräch mit dem Baudezernat gibt es neue Hoffnung für die Mainzer Kindertafel. Und junge Menschen mit Schwerbehinderung starten oft ohne Schulabschluss ins Berufsleben.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+      "fruehe-hilfen": "Hier ist das Mainzer Boniblatt für die Frühen Hilfen, Kinderschutz und Familienbildung am Montag, dem 14. Dezember. Die Montagsausgabe umfasst auch die Meldungen vom Wochenende.\n\nIm Mittelpunkt steht das Diskussionspapier der Arbeitsgemeinschaft für Kinder- und Jugendhilfe zu gesundheitsförderlichen Lebenswelten. Die Arbeitsgemeinschaft fordert darin, Kinder- und Jugendhilfe, Kinder- und Jugendgesundheitsdienst und Familien in jeder Kommune zusammenzubringen. Gesundheitsförderung soll damit fest in der sozialen Infrastruktur vor Ort verankert werden.\n\nKinderschutzorganisationen warnen vor einer geplanten Vorrangregelung in Paragraf 27 Absatz 5 des Entwurfs zum Sozialgesetzbuch Acht. Die Regelung soll Infrastruktur- und Regelangebote stärken. Nach Ansicht der Organisationen könnte sie jedoch individuelle Hilfen benachteiligen. Für die Frühen Hilfen stellt sich damit die Frage, wie präventive Angebote und individuelle Unterstützung für Familien gut miteinander verbunden bleiben.\n\nDie Bundesarbeitsgemeinschaft Kinder- und Jugendschutz hat zum Evaluationsbericht des Jugendschutzgesetzes Stellung genommen. Sie betont die Aufgabe der Jugendhilfe, junge Menschen zum Umgang mit Gefahren zu befähigen. Das betrifft auch den Schutz im Netz und die Begleitung von Familien, in denen Kinder und Jugendliche mit riskanten Inhalten in Berührung kommen.\n\nDie Tafeln verzeichnen eine steigende Nachfrage. Ihr Vorsitzender beschreibt die Ausgabestellen als Seismografen für eine wachsende Armut. Die Nachfrage sei deutlich gestiegen. Für die Frühen Hilfen ist das ein Hinweis darauf, wie wichtig niedrigschwellige Unterstützung für Familien in belasteten Lagen bleibt.\n\nKurz notiert: Ein Gericht hat entschieden, dass Überstunden beim Unterhalt angerechnet werden, aber nur begrenzt. Und ein Fachtag behandelt Bildungsbegleitung als Aufgabe der Familienförderung.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+      "quartiersmanagement": "Hier ist das Mainzer Boniblatt für das Quartiermanagement am Montag, dem 14. Dezember. Die Montagsausgabe umfasst auch die Meldungen vom Wochenende.\n\nDer Aufmacher kommt aus der Neustadt: Sodexo verlegt seine Deutschlandzentrale in den Mainzer Zollhafen. Der Anbieter von Gastronomie und Dienstleistungen in Betrieben, Kliniken und Seniorenheimen zieht im Sommer 2027 dorthin. Für den Zollhafen ist das eine weitere Ansiedlung mit vielen Arbeitsplätzen und damit auch ein Thema für die Entwicklung des Quartiers.\n\nZehn Jahre Mainzelbahn: Stadt und Mainzer Verkehrsgesellschaft feiern die 2016 eröffnete Strecke auf den Lerchenberg als Erfolgsmodell. Zum runden Geburtstag ziehen sie Bilanz und loben die Akzeptanz der Mainzelbahn. Die Verbindung hat den Lerchenberg stärker an die Stadt angebunden und ist aus dem Alltag vieler Fahrgäste nicht mehr wegzudenken.\n\nIn Mombach wehren sich Grundschüler gegen Baumfällungen am Schulzentrum. Dort sollen weitere Teile des Schulhofs und Bäume weichen. Die Kinder protestieren, weil auch der geplante Ersatz als suboptimal gilt. Für das Quartier geht es damit um die Qualität der Schulfreiflächen und um die Frage, wie die Sanierung mit den Bedürfnissen der Schülerinnen und Schüler zusammengeht.\n\nIn der Innenstadt steht Galeria vor dem Aus. Nach Berichten über eine interne Schließungsliste für 37 Filialen, darunter Mainz, hat die Stadtverwaltung reagiert. Das Wirtschaftsdezernat hat Stellung genommen. Für das Quartiermanagement ist das ein wichtiges Signal, weil die Innenstadt und ihre Handelslagen davon berührt sind.\n\nKurz notiert: Das Innenstadtmonitoring bescheinigt Mainz eine sehr lebendige Innenstadt. Kommunen können sich für den Tag der Städtebauförderung 2027 bis zum 9. April anmelden. Und die Bezirkssportanlage Mombach erhält eine neue Flutlichtanlage mit Leuchtdioden.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+      "drogenhilfe": "Hier ist das Mainzer Boniblatt für die Drogenhilfe am Montag, dem 14. Dezember. Die Montagsausgabe umfasst auch die Meldungen vom Wochenende.\n\nDie Polizei hat Bilanz gezogen: Die Mainzer Ermittlungsgruppe „Szene“ meldet mehr als 1.600 Kontrollen und 231 Strafanzeigen. Mehrere Kilogramm Drogen wurden sichergestellt. Auffällig ist viel Amphetamin und kein Heroin. Die Arbeit rund um den Mainzer Hauptbahnhof wird fortgesetzt. Für die Drogenhilfe ist das relevant, weil die Bilanz zeigt, welche Substanzen und Delikte die Polizei am Hauptbahnhof feststellt. Das könnte bedeuten, dass die kommunale Drogenhilfe ihre niedrigschwelligen Angebote und die Zusammenarbeit mit der Polizei prüft.\n\nEin Blick nach Bremen: Dort verstärkt die Suchtprävention ihr Team mit drei zusätzlichen Fachkräften. Seit 2025 hat das ausgebaute Präventionsteam mehr als 12.000 Schülerinnen und Schüler erreicht. Zudem wurde die Konzeption für Schulen und Berufsausbildung aktualisiert. Das ist relevant, weil das Beispiel zeigt, wie Suchtprävention mit zusätzlichem Personal in Schulen und Berufsausbildung gestärkt werden kann. Für die kommunale Drogenhilfe könnte es als Anhaltspunkt für eigene Präventionskonzepte dienen.\n\nKurz notiert: Ein Fachtag in Landau befasst sich damit, wie Suchthilfe, Psychiatrie und Wohnungslosenhilfe neue Wege gestalten. Und beim neuen Finanzausgleich profitieren nicht alle Kommunen gleichermaßen.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen."
+     },
+     "hintergrund": {
+      "suchen": 0,
+      "abrufe": 0,
+      "hinweis": "alle Ressorts haben mindestens 3 Meldungen – kein Hintergrund nötig"
+     },
+     "gremien": {
+      "hinweis": "keine neue Sitzung zum Vergleichen"
+     },
+     "termine": {
+      "tokens": {
+       "eingabe": 37025,
+       "cache": 228352,
+       "ausgabe": 15337
+      },
+      "usd": 0.03344,
+      "sekunden": 68,
+      "suchen": 15,
+      "abrufe": 9,
+      "verstoesse": [],
+      "termine": [
+       {
+        "art": "fussball",
+        "tag": "2026-12-15",
+        "wann": "21 Uhr",
+        "titel": "Real Zaragoza – FC Barcelona",
+        "ort": "Copa del Rey",
+        "url": "https://www.laliga.com/en-GB/clubs/fc-barcelona/next-matches"
+       },
+       {
+        "art": "fussball",
+        "tag": "2026-12-16",
+        "wann": "",
+        "titel": "Ägypten – Nigeria",
+        "ort": "Länderspiel · Kairo",
+        "url": "https://businessday.ng/category/life/sports/page/142/"
+       },
+       {
+        "art": "fussball",
+        "tag": "2026-12-17",
+        "wann": "21 Uhr",
+        "titel": "Real Ávila – Real Madrid",
+        "ort": "Copa del Rey",
+        "url": "https://www.realmadrid.com/en/football/matches"
+       },
+       {
+        "art": "kino",
+        "tag": "2026-12-17",
+        "wann": "",
+        "titel": "Dune: Part Three",
+        "ort": "Kinostart · Science-Fiction",
+        "url": "https://www.filmstarts.de/filme-vorschau/de/week-2026-12-17/"
+       },
+       {
+        "art": "serie",
+        "tag": "2026-12-18",
+        "wann": "",
+        "titel": "Ray Gunn",
+        "ort": "Netflix · Sci-Fi-Krimi",
+        "url": "https://www.journaldugeek.com/2026/12/10/nouveautes-netflix-prime-et-hbo-max-les-series-et-les-films-a-voir-en-decembre-2026/"
+       },
+       {
+        "art": "markt",
+        "tag": "2026-12-18",
+        "wann": "",
+        "titel": "Weihnachtsmarkt am Dom",
+        "ort": "Mainz, Domplätze",
+        "url": "https://internet.mainz.de/angebote-entdecken/freizeit/feste-und-veranstaltungen/weihnachtsmarkt"
+       },
+       {
+        "art": "restaurant",
+        "tag": "2026-12-14",
+        "wann": "",
+        "titel": "Kanpai Club",
+        "ort": "Mainz, Altstadt",
+        "url": "https://www.merkurist.de/mainz/gastronomie/kanpai-club-neues-fusions-restaurant-in-mainzer-altstadt-art-29522"
+       },
+       {
+        "art": "spieltipp",
+        "tag": "2026-12-14",
+        "wann": "",
+        "titel": "Eriksholm: The Stolen Dream",
+        "ort": "Switch 2 · Stealth-Abenteuer",
+        "url": "https://www.nintendo.com/au/news-and-articles/upcoming-games-december-2026/"
+       }
+      ]
+     }
+    }
+   }
   }
  ],
  "info": "DeepSeek-Schattenlauf, geschrieben von werkzeuge/schatten.mjs. Je Ausgabe: Claudes Arbeit und die von DeepSeek aus denselben Vorgaben – Auswahl, Hintergrund, Hörfassung, Gremien-Notizen, „Was geht?“ – mit Tokens, Kosten in US-Dollar und den Regelverstößen nach derselben Prüfung wie bei Claude (redaktion.mjs)."
