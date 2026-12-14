@@ -1578,5 +1578,16 @@
    "✗ caritas                  0 gefunden,   0 neu  ⚠ www.caritas.de: HTTP 500",
    "25 neue Kandidaten (0 verworfen), 1 Sitzungstermine, 2 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört."
   ]
+ },
+ {
+  "zeit": "2026-12-14T18:02:26.694Z",
+  "anlass": "zeitplan",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "20 neue Kandidaten (0 verworfen), 1 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört.",
+  "auffaellig": [
+   "✗ bundesrat                0 gefunden,   0 neu  ⚠ www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "20 neue Kandidaten (0 verworfen), 1 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört."
+  ]
  }
 ]
