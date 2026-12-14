@@ -1544,5 +1544,17 @@
    "✗ bildungsserver           0 gefunden,   0 neu  ⚠ www.bildungsserver.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "8 neue Kandidaten (1 verworfen), 1 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört."
   ]
+ },
+ {
+  "zeit": "2026-12-14T07:39:02.091Z",
+  "anlass": "zeitgeber",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "22 neue Kandidaten (1 verworfen), 1 Sitzungstermine, 2 Quellen mit Fehlern. Zustand: 81 ok, 2 auffällig, 0 gestört.",
+  "auffaellig": [
+   "✗ dji                      0 gefunden,   0 neu  ⚠ www.dji.de: HTTP 415",
+   "✗ lss-rlp                  0 gefunden,   0 neu  ⚠ www.liga-rlp.de: HTTP 415",
+   "22 neue Kandidaten (1 verworfen), 1 Sitzungstermine, 2 Quellen mit Fehlern. Zustand: 81 ok, 2 auffällig, 0 gestört."
+  ]
  }
 ]
