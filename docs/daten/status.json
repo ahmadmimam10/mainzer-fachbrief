@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-14T11:37:55.973Z",
+ "stand": "2026-12-14T15:37:57.376Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 133,
+   "treffer": 144,
    "zustand": "ok",
-   "hinweis": "unauffällig – 133 Treffer"
+   "hinweis": "unauffällig – 144 Treffer"
   },
   {
    "id": "merkurist",
@@ -79,7 +79,7 @@
    "ok": true,
    "treffer": 49,
    "zustand": "ok",
-   "hinweis": "unauffällig – 43 Treffer, 1 neuer Kandidat verworfen (Link auf fremden Host (www.sportschau.de))"
+   "hinweis": "unauffällig – 44 Treffer"
   },
   {
    "id": "landtag",
@@ -196,10 +196,10 @@
    "name": "BundesratKompakt",
    "kurz": "Bundesrat",
    "ebene": "bund",
-   "ok": true,
-   "treffer": 30,
+   "ok": false,
+   "treffer": 0,
    "zustand": "ok",
-   "hinweis": "unauffällig – 30 Treffer"
+   "hinweis": "letzter Abruf nicht erreichbar (www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
   },
   {
    "id": "spiegel",
@@ -297,9 +297,9 @@
    "kurz": "Difu",
    "ebene": "fach",
    "ok": true,
-   "treffer": 111,
+   "treffer": 112,
    "zustand": "ok",
-   "hinweis": "unauffällig – 110 Treffer"
+   "hinweis": "unauffällig – 111 Treffer"
   },
   {
    "id": "nzfh",
@@ -417,9 +417,9 @@
    "kurz": "Bildungsserver",
    "ebene": "fach",
    "ok": true,
-   "treffer": 11,
+   "treffer": 12,
    "zustand": "ok",
-   "hinweis": "unauffällig – 11 Treffer (über den Umweg geholt)"
+   "hinweis": "unauffällig – 12 Treffer"
   },
   {
    "id": "sozial-de",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 347,
+   "treffer": 356,
    "zustand": "ok",
-   "hinweis": "unauffällig – 347 Treffer"
+   "hinweis": "unauffällig – 356 Treffer"
   },
   {
    "id": "aerztezeitung",
@@ -816,10 +816,10 @@
    "name": "Deutscher Caritasverband – Pressemeldungen",
    "kurz": "Caritas",
    "ebene": "fach",
-   "ok": true,
-   "treffer": 10,
+   "ok": false,
+   "treffer": 0,
    "zustand": "ok",
-   "hinweis": "unauffällig – 10 Treffer"
+   "hinweis": "letzter Abruf nicht erreichbar (www.caritas.de: HTTP 500) – wird beim nächsten Lauf nachgeholt"
   },
   {
    "id": "diakonie",
