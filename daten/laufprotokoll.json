@@ -1556,5 +1556,15 @@
    "✗ lss-rlp                  0 gefunden,   0 neu  ⚠ www.liga-rlp.de: HTTP 415",
    "22 neue Kandidaten (1 verworfen), 1 Sitzungstermine, 2 Quellen mit Fehlern. Zustand: 81 ok, 2 auffällig, 0 gestört."
   ]
+ },
+ {
+  "zeit": "2026-12-14T11:39:27.078Z",
+  "anlass": "zeitgeber",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "29 neue Kandidaten (1 verworfen), 1 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört.",
+  "auffaellig": [
+   "29 neue Kandidaten (1 verworfen), 1 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört."
+  ]
  }
 ]
