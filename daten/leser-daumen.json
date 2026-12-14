@@ -1,6 +1,6 @@
 {
  "info": "Leserstimmen „relevant ja/nein“ von der Startseite: je Monat und Meldung die Zahl der Daumen hoch und runter (anonym). Geholt von werkzeuge/stimmen.mjs; Auswertung: node werkzeuge/stimmen.mjs leser",
- "stand": "2026-12-11T11:59:04.462Z",
+ "stand": "2026-12-14T08:59:18.076Z",
  "monate": {
   "2026-11": [
    {
@@ -366,6 +366,16 @@
     "quelle": "jugendhilfeportal"
    },
    {
+    "id": "19435cbe9f",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Orientierungsdaten 2027: Land gibt Kommunen Grundlage für die Haushaltsplanung",
+    "ressort": "jugendhilfeplanung",
+    "ausgabe": "2026-12-14",
+    "stufe": "wichtig",
+    "quelle": "mkbwk"
+   },
+   {
     "id": "2f403e51b5",
     "hoch": 1,
     "runter": 0,
@@ -452,6 +462,16 @@
     "titel": "Kinderärzt*innen fordern bildschirmfreies Aufwachsen in den ersten drei Lebensjahren",
     "ressort": "fruehe-hilfen",
     "ausgabe": "2026-12-04",
+    "stufe": "wichtig",
+    "quelle": "jugendhilfeportal"
+   },
+   {
+    "id": "d46a5c1d50",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Kinderschutzorganisationen warnen vor gesetzlichem Vorrang von Regelangeboten vor individuellen Hilfen",
+    "ressort": "fruehe-hilfen",
+    "ausgabe": "2026-12-14",
     "stufe": "wichtig",
     "quelle": "jugendhilfeportal"
    },
