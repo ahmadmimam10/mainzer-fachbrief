@@ -1523,5 +1523,15 @@
   "auffaellig": [
    "4 neue Kandidaten (1 verworfen), 1 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört."
   ]
+ },
+ {
+  "zeit": "2026-12-14T00:10:46.517Z",
+  "anlass": "zeitplan",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "0 neue Kandidaten (1 verworfen), 1 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört.",
+  "auffaellig": [
+   "0 neue Kandidaten (1 verworfen), 1 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört."
+  ]
  }
 ]

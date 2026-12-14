@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-13T22:38:01.375Z",
+ "stand": "2026-12-14T00:09:48.973Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 100,
+   "treffer": 126,
    "zustand": "ok",
-   "hinweis": "unauffällig – 100 Treffer"
+   "hinweis": "unauffällig – 126 Treffer"
   },
   {
    "id": "merkurist",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 361,
+   "treffer": 333,
    "zustand": "ok",
-   "hinweis": "unauffällig – 361 Treffer"
+   "hinweis": "unauffällig – 333 Treffer"
   },
   {
    "id": "aerztezeitung",
