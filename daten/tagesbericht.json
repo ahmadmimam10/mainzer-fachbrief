@@ -1,6 +1,41 @@
 {
  "berichte": [
   {
+   "datum": "2026-12-14",
+   "erstellt": "2026-12-14T04:06:26.870Z",
+   "weg": "morgenlauf",
+   "ampel": "stoerung",
+   "kurz": "Störung: Verbrauch.",
+   "punkte": [
+    {
+     "t": "Abruf",
+     "a": "gut",
+     "x": "Stand von 05:01 Uhr, von der Redaktion bei GitHub angestoßen. 83 von 83 Quellen in Ordnung. 231 Kandidaten gesichtet. Volle Abrufe in den 24 Stunden davor: 8."
+    },
+    {
+     "t": "Ausgabe",
+     "a": "gut",
+     "x": "Erschienen um 05:06 Uhr. Jugendhilfeplanung 8 · Frühe Hilfen 4 · Quartiermanagement 7 · Drogenhilfe 4."
+    },
+    {
+     "t": "Was geht?",
+     "a": "gut",
+     "x": "6 Einträge, davon 2 Tipps. Fußball: FC Barcelona, Real Madrid."
+    },
+    {
+     "t": "Podcast",
+     "a": "gut",
+     "x": "Folge 4 „Was bringt Prävention? Wirkung messen, wenn das Geld knapp wird“ ist erschienen."
+    },
+    {
+     "t": "Verbrauch",
+     "a": "stoerung",
+     "x": "Morgenausgabe: etwa 5 % des 5-Stunden-Kontingents im 20-€-Tarif (Schätzung; 128 Tsd. Tokens neu gelesen, 21 Tsd. geschrieben, 5 Minuten). Podcast am Sonntagabend, in einem eigenen Fenster: etwa 38 %. Das liegt über der Grenze von 30 % je Fenster."
+    }
+   ],
+   "redaktion": "Montagsausgabe mit Meldungen seit Freitag; alle Ressorts kamen ohne Hintergrundstücke aus. Bei „Was geht?“ gibt es für Spanien und Ägypten kein Länderspiel im Zeitraum. Die Anstoßzeiten der Spiele von Real Madrid und Barcelona waren nicht eindeutig belegt, deshalb steht keine Uhrzeit. Für Spiele, Technik und Neueröffnungen ergab die Suche keine belastbaren Termine; das Café ist nur durch einen Suchtreffer belegt."
+  },
+  {
    "datum": "2026-12-11",
    "erstellt": "2026-12-11T04:04:59.506Z",
    "weg": "morgenlauf",
