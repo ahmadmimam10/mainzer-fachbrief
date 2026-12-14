@@ -1,14 +1,21 @@
 {
   "info": "Notizen des Qualitätsmanagers für die Verwaltung (docs/verwaltung.html). Format und Regeln: QUALITAET.md, Abschnitt „Notizen“. Prüfen: node werkzeuge/qm-notiz.mjs pruefen",
   "lauf": {
-    "datum": "2026-12-07",
-    "kurz": "Alle Quellen außer dem Ratsinformationssystem laufen; dort fehlt nur ein passendes Gremium im Dezember. Die Stichprobe zeigt: Das Aktuelle kommt an. Am 1.12. gab es eine lange Pause im Abruf, seither läuft es wieder regelmäßig.",
-    "geprueft": "84 Quellen (82 in Ordnung, 1 gestört, 1 pausiert), 8 in der Stichprobe: 7 aktuell, 1 nicht prüfbar",
+    "datum": "2026-12-14",
+    "kurz": "Alle Quellen laufen. ISM Mainz und ISA Münster galten als still, veröffentlichen aber wirklich nur selten; ihre Erwartungsfrist wurde verlängert. Die Podcast-Folge vom Sonntag lag mit etwa 38 % über der Verbrauchsgrenze.",
+    "geprueft": "84 Quellen (83 in Ordnung, 1 pausiert), 8 in der Stichprobe: 7 aktuell, 1 nicht prüfbar",
     "erledigt": [
-      "Stichprobe eingetragen (Landesministerien, LSJV, Städtetag, Netzwerk Familie: alle aktuell)"
+      "ISM Mainz und ISA Münster: erwarteter Höchstabstand auf 75 Tage gesetzt (letzte Meldungen 27.10. und 29.10., Seiten live bestätigt); beide nicht mehr „still“",
+      "Stichprobe eingetragen (7 aktuell, 1 nicht prüfbar)"
     ]
   },
   "laeufe": [
+    {
+      "datum": "2026-12-14",
+      "kurz": "Alle Quellen laufen. ISM Mainz und ISA Münster galten als still, veröffentlichen aber wirklich nur selten; ihre Erwartungsfrist wurde verlängert. Die Podcast-Folge vom Sonntag lag mit etwa 38 % über der Verbrauchsgrenze.",
+      "erledigt": 2,
+      "notizen": 3
+    },
     {
       "datum": "2026-12-07",
       "kurz": "Alle Quellen außer dem Ratsinformationssystem laufen; dort fehlt nur ein passendes Gremium im Dezember. Die Stichprobe zeigt: Das Aktuelle kommt an. Am 1.12. gab es eine lange Pause im Abruf, seither läuft es wieder regelmäßig.",
@@ -32,36 +39,36 @@
     {
       "id": "quelle-ratsinfo-stadtrat-sonder",
       "seit": "2026-12-07",
-      "zuletzt": "2026-12-07",
+      "zuletzt": "2026-12-14",
       "bereich": "quelle",
       "titel": "Ratsinformationssystem steht auf „gestört“, ist aber nur ein ruhiger Dezember",
-      "lage": "Die Seite des Ratsinformationssystems lädt einwandfrei. Im Dezember stehen dort aber nur Klimaschutzbeirat, Vergabeausschuss, Mobilitätsbeirat und – am 16.12. – ein Stadtrat „Sondersitzung Haushalt“. Der Filter nimmt nur Gremien, die exakt „Stadtrat“ heißen; die Sondersitzung fällt deshalb heraus. Seit dem 30.11. kommt kein Treffer mehr, die Ampel steht auf gestört.",
+      "lage": "Die Seite des Ratsinformationssystems lädt einwandfrei. Im Dezember stehen dort aber nur Klimaschutzbeirat, Vergabeausschuss, Mobilitätsbeirat und – am 16.12. – ein Stadtrat „Sondersitzung Haushalt“. Der Filter nimmt nur Gremien, die exakt „Stadtrat“ heißen; die Sondersitzung fällt deshalb heraus. Seit dem 30.11. kommt kein Treffer mehr, die Ampel stand zeitweise auf gestört, steht heute wieder auf grün.",
       "versucht": "Seite live und offline angesehen; keine Strukturänderung gefunden. Nichts verändert, weil der Gremienfilter nicht zu meinen Aufgaben gehört.",
       "vorschlag": "Entscheiden, ob Sondersitzungen des Stadtrats ins Blatt sollen. Wenn ja: Gremienfilter so erweitern, dass „Stadtrat (Sondersitzung …)“ passt (kleiner Eingriff). Wenn nein: nichts tun, im Januar kommen wieder reguläre Sitzungen; die Ampel schlägt bis dahin weiter an.",
       "aufwand": "klein",
       "dringend": false
     },
     {
-      "id": "abruf-luecke-1-dezember",
-      "seit": "2026-12-07",
-      "zuletzt": "2026-12-07",
-      "bereich": "abruf",
-      "titel": "Am 1.12. lief der Abruf fast neun Stunden lang nicht",
-      "lage": "In der Woche gab es zwischen Dienstag 7:51 Uhr und dem Nachmittag eine Lücke von 9,3 Stunden ohne vollen Abruf; GitHubs Zeitplan hatte seit dem Vortag 16:24 Uhr nichts gestartet. Die Morgenausgabe vom 1.12. kam nur über den Notabruf (Stand 5:01 Uhr, Drogenhilfe und Frühe Hilfen zunächst dünn, später ergänzt). Seit dem 2.12. kamen sechs bis acht volle Abrufe pro Tag, die Ausgaben erschienen regulär.",
-      "versucht": "Tagesbericht und Laufprotokoll ausgewertet. Ersatz-Zeitgeber und Zeitplan nicht angefasst.",
-      "vorschlag": "Einmal in der Verwaltung unter „Lebenszeichen“ nach dem Ersatz-Zeitgeber sehen (meist ist das GitHub-Token bei Cloudflare abgelaufen). Wenn er seit dem 2.12. wieder meldet, ist nichts weiter zu tun.",
-      "aufwand": "klein",
-      "dringend": false
-    },
-    {
       "id": "abruftakt-empfehlungen",
       "seit": "2026-12-07",
-      "zuletzt": "2026-12-07",
+      "zuletzt": "2026-12-14",
       "bereich": "abruf",
       "titel": "Abruftakt schlägt 31 Feeds für den Stundenabruf vor – ich habe keinen übernommen",
       "lage": "Die Messung empfiehlt viele Feeds (Ärzte Zeitung, Bundestag Gesundheit, Deutschlandfunk, Volksfreund, Wochenblatt-Reporter …) für den Stundenabruf, weil sie bei den dreistündigen Abständen oft ohne Überlappung sind. Erlaubt sind höchstens vier Adressen; drei sind schon belegt (Allgemeine Zeitung).",
       "versucht": "Liste geprüft; die meisten Vorschläge sind für ein Mainzer Sozialblatt wenig relevant.",
       "vorschlag": "So lassen: Ein Platz ist frei. Wer ihn belegen will: Wochenblatt-Reporter Kaiserslautern oder Deutschlandfunk (je 44–45 Läufe ohne Überlappung) – eher nicht nötig.",
+      "aufwand": "klein",
+      "dringend": false
+    },
+    {
+      "id": "verbrauch-podcast-38",
+      "seit": "2026-12-14",
+      "zuletzt": "2026-12-14",
+      "bereich": "system",
+      "titel": "Die Podcast-Folge vom Sonntag verbrauchte etwa 38 % des Kontingents",
+      "lage": "Laut Tagesbericht lag der Podcast am Sonntagabend bei etwa 38 % des 5-Stunden-Kontingents im 20-€-Tarif; die Grenze ist 30 %. Die Morgenausgabe war mit etwa 5 % unauffällig. Der Tagesbericht steht deshalb heute auf „Störung: Verbrauch“, obwohl die Ausgabe erschien.",
+      "versucht": "Zahlen ausgewertet; an Routinen, Modellen und Zeitplänen nichts geändert (das ist nicht meine Aufgabe).",
+      "vorschlag": "Weniger Suchen in der Podcast-Routine oder ein kleineres Modell für den Podcast. Oder die Grenze von 30 % anheben, wenn der Podcast im eigenen Fenster liegt und nichts anderes stört.",
       "aufwand": "klein",
       "dringend": false
     }

@@ -6,6 +6,13 @@ Neueste Einträge oben, eine Zeile je Quelle und Eingriff:
 
 - 2026-12-04 · ratsinfo · nicht geändert · Probe offline: Seite lädt, zeigt im Dezember nur Klimaschutzbeirat und Vergabeausschuss (kein gesuchtes Gremium); keine Strukturstörung, Leser unverändert
 
+## 2026-12-14 · Qualitätsprüfung
+
+- Lage: 83 ok, 0 auffällig/gestört, startchancen pausiert. Zu Beginn 2 still (ism 48 Tage, isa 46 Tage). Keine Versuche, keine Schnappschuss-Anfragen.
+- ism, isa: Seiten live angesehen, letzte Meldungen 27.10. bzw. 29.10. (kein Fehler) · `takt_tage` fehlte → 75 · beide nicht mehr still.
+- Stichprobe: 7 aktuell (bmbfsfj, bundestag, destatis [Filter gewollt], ubskm, bmwsb, staedtebaufoerderung, ism), spiegel nicht prüfbar.
+- Abruftakt: keine Übernahme (Notiz bleibt). Ausgaben 8.–11. und 14.12. vorhanden. Betrieb: Lücke 4,1 h (unter 4,5), Ersatz-Zeitgeber trägt (31 von 41 Abrufen); Podcast 38 % über der Grenze (Notiz); Notiz zur Lücke am 1.12. entfernt (gegenstandslos). Gremien: keine fehler-Felder. Webseite: keine Befunde. Termine 2027: Johannisnacht/Weinmarkt noch nicht veröffentlicht, Faustregel gilt.
+
 ## 2026-12-07 · Qualitätsprüfung
 
 - Lage: 82 ok, 1 gestört (ratsinfo: Seite lädt, im Dezember nur Klimaschutzbeirat, Vergabeausschuss, Mobilitätsbeirat; „Stadtrat (Sondersitzung Haushalt)“ fällt durch den Gremienfilter – Notiz), startchancen pausiert. Keine Versuche, keine Schnappschuss-Anfragen.

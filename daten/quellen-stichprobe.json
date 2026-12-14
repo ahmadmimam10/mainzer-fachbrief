@@ -137,5 +137,53 @@
   "ergebnis": "nicht pruefbar",
   "neuester": "",
   "notiz": "Sammel-Feed, keine Webseitenliste zum Vergleichen."
+ },
+ "bmbfsfj": {
+  "am": "2026-12-14",
+  "ergebnis": "aktuell",
+  "neuester": "Kabinett beschließt Stellungnahme zum Evaluationsbericht",
+  "notiz": ""
+ },
+ "bundestag": {
+  "am": "2026-12-14",
+  "ergebnis": "aktuell",
+  "neuester": "Mindestlohn-Ausnahme für unter 18-Jährige",
+  "notiz": ""
+ },
+ "spiegel": {
+  "am": "2026-12-14",
+  "ergebnis": "nicht pruefbar",
+  "neuester": "",
+  "notiz": "WebFetch verweigert die Seite."
+ },
+ "destatis": {
+  "am": "2026-12-14",
+  "ergebnis": "aktuell",
+  "neuester": "Erzeugerpreise landwirtschaftlicher Produkte im Oktober 2026",
+  "notiz": "Thema liegt außerhalb des Filters; der Filter ist gewollt, daher nicht im Abruf."
+ },
+ "ubskm": {
+  "am": "2026-12-14",
+  "ergebnis": "aktuell",
+  "neuester": "Diskussionsrunde beim Nationalen Kinder- und Jugendgipfel",
+  "notiz": ""
+ },
+ "bmwsb": {
+  "am": "2026-12-14",
+  "ergebnis": "aktuell",
+  "neuester": "Deutsches Forschungszentrum für zukunftsfähiges Bauen gegründet",
+  "notiz": ""
+ },
+ "staedtebaufoerderung": {
+  "am": "2026-12-14",
+  "ergebnis": "aktuell",
+  "neuester": "Tag der Städtebauförderung am 12. Juni 2027 – Jetzt anmelden!",
+  "notiz": ""
+ },
+ "ism": {
+  "am": "2026-12-14",
+  "ergebnis": "aktuell",
+  "neuester": "Termine Zertifikatskurse für insoweit erfahrene Fachkräfte 2027",
+  "notiz": "Neueste Meldung vom 27.10.2026; Quelle veröffentlicht selten."
  }
 }
