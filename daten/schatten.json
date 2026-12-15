@@ -7710,6 +7710,471 @@
      }
     }
    }
+  },
+  {
+   "datum": "2026-12-15",
+   "erstellt": "2026-12-15T04:14:24.618Z",
+   "kandidaten": 123,
+   "claude": {
+    "jugendhilfeplanung": [
+     {
+      "id": "5514c98f9b",
+      "stufe": "aufmacher",
+      "titel": "Reform von Elterngeld und Mutterschutz: Bundesregierung legt Gesetzentwurf vor"
+     },
+     {
+      "id": "9d44c7822b",
+      "stufe": "wichtig",
+      "titel": "Berliner Runde: Verlässliche Finanzierung und gerechte Chancen für junge Menschen"
+     },
+     {
+      "id": "17060ce623",
+      "stufe": "wichtig",
+      "titel": "ver.di verurteilt geplante Kürzungen in der Eingliederungshilfe"
+     },
+     {
+      "id": "0970060175",
+      "stufe": "wichtig",
+      "titel": "Caritas und Diakonie: Die Not nimmt weiter zu"
+     },
+     {
+      "id": "f5ab461e8c",
+      "stufe": "kurz",
+      "titel": "Bayerischer Jugendring warnt vor Kürzungen in der Jugendarbeit trotz kommunaler Finanzkrisen"
+     },
+     {
+      "id": "fc82c01e05",
+      "stufe": "kurz",
+      "titel": "Kleine Anfrage der AfD zum Unterhaltsvorschuss in den Jahren 2020 bis 2026"
+     },
+     {
+      "id": "de862fe990",
+      "stufe": "kurz",
+      "titel": "Pflegekinderhilfe: Eine verlässliche Beziehung entsteht nicht über Nacht"
+     }
+    ],
+    "fruehe-hilfen": [
+     {
+      "id": "f5e9a98f8b",
+      "stufe": "aufmacher",
+      "titel": "Genitalverstümmelung in Rheinland-Pfalz bei 45 Mädchen dokumentiert"
+     },
+     {
+      "id": "5514c98f9b",
+      "stufe": "wichtig",
+      "titel": "Reform von Elterngeld und Mutterschutz: Bundesregierung legt Gesetzentwurf vor"
+     },
+     {
+      "id": "0970060175",
+      "stufe": "wichtig",
+      "titel": "Caritas und Diakonie: Die Not nimmt weiter zu"
+     },
+     {
+      "id": "331c1b60f1",
+      "stufe": "kurz",
+      "titel": "Eltern sein und Abhängigkeitserkrankung: Herausforderungen im Alltag mit Kindern"
+     },
+     {
+      "id": "fc82c01e05",
+      "stufe": "kurz",
+      "titel": "Kleine Anfrage der AfD zum Unterhaltsvorschuss in den Jahren 2020 bis 2026"
+     },
+     {
+      "id": "de862fe990",
+      "stufe": "kurz",
+      "titel": "Pflegekinderhilfe: Eine verlässliche Beziehung entsteht nicht über Nacht"
+     }
+    ],
+    "quartiersmanagement": [
+     {
+      "id": "fc664afaa8",
+      "stufe": "aufmacher",
+      "titel": "Alzey erhält mehr als sieben Millionen Euro für die Stadtentwicklung"
+     },
+     {
+      "id": "c062ae4f29",
+      "stufe": "wichtig",
+      "titel": "22. Neujahrsfrühstück der Sozialen Stadt Mainz-Neustadt am 24. Januar"
+     },
+     {
+      "id": "6195efbef2",
+      "stufe": "wichtig",
+      "titel": "Regierungsviertel: Ergebnisse des Ideenwettbewerbs auf dem Ernst-Ludwig-Platz"
+     },
+     {
+      "id": "2cdffcc439",
+      "stufe": "wichtig",
+      "titel": "Livestream des Mainzer Stadtrats: Was er wirklich kostet"
+     },
+     {
+      "id": "8d71a12fa2",
+      "stufe": "kurz",
+      "titel": "Könnte die Mainzer Holzstraße künftig autofrei werden?"
+     },
+     {
+      "id": "b0d2423f14",
+      "stufe": "kurz",
+      "titel": "Tag der Menschenrechte: Harte Kritik an der Stadt Mainz zu Wohnraum, Gesundheit und Bildung"
+     },
+     {
+      "id": "bd6f69a5c4",
+      "stufe": "kurz",
+      "titel": "Mehr Wohnungsbau ermöglichen: BBSR-Reihe zur Verzahnung von Region und Gemeinde"
+     }
+    ],
+    "drogenhilfe": [
+     {
+      "id": "416fa133e2",
+      "stufe": "aufmacher",
+      "titel": "Rückblick auf den Aktionstag Suchtberatung: „Nah, wirksam, unverzichtbar“"
+     },
+     {
+      "id": "331c1b60f1",
+      "stufe": "wichtig",
+      "titel": "Eltern sein und Abhängigkeitserkrankung: Herausforderungen im Alltag mit Kindern"
+     },
+     {
+      "id": "512210761d",
+      "stufe": "kurz",
+      "titel": "Abhängigkeitserkrankung und Psychose: Wie psychoaktive Substanzen Symptome auslösen können"
+     },
+     {
+      "id": "c11a7ccf81",
+      "stufe": "kurz",
+      "titel": "Landkreis Kusel: Nächste Cannabisplantage entdeckt, Mann festgenommen"
+     },
+     {
+      "id": "91f04004b7",
+      "stufe": "kurz",
+      "titel": "Umfrage: 13 Prozent der Deutschen fürchten, in zwölf Monaten ihre Wohnung zu verlieren"
+     },
+     {
+      "id": "129cf06ec8",
+      "stufe": "kurz",
+      "titel": "BAG Wohnungslosenhilfe begrüßt Empfehlung der Mietrechtskommission gegen überhöhte Mieten"
+     }
+    ]
+   },
+   "claudeHoer": {
+    "jugendhilfeplanung": "Guten Morgen, hier ist das Mainzer Boniblatt für die Jugendhilfeplanung am Dienstag, 15. Dezember.\n\nDer Aufmacher kommt aus Berlin. Die Bundesregierung legt einen Gesetzentwurf zur Reform von Elterngeld und Mutterschutz vor. Sie will Regelungen vereinfachen, Mindest- und Höchstbeträge anpassen und die Partnermonate neu aufteilen.\n\nDrei Meldungen sind heute wichtig. Erstens: Bei der Berliner Runde diskutierten Politik, Wissenschaft und Praxis über die Zukunft der Kinder- und Jugendhilfe. Im Mittelpunkt standen eine verlässliche Finanzierung und gerechte Chancen für junge Menschen. Rheinland-Pfalz betonte, wie nötig inklusive Lösungen sind.\n\nZweitens: Die Gewerkschaft ver.di verurteilt geplante Kürzungen in der Eingliederungshilfe. Änderungen am Sozialgesetzbuch Neun sollen die Ausgaben begrenzen und das Wunsch- und Wahlrecht einschränken.\n\nDrittens: Caritas und Diakonie haben erstmals gemeinsam ihre Sozialberatungsstellen befragt. Es geht um soziale Notlagen von Familien und jungen Erwachsenen. Das Ergebnis: Die Not nimmt weiter zu.\n\nKurz notiert: Der Bayerische Jugendring warnt vor Kürzungen in der Jugendarbeit trotz kommunaler Finanzkrisen. Und die AfD-Fraktion fragt im Bundestag nach dem Unterhaltsvorschuss in den Jahren 2020 bis 2026.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+    "fruehe-hilfen": "Guten Morgen, hier ist das Mainzer Boniblatt für die Frühen Hilfen, den Kinderschutz und die Familienbildung am Dienstag, 15. Dezember.\n\nDer Aufmacher betrifft Rheinland-Pfalz. Landesweit ist Genitalverstümmelung bei 45 Mädchen dokumentiert. Sie taucht bei Minderjährigen in medizinischen Akten auf, während die Behörden kaum Erkenntnisse haben. Offen bleibt, welche Angebote gefährdete Mädchen schützen sollen.\n\nZwei Meldungen sind heute wichtig. Die Bundesregierung legt einen Gesetzentwurf zur Reform von Elterngeld und Mutterschutz vor. Sie will Regelungen vereinfachen, Mindest- und Höchstbeträge anpassen und die Partnermonate neu aufteilen.\n\nUnd: Caritas und Diakonie haben erstmals gemeinsam ihre Sozialberatungsstellen befragt. Es geht um soziale Notlagen von Familien und jungen Erwachsenen. Ihr Fazit lautet, dass die Not weiter zunimmt.\n\nKurz notiert: Das Fachportal Konturen beschreibt, welche Herausforderungen Eltern mit einer Abhängigkeitserkrankung im Alltag mit ihren Kindern haben. Die AfD-Fraktion fragt im Bundestag nach dem Unterhaltsvorschuss in den Jahren 2020 bis 2026. Und das Jugendhilfeportal erklärt, warum die Pflegekinderhilfe auf verlässliche Beziehungen setzt.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+    "quartiersmanagement": "Guten Morgen, hier ist das Mainzer Boniblatt für das Quartiermanagement am Dienstag, 15. Dezember.\n\nDer Aufmacher kommt aus Alzey. Die Stadt erhält mehr als sieben Millionen Euro für die Entwicklung von Innenstadt und Alzeyer Osten. 6,85 Millionen Euro stammen aus den Bund-Länder-Programmen Lebendige Zentren und Sozialer Zusammenhalt.\n\nVier Meldungen sind heute wichtig. Aus der Neustadt: Das 22. Neujahrsfrühstück der Sozialen Stadt findet am Sonntag, 24. Januar, ab 11 Uhr statt. Eingeladen sind die Aktiven des Förderprogramms.\n\nZum Regierungsviertel: Nach der Bürgerbeteiligung von 2023 mit über 500 Beteiligten zeigt die Stadt auf dem Ernst-Ludwig-Platz die Ergebnisse des Ideenwettbewerbs und fragt erneut nach Meinungen.\n\nUnd im Stadtrat geht es um den Livestream. Verwaltung und Kenia-Koalition nannten in der Debatte über seine Abschaffung unterschiedliche Kosten. Die Pressestelle hat die Zahlen nun geklärt.\n\nKurz notiert: Die Altstadt prüft, ob die Holzstraße autofrei werden könnte. Zum Tag der Menschenrechte äußerten Institutionen harte Kritik an der Stadt zu Wohnraum, Gesundheitsversorgung und Bildung. Und das Difu stellt eine BBSR-Ausgabe zu mehr Wohnungsbau vor.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+    "drogenhilfe": "Guten Morgen, hier ist das Mainzer Boniblatt für die Drogenhilfe am Dienstag, 15. Dezember.\n\nDer Aufmacher: Die Deutsche Hauptstelle für Suchtfragen zieht Bilanz zum Aktionstag Suchtberatung unter dem Motto nah, wirksam, unverzichtbar. Der Tag soll die Arbeit der Beratungsstellen sichtbar machen. Für die Drogenhilfe vor Ort heißt das voraussichtlich: Beratungsstellen könnten die Botschaft nutzen, um Finanzierung und Zugänge gegenüber Politik und Verwaltung zu begründen.\n\nWichtig ist heute eine Meldung des Fachportals Konturen. Es geht um Eltern mit Abhängigkeitserkrankung. Kinder können ein starker Motivator für Abstinenz sein, erschweren aber zugleich die Alltagsbewältigung. Das könnte bedeuten, dass Beratungsstellen Eltern öfter gemeinsam mit Jugendamt und Familienhilfe begleiten müssen. Angebote für Kinder aus suchtbelasteten Familien wären zu prüfen.\n\nKurz notiert: Konturen erklärt, wie psychoaktive Substanzen psychoseähnliche Symptome auslösen können. Im Landkreis Kusel haben Ermittler eine weitere Cannabisplantage entdeckt, ein Mann wurde festgenommen.\n\nZur Wohnungslosigkeit: Laut einer Umfrage fürchten 13 Prozent der Deutschen, in den nächsten zwölf Monaten ihre Wohnung zu verlieren. Und die Bundesarbeitsgemeinschaft Wohnungslosenhilfe begrüßt die Empfehlung der Mietrechtskommission, überhöhte Mieten leichter zu ahnden.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen."
+   },
+   "claudeTermine": [
+    {
+     "art": "fussball",
+     "tag": "2026-12-15",
+     "wann": "21 Uhr",
+     "titel": "Real Zaragoza – FC Barcelona",
+     "ort": "Copa del Rey",
+     "url": "https://www.laliga.com/en-GB/clubs/fc-barcelona/next-matches"
+    },
+    {
+     "art": "fussball",
+     "tag": "2026-12-17",
+     "wann": "21 Uhr",
+     "titel": "Real Ávila – Real Madrid",
+     "ort": "Copa del Rey",
+     "url": "https://www.laliga.com/en-GB/clubs/real-madrid/next-matches"
+    },
+    {
+     "art": "kino",
+     "tag": "2026-12-17",
+     "wann": "",
+     "titel": "Dune: Part Three",
+     "ort": "Kinostart · Sci-Fi-Action",
+     "url": "https://www.filmstarts.de/filme-vorschau/de/week-2026-12-17/"
+    },
+    {
+     "art": "markt",
+     "tag": "2026-12-18",
+     "wann": "11–21 Uhr",
+     "titel": "Weihnachtsmarkt auf den Domplätzen",
+     "ort": "Mainz, Domplätze",
+     "url": "https://mainz.de/en/angebote-entdecken/freizeit/feste-und-veranstaltungen/weihnachtsmarkt"
+    },
+    {
+     "art": "restaurant",
+     "tag": "2026-12-15",
+     "wann": "",
+     "titel": "Willichs",
+     "ort": "Mainz, Gartenfeldstraße",
+     "url": "https://www.meininger.de/gastronomie/locations/gemuese-als-star-willichs-mainz"
+    }
+   ],
+   "modelle": {
+    "deepseek-flash": {
+     "denken": "max (Suche: high)",
+     "tarif": "Nebenzeit",
+     "anweisungen": "af947ab7",
+     "sekunden": 551,
+     "usd": 0.11794,
+     "wiederholt": 1,
+     "tokens": {
+      "eingabe": 62320,
+      "cache": 223616,
+      "ausgabe": 148630
+     },
+     "verstoesse": [],
+     "ressorts": {
+      "jugendhilfeplanung": [
+       {
+        "id": "5514c98f9b",
+        "stufe": "aufmacher",
+        "titel": "Bundesregierung will Elterngeld und Mutterschutz reformieren",
+        "thema": "Elterngeld-Reform"
+       },
+       {
+        "id": "17060ce623",
+        "stufe": "wichtig",
+        "titel": "ver.di kritisiert geplante Kürzungen in der Eingliederungshilfe",
+        "thema": "Eingliederungshilfe"
+       },
+       {
+        "id": "9d44c7822b",
+        "stufe": "wichtig",
+        "titel": "Berliner Runde: Verlässliche Finanzierung und gerechte Chancen für junge Menschen",
+        "thema": "Kinder- und Jugendhilfe"
+       },
+       {
+        "id": "0970060175",
+        "stufe": "wichtig",
+        "titel": "Caritas und Diakonie: Die Not in den Sozialberatungsstellen nimmt weiter zu",
+        "thema": "Soziale Not"
+       },
+       {
+        "id": "f5e9a98f8b",
+        "stufe": "kurz",
+        "titel": "Genitalverstümmelung bei 45 Mädchen in Rheinland-Pfalz dokumentiert",
+        "thema": "Genitalverstümmelung"
+       },
+       {
+        "id": "54059a0464",
+        "stufe": "kurz",
+        "titel": "Wohlfahrtsverband sieht „Armutsfalle Wohnen“ in Rheinland-Pfalz",
+        "thema": "Armutsfalle Wohnen"
+       },
+       {
+        "id": "f5ab461e8c",
+        "stufe": "kurz",
+        "titel": "Bayerischer Jugendring warnt vor Kürzungen in der Jugendarbeit",
+        "thema": "Jugendarbeit"
+       },
+       {
+        "id": "de862fe990",
+        "stufe": "kurz",
+        "titel": "Pflegekinderhilfe: Verlässliche Beziehung entsteht nicht über Nacht",
+        "thema": "Pflegekinderhilfe"
+       },
+       {
+        "id": "fc82c01e05",
+        "stufe": "kurz",
+        "titel": "Bundestag: Kleine Anfrage zum Unterhaltsvorschuss 2020 bis 2026",
+        "thema": "Unterhaltsvorschuss"
+       }
+      ],
+      "fruehe-hilfen": [
+       {
+        "id": "5514c98f9b",
+        "stufe": "aufmacher",
+        "titel": "Reform von Elterngeld und Mutterschutz: Bundesregierung will Regelungen vereinfachen",
+        "thema": "Elterngeld-Reform"
+       },
+       {
+        "id": "f5e9a98f8b",
+        "stufe": "wichtig",
+        "titel": "Genitalverstümmelung bei 45 Mädchen in Rheinland-Pfalz dokumentiert",
+        "thema": "Kinderschutz"
+       },
+       {
+        "id": "54059a0464",
+        "stufe": "wichtig",
+        "titel": "Wohlfahrtsverband: Wohnkosten werden zur Armutsfalle in Rheinland-Pfalz",
+        "thema": "Wohnkosten"
+       },
+       {
+        "id": "0970060175",
+        "stufe": "wichtig",
+        "titel": "Caritas und Diakonie: Not von Familien und jungen Erwachsenen wächst",
+        "thema": "Soziale Not"
+       },
+       {
+        "id": "de862fe990",
+        "stufe": "kurz",
+        "titel": "Pflegekinderhilfe: Verlässliche Beziehung entsteht nicht über Nacht",
+        "thema": "Pflegekinderhilfe"
+       },
+       {
+        "id": "fc82c01e05",
+        "stufe": "kurz",
+        "titel": "Bundestag: Kleine Anfrage zum Unterhaltsvorschuss 2020 bis 2026",
+        "thema": "Unterhaltsvorschuss"
+       }
+      ],
+      "quartiersmanagement": [
+       {
+        "id": "fc664afaa8",
+        "stufe": "aufmacher",
+        "titel": "Alzey erhält mehr als sieben Millionen Euro für die Stadtentwicklung",
+        "thema": "Städtebauförderung"
+       },
+       {
+        "id": "9559a8458f",
+        "stufe": "wichtig",
+        "titel": "Sodexo verlegt Deutschlandzentrale an den Mainzer Zollhafen",
+        "thema": "Zollhafen"
+       },
+       {
+        "id": "6195efbef2",
+        "stufe": "wichtig",
+        "titel": "Bürgerbeteiligung Regierungsviertel: Ergebnisse des Ideenwettbewerbs auf dem Ernst-Ludwig-Platz",
+        "thema": "Regierungsviertel"
+       },
+       {
+        "id": "63c8f53c69",
+        "stufe": "wichtig",
+        "titel": "Bad Neuenahr-Ahrweiler erhält 53,3 Millionen Euro für Wiederaufbau und Innenstadt",
+        "thema": "Innenstadtförderung"
+       },
+       {
+        "id": "c062ae4f29",
+        "stufe": "kurz",
+        "titel": "22. Neujahrsfrühstück der Sozialen Stadt Mainz-Neustadt am 24. Januar 2027",
+        "thema": "Neujahrsfrühstück"
+       },
+       {
+        "id": "a4ede00148",
+        "stufe": "kurz",
+        "titel": "Alfred-Mumbächer-Straße: Quere Parktaschen für Tempo 30 schlecht kommuniziert",
+        "thema": "Tempo 30"
+       },
+       {
+        "id": "f44a672b17",
+        "stufe": "kurz",
+        "titel": "Neue SportBoxen in Mainz: Kostenloses Sportequipment per App im Volkspark",
+        "thema": "SportBoxen"
+       }
+      ],
+      "drogenhilfe": [
+       {
+        "id": "331c1b60f1",
+        "stufe": "aufmacher",
+        "titel": "Eltern mit Abhängigkeitserkrankung: Kinder können starker Motivator für Abstinenz sein",
+        "thema": "Sucht und Familie"
+       },
+       {
+        "id": "512210761d",
+        "stufe": "wichtig",
+        "titel": "Abhängigkeitserkrankung und Psychose: Substanzen können psychoseähnliche Symptome auslösen",
+        "thema": "Doppeldiagnose"
+       },
+       {
+        "id": "416fa133e2",
+        "stufe": "kurz",
+        "titel": "DHS: Suchtberatungsstellen sind nah, wirksam und unverzichtbar",
+        "thema": "Suchtberatung"
+       },
+       {
+        "id": "c11a7ccf81",
+        "stufe": "kurz",
+        "titel": "Zweite Cannabisplantage im Landkreis Kusel entdeckt – Mann festgenommen",
+        "thema": "Drogenkriminalität"
+       },
+       {
+        "id": "129cf06ec8",
+        "stufe": "kurz",
+        "titel": "BAG Wohnungslosenhilfe begrüßt leichteres Vorgehen gegen Mietpreisüberhöhungen",
+        "thema": "Wohnungslosigkeit"
+       }
+      ]
+     },
+     "hoer": {
+      "jugendhilfeplanung": "Guten Morgen, hier ist das Mainzer Boniblatt für die Jugendhilfeplanung am Dienstag, 15. Dezember.\n\nDie Bundesregierung will Elterngeld und Mutterschutz reformieren. Ein Gesetzentwurf der Bundesregierung sieht vor, die Regelungen zu vereinfachen, die Mindest- und Höchstbeträge anzupassen und die Partnermonate neu aufzuteilen.\n\nDie Gewerkschaft ver.di kritisiert geplante Kürzungen in der Eingliederungshilfe. Geplante Änderungen im Sozialgesetzbuch Neun sollen Ausgaben begrenzen und das Wunsch- und Wahlrecht einschränken. ver.di sieht darin eine Bedrohung für die Selbstbestimmung von Menschen mit Behinderungen.\n\nBei der Berliner Runde ging es um verlässliche Finanzierung und gerechte Chancen für junge Menschen. Politik, Wissenschaft und Praxis diskutierten über die Zukunft der Kinder- und Jugendhilfe. Rheinland-Pfalz betonte die Notwendigkeit inklusiver Lösungen.\n\nCaritas und Diakonie haben erstmals gemeinsam ihre Sozialberatungsstellen befragt. Die Umfrage zeigt, dass die soziale Not von Familien und jungen Erwachsenen weiter zunimmt.\n\nKurz notiert: In Rheinland-Pfalz ist Genitalverstümmelung bei 45 Mädchen dokumentiert. Ein Wohlfahrtsverband sieht in Rheinland-Pfalz eine Armutsfalle Wohnen. Im Bundestag liegt eine Kleine Anfrage zum Unterhaltsvorschuss für die Jahre 2020 bis 2026 vor.\n\nAlle Meldungen und Quellen stehen auf der Seite. Bis morgen.",
+      "fruehe-hilfen": "Hier ist das Mainzer Boniblatt für die Frühen Hilfen am Dienstag, 15. Dezember.\n\nDie Bundesregierung will Elterngeld und Mutterschutz reformieren. Der Gesetzentwurf soll die Regelungen vereinfachen, die Mindest- und Höchstbeträge anpassen und die Partnermonate neu aufteilen.\n\nIn Rheinland-Pfalz ist Genitalverstümmelung bei 45 Minderjährigen in medizinischen Akten dokumentiert. Die Behörden haben kaum Erkenntnisse. Gefragt sind deshalb Angebote zum Schutz gefährdeter Mädchen.\n\nEin Wohlfahrtsverband hat untersucht, wie viel Geld Haushalten in Rheinland-Pfalz nach Abzug der Wohnkosten bleibt. Das Ergebnis nennt er alarmierend. Wohnkosten werden damit zur Armutsfalle.\n\nCaritas und Diakonie haben erstmals gemeinsam in ihren Sozialberatungsstellen nachgefragt. Die Umfrage zeigt, dass die soziale Not von Familien und jungen Erwachsenen weiter zunimmt.\n\nKurz notiert: In der Pflegekinderhilfe entsteht eine verlässliche Beziehung nicht über Nacht. Im Bundestag liegt eine Kleine Anfrage zum Unterhaltsvorschuss für die Jahre 2020 bis 2026 vor.\n\nAlle Meldungen und ihre Quellen finden Sie auf der Seite. Bis morgen.",
+      "quartiersmanagement": "Das Mainzer Boniblatt für das Quartiermanagement meldet sich am Dienstag, 15. Dezember.\n\nAlzey erhält mehr als sieben Millionen Euro für die Stadtentwicklung. Das Geld ist für die Innenstadt und den Alzeyer Osten bestimmt. 6,85 Millionen Euro stammen aus den Bund-Länder-Programmen Lebendige Zentren und Sozialer Zusammenhalt.\n\nSodexo verlegt seine Deutschlandzentrale an den Mainzer Zollhafen. Der internationale Gastronomie-Dienstleister plant den Umzug für den Sommer 2027.\n\nNach der Bürgerbeteiligung von 2023 mit über 500 Ideen werden auf dem Ernst-Ludwig-Platz die Ergebnisse des Ideenwettbewerbs für das Regierungsviertel gezeigt. Die Bürgerinnen und Bürger sind erneut gefragt.\n\nBad Neuenahr-Ahrweiler erhält rund 53,3 Millionen Euro aus dem Sondervermögen Aufbauhilfe 2021 für die Projektsteuerung. Weitere 7,4 Millionen Euro sind für die Innenstadt vorgesehen.\n\nKurz notiert: Die Soziale Stadt Mainz-Neustadt lädt zum 22. Neujahrsfrühstück am 24. Januar 2027 ein. In der Alfred-Mumbächer-Straße sind die Querparktaschen für Tempo 30 schlecht kommuniziert worden. Im Volkspark gibt es neue SportBoxen, mit denen Sportequipment per App kostenlos ausgeliehen werden kann.\n\nWeitere Einzelheiten und Quellen stehen auf der Seite. Bis morgen.",
+      "drogenhilfe": "Guten Morgen, hier ist das Mainzer Boniblatt für die Drogenhilfe am Dienstag, 15. Dezember.\n\nLeiden Eltern an einer Abhängigkeitserkrankung, ist der Alltag mit Kindern oft eine große Herausforderung. Zugleich können Kinder ein starker Motivator für eine nachhaltige Abstinenz sein. Für die Suchthilfe ist das relevant, weil Kinder in suchtbelasteten Familien sowohl Belastung als auch Antrieb sein können. Für die Drogenhilfe vor Ort heißt das voraussichtlich: Suchtbelastete Familien sollten stärker als eigene Zielgruppe in den Blick genommen werden. Die Zusammenarbeit mit Jugendamt und Frühen Hilfen dürfte ausgebaut werden.\n\nVerschiedene psychoaktive Substanzen können akut psychoseähnliche Symptome auslösen. Das Fachportal beschreibt das am Beispiel von Psilocybin und LSD. Für die Suchthilfe ist das relevant, weil Konsumierende mit psychotischen Symptomen eine enge Unterstützung brauchen. Das könnte bedeuten, dass die Verzahnung mit Psychiatrie und psychosozialer Begleitung wichtiger wird. Beratungsstellen könnten auf klare Weitervermittlung achten.\n\nKurz notiert: Die Deutsche Hauptstelle für Suchtfragen betont, Suchtberatungsstellen seien nah, wirksam und unverzichtbar. Im Landkreis Kusel ist eine zweite Cannabisplantage entdeckt worden. Ein Mann wurde festgenommen. Die Bundesarbeitsgemeinschaft Wohnungslosenhilfe begrüßt ein leichteres Vorgehen gegen Mietpreisüberhöhungen.\n\nAlle Meldungen und Quellen stehen auf der Seite. Bis morgen."
+     },
+     "hintergrund": {
+      "suchen": 0,
+      "abrufe": 0,
+      "hinweis": "alle Ressorts haben mindestens 3 Meldungen – kein Hintergrund nötig"
+     },
+     "gremien": {
+      "hinweis": "keine neue Sitzung zum Vergleichen"
+     },
+     "termine": {
+      "tokens": {
+       "eingabe": 37353,
+       "cache": 203904,
+       "ausgabe": 19176
+      },
+      "usd": 0.03647,
+      "sekunden": 78.5,
+      "suchen": 15,
+      "abrufe": 10,
+      "verstoesse": [],
+      "termine": [
+       {
+        "art": "fussball",
+        "tag": "2026-12-15",
+        "wann": "21 Uhr",
+        "titel": "Real Zaragoza – FC Barcelona",
+        "ort": "Copa del Rey",
+        "url": "https://www.fcbarcelona.es/es/noticias/4618769/el-zaragoza-rival-en-dieciseisavos-de-copa"
+       },
+       {
+        "art": "fussball",
+        "tag": "2026-12-17",
+        "wann": "21 Uhr",
+        "titel": "Real Ávila – Real Madrid",
+        "ort": "Copa del Rey",
+        "url": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/sorteo-16avos-de-final-copa-del-rey-04-12-2026"
+       },
+       {
+        "art": "kino",
+        "tag": "2026-12-17",
+        "wann": "",
+        "titel": "Dune: Part Three",
+        "ort": "Kinostart · Sci-Fi",
+        "url": "https://www.filmstarts.de/filme-vorschau/de/week-2026-12-17/"
+       },
+       {
+        "art": "serie",
+        "tag": "2026-12-18",
+        "wann": "",
+        "titel": "Frisco King",
+        "ort": "Paramount+ · Krimi-Serie",
+        "url": "https://kinocheck.de/news/ugv5th/alle-neuheiten-im-streaming-dezember-2026-kinocheck-streaming-guide"
+       },
+       {
+        "art": "techtipp",
+        "tag": "2026-12-15",
+        "wann": "",
+        "titel": "GPT-6.3 Astra",
+        "ort": "KI-Werkzeug",
+        "url": "https://gigazine.net/gsc_news/en/20261212-gpt-6-3-astra/"
+       },
+       {
+        "art": "restaurant",
+        "tag": "2026-12-15",
+        "wann": "",
+        "titel": "Wilde Feige",
+        "ort": "Mainz, Goetheplatz",
+        "url": "https://www.merkurist.de/mainz/gastronomie/restaurant-wilde-feige-am-mainzer-goetheplatz-eroeffnet-art-29498"
+       },
+       {
+        "art": "spieltipp",
+        "tag": "2026-12-15",
+        "wann": "",
+        "titel": "Hollow Knight",
+        "ort": "PC · Indie-Action",
+        "url": "https://store.steampowered.com/app/367520/Hollow_Knight/"
+       }
+      ]
+     }
+    }
+   }
   }
  ],
  "info": "DeepSeek-Schattenlauf, geschrieben von werkzeuge/schatten.mjs. Je Ausgabe: Claudes Arbeit und die von DeepSeek aus denselben Vorgaben – Auswahl, Hintergrund, Hörfassung, Gremien-Notizen, „Was geht?“ – mit Tokens, Kosten in US-Dollar und den Regelverstößen nach derselben Prüfung wie bei Claude (redaktion.mjs)."
