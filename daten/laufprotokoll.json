@@ -1,14 +1,5 @@
 [
  {
-  "zeit": "2026-11-20T13:03:04.314Z",
-  "ergebnis": "ok",
-  "exitcode": 0,
-  "zusammenfassung": "4 neue Kandidaten (0 verworfen), 2 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 56 ok, 0 auffällig, 0 gestört.",
-  "auffaellig": [
-   "4 neue Kandidaten (0 verworfen), 2 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 56 ok, 0 auffällig, 0 gestört."
-  ]
- },
- {
   "zeit": "2026-11-20T15:39:44.625Z",
   "ergebnis": "ok",
   "exitcode": 0,
@@ -1661,6 +1652,17 @@
    "✗ lss-rlp                  0 gefunden,   0 neu  ⚠ www.liga-rlp.de: HTTP 415",
    "    → gestoert: Abruf seit 3 Läufen fehlerhaft: www.liga-rlp.de: HTTP 415",
    "20 neue Kandidaten (2 verworfen), 1 Sitzungstermine, 2 Quellen mit Fehlern. Zustand: 80 ok, 0 auffällig, 3 gestört."
+  ]
+ },
+ {
+  "zeit": "2026-12-15T19:09:10.330Z",
+  "anlass": "zeitgeber",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "14 neue Kandidaten (2 verworfen), 1 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört.",
+  "auffaellig": [
+   "    → gestoert: 2 von 2 neuen Links nicht erreichbar (Zeitüberschreitung (10 s)), 6. Lauf in Folge",
+   "14 neue Kandidaten (2 verworfen), 1 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört."
   ]
  }
 ]
