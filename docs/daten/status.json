@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-15T09:37:55.066Z",
+ "stand": "2026-12-15T13:38:01.324Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 305,
+   "treffer": 310,
    "zustand": "ok",
-   "hinweis": "unauffällig – 305 Treffer"
+   "hinweis": "unauffällig – 310 Treffer"
   },
   {
    "id": "merkurist",
@@ -77,9 +77,9 @@
    "kurz": "SWR Aktuell",
    "ebene": "land",
    "ok": true,
-   "treffer": 54,
+   "treffer": 51,
    "zustand": "ok",
-   "hinweis": "unauffällig – 49 Treffer"
+   "hinweis": "unauffällig – 46 Treffer"
   },
   {
    "id": "landtag",
@@ -199,7 +199,7 @@
    "ok": true,
    "treffer": 30,
    "zustand": "gestoert",
-   "hinweis": "2 von 3 neuen Links nicht erreichbar (Zeitüberschreitung (10 s)), 3. Lauf in Folge"
+   "hinweis": "2 von 2 neuen Links nicht erreichbar (Zeitüberschreitung (10 s)), 4. Lauf in Folge"
   },
   {
    "id": "spiegel",
@@ -289,7 +289,7 @@
    "ok": false,
    "treffer": 0,
    "zustand": "auffaellig",
-   "hinweis": "Abruffehler (1. Lauf in Folge): www.dji.de: HTTP 415"
+   "hinweis": "Abruffehler (2. Lauf in Folge): www.dji.de: HTTP 415"
   },
   {
    "id": "difu",
@@ -297,9 +297,9 @@
    "kurz": "Difu",
    "ebene": "fach",
    "ok": true,
-   "treffer": 111,
+   "treffer": 112,
    "zustand": "ok",
-   "hinweis": "unauffällig – 110 Treffer"
+   "hinweis": "unauffällig – 111 Treffer"
   },
   {
    "id": "nzfh",
@@ -417,9 +417,9 @@
    "kurz": "Bildungsserver",
    "ebene": "fach",
    "ok": true,
-   "treffer": 13,
+   "treffer": 14,
    "zustand": "ok",
-   "hinweis": "unauffällig – 13 Treffer"
+   "hinweis": "unauffällig – 14 Treffer, 1 neuer Kandidat verworfen (Zeitüberschreitung (10 s))"
   },
   {
    "id": "sozial-de",
@@ -609,7 +609,7 @@
    "ok": false,
    "treffer": 0,
    "zustand": "auffaellig",
-   "hinweis": "Abruffehler (1. Lauf in Folge): www.liga-rlp.de: HTTP 415"
+   "hinweis": "Abruffehler (2. Lauf in Folge): www.liga-rlp.de: HTTP 415"
   },
   {
    "id": "landkreistag-rlp",
@@ -657,9 +657,9 @@
    "kurz": "Bundesgesundheitsministerium",
    "ebene": "bund",
    "ok": true,
-   "treffer": 418,
+   "treffer": 419,
    "zustand": "ok",
-   "hinweis": "unauffällig – 418 Treffer"
+   "hinweis": "unauffällig – 419 Treffer"
   },
   {
    "id": "drogenbeauftragter",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 357,
+   "treffer": 371,
    "zustand": "ok",
-   "hinweis": "unauffällig – 357 Treffer"
+   "hinweis": "unauffällig – 371 Treffer"
   },
   {
    "id": "aerztezeitung",
@@ -717,9 +717,9 @@
    "kurz": "Ärzte Zeitung",
    "ebene": "bund",
    "ok": true,
-   "treffer": 55,
+   "treffer": 54,
    "zustand": "ok",
-   "hinweis": "unauffällig – 55 Treffer"
+   "hinweis": "unauffällig – 54 Treffer"
   },
   {
    "id": "dbdd",
