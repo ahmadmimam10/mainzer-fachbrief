@@ -1,6 +1,6 @@
 {
  "info": "Leserstimmen „relevant ja/nein“ von der Startseite: je Monat und Meldung die Zahl der Daumen hoch und runter (anonym). Geholt von werkzeuge/stimmen.mjs; Auswertung: node werkzeuge/stimmen.mjs leser",
- "stand": "2026-12-15T08:35:29.626Z",
+ "stand": "2026-12-15T16:41:28.112Z",
  "monate": {
   "2026-11": [
    {
@@ -336,6 +336,16 @@
   ],
   "2026-12": [
    {
+    "id": "0970060175",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Caritas und Diakonie: Die Not nimmt weiter zu",
+    "ressort": "fruehe-hilfen",
+    "ausgabe": "2026-12-15",
+    "stufe": "wichtig",
+    "quelle": "sozial-de"
+   },
+   {
     "id": "0b7f6e8bdc",
     "hoch": 2,
     "runter": 0,
@@ -386,6 +396,16 @@
     "quelle": "jugendhilfeportal"
    },
    {
+    "id": "331c1b60f1",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Eltern sein und Abhängigkeitserkrankung: Herausforderungen im Alltag mit Kindern",
+    "ressort": "drogenhilfe",
+    "ausgabe": "2026-12-15",
+    "stufe": "wichtig",
+    "quelle": "konturen"
+   },
+   {
     "id": "4b03055c02",
     "hoch": 2,
     "runter": 0,
@@ -404,6 +424,16 @@
     "ausgabe": "2026-12-08",
     "stufe": "wichtig",
     "quelle": "igfh"
+   },
+   {
+    "id": "5514c98f9b",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Reform von Elterngeld und Mutterschutz: Bundesregierung legt Gesetzentwurf vor",
+    "ressort": "fruehe-hilfen",
+    "ausgabe": "2026-12-15",
+    "stufe": "wichtig",
+    "quelle": "bundestag"
    },
    {
     "id": "552426f81b",
@@ -484,6 +514,26 @@
     "ausgabe": "2026-12-01",
     "stufe": "aufmacher",
     "quelle": "az"
+   },
+   {
+    "id": "f5e9a98f8b",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Genitalverstümmelung in Rheinland-Pfalz bei 45 Mädchen dokumentiert",
+    "ressort": "fruehe-hilfen",
+    "ausgabe": "2026-12-15",
+    "stufe": "aufmacher",
+    "quelle": "az"
+   },
+   {
+    "id": "fc82c01e05",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Kleine Anfrage der AfD zum Unterhaltsvorschuss in den Jahren 2020 bis 2026",
+    "ressort": "fruehe-hilfen",
+    "ausgabe": "2026-12-15",
+    "stufe": "kurz",
+    "quelle": "bundestag"
    },
    {
     "id": "fefdbb507a",
