@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-15T19:07:55.811Z",
+ "stand": "2026-12-15T23:07:53.456Z",
  "termine": [
   {
    "url": "https://bi.mainz.de/si0057.php?__ksinr=4962",
@@ -8,6 +8,15 @@
    "zeit": "16:00",
    "ort": "Stadthaus Große Bleiche, Foyer, Löwenhofstr. 1 / Große Bleiche 46, 55116 Mainz",
    "adr": "https://bi.mainz.de/si0046.php",
+   "quelle": "ratsinfo"
+  },
+  {
+   "url": "https://bi.mainz.de/si0046.php?__cjahr=2027&__cmonat=1",
+   "titel": "Ortsbeirat Mainz-Neustadt",
+   "datum": "2027-01-13",
+   "zeit": "18:00",
+   "ort": "Quartiersräume in der Goethe-Schule, Scheffelstr. 2, (Eingang Leibnizstraße) 55118 Mainz",
+   "adr": "https://bi.mainz.de/si0046.php?__cjahr=2027&__cmonat=1",
    "quelle": "ratsinfo"
   }
  ]
