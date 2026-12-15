@@ -1,6 +1,6 @@
 {
  "info": "Leserstimmen „relevant ja/nein“ von der Startseite: je Monat und Meldung die Zahl der Daumen hoch und runter (anonym). Geholt von werkzeuge/stimmen.mjs; Auswertung: node werkzeuge/stimmen.mjs leser",
- "stand": "2026-12-14T08:59:18.076Z",
+ "stand": "2026-12-15T08:35:29.626Z",
  "monate": {
   "2026-11": [
    {
@@ -467,7 +467,7 @@
    },
    {
     "id": "d46a5c1d50",
-    "hoch": 1,
+    "hoch": 3,
     "runter": 0,
     "titel": "Kinderschutzorganisationen warnen vor gesetzlichem Vorrang von Regelangeboten vor individuellen Hilfen",
     "ressort": "fruehe-hilfen",
@@ -484,6 +484,16 @@
     "ausgabe": "2026-12-01",
     "stufe": "aufmacher",
     "quelle": "az"
+   },
+   {
+    "id": "fefdbb507a",
+    "hoch": 0,
+    "runter": 2,
+    "titel": "Grundschulen und Kitas in Waldfischbach-Burgalben bekommen Klimaanlagen",
+    "ressort": "fruehe-hilfen",
+    "ausgabe": "2026-12-14",
+    "stufe": "kurz",
+    "quelle": "swr"
    }
   ]
  }

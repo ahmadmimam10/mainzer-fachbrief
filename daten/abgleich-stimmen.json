@@ -1,6 +1,6 @@
 {
  "info": "Häkchen aus der Verwaltung (Vergleich Claude ↔ DeepSeek): je Ausgabe die Meldungen und Gremien-Notizen, die nur eine Seite hatte, und ob sie in die Zeitung gehören (rein). Geholt von werkzeuge/stimmen.mjs; Auswertung: node werkzeuge/stimmen.mjs abgleich",
- "stand": "2026-12-11T11:59:04.462Z",
+ "stand": "2026-12-15T08:35:29.626Z",
  "tage": {
   "2026-11-20": {
    "tag": "2026-11-20",
@@ -1794,6 +1794,132 @@
      "sitzung": "4962",
      "gremium": "Stadtrat",
      "text": "Auf der Tagesordnung: Haushalt 2027 und Änderung der Vergnügungssteuersatzung zum 1.1.2027."
+    }
+   ]
+  },
+  "2026-12-14": {
+   "tag": "2026-12-14",
+   "gesendet": "2026-12-14T11:52:01.969Z",
+   "stimmen": [
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "id": "970b38fa02",
+     "titel": "BAJ nimmt Stellung zum Evaluationsbericht der Bundesregierung zum Jugendschutzgesetz"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "id": "4143af64da",
+     "titel": "Städtetag: Millionenverluste mitten in der Haushaltsplanung"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": false,
+     "id": "c136caeaee",
+     "titel": "Protest gegen IGS-Ausbaupläne im Kreis Mainz-Bingen"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": false,
+     "id": "6dceaaf3eb",
+     "titel": "Tafeln verzeichnen steigende Nachfrage – Armut in Deutschland nimmt zu"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": true,
+     "id": "ed203ac2ff",
+     "titel": "Nicht alle Kommunen profitieren vom neuen Finanzausgleich"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": false,
+     "id": "92c3ae4cd6",
+     "titel": "Gericht: Überstunden werden beim Unterhalt angerechnet – aber nur begrenzt"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": true,
+     "id": "dc43c77ce5",
+     "titel": "Neue Hoffnung für die Mainzer Kindertafel nach Gespräch mit dem Baudezernat"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "claude",
+     "rein": false,
+     "id": "fefdbb507a",
+     "titel": "Grundschulen und Kitas in Waldfischbach-Burgalben bekommen Klimaanlagen"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "deepseek",
+     "rein": true,
+     "id": "6dceaaf3eb",
+     "titel": "Tafeln verzeichnen steigende Nachfrage – Armut in Deutschland nimmt zu"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "deepseek",
+     "rein": false,
+     "id": "92c3ae4cd6",
+     "titel": "Gericht: Überstunden werden beim Unterhalt angerechnet – aber nur begrenzt"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "deepseek",
+     "rein": true,
+     "id": "9686ee7f9d",
+     "titel": "Fachtag: Bildungsbegleitung als Aufgabe der Familienförderung"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": false,
+     "id": "2c170e8f72",
+     "titel": "Altbauaktivierung braucht Mut und Rückhalt: Rückblick auf den Regionalworkshop in Witzenhausen"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "deepseek",
+     "rein": false,
+     "id": "e7249ff6c2",
+     "titel": "Galeria vor dem Aus in Mainz: Stadt reagiert auf Schließungsliste"
+    },
+    {
+     "art": "artikel",
+     "ressort": "drogenhilfe",
+     "von": "claude",
+     "rein": true,
+     "id": "4143af64da",
+     "titel": "Städtetag: Millionenverluste mitten in der Haushaltsplanung"
+    },
+    {
+     "art": "artikel",
+     "ressort": "drogenhilfe",
+     "von": "deepseek",
+     "rein": true,
+     "id": "ed203ac2ff",
+     "titel": "Nicht alle Kommunen profitieren vom neuen Finanzausgleich"
     }
    ]
   }
