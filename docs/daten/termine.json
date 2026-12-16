@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-16T19:09:16.653Z",
+ "stand": "2026-12-16T23:07:54.271Z",
  "termine": [
   {
    "url": "https://bi.mainz.de/si0057.php?__ksinr=4962",
@@ -16,6 +16,15 @@
    "datum": "2027-01-13",
    "zeit": "18:00",
    "ort": "Quartiersräume in der Goethe-Schule, Scheffelstr. 2, (Eingang Leibnizstraße) 55118 Mainz",
+   "adr": "https://bi.mainz.de/si0046.php?__cjahr=2027&__cmonat=1",
+   "quelle": "ratsinfo"
+  },
+  {
+   "url": "https://bi.mainz.de/si0046.php?__cjahr=2027&__cmonat=1",
+   "titel": "Ortsbeirat Mainz-Lerchenberg",
+   "datum": "2027-01-14",
+   "zeit": "19:00",
+   "ort": "Bürgerhaus Mainz-Lerchenberg, Saal Bachmann&Makeba, Hebbelstraße 2, 55127 Mainz",
    "adr": "https://bi.mainz.de/si0046.php?__cjahr=2027&__cmonat=1",
    "quelle": "ratsinfo"
   }

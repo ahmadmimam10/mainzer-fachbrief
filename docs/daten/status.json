@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-16T19:09:16.653Z",
+ "stand": "2026-12-16T23:07:54.271Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 279,
+   "treffer": 275,
    "zustand": "ok",
-   "hinweis": "unauffällig – 279 Treffer"
+   "hinweis": "unauffällig – 275 Treffer"
   },
   {
    "id": "merkurist",
@@ -77,9 +77,9 @@
    "kurz": "SWR Aktuell",
    "ebene": "land",
    "ok": true,
-   "treffer": 48,
+   "treffer": 49,
    "zustand": "ok",
-   "hinweis": "unauffällig – 43 Treffer"
+   "hinweis": "unauffällig – 44 Treffer"
   },
   {
    "id": "landtag",
@@ -196,10 +196,10 @@
    "name": "BundesratKompakt",
    "kurz": "Bundesrat",
    "ebene": "bund",
-   "ok": false,
-   "treffer": 0,
+   "ok": true,
+   "treffer": 30,
    "zustand": "ok",
-   "hinweis": "letzter Abruf nicht erreichbar (www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
+   "hinweis": "unauffällig – 30 Treffer (über den Umweg geholt), 1 neuer Kandidat verworfen (Zeitüberschreitung (10 s))"
   },
   {
    "id": "spiegel",
@@ -246,10 +246,10 @@
    "name": "Städtebauförderung (Bund/Länder) – Aktuelles",
    "kurz": "Städtebauförderung",
    "ebene": "bund",
-   "ok": false,
-   "treffer": 0,
+   "ok": true,
+   "treffer": 40,
    "zustand": "ok",
-   "hinweis": "letzter Abruf nicht erreichbar (www.staedtebaufoerderung.info: HTTP 503) – wird beim nächsten Lauf nachgeholt"
+   "hinweis": "unauffällig – 40 Treffer"
   },
   {
    "id": "ism",
@@ -416,10 +416,10 @@
    "name": "Deutscher Bildungsserver",
    "kurz": "Bildungsserver",
    "ebene": "fach",
-   "ok": true,
-   "treffer": 13,
-   "zustand": "auffaellig",
-   "hinweis": "2 von 2 neuen Links nicht erreichbar (Zeitüberschreitung (10 s)), 2. Lauf in Folge"
+   "ok": false,
+   "treffer": 0,
+   "zustand": "ok",
+   "hinweis": "letzter Abruf nicht erreichbar (www.bildungsserver.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
   },
   {
    "id": "sozial-de",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 374,
+   "treffer": 339,
    "zustand": "ok",
-   "hinweis": "unauffällig – 374 Treffer"
+   "hinweis": "unauffällig – 339 Treffer"
   },
   {
    "id": "aerztezeitung",
