@@ -1,6 +1,6 @@
 {
  "info": "Leserstimmen „relevant ja/nein“ von der Startseite: je Monat und Meldung die Zahl der Daumen hoch und runter (anonym). Geholt von werkzeuge/stimmen.mjs; Auswertung: node werkzeuge/stimmen.mjs leser",
- "stand": "2026-12-16T10:09:56.495Z",
+ "stand": "2026-12-16T20:15:54.894Z",
  "monate": {
   "2026-11": [
    {
@@ -484,6 +484,16 @@
     "ausgabe": "2026-12-01",
     "stufe": "kurz",
     "quelle": "jugendhilfeportal"
+   },
+   {
+    "id": "9346ac7d27",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "AOK Baden-Württemberg vergütet Vermittlung in die Frühen Hilfen",
+    "ressort": "fruehe-hilfen",
+    "ausgabe": "2026-12-16",
+    "stufe": "wichtig",
+    "quelle": "nzfh"
    },
    {
     "id": "a2c62f727e",
