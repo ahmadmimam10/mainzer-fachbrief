@@ -1,16 +1,5 @@
 [
  {
-  "zeit": "2026-11-21T12:34:09.476Z",
-  "ergebnis": "ok",
-  "exitcode": 0,
-  "zusammenfassung": "12 neue Kandidaten (0 verworfen), 0 Sitzungstermine, 2 Quellen mit Fehlern. Zustand: 54 ok, 2 auffällig, 0 gestört.",
-  "auffaellig": [
-   "✗ ratsinfo                 0 gefunden  ⚠ bi.mainz.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | bi.mainz.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-   "✗ bundesrat                0 gefunden,   0 neu  ⚠ www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-   "12 neue Kandidaten (0 verworfen), 0 Sitzungstermine, 2 Quellen mit Fehlern. Zustand: 54 ok, 2 auffällig, 0 gestört."
-  ]
- },
- {
   "zeit": "2026-11-21T15:28:50.016Z",
   "ergebnis": "ok",
   "exitcode": 0,
@@ -1671,6 +1660,18 @@
    "✗ dkhw                     0 gefunden,   0 neu  ⚠ www.dkhw.de: fetch failed (ETIMEDOUT)",
    "✗ lss-rlp                  0 gefunden,   0 neu  ⚠ www.liga-rlp.de: HTTP 415",
    "27 neue Kandidaten (3 verworfen), 2 Sitzungstermine, 4 Quellen mit Fehlern. Zustand: 80 ok, 3 auffällig, 0 gestört."
+  ]
+ },
+ {
+  "zeit": "2026-12-16T19:11:19.361Z",
+  "anlass": "zeitplan",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "18 neue Kandidaten (2 verworfen), 2 Sitzungstermine, 2 Quellen mit Fehlern. Zustand: 82 ok, 1 auffällig, 0 gestört.",
+  "auffaellig": [
+   "✗ bundesrat                0 gefunden,   0 neu  ⚠ www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "✗ staedtebaufoerderung     0 gefunden,   0 neu  ⚠ www.staedtebaufoerderung.info: HTTP 503",
+   "18 neue Kandidaten (2 verworfen), 2 Sitzungstermine, 2 Quellen mit Fehlern. Zustand: 82 ok, 1 auffällig, 0 gestört."
   ]
  }
 ]
