@@ -1,14 +1,5 @@
 [
  {
-  "zeit": "2026-11-21T09:31:01.119Z",
-  "ergebnis": "ok",
-  "exitcode": 0,
-  "zusammenfassung": "10 neue Kandidaten (0 verworfen), 1 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 56 ok, 0 auffällig, 0 gestört.",
-  "auffaellig": [
-   "10 neue Kandidaten (0 verworfen), 1 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 56 ok, 0 auffällig, 0 gestört."
-  ]
- },
- {
   "zeit": "2026-11-21T12:34:09.476Z",
   "ergebnis": "ok",
   "exitcode": 0,
@@ -1666,6 +1657,20 @@
   "auffaellig": [
    "✗ bildungsserver           0 gefunden,   0 neu  ⚠ www.bildungsserver.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "38 neue Kandidaten (1 verworfen), 2 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört."
+  ]
+ },
+ {
+  "zeit": "2026-12-16T16:10:26.466Z",
+  "anlass": "zeitgeber",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "27 neue Kandidaten (3 verworfen), 2 Sitzungstermine, 4 Quellen mit Fehlern. Zustand: 80 ok, 3 auffällig, 0 gestört.",
+  "auffaellig": [
+   "✗ staedtebaufoerderung     0 gefunden,   0 neu  ⚠ www.staedtebaufoerderung.info: Zeitüberschreitung",
+   "✗ dji                      0 gefunden,   0 neu  ⚠ www.dji.de: HTTP 415",
+   "✗ dkhw                     0 gefunden,   0 neu  ⚠ www.dkhw.de: fetch failed (ETIMEDOUT)",
+   "✗ lss-rlp                  0 gefunden,   0 neu  ⚠ www.liga-rlp.de: HTTP 415",
+   "27 neue Kandidaten (3 verworfen), 2 Sitzungstermine, 4 Quellen mit Fehlern. Zustand: 80 ok, 3 auffällig, 0 gestört."
   ]
  }
 ]

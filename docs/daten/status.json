@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-16T12:07:54.559Z",
+ "stand": "2026-12-16T16:07:54.250Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 275,
+   "treffer": 281,
    "zustand": "ok",
-   "hinweis": "unauffällig – 275 Treffer"
+   "hinweis": "unauffällig – 281 Treffer"
   },
   {
    "id": "merkurist",
@@ -37,9 +37,9 @@
    "kurz": "Merkurist",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 19,
+   "treffer": 20,
    "zustand": "ok",
-   "hinweis": "unauffällig – 19 Treffer"
+   "hinweis": "unauffällig – 20 Treffer"
   },
   {
    "id": "sensor",
@@ -246,10 +246,10 @@
    "name": "Städtebauförderung (Bund/Länder) – Aktuelles",
    "kurz": "Städtebauförderung",
    "ebene": "bund",
-   "ok": true,
-   "treffer": 40,
+   "ok": false,
+   "treffer": 0,
    "zustand": "ok",
-   "hinweis": "unauffällig – 40 Treffer"
+   "hinweis": "letzter Abruf nicht erreichbar (www.staedtebaufoerderung.info: Zeitüberschreitung) – wird beim nächsten Lauf nachgeholt"
   },
   {
    "id": "ism",
@@ -286,10 +286,10 @@
    "name": "Deutsches Jugendinstitut",
    "kurz": "DJI",
    "ebene": "fach",
-   "ok": true,
-   "treffer": 30,
-   "zustand": "ok",
-   "hinweis": "unauffällig – 30 Treffer"
+   "ok": false,
+   "treffer": 0,
+   "zustand": "auffaellig",
+   "hinweis": "Abruffehler (1. Lauf in Folge): www.dji.de: HTTP 415"
   },
   {
    "id": "difu",
@@ -327,9 +327,9 @@
    "kurz": "AGJ",
    "ebene": "fach",
    "ok": true,
-   "treffer": 26,
+   "treffer": 27,
    "zustand": "ok",
-   "hinweis": "unauffällig – 26 Treffer"
+   "hinweis": "unauffällig – 27 Treffer"
   },
   {
    "id": "akjstat",
@@ -367,9 +367,9 @@
    "kurz": "Deutscher Verein",
    "ebene": "fach",
    "ok": true,
-   "treffer": 40,
+   "treffer": 80,
    "zustand": "ok",
-   "hinweis": "unauffällig – 40 Treffer"
+   "hinweis": "unauffällig – 80 Treffer"
   },
   {
    "id": "dbjr",
@@ -416,10 +416,10 @@
    "name": "Deutscher Bildungsserver",
    "kurz": "Bildungsserver",
    "ebene": "fach",
-   "ok": false,
-   "treffer": 0,
-   "zustand": "ok",
-   "hinweis": "letzter Abruf nicht erreichbar (www.bildungsserver.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
+   "ok": true,
+   "treffer": 13,
+   "zustand": "auffaellig",
+   "hinweis": "2 von 2 neuen Links nicht erreichbar (Zeitüberschreitung (10 s)), 1. Lauf in Folge"
   },
   {
    "id": "sozial-de",
@@ -486,10 +486,10 @@
    "name": "Deutsches Kinderhilfswerk – Pressemitteilungen",
    "kurz": "Kinderhilfswerk",
    "ebene": "fach",
-   "ok": true,
-   "treffer": 5,
+   "ok": false,
+   "treffer": 0,
    "zustand": "ok",
-   "hinweis": "unauffällig – 5 Treffer"
+   "hinweis": "letzter Abruf nicht erreichbar (www.dkhw.de: fetch failed (ETIMEDOUT)) – wird beim nächsten Lauf nachgeholt"
   },
   {
    "id": "liga-kind",
@@ -606,10 +606,10 @@
    "name": "Landesstelle für Suchtfragen Rheinland-Pfalz (LIGA) – Aktuelles",
    "kurz": "Landesstelle Sucht RLP",
    "ebene": "land",
-   "ok": true,
-   "treffer": 10,
-   "zustand": "ok",
-   "hinweis": "unauffällig – 10 Treffer"
+   "ok": false,
+   "treffer": 0,
+   "zustand": "auffaellig",
+   "hinweis": "Abruffehler (1. Lauf in Folge): www.liga-rlp.de: HTTP 415"
   },
   {
    "id": "landkreistag-rlp",
@@ -627,9 +627,9 @@
    "kurz": "GStB RLP",
    "ebene": "land",
    "ok": true,
-   "treffer": 8,
+   "treffer": 7,
    "zustand": "ok",
-   "hinweis": "unauffällig – 8 Treffer"
+   "hinweis": "unauffällig – 7 Treffer"
   },
   {
    "id": "volksfreund",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 360,
+   "treffer": 373,
    "zustand": "ok",
-   "hinweis": "unauffällig – 360 Treffer"
+   "hinweis": "unauffällig – 373 Treffer"
   },
   {
    "id": "aerztezeitung",
@@ -717,9 +717,9 @@
    "kurz": "Ärzte Zeitung",
    "ebene": "bund",
    "ok": true,
-   "treffer": 56,
+   "treffer": 59,
    "zustand": "ok",
-   "hinweis": "unauffällig – 56 Treffer"
+   "hinweis": "unauffällig – 59 Treffer"
   },
   {
    "id": "dbdd",
