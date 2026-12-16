@@ -1,6 +1,6 @@
 {
  "info": "Leserstimmen „relevant ja/nein“ von der Startseite: je Monat und Meldung die Zahl der Daumen hoch und runter (anonym). Geholt von werkzeuge/stimmen.mjs; Auswertung: node werkzeuge/stimmen.mjs leser",
- "stand": "2026-12-15T16:41:28.112Z",
+ "stand": "2026-12-16T10:09:56.495Z",
  "monate": {
   "2026-11": [
    {
@@ -336,6 +336,16 @@
   ],
   "2026-12": [
    {
+    "id": "01bb4d372f",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Landeshaushalt: Regierung plant neue Kredite und Griff in die Rücklagen",
+    "ressort": "drogenhilfe",
+    "ausgabe": "2026-12-16",
+    "stufe": "kurz",
+    "quelle": "az"
+   },
+   {
     "id": "0970060175",
     "hoch": 1,
     "runter": 0,
@@ -376,6 +386,16 @@
     "quelle": "jugendhilfeportal"
    },
    {
+    "id": "18efa511db",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Stadtrat-Streaming: Kommentar kritisiert Vorgehen der Koalition",
+    "ressort": "quartiersmanagement",
+    "ausgabe": "2026-12-16",
+    "stufe": "kurz",
+    "quelle": "az"
+   },
+   {
     "id": "19435cbe9f",
     "hoch": 1,
     "runter": 0,
@@ -404,6 +424,16 @@
     "ausgabe": "2026-12-15",
     "stufe": "wichtig",
     "quelle": "konturen"
+   },
+   {
+    "id": "412100044a",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Hochstraße wird abgebaut: Im Januar Sperrung der Mombacher Straße",
+    "ressort": "quartiersmanagement",
+    "ausgabe": "2026-12-16",
+    "stufe": "aufmacher",
+    "quelle": "mainz-mastodon"
    },
    {
     "id": "4b03055c02",
@@ -506,6 +536,16 @@
     "quelle": "jugendhilfeportal"
    },
    {
+    "id": "e3a06800ba",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Mietpreise in Bretzenheim, Hartenberg-Münchfeld und Lerchenberg steigen",
+    "ressort": "quartiersmanagement",
+    "ausgabe": "2026-12-16",
+    "stufe": "wichtig",
+    "quelle": "az"
+   },
+   {
     "id": "e8351902ce",
     "hoch": 3,
     "runter": 0,
@@ -516,6 +556,16 @@
     "quelle": "az"
    },
    {
+    "id": "f04281a51f",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Städtische Unternehmen: Wohnbau plant 62,5 Millionen Euro für grünere Stadt",
+    "ressort": "quartiersmanagement",
+    "ausgabe": "2026-12-16",
+    "stufe": "kurz",
+    "quelle": "merkurist"
+   },
+   {
     "id": "f5e9a98f8b",
     "hoch": 1,
     "runter": 0,
@@ -524,6 +574,16 @@
     "ausgabe": "2026-12-15",
     "stufe": "aufmacher",
     "quelle": "az"
+   },
+   {
+    "id": "fbad8ca090",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Neue SportBoxen am Goetheplatz und im Volkspark",
+    "ressort": "quartiersmanagement",
+    "ausgabe": "2026-12-16",
+    "stufe": "wichtig",
+    "quelle": "mainz-mastodon"
    },
    {
     "id": "fc82c01e05",
