@@ -1,0 +1,45 @@
+{
+ "abgerufen": "2026-12-16T03:07:52.935Z",
+ "kandidaten": [
+  {
+   "id": "890ebe6bb7",
+   "url": "https://www.allgemeine-zeitung.de/lokales/rheinland-pfalz/kleider-machen-leute-und-muell-7468247",
+   "quelle": "az",
+   "titel": "Kleider machen Leute - und Müll",
+   "teaser": "Immer schneller wechseln Kollektionen, immer schneller wird aussortiert. Für Städte und Hilfsorganisationen stellt sich eine Frage: wohin mit den Stücken?",
+   "datum": "2026-12-16"
+  },
+  {
+   "id": "14e556dd4c",
+   "url": "https://www.tagesschau.de/ausland/europa/selenskyj-rueckzug-kriegsende-100.html",
+   "quelle": "swr",
+   "titel": "Selenskyj bietet Rücktritt an für Kriegsende",
+   "teaser": "Der ukrainische Präsident Selenskyj hat angeboten, sich aus seinem Amt zurückzuziehen, falls Russland seinen blutigen Angriffskrieg beendet. Bundeskanzler Merz zollte ihm Respekt,…",
+   "datum": "2026-12-16"
+  },
+  {
+   "id": "30b370d6a1",
+   "url": "https://www.tagesschau.de/ausland/europa/ukraine-kiew-angriffe-118.html",
+   "quelle": "swr",
+   "titel": "Angriffe auf Kiew mit mehreren Toten",
+   "teaser": "Bei neuen russischen Raketenangriffen auf die ukrainische Hauptstadt Kiew sind mindestens sieben Menschen getötet worden. Außerdem gibt es laut Bürgermeister Klitschko Schäden an …",
+   "datum": "2026-12-16"
+  },
+  {
+   "id": "b7fe22be71",
+   "url": "https://www.tagesschau.de/ausland/europa/ukraine-russland-gefangenenaustausch-128.html",
+   "quelle": "swr",
+   "titel": "Großer Gefangenenaustausch gestartet",
+   "teaser": "Es soll der größte Austausch seit Kriegsbeginn werden: Insgesamt mehr als 3.000 Kriegsgefangene wollen Russland und die Ukraine bis morgen übergeben. In einer ersten Phase wurden …",
+   "datum": "2026-12-15"
+  },
+  {
+   "id": "07dbc7cc5d",
+   "url": "https://www.tagesschau.de/ausland/amerika/g20-gipfel-usa-100.html",
+   "quelle": "swr",
+   "titel": "KI und Energie dominieren G20-Abschluss",
+   "teaser": "Sichere Energiequellen - auch aus neuen Technologien - und der Umgang mit KI: Das waren die Themen des zweiten Tages beim G20-Gipfel. US-Präsident Trump empfängt zum Schluss noch …",
+   "datum": "2026-12-15"
+  }
+ ]
+}
