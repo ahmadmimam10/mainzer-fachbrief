@@ -1,6 +1,36 @@
 {
  "berichte": [
   {
+   "datum": "2026-12-16",
+   "erstellt": "2026-12-16T04:03:41.721Z",
+   "weg": "morgenlauf",
+   "ampel": "gut",
+   "kurz": "Alles lief wie geplant.",
+   "punkte": [
+    {
+     "t": "Abruf",
+     "a": "gut",
+     "x": "Stand von 04:07 Uhr, kam über GitHubs Zeitplan. 83 von 83 Quellen in Ordnung. 131 Kandidaten gesichtet. Volle Abrufe in den 24 Stunden davor: 7."
+    },
+    {
+     "t": "Ausgabe",
+     "a": "gut",
+     "x": "Erschienen um 05:03 Uhr. Jugendhilfeplanung 8 · Frühe Hilfen 7 · Quartiermanagement 6 · Drogenhilfe 3."
+    },
+    {
+     "t": "Was geht?",
+     "a": "gut",
+     "x": "5 Einträge, davon 2 Tipps. Fußball: FC Barcelona, Real Madrid."
+    },
+    {
+     "t": "Verbrauch",
+     "a": "gut",
+     "x": "Morgenausgabe: etwa 4 % des 5-Stunden-Kontingents im 20-€-Tarif (Schätzung; 113 Tsd. Tokens neu gelesen, 14 Tsd. geschrieben, 2,2 Minuten)."
+    }
+   ],
+   "redaktion": "Lage ruhig, Abruf frisch, keine gestörten Quellen. Hintergrundstücke waren nicht nötig. Bei „Was geht?“ fehlten verlässliche Termine für Streaming, Spiele und Technik; die Anstoßzeit von Barcelona am 20.12. ist nicht amtlich bestätigt, daher ohne Uhrzeit. Spanien und Ägypten haben im Zeitraum kein Spiel, Real Madrid und Barcelona spielen jeweils am Sonntag. Ersatz: Café- und Spieltipp. Werbeflieger bleibt am Boden."
+  },
+  {
    "datum": "2026-12-15",
    "erstellt": "2026-12-15T04:03:34.628Z",
    "weg": "morgenlauf",
