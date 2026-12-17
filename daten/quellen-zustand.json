@@ -1,13 +1,13 @@
 {
- "stand": "2026-12-17T08:54:51.588Z",
+ "stand": "2026-12-17T12:37:52.939Z",
  "info": "Vom Quellenabruf (werkzeuge/sammeln.mjs) geschrieben, nicht von Hand ändern. zustand: ok | auffaellig | gestoert; trefferVerlauf: brauchbare Treffer der letzten 14 Läufe (null = Abruf fehlgeschlagen); verworfen: neue Kandidaten des letzten Laufs, die an Titel-, Link- oder Linkprüfung scheiterten. Reparatur: REDAKTION.md, Abschnitt „Quellenpflege“.",
  "quellen": {
   "ratsinfo": {
    "zustand": "ok",
-   "hinweis": "unauffällig – 37 Treffer (über den Umweg geholt)",
+   "hinweis": "unauffällig – 37 Treffer",
    "seit": "2026-12-08T14:30:55.741Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -33,8 +33,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -79,16 +79,16 @@
   },
   "az": {
    "zustand": "ok",
-   "hinweis": "unauffällig – 275 Treffer",
+   "hinweis": "unauffällig – 220 Treffer",
    "seit": "2026-11-25T11:45:04.405Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
-   "gefunden": 275,
-   "brauchbar": 275,
-   "neu": 4,
+   "gefunden": 220,
+   "brauchbar": 220,
+   "neu": 2,
    "verworfen": 0,
    "verworfenNach": {
     "titel": 0,
@@ -96,12 +96,12 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [310, 293, 291, 288, 285, 285, 285, 275, 281, 279, 275, 274, 274, 275],
+   "trefferVerlauf": [293, 291, 288, 285, 285, 285, 275, 281, 279, 275, 274, 274, 275, 220],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
    "juengstes": "2026-12-17",
    "letzteNeu": {
-    "am": "2026-12-17T08:54:51.588Z",
-    "titel": "Kommunen in Rheinhessen und an der Nahe verlieren Geld"
+    "am": "2026-12-17T12:37:52.939Z",
+    "titel": "„Berry Bomb“ hat in der Mainzer Boppstraße eröffnet"
    },
    "neuTage": {
     "2026-11-22": 3,
@@ -129,22 +129,22 @@
     "2026-12-14": 21,
     "2026-12-15": 17,
     "2026-12-16": 19,
-    "2026-12-17": 5
+    "2026-12-17": 7
    },
    "fehler": [],
    "zuAlt": []
   },
   "merkurist": {
    "zustand": "ok",
-   "hinweis": "unauffällig – 20 Treffer",
+   "hinweis": "unauffällig – 19 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
-   "gefunden": 20,
-   "brauchbar": 20,
+   "gefunden": 19,
+   "brauchbar": 19,
    "neu": 1,
    "verworfen": 0,
    "verworfenNach": {
@@ -153,12 +153,12 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [18, 18, 19, 19, 19, 19, 19, 19, 20, 20, 20, 20, 20, 20],
+   "trefferVerlauf": [18, 19, 19, 19, 19, 19, 19, 20, 20, 20, 20, 20, 20, 19],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
    "juengstes": "2026-12-17",
    "letzteNeu": {
-    "am": "2026-12-17T08:54:51.588Z",
-    "titel": "Drei Bissen reichen"
+    "am": "2026-12-17T12:37:52.939Z",
+    "titel": "„Meenzer Bub\" feiert Erfolg bei Darts-WM"
    },
    "neuTage": {
     "2026-11-23": 1,
@@ -185,7 +185,7 @@
     "2026-12-14": 8,
     "2026-12-15": 8,
     "2026-12-16": 8,
-    "2026-12-17": 1
+    "2026-12-17": 2
    },
    "fehler": [],
    "zuAlt": []
@@ -194,8 +194,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -231,10 +231,10 @@
   },
   "wohnbau-mainz": {
    "zustand": "ok",
-   "hinweis": "unauffällig – 9 Treffer (über den Umweg geholt)",
+   "hinweis": "unauffällig – 9 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -298,14 +298,14 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 20 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
    "gefunden": 20,
    "brauchbar": 20,
-   "neu": 0,
+   "neu": 3,
    "verworfen": 0,
    "verworfenNach": {
     "titel": 0,
@@ -315,10 +315,10 @@
    "beispiele": [],
    "trefferVerlauf": [20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-12-16",
+   "juengstes": "2026-12-17",
    "letzteNeu": {
-    "am": "2026-12-16T16:07:54.250Z",
-    "titel": "Gemeinsam auf dem Weg zur Klimaneutralität!"
+    "am": "2026-12-17T12:37:52.939Z",
+    "titel": "Marktverlegungen wegen der Feiertage! 🍎 Stadtteilmärkte Mombach & Neustadt Heiligabend, 24.12., und an Silvester …"
    },
    "neuTage": {
     "2026-11-23": 3,
@@ -336,7 +336,8 @@
     "2026-12-11": 3,
     "2026-12-14": 3,
     "2026-12-15": 4,
-    "2026-12-16": 2
+    "2026-12-16": 2,
+    "2026-12-17": 3
    },
    "fehler": [],
    "zuAlt": []
@@ -345,14 +346,14 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 45 Treffer, 1 neuer Kandidat verworfen (Link auf fremden Host (www.sportschau.de))",
    "seit": "2026-11-25T11:45:04.405Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
    "gefunden": 51,
    "brauchbar": 45,
-   "neu": 4,
+   "neu": 7,
    "verworfen": 1,
    "verworfenNach": {
     "titel": 0,
@@ -376,12 +377,12 @@
      "url": "https://www.facebook.com/SWRAktuell/"
     }
    ],
-   "trefferVerlauf": [46, 46, 44, 44, 42, 45, 46, 43, 43, 43, 44, 44, 45, 45],
+   "trefferVerlauf": [46, 44, 44, 42, 45, 46, 43, 43, 43, 44, 44, 45, 45, 45],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
    "juengstes": "2026-12-17",
    "letzteNeu": {
-    "am": "2026-12-17T08:54:51.588Z",
-    "titel": "Trump legt Veto gegen Freigabe weiterer Epstein-Akten ein"
+    "am": "2026-12-17T12:37:52.939Z",
+    "titel": "Prominente fordern Vorbereitung von AfD-Verbotsantrag"
    },
    "neuTage": {
     "2026-11-22": 8,
@@ -409,7 +410,7 @@
     "2026-12-14": 31,
     "2026-12-15": 33,
     "2026-12-16": 42,
-    "2026-12-17": 11
+    "2026-12-17": 18
    },
    "fehler": [],
    "zuAlt": [
@@ -451,14 +452,14 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
    "gefunden": 10,
    "brauchbar": 10,
-   "neu": 0,
+   "neu": 1,
    "verworfen": 0,
    "verworfenNach": {
     "titel": 0,
@@ -468,10 +469,10 @@
    "beispiele": [],
    "trefferVerlauf": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-12-16",
+   "juengstes": "2026-12-17",
    "letzteNeu": {
-    "am": "2026-12-16T08:10:13.431Z",
-    "titel": "Tätigkeitsbericht 2025/2026: Rekord an Eingaben"
+    "am": "2026-12-17T12:37:52.939Z",
+    "titel": "„Haushalt 2027/2028 ist Investitionshaushalt“"
    },
    "neuTage": {
     "2026-11-24": 4,
@@ -483,7 +484,8 @@
     "2026-12-09": 1,
     "2026-12-10": 2,
     "2026-12-15": 1,
-    "2026-12-16": 1
+    "2026-12-16": 1,
+    "2026-12-17": 1
    },
    "fehler": [],
    "zuAlt": [
@@ -497,8 +499,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -531,8 +533,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -568,14 +570,14 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
    "gefunden": 10,
    "brauchbar": 10,
-   "neu": 0,
+   "neu": 1,
    "verworfen": 0,
    "verworfenNach": {
     "titel": 0,
@@ -585,10 +587,10 @@
    "beispiele": [],
    "trefferVerlauf": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-12-16",
+   "juengstes": "2026-12-17",
    "letzteNeu": {
-    "am": "2026-12-16T12:07:54.559Z",
-    "titel": "Bad Kreuznach erhält 927.000 Euro für den Kernbereich Bad Münster"
+    "am": "2026-12-17T12:37:52.939Z",
+    "titel": "Autorin Caroline Hisge wird erste Preisträgerin des neuen Westerwald-Stipendiums für Literatur"
    },
    "neuTage": {
     "2026-11-23": 1,
@@ -602,7 +604,8 @@
     "2026-12-11": 2,
     "2026-12-14": 2,
     "2026-12-15": 1,
-    "2026-12-16": 1
+    "2026-12-16": 1,
+    "2026-12-17": 1
    },
    "fehler": [],
    "zuAlt": []
@@ -611,8 +614,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 5 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -657,8 +660,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 20 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -741,8 +744,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 100 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -758,7 +761,7 @@
    "beispiele": [],
    "trefferVerlauf": [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-12-16",
+   "juengstes": "2026-12-17",
    "letzteNeu": {
     "am": "2026-11-26T15:49:36.178Z",
     "titel": "Mehr als eine Millionen Menschen in Rheinland-Pfalz hat eine Einwanderungsgeschichte"
@@ -822,8 +825,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 9 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -878,16 +881,16 @@
   },
   "netzwerk-familie-rlp": {
    "zustand": "ok",
-   "hinweis": "unauffällig – 8 Treffer",
+   "hinweis": "unauffällig – 9 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
-   "gefunden": 8,
-   "brauchbar": 8,
-   "neu": 0,
+   "gefunden": 9,
+   "brauchbar": 9,
+   "neu": 2,
    "verworfen": 0,
    "verworfenNach": {
     "titel": 0,
@@ -895,11 +898,16 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8],
+   "trefferVerlauf": [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-11-13",
-   "letzteNeu": null,
-   "neuTage": {},
+   "juengstes": "2026-12-17",
+   "letzteNeu": {
+    "am": "2026-12-17T12:37:52.939Z",
+    "titel": "Informationstermin zum Startchancen Innovationsfonds Rheinland-Pfalz"
+   },
+   "neuTage": {
+    "2026-12-17": 2
+   },
    "fehler": [],
    "zuAlt": [
     {
@@ -925,10 +933,6 @@
     {
      "url": "https://www.servicestelle-netzwerk-familie.de/aktuelles/aktuelles-detailseite.html?tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=359&cHash=6d045184faee7fdc3fc6c4a3c3cb9b0a",
      "datum": "2026-02-28"
-    },
-    {
-     "url": "https://www.servicestelle-netzwerk-familie.de/aktuelles/aktuelles-detailseite.html?tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=353&cHash=a3805b66d4616b57cdff4a297b63bc9b",
-     "datum": "2026-01-23"
     }
    ]
   },
@@ -936,8 +940,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 40 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -991,14 +995,14 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 30 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
    "gefunden": 30,
    "brauchbar": 30,
-   "neu": 0,
+   "neu": 2,
    "verworfen": 0,
    "verworfenNach": {
     "titel": 0,
@@ -1010,8 +1014,8 @@
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
    "juengstes": "",
    "letzteNeu": {
-    "am": "2026-12-16T23:07:54.271Z",
-    "titel": "TOP 5 Schutz von Opfern häuslicher Gewalt im familiengerichtlichen Verfahren"
+    "am": "2026-12-17T12:37:52.939Z",
+    "titel": "Leistungsmissbrauch: Statistik der BA nur begrenzt hilfreich"
    },
    "neuTage": {
     "2026-11-23": 2,
@@ -1028,7 +1032,8 @@
     "2026-12-11": 2,
     "2026-12-14": 7,
     "2026-12-15": 5,
-    "2026-12-16": 8
+    "2026-12-16": 8,
+    "2026-12-17": 2
    },
    "fehler": [],
    "zuAlt": []
@@ -1037,9 +1042,9 @@
    "zustand": "ok",
    "hinweis": "letzter Abruf nicht erreichbar (www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt",
    "seit": "2026-12-15T23:07:53.456Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
    "letzterErfolg": "2026-12-17T01:38:19.264Z",
-   "fehlerInFolge": 2,
+   "fehlerInFolge": 3,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
    "gefunden": 0,
@@ -1052,7 +1057,7 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [30, 30, 30, 30, null, 30, 30, 30, 30, null, 30, 30, null, null],
+   "trefferVerlauf": [30, 30, 30, null, 30, 30, 30, 30, null, 30, 30, null, null, null],
    "seitBeobachtung": "2026-11-22T15:27:47.331Z",
    "juengstes": "2026-12-16",
    "letzteNeu": {
@@ -1080,14 +1085,14 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 60 Treffer",
    "seit": "2026-11-25T11:45:04.405Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
    "gefunden": 60,
    "brauchbar": 60,
-   "neu": 1,
+   "neu": 2,
    "verworfen": 0,
    "verworfenNach": {
     "titel": 0,
@@ -1099,8 +1104,8 @@
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
    "juengstes": "2026-12-17",
    "letzteNeu": {
-    "am": "2026-12-17T08:54:51.588Z",
-    "titel": "Manuela Schwesig: Wie gefährlich die designierte SPD-Chefin für die Koalition ist"
+    "am": "2026-12-17T12:37:52.939Z",
+    "titel": "Pflege: Zahl der Pflegebedürftigen in Deutschland deutlich gestiegen"
    },
    "neuTage": {
     "2026-11-22": 2,
@@ -1128,7 +1133,7 @@
     "2026-12-14": 16,
     "2026-12-15": 18,
     "2026-12-16": 17,
-    "2026-12-17": 2
+    "2026-12-17": 4
    },
    "fehler": [],
    "zuAlt": []
@@ -1137,8 +1142,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1170,8 +1175,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 20 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1251,8 +1256,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1268,10 +1273,10 @@
    "beispiele": [],
    "trefferVerlauf": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-12-16",
+   "juengstes": "2026-12-17",
    "letzteNeu": {
-    "am": "2026-12-17T08:54:51.588Z",
-    "titel": "Bund fördert 62 kommunale Projekte"
+    "am": "2026-12-17T12:37:52.939Z",
+    "titel": "Feierliche Unterzeichnung der \"Zusatzvereinbarung zum Berlin/Bonn-Gesetz\""
    },
    "neuTage": {
     "2026-12-01": 1,
@@ -1281,22 +1286,17 @@
     "2026-12-11": 2,
     "2026-12-15": 1,
     "2026-12-16": 1,
-    "2026-12-17": 1
+    "2026-12-17": 2
    },
    "fehler": [],
-   "zuAlt": [
-    {
-     "url": "https://www.bmwsb.bund.de/SharedDocs/pressemitteilungen/DE/2026/11/Haushalt-2027.html",
-     "datum": "2026-11-13"
-    }
-   ]
+   "zuAlt": []
   },
   "staedtebaufoerderung": {
    "zustand": "ok",
    "hinweis": "unauffällig – 40 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1310,7 +1310,7 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [40, 40, 40, 40, 40, 40, 40, 40, null, null, 40, 40, 40, 40],
+   "trefferVerlauf": [40, 40, 40, 40, 40, 40, 40, null, null, 40, 40, 40, 40, 40],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
    "juengstes": "2026-12-16",
    "letzteNeu": {
@@ -1379,8 +1379,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1406,8 +1406,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 5 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1438,14 +1438,14 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 30 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
    "gefunden": 30,
    "brauchbar": 30,
-   "neu": 0,
+   "neu": 6,
    "verworfen": 0,
    "verworfenNach": {
     "titel": 0,
@@ -1457,8 +1457,8 @@
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
    "juengstes": "",
    "letzteNeu": {
-    "am": "2026-12-16T12:07:54.559Z",
-    "titel": "Berlin stärkt Zugang zu früher Bildung für armutsbetroffene Kinder"
+    "am": "2026-12-17T12:37:52.939Z",
+    "titel": "Pilotprojekt bringt fast 20 Prozent mehr junge Menschen in Freiwilligendienst"
    },
    "neuTage": {
     "2026-11-23": 5,
@@ -1478,23 +1478,24 @@
     "2026-12-11": 5,
     "2026-12-14": 5,
     "2026-12-15": 6,
-    "2026-12-16": 5
+    "2026-12-16": 5,
+    "2026-12-17": 6
    },
    "fehler": [],
    "zuAlt": []
   },
   "dji": {
-   "zustand": "auffaellig",
-   "hinweis": "Abruffehler (1. Lauf in Folge): www.dji.de: HTTP 415",
-   "seit": "2026-12-17T08:54:51.588Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T05:37:52.275Z",
-   "fehlerInFolge": 1,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 30 Treffer",
+   "seit": "2026-12-17T12:37:52.939Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
+   "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
-   "gefunden": 0,
-   "brauchbar": 0,
-   "neu": 0,
+   "gefunden": 30,
+   "brauchbar": 30,
+   "neu": 1,
    "verworfen": 0,
    "verworfenNach": {
     "titel": 0,
@@ -1502,12 +1503,12 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [null, null, 30, 30, 30, 30, 30, 30, null, 30, 30, null, 30, null],
+   "trefferVerlauf": [null, 30, 30, 30, 30, 30, 30, null, 30, 30, null, 30, null, 30],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
    "juengstes": "2026-12-16",
    "letzteNeu": {
-    "am": "2026-12-16T19:09:16.653Z",
-    "titel": "Besserer Übergang von der Schule in Ausbildung, Studium oder Erwerbstätigkeit"
+    "am": "2026-12-17T12:37:52.939Z",
+    "titel": "Datengestützte Schulentwicklung: Wie Kooperationen in der Beruflichen Orientierung gelingen"
    },
    "neuTage": {
     "2026-11-23": 1,
@@ -1515,11 +1516,10 @@
     "2026-12-03": 1,
     "2026-12-04": 1,
     "2026-12-09": 1,
-    "2026-12-16": 1
+    "2026-12-16": 1,
+    "2026-12-17": 1
    },
-   "fehler": [
-    "www.dji.de: HTTP 415"
-   ],
+   "fehler": [],
    "zuAlt": [
     {
      "url": "https://www.dji.de/veroeffentlichungen/aktuelles/news/article/kinderschutz-im-kontext-von-armut-und-sozialer-ungleichheit.html",
@@ -1536,46 +1536,36 @@
    ]
   },
   "difu": {
-   "zustand": "auffaellig",
-   "hinweis": "2 von 2 neuen Links nicht erreichbar (Zeitüberschreitung (10 s)), 1. Lauf in Folge",
-   "seit": "2026-12-17T08:54:51.588Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "zustand": "ok",
+   "hinweis": "unauffällig – 109 Treffer",
+   "seit": "2026-12-17T12:37:52.939Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
-   "linkStoerungInFolge": 1,
+   "linkStoerungInFolge": 0,
    "gefunden": 110,
    "brauchbar": 109,
-   "neu": 0,
-   "verworfen": 2,
+   "neu": 3,
+   "verworfen": 0,
    "verworfenNach": {
     "titel": 0,
     "link": 0,
-    "linkpruefung": 2
+    "linkpruefung": 0
    },
    "beispiele": [
     {
      "grund": "Titel zu kurz (9 Zeichen)",
      "titel": "INITIATES",
      "url": "https://difu.de/projekte/initiates"
-    },
-    {
-     "grund": "Zeitüberschreitung (10 s)",
-     "titel": "Kommunen stecken viel Elan in Aufrechterhaltung kultureller Angebote",
-     "url": "https://difu.de/presse/pressemitteilungen/2026-12-17/kommunen-stecken-viel-elan-in-aufrechterhaltung-kultureller-angebote"
-    },
-    {
-     "grund": "Zeitüberschreitung (10 s)",
-     "titel": "Kommunen stecken viel Elan in Aufrechterhaltung kultureller Angebote",
-     "url": "https://difu.de/nachrichten/kommunen-stecken-viel-elan-in-aufrechterhaltung-kultureller-angebote"
     }
    ],
-   "trefferVerlauf": [111, 111, 111, 111, 111, 109, 109, 109, 109, 109, 109, 109, 109, 109],
+   "trefferVerlauf": [111, 111, 111, 111, 109, 109, 109, 109, 109, 109, 109, 109, 109, 109],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
    "juengstes": "2026-12-17",
    "letzteNeu": {
-    "am": "2026-12-15T13:38:01.324Z",
-    "titel": "Städtische Ökosysteme wiederherstellen"
+    "am": "2026-12-17T12:37:52.939Z",
+    "titel": "Kommunen stecken viel Elan in Aufrechterhaltung kultureller Angebote"
    },
    "neuTage": {
     "2026-11-24": 2,
@@ -1590,7 +1580,8 @@
     "2026-12-09": 1,
     "2026-12-10": 2,
     "2026-12-14": 2,
-    "2026-12-15": 3
+    "2026-12-15": 3,
+    "2026-12-17": 3
    },
    "fehler": [],
    "zuAlt": [
@@ -1616,8 +1607,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 28 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1655,8 +1646,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1689,8 +1680,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 27 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1704,7 +1695,7 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [26, 26, 26, 26, 26, 26, 26, 26, 27, 27, 27, 27, 27, 27],
+   "trefferVerlauf": [26, 26, 26, 26, 26, 26, 26, 27, 27, 27, 27, 27, 27, 27],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
    "juengstes": "2026-12-16",
    "letzteNeu": {
@@ -1771,8 +1762,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 4 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1801,15 +1792,15 @@
   },
   "igfh": {
    "zustand": "ok",
-   "hinweis": "unauffällig – 6 Treffer",
+   "hinweis": "unauffällig – 3 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
-   "gefunden": 6,
-   "brauchbar": 6,
+   "gefunden": 3,
+   "brauchbar": 3,
    "neu": 0,
    "verworfen": 0,
    "verworfenNach": {
@@ -1818,9 +1809,9 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6],
+   "trefferVerlauf": [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 3],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-09-16",
+   "juengstes": "",
    "letzteNeu": {
     "am": "2026-12-07T16:07:52.720Z",
     "titel": "Erziehung in Freiheit"
@@ -1830,23 +1821,14 @@
     "2026-12-07": 2
    },
    "fehler": [],
-   "zuAlt": [
-    {
-     "url": "https://igfh.de/publikationen/fachpolitische-stellungnahmen/inklusive-kinder-jugendhilfe-auf-unbestimmte-zeit",
-     "datum": "2026-08-12"
-    },
-    {
-     "url": "https://igfh.de/wo-ist-mein-zuhause",
-     "datum": "2026-09-16"
-    }
-   ]
+   "zuAlt": []
   },
   "afet": {
    "zustand": "ok",
    "hinweis": "unauffällig – 80 Treffer",
    "seit": "2026-11-23T18:36:35.063Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -1926,16 +1908,16 @@
   },
   "dv": {
    "zustand": "ok",
-   "hinweis": "unauffällig – 80 Treffer (über den Umweg geholt)",
+   "hinweis": "unauffällig – 80 Treffer",
    "seit": "2026-11-27T01:10:08.188Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
    "gefunden": 80,
    "brauchbar": 80,
-   "neu": 2,
+   "neu": 3,
    "verworfen": 0,
    "verworfenNach": {
     "titel": 0,
@@ -1943,12 +1925,12 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [40, 40, 40, 40, 40, 40, 40, 40, 80, 80, 80, 80, 80, 80],
+   "trefferVerlauf": [40, 40, 40, 40, 40, 40, 40, 80, 80, 80, 80, 80, 80, 80],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
    "juengstes": "",
    "letzteNeu": {
-    "am": "2026-12-17T08:54:51.588Z",
-    "titel": "Veranstaltung: Das EU-Beihilfenrecht und die sozialen Dienstleistungen"
+    "am": "2026-12-17T12:37:52.939Z",
+    "titel": "Veranstaltung: Soziale Aspekte der Bildungspolitik in der Europäischen Union"
    },
    "neuTage": {
     "2026-11-23": 1,
@@ -1961,7 +1943,7 @@
     "2026-12-08": 7,
     "2026-12-10": 8,
     "2026-12-11": 1,
-    "2026-12-17": 2
+    "2026-12-17": 5
    },
    "fehler": [],
    "zuAlt": []
@@ -1970,14 +1952,14 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 30 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
    "gefunden": 30,
    "brauchbar": 30,
-   "neu": 0,
+   "neu": 1,
    "verworfen": 0,
    "verworfenNach": {
     "titel": 0,
@@ -1989,8 +1971,8 @@
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
    "juengstes": "2026-12-16",
    "letzteNeu": {
-    "am": "2026-12-16T16:07:54.250Z",
-    "titel": "Angriff auf den öffentlich-rechtlichen Rundfunk ist ein Angriff auf unsere Demokratie"
+    "am": "2026-12-17T12:37:52.939Z",
+    "titel": "Jugendverbände im Dialog mit Bundesminister Schweitzer zu einer jugendgerechten Sozialpolitik"
    },
    "neuTage": {
     "2026-11-23": 1,
@@ -2003,7 +1985,8 @@
     "2026-12-04": 2,
     "2026-12-07": 2,
     "2026-12-09": 1,
-    "2026-12-16": 2
+    "2026-12-16": 2,
+    "2026-12-17": 1
    },
    "fehler": [],
    "zuAlt": [
@@ -2042,10 +2025,6 @@
     {
      "url": "https://www.dbjr.de/artikel/vollversammlung-steht-geschlossen-an-der-seite-von-lambda",
      "datum": "2026-10-31"
-    },
-    {
-     "url": "https://www.dbjr.de/artikel/99-vollversammlung-bundesjugendring-setzt-starke-jugendpolitische-zeichen",
-     "datum": "2026-10-31"
     }
    ]
   },
@@ -2053,8 +2032,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 40 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -2093,8 +2072,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 9 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -2128,8 +2107,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 8 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -2165,14 +2144,14 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 13 Treffer, 1 neuer Kandidat verworfen (Zeitüberschreitung (10 s))",
    "seit": "2026-12-17T05:37:52.275Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
    "gefunden": 13,
    "brauchbar": 13,
-   "neu": 1,
+   "neu": 0,
    "verworfen": 1,
    "verworfenNach": {
     "titel": 0,
@@ -2186,9 +2165,9 @@
      "url": "https://www.bildungsserver.de/veranstaltung.html?veranstaltungenen_id=42481"
     }
    ],
-   "trefferVerlauf": [14, 14, 14, 14, 14, 14, 13, null, 13, 13, null, 13, null, 13],
+   "trefferVerlauf": [14, 14, 14, 14, 14, 13, null, 13, 13, null, 13, null, 13, 13],
    "seitBeobachtung": "2026-11-22T15:27:47.331Z",
-   "juengstes": "2026-12-16",
+   "juengstes": "2026-12-17",
    "letzteNeu": {
     "am": "2026-12-17T08:54:51.588Z",
     "titel": "Social Media und Hochschulen"
@@ -2237,8 +2216,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 21 Treffer",
    "seit": "2026-11-21T03:33:52.449Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -2252,7 +2231,7 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [20, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21],
+   "trefferVerlauf": [21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21],
    "seitBeobachtung": "2026-11-21T03:33:52.449Z",
    "juengstes": "2026-12-17",
    "letzteNeu": {
@@ -2304,8 +2283,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 1 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -2336,8 +2315,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 30 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -2426,8 +2405,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 12 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -2468,8 +2447,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 38 Treffer",
    "seit": "2026-11-21T21:21:38.649Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -2549,8 +2528,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -2618,14 +2597,14 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 5 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
    "gefunden": 5,
    "brauchbar": 5,
-   "neu": 0,
+   "neu": 3,
    "verworfen": 0,
    "verworfenNach": {
     "titel": 0,
@@ -2633,12 +2612,12 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [5, 5, 5, 5, 5, 5, 5, 5, null, 5, 5, 5, 5, 5],
+   "trefferVerlauf": [5, 5, 5, 5, 5, 5, 5, null, 5, 5, 5, 5, 5, 5],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-12-16",
+   "juengstes": "2026-12-17",
    "letzteNeu": {
-    "am": "2026-12-16T19:09:16.653Z",
-    "titel": "Deutsches Kinderhilfswerk: Gesetzentwurf zur Verbesserung des Schutzes von Opfern häuslicher Gewalt unzureichend"
+    "am": "2026-12-17T12:37:52.939Z",
+    "titel": "Deutsches Kinderhilfswerk zur Bildungsministerkonferenz: Großer Nachbesserungsbedarf beim Schulzugang für geflüchtete …"
    },
    "neuTage": {
     "2026-11-25": 1,
@@ -2650,7 +2629,8 @@
     "2026-12-08": 1,
     "2026-12-10": 1,
     "2026-12-15": 1,
-    "2026-12-16": 1
+    "2026-12-16": 1,
+    "2026-12-17": 3
    },
    "fehler": [],
    "zuAlt": []
@@ -2659,8 +2639,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -2727,14 +2707,14 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
    "gefunden": 10,
    "brauchbar": 10,
-   "neu": 0,
+   "neu": 1,
    "verworfen": 0,
    "verworfenNach": {
     "titel": 0,
@@ -2744,14 +2724,15 @@
    "beispiele": [],
    "trefferVerlauf": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "2026-12-08",
+   "juengstes": "2026-12-17",
    "letzteNeu": {
-    "am": "2026-12-08T14:30:55.741Z",
-    "titel": "Rückblick Fachkongress Stuttgart: Psychische Belastungen von Kindern im Spiegel professioneller Praxis – Kindheit im …"
+    "am": "2026-12-17T12:37:52.939Z",
+    "titel": "40 Jahre Kinderschutz-Zentren: Video der Jubiläumsfeier"
    },
    "neuTage": {
     "2026-12-03": 1,
-    "2026-12-08": 1
+    "2026-12-08": 1,
+    "2026-12-17": 1
    },
    "fehler": [],
    "zuAlt": [
@@ -2778,10 +2759,6 @@
     {
      "url": "https://www.kinderschutz-zentren.org/allgemein/neues-fort-und-weiterbildungsprogramm-2027/",
      "datum": "2026-09-20"
-    },
-    {
-     "url": "https://www.kinderschutz-zentren.org/aktuelles/stellungnahmen/demokratiebildung-als-grundlage-von-kinderschutz/",
-     "datum": "2026-09-08"
     }
    ]
   },
@@ -2789,14 +2766,14 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 40 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
    "gefunden": 40,
    "brauchbar": 40,
-   "neu": 1,
+   "neu": 0,
    "verworfen": 0,
    "verworfenNach": {
     "titel": 0,
@@ -2871,8 +2848,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 30 Treffer",
    "seit": "2026-11-25T11:45:04.405Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -2888,7 +2865,7 @@
    "beispiele": [],
    "trefferVerlauf": [30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30],
    "seitBeobachtung": "2026-11-20T18:38:46.227Z",
-   "juengstes": "2026-12-16",
+   "juengstes": "2026-12-17",
    "letzteNeu": {
     "am": "2026-12-02T15:37:51.800Z",
     "titel": "Adventskalender des VAMV für Bundestagsabgeordnete: Einkommensgrenze beim Unterhaltsvorschuss?!"
@@ -2954,8 +2931,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 18 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -3047,8 +3024,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 22 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -3131,8 +3108,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 9 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -3205,8 +3182,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 15 Treffer",
    "seit": "2026-11-30T12:36:38.502Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -3232,8 +3209,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-30T12:36:38.502Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -3249,7 +3226,7 @@
    "beispiele": [],
    "trefferVerlauf": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10],
    "seitBeobachtung": "2026-11-30T12:36:38.502Z",
-   "juengstes": "2026-12-16",
+   "juengstes": "2026-12-17",
    "letzteNeu": null,
    "neuTage": {},
    "fehler": [],
@@ -3285,10 +3262,6 @@
     {
      "url": "https://mwwg.rlp.de/service/pressemitteilungen/detail/gesundheitsminister-clemens-hoch-kritisiert-kuerzungen-der-kassenaerztlichen-vereinigung-im-bereich-der-niederlassungsfoerderung-scharf",
      "datum": "2026-11-25"
-    },
-    {
-     "url": "https://mwwg.rlp.de/service/pressemitteilungen/detail/gesundheitsminister-hoch-land-investiert-in-moderne-und-leistungsfaehige-krankenhausstruktur-am-diakonissen-stiftungs-krankenhaus-in-speyer",
-     "datum": "2026-11-23"
     }
    ]
   },
@@ -3296,8 +3269,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-30T12:36:38.502Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -3360,8 +3333,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 5 Treffer",
    "seit": "2026-11-30T12:36:38.502Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -3406,16 +3379,16 @@
    ]
   },
   "lss-rlp": {
-   "zustand": "auffaellig",
-   "hinweis": "Abruffehler (1. Lauf in Folge): www.liga-rlp.de: HTTP 415",
-   "seit": "2026-12-17T08:54:51.588Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T05:37:52.275Z",
-   "fehlerInFolge": 1,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 10 Treffer",
+   "seit": "2026-12-17T12:37:52.939Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
+   "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
-   "gefunden": 0,
-   "brauchbar": 0,
+   "gefunden": 10,
+   "brauchbar": 10,
    "neu": 0,
    "verworfen": 0,
    "verworfenNach": {
@@ -3424,7 +3397,7 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [null, null, 10, 10, 10, 10, 10, 10, null, 10, 10, null, 10, null],
+   "trefferVerlauf": [null, 10, 10, 10, 10, 10, 10, null, 10, 10, null, 10, null, 10],
    "seitBeobachtung": "2026-11-30T12:36:38.502Z",
    "juengstes": "2026-12-11",
    "letzteNeu": {
@@ -3434,9 +3407,7 @@
    "neuTage": {
     "2026-12-11": 1
    },
-   "fehler": [
-    "www.liga-rlp.de: HTTP 415"
-   ],
+   "fehler": [],
    "zuAlt": [
     {
      "url": "https://www.liga-rlp.de/2026/11/10/aktionstag-suchtberatung-2026/",
@@ -3480,8 +3451,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 8 Treffer",
    "seit": "2026-11-30T12:36:38.502Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -3540,8 +3511,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 7 Treffer",
    "seit": "2026-11-30T12:36:38.502Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -3555,7 +3526,7 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [8, 8, 8, 8, 8, 8, 8, 8, 7, 7, 7, 7, 7, 7],
+   "trefferVerlauf": [8, 8, 8, 8, 8, 8, 8, 7, 7, 7, 7, 7, 7, 7],
    "seitBeobachtung": "2026-11-30T12:36:38.502Z",
    "juengstes": "2026-12-14",
    "letzteNeu": null,
@@ -3592,14 +3563,14 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 60 Treffer",
    "seit": "2026-11-30T12:36:38.502Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
    "gefunden": 60,
    "brauchbar": 60,
-   "neu": 0,
+   "neu": 1,
    "verworfen": 0,
    "verworfenNach": {
     "titel": 0,
@@ -3611,15 +3582,16 @@
    "seitBeobachtung": "2026-11-30T12:36:38.502Z",
    "juengstes": "2026-12-17",
    "letzteNeu": {
-    "am": "2026-12-14T15:37:57.376Z",
-    "titel": "Rheinland-Pfalz: Nächste Cannabisplantage entdeckt - Mann festgenommen"
+    "am": "2026-12-17T12:37:52.939Z",
+    "titel": "Ermittlungen laufen: Wohnungsbrand führt Polizei zu Waffen und Drogen"
    },
    "neuTage": {
     "2026-12-06": 1,
     "2026-12-08": 1,
     "2026-12-09": 1,
     "2026-12-11": 1,
-    "2026-12-14": 1
+    "2026-12-14": 1,
+    "2026-12-17": 1
    },
    "fehler": [],
    "zuAlt": [
@@ -3665,8 +3637,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 199 Treffer",
    "seit": "2026-11-30T12:36:38.502Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -3702,14 +3674,6 @@
    },
    "fehler": [],
    "zuAlt": [
-    {
-     "url": "https://www.wochenblatt-reporter.de/pirmasens/c-lokales/kreisverwaltung-verschickt-muell-information-fuer-2027_a969205",
-     "datum": "2026-12-11"
-    },
-    {
-     "url": "https://www.wochenblatt-reporter.de/pirmasens/c-lokales/plub-neue-preise-im-kommenden-jahr_a969202",
-     "datum": "2026-12-11"
-    },
     {
      "url": "https://www.wochenblatt-reporter.de/frankenthal/c-community/elf-freunde-engagieren-sich-auf-dem-moerscher-weihnachtsmarkt-2000-euro-fuer-schwerstkranke-kinder_a970729",
      "datum": "2026-12-13"
@@ -3747,8 +3711,16 @@
      "datum": "2026-12-10"
     },
     {
-     "url": "https://www.wochenblatt-reporter.de/frankenthal/c-blaulicht/streit-eskaliert-mann-soll-partnerin-zur-fahrbahn-gestossen-haben_a967798",
-     "datum": "2026-12-10"
+     "url": "https://www.wochenblatt-reporter.de/bad-duerkheim/c-community/wander-abteilung_a970420",
+     "datum": "2026-12-12"
+    },
+    {
+     "url": "https://www.wochenblatt-reporter.de/bad-duerkheim/c-blaulicht/zehn-tempoverstoesse-in-einer-stunde-53-kmh-bei-tempo-30_a969019",
+     "datum": "2026-12-11"
+    },
+    {
+     "url": "https://www.wochenblatt-reporter.de/bad-duerkheim/c-community/tracy-plester-and-friends_a969427",
+     "datum": "2026-12-11"
     }
    ]
   },
@@ -3756,8 +3728,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 419 Treffer",
    "seit": "2026-11-30T12:36:38.502Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -3832,8 +3804,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-30T12:36:38.502Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -3901,8 +3873,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 15 Treffer",
    "seit": "2026-11-30T12:36:38.502Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -3928,8 +3900,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 500 Treffer",
    "seit": "2026-12-04T22:11:58.593Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -4004,8 +3976,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 128 Treffer",
    "seit": "2026-11-30T12:36:38.502Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -4053,14 +4025,6 @@
      "datum": "2026-12-11"
     },
     {
-     "url": "https://www.tagesschau.de/inland/gesellschaft/wort-des-jahres-anpassungskrise-100.html",
-     "datum": "2026-12-11"
-    },
-    {
-     "url": "https://www.tagesschau.de/inland/innenpolitik/mohring-cdu-parteiausschluss-100.html",
-     "datum": "2026-12-11"
-    },
-    {
      "url": "https://www.tagesschau.de/inland/mittendrin",
      "datum": "2025-04-23"
     },
@@ -4083,21 +4047,29 @@
     {
      "url": "https://www.tagesschau.de/wissen/gesundheit/neuer-biomarker-im-urin-hilft-ko-tropfen-nachzuweisen-100.html",
      "datum": "2026-11-18"
+    },
+    {
+     "url": "https://www.tagesschau.de/wissen/gesundheit/who-antibiotika-resistenzen-100.html",
+     "datum": "2026-11-16"
+    },
+    {
+     "url": "https://www.tagesschau.de/wissen/gesundheit/vapes-baller-liquids-drogen-jugendliche-100.html",
+     "datum": "2026-11-15"
     }
    ]
   },
   "dlf": {
    "zustand": "ok",
-   "hinweis": "unauffällig – 351 Treffer",
+   "hinweis": "unauffällig – 352 Treffer",
    "seit": "2026-11-30T12:36:38.502Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
-   "gefunden": 351,
-   "brauchbar": 351,
-   "neu": 0,
+   "gefunden": 352,
+   "brauchbar": 352,
+   "neu": 2,
    "verworfen": 0,
    "verworfenNach": {
     "titel": 0,
@@ -4105,19 +4077,20 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [371, 372, 375, 382, 340, 346, 350, 360, 373, 374, 339, 340, 343, 351],
+   "trefferVerlauf": [372, 375, 382, 340, 346, 350, 360, 373, 374, 339, 340, 343, 351, 352],
    "seitBeobachtung": "2026-11-30T12:36:38.502Z",
    "juengstes": "2026-12-17",
    "letzteNeu": {
-    "am": "2026-12-16T07:07:55.430Z",
-    "titel": "Neuer Bericht - Zentrum für Drogenbekämpfung: Schmuggler nutzen neue Routen und Boote, Europa wird von \"Tsunami\" an …"
+    "am": "2026-12-17T12:37:52.939Z",
+    "titel": "Suchtgefahr - Was die EU-Kommission TikTok genau vorwirft"
    },
    "neuTage": {
     "2026-12-01": 1,
     "2026-12-05": 1,
     "2026-12-11": 2,
     "2026-12-12": 1,
-    "2026-12-16": 1
+    "2026-12-16": 1,
+    "2026-12-17": 2
    },
    "fehler": [],
    "zuAlt": [
@@ -4128,14 +4101,6 @@
     {
      "url": "https://www.deutschlandfunk.de/13-12-1951-das-bundesbahngesetz-wird-erlassen-100.html",
      "datum": "2026-12-13"
-    },
-    {
-     "url": "https://www.deutschlandfunk.de/pflegereform-pflegeversicherung-beitragserhoehungen-leistungen-100.html",
-     "datum": "2026-12-12"
-    },
-    {
-     "url": "https://www.deutschlandfunk.de/interview-alois-rainer-bundesminister-fuer-landwirtschaft-und-ernaehrung-csu-100.html",
-     "datum": "2026-12-12"
     },
     {
      "url": "https://www.deutschlandfunk.de/was-der-konsum-uns-kostet-besitz-status-und-das-erfuellte-leben-100.html",
@@ -4168,20 +4133,28 @@
     {
      "url": "https://www.deutschlandfunk.de/extremismus-praevention-bildung-demokratiefoerderung-schule-100.html",
      "datum": "2026-12-06"
+    },
+    {
+     "url": "https://www.deutschlandfunk.de/regulierung-buerokratie-abbau-gesetze-vorschriften-100.html",
+     "datum": "2026-12-06"
+    },
+    {
+     "url": "https://www.deutschlandfunk.de/lob-der-regulierung-gegen-das-regieren-mit-der-kettensaege-102.html",
+     "datum": "2026-12-06"
     }
    ]
   },
   "aerztezeitung": {
    "zustand": "ok",
-   "hinweis": "unauffällig – 59 Treffer",
+   "hinweis": "unauffällig – 57 Treffer",
    "seit": "2026-11-30T12:36:38.502Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
-   "gefunden": 59,
-   "brauchbar": 59,
+   "gefunden": 57,
+   "brauchbar": 57,
    "neu": 0,
    "verworfen": 0,
    "verworfenNach": {
@@ -4190,7 +4163,7 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [54, 54, 55, 55, 55, 56, 56, 56, 59, 59, 59, 59, 58, 59],
+   "trefferVerlauf": [54, 55, 55, 55, 56, 56, 56, 59, 59, 59, 59, 58, 59, 57],
    "seitBeobachtung": "2026-11-30T12:36:38.502Z",
    "juengstes": "2026-12-17",
    "letzteNeu": {
@@ -4222,14 +4195,6 @@
     {
      "url": "https://www.aerztezeitung.de/Politik/Bundestag-billigt-Pflegereform-Gelingt-Sparen-ohne-Versorgungsbrueche-465284.html",
      "datum": "2026-12-11"
-    },
-    {
-     "url": "https://www.aerztezeitung.de/Wirtschaft/Bundessozialgericht-bestaetigt-hohe-Huerden-fuer-Corona-Infektion-als-Arbeitsunfall-465282.html",
-     "datum": "2026-12-11"
-    },
-    {
-     "url": "https://www.aerztezeitung.de/Wirtschaft/Primaerversorgung-Plaedoyer-fuer-hoheitliche-Versorgungsplattformen-465279.html",
-     "datum": "2026-12-11"
     }
    ]
   },
@@ -4237,8 +4202,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 3 Treffer",
    "seit": "2026-11-30T12:36:38.502Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -4270,8 +4235,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-30T12:36:38.502Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -4339,8 +4304,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-30T12:36:38.502Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -4405,8 +4370,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-30T12:36:38.502Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -4464,8 +4429,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 20 Treffer",
    "seit": "2026-11-30T12:36:38.502Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -4538,8 +4503,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 1 Treffer",
    "seit": "2026-11-30T12:36:38.502Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -4553,7 +4518,7 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, null, 1, 1],
+   "trefferVerlauf": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, null, 1, 1, 1],
    "seitBeobachtung": "2026-11-30T12:36:38.502Z",
    "juengstes": "",
    "letzteNeu": {
@@ -4570,8 +4535,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-30T12:36:38.502Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -4633,14 +4598,14 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 6 Treffer",
    "seit": "2026-11-30T12:36:38.502Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
    "gefunden": 6,
    "brauchbar": 6,
-   "neu": 0,
+   "neu": 1,
    "verworfen": 0,
    "verworfenNach": {
     "titel": 0,
@@ -4650,26 +4615,23 @@
    "beispiele": [],
    "trefferVerlauf": [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6],
    "seitBeobachtung": "2026-11-30T12:36:38.502Z",
-   "juengstes": "2026-12-14",
+   "juengstes": "2026-12-17",
    "letzteNeu": {
-    "am": "2026-12-14T18:00:14.910Z",
-    "titel": "Abschlussbericht der Mietrechtskommission: BAG Wohnungslosenhilfe begrüßt Empfehlung zum Schutz vor …"
+    "am": "2026-12-17T12:37:52.939Z",
+    "titel": "Stellenausschreibung: Fachassistenz für die Fachreferate (w / m / d)"
    },
    "neuTage": {
     "2026-11-30": 1,
     "2026-12-02": 1,
     "2026-12-09": 1,
-    "2026-12-14": 1
+    "2026-12-14": 1,
+    "2026-12-17": 1
    },
    "fehler": [],
    "zuAlt": [
     {
      "url": "https://www.bagw.de/de/neues/s?tx_netnews_newsview%5Bnews%5D=453&cHash=0145318d0d26bd517bccb17d9a61f370",
      "datum": "2026-11-10"
-    },
-    {
-     "url": "https://www.bagw.de/de/neues/s?tx_netnews_newsview%5Bnews%5D=451&cHash=f9df57040ee895969a59c0d74bfe2772",
-     "datum": "2026-11-02"
     }
    ]
   },
@@ -4677,8 +4639,8 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 9 Treffer",
    "seit": "2026-11-30T12:36:38.502Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
@@ -4735,15 +4697,15 @@
   },
   "caritas": {
    "zustand": "ok",
-   "hinweis": "letzter Abruf nicht erreichbar (www.caritas.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt",
+   "hinweis": "unauffällig – 10 Treffer",
    "seit": "2026-11-30T12:36:38.502Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T05:37:52.275Z",
-   "fehlerInFolge": 1,
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
+   "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
-   "gefunden": 0,
-   "brauchbar": 0,
+   "gefunden": 10,
+   "brauchbar": 10,
    "neu": 0,
    "verworfen": 0,
    "verworfenNach": {
@@ -4752,9 +4714,9 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, null, 10, null],
+   "trefferVerlauf": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, null, 10, null, 10],
    "seitBeobachtung": "2026-11-30T12:36:38.502Z",
-   "juengstes": "2026-12-16",
+   "juengstes": "2026-12-17",
    "letzteNeu": {
     "am": "2026-12-15T15:08:11.135Z",
     "titel": "Doppelt so viele Tote unter Beteiligung von Crack und Kokain: Caritas fordert Zusammenrücken aller Beteiligten"
@@ -4762,9 +4724,7 @@
    "neuTage": {
     "2026-12-15": 1
    },
-   "fehler": [
-    "www.caritas.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
-   ],
+   "fehler": [],
    "zuAlt": [
     {
      "url": "https://www.caritas.de/presse/pressemeldungen-dcv/menschen-brauchen-perspektiven-statt-notunterkuenfte-wohnungslosigkeit-weiter-auf-hohem-niveau-a8d890a2-7786-4ad8-b349-943f7a471870",
@@ -4789,20 +4749,15 @@
     {
      "url": "https://www.caritas.de/presse/pressemeldungen-dcv/wichtige-impulse-gefaehrliche-luecken-caritas-zum-bundeshaushaltsentwurf-der-bundesregierung-171f378e-43cb-42fd-828d-1d6c9588e789",
      "datum": "2026-11-25"
-    },
-    {
-     "url": "https://www.caritas.de/presse/pressemeldungen-dcv/nach-stromsteuersenkung-und-cop-31-caritas-fordert-elektrifizierungsoffensive-fuer-sozialen-klimaschutz-4397fc9d-a97c-4280-9cc8-c93fd7e73e65",
-     "datum": "2026-11-24"
     }
-   ],
-   "pause": "letzter Abruf nicht erreichbar (www.caritas.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
+   ]
   },
   "diakonie": {
    "zustand": "ok",
    "hinweis": "unauffällig – 40 Treffer",
    "seit": "2026-11-30T12:36:38.502Z",
-   "letzterLauf": "2026-12-17T08:54:51.588Z",
-   "letzterErfolg": "2026-12-17T08:54:51.588Z",
+   "letzterLauf": "2026-12-17T12:37:52.939Z",
+   "letzterErfolg": "2026-12-17T12:37:52.939Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,

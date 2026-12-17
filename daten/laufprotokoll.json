@@ -1,15 +1,5 @@
 [
  {
-  "zeit": "2026-11-22T06:40:41.223Z",
-  "ergebnis": "ok",
-  "exitcode": 0,
-  "zusammenfassung": "10 neue Kandidaten (0 verworfen), 1 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 55 ok, 1 auffällig, 0 gestört.",
-  "auffaellig": [
-   "✗ bundesrat                0 gefunden,   0 neu  ⚠ www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-   "10 neue Kandidaten (0 verworfen), 1 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 55 ok, 1 auffällig, 0 gestört."
-  ]
- },
- {
   "zeit": "2026-11-22T09:32:10.115Z",
   "ergebnis": "ok",
   "exitcode": 0,
@@ -1680,6 +1670,17 @@
    "✗ lss-rlp                  0 gefunden,   0 neu  ⚠ www.liga-rlp.de: HTTP 415",
    "✗ caritas                  0 gefunden,   0 neu  ⚠ www.caritas.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "15 neue Kandidaten (4 verworfen), 3 Sitzungstermine, 4 Quellen mit Fehlern. Zustand: 80 ok, 3 auffällig, 0 gestört."
+  ]
+ },
+ {
+  "zeit": "2026-12-17T12:39:38.578Z",
+  "anlass": "zeitgeber",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "44 neue Kandidaten (2 verworfen), 3 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört.",
+  "auffaellig": [
+   "✗ bundesrat                0 gefunden,   0 neu  ⚠ www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "44 neue Kandidaten (2 verworfen), 3 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört."
   ]
  }
 ]

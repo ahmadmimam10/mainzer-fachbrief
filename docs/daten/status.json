@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-17T08:54:51.588Z",
+ "stand": "2026-12-17T12:37:52.939Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -9,7 +9,7 @@
    "ok": true,
    "treffer": 37,
    "zustand": "ok",
-   "hinweis": "unauffällig – 37 Treffer (über den Umweg geholt)"
+   "hinweis": "unauffällig – 37 Treffer"
   },
   {
    "id": "stadt-mainz",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 275,
+   "treffer": 220,
    "zustand": "ok",
-   "hinweis": "unauffällig – 275 Treffer"
+   "hinweis": "unauffällig – 220 Treffer"
   },
   {
    "id": "merkurist",
@@ -37,9 +37,9 @@
    "kurz": "Merkurist",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 20,
+   "treffer": 19,
    "zustand": "ok",
-   "hinweis": "unauffällig – 20 Treffer"
+   "hinweis": "unauffällig – 19 Treffer"
   },
   {
    "id": "sensor",
@@ -59,7 +59,7 @@
    "ok": true,
    "treffer": 9,
    "zustand": "ok",
-   "hinweis": "unauffällig – 9 Treffer (über den Umweg geholt)"
+   "hinweis": "unauffällig – 9 Treffer"
   },
   {
    "id": "mainz-mastodon",
@@ -167,9 +167,9 @@
    "kurz": "Netzwerk Familien stärken",
    "ebene": "land",
    "ok": true,
-   "treffer": 8,
+   "treffer": 9,
    "zustand": "ok",
-   "hinweis": "unauffällig – 8 Treffer"
+   "hinweis": "unauffällig – 9 Treffer"
   },
   {
    "id": "bmbfsfj",
@@ -286,10 +286,10 @@
    "name": "Deutsches Jugendinstitut",
    "kurz": "DJI",
    "ebene": "fach",
-   "ok": false,
-   "treffer": 0,
-   "zustand": "auffaellig",
-   "hinweis": "Abruffehler (1. Lauf in Folge): www.dji.de: HTTP 415"
+   "ok": true,
+   "treffer": 30,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 30 Treffer"
   },
   {
    "id": "difu",
@@ -298,8 +298,8 @@
    "ebene": "fach",
    "ok": true,
    "treffer": 110,
-   "zustand": "auffaellig",
-   "hinweis": "2 von 2 neuen Links nicht erreichbar (Zeitüberschreitung (10 s)), 1. Lauf in Folge"
+   "zustand": "ok",
+   "hinweis": "unauffällig – 109 Treffer"
   },
   {
    "id": "nzfh",
@@ -347,9 +347,9 @@
    "kurz": "IGfH",
    "ebene": "fach",
    "ok": true,
-   "treffer": 6,
+   "treffer": 3,
    "zustand": "ok",
-   "hinweis": "unauffällig – 6 Treffer"
+   "hinweis": "unauffällig – 3 Treffer"
   },
   {
    "id": "afet",
@@ -369,7 +369,7 @@
    "ok": true,
    "treffer": 80,
    "zustand": "ok",
-   "hinweis": "unauffällig – 80 Treffer (über den Umweg geholt)"
+   "hinweis": "unauffällig – 80 Treffer"
   },
   {
    "id": "dbjr",
@@ -606,10 +606,10 @@
    "name": "Landesstelle für Suchtfragen Rheinland-Pfalz (LIGA) – Aktuelles",
    "kurz": "Landesstelle Sucht RLP",
    "ebene": "land",
-   "ok": false,
-   "treffer": 0,
-   "zustand": "auffaellig",
-   "hinweis": "Abruffehler (1. Lauf in Folge): www.liga-rlp.de: HTTP 415"
+   "ok": true,
+   "treffer": 10,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 10 Treffer"
   },
   {
    "id": "landkreistag-rlp",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 351,
+   "treffer": 352,
    "zustand": "ok",
-   "hinweis": "unauffällig – 351 Treffer"
+   "hinweis": "unauffällig – 352 Treffer"
   },
   {
    "id": "aerztezeitung",
@@ -717,9 +717,9 @@
    "kurz": "Ärzte Zeitung",
    "ebene": "bund",
    "ok": true,
-   "treffer": 59,
+   "treffer": 57,
    "zustand": "ok",
-   "hinweis": "unauffällig – 59 Treffer"
+   "hinweis": "unauffällig – 57 Treffer"
   },
   {
    "id": "dbdd",
@@ -816,10 +816,10 @@
    "name": "Deutscher Caritasverband – Pressemeldungen",
    "kurz": "Caritas",
    "ebene": "fach",
-   "ok": false,
-   "treffer": 0,
+   "ok": true,
+   "treffer": 10,
    "zustand": "ok",
-   "hinweis": "letzter Abruf nicht erreichbar (www.caritas.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
+   "hinweis": "unauffällig – 10 Treffer"
   },
   {
    "id": "diakonie",
