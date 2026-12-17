@@ -1,16 +1,5 @@
 [
  {
-  "zeit": "2026-11-21T21:22:22.421Z",
-  "ergebnis": "ok",
-  "exitcode": 0,
-  "zusammenfassung": "8 neue Kandidaten (1 verworfen), 1 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 55 ok, 0 auffällig, 1 gestört.",
-  "auffaellig": [
-   "✗ bundesrat                0 gefunden,   0 neu  ⚠ www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-   "    → gestoert: Abruf seit 4 Läufen fehlerhaft: www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-   "8 neue Kandidaten (1 verworfen), 1 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 55 ok, 0 auffällig, 1 gestört."
-  ]
- },
- {
   "zeit": "2026-11-22T03:36:14.483Z",
   "ergebnis": "ok",
   "exitcode": 0,
@@ -1675,6 +1664,18 @@
    "✗ dg-sas                   0 gefunden,   0 neu  ⚠ www.dg-sas.de: fetch failed (ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR)",
    "✗ caritas                  0 gefunden,   0 neu  ⚠ www.caritas.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "2 neue Kandidaten (2 verworfen), 3 Sitzungstermine, 4 Quellen mit Fehlern. Zustand: 80 ok, 2 auffällig, 1 gestört."
+  ]
+ },
+ {
+  "zeit": "2026-12-17T05:40:02.977Z",
+  "anlass": "zeitgeber",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "8 neue Kandidaten (0 verworfen), 3 Sitzungstermine, 2 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört.",
+  "auffaellig": [
+   "✗ bundesrat                0 gefunden,   0 neu  ⚠ www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "✗ bildungsserver           0 gefunden,   0 neu  ⚠ www.bildungsserver.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "8 neue Kandidaten (0 verworfen), 3 Sitzungstermine, 2 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört."
   ]
  }
 ]
