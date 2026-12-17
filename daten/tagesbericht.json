@@ -1,6 +1,36 @@
 {
  "berichte": [
   {
+   "datum": "2026-12-17",
+   "erstellt": "2026-12-17T04:04:05.643Z",
+   "weg": "morgenlauf",
+   "ampel": "achtung",
+   "kurz": "Lief, mit einem Hinweis: Abruf.",
+   "punkte": [
+    {
+     "t": "Abruf",
+     "a": "achtung",
+     "x": "Stand von 02:38 Uhr (2,4 Stunden vor der Ausgabe), kam über GitHubs Zeitplan. 80 von 83 Quellen in Ordnung, gestört: bildungsserver, 2 auffällig. 133 Kandidaten gesichtet. Volle Abrufe in den 24 Stunden davor: 7."
+    },
+    {
+     "t": "Ausgabe",
+     "a": "gut",
+     "x": "Erschienen um 05:04 Uhr. Jugendhilfeplanung 10 · Frühe Hilfen 7 · Quartiermanagement 8 · Drogenhilfe 6."
+    },
+    {
+     "t": "Was geht?",
+     "a": "gut",
+     "x": "6 Einträge. Fußball: FC Barcelona, Real Madrid."
+    },
+    {
+     "t": "Verbrauch",
+     "a": "gut",
+     "x": "Morgenausgabe: etwa 4 % des 5-Stunden-Kontingents im 20-€-Tarif (Schätzung; 118 Tsd. Tokens neu gelesen, 17 Tsd. geschrieben, 2,6 Minuten)."
+    }
+   ],
+   "redaktion": "Lage ruhig, aber thematisch dünn: Die Suchtfachquellen lieferten nur den DBDD-Trendspotter, die Drogenhilfe stützt sich auf Meldungen aus anderen Quellen. Für Spanien und Ägypten fand sich kein Länderspiel im Zeitraum, bei Technik und Neueröffnungen kein belegter Termin; die Mannschaftszeiten von LaLiga wurden als UTC gerechnet. Kein Ressort brauchte Hintergrundstücke."
+  },
+  {
    "datum": "2026-12-16",
    "erstellt": "2026-12-16T04:03:41.721Z",
    "weg": "morgenlauf",
