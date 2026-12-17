@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-16T23:07:54.271Z",
+ "stand": "2026-12-17T01:38:19.264Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 275,
+   "treffer": 274,
    "zustand": "ok",
-   "hinweis": "unauffällig – 275 Treffer"
+   "hinweis": "unauffällig – 274 Treffer"
   },
   {
    "id": "merkurist",
@@ -59,7 +59,7 @@
    "ok": true,
    "treffer": 9,
    "zustand": "ok",
-   "hinweis": "unauffällig – 9 Treffer"
+   "hinweis": "unauffällig – 9 Treffer (über den Umweg geholt)"
   },
   {
    "id": "mainz-mastodon",
@@ -199,7 +199,7 @@
    "ok": true,
    "treffer": 30,
    "zustand": "ok",
-   "hinweis": "unauffällig – 30 Treffer (über den Umweg geholt), 1 neuer Kandidat verworfen (Zeitüberschreitung (10 s))"
+   "hinweis": "unauffällig – 30 Treffer"
   },
   {
    "id": "spiegel",
@@ -286,10 +286,10 @@
    "name": "Deutsches Jugendinstitut",
    "kurz": "DJI",
    "ebene": "fach",
-   "ok": true,
-   "treffer": 30,
-   "zustand": "ok",
-   "hinweis": "unauffällig – 30 Treffer"
+   "ok": false,
+   "treffer": 0,
+   "zustand": "auffaellig",
+   "hinweis": "Abruffehler (1. Lauf in Folge): www.dji.de: HTTP 415"
   },
   {
    "id": "difu",
@@ -416,10 +416,10 @@
    "name": "Deutscher Bildungsserver",
    "kurz": "Bildungsserver",
    "ebene": "fach",
-   "ok": false,
-   "treffer": 0,
-   "zustand": "ok",
-   "hinweis": "letzter Abruf nicht erreichbar (www.bildungsserver.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
+   "ok": true,
+   "treffer": 13,
+   "zustand": "gestoert",
+   "hinweis": "2 von 2 neuen Links nicht erreichbar (Zeitüberschreitung (10 s)), 3. Lauf in Folge"
   },
   {
    "id": "sozial-de",
@@ -606,10 +606,10 @@
    "name": "Landesstelle für Suchtfragen Rheinland-Pfalz (LIGA) – Aktuelles",
    "kurz": "Landesstelle Sucht RLP",
    "ebene": "land",
-   "ok": true,
-   "treffer": 10,
-   "zustand": "ok",
-   "hinweis": "unauffällig – 10 Treffer"
+   "ok": false,
+   "treffer": 0,
+   "zustand": "auffaellig",
+   "hinweis": "Abruffehler (1. Lauf in Folge): www.liga-rlp.de: HTTP 415"
   },
   {
    "id": "landkreistag-rlp",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 339,
+   "treffer": 340,
    "zustand": "ok",
-   "hinweis": "unauffällig – 339 Treffer"
+   "hinweis": "unauffällig – 340 Treffer"
   },
   {
    "id": "aerztezeitung",
@@ -776,10 +776,10 @@
    "name": "Deutsche Gesellschaft für Soziale Arbeit in der Suchthilfe (DG-SAS) – Newsletter",
    "kurz": "DG-SAS",
    "ebene": "fach",
-   "ok": true,
-   "treffer": 1,
+   "ok": false,
+   "treffer": 0,
    "zustand": "ok",
-   "hinweis": "unauffällig – 1 Treffer"
+   "hinweis": "letzter Abruf nicht erreichbar (www.dg-sas.de: fetch failed (ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR)) – wird beim nächsten Lauf nachgeholt"
   },
   {
    "id": "dgs",
@@ -816,10 +816,10 @@
    "name": "Deutscher Caritasverband – Pressemeldungen",
    "kurz": "Caritas",
    "ebene": "fach",
-   "ok": true,
-   "treffer": 10,
+   "ok": false,
+   "treffer": 0,
    "zustand": "ok",
-   "hinweis": "unauffällig – 10 Treffer"
+   "hinweis": "letzter Abruf nicht erreichbar (www.caritas.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
   },
   {
    "id": "diakonie",
