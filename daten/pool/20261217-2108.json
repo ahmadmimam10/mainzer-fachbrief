@@ -1,0 +1,101 @@
+{
+ "abgerufen": "2026-12-17T21:08:00.919Z",
+ "kandidaten": [
+  {
+   "id": "9dd18e6d9a",
+   "url": "https://www.allgemeine-zeitung.de/lokales/rheinland-pfalz/groesserer-polizeieinsatz-im-rhein-lahn-kreis-7475479",
+   "quelle": "az",
+   "titel": "Größerer Polizeieinsatz im Rhein-Lahn-Kreis",
+   "teaser": "In der Stadt Katzenelnbogen läuft derzeit eine Fahndung. Es sollten keine Anhalter mitgenommen werden.",
+   "datum": "2026-12-17"
+  },
+  {
+   "id": "20bfb2a956",
+   "url": "https://www.allgemeine-zeitung.de/lokales/rheinhessen/simon-42-aus-woerrstadt-sucht-einen-stammzellenspender-7391244",
+   "quelle": "az",
+   "titel": "Simon (42) aus Wörrstadt sucht einen Stammzellenspender",
+   "teaser": "Simon aus Wörrstadt ist 42 Jahre alt, Familienvater – und an Blutkrebs erkrankt. Nun sucht er dringend einen Stammzellenspender. Sein Verein veranstaltet eine Typisierungsaktion.",
+   "datum": "2026-12-17"
+  },
+  {
+   "id": "13aa6aa70c",
+   "url": "https://www.tagesschau.de/ausland/amerika/epstein-gesetz-trump-veto-kongress-100.html",
+   "quelle": "swr",
+   "titel": "Auch US-Senat überstimmt Trumps Epstein-Veto",
+   "teaser": "Nach dem US-Repräsentantenhaus und auch der Senat das Veto von Präsident Trump überstimmt: Damit kann ein Gesetz zur weiteren Aufarbeitung des Skandals rund um den verstorbenen Se…",
+   "datum": "2026-12-17"
+  },
+  {
+   "id": "c13d1fa3e5",
+   "url": "https://www.tagesschau.de/inland/innenpolitik/spd-vorsitz-schwesig-102.html",
+   "quelle": "swr",
+   "titel": "Manuela Schwesig - neuer Ton in der Koalition?",
+   "teaser": "Manuela Schwesig und Hubertus Heil stehen in den Startlöchern, um die neue SPD-Spitze zu bilden. Was könnte ihre Wahl für die Koalition in Berlin bedeuten? Und wie steht es um das…",
+   "datum": "2026-12-17"
+  },
+  {
+   "id": "5d276fd412",
+   "url": "https://www.tagesschau.de/inland/innenpolitik/bundestag-beschliesst-investitionspflicht-fuer-streaminganbieter-100.html",
+   "quelle": "swr",
+   "titel": "Investitionspflicht für Streamingdienste beschlossen",
+   "teaser": "Streaminganbieter wie Netflix oder Amazon Prime machen mit Kunden aus Deutschland gute Geschäfte. Davon sollen nun auch deutsche Produktionen profitieren. Der Bundestag beschloss …",
+   "datum": "2026-12-17"
+  },
+  {
+   "id": "8b35bbab61",
+   "url": "https://www.tagesschau.de/inland/innenpolitik/glasfaserausbau-internet-mobilfunk-reform-100.html",
+   "quelle": "swr",
+   "titel": "Beschleunigung des Glasfaserausbaus beschlossen",
+   "teaser": "Schnelleres Internet für Deutschland: Der Bundestag hat eine Reform beschlossen, die den Ausbau von Glasfaser und Mobilfunk beschleunigen soll. Dafür sollen unter anderem Genehmig…",
+   "datum": "2026-12-17"
+  },
+  {
+   "id": "3c915fe77c",
+   "url": "https://www.bundestag.de/mediathek?videoid=7670301",
+   "quelle": "bundestag",
+   "titel": "TOP 20 Überbetriebliche Ausbildung für Schulabgänger",
+   "teaser": "118. Sitzung vom 17.12.2026, TOP 20: Überbetriebliche Ausbildung für Schulabgänger",
+   "datum": ""
+  },
+  {
+   "id": "78174923bc",
+   "url": "https://www.spiegel.de/politik/deutschland/igor-levit-angst-vor-der-afd-ich-habe-angst-vor-grippe-spiegel-spitzengespraech-a-9747c6bf-72e5-479b-96ec-506f7af13810",
+   "quelle": "spiegel",
+   "titel": "Igor Levit: »Angst vor der AfD? Ich habe Angst vor Grippe« - SPIEGEL-Spitzengespräch",
+   "teaser": "Im SPIEGEL-Talk spricht Pianist Igor Levit über Judenhass in Deutschland, wirft den demokratischen Parteien Feigheit vor und verrät, für wen er nur noch Verachtung übrig hat.",
+   "datum": "2026-12-17"
+  },
+  {
+   "id": "a5e8024554",
+   "url": "https://www.spiegel.de/politik/deutschland/alexander-dobrindt-innenminister-schlaegt-neues-vorgehen-bei-pruefung-von-afd-verbotsantrag-vor-a-23071cf1-ed48-4f4c-8127-c7f75a95db10",
+   "quelle": "spiegel",
+   "titel": "Alexander Dobrindt: Innenminister schlägt neues Vorgehen bei Prüfung von AfD-Verbotsantrag vor",
+   "teaser": "Eine Bund-Länder-Arbeitsgruppe soll einen AfD-Verbotsantrag prüfen. Das ist zumindest der Plan einiger Bundesländer. Nun unterbreitet Innenminister Dobrindt ihnen einem Bericht zufolge eine andere Idee.",
+   "datum": "2026-12-17"
+  },
+  {
+   "id": "9288f0a3da",
+   "url": "https://www.spiegel.de/politik/deutschland/ruestungsausgaben-verteidigungsministerium-rechtfertigt-abbruch-des-fregattenprojekts-a-b978feb6-a4d9-4cb4-b9a9-857a944e16c1",
+   "quelle": "spiegel",
+   "titel": "Rüstungsausgaben: Verteidigungsministerium rechtfertigt Abbruch des Fregattenprojekts",
+   "teaser": "Milliarden sind in das Projekt geflossen, doch Boris Pistorius stoppte den Bau von sechs Schiffen für die Marine trotzdem. Das Verteidigungsministerium sieht die Schuld bei der Werft.",
+   "datum": "2026-12-17"
+  },
+  {
+   "id": "82942a4962",
+   "url": "https://www.spiegel.de/politik/deutschland/andreas-scheuer-sechs-monate-bewaehrung-wegen-falschaussage-vor-parlament-a-b9acf70b-25fd-4748-91f2-7513b04725d0",
+   "quelle": "spiegel",
+   "titel": "Andreas Scheuer: Sechs Monate Bewährung wegen Falschaussage vor Parlament",
+   "teaser": "Sechs Monate auf Bewährung für den ehemaligen Bundesverkehrsminister Andreas Scheuer wegen Falschaussage – das Urteil in Berlin setzt ein Zeichen und sollte allen Politikern eine Warnung sein.",
+   "datum": "2026-12-17"
+  },
+  {
+   "id": "c2e211e5e8",
+   "url": "https://www.spiegel.de/politik/deutschland/sachsen-anhalt-lokaler-hells-angels-chef-besuchte-afd-wahlparty-a-0c2b61dd-b717-4051-a711-348ccf4e7f77",
+   "quelle": "spiegel",
+   "titel": "Sachsen-Anhalt: Lokaler »Hells Angels«-Chef besuchte AfD-Wahlparty",
+   "teaser": "Recherchen des ARD-Magazins »Monitor« zeigen Kontakte der »Hells Angels« in die Politik. In Sachsen-Anhalt trifft man sich demnach nicht nur auf Wahlpartys, sondern offenbar auch bei rechtsextremen Aufmärschen und beim Karneval.",
+   "datum": "2026-12-17"
+  }
+ ]
+}
