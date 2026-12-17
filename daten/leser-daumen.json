@@ -1,6 +1,6 @@
 {
  "info": "Leserstimmen „relevant ja/nein“ von der Startseite: je Monat und Meldung die Zahl der Daumen hoch und runter (anonym). Geholt von werkzeuge/stimmen.mjs; Auswertung: node werkzeuge/stimmen.mjs leser",
- "stand": "2026-12-16T20:15:54.894Z",
+ "stand": "2026-12-17T17:11:58.397Z",
  "monate": {
   "2026-11": [
    {
@@ -354,6 +354,16 @@
     "ausgabe": "2026-12-15",
     "stufe": "wichtig",
     "quelle": "sozial-de"
+   },
+   {
+    "id": "098402d458",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Beratungsstelle: Hilfe für werdende Mütter, die ihre Kinder nicht wollen",
+    "ressort": "fruehe-hilfen",
+    "ausgabe": "2026-12-17",
+    "stufe": "wichtig",
+    "quelle": "swr"
    },
    {
     "id": "0b7f6e8bdc",
