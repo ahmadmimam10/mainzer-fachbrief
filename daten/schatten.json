@@ -8603,6 +8603,520 @@
      }
     }
    }
+  },
+  {
+   "datum": "2026-12-17",
+   "erstellt": "2026-12-17T04:12:56.819Z",
+   "kandidaten": 133,
+   "claude": {
+    "jugendhilfeplanung": [
+     {
+      "id": "336d005bfe",
+      "stufe": "aufmacher",
+      "titel": "Mainzer Stadtrat beschließt Haushalt 2027 – Defizit wächst weiter"
+     },
+     {
+      "id": "081523d032",
+      "stufe": "wichtig",
+      "titel": "Jugendhilfeausschuss bestätigt Verstärkung der „Open Ohr“-Projektgruppe"
+     },
+     {
+      "id": "4bf339e629",
+      "stufe": "wichtig",
+      "titel": "AGJ-Positionspapier: Inobhutnahme braucht Leitplanken für eine zukunftsfähige Krisenintervention"
+     },
+     {
+      "id": "13b84801da",
+      "stufe": "wichtig",
+      "titel": "Bundesregierung legt Evaluationsbericht zum Adoptionshilfegesetz vor"
+     },
+     {
+      "id": "00b1ae4908",
+      "stufe": "kurz",
+      "titel": "GEW kritisiert Kürzungen im Bildungs- und Familienetat 2027 um 0,73 Milliarden Euro"
+     },
+     {
+      "id": "d118387347",
+      "stufe": "kurz",
+      "titel": "Schwarz-Rot in Rheinland-Pfalz plant Rekordschulden – Landtag berät Haushaltsentwurf"
+     },
+     {
+      "id": "973d4bd3e9",
+      "stufe": "kurz",
+      "titel": "Berlin will armutsbetroffenen Kindern den Zugang zu früher Bildung erleichtern"
+     },
+     {
+      "id": "f21e701e53",
+      "stufe": "kurz",
+      "titel": "Inklusive Kinder- und Jugendhilfe: Konzeptlosigkeit ist kein Konzept"
+     },
+     {
+      "id": "53c8ddca80",
+      "stufe": "kurz",
+      "titel": "Bericht: Knapp 60 Prozent der Sechs- bis Zehnjährigen besuchen Ganztagsschule oder Tageseinrichtung"
+     },
+     {
+      "id": "37fd60c349",
+      "stufe": "kurz",
+      "titel": "DJI erhebt Daten zur Zusammenarbeit von Schulen mit außerschulischen Partnern systematisch"
+     }
+    ],
+    "fruehe-hilfen": [
+     {
+      "id": "fa2aa6255e",
+      "stufe": "aufmacher",
+      "titel": "Bundestag berät Schutz von Opfern häuslicher Gewalt im familiengerichtlichen Verfahren"
+     },
+     {
+      "id": "a4f685ad35",
+      "stufe": "wichtig",
+      "titel": "Kinderhilfswerk: Gesetzentwurf zum Schutz vor häuslicher Gewalt ist unzureichend"
+     },
+     {
+      "id": "098402d458",
+      "stufe": "wichtig",
+      "titel": "Beratungsstelle: Hilfe für werdende Mütter, die ihre Kinder nicht wollen"
+     },
+     {
+      "id": "13b84801da",
+      "stufe": "kurz",
+      "titel": "Bundesregierung legt Evaluationsbericht zum Adoptionshilfegesetz vor"
+     },
+     {
+      "id": "7170e2b5b1",
+      "stufe": "kurz",
+      "titel": "Bundesjugendring: Werkstätten zu Jugendreisen und Prävention sexualisierter Gewalt tauschen sich aus"
+     },
+     {
+      "id": "973d4bd3e9",
+      "stufe": "kurz",
+      "titel": "Berlin will armutsbetroffenen Kindern den Zugang zu früher Bildung erleichtern"
+     },
+     {
+      "id": "00b1ae4908",
+      "stufe": "kurz",
+      "titel": "GEW kritisiert Kürzungen im Bildungs- und Familienetat 2027 um 0,73 Milliarden Euro"
+     }
+    ],
+    "quartiersmanagement": [
+     {
+      "id": "336d005bfe",
+      "stufe": "aufmacher",
+      "titel": "Mainzer Stadtrat beschließt Haushalt 2027 – Defizit wächst weiter"
+     },
+     {
+      "id": "710a3465f4",
+      "stufe": "wichtig",
+      "titel": "Bolzplatz am Hartenbergpark: Ärger um Ersatzfläche an der Münchfeldschule reicht zehn Jahre zurück"
+     },
+     {
+      "id": "3473d850b7",
+      "stufe": "wichtig",
+      "titel": "Preis Soziale Stadt 2027 sucht engagierte Quartiersprojekte"
+     },
+     {
+      "id": "501e035f47",
+      "stufe": "wichtig",
+      "titel": "So geht es bei der Unimedizin-Standortsuche weiter"
+     },
+     {
+      "id": "f42d5ac66f",
+      "stufe": "kurz",
+      "titel": "Höhere Gebäude und mehr Geschosse in der Mainzer Oberstadt"
+     },
+     {
+      "id": "a4d18877ca",
+      "stufe": "kurz",
+      "titel": "Ortsbeirat fordert breiteren Radweg am Landwehrweg in der Oberstadt"
+     },
+     {
+      "id": "e4202784e8",
+      "stufe": "kurz",
+      "titel": "Bad Kreuznach erhält 927.000 Euro aus „Lebendige Zentren“ für den Kernbereich Bad Münster"
+     },
+     {
+      "id": "9f7658bd81",
+      "stufe": "kurz",
+      "titel": "Tag der Städtebauförderung 2027: Webinar für Kommunen am 16. Februar"
+     }
+    ],
+    "drogenhilfe": [
+     {
+      "id": "d6d6736372",
+      "stufe": "aufmacher",
+      "titel": "Trendspotter zu Ketamin veröffentlicht"
+     },
+     {
+      "id": "b6a8f3f896",
+      "stufe": "wichtig",
+      "titel": "Drogenlagezentrum: Kokain-Schmuggel nach Europa über neue Routen und schnellere Boote"
+     },
+     {
+      "id": "78cb9337ed",
+      "stufe": "wichtig",
+      "titel": "Polizei Kirn warnt: Illegale Vapes immer öfter bei Kindern und Jugendlichen"
+     },
+     {
+      "id": "878e52f81f",
+      "stufe": "kurz",
+      "titel": "Fachtagung „Suchtbehandlung: Generationen im Blick“ der Bernhard-Salzmann-Klinik"
+     },
+     {
+      "id": "336d005bfe",
+      "stufe": "kurz",
+      "titel": "Mainzer Haushalt 2027 beschlossen – Defizit wächst weiter"
+     },
+     {
+      "id": "bf75b0b530",
+      "stufe": "kurz",
+      "titel": "„Lebendiger Advent“ in Koblenz sammelt für die Obdachlosenhilfe"
+     }
+    ]
+   },
+   "claudeHoer": {
+    "jugendhilfeplanung": "Guten Morgen, hier ist das Mainzer Boniblatt für die Jugendhilfeplanung am Donnerstag, 17. Dezember.\n\nDer Mainzer Stadtrat hat den Haushalt für 2027 verabschiedet. Das ohnehin große Minus ist seit dem ersten Entwurf noch einmal gewachsen.\n\nIm Jugendhilfeausschuss ging es um die Projektgruppe „Open Ohr“. Sie bekommt Verstärkung, und künftig sollen politische Gremien die Auswahl nicht mehr absegnen.\n\nDie Arbeitsgemeinschaft für Kinder- und Jugendhilfe hat ein Positionspapier zur Inobhutnahme vorgelegt. Sie sieht strukturelle Defizite im Hilfesystem, vor allem fehlende passgenaue Hilfen und Anschlussangebote.\n\nDie Bundesregierung hat außerdem den Evaluationsbericht zum Adoptionshilfegesetz vorgelegt.\n\nKurz notiert: Die Gewerkschaft für Erziehung und Wissenschaft kritisiert Kürzungen im Bildungs- und Familienetat 2027 um 0,73 Milliarden Euro. Und laut einem Bericht der Bundesregierung besuchen knapp 60 Prozent der Sechs- bis Zehnjährigen eine Ganztagsschule oder Tageseinrichtung. Zudem plant die schwarz-rote Landesregierung in Rheinland-Pfalz Rekordschulden, der Landtag berät den Haushaltsentwurf.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+    "fruehe-hilfen": "Guten Morgen, hier ist das Mainzer Boniblatt für die Frühen Hilfen, den Kinderschutz und die Familienbildung am Donnerstag, 17. Dezember.\n\nDer Bundestag hat sich in seiner Sitzung am Mittwoch mit dem Schutz von Opfern häuslicher Gewalt im familiengerichtlichen Verfahren befasst.\n\nDazu äußert sich das Deutsche Kinderhilfswerk. Es begrüßt die geplanten kinderrechtlichen Verbesserungen, hält den Gesetzentwurf der Bundesregierung insgesamt aber für unzureichend.\n\nAus Rheinland-Pfalz kommt ein Bericht des SWR. Nach dem Fund eines getöteten Säuglings in Schifferstadt erklärt eine Beratungsstelle, welche Möglichkeiten Schwangere haben, die ihr Kind nicht wollen. Die Hintergründe der Tat sind noch unklar.\n\nKurz notiert: Die Bundesregierung hat den Evaluationsbericht zum Adoptionshilfegesetz vorgelegt. Der Deutsche Bundesjugendring hat in einer gemeinsamen Werkstatt über Schutz und Prävention sexualisierter Gewalt bei Ferienfreizeiten gesprochen. Und Berlin will armutsbetroffenen Kindern den Zugang zu früher Bildung erleichtern.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+    "quartiersmanagement": "Guten Morgen, hier ist das Mainzer Boniblatt für das Quartiermanagement am Donnerstag, 17. Dezember.\n\nDer Mainzer Stadtrat hat den Haushalt für 2027 verabschiedet. Das ohnehin große Minus ist seit dem ersten Entwurf noch einmal gewachsen.\n\nAus Hartenberg-Münchfeld kommt eine Geschichte, die zehn Jahre zurückreicht. Mit dem Wohnquartier am Hartenbergpark verschwand ein Sandsportplatz. Die Ersatzfläche neben der Münchfeldschule ist bis heute nicht frei zugänglich.\n\nDer Preis Soziale Stadt 2027 sucht engagierte Quartiersprojekte. Bis zu fünf Preise mit je 1.000 Euro warten auf übertragbare Ansätze. Bewerbungen sind bis zum 31. Januar online möglich.\n\nBei der Standortsuche für die Unimedizin sollen nach dem Stadtratsbeschluss sechs Flächen untersucht werden, während die Unimedizin drei priorisiert.\n\nKurz notiert: In der Oberstadt lässt ein überarbeiteter Bebauungsplan höhere Gebäude und mehr Geschosse zu. Der Ortsbeirat fordert dort einen breiteren Radweg am Landwehrweg. Und Bad Kreuznach erhält 927.000 Euro aus dem Programm Lebendige Zentren.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+    "drogenhilfe": "Guten Morgen, hier ist das Mainzer Boniblatt für die Drogenhilfe am Donnerstag, 17. Dezember.\n\nDie Deutsche Beobachtungsstelle für Drogen und Drogensucht hat am Mittwoch ihren Trendspotter zu Ketamin veröffentlicht. Für die Drogenhilfe vor Ort heißt das voraussichtlich: Beratungsstellen und Kontaktläden könnten den Bericht auswerten, um Konsummuster und Risiken in Beratung und Aufklärung aufzugreifen.\n\nEin internationales Drogenlagezentrum berichtet, Kriminelle nutzten neue Routen und schnellere Boote, um Kokain nach Europa zu schmuggeln. Europa werde von einem Tsunami an Kokain überschwemmt. Das könnte bedeuten, dass die Nachfrage in Beratungsstellen steigt. Zu prüfen wäre, ob die Hilfsangebote für Kokainkonsumierende ausreichen.\n\nDie Polizei Kirn warnt vor illegalen Vapes bei Kindern und Jugendlichen. Sie stellt immer mehr Jugendliche mit verbotenen Affen Vapes fest, Fachleute halten sie für sehr gefährlich. Suchtprävention und Jugendberatung dürften das Thema aufgreifen. Zu klären wäre, wie Warnhinweise und Frühintervention Schulen und Jugendarbeit erreichen.\n\nKurz notiert: Die Bernhard-Salzmann-Klinik hat bei einer Fachtagung die Suchtbehandlung der Generationen in den Blick genommen. In Koblenz sammelt der Lebendige Advent für die Obdachlosenhilfe. Und der Mainzer Haushalt 2027 ist beschlossen, das Defizit wächst weiter.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen."
+   },
+   "claudeTermine": [
+    {
+     "art": "fussball",
+     "tag": "2026-12-17",
+     "wann": "21 Uhr",
+     "titel": "Real Madrid – Real Ávila",
+     "ort": "Copa del Rey",
+     "url": "https://www.laliga.com/en-GB/clubs/real-madrid/next-matches"
+    },
+    {
+     "art": "fussball",
+     "tag": "2026-12-19",
+     "wann": "21 Uhr",
+     "titel": "FC Barcelona – Real Sociedad",
+     "ort": "La Liga",
+     "url": "https://www.laliga.com/en-GB/clubs/fc-barcelona/next-matches"
+    },
+    {
+     "art": "kino",
+     "tag": "2026-12-17",
+     "wann": "",
+     "titel": "Dune: Part Three",
+     "ort": "Kinostart · Sci-Fi-Action",
+     "url": "https://www.filmstarts.de/filme-vorschau/de/week-2026-12-17/"
+    },
+    {
+     "art": "serie",
+     "tag": "2026-12-21",
+     "wann": "",
+     "titel": "Untold: One Giant Upset",
+     "ort": "Netflix · Sport-Doku",
+     "url": "https://www.kino.de/streaming/neu-auf-netflix-filme-und-serien-im-dezember-2026--01K1GB0JT3VJ7T23ET11VYG7A4"
+    },
+    {
+     "art": "spiel",
+     "tag": "2026-12-18",
+     "wann": "",
+     "titel": "Galaxy Unwritten",
+     "ort": "PC",
+     "url": "https://news.instant-gaming.com/de/artikel/23566-die-neuerscheinungen-in-der-woche-vom-14-bis-20-dezember-2026"
+    },
+    {
+     "art": "markt",
+     "tag": "2026-12-18",
+     "wann": "11–21 Uhr",
+     "titel": "Weihnachtsmarkt auf den Domplätzen",
+     "ort": "Mainz, Domplätze",
+     "url": "https://mainz.de/en/angebote-entdecken/freizeit/feste-und-veranstaltungen/weihnachtsmarkt"
+    }
+   ],
+   "modelle": {
+    "deepseek-flash": {
+     "denken": "max (Suche: high)",
+     "tarif": "Nebenzeit",
+     "anweisungen": "af947ab7",
+     "sekunden": 467,
+     "usd": 0.07405,
+     "tokens": {
+      "eingabe": 43799,
+      "cache": 230656,
+      "ausgabe": 83796
+     },
+     "verstoesse": [],
+     "ressorts": {
+      "jugendhilfeplanung": [
+       {
+        "id": "336d005bfe",
+        "stufe": "aufmacher",
+        "titel": "Mainzer Stadtrat verabschiedet Haushalt 2027: Defizit wächst weiter",
+        "thema": "Haushalt 2027"
+       },
+       {
+        "id": "4bf339e629",
+        "stufe": "wichtig",
+        "titel": "AGJ: Inobhutnahme ist Hilfe in höchster Not – strukturelle Leitplanken gefordert",
+        "thema": "Inobhutnahme"
+       },
+       {
+        "id": "f21e701e53",
+        "stufe": "wichtig",
+        "titel": "Inklusive Kinder- und Jugendhilfe: Kritik an fehlendem Konzept für die SGB-VIII-Reform",
+        "thema": "Inklusion SGB VIII"
+       },
+       {
+        "id": "53c8ddca80",
+        "stufe": "wichtig",
+        "titel": "Bericht: Knapp 60 Prozent der Sechs- bis Zehnjährigen nutzen Ganztagsschule oder Tageseinrichtung",
+        "thema": "Ganztag"
+       },
+       {
+        "id": "973d4bd3e9",
+        "stufe": "kurz",
+        "titel": "Berlin will armutsbetroffenen Kindern den Zugang zu früher Bildung erleichtern",
+        "thema": "Kita-Chancenjahr"
+       },
+       {
+        "id": "13b84801da",
+        "stufe": "kurz",
+        "titel": "Bundesregierung legt Evaluationsbericht zum Adoptionshilfegesetz vor",
+        "thema": "Adoptionshilfe"
+       },
+       {
+        "id": "00b1ae4908",
+        "stufe": "kurz",
+        "titel": "GEW kritisiert Kürzungen im Bildungs- und Familienetat 2027",
+        "thema": "Bildungsetat 2027"
+       },
+       {
+        "id": "b9c6633337",
+        "stufe": "kurz",
+        "titel": "Bundesregierung verteidigt Praxis zur Ermittlung der Regelbedarfe",
+        "thema": "Regelbedarfe"
+       },
+       {
+        "id": "37fd60c349",
+        "stufe": "kurz",
+        "titel": "DJI erhebt systematisch Daten zur Zusammenarbeit von Schulen mit außerschulischen Partnern",
+        "thema": "Berufsorientierung"
+       },
+       {
+        "id": "46e801f4c2",
+        "stufe": "kurz",
+        "titel": "RLP-Kommunen müssen trotz Rekordförderung des Landes weiter Schulden machen",
+        "thema": "Kommunalfinanzen"
+       },
+       {
+        "id": "081523d032",
+        "stufe": "kurz",
+        "titel": "Open Ohr: Jugendhilfeausschuss bestätigt Personalie, Auswahl künftig ohne Votum politischer Gremien",
+        "thema": "Open Ohr"
+       },
+       {
+        "id": "78cb9337ed",
+        "stufe": "kurz",
+        "titel": "Polizei Kirn warnt: Illegale Vapes immer öfter bei Kindern und Jugendlichen",
+        "thema": "Illegale Vapes"
+       }
+      ],
+      "fruehe-hilfen": [
+       {
+        "id": "fa2aa6255e",
+        "stufe": "aufmacher",
+        "titel": "Familienausschuss: Schutz von Opfern häuslicher Gewalt im familiengerichtlichen Verfahren",
+        "thema": "Häusliche Gewalt"
+       },
+       {
+        "id": "a4f685ad35",
+        "stufe": "wichtig",
+        "titel": "Deutsches Kinderhilfswerk: Gesetzentwurf zur Verbesserung des Schutzes von Opfern häuslicher Gewalt unzureichend",
+        "thema": "Gewaltschutzgesetz"
+       },
+       {
+        "id": "973d4bd3e9",
+        "stufe": "wichtig",
+        "titel": "Berlin will armutsbetroffenen Kindern den Zugang zu früher Bildung erleichtern",
+        "thema": "Kita-Chancenjahr"
+       },
+       {
+        "id": "098402d458",
+        "stufe": "kurz",
+        "titel": "Beratungsstelle: Hilfe für werdende Mütter, die ihre Kinder nicht wollen",
+        "thema": "Schwangerschaftsberatung"
+       },
+       {
+        "id": "00b1ae4908",
+        "stufe": "kurz",
+        "titel": "GEW: Kürzungen im Bildungs- und Familienetat 2027 sind fatale Entscheidung",
+        "thema": "Familienetat 2027"
+       }
+      ],
+      "quartiersmanagement": [
+       {
+        "id": "336d005bfe",
+        "stufe": "aufmacher",
+        "titel": "Mainzer Stadtrat verabschiedet Haushalt 2027: Defizit wächst weiter",
+        "thema": "Haushalt 2027"
+       },
+       {
+        "id": "710a3465f4",
+        "stufe": "wichtig",
+        "titel": "Bolzplatz am Hartenbergpark: Ärger reicht zehn Jahre zurück",
+        "thema": "Bolzplatz"
+       },
+       {
+        "id": "501e035f47",
+        "stufe": "kurz",
+        "titel": "Unimedizin-Standortsuche: Sechs Flächen werden untersucht, drei priorisiert",
+        "thema": "Unimedizin"
+       },
+       {
+        "id": "f42d5ac66f",
+        "stufe": "kurz",
+        "titel": "Bebauungsplan für die Oberstadt erlaubt höhere Gebäude und mehr Geschosse",
+        "thema": "Bebauungsplan"
+       },
+       {
+        "id": "e4202784e8",
+        "stufe": "kurz",
+        "titel": "Bad Kreuznach erhält 927.000 Euro für den Kernbereich Bad Münster",
+        "thema": "Städtebauförderung"
+       },
+       {
+        "id": "9f7658bd81",
+        "stufe": "kurz",
+        "titel": "Webinar für Kommunen zur Kommunikation des Tags der Städtebauförderung 2027",
+        "thema": "Tag der Städtebauförderung"
+       }
+      ],
+      "drogenhilfe": [
+       {
+        "id": "d6d6736372",
+        "stufe": "aufmacher",
+        "titel": "DBDD veröffentlicht Trendspotter zu Ketamin",
+        "thema": "Ketamin"
+       },
+       {
+        "id": "b6a8f3f896",
+        "stufe": "wichtig",
+        "titel": "Drogenlagezentrum: Europa wird von einem Kokain-Tsunami überschwemmt",
+        "thema": "Kokain"
+       },
+       {
+        "id": "78cb9337ed",
+        "stufe": "wichtig",
+        "titel": "Polizei Kirn: Illegale Vapes immer öfter bei Kindern und Jugendlichen",
+        "thema": "Illegale Vapes"
+       },
+       {
+        "id": "878e52f81f",
+        "stufe": "kurz",
+        "titel": "Suchtbehandlung: Generationen im Blick",
+        "thema": "Suchtbehandlung"
+       },
+       {
+        "id": "336d005bfe",
+        "stufe": "kurz",
+        "titel": "Mainzer Stadtrat verabschiedet Haushalt 2027 mit wachsendem Defizit",
+        "thema": "Haushalt 2027"
+       }
+      ]
+     },
+     "hoer": {
+      "jugendhilfeplanung": "Guten Morgen, hier ist das Mainzer Boniblatt für die Jugendhilfeplanung am Donnerstag, 17. Dezember.\n\nDer Mainzer Stadtrat hat den Haushalt für 2027 verabschiedet. Das ohnehin riesige Minus ist seit dem ersten Entwurf noch einmal größer geworden.\n\nDie Arbeitsgemeinschaft für Kinder- und Jugendhilfe beschreibt die Inobhutnahme als Hilfe in höchster Not. Sie benennt strukturelle Defizite wie fehlende passgenaue Hilfen und fehlende Anschlussangebote.\n\nDie inklusive Neuausrichtung des Sozialgesetzbuchs Acht soll alle Kinder und Jugendlichen unabhängig von einer Behinderung einbeziehen. Ein Beitrag kritisiert, dass dafür ein Konzept fehlt.\n\nNach einem Bericht der Bundesregierung besuchen knapp 60 Prozent aller sechs- bis zehnjährigen Kinder eine Ganztagsschule oder Tageseinrichtung.\n\nIn Berlin soll armutsbetroffenen Kindern der Zugang zu früher Bildung erleichtert werden. Die Gewerkschaft Erziehung und Wissenschaft kritisiert Kürzungen im Bildungs- und Familienetat 2027 als fatale Entscheidung. Kommunen in Rheinland-Pfalz müssen trotz einer Rekordförderung des Landes weiter Schulden machen.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+      "fruehe-hilfen": "Guten Morgen, hier ist das Mainzer Boniblatt für Frühe Hilfen, Kinderschutz und Familienbildung am Donnerstag, 17. Dezember.\n\nDer Familienausschuss des Bundestags hat in seiner 117. Sitzung den Schutz von Opfern häuslicher Gewalt im familiengerichtlichen Verfahren auf die Tagesordnung gesetzt.\n\nDas Deutsche Kinderhilfswerk begrüßt die geplanten kinderrechtlichen Verbesserungen. Den Gesetzentwurf der Bundesregierung zum Schutz von Opfern häuslicher Gewalt kritisiert es aber als unzureichend.\n\nBerlin will Zugangshürden zu Kitas für armutsbetroffene Kinder abbauen. Berlin will damit den Zugang zu früher Bildung erleichtern. Beim siebten Fachtag Kinderarmut diskutieren 200 Akteurinnen und Akteure konkrete Maßnahmen.\n\nEine Beratungsstelle bietet Hilfe für werdende Mütter, die ihre Kinder nicht wollen. Die Gewerkschaft Erziehung und Wissenschaft nennt die Kürzungen im Bildungs- und Familienetat 2027 eine fatale Entscheidung.\n\nDie Einzelheiten und Quellen stehen auf der Seite. Bis morgen.",
+      "quartiersmanagement": "Guten Morgen, hier ist das Mainzer Boniblatt für das Quartiermanagement am Donnerstag, 17. Dezember.\n\nDer Mainzer Stadtrat hat den Haushalt für 2027 verabschiedet. Das Defizit ist seit dem ersten Entwurf noch einmal größer geworden. Das Minus wächst damit weiter. Damit ist der Haushalt beschlossen.\n\nMit dem Wohnquartier am Hartenbergpark verschwand ein Sandsportplatz. Das Areal neben der Münchfeldschule sollte Ersatz für den Sandsportplatz bieten. Es ist aber bis heute nicht frei zugänglich. Der Ärger über den fehlenden Bolzplatz reicht zehn Jahre zurück.\n\nBei der Suche nach einem Standort für die Unimedizin werden sechs Flächen untersucht. Drei dieser Flächen werden priorisiert. Der Bebauungsplan für die Oberstadt erlaubt höhere Gebäude und mehr Geschosse. Die Stadt Bad Kreuznach erhält 927.000 Euro für den Kernbereich Bad Münster. Die Förderung kommt dem Kernbereich Bad Münster zugute.\n\nDie Meldungen im Einzelnen und die Quellen stehen auf der Seite. Bis morgen.",
+      "drogenhilfe": "Guten Morgen, hier ist das Mainzer Boniblatt für die Drogenhilfe am Donnerstag, 17. Dezember.\n\nDie Deutsche Beobachtungsstelle für Drogen und Drogensucht hat ihren Trendspotter zu Ketamin veröffentlicht. Der Trendspotter beleuchtet die aktuelle Entwicklung. Für die Drogenhilfe vor Ort heißt das voraussichtlich: Der Trendspotter dürfte ein Frühwarnsignal sein. Er beleuchtet, wie sich Ketamin als Substanz entwickelt. Beratungsstellen könnten prüfen, ob Aufklärung und Risikokommunikation zu Ketamin ausgebaut werden sollten.\n\nEin internationales Drogenlagezentrum meldet, dass Europa von einem Kokain-Tsunami überschwemmt wird. Kriminelle Netzwerke nutzen neue Routen und schnellere Boote, um Kokain nach Europa zu schmuggeln. Eine steigende Kokainverfügbarkeit könnte auch die kommunale Suchthilfe vor neue Aufgaben stellen. Das könnte bedeuten: mehr Beratungsbedarf oder Mischkonsum mit anderen Substanzen. Träger könnten ihre Angebote und Prävention dazu prüfen.\n\nDie Polizei Kirn erwischt immer mehr Kinder und Jugendliche mit verbotenen Affen-Vapes. Fachleute schätzen diese E-Zigaretten als sehr gefährlich ein. Für die Drogenhilfe vor Ort heißt das voraussichtlich: Der wachsende Präventionsbedarf ist deutlich. Suchtberatung und Jugendarbeit könnten Nikotin- und E-Zigaretten-Angebote stärker aufgreifen und die Zusammenarbeit mit Schulen prüfen.\n\nZum Schluss zwei Kurzmeldungen. Eine Meldung zur Suchtbehandlung trägt den Titel Generationen im Blick. Der Mainzer Stadtrat hat den Haushalt 2027 mit wachsendem Defizit verabschiedet.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen."
+     },
+     "korrigiert": [
+      "b6a8f3b896 → b6a8f3f896"
+     ],
+     "hintergrund": {
+      "suchen": 0,
+      "abrufe": 0,
+      "hinweis": "alle Ressorts haben mindestens 3 Meldungen – kein Hintergrund nötig"
+     },
+     "gremien": {
+      "hinweis": "keine neue Sitzung zum Vergleichen"
+     },
+     "termine": {
+      "tokens": {
+       "eingabe": 29799,
+       "cache": 218880,
+       "ausgabe": 11748
+      },
+      "usd": 0.02868,
+      "sekunden": 48.8,
+      "suchen": 14,
+      "abrufe": 8,
+      "verstoesse": [],
+      "termine": [
+       {
+        "art": "fussball",
+        "tag": "2026-12-17",
+        "wann": "21 Uhr",
+        "titel": "Real Ávila – Real Madrid",
+        "ort": "Copa del Rey",
+        "url": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/sorteo-16avos-de-final-copa-del-rey-04-12-2026"
+       },
+       {
+        "art": "fussball",
+        "tag": "2026-12-19",
+        "wann": "21 Uhr",
+        "titel": "FC Barcelona – Real Sociedad",
+        "ort": "La Liga",
+        "url": "https://www.laliga.com/en-GB/clubs/fc-barcelona/next-matches"
+       },
+       {
+        "art": "kino",
+        "tag": "2026-12-17",
+        "wann": "",
+        "titel": "Dune: Part Three",
+        "ort": "Kinostart · Sci-Fi",
+        "url": "https://www.kino.de/news/dune-3-ist-ein-sci-fi-spektakel-der-superlative-doch-ist-es-der-beste-film-der-trilogie--01M9FTEDWJ2TB9BQ4Q6CDNWBDH"
+       },
+       {
+        "art": "kino",
+        "tag": "2026-12-17",
+        "wann": "",
+        "titel": "Avengers: Doomsday",
+        "ort": "Kinostart · Action",
+        "url": "https://www.faz.net/aktuell/wirtschaft/unternehmen/dune-teil-3-warum-hohe-umsaetze-trotz-sinkender-ticketverkaeufe-moeglich-sind-201775256.html"
+       },
+       {
+        "art": "spiel",
+        "tag": "2026-12-17",
+        "wann": "",
+        "titel": "Gridiron Manager",
+        "ort": "PC",
+        "url": "https://www.gamestar.de/artikel/neu-bei-steam,3465013.html"
+       },
+       {
+        "art": "technik",
+        "tag": "2026-12-17",
+        "wann": "",
+        "titel": "Google Gemini Titanium",
+        "ort": "Google · KI-Modell",
+        "url": "https://www.yna.co.kr/view/AKR20261217068100091"
+       },
+       {
+        "art": "markt",
+        "tag": "2026-12-19",
+        "wann": "",
+        "titel": "Weihnachtsmarkt am Dom",
+        "ort": "Mainz, Domplätze",
+        "url": "https://internet.mainz.de/angebote-entdecken/freizeit/feste-und-veranstaltungen/weihnachtsmarkt"
+       },
+       {
+        "art": "restaurant",
+        "tag": "2026-12-17",
+        "wann": "",
+        "titel": "Wilde Feige",
+        "ort": "Mainz, Neustadt",
+        "url": "https://www.merkurist.de/mainz/gastronomie/restaurant-wilde-feige-am-mainzer-goetheplatz-eroeffnet-art-29498"
+       }
+      ]
+     }
+    }
+   }
   }
  ],
  "info": "DeepSeek-Schattenlauf, geschrieben von werkzeuge/schatten.mjs. Je Ausgabe: Claudes Arbeit und die von DeepSeek aus denselben Vorgaben – Auswahl, Hintergrund, Hörfassung, Gremien-Notizen, „Was geht?“ – mit Tokens, Kosten in US-Dollar und den Regelverstößen nach derselben Prüfung wie bei Claude (redaktion.mjs)."
