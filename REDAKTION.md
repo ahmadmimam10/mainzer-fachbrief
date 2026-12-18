@@ -260,8 +260,13 @@ Englische Quellen (z. B. EUDA): `titel`, `kurz` und `bedeutung` auf Deutsch schr
   Stadtrats, große Bau- und Verkehrsvorhaben mit spürbaren Folgen (Hochbrücke, Straßenbahn, Umleitungen, Parkgebühren),
   Schulbau und Schulsanierung, große Entwicklungsflächen. Nicht: Alltagsmeldungen aus anderen Stadtteilen (Hundewiese,
   Grünpflege, Laub, Umzug des Wochenmarkts), Service- oder Werbeaktionen (Gratis-Samstag im Nahverkehr, neue
-  Carsharing-Stationen, Austausch von Parkscheinautomaten) und Bauten einzelner Unternehmen und Versorger (Bankgebäude,
-  Umspannwerk), die keine Stadtteil- oder Stadtentwicklung der Stadt berühren.
+  Carsharing-Stationen, Austausch von Parkscheinautomaten), Bauten einzelner Unternehmen und Versorger (Bankgebäude,
+  Umspannwerk), die keine Stadtteil- oder Stadtentwicklung der Stadt berühren, und Streit über Abläufe des Stadtrats
+  (Übertragung der Sitzungen, Vorwürfe zwischen Koalition und Oberbürgermeister) ohne Folgen für Haushalt oder Vorhaben.
+- **Lokales aus anderen Orten** – aus anderen Städten, Kreisen und Gemeinden (Protest gegen Schulpläne im Nachbarkreis,
+  Klimaanlagen für die Kitas einer Gemeinde, Rückblick auf einen Workshop anderswo) – bleibt draußen. Hinein gehört es nur,
+  wenn es über den Ort hinaus zählt (Landesprogramm, übertragbares Modell, Preis, Finanznot der Kommunen insgesamt,
+  Drogenkriminalität in der Region – siehe Profil Drogenhilfe) oder Mainz unmittelbar betrifft.
 - Keine Stellenanzeigen, Werbung/Advertorials, Wetter, Sport, Promi-, Kultur- oder Freizeitmeldungen ohne Bezug.
 - **Beiträge aus sozialen Netzwerken** (Bluesky, Mastodon) nur aufnehmen, wenn sie eine eigenständige,
   fachlich wichtige Information enthalten. Verweist ein Post nur auf eine Pressemitteilung oder Studie, die schon
