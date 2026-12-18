@@ -1,14 +1,5 @@
 [
  {
-  "zeit": "2026-11-23T06:50:59.898Z",
-  "ergebnis": "ok",
-  "exitcode": 0,
-  "zusammenfassung": "13 neue Kandidaten (1 verworfen), 1 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 56 ok, 0 auffällig, 0 gestört.",
-  "auffaellig": [
-   "13 neue Kandidaten (1 verworfen), 1 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 56 ok, 0 auffällig, 0 gestört."
-  ]
- },
- {
   "zeit": "2026-11-23T09:58:45.389Z",
   "ergebnis": "ok",
   "exitcode": 0,
@@ -1692,6 +1683,17 @@
   "zusammenfassung": "10 neue Kandidaten (1 verworfen), 2 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört.",
   "auffaellig": [
    "10 neue Kandidaten (1 verworfen), 2 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört."
+  ]
+ },
+ {
+  "zeit": "2026-12-18T08:51:55.643Z",
+  "anlass": "zeitplan",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "13 neue Kandidaten (0 verworfen), 2 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört.",
+  "auffaellig": [
+   "✗ bundesrat                0 gefunden,   0 neu  ⚠ www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "13 neue Kandidaten (0 verworfen), 2 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört."
   ]
  }
 ]
