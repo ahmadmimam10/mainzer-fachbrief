@@ -1,6 +1,6 @@
 {
  "info": "Leserstimmen „relevant ja/nein“ von der Startseite: je Monat und Meldung die Zahl der Daumen hoch und runter (anonym). Geholt von werkzeuge/stimmen.mjs; Auswertung: node werkzeuge/stimmen.mjs leser",
- "stand": "2026-12-17T17:11:58.397Z",
+ "stand": "2026-12-18T16:45:13.755Z",
  "monate": {
   "2026-11": [
    {
@@ -456,6 +456,16 @@
     "quelle": "jugendhilfeportal"
    },
    {
+    "id": "4f9085593f",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Qualifizierung für IQZ-Moderation in den Frühen Hilfen",
+    "ressort": "fruehe-hilfen",
+    "ausgabe": "2026-12-18",
+    "stufe": "kurz",
+    "quelle": "nzfh"
+   },
+   {
     "id": "53e4cbd091",
     "hoch": 1,
     "runter": 0,
@@ -496,6 +506,26 @@
     "quelle": "jugendhilfeportal"
    },
    {
+    "id": "7c47e610a1",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Mainz will soziale Angebote in den Stadtteilen besser vernetzen",
+    "ressort": "quartiersmanagement",
+    "ausgabe": "2026-12-18",
+    "stufe": "aufmacher",
+    "quelle": "az"
+   },
+   {
+    "id": "8434e1c866",
+    "hoch": 2,
+    "runter": 0,
+    "titel": "Land steigert im Doppelhaushalt 2027/2028 die Bildungsausgaben deutlich",
+    "ressort": "fruehe-hilfen",
+    "ausgabe": "2026-12-18",
+    "stufe": "wichtig",
+    "quelle": "bm-rlp"
+   },
+   {
     "id": "9346ac7d27",
     "hoch": 1,
     "runter": 0,
@@ -514,6 +544,16 @@
     "ausgabe": "2026-12-08",
     "stufe": "aufmacher",
     "quelle": "az"
+   },
+   {
+    "id": "b988ff6169",
+    "hoch": 2,
+    "runter": 0,
+    "titel": "Sinkende Kinderzahlen: Chance für bessere Kitas und mehr Personal",
+    "ressort": "fruehe-hilfen",
+    "ausgabe": "2026-12-18",
+    "stufe": "aufmacher",
+    "quelle": "jugendhilfeportal"
    },
    {
     "id": "c88f76ada8",
@@ -566,6 +606,16 @@
     "quelle": "az"
    },
    {
+    "id": "e3cf3105aa",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Kinderhilfswerk: Gesetzentwurf zum Schutz vor digitaler Gewalt unzureichend",
+    "ressort": "fruehe-hilfen",
+    "ausgabe": "2026-12-18",
+    "stufe": "wichtig",
+    "quelle": "dkhw"
+   },
+   {
     "id": "e8351902ce",
     "hoch": 3,
     "runter": 0,
@@ -594,6 +644,16 @@
     "ausgabe": "2026-12-15",
     "stufe": "aufmacher",
     "quelle": "az"
+   },
+   {
+    "id": "f8a43fe8cf",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "EU verhängt 1,91 Milliarden Euro Strafe gegen TikTok wegen Suchtgefahr",
+    "ressort": "drogenhilfe",
+    "ausgabe": "2026-12-18",
+    "stufe": "wichtig",
+    "quelle": "dlf"
    },
    {
     "id": "fbad8ca090",
