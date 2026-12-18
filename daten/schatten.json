@@ -9117,6 +9117,330 @@
      }
     }
    }
+  },
+  {
+   "datum": "2026-12-18",
+   "erstellt": "2026-12-18T04:20:46.434Z",
+   "kandidaten": 141,
+   "claude": {
+    "jugendhilfeplanung": [
+     {
+      "id": "eb8a7b1241",
+      "stufe": "aufmacher",
+      "titel": "Mainz beschließt Haushaltssatzung 2027"
+     },
+     {
+      "id": "d06d74b0b9",
+      "stufe": "wichtig",
+      "titel": "Mainzer Haushalt: Gebühren, Steuern und Kürzungen im Überblick"
+     },
+     {
+      "id": "7c47e610a1",
+      "stufe": "wichtig",
+      "titel": "Mainz will soziale Angebote in den Stadtteilen besser vernetzen"
+     },
+     {
+      "id": "8434e1c866",
+      "stufe": "wichtig",
+      "titel": "Land steigert im Doppelhaushalt 2027/2028 die Bildungsausgaben deutlich"
+     },
+     {
+      "id": "f9fd9a2608",
+      "stufe": "kurz",
+      "titel": "Neuer Startchancen-Innovationsfonds in Rheinland-Pfalz"
+     },
+     {
+      "id": "35dfb13e27",
+      "stufe": "kurz",
+      "titel": "Mainz öffnet Anmeldung für Ferienbetreuung 2027"
+     },
+     {
+      "id": "2ee4123f9f",
+      "stufe": "kurz",
+      "titel": "Finanzministerin Ahnen bringt Doppelhaushalt 2027/2028 in den Landtag ein"
+     },
+     {
+      "id": "b988ff6169",
+      "stufe": "kurz",
+      "titel": "Sinkende Kinderzahlen: Chance für bessere Kitas und Ganztag"
+     },
+     {
+      "id": "182babb750",
+      "stufe": "kurz",
+      "titel": "Jugendstaatssekretärin Anklam-Trapp: Perspektive junger Menschen berücksichtigen"
+     },
+     {
+      "id": "b81996cbab",
+      "stufe": "kurz",
+      "titel": "Kinderhilfswerk sieht Nachbesserungsbedarf beim Schulzugang geflüchteter Kinder"
+     },
+     {
+      "id": "528f2fd481",
+      "stufe": "kurz",
+      "titel": "Bund und Länder wollen messbare Bildungsziele vereinbaren"
+     }
+    ],
+    "fruehe-hilfen": [
+     {
+      "id": "b988ff6169",
+      "stufe": "aufmacher",
+      "titel": "Sinkende Kinderzahlen: Chance für bessere Kitas und mehr Personal"
+     },
+     {
+      "id": "8434e1c866",
+      "stufe": "wichtig",
+      "titel": "Land steigert im Doppelhaushalt 2027/2028 die Bildungsausgaben deutlich"
+     },
+     {
+      "id": "e3cf3105aa",
+      "stufe": "wichtig",
+      "titel": "Kinderhilfswerk: Gesetzentwurf zum Schutz vor digitaler Gewalt unzureichend"
+     },
+     {
+      "id": "f8a43fe8cf",
+      "stufe": "wichtig",
+      "titel": "EU verhängt 1,91 Milliarden Euro Strafe gegen TikTok wegen Suchtgefahr"
+     },
+     {
+      "id": "f78b83d008",
+      "stufe": "kurz",
+      "titel": "Caritas und SkF: Kinder zu bekommen darf kein finanzielles Risiko sein"
+     },
+     {
+      "id": "4f9085593f",
+      "stufe": "kurz",
+      "titel": "Qualifizierung für IQZ-Moderation in den Frühen Hilfen"
+     },
+     {
+      "id": "86fd157cf9",
+      "stufe": "kurz",
+      "titel": "Bundesfamilienministerium setzt Kampagne zur Pflegeelternschaft fort"
+     }
+    ],
+    "quartiersmanagement": [
+     {
+      "id": "7c47e610a1",
+      "stufe": "aufmacher",
+      "titel": "Mainz will soziale Angebote in den Stadtteilen besser vernetzen"
+     },
+     {
+      "id": "eb8a7b1241",
+      "stufe": "wichtig",
+      "titel": "Mainz beschließt Haushaltssatzung 2027"
+     },
+     {
+      "id": "a6a35f870f",
+      "stufe": "wichtig",
+      "titel": "Bürgerhaus Lerchenberg: Lange Mängelliste wird abgearbeitet"
+     },
+     {
+      "id": "7fa25388ac",
+      "stufe": "wichtig",
+      "titel": "Mombacher Bahnhof: Sanierung verschoben, Aufzug kommt später"
+     },
+     {
+      "id": "5b2dca4ad0",
+      "stufe": "kurz",
+      "titel": "Problem-Hochhaus: Ortsbeirat fordert Stadt zum Handeln auf"
+     },
+     {
+      "id": "9da2c41026",
+      "stufe": "kurz",
+      "titel": "Bund fördert 62 kommunale Projekte"
+     }
+    ],
+    "drogenhilfe": [
+     {
+      "id": "5cbbdf9589",
+      "stufe": "aufmacher",
+      "titel": "Fentanyl: Linnemann warnt vor Krise, Bundesregierung will Kampf verschärfen"
+     },
+     {
+      "id": "f8a43fe8cf",
+      "stufe": "wichtig",
+      "titel": "EU verhängt 1,91 Milliarden Euro Strafe gegen TikTok wegen Suchtgefahr"
+     },
+     {
+      "id": "2c57d651bd",
+      "stufe": "wichtig",
+      "titel": "Mainzer Haushalt 2027: Defizit von 248,7 Millionen Euro"
+     },
+     {
+      "id": "fdf9930c88",
+      "stufe": "kurz",
+      "titel": "Darknet-Drogenplattform: Betreiber vom Landgericht Frankfurt verurteilt"
+     },
+     {
+      "id": "53e68ee8a4",
+      "stufe": "kurz",
+      "titel": "Polizei warnt vor „Affen-Vapes“"
+     },
+     {
+      "id": "580a3b7b20",
+      "stufe": "kurz",
+      "titel": "BAG W lehnt Abschaffung der Fünfjahresregel für Unionsbürger im SGB II ab"
+     }
+    ]
+   },
+   "claudeHoer": {
+    "jugendhilfeplanung": "Guten Morgen, hier ist das Mainzer Boniblatt für die Jugendhilfeplanung am Freitag, 18. Dezember.\n\nDie Stadt Mainz hat die Haushaltssatzung 2027 beschlossen und damit den Haushalt auf den Weg gebracht. Wie die Allgemeine Zeitung berichtet, ist der Haushalt hochdefizitär und sieht zahlreiche Sparmaßnahmen vor. Gebühren, Steuern und Kürzungen treffen viele Mainzerinnen und Mainzer direkt.\n\nEin zweites Mainzer Thema: Die Stadt will soziale Angebote in den Stadtteilen besser vernetzen. Wer Unterstützung sucht, soll Hilfen künftig leichter finden. Doch für das neue Konzept fehlt aktuell noch Personal.\n\nAuch das Land hat geliefert. Der Doppelhaushalt 2027 und 2028 sieht deutlich höhere Bildungsausgaben vor, mit mehr Personal, besserer Förderung und modernen Schulen. Finanzministerin Ahnen hat ihn im Landtag eingebracht.\n\nKurz notiert: Rheinland-Pfalz startet den Startchancen-Innovationsfonds. Und Mainz öffnet die Anmeldung für die Ferienbetreuung 2027 auf der Plattform Mainzer Ferien, mit mehr als 120 Programmen für Kinder und Jugendliche.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Schönes Wochenende, bis Montag.",
+    "fruehe-hilfen": "Guten Morgen, hier ist das Mainzer Boniblatt für die Frühen Hilfen, den Kinderschutz und die Familienbildung am Freitag, 18. Dezember.\n\nSinkende Kinderzahlen bieten die Chance, Kitas besser auszustatten. Im Bereich der unter Dreijährigen fehlen trotz des Rückgangs 58.700 Stellen, im Ganztag 32.500. Eine klug genutzte demografische Rendite könnte Bildung stärken und Familien entlasten.\n\nRheinland-Pfalz hat zudem den Doppelhaushalt 2027 und 2028 vorgelegt. Er sieht deutlich höhere Bildungsausgaben vor, mit mehr Personal, besserer Förderung und moderner Ausstattung. Auch die Kitas sollen davon profitieren.\n\nBeim Kinderschutz im Netz kritisiert das Deutsche Kinderhilfswerk den Gesetzentwurf der Bundesregierung zum Schutz vor digitaler Gewalt. Die kinderrechtlichen Verbesserungen seien zu begrüßen, die Rechte der Kinder aber nicht ausreichend berücksichtigt.\n\nAußerdem hat die EU-Kommission gegen TikTok eine Strafe von 1,91 Milliarden Euro verhängt. Der Plattform wird vorgeworfen, süchtig machende Funktionen einzusetzen und Kinder nicht ausreichend zu schützen.\n\nKurz notiert: Caritas und Sozialdienst katholischer Frauen fordern, dass Kinder zu bekommen kein finanzielles Risiko sein darf. Und das Bundesfamilienministerium setzt seine Kampagne zur Pflegeelternschaft fort.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Schönes Wochenende, bis Montag.",
+    "quartiersmanagement": "Guten Morgen, hier ist das Mainzer Boniblatt für das Quartiermanagement am Freitag, 18. Dezember.\n\nMainz will soziale Angebote in den Stadtteilen besser vernetzen. Wer Unterstützung sucht, soll Hilfen im Stadtteil künftig leichter finden. Das neue Konzept hat allerdings eine Lücke: Dafür fehlt aktuell noch Personal.\n\nDie Stadt hat außerdem die Haushaltssatzung 2027 beschlossen. Für die Stadtteilarbeit lohnt der Blick auf die Details, denn der Haushalt ist hochdefizitär und enthält zahlreiche Sparmaßnahmen.\n\nVom Lerchenberg kommt eine Nachricht zum Bürgerhaus. Im Ortsbeirat wurde berichtet, dass die lange Mängelliste abgearbeitet wird. Für manche Probleme gibt es allerdings noch keine Lösung.\n\nIn Mombach verschiebt die Bahn die Sanierung des Bahnhofs auf das Jahr 2031. Auch der Aufzug für barrierefreie Bahnsteige kommt später.\n\nKurz notiert: Der Ortsbeirat Oberstadt fordert die Stadt auf, beim Problem-Hochhaus an der Hechtsheimer Straße zu handeln. Und der Bund fördert 62 kommunale Projekte der Stadtentwicklung.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Schönes Wochenende, bis Montag.",
+    "drogenhilfe": "Guten Morgen, hier ist das Mainzer Boniblatt für die Drogenhilfe am Freitag, 18. Dezember.\n\nFentanyl. Der SPIEGEL berichtet, dass sich synthetische Drogen wie Fentanyl in Deutschland ausbreiten. Linnemann warnt vor einer Krise, und die Bundesregierung will den Kampf dagegen nach SPIEGEL-Informationen verschärfen. Für die Drogenhilfe vor Ort heißt das voraussichtlich: Beratungsstellen und Kontaktläden dürften stärker nach Notfallvorsorge wie Naloxon gefragt werden. Zu prüfen wäre, wie sich verschärfte Maßnahmen auf die Hilfsangebote auswirken.\n\nMediensucht. Die EU-Kommission hat gegen TikTok eine Strafe von 1,91 Milliarden Euro verhängt, wegen süchtig machender Funktionen und mangelnden Schutzes von Kindern. Das könnte die Debatte um Mediensucht bei Jugendlichen beleben. Jugend- und Suchtberatung müssten dann mit mehr Nachfrage rechnen.\n\nKommunalfinanzen. Der Mainzer Haushalt 2027 wurde mit einem Defizit von 248,7 Millionen Euro beschlossen. Der Oberbürgermeister nennt die Lage so schwierig wie nie. Das könnte freiwillige soziale Leistungen und Zuschüsse an Träger unter Druck setzen.\n\nKurz notiert: Das Landgericht Frankfurt hat den Betreiber einer großen Darknet-Drogenplattform verurteilt. Die Polizei warnt vor sogenannten Affen-Vapes. Und die Bundesarbeitsgemeinschaft Wohnungslosenhilfe lehnt die Abschaffung der Fünfjahresregel für Unionsbürger ab.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Schönes Wochenende, bis Montag."
+   },
+   "claudeTermine": [
+    {
+     "art": "fussball",
+     "tag": "2026-12-19",
+     "wann": "21 Uhr",
+     "titel": "FC Barcelona – Real Sociedad",
+     "ort": "La Liga",
+     "url": "https://www.laliga.com/en-GB/clubs/fc-barcelona/next-matches"
+    },
+    {
+     "art": "fussball",
+     "tag": "2026-12-20",
+     "wann": "21 Uhr",
+     "titel": "Deportivo – Real Madrid",
+     "ort": "La Liga",
+     "url": "https://www.laliga.com/en-GB/clubs/real-madrid/next-matches"
+    },
+    {
+     "art": "serie",
+     "tag": "2026-12-23",
+     "wann": "",
+     "titel": "The Further Mis-Adventures of Cliff Booth",
+     "ort": "Netflix · Film mit Brad Pitt",
+     "url": "https://www.kino.de/streaming/neu-auf-netflix-filme-und-serien-im-dezember-2026--01K1GB0JT3VJ7T23ET11VYG7A4"
+    },
+    {
+     "art": "kino",
+     "tag": "2026-12-24",
+     "wann": "",
+     "titel": "King",
+     "ort": "Kinostart · Action-Thriller",
+     "url": "https://www.filmstarts.de/filme-vorschau/de/week-2026-12-24/"
+    },
+    {
+     "art": "neu",
+     "tag": "2026-12-18",
+     "wann": "",
+     "titel": "Café Berry Bomb",
+     "ort": "Mainz, Boppstraße",
+     "url": "https://www.allgemeine-zeitung.de/lokales/mainz/mainz-neustadt/cafe-berry-bomb-hat-in-der-mainzer-boppstrasse-eroeffnet-6892967"
+    },
+    {
+     "art": "entdecken",
+     "tag": "2026-12-18",
+     "wann": "",
+     "titel": "Niederwalddenkmal mit Rheinblick",
+     "ort": "Rüdesheim, Rheingau",
+     "url": "https://www.hessenschau.de/freizeit/mehr-als-frankfurt-und-edersee-10-ausflugsziele-mit-schoener-aussicht-fuer-die-maifeiertage-v1,schoene-aussicht-ausfluege-100.html"
+    }
+   ],
+   "modelle": {
+    "deepseek-flash": {
+     "denken": "max (Suche: high)",
+     "tarif": "Nebenzeit",
+     "anweisungen": "937d40a2",
+     "sekunden": 406,
+     "usd": 0.11654,
+     "tokens": {
+      "eingabe": 71941,
+      "cache": 393856,
+      "ausgabe": 120535
+     },
+     "fehler": "Expected ',' or ']' after array element in JSON at position 3282 (line 1 column 3283)",
+     "ressorts": {},
+     "hoer": {},
+     "verstoesse": [],
+     "hintergrund": {
+      "suchen": 10,
+      "abrufe": 8
+     },
+     "gremien": {
+      "hinweis": "keine neue Sitzung zum Vergleichen"
+     },
+     "termine": {
+      "tokens": {
+       "eingabe": 40111,
+       "cache": 269440,
+       "ausgabe": 16777
+      },
+      "usd": 0.03564,
+      "sekunden": 66.4,
+      "suchen": 15,
+      "abrufe": 10,
+      "verstoesse": [],
+      "termine": [
+       {
+        "art": "fussball",
+        "tag": "2026-12-19",
+        "wann": "21 Uhr",
+        "titel": "FC Barcelona – Real Sociedad",
+        "ort": "La Liga",
+        "url": "https://www.fcbarcelona.com/en/football/first-team/news/4624896/"
+       },
+       {
+        "art": "fussball",
+        "tag": "2026-12-20",
+        "wann": "21 Uhr",
+        "titel": "Deportivo – Real Madrid",
+        "ort": "La Liga",
+        "url": "https://www.laliga.com/clubes/real-madrid/proximos-partidos"
+       },
+       {
+        "art": "serie",
+        "tag": "2026-12-20",
+        "wann": "",
+        "titel": "Die Åre-Morde",
+        "ort": "Netflix · Krimi-Serie",
+        "url": "https://kinocheck.de/news/ugv5th/alle-neuheiten-im-streaming-dezember-2026-kinocheck-streaming-guide"
+       },
+       {
+        "art": "markt",
+        "tag": "2026-12-18",
+        "wann": "",
+        "titel": "Mainzer Weihnachtsmarkt",
+        "ort": "Mainz, Domplätze",
+        "url": "https://mainz.de/angebote-entdecken/freizeit/feste-und-veranstaltungen/weihnachtsmarkt"
+       },
+       {
+        "art": "neu",
+        "tag": "2026-12-18",
+        "wann": "",
+        "titel": "Wilde Feige am Goetheplatz",
+        "ort": "Mainz, Goetheplatz",
+        "url": "https://www.merkurist.de/mainz/gastronomie/restaurant-wilde-feige-am-mainzer-goetheplatz-eroeffnet-art-29498"
+       },
+       {
+        "art": "entdecken",
+        "tag": "2026-12-18",
+        "wann": "",
+        "titel": "Niederwalddenkmal",
+        "ort": "Rüdesheim · Aussichtspunkt",
+        "url": "https://www.niederwalddenkmal.de/"
+       },
+       {
+        "art": "techtipp",
+        "tag": "2026-12-18",
+        "wann": "",
+        "titel": "Ollama",
+        "ort": "KI-Werkzeug",
+        "url": "https://ollama.com"
+       },
+       {
+        "art": "spieltipp",
+        "tag": "2026-12-18",
+        "wann": "",
+        "titel": "Hollow Knight: Silksong",
+        "ort": "PC, Switch · Indie-Action",
+        "url": "https://store.steampowered.com/app/1030300/"
+       }
+      ]
+     }
+    }
+   }
   }
  ],
  "info": "DeepSeek-Schattenlauf, geschrieben von werkzeuge/schatten.mjs. Je Ausgabe: Claudes Arbeit und die von DeepSeek aus denselben Vorgaben – Auswahl, Hintergrund, Hörfassung, Gremien-Notizen, „Was geht?“ – mit Tokens, Kosten in US-Dollar und den Regelverstößen nach derselben Prüfung wie bei Claude (redaktion.mjs)."
