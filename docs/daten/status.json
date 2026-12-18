@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-18T20:38:10.505Z",
+ "stand": "2026-12-18T21:19:03.477Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 177,
+   "treffer": 176,
    "zustand": "ok",
-   "hinweis": "unauffällig – 177 Treffer"
+   "hinweis": "unauffällig – 176 Treffer"
   },
   {
    "id": "merkurist",
@@ -59,7 +59,7 @@
    "ok": true,
    "treffer": 9,
    "zustand": "ok",
-   "hinweis": "unauffällig – 9 Treffer (über den Umweg geholt)"
+   "hinweis": "unauffällig – 9 Treffer"
   },
   {
    "id": "mainz-mastodon",
@@ -286,10 +286,10 @@
    "name": "Deutsches Jugendinstitut",
    "kurz": "DJI",
    "ebene": "fach",
-   "ok": false,
-   "treffer": 0,
-   "zustand": "auffaellig",
-   "hinweis": "Abruffehler (1. Lauf in Folge): www.dji.de: HTTP 415"
+   "ok": true,
+   "treffer": 30,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 30 Treffer"
   },
   {
    "id": "difu",
@@ -606,10 +606,10 @@
    "name": "Landesstelle für Suchtfragen Rheinland-Pfalz (LIGA) – Aktuelles",
    "kurz": "Landesstelle Sucht RLP",
    "ebene": "land",
-   "ok": false,
-   "treffer": 0,
-   "zustand": "auffaellig",
-   "hinweis": "Abruffehler (1. Lauf in Folge): www.liga-rlp.de: HTTP 415"
+   "ok": true,
+   "treffer": 10,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 10 Treffer"
   },
   {
    "id": "landkreistag-rlp",
