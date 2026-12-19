@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-19T22:37:59.201Z",
+ "stand": "2026-12-19T23:34:23.866Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 369,
+   "treffer": 353,
    "zustand": "ok",
-   "hinweis": "unauffällig – 369 Treffer"
+   "hinweis": "unauffällig – 353 Treffer"
   },
   {
    "id": "aerztezeitung",
