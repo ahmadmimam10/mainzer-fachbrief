@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-19T18:38:02.141Z",
+ "stand": "2026-12-19T18:52:38.689Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 150,
+   "treffer": 149,
    "zustand": "ok",
-   "hinweis": "unauffällig – 150 Treffer"
+   "hinweis": "unauffällig – 149 Treffer"
   },
   {
    "id": "merkurist",
