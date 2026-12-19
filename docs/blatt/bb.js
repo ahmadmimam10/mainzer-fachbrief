@@ -117,7 +117,7 @@
     try { const d = await (await fetch("daten/ausgaben.json", { cache: "no-cache" })).json(); if (d.ausgaben[0].datum > E.daten.ausgaben[0].datum) location.reload(); } catch (e) { /* beim nächsten Mal */ } });
   let lage = (window.FACHBRIEF_WETTER || {})[q.get("tag") || heute] || "sonne";
   (q.get("wetter") || "").split("-").forEach(x => { if (["sonne", "bewoelkt", "regen", "schnee"].includes(x)) lage = x; });
-  if (lage === "schnee" && zeit !== "winter") lage = "regen";
+  // Schnee fällt hier in jeder Jahreszeit (er ist selten und ein Höhepunkt); „regen“ heißt seit 19.12.2026 viel Regen (werkzeuge/wetter.mjs)
   const art = lage === "regen" ? "regen" : lage === "schnee" ? "schnee" : zeit === "herbst" ? "laub" : zeit === "fruehling" ? "bluete" : "";
   const BLATT = "M0 0C1.4 -3.4 5.4 -4.4 9 -2.8C8.4 .8 5.6 3.6 1.8 3.4L-1.6 5L.2 2.4C-.4 1.6 -.4 .8 0 0Z", BLUETE = "M0 0q1.6 -2.6 4.6 0q-3 2.6 -4.6 0Z";
   const LAUB = ["#d98a3d", "#c9642f", "#e0b04a", "#b5532e"], ROSA = ["#f6bfd0", "#fbdde6", "#f2a8bf"];

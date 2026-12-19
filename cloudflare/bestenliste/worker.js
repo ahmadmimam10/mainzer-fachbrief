@@ -19,13 +19,14 @@
 //   GET /admin/lage → { lage: { pause, text, versteckt: [Folgen-Kennungen] }, liste: [ganze Bestenliste], rueck: [Rückmeldungen] }
 //     POST /admin/lage { pause?, text?, versteckt? } – Seite pausieren, Hinweistext, Podcast-Folgen ausblenden
 //     POST /admin/liste { name } – einen Eintrag aus der Bestenliste löschen · POST /admin/rueck { id } oder { alle: true } – Rückmeldungen löschen
-//   GET /admin/statistik?von=JJJJ-MM-TT&bis=JJJJ-MM-TT[&ab=1…23] → (ab: erster Tag erst ab dieser Stunde) Aufrufe und Klicks je Tag, Seiten, Geräte, Aktionen, meistgeklickte Links
+//   GET /admin/statistik?von=JJJJ-MM-TT&bis=JJJJ-MM-TT[&ab=1…23] → (ab: erster Tag erst ab dieser Stunde) Aufrufe und Klicks je Tag, Seiten, Geräte, Aktionen, meistgeklickte Links;
+//     bei einem einzelnen Tag (von = bis) dazu „stunden“: Aufrufe und Klicks je Stunde, sofern es für den Tag schon Stundenzähler gibt
 //   GET /admin/merk → { aus: [Kennungen] } · POST /admin/merk { id, aus: true|false } – welche Notizen des Qualitätsmanagers ausgeblendet sind
 //   GET /admin/wahl → { tage: { JJJJ-MM-TT: {…} } } · POST /admin/wahl { tag, stimmen: [...] } – Häkchen im Vergleich Claude ↔ DeepSeek
 //   GET /admin/daumen → { monate: { JJJJ-MM: [{ id, hoch, runter }] } } – Leserstimmen „relevant ja/nein“
 //   GET /admin/antwort → { antworten: { id: {…} } } · POST /admin/antwort { id, entscheidung: "ja" | "nein" | "hinweis", kommentar }
 //     – deine Antwort auf einen Vorschlag des Qualitätsmanagers (daten/leser-vorschlag.json); er liest sie im nächsten Monatslauf
-//   GET /admin/podcast → { themen: [{ id, thema, anweisungen, gast?, eigenerGast?, gastStimme?, minuten?, erstellt, geaendert }], aussetzen: [Montage], dienst: 2 }
+//   GET /admin/podcast → { themen: [{ id, thema, anweisungen, gast?, eigenerGast?, gastStimme?, minuten?, erstellt, geaendert }], aussetzen: [Montage], grenzen: { thema, anweisungen, eigenerGast }, dienst: 3 }
 //     POST /admin/podcast { themen: [{ id?, thema, anweisungen, gast?, eigenerGast?, gastStimme?, minuten? }], aussetzen?: [Montage] }
 //     – die ganze Themenliste für den Podcast speichern (Reihenfolge = Warteschlange; neue Themen ohne id;
 //     gast = Schlüssel aus podcast/besetzung.json, leer = passend zum Thema; eigenerGast = Beschreibung einer selbst erdachten Figur, die
@@ -211,6 +212,8 @@ async function antwortenLesen(env) {
 // Podcast-Themenliste (KV „podcast:liste“): Reihenfolge = Warteschlange, das oberste Thema ohne Folge ist als Nächstes dran.
 // Ausgesetzte Folgen (KV „podcast:aussetzen“): Montage, an denen keine Folge erscheint – die Themen rücken dann eine Woche nach hinten.
 const THEMEN_MAX = 40, THEMA_ID = /^t[a-z0-9]{6,24}$/, GAST_STIMME = /^[a-z][a-z-]{2,24}$/, MINUTEN = [8, 45], AUSSETZEN_MAX = 26;
+// Höchstlängen je Thema in Zeichen – die Verwaltung liest sie aus jeder Antwort („grenzen“) und begrenzt ihre Felder genauso (Anweisungen bis 19.12.2026: 3.000)
+const GRENZEN = { thema: 300, anweisungen: 6000, eigenerGast: 1500 };
 const istMontag = t => TAG.test(t) && new Date(t + "T12:00:00Z").getUTCDay() === 1;
 async function aussetzenLesen(env) {
   try { const l = JSON.parse((await env.LISTE.get("podcast:aussetzen")) || "[]"); if (Array.isArray(l)) return l.map(String).filter(istMontag).sort(); } catch { /* leer */ }
@@ -307,10 +310,10 @@ async function verwaltung(anfrage, env, url, kopf) {
       }
       const alt = new Map((await podcastLesen(env)).map(t => [t.id, t])), jetzt = new Date().toISOString(), neu = [], gesehen = new Set();
       for (const x of d.themen) {
-        const thema = String((x && x.thema) ?? "").replace(/\s+/g, " ").trim().slice(0, 300);
-        const anweisungen = String((x && x.anweisungen) ?? "").replace(/\r/g, "").trim().slice(0, 3000);
+        const thema = String((x && x.thema) ?? "").replace(/\s+/g, " ").trim().slice(0, GRENZEN.thema);
+        const anweisungen = String((x && x.anweisungen) ?? "").replace(/\r/g, "").trim().slice(0, GRENZEN.anweisungen);
         const gast = String((x && x.gast) ?? "").trim().toUpperCase();
-        const eigenerGast = String((x && x.eigenerGast) ?? "").replace(/\r/g, "").replace(/[ \t]+/g, " ").trim().slice(0, 1500);
+        const eigenerGast = String((x && x.eigenerGast) ?? "").replace(/\r/g, "").replace(/[ \t]+/g, " ").trim().slice(0, GRENZEN.eigenerGast);
         const gastStimme = eigenerGast ? String((x && x.gastStimme) ?? "").trim() : "";
         const roh = x && x.minuten != null && x.minuten !== "" ? Number(x.minuten) : 0, minuten = Math.round(roh);
         if (!thema) return antwort({ fehler: "Jedes Thema braucht einen Titel." }, 400, kopf);
@@ -329,9 +332,9 @@ async function verwaltung(anfrage, env, url, kopf) {
       }
       await env.LISTE.put("podcast:liste", JSON.stringify(neu));
       if (aussetzen) await env.LISTE.put("podcast:aussetzen", JSON.stringify(aussetzen));
-      return antwort({ gespeichert: jetzt, themen: neu, aussetzen: aussetzen || await aussetzenLesen(env), dienst: 2 }, 200, kopf);
+      return antwort({ gespeichert: jetzt, themen: neu, aussetzen: aussetzen || await aussetzenLesen(env), grenzen: GRENZEN, dienst: 3 }, 200, kopf);
     }
-    return antwort({ themen: await podcastLesen(env), aussetzen: await aussetzenLesen(env), dienst: 2 }, 200, kopf);
+    return antwort({ themen: await podcastLesen(env), aussetzen: await aussetzenLesen(env), grenzen: GRENZEN, dienst: 3 }, 200, kopf);
   }
   // Lage der Seite, Bestenliste und Rückmeldungen: ein Abruf für die Verwaltung; je ein Weg zum Ändern.
   if (url.pathname === "/admin/lage" || url.pathname === "/admin/liste" || url.pathname === "/admin/rueck") {
@@ -373,17 +376,22 @@ async function verwaltung(anfrage, env, url, kopf) {
   if (ab && !(stundenSeit && von >= stundenSeit)) { abOhne = true; ab = 0; }
   const quelle = ab ? "(SELECT tag, art, ziel, n FROM zaehlung WHERE tag > ?1 AND tag <= ?2 UNION ALL SELECT tag, art, ziel, n FROM zaehlung_std WHERE tag = ?1 AND std >= ?3)" : "(SELECT tag, art, ziel, n FROM zaehlung WHERE tag BETWEEN ?1 AND ?2)";
   const mit = q => ab ? q.bind(von, bis, ab) : q.bind(von, bis);
-  const [tage, summen, top, erste] = await env.DB.batch([
+  // Ein einzelner Tag (von = bis): dazu der Verlauf je Stunde – nur, wenn es für den Tag schon Stundenzähler gibt
+  const einTag = von === bis && !!stundenSeit && von >= stundenSeit;
+  const [tage, summen, top, erste, std] = await env.DB.batch([
     mit(env.DB.prepare(`SELECT tag, art, SUM(n) AS n FROM ${quelle} WHERE art IN ('aufruf', 'klick') GROUP BY tag, art ORDER BY tag`)),
     mit(env.DB.prepare(`SELECT art, ziel, SUM(n) AS n FROM ${quelle} WHERE art IN ('aufruf', 'geraet', 'aktion') GROUP BY art, ziel ORDER BY n DESC`)),
     mit(env.DB.prepare(`SELECT z.ziel, t.titel, SUM(z.n) AS n FROM ${quelle} z LEFT JOIN titel t ON t.ziel = z.ziel WHERE z.art = 'klick' GROUP BY z.ziel ORDER BY n DESC LIMIT 30`)),
     env.DB.prepare("SELECT MIN(tag) AS tag FROM zaehlung WHERE tag != 'test'"),
+    ...(einTag ? [env.DB.prepare("SELECT std, art, SUM(n) AS n FROM zaehlung_std WHERE tag = ?1 AND std >= ?2 AND art IN ('aufruf', 'klick') GROUP BY std, art ORDER BY std").bind(von, ab)] : []),
   ]);
   const jeTag = {};
   for (const z of tage.results) (jeTag[z.tag] ||= { tag: z.tag, aufrufe: 0, klicks: 0 })[z.art === "aufruf" ? "aufrufe" : "klicks"] = z.n;
+  const jeStd = {};
+  if (std) for (const z of std.results) (jeStd[z.std] ||= { std: z.std, aufrufe: 0, klicks: 0 })[z.art === "aufruf" ? "aufrufe" : "klicks"] = z.n;
   const gruppe = art => Object.fromEntries(summen.results.filter(z => z.art === art).map(z => [z.ziel, z.n]));
   return antwort({ von, bis, ab, abOhne, stundenSeit, seit: erste.results[0]?.tag || null, tage: Object.values(jeTag), seiten: gruppe("aufruf"), geraete: gruppe("geraet"), aktionen: gruppe("aktion"),
-    top: top.results.map(z => ({ ziel: z.ziel, titel: z.titel || "", n: z.n })) }, 200, kopf);
+    top: top.results.map(z => ({ ziel: z.ziel, titel: z.titel || "", n: z.n })), ...(einTag ? { stunden: Object.values(jeStd) } : {}) }, 200, kopf);
 }
 
 export default {

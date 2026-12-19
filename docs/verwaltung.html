@@ -146,6 +146,7 @@ input[type=password]:hover,input[type=date]:hover{border-color:rgba(31,28,24,.4)
 input[type=date]{flex:0 1 158px;padding:7px 14px;font-size:14px;font-variant-numeric:tabular-nums}
 #ab{flex:0 0 auto;padding:7px 12px;border-radius:999px;border:1.5px solid var(--linie2);background:var(--pap);color:inherit;font:inherit;font-size:14px;font-variant-numeric:tabular-nums;cursor:pointer;transition:border-color .25s}#ab:hover{border-color:rgba(31,28,24,.4)}#ab:focus{outline:0;border-color:var(--akz);box-shadow:0 0 0 3px color-mix(in srgb,var(--akz) 18%,transparent)}
 .bis{color:var(--leise);font-size:14px}
+.zeile.datum{flex-wrap:nowrap}
 button{cursor:pointer;padding:12px 22px;border-radius:999px;border:0;background:var(--tinte);color:var(--hell);font:600 14.5px/1.15 var(--sans);transition:transform .4s var(--feder),background .3s,color .3s,box-shadow .3s,opacity .3s}
 button:hover:not(:disabled){transform:translateY(-2px)}button:active:not(:disabled){transform:scale(.97)}
 button:disabled{cursor:default}
@@ -164,6 +165,7 @@ button.leicht[aria-pressed=true]{background:var(--tinte);color:var(--hell);box-s
 .verlauf u{flex:1;border-radius:3px 3px 0 0;background:var(--akz);min-height:2px;text-decoration:none}
 .verlauf u+u{background:var(--gold)}
 .verlauf div:hover{background:rgba(31,28,24,.06)}
+.verlauf{justify-content:space-between}.verlauf div{max-width:80px}.verlauf div:only-child{margin-inline:auto}  /* wenige Säulen (Heute, Wochenanfang) nicht zu breiten Blöcken ziehen */
 .verlauf:has(div:nth-child(100)){gap:0}.verlauf:has(div:nth-child(100)) div{gap:0}.verlauf:has(div:nth-child(100)) u{border-radius:0}
 .achse{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--leise);margin-top:0;padding-top:8px;border-top:1.5px solid var(--linie2)}
 .legende{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:13px;color:var(--leise);margin:0 0 12px}
@@ -328,6 +330,7 @@ textarea:focus,.pthema input:focus,.pthema select:focus,input[type=password]:foc
   background:var(--pap) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f1c18' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 14px center/18px no-repeat}
 .pthema .fuss{display:flex;align-items:center;gap:8px;margin-top:16px;flex-wrap:wrap}
 .pthema .klein{margin:14px 0 0;max-width:84ch}
+.pthema .zaehler{display:block;margin-top:5px;text-align:right;font-size:12.5px;color:var(--leise);font-variant-numeric:tabular-nums}.pthema .zaehler:empty{display:none}.pthema .zaehler.voll{color:#8c3625;font-weight:560}
 .pthema .pt-titel{margin:8px 0 0;font:460 clamp(22px,2.1vw,27px)/1.12 var(--serif);font-variation-settings:var(--weich);letter-spacing:-.018em;text-wrap:balance;overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}
 .pthema .pt-anw{margin:9px 0 0;font-size:14.5px;line-height:1.5;color:var(--leise);white-space:pre-wrap;overflow-wrap:anywhere;max-width:80ch}
 .pthema .fuss button[disabled]{opacity:.3}
@@ -431,7 +434,7 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
   #n-inhalt .raster{grid-template-columns:repeat(2,minmax(0,1fr))}#n-inhalt .zahl:nth-last-child(2){grid-column:1/-1}
   #a-stand,#d-inhalt .raster{grid-template-columns:minmax(0,1fr)}
   .zahl b{font-size:38px}.zahl.text b{font-size:22px}
-  .spanne{width:100%}.spanne button{flex:1;padding-inline:8px!important}
+  .spanne{width:100%}.spanne button{flex:1;padding-inline:8px!important}.spanne .voll{display:none}.zeile.datum{flex-wrap:wrap;width:100%}
   input[type=date]{flex:1 1 120px}
   .verlauf{height:150px}.verlauf:has(div:nth-child(50)){gap:1px}.verlauf:has(div:nth-child(50)) div{gap:0}
   .vgl details{padding:0 18px;border-radius:20px}
@@ -544,8 +547,9 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
   <h2>Besuche</h2>
   <p class="unter" id="b-unter">Anonym gezählt, ohne Adresse und ohne Kennung.</p>
   <div class="zeile abstand">
-    <div class="spanne" role="group" aria-label="Zeitraum"><button type="button" class="leicht" data-t="7">7 Tage</button><button type="button" class="leicht" data-t="30" aria-pressed="true">30 Tage</button><button type="button" class="leicht" data-t="90">90 Tage</button><button type="button" class="leicht" data-t="alles">Alles</button></div>
-    <input type="date" id="von" aria-label="von"><select id="ab" aria-label="ab Uhrzeit am ersten Tag"><option value="0">ganzer Tag</option><option value="1">ab 1 Uhr</option><option value="2">ab 2 Uhr</option><option value="3">ab 3 Uhr</option><option value="4">ab 4 Uhr</option><option value="5">ab 5 Uhr</option><option value="6">ab 6 Uhr</option><option value="7">ab 7 Uhr</option><option value="8">ab 8 Uhr</option><option value="9">ab 9 Uhr</option><option value="10">ab 10 Uhr</option><option value="11">ab 11 Uhr</option><option value="12">ab 12 Uhr</option><option value="13">ab 13 Uhr</option><option value="14">ab 14 Uhr</option><option value="15">ab 15 Uhr</option><option value="16">ab 16 Uhr</option><option value="17">ab 17 Uhr</option><option value="18">ab 18 Uhr</option><option value="19">ab 19 Uhr</option><option value="20">ab 20 Uhr</option><option value="21">ab 21 Uhr</option><option value="22">ab 22 Uhr</option><option value="23">ab 23 Uhr</option></select><span class="bis">bis</span><input type="date" id="bis" aria-label="bis">
+    <div class="spanne" role="group" aria-label="Zeitraum im Kalender"><button type="button" class="leicht" data-t="heute">Heute</button><button type="button" class="leicht" data-t="woche" aria-label="Diese Woche"><span class="voll">Diese </span>Woche</button><button type="button" class="leicht" data-t="monat" aria-label="Dieser Monat"><span class="voll">Dieser </span>Monat</button><button type="button" class="leicht" data-t="jahr" aria-label="Dieses Jahr"><span class="voll">Dieses </span>Jahr</button></div>
+    <div class="spanne" role="group" aria-label="Rückblick in Tagen"><button type="button" class="leicht" data-t="7">7 Tage</button><button type="button" class="leicht" data-t="30" aria-pressed="true">30 Tage</button><button type="button" class="leicht" data-t="90">90 Tage</button><button type="button" class="leicht" data-t="alles">Alles</button></div>
+    <div class="zeile datum"><input type="date" id="von" aria-label="von"><select id="ab" aria-label="ab Uhrzeit am ersten Tag"><option value="0">ganzer Tag</option><option value="1">ab 1 Uhr</option><option value="2">ab 2 Uhr</option><option value="3">ab 3 Uhr</option><option value="4">ab 4 Uhr</option><option value="5">ab 5 Uhr</option><option value="6">ab 6 Uhr</option><option value="7">ab 7 Uhr</option><option value="8">ab 8 Uhr</option><option value="9">ab 9 Uhr</option><option value="10">ab 10 Uhr</option><option value="11">ab 11 Uhr</option><option value="12">ab 12 Uhr</option><option value="13">ab 13 Uhr</option><option value="14">ab 14 Uhr</option><option value="15">ab 15 Uhr</option><option value="16">ab 16 Uhr</option><option value="17">ab 17 Uhr</option><option value="18">ab 18 Uhr</option><option value="19">ab 19 Uhr</option><option value="20">ab 20 Uhr</option><option value="21">ab 21 Uhr</option><option value="22">ab 22 Uhr</option><option value="23">ab 23 Uhr</option></select><span class="bis">bis</span><input type="date" id="bis" aria-label="bis"></div>
   </div>
   <p class="meldung" id="b-meldung" role="alert"></p>
   <div class="raster" id="b-inhalt"></div>
@@ -735,7 +739,12 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
       : s.abOhne ? `Stundengenau wird erst ${s.stundenSeit ? "seit dem " + tagText(s.stundenSeit, { day: "numeric", month: "long" }) : "ab jetzt"} gezählt. Für den ${tagText(s.von, { day: "numeric", month: "long" })} gibt es nur den ganzen Tag.` : "";
     const je = Object.fromEntries(s.tage.map(t => [t.tag, t])), tage = [];
     for (let d = new Date(s.von + "T12:00:00"), ende = new Date(s.bis + "T12:00:00"); d <= ende && tage.length < 400; d.setDate(d.getDate() + 1)) { const k = iso(d); tage.push(je[k] || { tag: k, aufrufe: 0, klicks: 0 }); }
-    const aufrufe = tage.reduce((n, t) => n + t.aufrufe, 0), klicks = tage.reduce((n, t) => n + t.klicks, 0), max = Math.max(1, ...tage.map(t => Math.max(t.aufrufe, t.klicks)));
+    const aufrufe = tage.reduce((n, t) => n + t.aufrufe, 0), klicks = tage.reduce((n, t) => n + t.klicks, 0);
+    // Ein einzelner Tag: Verlauf je Stunde, wenn der Dienst ihn liefert (sonst bleibt es bei der einen Tagessäule)
+    const abStd = s.ab || 0, jeStd = s.von === s.bis && Array.isArray(s.stunden) ? Object.fromEntries(s.stunden.map(x => [x.std, x])) : null;
+    const saeulen = jeStd ? Array.from({ length: 24 - abStd }, (_, i) => jeStd[abStd + i] || { std: abStd + i, aufrufe: 0, klicks: 0 }).map(x => ({ titel: `${x.std}–${x.std + 1} Uhr`, aufrufe: x.aufrufe, klicks: x.klicks }))
+      : tage.map(t => ({ titel: tagText(t.tag, { weekday: "short", day: "numeric", month: "short" }), aufrufe: t.aufrufe, klicks: t.klicks }));
+    const max = Math.max(1, ...saeulen.map(x => Math.max(x.aufrufe, x.klicks))), hoechst = zahl(max === 1 && !aufrufe ? 0 : max);
     const aktiv = tage.filter(t => t.aufrufe).length;
     const handy = s.geraete.handy || 0, pc = s.geraete.pc || 0, ger = handy + pc;
     const akt = Object.entries(s.aktionen).map(([k, n]) => [esc(AKTIONEN[k] || (k.startsWith("ressort-") ? "Ressort gewechselt: " + (RESSORT[k.slice(8)] || k.slice(8)) : k)), n]);
@@ -743,12 +752,12 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
     const topMax = Math.max(1, ...s.top.map(t => t.n));
     $("#b-unter").textContent = `Anonym gezählt, ohne Adresse und ohne Kennung${seit ? " – seit " + tagText(seit, { day: "numeric", month: "long", year: "numeric" }) : ""}.${s.ab ? ` Gezeigt: ${tagText(s.von, { day: "numeric", month: "long" })} ab ${s.ab} Uhr${s.bis > s.von ? " und alle Tage danach" : ""}.` : ""}`;
     $("#b-inhalt").innerHTML = `
-      <div class="karte zahl"><b>${zahl(aufrufe)}</b><span>Aufrufe</span><i>${aktiv ? "im Schnitt " + zahl(aufrufe / aktiv) + " an Tagen mit Besuch" : "noch keine"}</i></div>
+      <div class="karte zahl"><b>${zahl(aufrufe)}</b><span>Aufrufe</span><i>${s.von === s.bis ? (s.von === iso(new Date()) ? "heute bis jetzt" : esc(tagText(s.von, { weekday: "long", day: "numeric", month: "long" }))) : aktiv ? "im Schnitt " + zahl(aufrufe / aktiv) + " an Tagen mit Besuch" : "noch keine"}</i></div>
       <div class="karte zahl"><b>${zahl(klicks)}</b><span>Klicks auf Meldungen und Links</span><i>${aufrufe ? zahl(klicks / aufrufe * 100) + " je 100 Aufrufe" : "–"}</i></div>
       <div class="karte"><h3>Gerät</h3>${ger ? `<div class="teiler"><i style="flex:${handy}"></i><i style="flex:${pc}"></i></div><p class="legende" style="margin:0"><span><i></i>Handy ${zahl(handy / ger * 100)} %</span><span><i style="--f:var(--gold)"></i>PC ${zahl(pc / ger * 100)} %</span></p>` : `<p class="leer">Noch nichts gezählt.</p>`}</div>
-      <div class="karte breit"><h3>Verlauf</h3><p class="legende"><span><i></i>Aufrufe</span><span><i style="--f:var(--gold)"></i>Klicks</span></p>
-        <div class="verlauf" role="img" aria-label="Aufrufe und Klicks je Tag">${tage.map(t => `<div title="${esc(tagText(t.tag, { weekday: "short", day: "numeric", month: "short" }))}: ${t.aufrufe} Aufrufe, ${t.klicks} Klicks"><u style="height:${t.aufrufe / max * 100}%"></u><u style="height:${t.klicks / max * 100}%"></u></div>`).join("")}</div>
-        <div class="achse"><span>${esc(tagText(s.von))}</span><span>höchster Tageswert: ${zahl(max === 1 && !aufrufe ? 0 : max)}</span><span>${esc(tagText(s.bis))}</span></div></div>
+      <div class="karte breit"><h3>${jeStd ? "Verlauf über den Tag" : "Verlauf"}</h3><p class="legende"><span><i></i>Aufrufe</span><span><i style="--f:var(--gold)"></i>Klicks</span></p>
+        <div class="verlauf" role="img" aria-label="Aufrufe und Klicks je ${jeStd ? "Stunde" : "Tag"}">${saeulen.map(x => `<div title="${esc(x.titel)}: ${x.aufrufe} Aufrufe, ${x.klicks} Klicks"><u style="height:${x.aufrufe / max * 100}%"></u><u style="height:${x.klicks / max * 100}%"></u></div>`).join("")}</div>
+        <div class="achse">${jeStd ? `<span>${abStd} Uhr</span><span>höchster Stundenwert: ${hoechst}</span><span>23 Uhr</span>` : `<span>${esc(tagText(s.von))}</span><span>höchster Tageswert: ${hoechst}</span><span>${s.bis !== s.von ? esc(tagText(s.bis)) : ""}</span>`}</div></div>
       <div class="karte breit"><h3>Meistgeklickt</h3>${s.top.length ? `<ul class="balken top">${s.top.map(t => `<li><a href="${esc(t.ziel)}" target="_blank" rel="noopener noreferrer">${esc(t.titel || t.ziel)}<small>${esc(host(t.ziel))}</small></a><b>${zahl(t.n)}</b><em style="--w:${t.n / topMax * 100};--f:var(--gold)"></em></li>`).join("")}</ul>` : `<p class="leer">In diesem Zeitraum wurde noch nichts angeklickt.</p>`}</div>
       <div class="karte"><h3>Seiten</h3>${liste(Object.entries(s.seiten).map(([k, n]) => [esc(SEITEN[k] || k), n]))}</div>
       <div class="karte"><h3>Was genutzt wird</h3>${liste(akt)}<p class="leer" style="font-size:13px;margin-top:10px">Je Aufruf höchstens einmal gezählt.</p></div>`;
@@ -759,9 +768,18 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
     $("#b-meldung").textContent = ""; gewuenschtAb = Number(ab) || 0;
     try { besucheZeigen(await statistik(von, bis, gewuenschtAb)); } catch (e) { $("#b-meldung").textContent = e.message; }
   }
+  // Schnellknöpfe: Kalender (heute, diese Woche ab Montag, dieser Monat, dieses Jahr – jeweils bis heute) und Rückblick in Tagen
+  const KALENDER = {
+    heute: () => iso(new Date()),
+    woche: () => { const d = new Date(); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return iso(d); },
+    monat: () => { const d = new Date(); return iso(new Date(d.getFullYear(), d.getMonth(), 1)); },
+    jahr: () => iso(new Date(new Date().getFullYear(), 0, 1)),
+  };
   document.querySelectorAll("#besuche [data-t]").forEach(k => k.addEventListener("click", () => {
     document.querySelectorAll("#besuche [data-t]").forEach(x => x.setAttribute("aria-pressed", x === k));
-    zeitraum(k.dataset.t === "alles" ? (seit || vorTagen(29)) : vorTagen(k.dataset.t - 1), iso(new Date()));
+    const t = k.dataset.t, anfang = KALENDER[t] && KALENDER[t]();
+    // Kalender: nicht vor dem Beginn der Zählung anfangen – sonst stünden im Verlauf davor lauter leere Tage
+    zeitraum(anfang ? (seit && anfang < seit ? seit : anfang) : t === "alles" ? (seit || vorTagen(29)) : vorTagen(t - 1), iso(new Date()));
   }));
   for (const f of ["#von", "#bis", "#ab"]) $(f).addEventListener("change", () => { if ($("#von").value && $("#bis").value && $("#von").value <= $("#bis").value) { document.querySelectorAll("#besuche [data-t]").forEach(x => x.setAttribute("aria-pressed", false)); zeitraum($("#von").value, $("#bis").value, $("#ab").value); } });
 
@@ -1046,6 +1064,11 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
      und statt der Mitmoderation ein eigener, ausgedachter Gast (eigenerGast, gastStimme). Kennt der Dienst das noch nicht (alter Stand:
      kein „aussetzen“ in der Antwort), bleiben diese Felder weg – er würde sie stillschweigend verwerfen. */
   let THEMEN = [], AUSSETZEN = [], PFOLGEN = null, BESETZUNG = null, bearbeite = null, NEU_DIENST = false;
+  // Höchstlängen in Zeichen: so viel, wie der Dienst annimmt (er nennt sie seit dem 19.12.2026 in „grenzen“; vorher galten diese Werte)
+  const PGRENZEN = { thema: 300, anweisungen: 3000, eigenerGast: 1500 };
+  // Zeichenzähler: erscheint erst kurz vor der Grenze, damit nichts unbemerkt abgeschnitten wird
+  const zeichenZaehlen = t => { const z = t.parentElement.querySelector(".zaehler"); if (!z) return; const n = t.value.length, max = t.maxLength, voll = max > 0 && n >= max;
+    z.textContent = max > 0 && n >= max * 0.8 ? `${zahl(n)} von ${zahl(max)} Zeichen${voll ? " – mehr passt nicht hinein" : ""}` : ""; z.classList.toggle("voll", voll); };
   const gaeste = () => Object.entries((BESETZUNG && BESETZUNG.figuren) || {}).filter(([k, f]) => k !== ((BESETZUNG && BESETZUNG.gastgeber) || "JONAS") && f.bereit !== false);
   const gastName = k => { const f = ((BESETZUNG && BESETZUNG.figuren) || {})[k]; return f ? `${f.name} · ${f.rolle}` : k; };
   const gaststimmen = () => Object.entries((BESETZUNG && BESETZUNG.gaststimmen) || {});
@@ -1055,7 +1078,7 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
     if (!NEU_DIENST) return wahl;
     return `<div class="pt-zeile">${wahl}<label>Länge <small>(Minuten)</small><input name="minuten" type="number" inputmode="numeric" min="8" max="45" step="1" placeholder="20–25" value="${esc(t.minuten || "")}"></label></div>
         <div class="pt-eigen"${eigen ? "" : " hidden"}>
-          <label>Wer ist der Gast? <small>(Rolle oder Beruf, wie er oder sie so drauf ist, was er oder sie mitbringt – gern mit Namen)</small><textarea name="eigenerGast" maxlength="1500" placeholder="z. B. Familienrichterin, Mitte fünfzig, ruhig und sehr genau, erklärt gern an Beispielen und hält wenig von Schlagworten. Soll erklären, wie ein Verfahren am Familiengericht abläuft und wo das Jugendamt darin vorkommt.">${esc(t.eigenerGast || "")}</textarea></label>
+          <label>Wer ist der Gast? <small>(Rolle oder Beruf, wie er oder sie so drauf ist, was er oder sie mitbringt – gern mit Namen)</small><textarea name="eigenerGast" maxlength="${PGRENZEN.eigenerGast}" placeholder="z. B. Familienrichterin, Mitte fünfzig, ruhig und sehr genau, erklärt gern an Beispielen und hält wenig von Schlagworten. Soll erklären, wie ein Verfahren am Familiengericht abläuft und wo das Jugendamt darin vorkommt.">${esc(t.eigenerGast || "")}</textarea><span class="zaehler" aria-live="polite"></span></label>
           ${gaststimmen().length ? `<label>Stimme <small>(freiwillig)</small><select name="gastStimme"><option value="">passend zur Beschreibung – wählt die Redaktion</option>${gaststimmen().map(([k, s]) => `<option value="${esc(k)}"${k === t.gastStimme ? " selected" : ""}>${esc(s.name)} – ${esc(s.beschreibung)}</option>`).join("")}</select></label>` : ""}
           <p class="klein">Eine ausgedachte Figur, keine echte Person. Sie spricht in dieser Folge statt der Mitmoderation mit Jonas, stellt sich selbst vor und erscheint nicht unter „Wer hier spricht“.</p>
         </div>`;
@@ -1093,8 +1116,8 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
       const wann = `${i + 1}. · ${kurzTag(tage[i])}`, stimme = t.gastStimme && ((BESETZUNG && BESETZUNG.gaststimmen) || {})[t.gastStimme];
       if (bearbeite === t.id) return `<form class="karte breit pthema" data-id="${esc(t.id)}">
         <p style="margin:0"><span class="marke">${esc(wann)}</span><span class="marke">wird bearbeitet</span></p>
-        <label>Thema<input name="thema" maxlength="300" autocomplete="off" value="${esc(t.thema)}"></label>
-        <label>Anweisungen an die KI <small>(Blickwinkel, Schwerpunkte, Quellen, was unbedingt hinein soll – oder was nicht)</small><textarea name="anweisungen" maxlength="3000">${esc(t.anweisungen)}</textarea></label>
+        <label>Thema<input name="thema" maxlength="${PGRENZEN.thema}" autocomplete="off" value="${esc(t.thema)}"></label>
+        <label>Anweisungen an die KI <small>(Blickwinkel, Schwerpunkte, Quellen, was unbedingt hinein soll – oder was nicht)</small><textarea name="anweisungen" maxlength="${PGRENZEN.anweisungen}">${esc(t.anweisungen)}</textarea><span class="zaehler" aria-live="polite"></span></label>
         ${gastWahl(t)}
         <div class="fuss"><button type="submit">Speichern</button><button type="button" class="leicht" data-p="abbrechen">Abbrechen</button></div></form>`;
       return `<div class="karte breit pthema abgegeben" data-id="${esc(t.id)}">
@@ -1117,8 +1140,8 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
       ${offen.map(karte).join("") || `<div class="karte breit"><p class="leer">Noch keine Themen geplant – dann wählt die Redaktion jeden Montag selbst ein prominentes Thema der letzten Wochen, möglichst nah am Alltag der Jugendhilfeplanung.</p></div>`}
       <form class="karte breit pthema neu" data-id="">
         <p style="margin:0"><span class="marke">Neues Thema</span><span class="marke">kommt ans Ende · ${esc(kurzTag(tage[offen.length]))}</span></p>
-        <label>Thema<input name="thema" maxlength="300" autocomplete="off" placeholder="z. B. Neue Zahlen zu Inobhutnahmen – was heißt das für die Planung?"></label>
-        <label>Anweisungen an die KI <small>(freiwillig)</small><textarea name="anweisungen" maxlength="3000" placeholder="z. B. Schwerpunkt Rheinland-Pfalz, die Landesstatistik einbeziehen, eher kritisch, Mira soll erklären, wie der Bereitschaftsdienst abläuft …"></textarea></label>
+        <label>Thema<input name="thema" maxlength="${PGRENZEN.thema}" autocomplete="off" placeholder="z. B. Neue Zahlen zu Inobhutnahmen – was heißt das für die Planung?"></label>
+        <label>Anweisungen an die KI <small>(freiwillig)</small><textarea name="anweisungen" maxlength="${PGRENZEN.anweisungen}" placeholder="z. B. Schwerpunkt Rheinland-Pfalz, die Landesstatistik einbeziehen, eher kritisch, Mira soll erklären, wie der Bereitschaftsdienst abläuft …"></textarea><span class="zaehler" aria-live="polite"></span></label>
         ${gastWahl({})}
         <div class="fuss"><button type="submit">Zur Liste hinzufügen</button></div>
         <p class="klein">Sonntags um 22 Uhr schreibt die Redaktion die Folge für den Montag danach und nimmt das oberste Thema – was bis 21:30 Uhr gespeichert ist, kommt sicher an. Die Anweisungen befolgt sie, soweit sie mit dem Leitfaden vereinbar sind; Richtigkeit geht immer vor. Ohne Angabe dauert eine Folge wie üblich 20 bis 25 Minuten, eine Wunschlänge hält sie ungefähr ein. Themen, Anweisungen und die Beschreibung eines eigenen Gasts werden im öffentlichen Repository gespeichert (daten/podcast-themen.json) und sind dort lesbar.</p>
@@ -1131,6 +1154,7 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
       for (const [n, v] of werte) if (f.elements[n]) f.elements[n].value = v;
       const box = f.querySelector(".pt-eigen"); if (box && f.elements.gast) box.hidden = f.elements.gast.value !== "eigen";
     }
+    $("#p-inhalt").querySelectorAll("textarea[maxlength]").forEach(zeichenZaehlen);
   }
   const zumDienst = t => ({ id: t.id || "", thema: t.thema, anweisungen: t.anweisungen || "", gast: t.eigenerGast ? "" : t.gast || "",
     ...(NEU_DIENST ? { eigenerGast: t.eigenerGast || "", gastStimme: t.eigenerGast ? t.gastStimme || "" : "", minuten: t.minuten || "" } : {}) });
@@ -1169,6 +1193,7 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
       themenSpeichern(THEMEN, { aussetzen: [...new Set(neu)].sort() });
     }
   });
+  $("#p-inhalt").addEventListener("input", e => { if (e.target.matches("textarea[maxlength]")) zeichenZaehlen(e.target); });
   // „Eigener Gast“ gewählt: Beschreibung und Stimme klappen auf
   $("#p-inhalt").addEventListener("change", e => {
     if (e.target.name !== "gast") return;
@@ -1195,6 +1220,7 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
     const [themen, folgen, besetzung] = await Promise.all([fetch(`${DIENST}/admin/podcast`, mitPw()).then(r => r.ok ? r.json() : null).catch(() => null), json("daten/podcast.json").catch(() => null), json("daten/podcast-besetzung.json").catch(() => null)]);
     PFOLGEN = folgen; BESETZUNG = besetzung;
     if (!themen || !Array.isArray(themen.themen)) { kachel("podcast", "?", "Themen gerade nicht abrufbar", "achtung"); $("#p-inhalt").innerHTML = `<div class="karte"><p class="leer">Die Themenliste ist gerade nicht abrufbar.</p></div>`; return; }
+    if (themen.grenzen && typeof themen.grenzen === "object") for (const k of Object.keys(PGRENZEN)) { const n = Math.round(Number(themen.grenzen[k])); if (n >= 100 && n <= 20000) PGRENZEN[k] = n; }
     THEMEN = themen.themen; NEU_DIENST = Array.isArray(themen.aussetzen); AUSSETZEN = NEU_DIENST ? themen.aussetzen.slice().sort() : []; podcastMalen();
   }
 

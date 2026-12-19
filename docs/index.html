@@ -521,7 +521,7 @@ html.intro-vorn .bb-nieder i,html.intro-vorn .w-tropfen,html.intro-vorn .w-flock
     if (["sonne", "bewoelkt", "regen", "schnee"].includes(teil)) wetter = teil;
   }
   if (!["sonne", "bewoelkt", "regen", "schnee"].includes(wetter)) wetter = "sonne";
-  if (wetter === "schnee" && zeit !== "winter") wetter = "regen";
+  if (wetter === "schnee" && zeit !== "winter") wetter = "bewoelkt";   // Schnee-Bild gibt es nur im Winter; „regen“ steht für viel Regen
   intro.dataset.zeit = zeit; intro.dataset.wetter = wetter; intro.dataset.tag = heute;
   // Besondere Tage (Regeln in werkzeuge/intro-feste.mjs). ?fest=advent oder ?fest=riesenrad zeigt
   // einen Anlass bzw. ein Element gezielt, ?fest=aus keines.
@@ -790,7 +790,7 @@ html.intro-vorn .bb-nieder i,html.intro-vorn .w-tropfen,html.intro-vorn .w-flock
 <noscript><p>Bitte JavaScript aktivieren, um die Ausgabe zu lesen.</p></noscript>
 <script src="daten/wetter7.js"></script>
 <script src="blatt/gemeinsam.js?v=25"></script>
-<script src="blatt/bb.js?v=39"></script>
+<script src="blatt/bb.js?v=40"></script>
 <script src="blatt/zaehlung.js?v=23" data-seite="start" defer></script>
 </body>
 </html>

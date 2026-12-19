@@ -538,7 +538,7 @@ const html = `<!-- INTRO-START -->
     if (["sonne", "bewoelkt", "regen", "schnee"].includes(teil)) wetter = teil;
   }
   if (!["sonne", "bewoelkt", "regen", "schnee"].includes(wetter)) wetter = "sonne";
-  if (wetter === "schnee" && zeit !== "winter") wetter = "regen";
+  if (wetter === "schnee" && zeit !== "winter") wetter = "bewoelkt";   // Schnee-Bild gibt es nur im Winter; „regen“ steht für viel Regen
   intro.dataset.zeit = zeit; intro.dataset.wetter = wetter; intro.dataset.tag = heute;
   // Besondere Tage (Regeln in werkzeuge/intro-feste.mjs). ?fest=advent oder ?fest=riesenrad zeigt
   // einen Anlass bzw. ein Element gezielt, ?fest=aus keines.
