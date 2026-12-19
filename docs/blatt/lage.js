@@ -3,6 +3,7 @@
      bleibt erreichbar. Mit ?durch=1 sieht man die Seite trotzdem (gilt nur für diesen Reiter).
    • Ausgeblendete Podcast-Folgen: erscheinen nicht in der Liste; für die neueste gibt es dann auch keine Werbung (Flieger, „Neu“).
    • rueck: Der Dienst nimmt Rückmeldungen an – erst dann zeigt die Startseite den Knopf dafür.
+   • podcastPause: in der Verwaltung ausgesetzte Podcast-Montage ab heute – die Podcast-Seite nennt damit den Tag der nächsten Folge.
    • Bleibt die Ausgabe aus (daten/letzte.json nennt die jüngste): Gezählt werden die Werktage ohne Ausgabe. Am ersten und zweiten steht ein
      Hinweis unter dem Datum (blatt/bb.js fragt window.BONIBLATT_FEHLT). Ab dem dritten pausiert die Seite von selbst – und öffnet von
      selbst wieder, sobald eine neue Ausgabe da ist. Auf dieser Pause stehen Verweise zu Podcast und Archiv. Zum Ansehen: ?fehlt=1, ?fehlt=2, ?fehlt=3.
@@ -10,8 +11,9 @@
    Andere Skripte warten auf window.BONIBLATT_LAGE (ein Versprechen, das nach spätestens 1,2 Sekunden einen Stand liefert). */
 (() => {
   const ZIEL = "https://boniblatt-bestenliste.ahmadmimam10.workers.dev/lage", MERK = "boniblatt-lage", WERBUNG = "Neue Podcast-Folge ist raus!";
-  const LEER = { pause: false, text: "", versteckt: [], rueck: false };
-  const sauber = l => l && typeof l === "object" ? { pause: l.pause === true, text: String(l.text || "").slice(0, 240), versteckt: Array.isArray(l.versteckt) ? l.versteckt.map(String) : [], rueck: l.rueck === true } : null;
+  const LEER = { pause: false, text: "", versteckt: [], rueck: false, podcastPause: [] };
+  const sauber = l => l && typeof l === "object" ? { pause: l.pause === true, text: String(l.text || "").slice(0, 240), versteckt: Array.isArray(l.versteckt) ? l.versteckt.map(String) : [], rueck: l.rueck === true,
+    podcastPause: Array.isArray(l.podcastPause) ? l.podcastPause.map(String).filter(t => /^\d{4}-\d{2}-\d{2}$/.test(t)).slice(0, 30) : [] } : null;
   let stand = LEER; try { stand = sauber(JSON.parse(localStorage.getItem(MERK) || "null")) || LEER; } catch (e) { /* ohne Speicher: jedes Mal frisch */ }
   const q = new URLSearchParams(location.search);
   let durch = q.has("durch"); try { if (durch) sessionStorage.setItem("boniblatt-durch", "1"); durch = sessionStorage.getItem("boniblatt-durch") === "1"; } catch (e) { /* bleibt bei der Adresse */ }

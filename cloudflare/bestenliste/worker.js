@@ -12,7 +12,7 @@
 //   aus den Zahlen lässt sich kein einzelner Besuch und keine Person ablesen.
 //
 // Lage der Seite und Rückmeldungen (docs/blatt/lage.js, docs/blatt/bb.js)
-//   GET  /lage → { pause, text, versteckt: [Folgen-Kennungen], rueck: true }   fragt jede Seite beim Laden ab
+//   GET  /lage → { pause, text, versteckt: [Folgen-Kennungen], rueck: true, podcastPause: [ausgesetzte Montage ab heute] }   fragt jede Seite beim Laden ab
 //   POST /r    → { text, seite }   Rückmeldung an die Redaktion; gespeichert werden nur Text, Seite und Zeitpunkt (höchstens 200)
 //
 // Verwaltung (docs/verwaltung.html) – nur mit dem Passwort aus dem Secret ADMIN_PASSWORT (Kopfzeile „Authorization: Bearer …“)
@@ -25,10 +25,14 @@
 //   GET /admin/daumen → { monate: { JJJJ-MM: [{ id, hoch, runter }] } } – Leserstimmen „relevant ja/nein“
 //   GET /admin/antwort → { antworten: { id: {…} } } · POST /admin/antwort { id, entscheidung: "ja" | "nein" | "hinweis", kommentar }
 //     – deine Antwort auf einen Vorschlag des Qualitätsmanagers (daten/leser-vorschlag.json); er liest sie im nächsten Monatslauf
-//   GET /admin/podcast → { themen: [{ id, thema, anweisungen, gast?, erstellt, geaendert }] } · POST /admin/podcast { themen: [{ id?, thema,
-//     anweisungen, gast? }] } – die ganze Themenliste für den Podcast speichern (Reihenfolge = Warteschlange; neue Themen ohne id;
-//     gast = Schlüssel aus podcast/besetzung.json, leer = passend zum Thema).
-//     Die Wochenroutine nimmt das oberste Thema ohne Folge (folge.json → themaId) und liest es aus dem Repository.
+//   GET /admin/podcast → { themen: [{ id, thema, anweisungen, gast?, eigenerGast?, gastStimme?, minuten?, erstellt, geaendert }], aussetzen: [Montage], dienst: 2 }
+//     POST /admin/podcast { themen: [{ id?, thema, anweisungen, gast?, eigenerGast?, gastStimme?, minuten? }], aussetzen?: [Montage] }
+//     – die ganze Themenliste für den Podcast speichern (Reihenfolge = Warteschlange; neue Themen ohne id;
+//     gast = Schlüssel aus podcast/besetzung.json, leer = passend zum Thema; eigenerGast = Beschreibung einer selbst erdachten Figur, die
+//     in dieser Folge statt der Mitmoderation spricht, gastStimme = Schlüssel aus „gaststimmen“ in podcast/besetzung.json, leer = passend;
+//     minuten = gewünschte Länge, ungefähr, 8–45, leer = wie immer 20–25). aussetzen = Montage ohne Folge (fehlt das Feld, bleibt die Liste).
+//     Die Wochenroutine nimmt das oberste Thema ohne Folge (folge.json → themaId) und liest es aus dem Repository; an einem ausgesetzten
+//     Montag schreibt sie nichts, die Themen rücken eine Woche nach hinten.
 //     (Die erste Fassung vom 24.11.2026 kannte ein Thema je Montag, „podcast:JJJJ-MM-TT“ – wird beim Lesen übernommen.)
 //   Nach acht falschen Versuchen ist die Anmeldung für 15 Minuten gesperrt.
 //
@@ -38,7 +42,7 @@
 // Leserstimmen (docs/blatt/daumen.js): POST /d → { id: Meldung, w: 1 | -1 | 0, alt: 1 | -1 | 0 } – zählt je Monat und Meldung hoch
 //   bzw. um (alt → w). Gespeichert werden nur Monat, Meldung und die beiden Zahlen – keine Adresse, keine Kennung.
 //
-// Ausfuhr für GitHub (.github/workflows/stimmen.yml): GET /ausfuhr → { stand, wahl, daumen, antworten, podcast } – nur lesen. Bewusst ohne
+// Ausfuhr für GitHub (.github/workflows/stimmen.yml): GET /ausfuhr → { stand, wahl, daumen, antworten, podcast, podcastAussetzen } – nur lesen. Bewusst ohne
 //   Schlüssel: Dieselben Daten liegen danach ohnehin im öffentlichen Repository (daten/abgleich-stimmen.json, daten/leser-daumen.json,
 //   daten/qm-antworten.json, daten/podcast-themen.json); keine Adressen. Die Verwaltung sagt beim Kommentarfeld, dass Kommentare dort öffentlich lesbar sind.
 // Umweg für den Quellenabruf (werkzeuge/sammeln.mjs): Manche Server – Bundesrat, Bildungsserver, Paritätischer – nehmen von den
@@ -205,7 +209,13 @@ async function antwortenLesen(env) {
   return aus;
 }
 // Podcast-Themenliste (KV „podcast:liste“): Reihenfolge = Warteschlange, das oberste Thema ohne Folge ist als Nächstes dran.
-const THEMEN_MAX = 40, THEMA_ID = /^t[a-z0-9]{6,24}$/;
+// Ausgesetzte Folgen (KV „podcast:aussetzen“): Montage, an denen keine Folge erscheint – die Themen rücken dann eine Woche nach hinten.
+const THEMEN_MAX = 40, THEMA_ID = /^t[a-z0-9]{6,24}$/, GAST_STIMME = /^[a-z][a-z-]{2,24}$/, MINUTEN = [8, 45], AUSSETZEN_MAX = 26;
+const istMontag = t => TAG.test(t) && new Date(t + "T12:00:00Z").getUTCDay() === 1;
+async function aussetzenLesen(env) {
+  try { const l = JSON.parse((await env.LISTE.get("podcast:aussetzen")) || "[]"); if (Array.isArray(l)) return l.map(String).filter(istMontag).sort(); } catch { /* leer */ }
+  return [];
+}
 async function podcastLesen(env) {
   try { const l = JSON.parse((await env.LISTE.get("podcast:liste")) || "null"); if (Array.isArray(l)) return l; } catch { /* neu aufbauen */ }
   // Übergang: Themen aus der ersten Fassung (ein Thema je Montag, Schlüssel „podcast:JJJJ-MM-TT“) einmalig übernehmen
@@ -286,23 +296,42 @@ async function verwaltung(anfrage, env, url, kopf) {
     if (anfrage.method === "POST") {
       let d; try { d = await anfrage.json(); } catch { return antwort({ fehler: "Die Angaben waren nicht lesbar." }, 400, kopf); }
       if (!d || !Array.isArray(d.themen) || d.themen.length > THEMEN_MAX) return antwort({ fehler: `Die Liste ist ungültig (höchstens ${THEMEN_MAX} Themen).` }, 400, kopf);
+      // Ausgesetzte Folgen: nur Montage; was länger als drei Wochen zurückliegt, fällt heraus. Fehlt das Feld, bleibt die Liste, wie sie ist.
+      let aussetzen = null;
+      if ("aussetzen" in d) {
+        if (!Array.isArray(d.aussetzen) || d.aussetzen.length > AUSSETZEN_MAX) return antwort({ fehler: "Die ausgesetzten Folgen sind ungültig." }, 400, kopf);
+        const grenze = new Date(Date.now() - 21 * 864e5).toISOString().slice(0, 10);
+        aussetzen = [...new Set(d.aussetzen.map(String))].sort();
+        if (aussetzen.some(t => !istMontag(t))) return antwort({ fehler: "Aussetzen lässt sich nur eine Folge an einem Montag." }, 400, kopf);
+        aussetzen = aussetzen.filter(t => t >= grenze);
+      }
       const alt = new Map((await podcastLesen(env)).map(t => [t.id, t])), jetzt = new Date().toISOString(), neu = [], gesehen = new Set();
       for (const x of d.themen) {
         const thema = String((x && x.thema) ?? "").replace(/\s+/g, " ").trim().slice(0, 300);
         const anweisungen = String((x && x.anweisungen) ?? "").replace(/\r/g, "").trim().slice(0, 3000);
         const gast = String((x && x.gast) ?? "").trim().toUpperCase();
+        const eigenerGast = String((x && x.eigenerGast) ?? "").replace(/\r/g, "").replace(/[ \t]+/g, " ").trim().slice(0, 1500);
+        const gastStimme = eigenerGast ? String((x && x.gastStimme) ?? "").trim() : "";
+        const roh = x && x.minuten != null && x.minuten !== "" ? Number(x.minuten) : 0, minuten = Math.round(roh);
         if (!thema) return antwort({ fehler: "Jedes Thema braucht einen Titel." }, 400, kopf);
         if (gast && !/^[A-Z]{2,12}$/.test(gast)) return antwort({ fehler: "Unbekannter Gast." }, 400, kopf);
+        if (gast && eigenerGast) return antwort({ fehler: "Entweder jemand aus der Besetzung oder ein eigener Gast – nicht beides." }, 400, kopf);
+        if (eigenerGast && eigenerGast.length < 10) return antwort({ fehler: "Beschreibe den eigenen Gast in ein, zwei Sätzen: wer er ist und wie er drauf ist." }, 400, kopf);
+        if (gastStimme && !GAST_STIMME.test(gastStimme)) return antwort({ fehler: "Unbekannte Stimme für den Gast." }, 400, kopf);
+        if (roh !== 0 && !(minuten >= MINUTEN[0] && minuten <= MINUTEN[1])) return antwort({ fehler: `Die Länge geht von ${MINUTEN[0]} bis ${MINUTEN[1]} Minuten (leer = wie immer 20–25).` }, 400, kopf);
         let id = String((x && x.id) ?? "");
         if (!THEMA_ID.test(id) || gesehen.has(id)) id = "t" + crypto.randomUUID().replace(/-/g, "").slice(0, 12);
         gesehen.add(id);
-        const vorher = alt.get(id), geaendert = !vorher || vorher.thema !== thema || vorher.anweisungen !== anweisungen || (vorher.gast || "") !== gast;
-        neu.push({ id, thema, anweisungen, ...(gast ? { gast } : {}), erstellt: (vorher && vorher.erstellt) || jetzt, geaendert: geaendert ? jetzt : (vorher.geaendert || vorher.erstellt || jetzt) });
+        const vorher = alt.get(id), geaendert = !vorher || vorher.thema !== thema || vorher.anweisungen !== anweisungen || (vorher.gast || "") !== gast
+          || (vorher.eigenerGast || "") !== eigenerGast || (vorher.gastStimme || "") !== gastStimme || (vorher.minuten || 0) !== minuten;
+        neu.push({ id, thema, anweisungen, ...(gast ? { gast } : {}), ...(eigenerGast ? { eigenerGast } : {}), ...(gastStimme ? { gastStimme } : {}), ...(minuten ? { minuten } : {}),
+          erstellt: (vorher && vorher.erstellt) || jetzt, geaendert: geaendert ? jetzt : (vorher.geaendert || vorher.erstellt || jetzt) });
       }
       await env.LISTE.put("podcast:liste", JSON.stringify(neu));
-      return antwort({ gespeichert: jetzt, themen: neu }, 200, kopf);
+      if (aussetzen) await env.LISTE.put("podcast:aussetzen", JSON.stringify(aussetzen));
+      return antwort({ gespeichert: jetzt, themen: neu, aussetzen: aussetzen || await aussetzenLesen(env), dienst: 2 }, 200, kopf);
     }
-    return antwort({ themen: await podcastLesen(env) }, 200, kopf);
+    return antwort({ themen: await podcastLesen(env), aussetzen: await aussetzenLesen(env), dienst: 2 }, 200, kopf);
   }
   // Lage der Seite, Bestenliste und Rückmeldungen: ein Abruf für die Verwaltung; je ein Weg zum Ändern.
   if (url.pathname === "/admin/lage" || url.pathname === "/admin/liste" || url.pathname === "/admin/rueck") {
@@ -387,13 +416,14 @@ export default {
     if (url.pathname === "/ausfuhr") {
       if (anfrage.method !== "GET") return antwort({ fehler: "Nicht erlaubt." }, 405, kopf);
       if (zuViel(anfrage.headers.get("CF-Connecting-IP") || "?")) return antwort({ fehler: "Zu viele Abrufe." }, 429, kopf);
-      return antwort({ stand: new Date().toISOString(), wahl: await wahlLesen(env), daumen: await daumenLesen(env, "2026-01"), antworten: await antwortenLesen(env), podcast: await podcastLesen(env) }, 200, kopf);
+      return antwort({ stand: new Date().toISOString(), wahl: await wahlLesen(env), daumen: await daumenLesen(env, "2026-01"), antworten: await antwortenLesen(env), podcast: await podcastLesen(env), podcastAussetzen: await aussetzenLesen(env) }, 200, kopf);
     }
     // Lage der Seite: Pause und ausgeblendete Folgen – jede Seite fragt das beim Laden ab („rueck“ sagt ihr, dass Rückmeldungen ankommen).
+    // podcastPause: ausgesetzte Montage ab heute – die Podcast-Seite nennt damit den richtigen Tag der nächsten Folge.
     if (url.pathname === "/lage") {
       if (anfrage.method !== "GET") return antwort({ fehler: "Nicht erlaubt." }, 405, kopf);
-      const l = await lageLesen(env);
-      return antwort({ pause: l.pause === true, text: l.text || "", versteckt: l.versteckt, rueck: true }, 200, kopf);
+      const [l, aus] = await Promise.all([lageLesen(env), aussetzenLesen(env)]), ab = heute();
+      return antwort({ pause: l.pause === true, text: l.text || "", versteckt: l.versteckt, rueck: true, podcastPause: aus.filter(t => t >= ab) }, 200, kopf);
     }
     // Rückmeldung an die Redaktion: nur von der Seite selbst, kurzer Text, je Adresse eine pro Minute; gespeichert wird keine Adresse.
     if (url.pathname === "/r") {

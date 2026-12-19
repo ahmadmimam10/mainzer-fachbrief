@@ -87,18 +87,34 @@
   const kopf = (g) => g ? `<span class="pc-kopf" style="--nr:${+g.farbe || 0}">${g.bild ? `<img src="${esc(g.bild)}" alt="" width="384" height="384" loading="lazy" decoding="async">` : `<b>${esc(g.name.charAt(0))}</b>`}</span>` : "";
   function koepfe(f) {
     const fig = (besetzung && besetzung.figuren) || {};
-    const paar = [fig[besetzung && besetzung.gastgeber], fig[f.gast && f.gast.key]].filter(Boolean);
+    // Ein eigener, nur für diese Folge erdachter Gast („GAST“) hat kein Bild: Er bekommt den Anfangsbuchstaben auf einer Farbscheibe.
+    const gast = f.gast && (fig[f.gast.key] || (f.gast.name ? { name: f.gast.name, farbe: 4 } : null));
+    const paar = [fig[besetzung && besetzung.gastgeber], gast].filter(Boolean);
     if (!paar.length) return "";
     return `<div class="pc-koepfe"><span class="pc-paar" aria-hidden="true">${paar.map(kopf).join("")}</span><span class="pc-namen">${paar.map((g) => esc(g.name)).join(" und ")}</span></div>`;
   }
+  // Wann kommt die nächste Folge? Der erste Montag nach heute, für den es noch keine Folge gibt und den die Verwaltung nicht ausgesetzt
+  // hat (blatt/lage.js → podcastPause). Ist das der kommende Montag, bleibt es bei „nächsten Montag“.
+  let pausen = [], termine = [];
+  function naechsteFolge() {
+    const aus = new Set(pausen), da = new Set(termine), plus = (t, n) => new Date(Date.parse(t + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10);
+    const heute = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date());
+    let erster = "", t = heute;
+    for (let i = 0; i < 400; i++) {
+      t = plus(t, 1); if (new Date(t + "T12:00:00Z").getUTCDay() !== 1) continue;
+      if (!erster) erster = t;
+      if (!aus.has(t) && !da.has(t)) break;
+    }
+    return t === erster ? "erscheint nächsten Montag." : `erscheint am ${new Date(t + "T12:00:00Z").toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" })}.`;
+  }
   function zeigeListe() {
-    const mit = (f) => { const n = [besetzung?.figuren?.[besetzung.gastgeber]?.name, f.gast?.name].filter(Boolean); return n.length ? ` mit ${n.join(" und ")}` : ""; };
+    const mit =(f) => { const n = [besetzung?.figuren?.[besetzung.gastgeber]?.name, f.gast?.name].filter(Boolean); return n.length ? ` mit ${n.join(" und ")}` : ""; };
     liste.innerHTML = folgen.map((f, i) => `<article class="k da pc-folge" style="--i:${Math.min(i, 8)}" data-id="${esc(f.id)}" tabindex="0" role="button" aria-label="Folge ${f.nummer} abspielen: ${esc(f.titel)}${esc(mit(f))}">
         ${koepfe(f)}
         <span class="pc-nr"><span>${istNeu(f) ? "<b>Neu</b> · " : ""}Folge ${f.nummer}</span><i> · </i><span>${datumKurz(f.datum)} · ${Math.round(f.dauer / 60)} Min.</span></span>
         <h4>${esc(f.titel)}</h4><p>${esc(f.beschreibung)}</p>
         <span class="pc-los" aria-hidden="true">${SPIEL}</span></article>`).join("")
-      + `<div class="k da pc-folge pc-bald" aria-hidden="true"><strong>Die nächste Folge</strong><p>erscheint nächsten Montag.</p></div>`;
+      + `<div class="k da pc-folge pc-bald" aria-hidden="true"><strong>Die nächste Folge</strong><p>${esc(naechsteFolge())}</p></div>`;
     document.getElementById("pc-anzahl").textContent = folgen.length === 1 ? "1 Folge" : `${folgen.length} Folgen`;
     liste.querySelectorAll(".pc-folge[data-id]").forEach((k) => {
       const los = () => { const f = folgen.find((x) => x.id === k.dataset.id); if (f && f !== aktiv) zeigeFolge(f, true); else if (f) spielen(); buehne.scrollIntoView({ behavior: "smooth", block: "start" }); };
@@ -282,7 +298,7 @@
   // Folgen, die in der Verwaltung ausgeblendet wurden (blatt/lage.js), tauchen hier nicht auf – auch nicht über einen alten Link.
   const besetzungLaden = fetch("daten/podcast-besetzung.json", { cache: "no-cache" }).then((r) => r.json()).catch(() => null);
   Promise.all([fetch("daten/podcast.json", { cache: "no-cache" }).then((r) => r.json()), window.BONIBLATT_LAGE || Promise.resolve(null), besetzungLaden]).then(([d, lage, b]) => {
-    besetzung = b;
+    besetzung = b; pausen = (lage && lage.podcastPause) || []; termine = (d.folgen || []).map((f) => f.datum);
     const weg = new Set((lage && lage.versteckt) || []);
     folgen = (d.folgen || []).filter((f) => !weg.has(f.id)).sort((a, b) => b.datum.localeCompare(a.datum) || b.nummer - a.nummer);
     if (!folgen.length) { buehne.querySelector(".pc-text").textContent = "Die erste Folge erscheint bald."; return; }

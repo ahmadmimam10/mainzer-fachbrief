@@ -335,6 +335,22 @@ textarea:focus,.pthema input:focus,.pthema select:focus,input[type=password]:foc
 [data-p=loeschen]:hover:not(:disabled){background:var(--rot)!important;box-shadow:inset 0 0 0 1.5px var(--rot)!important;color:#fff7f2!important}
 form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
 .pthema.neu{background:transparent;border:2px dashed rgba(31,28,24,.2);padding:20px 22px}
+/* Gesprächspartner und Länge nebeneinander; der eigene Gast klappt darunter auf (Linie links = gehört zur Auswahl) */
+.pthema .pt-zeile{display:grid;grid-template-columns:minmax(0,1fr) 172px;gap:0 12px;align-items:end}
+.pthema .pt-eigen{margin-top:2px;padding:0 0 2px 16px;border-left:3px solid color-mix(in srgb,var(--akz) 38%,transparent)}
+.pthema .pt-eigen[hidden]{display:none}
+.pthema .pt-eigen .klein{margin-top:10px}
+.pthema .pt-gast{margin:12px 0 0;padding:11px 15px;border-radius:16px;background:var(--flaeche);font-size:14px;line-height:1.5;color:var(--leise);white-space:pre-wrap;overflow-wrap:anywhere;max-width:80ch}
+.pthema .pt-gast b{color:var(--tinte);font-weight:650}
+/* Fahrplan: die nächsten Montage, einzeln aussetzbar */
+.fahrplan{list-style:none;margin:4px 0 0;padding:0;display:grid}
+.fahrplan li{display:grid;grid-template-columns:8.6em minmax(0,1fr) auto;gap:3px 16px;align-items:center;padding:11px 0;border-top:1px solid var(--linie)}
+.fahrplan li:first-child{border-top:0}
+.fahrplan time{font-weight:650;font-size:14.5px;white-space:nowrap}
+.fahrplan span{font-size:14.5px;line-height:1.4;overflow-wrap:anywhere}
+.fahrplan span small{display:block;color:var(--leise);font-size:12.5px}
+.fahrplan li.aus time{color:var(--leise);text-decoration:line-through;text-decoration-color:rgba(31,28,24,.35)}
+.fahrplan li.aus span,.fahrplan li.da span{color:var(--leise)}
 
 /* Quellen */
 .ampel{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:9px;background:var(--gruen);vertical-align:1px}
@@ -431,6 +447,10 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
   .weg{grid-template-columns:1fr}.weg div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 6px;padding:14px 16px}.weg div::before{grid-row:span 2;font-size:34px;margin:0}
   .pthema.neu{padding:16px}
   .pthema .fuss button:not([data-p]){flex:1 1 auto}
+  .pthema .pt-zeile{grid-template-columns:minmax(0,1fr)}.pthema .pt-zeile input{max-width:150px}
+  .pthema .pt-eigen{padding-left:13px}
+  .fahrplan li{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+  .fahrplan time{grid-column:1}.fahrplan span{grid-column:1;grid-row:2}.fahrplan li>button{grid-column:2;grid-row:1/3}
   /* Quellen am Handy: je Quelle ein Block statt sechs enger Spalten */
   .qtab thead{display:none}
   .qtab,.qtab tbody{display:block}
@@ -515,7 +535,7 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
 
 <section id="podcast">
   <h2>Podcast-<i>Themen</i></h2>
-  <p class="unter">Jeden Montag erscheint mit der Ausgabe eine neue Folge von „Zwischen den Zeilen“. Plane hier die Themen der nächsten Wochen, jedes mit eigenen Anweisungen an die KI. Die Redaktion nimmt immer das oberste offene Thema; ist die Liste leer, wählt sie ein prominentes Thema aus den Nachrichten, möglichst nah am Alltag der Jugendhilfeplanung.</p>
+  <p class="unter">Jeden Montag erscheint mit der Ausgabe eine neue Folge von „Zwischen den Zeilen“. Plane hier die Themen der nächsten Wochen, jedes mit eigenen Anweisungen an die KI – auf Wunsch mit einer anderen Länge oder einem selbst ausgedachten Gast. Die Redaktion nimmt immer das oberste offene Thema; ist die Liste leer, wählt sie selbst ein Thema nah am Alltag der Jugendhilfeplanung. Brauchst du eine Pause, setzt du einzelne Montage aus.</p>
   <p class="meldung" id="p-meldung" role="alert"></p>
   <div id="p-inhalt"><div class="karte"><p class="leer">Lädt …</p></div></div>
 </section>
@@ -1020,12 +1040,26 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
     document.querySelectorAll("#innen section").forEach(s => ob.observe(s));
   }
 
-  /* ---------- Podcast-Themen (Cloudflare /admin/podcast → daten/podcast-themen.json → Wochenroutine montags 2 Uhr) ----------
-     Liste in Reihenfolge: Jeden Montag nimmt die Redaktion das oberste Thema, das noch keine Folge hat (folge.json → themaId). */
-  let THEMEN = [], PFOLGEN = null, BESETZUNG = null, bearbeite = null;
+  /* ---------- Podcast-Themen (Cloudflare /admin/podcast → daten/podcast-themen.json → Wochenroutine sonntags 22 Uhr) ----------
+     Liste in Reihenfolge: Jeden Montag nimmt die Redaktion das oberste Thema, das noch keine Folge hat (folge.json → themaId).
+     Dazu „aussetzen“: Montage ohne Folge – die Themen rücken dann eine Woche nach hinten. Je Thema auf Wunsch eine Länge (minuten)
+     und statt der Mitmoderation ein eigener, ausgedachter Gast (eigenerGast, gastStimme). Kennt der Dienst das noch nicht (alter Stand:
+     kein „aussetzen“ in der Antwort), bleiben diese Felder weg – er würde sie stillschweigend verwerfen. */
+  let THEMEN = [], AUSSETZEN = [], PFOLGEN = null, BESETZUNG = null, bearbeite = null, NEU_DIENST = false;
   const gaeste = () => Object.entries((BESETZUNG && BESETZUNG.figuren) || {}).filter(([k, f]) => k !== ((BESETZUNG && BESETZUNG.gastgeber) || "JONAS") && f.bereit !== false);
   const gastName = k => { const f = ((BESETZUNG && BESETZUNG.figuren) || {})[k]; return f ? `${f.name} · ${f.rolle}` : k; };
-  const gastWahl = wert => `<label>Moderiert mit Jonas <small>(wer aus dem Jugendamt mitmoderiert)</small><select name="gast"><option value="">passend zum Thema – wählt die Redaktion</option>${gaeste().map(([k, f]) => `<option value="${esc(k)}"${k === wert ? " selected" : ""}>${esc(f.name)} – ${esc(f.rolle)}</option>`).join("")}</select></label>`;
+  const gaststimmen = () => Object.entries((BESETZUNG && BESETZUNG.gaststimmen) || {});
+  const gastWahl = (t = {}) => {
+    const eigen = NEU_DIENST && !!t.eigenerGast;
+    const wahl = `<label>Mit Jonas im Gespräch <small>(${NEU_DIENST ? "Mitmoderation oder eigener Gast" : "wer aus dem Jugendamt mitmoderiert"})</small><select name="gast"><option value="">passend zum Thema – wählt die Redaktion</option>${gaeste().map(([k, f]) => `<option value="${esc(k)}"${!eigen && k === t.gast ? " selected" : ""}>${esc(f.name)} – ${esc(f.rolle)}</option>`).join("")}${NEU_DIENST ? `<option value="eigen"${eigen ? " selected" : ""}>Eigener Gast – selbst beschreiben …</option>` : ""}</select></label>`;
+    if (!NEU_DIENST) return wahl;
+    return `<div class="pt-zeile">${wahl}<label>Länge <small>(Minuten)</small><input name="minuten" type="number" inputmode="numeric" min="8" max="45" step="1" placeholder="20–25" value="${esc(t.minuten || "")}"></label></div>
+        <div class="pt-eigen"${eigen ? "" : " hidden"}>
+          <label>Wer ist der Gast? <small>(Rolle oder Beruf, wie er oder sie so drauf ist, was er oder sie mitbringt – gern mit Namen)</small><textarea name="eigenerGast" maxlength="1500" placeholder="z. B. Familienrichterin, Mitte fünfzig, ruhig und sehr genau, erklärt gern an Beispielen und hält wenig von Schlagworten. Soll erklären, wie ein Verfahren am Familiengericht abläuft und wo das Jugendamt darin vorkommt.">${esc(t.eigenerGast || "")}</textarea></label>
+          ${gaststimmen().length ? `<label>Stimme <small>(freiwillig)</small><select name="gastStimme"><option value="">passend zur Beschreibung – wählt die Redaktion</option>${gaststimmen().map(([k, s]) => `<option value="${esc(k)}"${k === t.gastStimme ? " selected" : ""}>${esc(s.name)} – ${esc(s.beschreibung)}</option>`).join("")}</select></label>` : ""}
+          <p class="klein">Eine ausgedachte Figur, keine echte Person. Sie spricht in dieser Folge statt der Mitmoderation mit Jonas, stellt sich selbst vor und erscheint nicht unter „Wer hier spricht“.</p>
+        </div>`;
+  };
   const naechsterMontag = () => { const d = new Date(HEUTE + "T12:00:00"); d.setDate(d.getDate() + (((8 - d.getDay()) % 7) || 7)); return iso(d); };
   const plusWochen = (tag, n) => { const d = new Date(tag + "T12:00:00"); d.setDate(d.getDate() + 7 * n); return iso(d); };
   const kurzTag = t => tagText(t, { weekday: "short", day: "numeric", month: "short" });
@@ -1033,68 +1067,135 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
     const benutzt = new Map(((PFOLGEN && PFOLGEN.folgen) || []).filter(f => f.themaId).map(f => [f.themaId, f]));
     return { benutzt, offen: THEMEN.filter(t => !benutzt.has(t.id)), erschienen: THEMEN.filter(t => benutzt.has(t.id)) };
   };
-  function podcastMalen() {
-    const { benutzt, offen, erschienen } = themenTeilen(), m = naechsterMontag();
-    kachel("podcast", offen.length ? `${offen.length} geplant` : "leer", offen.length ? `als Nächstes (${kurzTag(m)}): ${offen[0].thema.length > 30 ? offen[0].thema.slice(0, 29) + "…" : offen[0].thema}` : "die Redaktion wählt selbst", offen.length ? "gut" : "");
+  // Die nächsten Montage ab dem kommenden: schon erschienen (eine Folge trägt das Datum), ausgesetzt oder mit dem nächsten offenen
+  // Thema (null = die Redaktion wählt) – wie podcast/werkzeuge/plan.mjs → fahrplan. „termine“: der Erscheinungstag je offenem Thema.
+  const fahrplan = (offen, wochen) => {
+    const aus = new Set(AUSSETZEN), folgen = (PFOLGEN && PFOLGEN.folgen) || [], rest = offen.slice(), zeilen = [];
+    for (let i = 0, t = naechsterMontag(); i < wochen; i++, t = plusWochen(t, 1)) {
+      const da = folgen.find(f => f.datum === t);
+      zeilen.push(da ? { t, da } : aus.has(t) ? { t, aus: true } : { t, thema: rest.shift() || null });
+    }
+    return zeilen;
+  };
+  const termine = anzahl => {
+    const aus = new Set(AUSSETZEN), da = new Set(((PFOLGEN && PFOLGEN.folgen) || []).map(f => f.datum)), r = [];
+    for (let t = naechsterMontag(), n = 0; r.length < anzahl && n < 400; t = plusWochen(t, 1), n++) if (!aus.has(t) && !da.has(t)) r.push(t);
+    return r;
+  };
+  const extras = t => [t.eigenerGast ? "mit eigenem Gast" : t.gast ? "mit " + ((((BESETZUNG && BESETZUNG.figuren) || {})[t.gast] || {}).name || t.gast) : "", t.minuten ? `etwa ${t.minuten} Minuten` : ""].filter(Boolean).join(" · ");
+  // Neu zeichnen, ohne angefangene Eingaben zu verlieren (z. B. nach „Aussetzen“ oder ↑↓) – außer im Formular, das gerade gespeichert wurde
+  function podcastMalen(gespeichert) {
+    const eingaben = [...$("#p-inhalt").querySelectorAll("form.pthema")].filter(f => f.dataset.id !== gespeichert).map(f => [f.dataset.id, [...f.elements].filter(e => e.name).map(e => [e.name, e.value])]);
+    const { benutzt, offen, erschienen } = themenTeilen(), tage = termine(offen.length + 1), m = naechsterMontag();
+    const vorn = AUSSETZEN.includes(m) ? `${kurzTag(m)} ausgesetzt · weiter ${kurzTag(tage[0])}` : "";
+    kachel("podcast", offen.length ? `${offen.length} geplant` : "leer", vorn || (offen.length ? `als Nächstes (${kurzTag(tage[0])}): ${offen[0].thema.length > 30 ? offen[0].thema.slice(0, 29) + "…" : offen[0].thema}` : "die Redaktion wählt selbst"), offen.length ? "gut" : "");
     const karte = (t, i) => {
-      const wann = `${i + 1}. · ${kurzTag(plusWochen(m, i))}`;
+      const wann = `${i + 1}. · ${kurzTag(tage[i])}`, stimme = t.gastStimme && ((BESETZUNG && BESETZUNG.gaststimmen) || {})[t.gastStimme];
       if (bearbeite === t.id) return `<form class="karte breit pthema" data-id="${esc(t.id)}">
         <p style="margin:0"><span class="marke">${esc(wann)}</span><span class="marke">wird bearbeitet</span></p>
         <label>Thema<input name="thema" maxlength="300" autocomplete="off" value="${esc(t.thema)}"></label>
         <label>Anweisungen an die KI <small>(Blickwinkel, Schwerpunkte, Quellen, was unbedingt hinein soll – oder was nicht)</small><textarea name="anweisungen" maxlength="3000">${esc(t.anweisungen)}</textarea></label>
-        ${gastWahl(t.gast || "")}
+        ${gastWahl(t)}
         <div class="fuss"><button type="submit">Speichern</button><button type="button" class="leicht" data-p="abbrechen">Abbrechen</button></div></form>`;
       return `<div class="karte breit pthema abgegeben" data-id="${esc(t.id)}">
-        <p style="margin:0"><span class="marke${i === 0 ? " gruen" : ""}">${esc(wann)}${i === 0 ? " · als Nächstes" : ""}</span><span class="marke">${t.gast ? "mit " + esc(gastName(t.gast)) : "Mitmoderation passend zum Thema"}</span><span class="marke">gespeichert ${esc(uhrUndTag(t.geaendert || t.erstellt))}</span></p>
+        <p style="margin:0"><span class="marke${i === 0 ? " gruen" : ""}">${esc(wann)}${i === 0 ? " · als Nächstes" : ""}</span><span class="marke">${t.eigenerGast ? "mit eigenem Gast" : t.gast ? "mit " + esc(gastName(t.gast)) : "Mitmoderation passend zum Thema"}</span>${t.minuten ? `<span class="marke">etwa ${esc(t.minuten)} Minuten</span>` : ""}<span class="marke">gespeichert ${esc(uhrUndTag(t.geaendert || t.erstellt))}</span></p>
         <h3 class="pt-titel">${esc(t.thema)}</h3>
         ${t.anweisungen ? `<p class="pt-anw">${esc(t.anweisungen)}</p>` : `<p class="pt-anw leer">Keine Anweisungen – die Redaktion folgt dem Leitfaden.</p>`}
+        ${t.eigenerGast ? `<p class="pt-gast"><b>Eigener Gast${stimme ? ` · Stimme: ${esc(stimme.name)}` : ""}</b>\n${esc(t.eigenerGast)}</p>` : ""}
         <div class="fuss"><button type="button" class="leicht" data-p="hoch" aria-label="Früher drankommen" title="Früher drankommen"${i === 0 ? " disabled" : ""}>↑</button><button type="button" class="leicht" data-p="runter" aria-label="Später drankommen" title="Später drankommen"${i === offen.length - 1 ? " disabled" : ""}>↓</button><button type="button" class="leicht" data-p="bearbeiten">Bearbeiten</button><button type="button" class="leicht" data-p="loeschen">Löschen</button></div></div>`;
     };
+    const plan = NEU_DIENST
+      ? `<div class="karte breit"><h3>Die nächsten Montage</h3><ul class="fahrplan">${fahrplan(offen, 6).map(z => z.da
+          ? `<li class="da"><time datetime="${z.t}">${esc(kurzTag(z.t))}</time><span>Folge ${esc(z.da.nummer)}: ${esc(z.da.titel)}<small>schon erschienen</small></span></li>`
+          : z.aus ? `<li class="aus"><time datetime="${z.t}">${esc(kurzTag(z.t))}</time><span>Keine Folge – ausgesetzt</span><button type="button" class="leicht" data-p="einplanen" data-tag="${z.t}">Wieder einplanen</button></li>`
+          : `<li><time datetime="${z.t}">${esc(kurzTag(z.t))}</time><span>${z.thema ? esc(z.thema.thema) + (extras(z.thema) ? `<small>${esc(extras(z.thema))}</small>` : "") : "Thema wählt die Redaktion"}</span><button type="button" class="leicht" data-p="aussetzen" data-tag="${z.t}">Aussetzen</button></li>`).join("")}</ul>
+          <p class="klein" style="margin-top:12px">Ausgesetzt heißt: An diesem Montag kommt keine Folge, die Themen rücken eine Woche nach hinten. Was bis Sonntag 21:30 Uhr gespeichert ist, gilt schon für den Montag danach.</p></div>`
+      : `<div class="karte breit"><p class="leer">Aussetzen, eine eigene Länge und ein eigener Gast brauchen den neuen Stand des Dienstes: einmal am PC im Ordner cloudflare/bestenliste „npx.cmd wrangler deploy“ ausführen, dann erscheinen sie hier.</p></div>`;
     const letzte = PFOLGEN && PFOLGEN.folgen && PFOLGEN.folgen[0];
     $("#p-inhalt").innerHTML = `<div class="raster">
+      ${plan}
       ${offen.map(karte).join("") || `<div class="karte breit"><p class="leer">Noch keine Themen geplant – dann wählt die Redaktion jeden Montag selbst ein prominentes Thema der letzten Wochen, möglichst nah am Alltag der Jugendhilfeplanung.</p></div>`}
       <form class="karte breit pthema neu" data-id="">
-        <p style="margin:0"><span class="marke">Neues Thema</span><span class="marke">kommt ans Ende · ${esc(kurzTag(plusWochen(m, offen.length)))}</span></p>
+        <p style="margin:0"><span class="marke">Neues Thema</span><span class="marke">kommt ans Ende · ${esc(kurzTag(tage[offen.length]))}</span></p>
         <label>Thema<input name="thema" maxlength="300" autocomplete="off" placeholder="z. B. Neue Zahlen zu Inobhutnahmen – was heißt das für die Planung?"></label>
         <label>Anweisungen an die KI <small>(freiwillig)</small><textarea name="anweisungen" maxlength="3000" placeholder="z. B. Schwerpunkt Rheinland-Pfalz, die Landesstatistik einbeziehen, eher kritisch, Mira soll erklären, wie der Bereitschaftsdienst abläuft …"></textarea></label>
-        ${gastWahl("")}
+        ${gastWahl({})}
         <div class="fuss"><button type="submit">Zur Liste hinzufügen</button></div>
-        <p class="klein">Jeden Montag um 2 Uhr nimmt die Redaktion das oberste Thema – Änderungen bis Sonntagabend kommen sicher an. Die Anweisungen befolgt sie, soweit sie mit dem Leitfaden vereinbar sind; Richtigkeit geht immer vor. Themen und Anweisungen werden im öffentlichen Repository gespeichert (daten/podcast-themen.json) und sind dort lesbar.</p>
+        <p class="klein">Sonntags um 22 Uhr schreibt die Redaktion die Folge für den Montag danach und nimmt das oberste Thema – was bis 21:30 Uhr gespeichert ist, kommt sicher an. Die Anweisungen befolgt sie, soweit sie mit dem Leitfaden vereinbar sind; Richtigkeit geht immer vor. Ohne Angabe dauert eine Folge wie üblich 20 bis 25 Minuten, eine Wunschlänge hält sie ungefähr ein. Themen, Anweisungen und die Beschreibung eines eigenen Gasts werden im öffentlichen Repository gespeichert (daten/podcast-themen.json) und sind dort lesbar.</p>
       </form>
       ${erschienen.length ? `<div class="karte breit"><h3>Schon als Folge erschienen</h3><ul class="balken">${erschienen.map(t => { const f = benutzt.get(t.id); return `<li data-id="${esc(t.id)}"><span>${esc(tagText(f.datum))} · Folge ${esc(f.nummer)}${f.gast ? " mit " + esc(f.gast.name) : ""} – ${esc(t.thema)}</span><button type="button" class="leicht" data-p="loeschen">Entfernen</button></li>`; }).join("")}</ul></div>` : ""}
       ${letzte ? `<div class="karte"><h3>Zuletzt erschienen</h3><p style="margin:0;font-size:15px"><a href="podcast.html" target="_blank" rel="noopener">Folge ${esc(letzte.nummer)}: ${esc(letzte.titel)}</a></p><p class="leer" style="font-size:13px;margin-top:6px">${esc(tagText(letzte.datum, { weekday: "long", day: "numeric", month: "long" }))} · ${Math.round((letzte.dauer || 0) / 60)} Minuten</p></div>` : ""}
     </div>`;
+    for (const [id, werte] of eingaben) {
+      const f = $(`#p-inhalt form.pthema[data-id="${CSS.escape(id)}"]`); if (!f) continue;
+      for (const [n, v] of werte) if (f.elements[n]) f.elements[n].value = v;
+      const box = f.querySelector(".pt-eigen"); if (box && f.elements.gast) box.hidden = f.elements.gast.value !== "eigen";
+    }
   }
-  async function themenSpeichern(neu) {
+  const zumDienst = t => ({ id: t.id || "", thema: t.thema, anweisungen: t.anweisungen || "", gast: t.eigenerGast ? "" : t.gast || "",
+    ...(NEU_DIENST ? { eigenerGast: t.eigenerGast || "", gastStimme: t.eigenerGast ? t.gastStimme || "" : "", minuten: t.minuten || "" } : {}) });
+  // Speichert die ganze Liste (der Dienst will sie immer vollständig), auf Wunsch mit neuen ausgesetzten Montagen.
+  // quelle = data-id des Formulars, das gespeichert wurde ("" = neues Thema): Es wird danach geschlossen bzw. geleert.
+  // Meldung zu einem Formular erscheint direkt über seinen Knöpfen (das Formular steht oft weit unten), sonst oben im Abschnitt
+  function podcastMeldung(text, id) {
+    document.querySelectorAll("#p-inhalt .pthema .meldung").forEach(m => m.remove()); $("#p-meldung").textContent = "";
+    if (!text) return;
+    const f = id === undefined ? null : $(`#p-inhalt form.pthema[data-id="${CSS.escape(id)}"]`);
+    if (!f) { $("#p-meldung").textContent = text; return; }
+    const p = document.createElement("p"); p.className = "meldung"; p.setAttribute("role", "alert"); p.textContent = text;
+    f.querySelector(".fuss").before(p);
+  }
+  async function themenSpeichern(neu, { aussetzen, quelle } = {}) {
     const knoepfe = $("#p-inhalt").querySelectorAll("button");
-    knoepfe.forEach(k => { k.disabled = true; }); $("#p-meldung").textContent = "";
+    knoepfe.forEach(k => { k.disabled = true; }); podcastMeldung("");
     try {
-      const r = await fetch(`${DIENST}/admin/podcast`, { method: "POST", headers: { Authorization: "Bearer " + encodeURIComponent(pw), "Content-Type": "application/json" }, body: JSON.stringify({ themen: neu.map(t => ({ id: t.id || "", thema: t.thema, anweisungen: t.anweisungen || "", gast: t.gast || "" })) }) });
+      const r = await fetch(`${DIENST}/admin/podcast`, { method: "POST", headers: { Authorization: "Bearer " + encodeURIComponent(pw), "Content-Type": "application/json" }, body: JSON.stringify({ themen: neu.map(zumDienst), ...(aussetzen && NEU_DIENST ? { aussetzen } : {}) }) });
       const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.fehler || "Speichern hat nicht geklappt.");
-      THEMEN = d.themen || []; bearbeite = null; podcastMalen();
-    } catch (x) { $("#p-meldung").textContent = x.message || "Speichern hat nicht geklappt."; knoepfe.forEach(k => { k.disabled = false; }); }
+      THEMEN = d.themen || []; if (NEU_DIENST && Array.isArray(d.aussetzen)) AUSSETZEN = d.aussetzen;
+      if (quelle !== undefined && quelle === bearbeite) bearbeite = null;
+      podcastMalen(quelle);
+    } catch (x) { podcastMeldung(x.message || "Speichern hat nicht geklappt.", quelle); knoepfe.forEach(k => { k.disabled = false; }); }
   }
   $("#p-inhalt").addEventListener("click", e => {
     const b = e.target.closest("button[data-p]"); if (!b) return;
     const id = (b.closest("[data-id]") || {}).dataset?.id || "", { offen, erschienen } = themenTeilen(), i = offen.findIndex(t => t.id === id);
     if (b.dataset.p === "bearbeiten") { bearbeite = id; podcastMalen(); const f = $(`#p-inhalt form[data-id="${CSS.escape(id)}"] input`); if (f) { f.focus(); f.setSelectionRange(f.value.length, f.value.length); } }
-    else if (b.dataset.p === "abbrechen") { bearbeite = null; podcastMalen(); }
+    else if (b.dataset.p === "abbrechen") { const alt = bearbeite; bearbeite = null; podcastMalen(alt); }
     else if (b.dataset.p === "hoch" && i > 0) { [offen[i - 1], offen[i]] = [offen[i], offen[i - 1]]; themenSpeichern([...offen, ...erschienen]); }
     else if (b.dataset.p === "runter" && i >= 0 && i < offen.length - 1) { [offen[i + 1], offen[i]] = [offen[i], offen[i + 1]]; themenSpeichern([...offen, ...erschienen]); }
-    else if (b.dataset.p === "loeschen") { const t = THEMEN.find(x => x.id === id); if (t && confirm(`„${t.thema}“ aus der Liste löschen?`)) themenSpeichern(THEMEN.filter(x => x.id !== id)); }
+    else if (b.dataset.p === "loeschen") { const t = THEMEN.find(x => x.id === id); if (t && confirm(`„${t.thema}“ aus der Liste löschen?`)) themenSpeichern(THEMEN.filter(x => x.id !== id), { quelle: bearbeite === id ? id : undefined }); }
+    else if (b.dataset.p === "aussetzen" || b.dataset.p === "einplanen") {
+      const tag = b.dataset.tag, neu = b.dataset.p === "aussetzen" ? [...AUSSETZEN, tag] : AUSSETZEN.filter(x => x !== tag);
+      themenSpeichern(THEMEN, { aussetzen: [...new Set(neu)].sort() });
+    }
+  });
+  // „Eigener Gast“ gewählt: Beschreibung und Stimme klappen auf
+  $("#p-inhalt").addEventListener("change", e => {
+    if (e.target.name !== "gast") return;
+    const box = e.target.closest("form").querySelector(".pt-eigen"); if (!box) return;
+    box.hidden = e.target.value !== "eigen";
+    if (!box.hidden && !box.querySelector("textarea").value) box.querySelector("textarea").focus();
   });
   $("#p-inhalt").addEventListener("submit", e => {
     const f = e.target.closest("form.pthema"); if (!f) return; e.preventDefault();
-    const thema = f.elements.thema.value.trim(), anweisungen = f.elements.anweisungen.value.trim(), gast = f.elements.gast ? f.elements.gast.value : "";
-    if (!thema) { $("#p-meldung").textContent = "Bitte zuerst ein Thema eintragen."; f.elements.thema.focus(); return; }
-    const id = f.dataset.id, { offen, erschienen } = themenTeilen();
-    themenSpeichern(id ? THEMEN.map(t => t.id === id ? { ...t, thema, anweisungen, gast } : t) : [...offen, { id: "", thema, anweisungen, gast }, ...erschienen]);
+    const wert = n => f.elements[n] ? String(f.elements[n].value).trim() : "", meldung = (text, feld) => { podcastMeldung(text, f.dataset.id); if (f.elements[feld]) f.elements[feld].focus(); };
+    const thema = wert("thema"), anweisungen = wert("anweisungen");
+    let gast = wert("gast"), eigenerGast = "", gastStimme = "";
+    if (!thema) return meldung("Bitte zuerst ein Thema eintragen.", "thema");
+    if (gast === "eigen") {
+      gast = ""; eigenerGast = wert("eigenerGast"); gastStimme = wert("gastStimme");
+      if (eigenerGast.length < 10) return meldung("Beschreibe den eigenen Gast in ein, zwei Sätzen: wer er oder sie ist und wie er oder sie so drauf ist.", "eigenerGast");
+    }
+    const roh = wert("minuten").replace(",", "."), minuten = roh ? Math.round(Number(roh)) : 0;
+    if (roh && !(minuten >= 8 && minuten <= 45)) return meldung("Die Länge geht von 8 bis 45 Minuten – leer lassen heißt wie üblich 20 bis 25.", "minuten");
+    const id = f.dataset.id, { offen, erschienen } = themenTeilen(), neu = { thema, anweisungen, gast, eigenerGast, gastStimme, minuten: minuten || "" };
+    themenSpeichern(id ? THEMEN.map(t => t.id === id ? { ...t, ...neu } : t) : [...offen, { id: "", ...neu }, ...erschienen], { quelle: id });
   });
   async function podcastZeigen() {
-    const [themen, folgen] = await Promise.all([fetch(`${DIENST}/admin/podcast`, mitPw()).then(r => r.ok ? r.json() : null).catch(() => null), json("daten/podcast.json").catch(() => null)]);
-    PFOLGEN = folgen; BESETZUNG = await json("daten/podcast-besetzung.json").catch(() => null);
+    const [themen, folgen, besetzung] = await Promise.all([fetch(`${DIENST}/admin/podcast`, mitPw()).then(r => r.ok ? r.json() : null).catch(() => null), json("daten/podcast.json").catch(() => null), json("daten/podcast-besetzung.json").catch(() => null)]);
+    PFOLGEN = folgen; BESETZUNG = besetzung;
     if (!themen || !Array.isArray(themen.themen)) { kachel("podcast", "?", "Themen gerade nicht abrufbar", "achtung"); $("#p-inhalt").innerHTML = `<div class="karte"><p class="leer">Die Themenliste ist gerade nicht abrufbar.</p></div>`; return; }
-    THEMEN = themen.themen; podcastMalen();
+    THEMEN = themen.themen; NEU_DIENST = Array.isArray(themen.aussetzen); AUSSETZEN = NEU_DIENST ? themen.aussetzen.slice().sort() : []; podcastMalen();
   }
 
   /* ---------- Steuerung: Pause, Folgen ausblenden, Bestenliste, Rückmeldungen (Dienst: /admin/lage, /admin/liste, /admin/rueck) ---------- */
@@ -1150,11 +1251,14 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
     // Ersatz-Zeitgeber (Cloudflare): sein letzter Blick; 404 = der Dienst läuft noch auf dem Stand vor dem Zeitgeber
     const zeitgeber = fetch(DIENST + "/zeitgeber").then(r => r.ok ? r.json() : r.status === 404 ? { alt: true } : null).catch(() => null);
     const [ausgabe, skript, aufnahme, qm, abruf, seite, stimmen, zg] = await Promise.all([stand("daten/ausgaben"), stand("podcast/folgen"), lauf("podcast.yml"), stand("daten/qm-notizen.json"), lauf("sammeln.yml"), lauf("seite.yml"), lauf("stimmen.yml"), zeitgeber]);
+    // War der letzte Montag in der Verwaltung ausgesetzt (Podcast-Themen), ist beim Podcast nichts überfällig.
+    const pSoll = soll([1], 4), pTag = pSoll && new Date(pSoll).toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" }), pAus = !!pTag && AUSSETZEN.includes(pTag);
+    const pHinweis = pAus ? ` · ${kurzTag(pTag)} ausgesetzt` : "";
     const WT = [1, 2, 3, 4, 5], zeilen = [
       ["Morgenausgabe", "Claude · werktags bis 6.30 Uhr", ausgabe, soll(WT, 6.5), 3],
       // Der Podcast läuft seit 1.12.2026 schon sonntags ab 22 Uhr (Aufnahme direkt danach): Der Lauf zählt, wenn er nach Sonntag 20 Uhr kam
-      ["Podcast: Skript", "Claude · sonntags 22 Uhr, spätestens montags 4 Uhr", skript, soll([1], 4), 8],
-      ["Podcast: Aufnahme und Veröffentlichung", "GitHub · direkt nach dem Skript, spätestens montags 5 Uhr", aufnahme, soll([1], 5), 9],
+      ["Podcast: Skript", "Claude · sonntags 22 Uhr, spätestens montags 4 Uhr" + pHinweis, skript, pAus ? null : pSoll, 8],
+      ["Podcast: Aufnahme und Veröffentlichung", "GitHub · direkt nach dem Skript, spätestens montags 5 Uhr" + pHinweis, aufnahme, pAus ? null : soll([1], 5), 9],
       ["Qualitätssicherung", "Claude · montags bis 8 Uhr", qm, soll([1], 8), 2],
       ["Quellen abrufen", "GitHub · mindestens alle acht Stunden", abruf, Date.now(), 8],
       ["Stimmen und Themen holen", "GitHub · mindestens einmal am Tag", stimmen, Date.now(), 30],
@@ -1205,7 +1309,7 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
       ["Schnelle Feeds", `stündlich – nur ${schnell.length === 1 ? "ein Feed" : schnell.length + " Feeds"}, die sich schneller drehen`, "GitHub", stuendlich, "var(--blau)"],
       ["Morgenausgabe", "Mo–Fr – frischen Abruf anstoßen, sichten, auswählen, schreiben, „Was geht?“, Tagesbericht", "Claude · GitHub", [5 + 7 / 60], "var(--gold)"],
       ["Nachlauf", "Mo–Fr – prüft, ob die Ausgabe da ist, und holt sie sonst nach", "Claude", [6], "var(--gold)"],
-      ["Podcast", "sonntags 22 Uhr – Themenliste holen, oberstes Thema (sonst selbst gewählt), Recherche, Skript; danach Aufnahme und Veröffentlichung. Die Folge trägt das Datum vom Montag.", "Claude · GitHub · ElevenLabs", [22, 22.6], "var(--rot)"],
+      ["Podcast", "sonntags 22 Uhr – Themenliste holen, oberstes Thema (sonst selbst gewählt), Recherche, Skript; danach Aufnahme und Veröffentlichung. Die Folge trägt das Datum vom Montag. Ist der Montag ausgesetzt, hört der Lauf gleich auf.", "Claude · GitHub · ElevenLabs", [22, 22.6], "var(--rot)"],
       ["Vertonen und veröffentlichen", "nach jeder Ausgabe – Hörfassungen mit wechselnden Stimmen, Seite neu", "GitHub · ElevenLabs", [5.6], "var(--gruen)"],
       ["Qualitätssicherung", "montags – Quellen reparieren, Abruftakt und Webseite prüfen", "Claude", [6.5], "var(--gold)"],
       ["DeepSeek-Schattenlauf", "Mo–Fr direkt nach der Morgenausgabe, 25 Ausgaben lang (bis Ende Dezember) – nur zum Vergleich", "GitHub · DeepSeek", [5.75], "var(--blau)"],
@@ -1223,7 +1327,8 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
       const s = await statistik(vorTagen(29), iso(new Date()));
       $("#tor").hidden = true; $("#innen").hidden = false; document.body.classList.remove("zu");
       $("#kopf-stand").textContent = "Stand: " + new Date().toLocaleString("de-DE", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) + " Uhr";
-      besucheZeigen(s); berichtZeigen(); steuerungZeigen(); podcastZeigen(); qmZeigen(); leserZeigen(); quellenZeigen(); verbrauchZeigen(); vergleichZeigen(); systemZeigen(); ablaufZeigen().then(lebenszeichenZeigen, lebenszeichenZeigen); leisteBeobachten();
+      // Die Lebenszeichen warten auch auf die Podcast-Themen: ein ausgesetzter Montag ist kein überfälliger Lauf
+      besucheZeigen(s); berichtZeigen(); steuerungZeigen(); const podcastFertig = podcastZeigen(); qmZeigen(); leserZeigen(); quellenZeigen(); verbrauchZeigen(); vergleichZeigen(); systemZeigen(); Promise.allSettled([ablaufZeigen(), podcastFertig]).then(lebenszeichenZeigen); leisteBeobachten();
     } catch (err) { pw = ""; $("#tor-meldung").textContent = err.message === "Failed to fetch" ? "Der Dienst ist nicht erreichbar." : err.message; }
   });
 })();

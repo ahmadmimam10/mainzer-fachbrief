@@ -170,5 +170,31 @@
    "farbe": 2,
    "bild": "bilder/figuren/mariana.webp?v=1c3f1a02"
   }
+ },
+ "gaststimmen": {
+  "frau-aelter": {
+   "name": "Frau, eher älter",
+   "beschreibung": "ruhig, erfahren, besonnen"
+  },
+  "frau-mitte": {
+   "name": "Frau, mittleres Alter",
+   "beschreibung": "direkt, klar, im Gespräch zu Hause"
+  },
+  "frau-jung": {
+   "name": "Frau, eher jung",
+   "beschreibung": "natürlich, unaufgeregt"
+  },
+  "mann-aelter": {
+   "name": "Mann, eher älter",
+   "beschreibung": "reif, lebhaft, mit Erfahrung in der Stimme"
+  },
+  "mann-mitte": {
+   "name": "Mann, mittleres Alter",
+   "beschreibung": "locker, echt, gesprächig"
+  },
+  "mann-jung": {
+   "name": "Mann, eher jung",
+   "beschreibung": "zugewandt, selbstbewusst"
+  }
  }
 }

@@ -17,7 +17,7 @@ import { readdir } from "node:fs/promises";
 import path from "node:path";
 import { ROOT, readJson, writeJson } from "./lib.mjs";
 
-const DIENST = "https://boniblatt-bestenliste.ahmadmimam10.workers.dev";
+const DIENST = /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(process.env.BONIBLATT_DIENST || "") ? process.env.BONIBLATT_DIENST : "https://boniblatt-bestenliste.ahmadmimam10.workers.dev";   // Umleitung nur für lokale Tests
 const argv = process.argv.slice(2), befehl = argv.find(a => !a.startsWith("--")) || "abgleich";
 const wert = n => (argv.find(a => a.startsWith(`--${n}=`)) || "").split("=")[1] || "";
 const ALS_JSON = argv.includes("--json");
@@ -66,12 +66,23 @@ async function holen() {
   if (d.podcast && typeof d.podcast === "object") {
     const roh = Array.isArray(d.podcast) ? d.podcast   // ab 24.11.2026 abends: Liste; davor ein Thema je Montag
       : Object.entries(d.podcast).sort(([a], [b]) => a.localeCompare(b)).map(([m, e]) => ({ id: "t" + m.replace(/-/g, ""), thema: e && e.thema, anweisungen: e && e.hinweise, erstellt: e && e.eingereicht, geaendert: e && e.geaendert }));
+    // Seit 19.12.2026 je Thema auch: eigenerGast (Beschreibung einer selbst erdachten Figur statt der Mitmoderation), gastStimme, minuten (Wunschlänge)
     const themen = roh.filter(t => t && /^t[a-z0-9]{6,24}$/.test(String(t.id)) && t.thema)
-      .map(t => ({ id: String(t.id), thema: String(t.thema), anweisungen: String(t.anweisungen || ""), ...(/^[A-Z]{2,12}$/.test(String(t.gast || "")) ? { gast: String(t.gast) } : {}), erstellt: t.erstellt || "", geaendert: t.geaendert || "" }));
+      .map(t => {
+        const eigen = String(t.eigenerGast || "").trim().slice(0, 1500), minuten = Math.round(Number(t.minuten));
+        return { id: String(t.id), thema: String(t.thema), anweisungen: String(t.anweisungen || ""),
+          ...(!eigen && /^[A-Z]{2,12}$/.test(String(t.gast || "")) ? { gast: String(t.gast) } : {}),
+          ...(eigen ? { eigenerGast: eigen } : {}), ...(eigen && /^[a-z][a-z-]{2,24}$/.test(String(t.gastStimme || "")) ? { gastStimme: String(t.gastStimme) } : {}),
+          ...(minuten >= 8 && minuten <= 45 ? { minuten } : {}), erstellt: t.erstellt || "", geaendert: t.geaendert || "" };
+      });
+    // Ausgesetzte Folgen: Montage ohne Folge (nur, wenn der Dienst sie kennt – sonst bleibt der letzte Stand)
     const alt4 = await readJson("daten/podcast-themen.json", {});
-    if (JSON.stringify(alt4.themen || []) !== JSON.stringify(themen)) {
-      await writeJson("daten/podcast-themen.json", { info: "Themenliste für den Podcast „Zwischen den Zeilen“ aus der Verwaltung, in Reihenfolge. Die Wochenroutine (routinen/podcast.md) nimmt jeden Montag das oberste Thema, das noch keine Folge hat (folge.json → themaId); die Anweisungen sind redaktionelle Vorgaben des Herausgebers. Ist kein Thema offen, wählt sie selbst. Geholt von werkzeuge/stimmen.mjs.", stand: d.stand || new Date().toISOString(), themen });
-      console.log(`daten/podcast-themen.json: ${themen.length} Themen.`);
+    const aussetzen = Array.isArray(d.podcastAussetzen)
+      ? [...new Set(d.podcastAussetzen.map(String).filter(t => /^\d{4}-\d{2}-\d{2}$/.test(t) && new Date(t + "T12:00:00Z").getUTCDay() === 1))].sort()
+      : (Array.isArray(alt4.aussetzen) ? alt4.aussetzen : []);
+    if (JSON.stringify(alt4.themen || []) !== JSON.stringify(themen) || JSON.stringify(alt4.aussetzen || []) !== JSON.stringify(aussetzen)) {
+      await writeJson("daten/podcast-themen.json", { info: "Themenliste für den Podcast „Zwischen den Zeilen“ aus der Verwaltung, in Reihenfolge. Die Wochenroutine (routinen/podcast.md) nimmt jeden Montag das oberste Thema, das noch keine Folge hat (folge.json → themaId); die Anweisungen sind redaktionelle Vorgaben des Herausgebers. Ist kein Thema offen, wählt sie selbst. Je Thema außerdem möglich: gast (Mitmoderation aus podcast/besetzung.json), eigenerGast (Beschreibung einer selbst erdachten Figur, die statt der Mitmoderation spricht) mit gastStimme, minuten (gewünschte Länge, ungefähr). „aussetzen“: Montage, an denen keine Folge erscheint – die Themen rücken eine Woche nach hinten. Übersicht für einen Montag: node podcast/werkzeuge/plan.mjs. Geholt von werkzeuge/stimmen.mjs.", stand: d.stand || new Date().toISOString(), themen, aussetzen });
+      console.log(`daten/podcast-themen.json: ${themen.length} Themen, ${aussetzen.length} ausgesetzte Montage.`);
     } else console.log("Podcast-Themen unverändert.");
   }
   // Ausgeblendete Podcast-Folgen (Verwaltung → Steuerung): Die Wochenroutine bezieht sich nicht auf sie (podcast/LEITFADEN.md, „Gedächtnis“).

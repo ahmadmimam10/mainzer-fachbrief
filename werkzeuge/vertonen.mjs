@@ -101,10 +101,27 @@ async function elSpielraum() {
     const heute = new Date().toISOString().slice(0, 10), start = Date.parse(`${heute}T06:00:00Z`);
     const podcast = JSON.parse(await readFile("docs/daten/podcast.json", "utf8").catch(() => "{}"));
     const heuteSchon = (podcast.folgen || []).some(f => f.datum === heute);
-    let folgen = 0;
-    for (let t = start; t < neuAb; t += 864e5) if (new Date(t).getUTCDay() === 1 && !(t === start && heuteSchon)) folgen++;
-    const spielraum = Math.max(0, Math.floor(frei - folgen * EL_PODCAST_RESERVE));
-    console.log(`ElevenLabs: ${frei} Credits frei, Aufladung am ${new Date(neuAb).toISOString().slice(0, 10)}, bis dahin ${folgen} Podcast-Folge(n) → ${spielraum} Credits für Hörfassungen.`);
+    const montage = [];
+    for (let t = start; t < neuAb; t += 864e5) if (new Date(t).getUTCDay() === 1 && !(t === start && heuteSchon)) montage.push(new Date(t).toISOString().slice(0, 10));
+    // Plan aus der Verwaltung (podcast/werkzeuge/plan.mjs): Ein ausgesetzter Montag braucht keine Reserve, eine Wunschlänge ändert sie im
+    // Verhältnis zur üblichen Länge. Ist der Plan nicht lesbar, gilt jeder Montag mit der üblichen Reserve (wie früher).
+    let reserve = montage.length * EL_PODCAST_RESERVE, folgen = montage.length, aus = 0;
+    try {
+      const p = await import("../podcast/werkzeuge/plan.mjs");
+      if (montage.length) {
+        const zeilen = p.fahrplan(await p.planLesen(), montage[0], montage.length);
+        reserve = 0; folgen = 0;
+        for (const z of zeilen) {
+          if (z.ausgesetzt) { aus++; continue; }
+          const l = z.thema ? p.woerterFuer(z.thema.minuten) : null;
+          reserve += l && l.minuten ? EL_PODCAST_RESERVE * l.bis / p.WOERTER_STANDARD[1] : EL_PODCAST_RESERVE;
+          folgen++;
+        }
+      }
+    } catch (fehler) { console.log(`Podcast-Plan nicht lesbar (${fehler.message}) – jeder Montag mit der üblichen Reserve.`); }
+    const spielraum = Math.max(0, Math.floor(frei - reserve));
+    console.log(`ElevenLabs: ${frei} Credits frei, Aufladung am ${new Date(neuAb).toISOString().slice(0, 10)}, bis dahin ${folgen} Podcast-Folge(n)`
+      + `${aus ? ` (${aus} ausgesetzt)` : ""}, Reserve ${Math.round(reserve)} → ${spielraum} Credits für Hörfassungen.`);
     return spielraum;
   } catch (fehler) {
     console.log(`ElevenLabs: Kontingent nicht abfragbar (${fehler.message}) – ohne Podcast-Reserve weiter.`);

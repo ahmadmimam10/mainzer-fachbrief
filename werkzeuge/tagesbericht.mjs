@@ -93,7 +93,10 @@ export async function tagesbericht(datum = berlinDay(), weg = "morgenlauf") {
   if (new Date(datum + "T12:00:00Z").getUTCDay() === 1) {
     const js = await readFile(path.join(ROOT, "docs/daten/podcast.js"), "utf8").catch(() => "");
     const n = (() => { try { return JSON.parse(js.match(/BONIBLATT_PODCAST\s*=\s*(\{.*?\});/)[1]).neueste; } catch { return null; } })();
-    punkt("Podcast", n && n.datum === datum ? "gut" : "achtung", n && n.datum === datum ? `Folge ${n.nummer} „${n.titel}“ ist erschienen.` : `Montag, aber noch keine neue Folge auf der Seite${n ? ` (letzte: Folge ${n.nummer} vom ${n.datum.slice(8)}.${n.datum.slice(5, 7)}.)` : ""}. Die Produktion läuft nach der Redaktion noch etwa 15 Minuten – steht die Folge mittags nicht da, ist etwas schiefgegangen.`);
+    // In der Verwaltung ausgesetzt (daten/podcast-themen.json → „aussetzen“): Dann fehlt nichts.
+    const aus = await readFile(path.join(ROOT, "daten/podcast-themen.json"), "utf8").then(j => (JSON.parse(j).aussetzen || []).includes(datum), () => false);
+    if (aus && !(n && n.datum === datum)) punkt("Podcast", "gut", "Ausgesetzt: An diesem Montag erscheint auf Wunsch des Herausgebers keine Folge (Verwaltung, Podcast-Themen).");
+    else punkt("Podcast", n && n.datum === datum ? "gut" : "achtung", n && n.datum === datum ? `Folge ${n.nummer} „${n.titel}“ ist erschienen.` : `Montag, aber noch keine neue Folge auf der Seite${n ? ` (letzte: Folge ${n.nummer} vom ${n.datum.slice(8)}.${n.datum.slice(5, 7)}.)` : ""}. Die Produktion läuft nach der Redaktion noch etwa 15 Minuten – steht die Folge mittags nicht da, ist etwas schiefgegangen.`);
   }
 
   // ---- Verbrauch: Anteil am 5-Stunden-Kontingent (Schätzung) ----

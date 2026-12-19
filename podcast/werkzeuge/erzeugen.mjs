@@ -200,6 +200,10 @@ async function main() {
   if (await gibt(join(WERKSTATT, 'besetzung.json'))) {
     const besetzung = JSON.parse(await readFile(join(WERKSTATT, 'besetzung.json'), 'utf8'));
     for (const [k, f] of Object.entries(besetzung.figuren || {})) if (!stimmen[k] && f.stimme) stimmen[k] = f.stimme;
+    // Eigener Gast (folge.json → "gast": "GAST", "gastFigur": { "stimme": <Schlüssel aus „gaststimmen“> })
+    const meta = JSON.parse(await readFile(join(FOLGE, 'folge.json'), 'utf8').catch(() => '{}'));
+    const gs = meta.gast === 'GAST' && meta.gastFigur && (besetzung.gaststimmen || {})[meta.gastFigur.stimme];
+    if (!stimmen.GAST && gs && gs.stimme) stimmen.GAST = gs.stimme;
   }
   for (const s of sprecher) if (!stimmen[s] || /HIER/.test(stimmen[s])) { console.error(`\nIn stimmen.json fehlt die Stimmen-ID für ${s}.\n`); process.exit(1); }
 

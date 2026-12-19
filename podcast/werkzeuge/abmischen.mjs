@@ -303,9 +303,11 @@ async function main() {
   await unlink(kapitelDatei).catch(() => {});
   for (const t of teile) if (t.temp) await unlink(t.mp3).catch(() => {});
 
-  // Gast der Folge (folge.json → "gast", Schlüssel aus podcast/besetzung.json) für die Webseite
+  // Gast der Folge (folge.json → "gast", Schlüssel aus podcast/besetzung.json) für die Webseite; ein eigener Gast („GAST“) bringt
+  // Name und Rolle in „gastFigur“ mit und hat kein Porträt (die Seite zeigt dann den Anfangsbuchstaben)
   let gastInfo = null;
-  if (meta.gast) {
+  if (meta.gast === 'GAST' && meta.gastFigur && meta.gastFigur.name) gastInfo = { key: 'GAST', name: String(meta.gastFigur.name), rolle: String(meta.gastFigur.rolle || ''), eigen: true };
+  else if (meta.gast) {
     const besetzung = await readFile(join(WERKSTATT, 'besetzung.json'), 'utf8').then(JSON.parse, () => ({ figuren: {} }));
     const f = (besetzung.figuren || {})[meta.gast];
     gastInfo = f ? { key: meta.gast, name: f.name, rolle: f.rolle } : { key: meta.gast, name: meta.gast, rolle: '' };

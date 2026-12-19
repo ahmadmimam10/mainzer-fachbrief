@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Besetzung von „Zwischen den Zeilen“: Jonas ist Hauptmoderator (im Boniturm – das muss er nicht in jeder Folge sagen), je nach Thema moderiert eine zweite Person mit – als Mitmoderation, nicht als Gast. Ortsangaben gibt es nur bei Jonas (kein „Stadthaus“). Schlüssel = Sprechername im Skript. Beschreibung der Figuren: podcast/LEITFADEN.md, Abschnitt 2; „profil“ fasst sie je Figur zusammen (denkt, redet, haltung, saetze = typische Sätze, sparsam einsetzen). Stimmen bewusst natürlich, mit Charakter – keine Werbe- oder Hörbuchstimmen. veroeffentlichen.mjs schreibt eine öffentliche Fassung nach docs/daten/podcast-besetzung.json (ohne Stimmen-IDs). „vorstellung“ und „satz“ erscheinen öffentlich auf der Podcast-Seite (Abschnitt „Wer hier spricht“); Avatare: docs/bilder/figuren/<schlüssel klein>.webp. Eine Figur ohne „stimme“ kann noch nicht eingesetzt werden. Nach Änderungen: node podcast/werkzeuge/besetzung-oeffentlich.mjs WICHTIG: „profil“ ist der Grundton einer Figur, kein Drehbuch – meistens so, manchmal anders; alle Gefühle sind zulässig, die „saetze“ sind Beispiele und kein Pflichttext (LEITFADEN Abschnitt 2, „Rahmen, kein Käfig“). Die Reihenfolge hier ist die Reihenfolge auf der Podcast-Seite (Jonas und Mira bewusst nicht nebeneinander); „farbe“ (0–4) wählt die Kartenfarbe passend zum Porträt. „kante“ ist die unbequeme Seite einer Figur: selten, höchstens einmal deutlich in einer Folge, nicht in jeder Folge und nie nach Schema (LEITFADEN Abschnitt 2, „Kanten“). „glaubenssaetze“ sind die Überzeugungen einer Figur, vom Herausgeber am 30.11.2026 formuliert; sie stehen öffentlich unter jeder Figur auf der Podcast-Seite. Für das Skript sind sie Haltung, kein Text zum Einbauen (LEITFADEN Abschnitt 2, „Glaubenssätze“).",
+  "_hinweis": "Besetzung von „Zwischen den Zeilen“: Jonas ist Hauptmoderator (im Boniturm – das muss er nicht in jeder Folge sagen), je nach Thema moderiert eine zweite Person mit – als Mitmoderation, nicht als Gast. Ortsangaben gibt es nur bei Jonas (kein „Stadthaus“). Schlüssel = Sprechername im Skript. Beschreibung der Figuren: podcast/LEITFADEN.md, Abschnitt 2; „profil“ fasst sie je Figur zusammen (denkt, redet, haltung, saetze = typische Sätze, sparsam einsetzen). Stimmen bewusst natürlich, mit Charakter – keine Werbe- oder Hörbuchstimmen. veroeffentlichen.mjs schreibt eine öffentliche Fassung nach docs/daten/podcast-besetzung.json (ohne Stimmen-IDs). „vorstellung“ und „satz“ erscheinen öffentlich auf der Podcast-Seite (Abschnitt „Wer hier spricht“); Avatare: docs/bilder/figuren/<schlüssel klein>.webp. Eine Figur ohne „stimme“ kann noch nicht eingesetzt werden. Nach Änderungen: node podcast/werkzeuge/besetzung-oeffentlich.mjs WICHTIG: „profil“ ist der Grundton einer Figur, kein Drehbuch – meistens so, manchmal anders; alle Gefühle sind zulässig, die „saetze“ sind Beispiele und kein Pflichttext (LEITFADEN Abschnitt 2, „Rahmen, kein Käfig“). Die Reihenfolge hier ist die Reihenfolge auf der Podcast-Seite (Jonas und Mira bewusst nicht nebeneinander); „farbe“ (0–4) wählt die Kartenfarbe passend zum Porträt. „kante“ ist die unbequeme Seite einer Figur: selten, höchstens einmal deutlich in einer Folge, nicht in jeder Folge und nie nach Schema (LEITFADEN Abschnitt 2, „Kanten“). „glaubenssaetze“ sind die Überzeugungen einer Figur, vom Herausgeber am 30.11.2026 formuliert; sie stehen öffentlich unter jeder Figur auf der Podcast-Seite. Für das Skript sind sie Haltung, kein Text zum Einbauen (LEITFADEN Abschnitt 2, „Glaubenssätze“). „gaststimmen“ (seit 19.12.2026): Stimmen für einen eigenen Gast, den der Herausgeber in der Verwaltung beschreibt (Thema → „Eigener Gast“). Er spricht im Skript als GAST und ersetzt in dieser Folge die Mitmoderation; die Routine wählt die Stimme passend zur Beschreibung, außer die Verwaltung nennt eine (gastStimme). Name und Beschreibung der Stimmen erscheinen in der Verwaltung (öffentliche Fassung ohne Stimmen-IDs). „gehoert“: vom Herausgeber in einer Hörprobe bestätigt.",
   "gastgeber": "JONAS",
   "figuren": {
     "JONAS": {
@@ -269,6 +269,56 @@
         "Willst du mehr? Dann sag mir erst mal, wo es weniger sein soll."
       ],
       "farbe": 2
+    }
+  },
+  "gaststimmen": {
+    "frau-aelter": {
+      "name": "Frau, eher älter",
+      "beschreibung": "ruhig, erfahren, besonnen",
+      "stimme": "6BJSwM3QRbAChpMT6OLF",
+      "stimmeName": "Irene – Wise and Confident",
+      "tempo": 1,
+      "gehoert": true
+    },
+    "frau-mitte": {
+      "name": "Frau, mittleres Alter",
+      "beschreibung": "direkt, klar, im Gespräch zu Hause",
+      "stimme": "otF9rqKzRHFgfwf6serQ",
+      "stimmeName": "Dana – Deutsch Konversation",
+      "tempo": 1,
+      "gehoert": false
+    },
+    "frau-jung": {
+      "name": "Frau, eher jung",
+      "beschreibung": "natürlich, unaufgeregt",
+      "stimme": "uZCiMraXvGgdBPlDzm6l",
+      "stimmeName": "Juna – Natural, Authentic",
+      "tempo": 1,
+      "gehoert": false
+    },
+    "mann-aelter": {
+      "name": "Mann, eher älter",
+      "beschreibung": "reif, lebhaft, mit Erfahrung in der Stimme",
+      "stimme": "ukONT0PiO5smfFLmTj12",
+      "stimmeName": "Kris Klingenberg – Mature and Lively",
+      "tempo": 1,
+      "gehoert": false
+    },
+    "mann-mitte": {
+      "name": "Mann, mittleres Alter",
+      "beschreibung": "locker, echt, gesprächig",
+      "stimme": "vmVmHDKBkkCgbLVIOJRb",
+      "stimmeName": "Charlie Chatlin – Real & Casual",
+      "tempo": 1,
+      "gehoert": false
+    },
+    "mann-jung": {
+      "name": "Mann, eher jung",
+      "beschreibung": "zugewandt, selbstbewusst",
+      "stimme": "aTTiK3YzK3dXETpuDE2h",
+      "stimmeName": "Ben (frühere Stimme der Hörfassungen)",
+      "tempo": 1,
+      "gehoert": false
     }
   }
 }

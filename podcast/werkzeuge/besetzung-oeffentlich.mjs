@@ -27,7 +27,9 @@ export async function schreibeBesetzung() {
     figuren[k] = { name: f.name, rolle: f.rolle, ort: f.ort, kurz: f.kurz, themen: f.themen || [],
       vorstellung: f.vorstellung || '', glaubenssaetze: f.glaubenssaetze || [], farbe: f.farbe || 0, ...(bild ? { bild } : {}), ...(f.stimme ? {} : { bereit: false }) };
   }
-  const oeffentlich = { gastgeber: besetzung.gastgeber, figuren };
+  // Stimmen für einen eigenen Gast: nur Name und Beschreibung (die Verwaltung bietet sie zur Wahl an), keine Stimmen-IDs
+  const gaststimmen = Object.fromEntries(Object.entries(besetzung.gaststimmen || {}).filter(([, s]) => s && s.stimme).map(([k, s]) => [k, { name: s.name, beschreibung: s.beschreibung || '' }]));
+  const oeffentlich = { gastgeber: besetzung.gastgeber, figuren, ...(Object.keys(gaststimmen).length ? { gaststimmen } : {}) };
   await writeFile(join(DOCS, 'daten', 'podcast-besetzung.json'), JSON.stringify(oeffentlich, null, 1));
   return oeffentlich;
 }

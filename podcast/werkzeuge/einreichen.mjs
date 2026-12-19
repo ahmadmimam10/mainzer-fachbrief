@@ -8,6 +8,7 @@ import { readFile, readdir, access } from 'node:fs/promises';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { basename, dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { planLesen, offeneThemen, woerterFuer } from './plan.mjs';
 
 const WERKSTATT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = join(WERKSTATT, '..');
@@ -15,7 +16,11 @@ const args = process.argv.slice(2);
 const FOLGE = resolve(args.find((a) => !a.startsWith('--')) || '.');
 const NAME = basename(FOLGE);
 const PFAD = relative(REPO, FOLGE).split('\\').join('/');
-const WOERTER = [2900, 3600];          // ≈ 20–25 Minuten bei Miras und Jonas' Tempo (≈ 143–146 Wörter/min); bis 29.11.2026: 2100–2900
+// Länge: ohne Wunsch 2.900–3.600 Wörter (≈ 20–25 Minuten; bis 29.11.2026: 2100–2900). Nennt das Thema in der Verwaltung eine Länge
+// („minuten“), gilt die ungefähr – Bereich aus plan.mjs (woerterFuer). Wird unten nach dem Lesen der Themenliste festgelegt.
+let WOERTER = [2900, 3600], LAENGE = 'wie üblich 20–25 Minuten';
+const EIGEN = 'GAST';                  // Sprechername eines eigenen Gastes (Thema in der Verwaltung mit „eigenerGast“)
+const regex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const QUELLEN_MIN = 12;
 const KUERZEL_OK = new Set(['EU', 'UN', 'USA', 'OECD', 'ARD', 'ZDF', 'SWR', 'WDR', 'NDR', 'DIN', 'TV', 'OK', 'SPD', 'CDU', 'CSU', 'FDP', 'BSW']);   // Parteien werden ohnehin buchstabiert
 const fehler = [], hinweise = [];
@@ -42,27 +47,40 @@ if (meta.id !== undefined) {
   if (typeof meta.stand !== 'string' || !meta.stand.trim()) fehler.push('folge.json: „stand“ fehlt (Faktenstand, z. B. „30.11.2026“).');
   if (typeof meta.stimmen !== 'string' || !/KI/.test(meta.stimmen)) fehler.push('folge.json: „stimmen“ muss die KI-Kennzeichnung enthalten, z. B. „KI-generiert (ElevenLabs Eleven v4)“.');
 }
-// ---------- Besetzung: Jonas ist immer da, dazu genau ein Gast (folge.json → "gast") ----------
+// ---------- Themenliste aus der Verwaltung: Dran ist das oberste Thema, das noch keine Folge hat; ausgesetzte Montage bekommen keine ----------
+const plan = await planLesen(REPO);
+const themen = plan.themen;
+const benutzt = new Set(plan.folgen.filter((f) => f.ordner !== NAME && f.themaId).map((f) => f.themaId));
+const dran = offeneThemen(plan, NAME)[0];
+const thema = meta.themaId ? themen.find((x) => x.id === meta.themaId) : null;
+if (meta.datum && plan.aussetzen.includes(meta.datum) && !vorhanden) fehler.push(`Die Folge für ${meta.datum} ist in der Verwaltung ausgesetzt – an diesem Montag erscheint keine Folge. Nichts einreichen (node podcast/werkzeuge/plan.mjs zeigt den Plan).`);
+if (thema) { const l = woerterFuer(thema.minuten); WOERTER = [l.von, l.bis]; LAENGE = l.text; }
+
+// ---------- Besetzung: Jonas ist immer da, dazu genau eine zweite Stimme (folge.json → "gast") – Mitmoderation oder eigener Gast ----------
 const besetzung = await readFile(join(WERKSTATT, 'besetzung.json'), 'utf8').then(JSON.parse, () => ({ gastgeber: 'JONAS', figuren: { JONAS: { tempo: 1 }, MIRA: { tempo: 1.02 } } }));
-const FIGUREN = besetzung.figuren || {}, GASTGEBER = besetzung.gastgeber || 'JONAS';
+const FIGUREN = besetzung.figuren || {}, GASTGEBER = besetzung.gastgeber || 'JONAS', POOL = besetzung.gaststimmen || {};
 const NAMEN = Object.values(FIGUREN).map((f) => f.name).filter(Boolean);
+const eigen = thema && thema.eigenerGast ? thema : null, gf = (meta.gastFigur && typeof meta.gastFigur === 'object') ? meta.gastFigur : {};
 if (meta.id !== undefined) {
   const WAEHLBAR = Object.keys(FIGUREN).filter((k) => k !== GASTGEBER && FIGUREN[k].stimme !== '');   // ohne Stimme noch nicht einsetzbar
-  if (!meta.gast || !WAEHLBAR.includes(meta.gast)) fehler.push(`folge.json: „gast“ muss eine Figur mit Stimme aus podcast/besetzung.json sein: ${WAEHLBAR.join(', ')}.`);
-  const soll = Object.fromEntries([GASTGEBER, meta.gast].filter((k) => FIGUREN[k]).map((k) => [k, FIGUREN[k].tempo || 1]));
+  if (eigen) {
+    // Eigener Gast: eine erfundene Figur nach der Beschreibung des Herausgebers, spricht als GAST statt der Mitmoderation
+    if (meta.gast !== EIGEN) fehler.push(`Für dieses Thema hat der Herausgeber einen eigenen Gast beschrieben – folge.json: "gast": "${EIGEN}" (im Skript spricht er als ${EIGEN}) und "gastFigur" (LEITFADEN Abschnitt 2, „Eigener Gast“).`);
+    const name = String(gf.name || '').trim(), vorname = name.split(/\s+/)[0] || '';
+    if (!/^[\p{L}][\p{L} .'-]{1,39}$/u.test(name)) fehler.push('folge.json: „gastFigur.name“ fehlt – Name des Gastes, wie er sich vorstellt (2–40 Zeichen, eine erfundene Person).');
+    else if (NAMEN.some((n) => n.toLowerCase() === vorname.toLowerCase())) fehler.push(`folge.json: „gastFigur.name“ – ${vorname} heißt schon eine Figur der Besetzung; dem Gast einen anderen Namen geben.`);
+    if (typeof gf.rolle !== 'string' || gf.rolle.trim().length < 3 || gf.rolle.length > 80) fehler.push('folge.json: „gastFigur.rolle“ – was der Gast macht, 3–80 Zeichen (erscheint auf der Podcast-Seite).');
+    if (!POOL[gf.stimme] || !POOL[gf.stimme].stimme) fehler.push(`folge.json: „gastFigur.stimme“ muss eine der Gaststimmen aus podcast/besetzung.json sein: ${Object.keys(POOL).join(', ') || '(keine angelegt)'}.`);
+    else if (eigen.gastStimme && gf.stimme !== eigen.gastStimme) fehler.push(`In der Verwaltung ist für den Gast die Stimme „${eigen.gastStimme}“ festgelegt – folge.json: "gastFigur": { …, "stimme": "${eigen.gastStimme}" }.`);
+    if (name) NAMEN.push(...new Set([name, vorname, name.split(/\s+/).pop()].filter((n) => n.length > 1)));   // auch den Gast nicht mit Namen anreden
+  } else if (meta.gast === EIGEN) fehler.push(`Einen eigenen Gast (${EIGEN}) gibt es nur, wenn der Herausgeber ihn beim Thema in der Verwaltung beschrieben hat – sonst moderiert jemand aus der Besetzung mit: ${WAEHLBAR.join(', ')}.`);
+  else if (!meta.gast || !WAEHLBAR.includes(meta.gast)) fehler.push(`folge.json: „gast“ muss eine Figur mit Stimme aus podcast/besetzung.json sein: ${WAEHLBAR.join(', ')}.`);
+  const tempoVon = (k) => k === EIGEN ? (POOL[gf.stimme] || {}).tempo || 1 : FIGUREN[k].tempo || 1;
+  const soll = Object.fromEntries([GASTGEBER, meta.gast].filter((k) => FIGUREN[k] || (k === EIGEN && eigen)).map((k) => [k, tempoVon(k)]));
   const ok = meta.tempo && typeof meta.tempo === 'object' && Object.keys(soll).every((k) => meta.tempo[k] > 0.9 && meta.tempo[k] < 1.12);
   if (!ok) fehler.push(`folge.json: „tempo“ braucht Werte für Gastgeber und Gast, wie in podcast/besetzung.json: ${JSON.stringify(soll)}.`);
 }
 
-// ---------- Themenliste aus der Verwaltung: Dran ist das oberste Thema, das noch keine Folge hat ----------
-const liste = await readFile(join(REPO, 'daten', 'podcast-themen.json'), 'utf8').then(JSON.parse, () => ({ themen: [] }));
-const themen = Array.isArray(liste.themen) ? liste.themen : [];
-const benutzt = new Set();
-for (const name of await readdir(join(WERKSTATT, 'folgen')).catch(() => [])) {
-  if (name === NAME) continue;
-  try { const m = JSON.parse(await readFile(join(WERKSTATT, 'folgen', name, 'folge.json'), 'utf8')); if (m.themaId) benutzt.add(m.themaId); } catch { /* kein Folgenordner */ }
-}
-const dran = themen.find((t) => !benutzt.has(t.id));
 if (meta.themaId) {
   const t = themen.find((x) => x.id === meta.themaId);
   if (!t) fehler.push(`folge.json: „themaId“ ${meta.themaId} steht nicht in daten/podcast-themen.json.`);
@@ -71,7 +89,7 @@ if (meta.themaId) {
 } else if (!vorhanden && dran) fehler.push(`In der Themenliste wartet „${dran.thema}“: folge.json braucht "themaId": "${dran.id}", und die Folge muss dieses Thema mit seinen Anweisungen behandeln.`);
 if (meta.themaId) {
   const t = themen.find((x) => x.id === meta.themaId) || {};
-  console.log(`Thema aus der Verwaltung: ${t.thema || meta.themaId}${t.gast ? ` · Gast laut Liste: ${t.gast}` : ''}`);
+  console.log(`Thema aus der Verwaltung: ${t.thema || meta.themaId}${t.gast ? ` · Gast laut Liste: ${t.gast}` : ''}${t.eigenerGast ? ` · eigener Gast: ${gf.name || '?'}${gf.rolle ? ` (${gf.rolle})` : ''}, Stimme ${gf.stimme || '?'}` : ''} · Länge: ${LAENGE}`);
   if (t.gast && meta.gast !== t.gast) fehler.push(`Für dieses Thema ist in der Verwaltung ${(FIGUREN[t.gast] || {}).name || t.gast} als Gast eingetragen – folge.json: "gast": "${t.gast}".`);
 }
 
@@ -106,7 +124,7 @@ if (skript) {
     for (const k of gesprochen.match(/\b[A-ZÄÖÜ]{2,}[a-zäöü]?\b/g) || []) if (!KUERZEL_OK.has(k)) fehler.push(`${wo}: Kürzel „${k}“ ausschreiben – ElevenLabs spricht es sonst falsch.`);
     // Keine Anrede mit Namen („Jonas, …“, „…, Mira?“): Namen fallen nur bei der Selbstvorstellung („Ich bin Jonas“).
     for (const n of NAMEN) {
-      const anrede = new RegExp(String.raw`(^|[.!?…:]\s+)${n}\s*[,.!?…]|,\s*${n}\s*[.!?…,]|\b(Hey|Ach|Also|Na|Komm|Moment|Stopp|Danke),?\s+${n}\b`);
+      const r = regex(n), anrede = new RegExp(String.raw`(^|[.!?…:]\s+)${r}\s*[,.!?…]|,\s*${r}\s*[.!?…,]|\b(Hey|Ach|Also|Na|Komm|Moment|Stopp|Danke),?\s+${r}\b`);
       if (anrede.test(gesprochen.replace(/\s+/g, ' ').trim())) fehler.push(`${wo}: keine Anrede mit Namen („${n}, …“) – die Frage oder den Einwand ohne Namen formulieren (LEITFADEN Abschnitt 4).`);
     }
     if (/\[[^\]]*[äöüÄÖÜß][^\]]*\]/.test(m[3])) fehler.push(`${wo}: Regieanweisungen in [ ] auf Englisch schreiben (z. B. [laughs], [thoughtful]).`);
@@ -123,7 +141,7 @@ if (skript) {
   else {
     const w = Number((probe.stdout.match(/(\d+) gesprochene Wörter/) || [])[1]);
     const g = probe.stdout.match(/Größter Teil: (\d+) Zeichen \(Grenze (\d+)\)/);
-    if (!w || w < WOERTER[0] || w > WOERTER[1]) fehler.push(`${w || '?'} gesprochene Wörter – gewünscht ${WOERTER[0]}–${WOERTER[1]} (≈ 20–25 Minuten).`);
+    if (!w || w < WOERTER[0] || w > WOERTER[1]) fehler.push(`${w || '?'} gesprochene Wörter – gewünscht ${WOERTER[0]}–${WOERTER[1]} (${LAENGE}).`);
     if (g && Number(g[1]) > Number(g[2])) fehler.push(`Ein Teil hat ${g[1]} Zeichen (Grenze ${g[2]}) – Abschnitt teilen.`);
     console.log(probe.stdout.trim().split('\n').slice(0, 4).join('\n'));
   }
