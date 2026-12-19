@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-18T21:19:03.477Z",
+ "stand": "2026-12-19T01:07:58.872Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -196,10 +196,10 @@
    "name": "BundesratKompakt",
    "kurz": "Bundesrat",
    "ebene": "bund",
-   "ok": false,
-   "treffer": 0,
-   "zustand": "ok",
-   "hinweis": "letzter Abruf nicht erreichbar (www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
+   "ok": true,
+   "treffer": 30,
+   "zustand": "auffaellig",
+   "hinweis": "2 von 2 neuen Links nicht erreichbar (Zeitüberschreitung (10 s)), 1. Lauf in Folge"
   },
   {
    "id": "spiegel",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 366,
+   "treffer": 346,
    "zustand": "ok",
-   "hinweis": "unauffällig – 366 Treffer"
+   "hinweis": "unauffällig – 346 Treffer"
   },
   {
    "id": "aerztezeitung",
