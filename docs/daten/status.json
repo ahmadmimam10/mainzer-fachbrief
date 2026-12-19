@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-19T08:38:27.002Z",
+ "stand": "2026-12-19T12:37:55.193Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 166,
+   "treffer": 163,
    "zustand": "ok",
-   "hinweis": "unauffällig – 166 Treffer"
+   "hinweis": "unauffällig – 163 Treffer"
   },
   {
    "id": "merkurist",
@@ -59,7 +59,7 @@
    "ok": true,
    "treffer": 9,
    "zustand": "ok",
-   "hinweis": "unauffällig – 9 Treffer (über den Umweg geholt)"
+   "hinweis": "unauffällig – 9 Treffer"
   },
   {
    "id": "mainz-mastodon",
@@ -77,9 +77,9 @@
    "kurz": "SWR Aktuell",
    "ebene": "land",
    "ok": true,
-   "treffer": 51,
+   "treffer": 50,
    "zustand": "ok",
-   "hinweis": "unauffällig – 46 Treffer"
+   "hinweis": "unauffällig – 45 Treffer"
   },
   {
    "id": "landtag",
@@ -196,10 +196,10 @@
    "name": "BundesratKompakt",
    "kurz": "Bundesrat",
    "ebene": "bund",
-   "ok": false,
-   "treffer": 0,
+   "ok": true,
+   "treffer": 30,
    "zustand": "ok",
-   "hinweis": "letzter Abruf nicht erreichbar (www.bundesrat.de: Zeitüberschreitung) – wird beim nächsten Lauf nachgeholt"
+   "hinweis": "unauffällig – 30 Treffer"
   },
   {
    "id": "spiegel",
@@ -299,7 +299,7 @@
    "ok": true,
    "treffer": 110,
    "zustand": "ok",
-   "hinweis": "unauffällig – 109 Treffer (über den Umweg geholt)"
+   "hinweis": "unauffällig – 109 Treffer"
   },
   {
    "id": "nzfh",
@@ -416,10 +416,10 @@
    "name": "Deutscher Bildungsserver",
    "kurz": "Bildungsserver",
    "ebene": "fach",
-   "ok": false,
-   "treffer": 0,
+   "ok": true,
+   "treffer": 11,
    "zustand": "ok",
-   "hinweis": "letzter Abruf nicht erreichbar (www.bildungsserver.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
+   "hinweis": "unauffällig – 11 Treffer"
   },
   {
    "id": "sozial-de",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 359,
+   "treffer": 358,
    "zustand": "ok",
-   "hinweis": "unauffällig – 359 Treffer"
+   "hinweis": "unauffällig – 358 Treffer"
   },
   {
    "id": "aerztezeitung",
@@ -806,10 +806,10 @@
    "name": "Deutsche Aidshilfe – Meldungen und Pressemitteilungen",
    "kurz": "Deutsche Aidshilfe",
    "ebene": "fach",
-   "ok": true,
-   "treffer": 9,
+   "ok": false,
+   "treffer": 0,
    "zustand": "ok",
-   "hinweis": "unauffällig – 9 Treffer"
+   "hinweis": "letzter Abruf nicht erreichbar (www.aidshilfe.de: Zeitüberschreitung) – wird beim nächsten Lauf nachgeholt"
   },
   {
    "id": "caritas",
