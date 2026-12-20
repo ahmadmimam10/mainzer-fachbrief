@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-20T07:07:58.355Z",
+ "stand": "2026-12-20T08:45:36.214Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 139,
+   "treffer": 138,
    "zustand": "ok",
-   "hinweis": "unauffällig – 139 Treffer"
+   "hinweis": "unauffällig – 138 Treffer"
   },
   {
    "id": "merkurist",
@@ -77,9 +77,9 @@
    "kurz": "SWR Aktuell",
    "ebene": "land",
    "ok": true,
-   "treffer": 49,
+   "treffer": 50,
    "zustand": "ok",
-   "hinweis": "unauffällig – 44 Treffer"
+   "hinweis": "unauffällig – 45 Treffer"
   },
   {
    "id": "landtag",
@@ -199,7 +199,7 @@
    "ok": true,
    "treffer": 30,
    "zustand": "ok",
-   "hinweis": "unauffällig – 30 Treffer"
+   "hinweis": "unauffällig – 30 Treffer (über den Umweg geholt)"
   },
   {
    "id": "spiegel",
@@ -419,7 +419,7 @@
    "ok": true,
    "treffer": 11,
    "zustand": "ok",
-   "hinweis": "unauffällig – 11 Treffer"
+   "hinweis": "unauffällig – 11 Treffer (über den Umweg geholt)"
   },
   {
    "id": "sozial-de",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 345,
+   "treffer": 349,
    "zustand": "ok",
-   "hinweis": "unauffällig – 345 Treffer"
+   "hinweis": "unauffällig – 349 Treffer"
   },
   {
    "id": "aerztezeitung",
