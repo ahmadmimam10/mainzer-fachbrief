@@ -1,6 +1,6 @@
 {
  "info": "Leserstimmen „relevant ja/nein“ von der Startseite: je Monat und Meldung die Zahl der Daumen hoch und runter (anonym). Geholt von werkzeuge/stimmen.mjs; Auswertung: node werkzeuge/stimmen.mjs leser",
- "stand": "2026-12-18T16:45:13.755Z",
+ "stand": "2026-12-20T01:47:50.896Z",
  "monate": {
   "2026-11": [
    {
@@ -507,7 +507,7 @@
    },
    {
     "id": "7c47e610a1",
-    "hoch": 1,
+    "hoch": 2,
     "runter": 0,
     "titel": "Mainz will soziale Angebote in den Stadtteilen besser vernetzen",
     "ressort": "quartiersmanagement",
@@ -547,7 +547,7 @@
    },
    {
     "id": "b988ff6169",
-    "hoch": 2,
+    "hoch": 3,
     "runter": 0,
     "titel": "Sinkende Kinderzahlen: Chance für bessere Kitas und mehr Personal",
     "ressort": "fruehe-hilfen",
@@ -574,6 +574,16 @@
     "ausgabe": "2026-12-10",
     "stufe": "wichtig",
     "quelle": "jugendhilfeportal"
+   },
+   {
+    "id": "d06d74b0b9",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Mainzer Haushalt: Gebühren, Steuern und Kürzungen im Überblick",
+    "ressort": "jugendhilfeplanung",
+    "ausgabe": "2026-12-18",
+    "stufe": "wichtig",
+    "quelle": "az"
    },
    {
     "id": "d1924430d1",
@@ -654,6 +664,16 @@
     "ausgabe": "2026-12-18",
     "stufe": "wichtig",
     "quelle": "dlf"
+   },
+   {
+    "id": "f9fd9a2608",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Neuer Startchancen-Innovationsfonds in Rheinland-Pfalz",
+    "ressort": "jugendhilfeplanung",
+    "ausgabe": "2026-12-18",
+    "stufe": "kurz",
+    "quelle": "netzwerk-familie-rlp"
    },
    {
     "id": "fbad8ca090",

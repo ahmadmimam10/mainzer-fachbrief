@@ -1,6 +1,6 @@
 {
  "info": "Häkchen aus der Verwaltung (Vergleich Claude ↔ DeepSeek): je Ausgabe die Meldungen und Gremien-Notizen, die nur eine Seite hatte, und ob sie in die Zeitung gehören (rein). Geholt von werkzeuge/stimmen.mjs; Auswertung: node werkzeuge/stimmen.mjs abgleich",
- "stand": "2026-12-15T08:35:29.626Z",
+ "stand": "2026-12-20T01:47:50.896Z",
  "tage": {
   "2026-11-20": {
    "tag": "2026-11-20",
@@ -1920,6 +1920,344 @@
      "rein": true,
      "id": "ed203ac2ff",
      "titel": "Nicht alle Kommunen profitieren vom neuen Finanzausgleich"
+    }
+   ]
+  },
+  "2026-12-15": {
+   "tag": "2026-12-15",
+   "gesendet": "2026-12-19T16:55:32.372Z",
+   "stimmen": [
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": false,
+     "id": "f5e9a98f8b",
+     "titel": "Genitalverstümmelung bei 45 Mädchen in Rheinland-Pfalz dokumentiert"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": false,
+     "id": "54059a0464",
+     "titel": "Wohlfahrtsverband sieht „Armutsfalle Wohnen“ in Rheinland-Pfalz"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "claude",
+     "rein": true,
+     "id": "331c1b60f1",
+     "titel": "Eltern sein und Abhängigkeitserkrankung: Herausforderungen im Alltag mit Kindern"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "deepseek",
+     "rein": true,
+     "id": "54059a0464",
+     "titel": "Wohlfahrtsverband: Wohnkosten werden zur Armutsfalle in Rheinland-Pfalz"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": false,
+     "id": "2cdffcc439",
+     "titel": "Livestream des Mainzer Stadtrats: Was er wirklich kostet"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "id": "8d71a12fa2",
+     "titel": "Könnte die Mainzer Holzstraße künftig autofrei werden?"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "id": "b0d2423f14",
+     "titel": "Tag der Menschenrechte: Harte Kritik an der Stadt Mainz zu Wohnraum, Gesundheit und Bildung"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "id": "bd6f69a5c4",
+     "titel": "Mehr Wohnungsbau ermöglichen: BBSR-Reihe zur Verzahnung von Region und Gemeinde"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "deepseek",
+     "rein": false,
+     "id": "9559a8458f",
+     "titel": "Sodexo verlegt Deutschlandzentrale an den Mainzer Zollhafen"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "deepseek",
+     "rein": false,
+     "id": "63c8f53c69",
+     "titel": "Bad Neuenahr-Ahrweiler erhält 53,3 Millionen Euro für Wiederaufbau und Innenstadt"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "deepseek",
+     "rein": false,
+     "id": "a4ede00148",
+     "titel": "Alfred-Mumbächer-Straße: Quere Parktaschen für Tempo 30 schlecht kommuniziert"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "deepseek",
+     "rein": false,
+     "id": "f44a672b17",
+     "titel": "Neue SportBoxen in Mainz: Kostenloses Sportequipment per App im Volkspark"
+    },
+    {
+     "art": "artikel",
+     "ressort": "drogenhilfe",
+     "von": "claude",
+     "rein": true,
+     "id": "91f04004b7",
+     "titel": "Umfrage: 13 Prozent der Deutschen fürchten, in zwölf Monaten ihre Wohnung zu verlieren"
+    }
+   ]
+  },
+  "2026-12-16": {
+   "tag": "2026-12-16",
+   "gesendet": "2026-12-19T16:57:42.793Z",
+   "stimmen": [
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "id": "01bb4d372f",
+     "titel": "Finanzministerin bringt Haushaltsentwurf in den Landtag ein"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "id": "98c9ae0fee",
+     "titel": "Landtag berät im Dezember-Plenum den Haushalt 2027/2028"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "id": "cab39f2e64",
+     "titel": "KidD begrüßt verbindliche Schutzregeln für Kinder im Netz (EU KIDS Act)"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": false,
+     "id": "dc1970434c",
+     "titel": "Förderschulen vor dem Sprung in die digitale Welt"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": false,
+     "id": "ca270d4e02",
+     "titel": "Nur vier Kommunen in Rheinland-Pfalz erheben die Grundsteuer C"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": false,
+     "id": "b87d567f8e",
+     "titel": "Ludwigshafen rechnet mit 195 Millionen Euro Defizit für 2027 und 2028"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": false,
+     "id": "86baa44cad",
+     "titel": "Neues Weiterbildungsinstitut für Kinder- und Jugendpsychotherapeut:innen in Gütersloh"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "claude",
+     "rein": true,
+     "id": "088c9181de",
+     "titel": "30 Prozent der Großeltern betreuen regelmäßig ihre Enkelkinder"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "claude",
+     "rein": true,
+     "id": "9132c92b6a",
+     "titel": "EU-Vergleich: Rolle der Vorschulbildung für Lese- und Schreibkompetenzen"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "deepseek",
+     "rein": false,
+     "id": "470e3ce3d7",
+     "titel": "Frau nach Trennung getötet: Lebenslange Haft für Ehemann"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "id": "fbad8ca090",
+     "titel": "Neue SportBoxen am Goetheplatz und im Volkspark"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": false,
+     "id": "18efa511db",
+     "titel": "Stadtrat-Streaming: Kommentar kritisiert Vorgehen der Koalition"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "id": "01bb4d372f",
+     "titel": "Finanzministerin bringt Haushaltsentwurf in den Landtag ein"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "deepseek",
+     "rein": false,
+     "id": "83132160c1",
+     "titel": "Kaufhof Mainz: Neubeginn 1950 und der drohende Verlust des letzten großen Kaufhauses"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "deepseek",
+     "rein": true,
+     "id": "143affa385",
+     "titel": "„Schandfleck“ Große Bleiche: Anwohner klagen über Ratten, Kakerlaken und Taubenkot"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "deepseek",
+     "rein": true,
+     "id": "0407a1e10c",
+     "titel": "Neue Sportboxen in Mainz: Kostenloses Sportangebot in Volkspark und Goetheplatz"
+    },
+    {
+     "art": "artikel",
+     "ressort": "drogenhilfe",
+     "von": "claude",
+     "rein": true,
+     "id": "01bb4d372f",
+     "titel": "Landeshaushalt: Regierung plant neue Kredite und Griff in die Rücklagen"
+    },
+    {
+     "art": "artikel",
+     "ressort": "drogenhilfe",
+     "von": "deepseek",
+     "rein": false,
+     "id": "b87d567f8e",
+     "titel": "Ludwigshafener Stadtrat beschließt Haushalt mit 195 Millionen Euro Defizit"
+    }
+   ]
+  },
+  "2026-12-17": {
+   "tag": "2026-12-17",
+   "gesendet": "2026-12-19T16:58:50.081Z",
+   "stimmen": [
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "id": "d118387347",
+     "titel": "Schwarz-Rot in Rheinland-Pfalz plant Rekordschulden – Landtag berät Haushaltsentwurf"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": true,
+     "id": "b9c6633337",
+     "titel": "Bundesregierung verteidigt Praxis zur Ermittlung der Regelbedarfe"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": true,
+     "id": "46e801f4c2",
+     "titel": "RLP-Kommunen müssen trotz Rekordförderung des Landes weiter Schulden machen"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": false,
+     "id": "78cb9337ed",
+     "titel": "Polizei Kirn warnt: Illegale Vapes immer öfter bei Kindern und Jugendlichen"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "claude",
+     "rein": true,
+     "id": "13b84801da",
+     "titel": "Bundesregierung legt Evaluationsbericht zum Adoptionshilfegesetz vor"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "claude",
+     "rein": true,
+     "id": "7170e2b5b1",
+     "titel": "Bundesjugendring: Werkstätten zu Jugendreisen und Prävention sexualisierter Gewalt tauschen sich aus"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "id": "3473d850b7",
+     "titel": "Preis Soziale Stadt 2027 sucht engagierte Quartiersprojekte"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "id": "a4d18877ca",
+     "titel": "Ortsbeirat fordert breiteren Radweg am Landwehrweg in der Oberstadt"
+    },
+    {
+     "art": "artikel",
+     "ressort": "drogenhilfe",
+     "von": "claude",
+     "rein": true,
+     "id": "bf75b0b530",
+     "titel": "„Lebendiger Advent“ in Koblenz sammelt für die Obdachlosenhilfe"
     }
    ]
   }

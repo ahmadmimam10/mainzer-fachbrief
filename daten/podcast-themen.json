@@ -1,6 +1,6 @@
 {
- "info": "Themenliste für den Podcast „Zwischen den Zeilen“ aus der Verwaltung, in Reihenfolge. Die Wochenroutine (routinen/podcast.md) nimmt jeden Montag das oberste Thema, das noch keine Folge hat (folge.json → themaId); die Anweisungen sind redaktionelle Vorgaben des Herausgebers. Ist kein Thema offen, wählt sie selbst. Geholt von werkzeuge/stimmen.mjs.",
- "stand": "2026-12-13T21:06:42.947Z",
+ "info": "Themenliste für den Podcast „Zwischen den Zeilen“ aus der Verwaltung, in Reihenfolge. Die Wochenroutine (routinen/podcast.md) nimmt jeden Montag das oberste Thema, das noch keine Folge hat (folge.json → themaId); die Anweisungen sind redaktionelle Vorgaben des Herausgebers. Ist kein Thema offen, wählt sie selbst. Je Thema außerdem möglich: gast (Mitmoderation aus podcast/besetzung.json), eigenerGast (Beschreibung einer selbst erdachten Figur, die statt der Mitmoderation spricht) mit gastStimme, minuten (gewünschte Länge, ungefähr). „aussetzen“: Montage, an denen keine Folge erscheint – die Themen rücken eine Woche nach hinten. Übersicht für einen Montag: node podcast/werkzeuge/plan.mjs. Geholt von werkzeuge/stimmen.mjs.",
+ "stand": "2026-12-20T01:47:50.896Z",
  "themen": [
   {
    "id": "t9fc8744706ef",
@@ -26,5 +26,8 @@
    "erstellt": "2026-11-25T05:52:58.664Z",
    "geaendert": "2026-11-29T15:53:18.321Z"
   }
+ ],
+ "aussetzen": [
+  "2026-12-21"
  ]
 }
