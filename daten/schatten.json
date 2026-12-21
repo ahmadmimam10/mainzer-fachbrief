@@ -9441,6 +9441,448 @@
      }
     }
    }
+  },
+  {
+   "datum": "2026-12-21",
+   "erstellt": "2026-12-21T04:09:47.975Z",
+   "kandidaten": 265,
+   "claude": {
+    "jugendhilfeplanung": [
+     {
+      "id": "6a01e56888",
+      "stufe": "aufmacher",
+      "titel": "Monitor Hilfen zur Erziehung 2026 mit Schwerpunkt Personal erschienen"
+     },
+     {
+      "id": "36ad963e2e",
+      "stufe": "wichtig",
+      "titel": "Landtag debattiert Doppelhaushalt 2027/2028 kontrovers"
+     },
+     {
+      "id": "d11128be2d",
+      "stufe": "wichtig",
+      "titel": "Fachverbände für Erziehungshilfen fordern von der Ministerpräsident*innenkonferenz eine umfassende Reform"
+     },
+     {
+      "id": "ec0de9dbb0",
+      "stufe": "wichtig",
+      "titel": "Neue Kita an der Alten Waggonfabrik in Mombach: 85 Plätze entstehen"
+     },
+     {
+      "id": "e5edd59979",
+      "stufe": "kurz",
+      "titel": "WiFF wird vom Bund weitere vier Jahre gefördert"
+     },
+     {
+      "id": "8c11c87443",
+      "stufe": "kurz",
+      "titel": "Alleinerziehende kritisieren: Existenzminimum darf nicht zum Sparposten werden"
+     },
+     {
+      "id": "51e6380808",
+      "stufe": "kurz",
+      "titel": "Neues Landesprogramm „MINT@Ganztagsschulen“ verbindet Ganztag und MINT-Bildung"
+     }
+    ],
+    "fruehe-hilfen": [
+     {
+      "id": "ec0de9dbb0",
+      "stufe": "aufmacher",
+      "titel": "Neue Kita an der Alten Waggonfabrik in Mombach: 85 Plätze entstehen"
+     },
+     {
+      "id": "b6a64faf4b",
+      "stufe": "wichtig",
+      "titel": "Missbrauchsbeauftragte: Aufarbeitung muss jugendliche Mädchen in den Blick nehmen"
+     },
+     {
+      "id": "9b433c2ebb",
+      "stufe": "wichtig",
+      "titel": "Bundesrat bringt Gesetzentwurf zu Vertrauenspersonen in familienrechtlichen Verfahren auf den Weg"
+     },
+     {
+      "id": "e5edd59979",
+      "stufe": "wichtig",
+      "titel": "WiFF wird vom Bund weitere vier Jahre gefördert"
+     },
+     {
+      "id": "b56144fa55",
+      "stufe": "kurz",
+      "titel": "Kinderbetreuung bei Schichtarbeit: Wie Eltern in Rheinland-Pfalz das schaffen"
+     },
+     {
+      "id": "8c11c87443",
+      "stufe": "kurz",
+      "titel": "Alleinerziehende kritisieren: Existenzminimum darf nicht zum Sparposten werden"
+     },
+     {
+      "id": "ef4c676b93",
+      "stufe": "kurz",
+      "titel": "Handy aus, Entwicklung an: Bildschirmfreie Zeit in den ersten drei Lebensjahren"
+     }
+    ],
+    "quartiersmanagement": [
+     {
+      "id": "a1514d0bd7",
+      "stufe": "aufmacher",
+      "titel": "CDU-Antrag für eine „Soziale Mitte Lerchenberg“ im Ortsbeirat beschlossen"
+     },
+     {
+      "id": "2517f33355",
+      "stufe": "wichtig",
+      "titel": "Mainzer CDU will Straßenbahnausbau „ergebnisoffen prüfen“"
+     },
+     {
+      "id": "5f832b7203",
+      "stufe": "wichtig",
+      "titel": "Mombacher Suderstraße: Bauende bleibt wegen Verzögerungen offen"
+     },
+     {
+      "id": "ec0de9dbb0",
+      "stufe": "wichtig",
+      "titel": "Neue Kita an der Alten Waggonfabrik in Mombach: 85 Plätze entstehen"
+     },
+     {
+      "id": "d9149b0849",
+      "stufe": "kurz",
+      "titel": "Idar-Oberstein erhält rund 2,2 Millionen Euro Städtebauförderung, davon 2.080.000 Euro für „Sozialer Zusammenhalt“"
+     },
+     {
+      "id": "25e3a69343",
+      "stufe": "kurz",
+      "titel": "Kaiserslautern erhält rund 4,1 Millionen Euro zur Stärkung der Innenstadt"
+     }
+    ],
+    "drogenhilfe": [
+     {
+      "id": "1be7079f00",
+      "stufe": "aufmacher",
+      "titel": "Obdachlosigkeit im Winter: Welche Hilfsangebote es in Mainz gibt"
+     },
+     {
+      "id": "9bf54c3983",
+      "stufe": "wichtig",
+      "titel": "Rauschtrinken bei Jugendlichen: Wie Eltern und Therapeutin nach einem Absturz reagieren sollten"
+     },
+     {
+      "id": "a0a71fe9e1",
+      "stufe": "wichtig",
+      "titel": "Bundesrat bringt digitales Betäubungsmittelrezept auf den Weg"
+     },
+     {
+      "id": "35c0cfee7f",
+      "stufe": "kurz",
+      "titel": "Tabaksteuer kommt 2027 – bis 2030 soll sie jährlich steigen"
+     },
+     {
+      "id": "5e4f74113f",
+      "stufe": "kurz",
+      "titel": "Ludwigshafen: Bewohner der „Roten Blöcke“ sollen in Container umziehen"
+     },
+     {
+      "id": "36ad963e2e",
+      "stufe": "kurz",
+      "titel": "Landtag debattiert Doppelhaushalt 2027/2028 kontrovers"
+     }
+    ]
+   },
+   "claudeHoer": {
+    "jugendhilfeplanung": "Guten Morgen, hier ist das Mainzer Boniblatt für die Jugendhilfeplanung am Montag, den 21. Dezember. Die Ausgabe enthält auch die Meldungen vom Wochenende.\n\nZuerst die Daten. Der Monitor Hilfen zur Erziehung 2026 ist erschienen. Die siebte Ausgabe kommt erstmals als Sonderausgabe mit dem Schwerpunkt Personal. Neben den gewohnten Elementen enthält sie neue Daten und Analysen zum Personal in den Hilfen zur Erziehung.\n\nZum Geld. In der letzten Plenarsitzung des Jahres haben die Fraktionen im Landtag kontrovers über den Doppelhaushalt für die Jahre 2027 und 2028 diskutiert. Die Beratungen gehen nun im Haushalts- und Finanzausschuss weiter.\n\nDie Fachverbände für Erziehungshilfen fordern von der Ministerpräsidentenkonferenz eine umfassende Reform der Kinder- und Jugendhilfe. Eine schrittweise Umsetzung lehnen sie ab. Sie setzen sich für eine inklusive Gesamtzuständigkeit ein.\n\nUnd aus Mainz-Mombach: An der Alten Waggonfabrik entsteht eine neue Kita mit 85 Betreuungsplätzen. Der Träger sucht Menschen und Betriebe, die Geld oder Material spenden oder beim Bau mithelfen.\n\nKurz notiert: Die Initiative WiFF, die zur Professionalisierung in der frühkindlichen Bildung forscht, wird vom Bund weitere vier Jahre gefördert, mit sechs Millionen Euro. Alleinerziehende kritisieren, das Existenzminimum dürfe nicht zum Sparposten werden. Und ein neues Landesprogramm verbindet Ganztagsschulen mit MINT-Bildung.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+    "fruehe-hilfen": "Guten Morgen, hier ist das Mainzer Boniblatt für die Frühen Hilfen, den Kinderschutz und die Familienbildung am Montag, den 21. Dezember. Die Ausgabe umfasst auch das Wochenende.\n\nAus Mainz-Mombach: An der Alten Waggonfabrik entsteht eine Kita mit 85 Betreuungsplätzen. Der Träger sucht Menschen und Betriebe, die Geld oder Material spenden oder beim Bau mithelfen.\n\nZum Kinderschutz. Die Unabhängige Bundesbeauftragte gegen sexuellen Missbrauch von Kindern und Jugendlichen äußerte sich in einer Ringvorlesung der Universität Regensburg. Ihre Forderung: Die Aufarbeitung muss jugendliche Mädchen in den Blick nehmen.\n\nDer Bundesrat hat am 18. Dezember einen Gesetzentwurf zu Vertrauenspersonen in familienrechtlichen Verfahren auf den Weg gebracht.\n\nWeiter geht es mit der Forschung. Die Initiative WiFF, die zur Professionalisierung in der frühkindlichen Bildung forscht, wird vom Bundesministerium weitere vier Jahre gefördert. Es geht um sechs Millionen Euro.\n\nKurz notiert: Wie Eltern in Rheinland-Pfalz Kinderbetreuung bei Schichtarbeit organisieren. Alleinerziehende kritisieren, das Existenzminimum dürfe nicht zum Sparposten werden. Und ein Beitrag rät zu bildschirmfreier Zeit in den ersten drei Lebensjahren.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+    "quartiersmanagement": "Guten Morgen, hier ist das Mainzer Boniblatt für das Quartiermanagement am Montag, den 21. Dezember. Die Ausgabe enthält auch die Meldungen vom Wochenende.\n\nAus dem Lerchenberg: Der Ortsbeirat hat einen Antrag der CDU beschlossen. Er sieht eine „Soziale Mitte Lerchenberg“ anstelle des jetzigen Bürgerhäuschens vor. Beschlossen wurde das trotz etlicher Einwände zum Projekt.\n\nZum Verkehr. Die Mainzer CDU will den Straßenbahnausbau ergebnisoffen prüfen. Zuvor hatten sich Grüne und SPD grundsätzlich für den Ausbau des Netzes ausgesprochen. Jetzt positioniert sich auch die CDU-Stadtratsfraktion.\n\nIn Mombach bleibt das Bauende in der Suderstraße offen. Anwohner und Gewerbetreibende müssen weiter Einschränkungen hinnehmen. Die Stadt nennt Gründe für die Verzögerung.\n\nAußerdem in Mombach: An der Alten Waggonfabrik entsteht eine Kita mit 85 Betreuungsplätzen. Der Träger sucht Spenden, Material und Helfer.\n\nKurz notiert: Idar-Oberstein erhält rund 2,2 Millionen Euro aus der Städtebauförderung, davon 2.080.000 Euro für das Programm Sozialer Zusammenhalt. Kaiserslautern bekommt rund 4,1 Millionen Euro zur Stärkung der Innenstadt.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+    "drogenhilfe": "Guten Morgen, hier ist das Mainzer Boniblatt für die Drogenhilfe am Montag, den 21. Dezember. Die Ausgabe enthält auch die Meldungen vom Wochenende.\n\nZum Aufmacher. Wer kein Dach über dem Kopf hat, hat es im Winter besonders schwer. Die Allgemeine Zeitung stellt zusammen, welche Hilfsangebote es in Mainz gibt. Für unsere Arbeit heißt das voraussichtlich: Die Zielgruppen von Wohnungslosen- und Suchthilfe überschneiden sich stark. Beratungsstellen dürften im Winter mit mehr Bedarf rechnen und könnten die Zusammenarbeit mit Kälteangeboten prüfen.\n\nJugendliche und Alkohol. Minderjährige trinken sich wieder häufiger ins Krankenhaus. Eine Suchttherapeutin schildert, wie sie nach dem Aufwachen mit den Jugendlichen spricht und wie Eltern sich verhalten sollten. Das könnte bedeuten: Es besteht Bedarf an Frühintervention nach Krankenhausaufenthalten. Jugend- und Suchtberatung könnten prüfen, wie Jugendliche und Eltern schnell zu Beratung finden.\n\nDer Bundesrat hat die Neufassung der Betäubungsmittel-Verschreibungsverordnung beschlossen. Damit kommt das digitale Betäubungsmittelrezept. Im Versorgungsalltag ankommen wird es aber frühestens Mitte 2028. Für Substitution und die Zusammenarbeit mit Arztpraxen könnten sich Abläufe langfristig ändern.\n\nKurz notiert: Die Tabaksteuer kommt 2027 und soll bis 2030 jährlich steigen. In Ludwigshafen sollen die Bewohner der Obdachlosenunterkunft Rote Blöcke vorübergehend in Container umziehen. Und im Landtag wurde über den Doppelhaushalt 2027 und 2028 kontrovers diskutiert.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen."
+   },
+   "claudeTermine": [
+    {
+     "art": "kino",
+     "tag": "2026-12-24",
+     "wann": "",
+     "titel": "King",
+     "ort": "Kinostart · Action-Thriller",
+     "url": "https://www.filmstarts.de/filme-vorschau/de/week-2026-12-24/"
+    },
+    {
+     "art": "markt",
+     "tag": "2026-12-23",
+     "wann": "11–20:30 Uhr",
+     "titel": "Weihnachtsmarkt auf den Domplätzen",
+     "ort": "Mainz, Domplätze",
+     "url": "https://www.wochenblatt-reporter.de/rheinhessen/c-lokales/weihnachtsmarkt-mainz-2026-ueber-100-staende-und-eine-riesige-pyramide_a968044"
+    },
+    {
+     "art": "spieltipp",
+     "tag": "2026-12-21",
+     "wann": "",
+     "titel": "Hollow Knight",
+     "ort": "PC · Indie-Abenteuer",
+     "url": "https://store.steampowered.com/app/367520/Hollow_Knight/"
+    }
+   ],
+   "modelle": {
+    "deepseek-flash": {
+     "denken": "max (Suche: high)",
+     "tarif": "Nebenzeit",
+     "anweisungen": "937d40a2",
+     "sekunden": 281,
+     "usd": 0.07607,
+     "tokens": {
+      "eingabe": 58995,
+      "cache": 169472,
+      "ausgabe": 81187
+     },
+     "verstoesse": [],
+     "ressorts": {
+      "jugendhilfeplanung": [
+       {
+        "id": "6a01e56888",
+        "stufe": "aufmacher",
+        "titel": "Monitor Hilfen zur Erziehung 2026: Sonderausgabe mit Schwerpunkt Personal",
+        "thema": "Hilfen zur Erziehung"
+       },
+       {
+        "id": "d11128be2d",
+        "stufe": "wichtig",
+        "titel": "Fachverbände fordern umfassende Reform der Kinder- und Jugendhilfe",
+        "thema": "SGB-VIII-Reform"
+       },
+       {
+        "id": "ec0de9dbb0",
+        "stufe": "wichtig",
+        "titel": "Neue Kita in Mainz-Mombach: 85 Betreuungsplätze an der Alten Waggonfabrik",
+        "thema": "Kita-Plätze"
+       },
+       {
+        "id": "e5edd59979",
+        "stufe": "kurz",
+        "titel": "WiFF erhält sechs Millionen Euro Förderung für vier weitere Jahre",
+        "thema": "Kita-Fachkräfte"
+       },
+       {
+        "id": "51e6380808",
+        "stufe": "kurz",
+        "titel": "Landesprogramm MINT@Ganztagsschulen verbindet Ganztag und MINT-Bildung",
+        "thema": "Ganztagsschule"
+       },
+       {
+        "id": "36ad963e2e",
+        "stufe": "kurz",
+        "titel": "Landtag debattiert Doppelhaushalt 2027/2028",
+        "thema": "Landeshaushalt 2027"
+       },
+       {
+        "id": "9b433c2ebb",
+        "stufe": "kurz",
+        "titel": "Bundesrat bringt Gesetzentwurf zu Vertrauenspersonen in familienrechtlichen Verfahren auf den Weg",
+        "thema": "Familienrecht"
+       },
+       {
+        "id": "b56144fa55",
+        "stufe": "kurz",
+        "titel": "Kinderbetreuung bei Schichtarbeit: Wie Eltern in Rheinland-Pfalz das schaffen",
+        "thema": "Kinderbetreuung"
+       },
+       {
+        "id": "8c11c87443",
+        "stufe": "kurz",
+        "titel": "VAMV: Existenzminimum darf nicht zum Sparposten werden",
+        "thema": "Existenzminimum"
+       }
+      ],
+      "fruehe-hilfen": [
+       {
+        "id": "ec0de9dbb0",
+        "stufe": "aufmacher",
+        "titel": "Neue Kita in Mainz-Mombach: 85 Betreuungsplätze an der Alten Waggonfabrik",
+        "thema": "Kita-Plätze"
+       },
+       {
+        "id": "e5edd59979",
+        "stufe": "wichtig",
+        "titel": "WiFF: Sechs Millionen Euro für die Professionalisierung der frühkindlichen Bildung",
+        "thema": "Frühkindliche Bildung"
+       },
+       {
+        "id": "8c11c87443",
+        "stufe": "kurz",
+        "titel": "VAMV: Existenzminimum darf nicht zum Sparposten werden",
+        "thema": "Existenzminimum"
+       },
+       {
+        "id": "ef4c676b93",
+        "stufe": "kurz",
+        "titel": "Handy aus, Entwicklung an: Expert*innen raten zu bildschirmfreier Zeit für Kleinkinder",
+        "thema": "Kleinkinder und Medien"
+       },
+       {
+        "id": "6e5c75e057",
+        "stufe": "kurz",
+        "titel": "Mainzer Mutter gründet Social-Media-Plattform „Tribela“ für Kinder",
+        "thema": "Kinderschutz im Netz"
+       }
+      ],
+      "quartiersmanagement": [
+       {
+        "id": "a1514d0bd7",
+        "stufe": "aufmacher",
+        "titel": "Ortsbeirat Lerchenberg beschließt Antrag für eine „Soziale Mitte“",
+        "thema": "Lerchenberg"
+       },
+       {
+        "id": "5f832b7203",
+        "stufe": "wichtig",
+        "titel": "Suderstraße in Mombach: Bauende verzögert sich weiter",
+        "thema": "Suderstraße"
+       },
+       {
+        "id": "ec0de9dbb0",
+        "stufe": "wichtig",
+        "titel": "Neue Kita in Mombach: 85 Betreuungsplätze an der Alten Waggonfabrik",
+        "thema": "Mombach"
+       },
+       {
+        "id": "d9149b0849",
+        "stufe": "kurz",
+        "titel": "Idar-Oberstein erhält rund 2,2 Millionen Euro aus der Städtebauförderung",
+        "thema": "Städtebauförderung"
+       },
+       {
+        "id": "25e3a69343",
+        "stufe": "kurz",
+        "titel": "Kaiserslautern erhält rund 4,1 Millionen Euro zur Stärkung der Innenstadt",
+        "thema": "Städtebauförderung"
+       },
+       {
+        "id": "2517f33355",
+        "stufe": "kurz",
+        "titel": "CDU will Straßenbahnausbau in Mainz „ergebnisoffen prüfen“",
+        "thema": "Straßenbahn"
+       },
+       {
+        "id": "ea9625c671",
+        "stufe": "kurz",
+        "titel": "Wallstraße wird ökologisch aufgewertet: Mehr Grün und Schutz für die Bäume",
+        "thema": "Wallstraße"
+       }
+      ],
+      "drogenhilfe": [
+       {
+        "id": "a0a71fe9e1",
+        "stufe": "aufmacher",
+        "titel": "Bundesrat bringt digitales Betäubungsmittelrezept auf den Weg",
+        "thema": "Betäubungsmittelrezept"
+       },
+       {
+        "id": "1be7079f00",
+        "stufe": "wichtig",
+        "titel": "Obdachlosigkeit im Winter: Welche Angebote es in Mainz gibt",
+        "thema": "Wohnungslosigkeit"
+       },
+       {
+        "id": "35c0cfee7f",
+        "stufe": "kurz",
+        "titel": "Tabaksteuer kommt 2027: Das freut Finanzminister und Drogenbeauftragte",
+        "thema": "Tabaksteuer"
+       },
+       {
+        "id": "9bf54c3983",
+        "stufe": "kurz",
+        "titel": "Rauschtrinken bei Jugendlichen: Wieder mehr Minderjährige landen im Krankenhaus",
+        "thema": "Jugendalkohol"
+       },
+       {
+        "id": "5e4f74113f",
+        "stufe": "kurz",
+        "titel": "Ludwigshafen: Bewohner der „Roten Blöcke“ sollen in Container umziehen",
+        "thema": "Obdachlosenunterkunft"
+       }
+      ]
+     },
+     "hoer": {
+      "jugendhilfeplanung": "Guten Morgen, hier ist das Mainzer Boniblatt für die Jugendhilfeplanung am Montag, 21. Dezember, mit der Montagsausgabe, die auch die Meldungen vom Wochenende umfasst.\n\nIm Mittelpunkt steht der Monitor Hilfen zur Erziehung 2026. Die siebte Ausgabe ist erstmals als Sonderausgabe mit dem Schwerpunkt Personal erschienen. Sie enthält zusätzlich neue Daten und Analysen zum Personal in den Erziehungshilfen.\n\nWichtig ist außerdem ein Vorstoß der Fachverbände für Erziehungshilfen. Sie verlangen von der Ministerpräsidentenkonferenz eine umfassende Reform der Kinder- und Jugendhilfe. Statt einer schrittweisen Umsetzung soll es eine inklusive Gesamtzuständigkeit geben.\n\nIn Mainz-Mombach entsteht an der Alten Waggonfabrik eine neue Kita. Sie bietet 85 Betreuungsplätze. Der Träger sucht Menschen und Betriebe, die mit Geld, Material oder Mitarbeit helfen.\n\nKurz notiert: Die Weiterbildungsinitiative Frühpädagogische Fachkräfte erhält sechs Millionen Euro Förderung für vier weitere Jahre. Der Landtag debattiert den Doppelhaushalt 2027 und 2028. Der Bundesrat bringt einen Gesetzentwurf zu Vertrauenspersonen in familienrechtlichen Verfahren auf den Weg.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+      "fruehe-hilfen": "Guten Morgen, hier ist das Mainzer Boniblatt für die Frühen Hilfen am Montag, 21. Dezember, mit der Montagsausgabe, die auch die Meldungen vom Wochenende umfasst.\n\nIm Mittelpunkt steht die neue Kita in Mainz-Mombach. An der Alten Waggonfabrik entsteht eine Kita mit 85 Betreuungsplätzen. Der Träger sucht Menschen und Betriebe, die mit Geld, Material oder Mitarbeit helfen.\n\nWichtig ist außerdem die Weiterbildungsinitiative Frühpädagogische Fachkräfte. Das Bundesministerium für Bildung, Familie, Senioren, Frauen und Jugend fördert sie mit sechs Millionen Euro. Die Förderung läuft vier weitere Jahre. Die Initiative forscht zur Professionalisierung in der frühkindlichen Bildung.\n\nKurz notiert: Der Verband alleinerziehender Mütter und Väter fordert, dass das Existenzminimum nicht zum Sparposten wird. Unter dem Motto Handy aus, Entwicklung an raten Fachleute zu bildschirmfreier Zeit für Kleinkinder. Eine Mainzer Mutter hat die Social-Media-Plattform Tribela gegründet. Sie richtet sich an Kinder.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+      "quartiersmanagement": "Guten Morgen, hier ist das Mainzer Boniblatt für das Quartiermanagement am Montag, 21. Dezember, mit der Montagsausgabe, die auch die Meldungen vom Wochenende umfasst.\n\nIm Mittelpunkt steht der Ortsbeirat Lerchenberg. Die CDU im Ortsbeirat wünscht sich eine Soziale Mitte. Sie soll an die Stelle des jetzigen Bürgerhäuschens treten. Der Antrag wurde trotz etlicher Einwände beschlossen.\n\nWichtig ist die Suderstraße in Mombach. Anwohner und Gewerbetreibende müssen weiter Einschränkungen hinnehmen. Das Bauende verzögert sich weiter. Die Stadt nennt Gründe für das spätere Bauende.\n\nAuch die neue Kita in Mombach ist Thema. An der Alten Waggonfabrik entsteht sie mit 85 Betreuungsplätzen. Der Träger sucht Menschen und Betriebe, die mit Geld, Material oder Mitarbeit helfen.\n\nKurz notiert: Die CDU will den Straßenbahnausbau in Mainz ergebnisoffen prüfen. Die Wallstraße wird ökologisch aufgewertet. Dabei geht es um mehr Grün und Schutz für die Bäume. In Idar-Oberstein fließen rund 2,2 Millionen Euro aus der Städtebauförderung. Kaiserslautern erhält rund 4,1 Millionen Euro zur Stärkung der Innenstadt.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+      "drogenhilfe": "Guten Morgen, hier ist das Mainzer Boniblatt für die Drogenhilfe am Montag, 21. Dezember, mit der Montagsausgabe, die auch die Meldungen vom Wochenende umfasst.\n\nIm Mittelpunkt steht das digitale Betäubungsmittelrezept. Der Bundesrat hat die Neufassung der Betäubungsmittel-Verschreibungsverordnung beschlossen. Das digitale Rezept soll frühestens Mitte 2028 im Versorgungsalltag ankommen. Für die Drogenhilfe vor Ort heißt das voraussichtlich: Für Suchtberatung, Substitutionspraxen und Apotheken könnte die Umstellung ab Mitte 2028 neue Abläufe mit sich bringen. Die lange Vorlaufzeit ließe sich für Schulung und Vorbereitung nutzen.\n\nWichtig ist außerdem die Obdachlosigkeit im Winter. Wer kein Dach über dem Kopf hat, hat es im Winter besonders schwer. Ein Beitrag gibt einen Überblick über die Hilfsangebote für obdachlose Menschen in Mainz. Das könnte bedeuten: Weil sich die Zielgruppen von Wohnungslosenhilfe und Suchthilfe stark überschneiden, dürften die Mainzer Winterangebote auch für Suchtberatung und Streetwork ein wichtiger Kooperationsbezug sein.\n\nKurz notiert: Die Tabaksteuer kommt 2027, was den Finanzminister und die Drogenbeauftragte freut. Beim Rauschtrinken bei Jugendlichen landen wieder mehr Minderjährige im Krankenhaus. In Ludwigshafen sollen Bewohner der Roten Blöcke in Container umziehen.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen."
+     },
+     "hintergrund": {
+      "suchen": 0,
+      "abrufe": 0,
+      "hinweis": "alle Ressorts haben mindestens 3 Meldungen – kein Hintergrund nötig"
+     },
+     "gremien": {
+      "hinweis": "keine neue Sitzung zum Vergleichen"
+     },
+     "termine": {
+      "tokens": {
+       "eingabe": 34611,
+       "cache": 157312,
+       "ausgabe": 13534
+      },
+      "usd": 0.03178,
+      "sekunden": 55,
+      "suchen": 15,
+      "abrufe": 9,
+      "verstoesse": [],
+      "termine": [
+       {
+        "art": "fussball",
+        "tag": "2026-12-22",
+        "wann": "21 Uhr",
+        "titel": "Ägypten – Kroatien",
+        "ort": "Kapitale-Cup, Kairo",
+        "url": "https://www.elfagr.org/print.aspx?id=4915125"
+       },
+       {
+        "art": "markt",
+        "tag": "2026-12-21",
+        "wann": "ab 11 Uhr",
+        "titel": "Weihnachtsmarkt am Mainzer Dom",
+        "ort": "Mainz, Domplätze",
+        "url": "https://www.mainz-tourismus.com/entdecken-erleben/events/weihnachtsstadt-mainz"
+       },
+       {
+        "art": "kino",
+        "tag": "2026-12-23",
+        "wann": "",
+        "titel": "Jumanji: Open World",
+        "ort": "Kinostart · Action-Fantasy",
+        "url": "https://www.kinopolis.de/kg/programm/woche-1"
+       },
+       {
+        "art": "serie",
+        "tag": "2026-12-25",
+        "wann": "",
+        "titel": "Mission: Cross 2",
+        "ort": "Netflix · Actionfilm",
+        "url": "https://www.whats-on-netflix.com/coming-soon/whats-coming-to-netflix-in-December-2026/"
+       },
+       {
+        "art": "restaurant",
+        "tag": "2026-12-21",
+        "wann": "",
+        "titel": "Wilde Feige",
+        "ort": "Mainz, Neustadt",
+        "url": "https://www.merkurist.de/mainz/gastronomie/restaurant-wilde-feige-am-mainzer-goetheplatz-eroeffnet-art-29498"
+       },
+       {
+        "art": "spieltipp",
+        "tag": "2026-12-21",
+        "wann": "",
+        "titel": "Clair Obscur: Expedition 33",
+        "ort": "PC, Xbox · Action-RPG",
+        "url": "https://www.gamesradar.com/games/rpg/clair-obscur-expedition-33-has-sold-8-7-million-copies-and-made-usd366-million-analyst-says-and-thats-despite-the-game-pass-cannibalization/"
+       },
+       {
+        "art": "techtipp",
+        "tag": "2026-12-21",
+        "wann": "",
+        "titel": "GPT-6.3 Astra",
+        "ort": "KI-Modell",
+        "url": "https://www.heise.de/news/GPT-6-3-Astra-OpenAI-wirbt-vor-allem-mit-niedrigeren-Kosten-pro-Aufgabe-11558434.html"
+       }
+      ]
+     }
+    }
+   }
   }
  ],
  "info": "DeepSeek-Schattenlauf, geschrieben von werkzeuge/schatten.mjs. Je Ausgabe: Claudes Arbeit und die von DeepSeek aus denselben Vorgaben – Auswahl, Hintergrund, Hörfassung, Gremien-Notizen, „Was geht?“ – mit Tokens, Kosten in US-Dollar und den Regelverstößen nach derselben Prüfung wie bei Claude (redaktion.mjs)."
