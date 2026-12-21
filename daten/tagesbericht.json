@@ -1,6 +1,41 @@
 {
  "berichte": [
   {
+   "datum": "2026-12-21",
+   "erstellt": "2026-12-21T04:03:29.813Z",
+   "weg": "morgenlauf",
+   "ampel": "gut",
+   "kurz": "Alles lief wie geplant.",
+   "punkte": [
+    {
+     "t": "Abruf",
+     "a": "gut",
+     "x": "Stand von 04:38 Uhr, kam über GitHubs Zeitplan. 82 von 83 Quellen in Ordnung, 1 auffällig. 265 Kandidaten gesichtet. Volle Abrufe in den 24 Stunden davor: 8."
+    },
+    {
+     "t": "Ausgabe",
+     "a": "gut",
+     "x": "Erschienen um 05:03 Uhr. Jugendhilfeplanung 7 · Frühe Hilfen 7 · Quartiermanagement 6 · Drogenhilfe 6."
+    },
+    {
+     "t": "Was geht?",
+     "a": "gut",
+     "x": "3 Einträge, davon 1 Tipp. Fußball: kein Spiel der vier Mannschaften eingetragen."
+    },
+    {
+     "t": "Podcast",
+     "a": "gut",
+     "x": "Ausgesetzt: An diesem Montag erscheint auf Wunsch des Herausgebers keine Folge (Verwaltung, Podcast-Themen)."
+    },
+    {
+     "t": "Verbrauch",
+     "a": "gut",
+     "x": "Morgenausgabe: etwa 4 % des 5-Stunden-Kontingents im 20-€-Tarif (Schätzung; 129 Tsd. Tokens neu gelesen, 16 Tsd. geschrieben, 2,1 Minuten)."
+    }
+   ],
+   "redaktion": "Montagsausgabe mit Freitag bis Sonntag. Alle vier Ressorts kamen aus den Kandidaten auf mindestens drei Meldungen, Hintergrund war nicht nötig. In „Was geht?“ war die Lage dünn: Barcelona und Real Madrid haben bis zum Jahresende kein Spiel mehr, für Spanien und Ägypten fand sich kein Länderspiel; Streaming, Technik und Neueröffnungen ließen sich nicht belegen, serienjunkies.de war nicht erreichbar."
+  },
+  {
    "datum": "2026-12-18",
    "erstellt": "2026-12-18T04:03:41.921Z",
    "weg": "morgenlauf",
