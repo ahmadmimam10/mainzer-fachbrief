@@ -1,15 +1,21 @@
 {
   "info": "Notizen des Qualitätsmanagers für die Verwaltung (docs/verwaltung.html). Format und Regeln: QUALITAET.md, Abschnitt „Notizen“. Prüfen: node werkzeuge/qm-notiz.mjs pruefen",
   "lauf": {
-    "datum": "2026-12-14",
-    "kurz": "Alle Quellen laufen. ISM Mainz und ISA Münster galten als still, veröffentlichen aber wirklich nur selten; ihre Erwartungsfrist wurde verlängert. Die Podcast-Folge vom Sonntag lag mit etwa 38 % über der Verbrauchsgrenze.",
-    "geprueft": "84 Quellen (83 in Ordnung, 1 pausiert), 8 in der Stichprobe: 7 aktuell, 1 nicht prüfbar",
+    "datum": "2026-12-21",
+    "kurz": "Fast alle Quellen laufen. Die Liga für das Kind galt als still (letzter Beitrag 5.11.), veröffentlicht aber wirklich selten; die Erwartungsfrist wurde verlängert. Das Ratsinformationssystem bleibt auffällig, weil im Dezember kaum Sitzungen stattfinden.",
+    "geprueft": "84 Quellen (81 in Ordnung, 1 auffällig, 1 still, 1 pausiert), 8 in der Stichprobe: 7 aktuell, 1 nicht prüfbar",
     "erledigt": [
-      "ISM Mainz und ISA Münster: erwarteter Höchstabstand auf 75 Tage gesetzt (letzte Meldungen 27.10. und 29.10., Seiten live bestätigt); beide nicht mehr „still“",
+      "Liga für das Kind: erwarteter Höchstabstand auf 75 Tage gesetzt (Feed live bestätigt, jüngster Eintrag 5.11.); nicht mehr „still“",
       "Stichprobe eingetragen (7 aktuell, 1 nicht prüfbar)"
     ]
   },
   "laeufe": [
+    {
+      "datum": "2026-12-21",
+      "kurz": "Fast alle Quellen laufen. Die Liga für das Kind galt als still (letzter Beitrag 5.11.), veröffentlicht aber wirklich selten; die Erwartungsfrist wurde verlängert. Das Ratsinformationssystem bleibt auffällig, weil im Dezember kaum Sitzungen stattfinden.",
+      "erledigt": 1,
+      "notizen": 3
+    },
     {
       "datum": "2026-12-14",
       "kurz": "Alle Quellen laufen. ISM Mainz und ISA Münster galten als still, veröffentlichen aber wirklich nur selten; ihre Erwartungsfrist wurde verlängert. Die Podcast-Folge vom Sonntag lag mit etwa 38 % über der Verbrauchsgrenze.",
@@ -39,7 +45,7 @@
     {
       "id": "quelle-ratsinfo-stadtrat-sonder",
       "seit": "2026-12-07",
-      "zuletzt": "2026-12-14",
+      "zuletzt": "2026-12-21",
       "bereich": "quelle",
       "titel": "Ratsinformationssystem steht auf „gestört“, ist aber nur ein ruhiger Dezember",
       "lage": "Die Seite des Ratsinformationssystems lädt einwandfrei. Im Dezember stehen dort aber nur Klimaschutzbeirat, Vergabeausschuss, Mobilitätsbeirat und – am 16.12. – ein Stadtrat „Sondersitzung Haushalt“. Der Filter nimmt nur Gremien, die exakt „Stadtrat“ heißen; die Sondersitzung fällt deshalb heraus. Seit dem 30.11. kommt kein Treffer mehr, die Ampel stand zeitweise auf gestört, steht heute wieder auf grün.",
@@ -51,7 +57,7 @@
     {
       "id": "abruftakt-empfehlungen",
       "seit": "2026-12-07",
-      "zuletzt": "2026-12-14",
+      "zuletzt": "2026-12-21",
       "bereich": "abruf",
       "titel": "Abruftakt schlägt 31 Feeds für den Stundenabruf vor – ich habe keinen übernommen",
       "lage": "Die Messung empfiehlt viele Feeds (Ärzte Zeitung, Bundestag Gesundheit, Deutschlandfunk, Volksfreund, Wochenblatt-Reporter …) für den Stundenabruf, weil sie bei den dreistündigen Abständen oft ohne Überlappung sind. Erlaubt sind höchstens vier Adressen; drei sind schon belegt (Allgemeine Zeitung).",

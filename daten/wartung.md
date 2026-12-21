@@ -6,6 +6,13 @@ Neueste Einträge oben, eine Zeile je Quelle und Eingriff:
 
 - 2026-12-04 · ratsinfo · nicht geändert · Probe offline: Seite lädt, zeigt im Dezember nur Klimaschutzbeirat und Vergabeausschuss (kein gesuchtes Gremium); keine Strukturstörung, Leser unverändert
 
+## 2026-12-21 · Qualitätsprüfung
+
+- Lage: 81 ok, 1 auffällig (ratsinfo, ruhiger Dezember, Notiz besteht), 1 still (liga-kind), startchancen pausiert. Keine Versuche, keine Schnappschuss-Anfragen, keine Lauffehler.
+- liga-kind: Feed live bestätigt (jüngster Eintrag 05.11.2026, Probe 10 Einträge) · takt_tage fehlte → 75.
+- Stichprobe: 7 aktuell (ikj, jugendhilfeportal, dji, nzfh, dijuf, agj, akjstat), difu nicht prüfbar (503).
+- Abruftakt: Empfehlungen unverändert, keine Übernahme (Notiz besteht). Ausgaben 15.–18. und 21.12. vorhanden. Betrieb: Lücke 4,0 h, Ersatz-Zeitgeber trägt (30 von 48), kein Befund. Gremien: keine fehler-Felder. Webseite: keine Befunde. Termine 2027 plausibel.
+
 ## 2026-12-14 · Qualitätsprüfung
 
 - Lage: 83 ok, 0 auffällig/gestört, startchancen pausiert. Zu Beginn 2 still (ism 48 Tage, isa 46 Tage). Keine Versuche, keine Schnappschuss-Anfragen.

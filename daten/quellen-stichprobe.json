@@ -185,5 +185,46 @@
   "ergebnis": "aktuell",
   "neuester": "Termine Zertifikatskurse für insoweit erfahrene Fachkräfte 2027",
   "notiz": "Neueste Meldung vom 27.10.2026; Quelle veröffentlicht selten."
+ },
+ "ikj": {
+  "am": "2026-12-21",
+  "ergebnis": "aktuell",
+  "neuester": "Gesetzesfolgenevaluation zum KJSG – Online-Befragungen gestartet"
+ },
+ "jugendhilfeportal": {
+  "am": "2026-12-21",
+  "ergebnis": "aktuell",
+  "neuester": "Handy aus, Entwicklung an"
+ },
+ "dji": {
+  "am": "2026-12-21",
+  "ergebnis": "aktuell",
+  "neuester": "Datengestützte Schulentwicklung: Kooperationen in der Beruflichen Orientierung"
+ },
+ "difu": {
+  "am": "2026-12-21",
+  "ergebnis": "nicht pruefbar",
+  "neuester": "",
+  "notiz": "Feed lieferte HTTP 503 (Netzaussetzer); Probe liefert Einträge."
+ },
+ "nzfh": {
+  "am": "2026-12-21",
+  "ergebnis": "aktuell",
+  "neuester": "IQZ: KV Westfalen-Lippe bietet Qualifizierung für IQZ-Moderation an"
+ },
+ "dijuf": {
+  "am": "2026-12-21",
+  "ergebnis": "aktuell",
+  "neuester": "Mindestunterhalt für 2027 und 2028"
+ },
+ "agj": {
+  "am": "2026-12-21",
+  "ergebnis": "aktuell",
+  "neuester": "Positionspapier: Inobhutnahme ist Hilfe in höchster Not"
+ },
+ "akjstat": {
+  "am": "2026-12-21",
+  "ergebnis": "aktuell",
+  "neuester": "Monitor Hilfen zur Erziehung 2026 ist erschienen"
  }
 }
