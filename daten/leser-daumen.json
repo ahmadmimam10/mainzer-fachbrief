@@ -1,6 +1,6 @@
 {
  "info": "Leserstimmen „relevant ja/nein“ von der Startseite: je Monat und Meldung die Zahl der Daumen hoch und runter (anonym). Geholt von werkzeuge/stimmen.mjs; Auswertung: node werkzeuge/stimmen.mjs leser",
- "stand": "2026-12-20T01:47:50.896Z",
+ "stand": "2026-12-21T20:12:20.352Z",
  "monate": {
   "2026-11": [
    {
@@ -416,6 +416,26 @@
     "quelle": "mkbwk"
    },
    {
+    "id": "2517f33355",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Mainzer CDU will Straßenbahnausbau „ergebnisoffen prüfen“",
+    "ressort": "quartiersmanagement",
+    "ausgabe": "2026-12-21",
+    "stufe": "wichtig",
+    "quelle": "az"
+   },
+   {
+    "id": "25e3a69343",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Kaiserslautern erhält rund 4,1 Millionen Euro zur Stärkung der Innenstadt",
+    "ressort": "quartiersmanagement",
+    "ausgabe": "2026-12-21",
+    "stufe": "kurz",
+    "quelle": "mkbwk"
+   },
+   {
     "id": "2f403e51b5",
     "hoch": 1,
     "runter": 0,
@@ -496,6 +516,16 @@
     "quelle": "jugendhilfeportal"
    },
    {
+    "id": "5f832b7203",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Mombacher Suderstraße: Bauende bleibt wegen Verzögerungen offen",
+    "ressort": "quartiersmanagement",
+    "ausgabe": "2026-12-21",
+    "stufe": "wichtig",
+    "quelle": "az"
+   },
+   {
     "id": "70b2f458f3",
     "hoch": 2,
     "runter": 0,
@@ -534,6 +564,16 @@
     "ausgabe": "2026-12-16",
     "stufe": "wichtig",
     "quelle": "nzfh"
+   },
+   {
+    "id": "a1514d0bd7",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "CDU-Antrag für eine „Soziale Mitte Lerchenberg“ im Ortsbeirat beschlossen",
+    "ressort": "quartiersmanagement",
+    "ausgabe": "2026-12-21",
+    "stufe": "aufmacher",
+    "quelle": "az"
    },
    {
     "id": "a2c62f727e",
@@ -606,6 +646,16 @@
     "quelle": "jugendhilfeportal"
    },
    {
+    "id": "d9149b0849",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Idar-Oberstein erhält rund 2,2 Millionen Euro Städtebauförderung, davon 2.080.000 Euro für „Sozialer Zusammenhalt“",
+    "ressort": "quartiersmanagement",
+    "ausgabe": "2026-12-21",
+    "stufe": "kurz",
+    "quelle": "mkbwk"
+   },
+   {
     "id": "e3a06800ba",
     "hoch": 1,
     "runter": 0,
@@ -634,6 +684,16 @@
     "ausgabe": "2026-12-01",
     "stufe": "aufmacher",
     "quelle": "az"
+   },
+   {
+    "id": "ec0de9dbb0",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Neue Kita an der Alten Waggonfabrik in Mombach: 85 Plätze entstehen",
+    "ressort": "quartiersmanagement",
+    "ausgabe": "2026-12-21",
+    "stufe": "wichtig",
+    "quelle": "merkurist"
    },
    {
     "id": "f04281a51f",
