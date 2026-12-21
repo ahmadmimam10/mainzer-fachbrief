@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-20T23:56:41.648Z",
+ "stand": "2026-12-21T03:38:00.310Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -9,7 +9,7 @@
    "ok": true,
    "treffer": 0,
    "zustand": "auffaellig",
-   "hinweis": "keine brauchbaren Treffer (1. Lauf in Folge)"
+   "hinweis": "keine brauchbaren Treffer (2. Lauf in Folge)"
   },
   {
    "id": "stadt-mainz",
@@ -199,7 +199,7 @@
    "ok": true,
    "treffer": 30,
    "zustand": "ok",
-   "hinweis": "unauffällig – 30 Treffer"
+   "hinweis": "unauffällig – 30 Treffer (über den Umweg geholt)"
   },
   {
    "id": "spiegel",
@@ -416,10 +416,10 @@
    "name": "Deutscher Bildungsserver",
    "kurz": "Bildungsserver",
    "ebene": "fach",
-   "ok": true,
-   "treffer": 11,
+   "ok": false,
+   "treffer": 0,
    "zustand": "ok",
-   "hinweis": "unauffällig – 11 Treffer"
+   "hinweis": "letzter Abruf nicht erreichbar (www.bildungsserver.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
   },
   {
    "id": "sozial-de",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 346,
+   "treffer": 349,
    "zustand": "ok",
-   "hinweis": "unauffällig – 346 Treffer"
+   "hinweis": "unauffällig – 349 Treffer"
   },
   {
    "id": "aerztezeitung",
@@ -717,9 +717,9 @@
    "kurz": "Ärzte Zeitung",
    "ebene": "bund",
    "ok": true,
-   "treffer": 53,
+   "treffer": 55,
    "zustand": "ok",
-   "hinweis": "unauffällig – 53 Treffer"
+   "hinweis": "unauffällig – 55 Treffer"
   },
   {
    "id": "dbdd",

@@ -1,15 +1,5 @@
 [
  {
-  "zeit": "2026-11-29T11:01:33.071Z",
-  "ergebnis": "ok",
-  "exitcode": 0,
-  "zusammenfassung": "21 neue Kandidaten (0 verworfen), 0 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 56 ok, 0 auffällig, 0 gestört.",
-  "auffaellig": [
-   "✗ bundesrat                0 gefunden,   0 neu  ⚠ www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-   "21 neue Kandidaten (0 verworfen), 0 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 56 ok, 0 auffällig, 0 gestört."
-  ]
- },
- {
   "zeit": "2026-11-29T19:34:43.419Z",
   "ergebnis": "ok",
   "exitcode": 0,
@@ -1701,6 +1691,17 @@
   "zusammenfassung": "0 neue Kandidaten (1 verworfen), 0 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 82 ok, 1 auffällig, 0 gestört.",
   "auffaellig": [
    "0 neue Kandidaten (1 verworfen), 0 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 82 ok, 1 auffällig, 0 gestört."
+  ]
+ },
+ {
+  "zeit": "2026-12-21T03:40:01.183Z",
+  "anlass": "zeitgeber",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "7 neue Kandidaten (1 verworfen), 0 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 82 ok, 1 auffällig, 0 gestört.",
+  "auffaellig": [
+   "✗ bildungsserver           0 gefunden,   0 neu  ⚠ www.bildungsserver.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "7 neue Kandidaten (1 verworfen), 0 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 82 ok, 1 auffällig, 0 gestört."
   ]
  }
 ]
