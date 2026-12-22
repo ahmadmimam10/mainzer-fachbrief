@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-22T09:35:35.049Z",
+ "stand": "2026-12-22T13:07:58.868Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 162,
+   "treffer": 168,
    "zustand": "ok",
-   "hinweis": "unauffällig – 162 Treffer"
+   "hinweis": "unauffällig – 168 Treffer"
   },
   {
    "id": "merkurist",
@@ -37,9 +37,9 @@
    "kurz": "Merkurist",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 19,
+   "treffer": 18,
    "zustand": "ok",
-   "hinweis": "unauffällig – 19 Treffer"
+   "hinweis": "unauffällig – 18 Treffer"
   },
   {
    "id": "sensor",
@@ -59,7 +59,7 @@
    "ok": true,
    "treffer": 9,
    "zustand": "ok",
-   "hinweis": "unauffällig – 9 Treffer (über den Umweg geholt)"
+   "hinweis": "unauffällig – 9 Treffer"
   },
   {
    "id": "mainz-mastodon",
@@ -77,9 +77,9 @@
    "kurz": "SWR Aktuell",
    "ebene": "land",
    "ok": true,
-   "treffer": 53,
+   "treffer": 52,
    "zustand": "ok",
-   "hinweis": "unauffällig – 48 Treffer"
+   "hinweis": "unauffällig – 47 Treffer"
   },
   {
    "id": "landtag",
@@ -196,10 +196,10 @@
    "name": "BundesratKompakt",
    "kurz": "Bundesrat",
    "ebene": "bund",
-   "ok": true,
-   "treffer": 30,
+   "ok": false,
+   "treffer": 0,
    "zustand": "ok",
-   "hinweis": "unauffällig – 30 Treffer (über den Umweg geholt)"
+   "hinweis": "letzter Abruf nicht erreichbar (www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
   },
   {
    "id": "spiegel",
@@ -286,10 +286,10 @@
    "name": "Deutsches Jugendinstitut",
    "kurz": "DJI",
    "ebene": "fach",
-   "ok": false,
-   "treffer": 0,
-   "zustand": "auffaellig",
-   "hinweis": "Abruffehler (2. Lauf in Folge): www.dji.de: HTTP 415"
+   "ok": true,
+   "treffer": 30,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 30 Treffer"
   },
   {
    "id": "difu",
@@ -419,7 +419,7 @@
    "ok": true,
    "treffer": 12,
    "zustand": "ok",
-   "hinweis": "unauffällig – 12 Treffer, 1 neuer Kandidat verworfen (Zeitüberschreitung (10 s))"
+   "hinweis": "unauffällig – 11 Treffer, 1 neuer Kandidat verworfen (HTTP 404)"
   },
   {
    "id": "sozial-de",
@@ -489,7 +489,7 @@
    "ok": true,
    "treffer": 5,
    "zustand": "ok",
-   "hinweis": "unauffällig – 5 Treffer (über den Umweg geholt)"
+   "hinweis": "unauffällig – 5 Treffer"
   },
   {
    "id": "liga-kind",
@@ -606,10 +606,10 @@
    "name": "Landesstelle für Suchtfragen Rheinland-Pfalz (LIGA) – Aktuelles",
    "kurz": "Landesstelle Sucht RLP",
    "ebene": "land",
-   "ok": false,
-   "treffer": 0,
-   "zustand": "auffaellig",
-   "hinweis": "Abruffehler (2. Lauf in Folge): www.liga-rlp.de: HTTP 415"
+   "ok": true,
+   "treffer": 10,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 10 Treffer"
   },
   {
    "id": "landkreistag-rlp",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 347,
+   "treffer": 357,
    "zustand": "ok",
-   "hinweis": "unauffällig – 347 Treffer"
+   "hinweis": "unauffällig – 357 Treffer"
   },
   {
    "id": "aerztezeitung",
@@ -717,9 +717,9 @@
    "kurz": "Ärzte Zeitung",
    "ebene": "bund",
    "ok": true,
-   "treffer": 53,
+   "treffer": 54,
    "zustand": "ok",
-   "hinweis": "unauffällig – 53 Treffer"
+   "hinweis": "unauffällig – 54 Treffer"
   },
   {
    "id": "dbdd",
@@ -786,10 +786,10 @@
    "name": "Deutsche Gesellschaft für Suchtmedizin (DGS)",
    "kurz": "DG Suchtmedizin",
    "ebene": "fach",
-   "ok": true,
-   "treffer": 10,
+   "ok": false,
+   "treffer": 0,
    "zustand": "ok",
-   "hinweis": "unauffällig – 10 Treffer"
+   "hinweis": "letzter Abruf nicht erreichbar (dgsuchtmedizin.de: fetch failed (ECONNREFUSED)) – wird beim nächsten Lauf nachgeholt"
   },
   {
    "id": "bagw",
@@ -816,10 +816,10 @@
    "name": "Deutscher Caritasverband – Pressemeldungen",
    "kurz": "Caritas",
    "ebene": "fach",
-   "ok": false,
-   "treffer": 0,
+   "ok": true,
+   "treffer": 10,
    "zustand": "ok",
-   "hinweis": "letzter Abruf nicht erreichbar (www.caritas.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
+   "hinweis": "unauffällig – 10 Treffer"
   },
   {
    "id": "diakonie",
