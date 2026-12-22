@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-22T02:25:42.472Z",
+ "stand": "2026-12-22T06:08:20.552Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -9,7 +9,7 @@
    "ok": true,
    "treffer": 38,
    "zustand": "ok",
-   "hinweis": "unauffällig – 38 Treffer"
+   "hinweis": "unauffällig – 38 Treffer (über den Umweg geholt)"
   },
   {
    "id": "stadt-mainz",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 151,
+   "treffer": 157,
    "zustand": "ok",
-   "hinweis": "unauffällig – 151 Treffer"
+   "hinweis": "unauffällig – 157 Treffer"
   },
   {
    "id": "merkurist",
@@ -37,9 +37,9 @@
    "kurz": "Merkurist",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 20,
+   "treffer": 19,
    "zustand": "ok",
-   "hinweis": "unauffällig – 20 Treffer"
+   "hinweis": "unauffällig – 19 Treffer"
   },
   {
    "id": "sensor",
@@ -59,7 +59,7 @@
    "ok": true,
    "treffer": 9,
    "zustand": "ok",
-   "hinweis": "unauffällig – 9 Treffer"
+   "hinweis": "unauffällig – 9 Treffer (über den Umweg geholt)"
   },
   {
    "id": "mainz-mastodon",
@@ -196,10 +196,10 @@
    "name": "BundesratKompakt",
    "kurz": "Bundesrat",
    "ebene": "bund",
-   "ok": false,
-   "treffer": 0,
+   "ok": true,
+   "treffer": 30,
    "zustand": "ok",
-   "hinweis": "letzter Abruf nicht erreichbar (www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
+   "hinweis": "unauffällig – 30 Treffer"
   },
   {
    "id": "spiegel",
@@ -286,10 +286,10 @@
    "name": "Deutsches Jugendinstitut",
    "kurz": "DJI",
    "ebene": "fach",
-   "ok": true,
-   "treffer": 30,
-   "zustand": "ok",
-   "hinweis": "unauffällig – 30 Treffer"
+   "ok": false,
+   "treffer": 0,
+   "zustand": "auffaellig",
+   "hinweis": "Abruffehler (1. Lauf in Folge): www.dji.de: HTTP 415"
   },
   {
    "id": "difu",
@@ -299,7 +299,7 @@
    "ok": true,
    "treffer": 114,
    "zustand": "ok",
-   "hinweis": "unauffällig – 113 Treffer"
+   "hinweis": "unauffällig – 113 Treffer (über den Umweg geholt)"
   },
   {
    "id": "nzfh",
@@ -419,7 +419,7 @@
    "ok": true,
    "treffer": 12,
    "zustand": "ok",
-   "hinweis": "unauffällig – 12 Treffer (über den Umweg geholt), 1 neuer Kandidat verworfen (Zeitüberschreitung (10 s))"
+   "hinweis": "unauffällig – 11 Treffer, 1 neuer Kandidat verworfen (HTTP 404)"
   },
   {
    "id": "sozial-de",
@@ -606,10 +606,10 @@
    "name": "Landesstelle für Suchtfragen Rheinland-Pfalz (LIGA) – Aktuelles",
    "kurz": "Landesstelle Sucht RLP",
    "ebene": "land",
-   "ok": true,
-   "treffer": 10,
-   "zustand": "ok",
-   "hinweis": "unauffällig – 10 Treffer"
+   "ok": false,
+   "treffer": 0,
+   "zustand": "auffaellig",
+   "hinweis": "Abruffehler (1. Lauf in Folge): www.liga-rlp.de: HTTP 415"
   },
   {
    "id": "landkreistag-rlp",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 341,
+   "treffer": 344,
    "zustand": "ok",
-   "hinweis": "unauffällig – 341 Treffer"
+   "hinweis": "unauffällig – 344 Treffer"
   },
   {
    "id": "aerztezeitung",
@@ -717,9 +717,9 @@
    "kurz": "Ärzte Zeitung",
    "ebene": "bund",
    "ok": true,
-   "treffer": 56,
+   "treffer": 54,
    "zustand": "ok",
-   "hinweis": "unauffällig – 56 Treffer"
+   "hinweis": "unauffällig – 54 Treffer"
   },
   {
    "id": "dbdd",
