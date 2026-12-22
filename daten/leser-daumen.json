@@ -1,6 +1,6 @@
 {
  "info": "Leserstimmen „relevant ja/nein“ von der Startseite: je Monat und Meldung die Zahl der Daumen hoch und runter (anonym). Geholt von werkzeuge/stimmen.mjs; Auswertung: node werkzeuge/stimmen.mjs leser",
- "stand": "2026-12-21T20:12:20.352Z",
+ "stand": "2026-12-22T17:57:09.816Z",
  "monate": {
   "2026-11": [
    {
@@ -456,6 +456,16 @@
     "quelle": "konturen"
    },
    {
+    "id": "35e723a6ca",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Stadt gestaltet Fassade des ehemaligen City-Hotels Neubrunnenhof in der Großen Bleiche",
+    "ressort": "quartiersmanagement",
+    "ausgabe": "2026-12-22",
+    "stufe": "wichtig",
+    "quelle": "stadt-mainz"
+   },
+   {
     "id": "412100044a",
     "hoch": 1,
     "runter": 0,
@@ -526,6 +536,16 @@
     "quelle": "az"
    },
    {
+    "id": "6cae184e05",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Droht im neuen Wohnquartier am Schützenhaus ein Parkplatzchaos?",
+    "ressort": "quartiersmanagement",
+    "ausgabe": "2026-12-22",
+    "stufe": "aufmacher",
+    "quelle": "merkurist"
+   },
+   {
     "id": "70b2f458f3",
     "hoch": 2,
     "runter": 0,
@@ -556,6 +576,16 @@
     "quelle": "bm-rlp"
    },
    {
+    "id": "8649629329",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Nach Streit um die Wallstraße: Stadt will ökologische Aufwertung",
+    "ressort": "quartiersmanagement",
+    "ausgabe": "2026-12-22",
+    "stufe": "wichtig",
+    "quelle": "az"
+   },
+   {
     "id": "9346ac7d27",
     "hoch": 1,
     "runter": 0,
@@ -564,6 +594,16 @@
     "ausgabe": "2026-12-16",
     "stufe": "wichtig",
     "quelle": "nzfh"
+   },
+   {
+    "id": "95696eeb98",
+    "hoch": 1,
+    "runter": 0,
+    "titel": "Nach Baustellen: Neutorstraße erreichbar, Rheinallee frei",
+    "ressort": "quartiersmanagement",
+    "ausgabe": "2026-12-22",
+    "stufe": "wichtig",
+    "quelle": "az"
    },
    {
     "id": "a1514d0bd7",
