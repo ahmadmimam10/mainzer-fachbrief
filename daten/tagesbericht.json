@@ -1,6 +1,36 @@
 {
  "berichte": [
   {
+   "datum": "2026-12-22",
+   "erstellt": "2026-12-22T04:03:49.902Z",
+   "weg": "morgenlauf",
+   "ampel": "gut",
+   "kurz": "Alles lief wie geplant.",
+   "punkte": [
+    {
+     "t": "Abruf",
+     "a": "gut",
+     "x": "Stand von 03:25 Uhr (1,6 Stunden vor der Ausgabe), kam über GitHubs Zeitplan. 83 von 83 Quellen in Ordnung. 106 Kandidaten gesichtet. Volle Abrufe in den 24 Stunden davor: 7."
+    },
+    {
+     "t": "Ausgabe",
+     "a": "gut",
+     "x": "Erschienen um 05:03 Uhr. Jugendhilfeplanung 8 · Frühe Hilfen 7 · Quartiermanagement 6 · Drogenhilfe 4."
+    },
+    {
+     "t": "Was geht?",
+     "a": "gut",
+     "x": "3 Einträge, davon 1 Tipp. Fußball: kein Spiel der vier Mannschaften eingetragen."
+    },
+    {
+     "t": "Verbrauch",
+     "a": "gut",
+     "x": "Morgenausgabe: etwa 4 % des 5-Stunden-Kontingents im 20-€-Tarif (Schätzung; 117 Tsd. Tokens neu gelesen, 18 Tsd. geschrieben, 2,4 Minuten)."
+    }
+   ],
+   "redaktion": "Die Lage war ruhig, vieles drehte sich um Weihnachten. Bei „Was geht?“ gab es für Barcelona und Real Madrid keine Spiele im Zeitraum (Barcelona spielt am 2. Januar, Real Madrid am 3. Januar); Spanien und Ägypten wurden nicht einzeln gesucht. Weder bei Technik noch bei Neueröffnungen ließ sich ein belegter Termin finden, deshalb stehen drei Einträge aus Kino, Markt und Spieltipp in der Liste. Die Drogenhilfe stützt sich teils auf indirekte Themen."
+  },
+  {
    "datum": "2026-12-21",
    "erstellt": "2026-12-21T04:03:29.813Z",
    "weg": "morgenlauf",
