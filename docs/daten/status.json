@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-21T20:27:46.286Z",
+ "stand": "2026-12-22T00:07:57.597Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -196,10 +196,10 @@
    "name": "BundesratKompakt",
    "kurz": "Bundesrat",
    "ebene": "bund",
-   "ok": true,
-   "treffer": 30,
+   "ok": false,
+   "treffer": 0,
    "zustand": "ok",
-   "hinweis": "unauffällig – 30 Treffer"
+   "hinweis": "letzter Abruf nicht erreichbar (www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
   },
   {
    "id": "spiegel",
@@ -419,7 +419,7 @@
    "ok": true,
    "treffer": 12,
    "zustand": "ok",
-   "hinweis": "unauffällig – 12 Treffer (über den Umweg geholt), 1 neuer Kandidat verworfen (Zeitüberschreitung (10 s))"
+   "hinweis": "unauffällig – 12 Treffer, 1 neuer Kandidat verworfen (Zeitüberschreitung (10 s))"
   },
   {
    "id": "sozial-de",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 371,
+   "treffer": 338,
    "zustand": "ok",
-   "hinweis": "unauffällig – 371 Treffer"
+   "hinweis": "unauffällig – 338 Treffer"
   },
   {
    "id": "aerztezeitung",

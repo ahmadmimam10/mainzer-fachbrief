@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-21T20:27:46.286Z",
+ "stand": "2026-12-22T00:07:57.597Z",
  "termine": [
   {
    "url": "https://bi.mainz.de/si0046.php?__cjahr=2027&__cmonat=1",
@@ -16,6 +16,15 @@
    "datum": "2027-01-14",
    "zeit": "19:00",
    "ort": "Bürgerhaus Mainz-Lerchenberg, Saal Bachmann&Makeba, Hebbelstraße 2, 55127 Mainz",
+   "adr": "https://bi.mainz.de/si0046.php?__cjahr=2027&__cmonat=1",
+   "quelle": "ratsinfo"
+  },
+  {
+   "url": "https://bi.mainz.de/si0046.php?__cjahr=2027&__cmonat=1",
+   "titel": "Jugendhilfeausschuss",
+   "datum": "2027-01-19",
+   "zeit": "16:30",
+   "ort": "Sitzungszimmer 113, Stadthaus, Kreyßig-Flügel, Kaiserstr. 3-5, 55116 Mainz",
    "adr": "https://bi.mainz.de/si0046.php?__cjahr=2027&__cmonat=1",
    "quelle": "ratsinfo"
   }
