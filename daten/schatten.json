@@ -9883,6 +9883,429 @@
      }
     }
    }
+  },
+  {
+   "datum": "2026-12-22",
+   "erstellt": "2026-12-22T04:09:36.702Z",
+   "kandidaten": 106,
+   "claude": {
+    "jugendhilfeplanung": [
+     {
+      "id": "aca79bd5b0",
+      "stufe": "aufmacher",
+      "titel": "Monitor Hilfen zur Erziehung 2026: Schwerpunkt Personal in Jugendämtern und Einrichtungen"
+     },
+     {
+      "id": "ede9abe217",
+      "stufe": "wichtig",
+      "titel": "DIJuF zum Regierungsentwurf: Besserer Unterhaltsrückgriff nach dem Unterhaltsvorschussgesetz"
+     },
+     {
+      "id": "06532b6053",
+      "stufe": "wichtig",
+      "titel": "BVkE fordert eine inklusive Kinder- und Jugendhilfe für alle – Gesamtzuständigkeit verwirklichen"
+     },
+     {
+      "id": "20dd2dea31",
+      "stufe": "kurz",
+      "titel": "18! Und dann? Wie Careleaver gut begleitet werden"
+     },
+     {
+      "id": "9a1d8f0070",
+      "stufe": "kurz",
+      "titel": "Kinderhilfswerk sieht großen Nachbesserungsbedarf beim Schulzugang für geflüchtete Kinder"
+     },
+     {
+      "id": "00d69f5182",
+      "stufe": "kurz",
+      "titel": "Psychische Belastungen von Kindern im Spiegel professioneller Praxis – Kindheit im Wandel"
+     },
+     {
+      "id": "58bb64848a",
+      "stufe": "kurz",
+      "titel": "DIJuF: Aktualisierte Reformvorschläge im Bereich Beistandschaft"
+     },
+     {
+      "id": "e56d1f8e91",
+      "stufe": "kurz",
+      "titel": "Das Portal der Kinder- und Jugendhilfe stellt sich neu auf"
+     }
+    ],
+    "fruehe-hilfen": [
+     {
+      "id": "8367eb237a",
+      "stufe": "aufmacher",
+      "titel": "Kinderhilfswerk: Gesetzentwurf zum Schutz vor häuslicher Gewalt reicht nicht aus"
+     },
+     {
+      "id": "6dbb3ed844",
+      "stufe": "wichtig",
+      "titel": "Entwurf zum Schutz vor digitaler Gewalt berücksichtigt Kinderrechte unzureichend"
+     },
+     {
+      "id": "ede9abe217",
+      "stufe": "wichtig",
+      "titel": "DIJuF zum Regierungsentwurf: Besserer Unterhaltsrückgriff nach dem Unterhaltsvorschussgesetz"
+     },
+     {
+      "id": "d78dfd9513",
+      "stufe": "wichtig",
+      "titel": "Modellprojekt klärt an Schulen gegen Gewalt in Partnerschaften auf"
+     },
+     {
+      "id": "ebc3dda176",
+      "stufe": "kurz",
+      "titel": "DJI: Medienerziehung braucht mehr als Begleitung durch Eltern"
+     },
+     {
+      "id": "27afd556c6",
+      "stufe": "kurz",
+      "titel": "BAJ: Digitaler Elternabend zum Safer Internet Day"
+     },
+     {
+      "id": "d48e6fbba0",
+      "stufe": "kurz",
+      "titel": "Neuauflage der Broschüre „Eltern vor dem Familiengericht“"
+     }
+    ],
+    "quartiersmanagement": [
+     {
+      "id": "6cae184e05",
+      "stufe": "aufmacher",
+      "titel": "Droht im neuen Wohnquartier am Schützenhaus ein Parkplatzchaos?"
+     },
+     {
+      "id": "35e723a6ca",
+      "stufe": "wichtig",
+      "titel": "Stadt gestaltet Fassade des ehemaligen City-Hotels Neubrunnenhof in der Großen Bleiche"
+     },
+     {
+      "id": "95696eeb98",
+      "stufe": "wichtig",
+      "titel": "Nach Baustellen: Neutorstraße erreichbar, Rheinallee frei"
+     },
+     {
+      "id": "8649629329",
+      "stufe": "wichtig",
+      "titel": "Nach Streit um die Wallstraße: Stadt will ökologische Aufwertung"
+     },
+     {
+      "id": "2d97ce2ebf",
+      "stufe": "kurz",
+      "titel": "Difu-Webinar: Energetische Sanierung im Quartier"
+     },
+     {
+      "id": "16ac027c2b",
+      "stufe": "kurz",
+      "titel": "Difu: Werkzeuge für die treibhausgasneutrale Kommune – Klimaschutz an Schulen"
+     }
+    ],
+    "drogenhilfe": [
+     {
+      "id": "d785bbe7f5",
+      "stufe": "aufmacher",
+      "titel": "13. Alternativer Drogen- und Suchtbericht erschienen"
+     },
+     {
+      "id": "c235213e13",
+      "stufe": "wichtig",
+      "titel": "BKA: Jugendlicher soll mit KI einen Drogenmarktplatz im Darknet betrieben haben"
+     },
+     {
+      "id": "2ce33a1e31",
+      "stufe": "wichtig",
+      "titel": "BAG W zum Gesetz zur Rechtsvereinfachung bei Sozialleistungen: Wohnungslosigkeit als Querschnittsthema"
+     },
+     {
+      "id": "3633098b41",
+      "stufe": "wichtig",
+      "titel": "Landessozialgerichte: Cannabisblüten sind keine Kassenleistung mehr"
+     }
+    ]
+   },
+   "claudeHoer": {
+    "jugendhilfeplanung": "Guten Morgen, hier ist das Mainzer Boniblatt für die Jugendhilfeplanung am Dienstag, 22. Dezember.\n\nZuerst der Aufmacher. Der Monitor Hilfen zur Erziehung 2026 ist erschienen, und sein Schwerpunkt liegt auf dem Personal. Er wertet amtliche Statistiken und neue Daten zur Personalsituation in Jugendämtern und stationären Einrichtungen aus. Im Fokus stehen Stellenbesetzung und Fluktuation.\n\nDann zwei wichtige Meldungen. Das Deutsche Institut für Jugendhilfe und Familienrecht hat Stellung zum Regierungsentwurf genommen, der den Unterhaltsrückgriff nach dem Unterhaltsvorschussgesetz verbessern soll. Der Entwurf wurde am 18. November beschlossen.\n\nAußerdem fordert der Bundesverband katholischer Einrichtungen und Dienste eine inklusive Kinder- und Jugendhilfe für alle. Die Gesamtzuständigkeit müsse endlich verwirklicht werden. Dafür braucht es nach Ansicht des Verbands gesetzliche Rahmenbedingungen. Projekte wie „Inklusion jetzt!“ zeigen praktische Ansätze.\n\nKurz notiert: Das Deutsche Kinderhilfswerk sieht großen Nachbesserungsbedarf beim Schulzugang für geflüchtete Kinder und Jugendliche. Und das Portal der Kinder- und Jugendhilfe stellt sich neu auf.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+    "fruehe-hilfen": "Guten Morgen, hier ist das Mainzer Boniblatt für die Frühen Hilfen, den Kinderschutz und die Familienbildung am Dienstag, 22. Dezember.\n\nDer Aufmacher kommt vom Deutschen Kinderhilfswerk. Es kritisiert den Gesetzentwurf zum Schutz von Opfern häuslicher Gewalt als unzureichend. Notwendig seien umfassende Qualifikationen für Richterinnen, Richter und Behörden sowie kindgerechte Verfahren.\n\nDrei weitere wichtige Meldungen. Auch beim Entwurf zum Schutz vor digitaler Gewalt sieht das Kinderhilfswerk Mängel. Kinderrechte kämen zu kurz, Mobbing in Klassenchats bleibe oft unberücksichtigt, und es fehlten kindgerechte Maßnahmen.\n\nDas Deutsche Institut für Jugendhilfe und Familienrecht hat zudem Stellung zum Regierungsentwurf genommen, der den Unterhaltsrückgriff nach dem Unterhaltsvorschussgesetz verbessern soll. Beschlossen wurde er am 18. November.\n\nUnd ein neues Modellprojekt klärt an Schulen mit Workshops über Gewalt in Partnerschaften auf. Es stärkt Kinder und Jugendliche in ihrer Beziehungs- und Handlungskompetenz, auch mit Blick auf digitale Gewalt.\n\nKurz notiert: Der Medienexperte des Deutschen Jugendinstituts sagt, Medienerziehung brauche mehr als die Begleitung durch Eltern. Und die Bundesarbeitsgemeinschaft Kinder- und Jugendschutz lädt zu einem digitalen Elternabend zum Safer Internet Day ein.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+    "quartiersmanagement": "Guten Morgen, hier ist das Mainzer Boniblatt für das Quartiermanagement am Dienstag, 22. Dezember.\n\nDer Aufmacher kommt aus Hartenberg-Münchfeld. Am Schützenhaus entstehen aktuell 126 neue Eigentumswohnungen. Vorgesehen sind dafür aber nur 71 Autostellplätze. Die Frage lautet, ob im neuen Wohnquartier ein Parkplatzchaos droht.\n\nDann drei wichtige Meldungen aus der Stadt. In der Großen Bleiche gestaltet die Stadt Mainz die Fassade des ehemaligen City-Hotels Neubrunnenhof neu. Sie wird beklebt und soll als Blickfang den Leerstand aufwerten. Die Kosten trägt die Stadt aus dem Budget der Wirtschaftsförderung.\n\nMehrere Baustellen sind rechtzeitig vor Weihnachten fertig geworden. Neutorstraße und Rheinallee sind wieder gut befahrbar. Restarbeiten starten nach Fastnacht.\n\nUnd in der Wallstraße setzt die Stadt nach knapp zwei Jahren Streit ums Gehwegparken Begrünungspläne um. Damit sollen auch die letzten Wildparker ferngehalten werden.\n\nKurz notiert: Das Deutsche Institut für Urbanistik bietet ein Webinar zur energetischen Sanierung im Quartier an. Eine weitere Folge der Reihe behandelt den Klimaschutz an Schulen.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+    "drogenhilfe": "Guten Morgen, hier ist das Mainzer Boniblatt für die Drogenhilfe am Dienstag, 22. Dezember.\n\nDer Aufmacher: Der 13. Alternative Drogen- und Suchtbericht ist erschienen. Er beleuchtet die Drogensituation in Deutschland aus verschiedenen Perspektiven kritisch und setzt in diesem Jahr zwei Schwerpunkte. Das dürfte fachpolitische Debatten anregen. Für die kommunale Drogenhilfe wäre zu prüfen, welche Schwerpunkte sich für Beratung und Angebote nutzen lassen.\n\nDrei wichtige Meldungen. Das Bundeskriminalamt meldet, dass ein Jugendlicher mit Hilfe künstlicher Intelligenz einen Drogenmarktplatz im Darknet aufgebaut und betrieben haben soll. Das könnte zeigen, wie niedrig die Hürden im Online-Drogenhandel sind. Beratungsstellen sollten junge Menschen deshalb auch beim Zugang zu Substanzen im Netz im Blick behalten.\n\nDie Bundesarbeitsgemeinschaft Wohnungslosenhilfe fordert zum Gesetz zur Rechtsvereinfachung bei Sozialleistungen, Wohnungslosigkeit als Querschnittsthema in allen relevanten Rechtskreisen zu verankern. Das könnte Hilfen für wohnungslose Menschen mit Suchtproblemen erleichtern. Träger sollten das Verfahren beobachten.\n\nUnd mehrere Landessozialgerichte bestätigen: Medizinalcannabis als getrocknete Blüten ist keine Kassenleistung mehr. Auch frühere Genehmigungen sichern keinen Anspruch. Betroffene könnten sich deshalb vermehrt an Beratungsstellen wenden. Dafür sollten sie vorbereitet sein.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen."
+   },
+   "claudeTermine": [
+    {
+     "art": "markt",
+     "tag": "2026-12-23",
+     "wann": "11–20:30 Uhr",
+     "titel": "Weihnachtsmarkt am Dom – letzter Tag",
+     "ort": "Mainz, rund um den Dom",
+     "url": "https://mainz.de/en/angebote-entdecken/freizeit/feste-und-veranstaltungen/weihnachtsmarkt"
+    },
+    {
+     "art": "kino",
+     "tag": "2026-12-23",
+     "wann": "",
+     "titel": "Jumanji: Open World",
+     "ort": "Kinostart · Abenteuer",
+     "url": "https://www.kino.de/filme/jahre/2026/dezember/"
+    },
+    {
+     "art": "spieltipp",
+     "tag": "2026-12-22",
+     "wann": "",
+     "titel": "Outer Wilds",
+     "ort": "PC, Xbox · Abenteuer",
+     "url": "https://store.steampowered.com/app/753640/Outer_Wilds/"
+    }
+   ],
+   "modelle": {
+    "deepseek-flash": {
+     "denken": "max (Suche: high)",
+     "tarif": "Nebenzeit",
+     "anweisungen": "937d40a2",
+     "sekunden": 283,
+     "usd": 0.07454,
+     "tokens": {
+      "eingabe": 46570,
+      "cache": 187264,
+      "ausgabe": 80403
+     },
+     "verstoesse": [],
+     "ressorts": {
+      "jugendhilfeplanung": [
+       {
+        "id": "aca79bd5b0",
+        "stufe": "aufmacher",
+        "titel": "Monitor Hilfen zur Erziehung 2026: Schwerpunkt Personal in Jugendämtern und Einrichtungen",
+        "thema": "Hilfen zur Erziehung"
+       },
+       {
+        "id": "ede9abe217",
+        "stufe": "wichtig",
+        "titel": "DIJuF nimmt Stellung zum Regierungsentwurf für besseren Unterhaltsrückgriff beim Unterhaltsvorschuss",
+        "thema": "Unterhaltsvorschuss"
+       },
+       {
+        "id": "9a1d8f0070",
+        "stufe": "wichtig",
+        "titel": "Deutsches Kinderhilfswerk kritisiert Defizite beim Schulzugang für geflüchtete Kinder und Jugendliche",
+        "thema": "Schulzugang"
+       },
+       {
+        "id": "06532b6053",
+        "stufe": "wichtig",
+        "titel": "BVkE fordert eine inklusive Kinder- und Jugendhilfe für alle – unabhängig von Behinderungen",
+        "thema": "Inklusive Lösung"
+       },
+       {
+        "id": "6dbb3ed844",
+        "stufe": "kurz",
+        "titel": "Deutsches Kinderhilfswerk: Gesetzentwurf zum Schutz vor digitaler Gewalt bleibt unzureichend",
+        "thema": "Digitale Gewalt"
+       },
+       {
+        "id": "58bb64848a",
+        "stufe": "kurz",
+        "titel": "DIJuF-Praxisbeirat Beistandschaft legt aktualisierte Reformvorschläge vor",
+        "thema": "Beistandschaft"
+       },
+       {
+        "id": "20dd2dea31",
+        "stufe": "kurz",
+        "titel": "18! Und dann? Wie Careleaver in der Kinder- und Jugendhilfe gut begleitet werden",
+        "thema": "Careleaver"
+       },
+       {
+        "id": "00d69f5182",
+        "stufe": "kurz",
+        "titel": "Psychische Belastungen von Kindern im Spiegel professioneller Praxis – Kindheit im Wandel",
+        "thema": "Psychische Belastungen"
+       },
+       {
+        "id": "b837d50cc1",
+        "stufe": "kurz",
+        "titel": "Rheinland-Pfalz will fast drei Milliarden Euro neue Schulden aufnehmen",
+        "thema": "Landeshaushalt"
+       }
+      ],
+      "fruehe-hilfen": [
+       {
+        "id": "8367eb237a",
+        "stufe": "aufmacher",
+        "titel": "Deutsches Kinderhilfswerk: Gesetzentwurf zum Schutz von Opfern häuslicher Gewalt ist unzureichend",
+        "thema": "Häusliche Gewalt"
+       },
+       {
+        "id": "ede9abe217",
+        "stufe": "wichtig",
+        "titel": "DIJuF nimmt Stellung zum Regierungsentwurf für besseren Unterhaltsrückgriff beim Unterhaltsvorschuss",
+        "thema": "Unterhaltsvorschuss"
+       },
+       {
+        "id": "6dbb3ed844",
+        "stufe": "wichtig",
+        "titel": "Deutsches Kinderhilfswerk: Gesetzentwurf zum Schutz vor digitaler Gewalt bleibt unzureichend",
+        "thema": "Digitale Gewalt"
+       },
+       {
+        "id": "ebc3dda176",
+        "stufe": "kurz",
+        "titel": "DJI: Medienerziehung braucht mehr als Begleitung durch Eltern",
+        "thema": "Medienerziehung"
+       },
+       {
+        "id": "d48e6fbba0",
+        "stufe": "kurz",
+        "titel": "Neuauflage der Broschüre „Eltern vor dem Familiengericht“ erschienen",
+        "thema": "Familiengericht"
+       },
+       {
+        "id": "1ebfdb1ce5",
+        "stufe": "kurz",
+        "titel": "Statistisches Landesamt: 66 Kinder am Heiligabend 2025 in Rheinland-Pfalz geboren",
+        "thema": "Geburtenstatistik"
+       }
+      ],
+      "quartiersmanagement": [
+       {
+        "id": "6cae184e05",
+        "stufe": "aufmacher",
+        "titel": "126 neue Eigentumswohnungen in Hartenberg-Münchfeld, aber nur 71 Stellplätze",
+        "thema": "Wohnquartier"
+       },
+       {
+        "id": "8649629329",
+        "stufe": "wichtig",
+        "titel": "Nach Streit um Gehwegparken: Stadt Mainz will Wallstraße ökologisch aufwerten",
+        "thema": "Wallstraße"
+       },
+       {
+        "id": "35e723a6ca",
+        "stufe": "kurz",
+        "titel": "Stadt Mainz gestaltet Fassade des ehemaligen City-Hotels Neubrunnenhof in der Großen Bleiche",
+        "thema": "Leerstand"
+       },
+       {
+        "id": "95696eeb98",
+        "stufe": "kurz",
+        "titel": "Neutorstraße und Rheinallee nach Baustellen wieder erreichbar – Restarbeiten nach Fastnacht",
+        "thema": "Baustellen"
+       },
+       {
+        "id": "2d97ce2ebf",
+        "stufe": "kurz",
+        "titel": "Difu-Webinarreihe: Energetische Sanierung im Quartier",
+        "thema": "Energetische Sanierung"
+       }
+      ],
+      "drogenhilfe": [
+       {
+        "id": "d785bbe7f5",
+        "stufe": "aufmacher",
+        "titel": "13. Alternativer Drogen- und Suchtbericht beleuchtet die Drogensituation in Deutschland",
+        "thema": "Drogenbericht"
+       },
+       {
+        "id": "3633098b41",
+        "stufe": "wichtig",
+        "titel": "Landessozialgerichte besiegeln das Aus für Cannabisblüten als Kassenleistung",
+        "thema": "Medizinalcannabis"
+       },
+       {
+        "id": "2ce33a1e31",
+        "stufe": "wichtig",
+        "titel": "BAG Wohnungslosenhilfe fordert Querschnittsverankerung in den Sozialgesetzbüchern",
+        "thema": "Wohnungslosenhilfe"
+       },
+       {
+        "id": "c235213e13",
+        "stufe": "kurz",
+        "titel": "BKA: Jugendlicher baute mit KI einen Drogenmarktplatz im Darknet auf",
+        "thema": "Darknet"
+       },
+       {
+        "id": "b837d50cc1",
+        "stufe": "kurz",
+        "titel": "Rheinland-Pfalz will fast drei Milliarden Euro neue Schulden aufnehmen",
+        "thema": "Landeshaushalt"
+       }
+      ]
+     },
+     "hoer": {
+      "jugendhilfeplanung": "Guten Morgen, hier ist das Mainzer Boniblatt für die Jugendhilfeplanung am Dienstag, 22. Dezember.\n\nDer Monitor Hilfen zur Erziehung 2026 analysiert amtliche Statistiken und neue Daten zur Personalsituation in Jugendämtern und stationären Einrichtungen. Er nimmt die Stellenbesetzung ebenso in den Blick wie die Fluktuation.\n\nDas Deutsche Institut für Jugendhilfe und Familienrecht hat zum Regierungsentwurf für einen besseren Unterhaltsrückgriff beim Unterhaltsvorschuss Stellung genommen. Der Entwurf wurde am 18. November 2026 beschlossen. Es geht um ein Gesetz zur Verbesserung des Unterhaltsrückgriffs nach dem Unterhaltsvorschussgesetz.\n\nDas Deutsche Kinderhilfswerk kritisiert Defizite beim Schulzugang für geflüchtete Kinder und Jugendliche. Die EU-Richtlinie verlange einen Schulbesuch spätestens zwei Monate nach dem Asylantrag. Die Umsetzung der Länder unterscheide sich stark.\n\nDer Bundesverband katholischer Einrichtungen und Dienste der Erziehungshilfen fordert eine inklusive Kinder- und Jugendhilfe für alle, unabhängig von Behinderungen. So soll gleichberechtigte Teilhabe möglich werden. Projekte wie Inklusion jetzt! zeigten dafür Ansätze. Nun fehlten die gesetzlichen Rahmenbedingungen.\n\nKurz notiert: Das Deutsche Kinderhilfswerk hält den Gesetzentwurf zum Schutz vor digitaler Gewalt weiter für unzureichend. Unter dem Titel 18! Und dann? geht es darum, wie Careleaver in der Kinder- und Jugendhilfe gut begleitet werden. Und Rheinland-Pfalz will fast drei Milliarden Euro neue Schulden aufnehmen.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+      "fruehe-hilfen": "Guten Morgen, hier ist das Mainzer Boniblatt für Frühe Hilfen, Kinderschutz und Familienbildung am Dienstag, 22. Dezember.\n\nDas Deutsche Kinderhilfswerk kritisiert den Gesetzentwurf zur Verbesserung des Schutzes von Opfern häuslicher Gewalt als unzureichend. Es fordert Qualifikationen für Richter und Behörden sowie kindgerechte Verfahren.\n\nDas Deutsche Institut für Jugendhilfe und Familienrecht hat zum Regierungsentwurf für einen besseren Unterhaltsrückgriff beim Unterhaltsvorschuss Stellung genommen. Der Entwurf wurde am 18. November 2026 beschlossen. Das Gesetz soll den Unterhaltsrückgriff nach dem Unterhaltsvorschussgesetz verbessern.\n\nDer Gesetzentwurf zum Schutz vor digitaler Gewalt bleibt nach Einschätzung des Deutschen Kinderhilfswerks unzureichend. Mobbing in Klassenchats bleibe oft unberücksichtigt. Betroffene seien auf gesetzliche Vertreter angewiesen.\n\nKurz notiert: Das Deutsche Jugendinstitut betont, dass Medienerziehung mehr braucht als die Begleitung durch Eltern. Außerdem ist die Broschüre Eltern vor dem Familiengericht in neuer Auflage erschienen. Das Statistische Landesamt meldet, dass am Heiligabend 2025 in Rheinland-Pfalz 66 Kinder geboren wurden.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+      "quartiersmanagement": "Guten Morgen, hier ist das Mainzer Boniblatt für das Quartiermanagement am Dienstag, 22. Dezember.\n\nAm Schützenhaus in Hartenberg-Münchfeld entstehen 126 neue Eigentumswohnungen. Für die 126 neuen Eigentumswohnungen sollen nur 71 Autostellplätze zur Verfügung gestellt werden. Vorgesehen sind also 71 Stellplätze für 126 Wohnungen.\n\nDie Stadt Mainz will die Wallstraße ökologisch aufwerten. Der Streit ums Gehwegparken hatte knapp zwei Jahre gedauert. Jetzt setzt die Stadt Begrünungspläne um. Diese Pläne sollen auch die letzten Wildparker stoppen.\n\nKurz notiert: Die Stadt Mainz gestaltet die Fassade des ehemaligen City-Hotels Neubrunnenhof in der Großen Bleiche. Die Neutorstraße und die Rheinallee sind nach den Baustellen wieder erreichbar. Die Restarbeiten folgen nach Fastnacht. Außerdem gibt es eine Webinarreihe des Deutschen Instituts für Urbanistik. Sie widmet sich der energetischen Sanierung im Quartier.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+      "drogenhilfe": "Guten Morgen, hier ist das Mainzer Boniblatt für die Drogenhilfe am Dienstag, 22. Dezember.\n\nDer 13. Alternative Drogen- und Suchtbericht beleuchtet die Drogensituation in Deutschland aus verschiedenen Perspektiven kritisch. In diesem Jahr setzt er zwei Schwerpunkte. Für die Drogenhilfe vor Ort könnte der Bericht als Argumentationsgrundlage gegenüber Politik und Öffentlichkeit dienen. Er liefert Anhaltspunkte für die fachliche Positionierung.\n\nMehrere Landessozialgerichte haben bestätigt, dass Medizinalcannabisblüten keine Kassenleistung mehr sind. Auch frühere Genehmigungen sichern keinen Anspruch auf Versorgung zulasten der gesetzlichen Krankenversicherung. Das könnte bedeuten, dass Ratsuchende mit medizinischem Cannabis in Beratungsstellen häufiger nach Kostenübernahme und Alternativen fragen.\n\nDie Bundesarbeitsgemeinschaft Wohnungslosenhilfe verlangt, die Verhinderung und Beendigung von Wohnungslosigkeit als Querschnittsthema in allen relevanten Rechtskreisen der Sozialgesetzbücher zu verankern. Weil sich die Zielgruppen von Wohnungslosenhilfe und Suchthilfe überschneiden, könnte die geforderte Querschnittsverankerung auch die Zusammenarbeit der Träger und den Zugang zu Hilfen betreffen.\n\nKurz notiert: Das Bundeskriminalamt meldet, dass ein Jugendlicher mit Künstlicher Intelligenz einen Drogenmarktplatz im Darknet aufgebaut hat. Rheinland-Pfalz will fast drei Milliarden Euro neue Schulden aufnehmen.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen."
+     },
+     "hintergrund": {
+      "suchen": 0,
+      "abrufe": 0,
+      "hinweis": "alle Ressorts haben mindestens 3 Meldungen – kein Hintergrund nötig"
+     },
+     "gremien": {
+      "hinweis": "keine neue Sitzung zum Vergleichen"
+     },
+     "termine": {
+      "tokens": {
+       "eingabe": 34996,
+       "cache": 175104,
+       "ausgabe": 15452
+      },
+      "usd": 0.0338,
+      "sekunden": 62,
+      "suchen": 15,
+      "abrufe": 10,
+      "verstoesse": [],
+      "termine": [
+       {
+        "art": "restaurant",
+        "tag": "2026-12-22",
+        "wann": "",
+        "titel": "Wilde Feige",
+        "ort": "Mainz, Goetheplatz",
+        "url": "https://www.merkurist.de/mainz/gastronomie/restaurant-wilde-feige-am-mainzer-goetheplatz-eroeffnet-art-29498"
+       },
+       {
+        "art": "cafe",
+        "tag": "2026-12-22",
+        "wann": "",
+        "titel": "Piano Piano",
+        "ort": "Mainz, Gonsenheim",
+        "url": "https://www.merkurist.de/mainz/rubriken/gastronomie/"
+       },
+       {
+        "art": "filmtipp",
+        "tag": "2026-12-22",
+        "wann": "",
+        "titel": "Wild Wild Country",
+        "ort": "Netflix · Doku-Serie",
+        "url": "https://www.justwatch.com/de/Serie/wild-wild-country"
+       },
+       {
+        "art": "spieltipp",
+        "tag": "2026-12-22",
+        "wann": "",
+        "titel": "Celeste",
+        "ort": "PC, Switch · Indie",
+        "url": "https://store.steampowered.com/app/504230/Celeste/"
+       },
+       {
+        "art": "techtipp",
+        "tag": "2026-12-22",
+        "wann": "",
+        "titel": "NotebookLM",
+        "ort": "KI-Werkzeug",
+        "url": "https://notebooklm.google.com/"
+       },
+       {
+        "art": "entdecken",
+        "tag": "2026-12-22",
+        "wann": "",
+        "titel": "Kloster Eberbach",
+        "ort": "Eltville, Rheingau",
+        "url": "https://www.kloster-eberbach.de/"
+       }
+      ]
+     }
+    }
+   }
   }
  ],
  "info": "DeepSeek-Schattenlauf, geschrieben von werkzeuge/schatten.mjs. Je Ausgabe: Claudes Arbeit und die von DeepSeek aus denselben Vorgaben – Auswahl, Hintergrund, Hörfassung, Gremien-Notizen, „Was geht?“ – mit Tokens, Kosten in US-Dollar und den Regelverstößen nach derselben Prüfung wie bei Claude (redaktion.mjs)."
