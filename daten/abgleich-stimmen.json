@@ -1,6 +1,6 @@
 {
  "info": "Häkchen aus der Verwaltung (Vergleich Claude ↔ DeepSeek): je Ausgabe die Meldungen und Gremien-Notizen, die nur eine Seite hatte, und ob sie in die Zeitung gehören (rein). Geholt von werkzeuge/stimmen.mjs; Auswertung: node werkzeuge/stimmen.mjs abgleich",
- "stand": "2026-12-20T01:47:50.896Z",
+ "stand": "2026-12-22T03:49:13.384Z",
  "tage": {
   "2026-11-20": {
    "tag": "2026-11-20",
@@ -2258,6 +2258,76 @@
      "rein": true,
      "id": "bf75b0b530",
      "titel": "„Lebendiger Advent“ in Koblenz sammelt für die Obdachlosenhilfe"
+    }
+   ]
+  },
+  "2026-12-21": {
+   "tag": "2026-12-21",
+   "gesendet": "2026-12-21T22:41:48.653Z",
+   "stimmen": [
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": true,
+     "id": "9b433c2ebb",
+     "titel": "Bundesrat bringt Gesetzentwurf zu Vertrauenspersonen in familienrechtlichen Verfahren auf den Weg"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": true,
+     "id": "b56144fa55",
+     "titel": "Kinderbetreuung bei Schichtarbeit: Wie Eltern in Rheinland-Pfalz das schaffen"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "claude",
+     "rein": true,
+     "id": "b6a64faf4b",
+     "titel": "Missbrauchsbeauftragte: Aufarbeitung muss jugendliche Mädchen in den Blick nehmen"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "claude",
+     "rein": true,
+     "id": "9b433c2ebb",
+     "titel": "Bundesrat bringt Gesetzentwurf zu Vertrauenspersonen in familienrechtlichen Verfahren auf den Weg"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "claude",
+     "rein": true,
+     "id": "b56144fa55",
+     "titel": "Kinderbetreuung bei Schichtarbeit: Wie Eltern in Rheinland-Pfalz das schaffen"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "deepseek",
+     "rein": false,
+     "id": "6e5c75e057",
+     "titel": "Mainzer Mutter gründet Social-Media-Plattform „Tribela“ für Kinder"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "deepseek",
+     "rein": true,
+     "id": "ea9625c671",
+     "titel": "Wallstraße wird ökologisch aufgewertet: Mehr Grün und Schutz für die Bäume"
+    },
+    {
+     "art": "artikel",
+     "ressort": "drogenhilfe",
+     "von": "claude",
+     "rein": true,
+     "id": "36ad963e2e",
+     "titel": "Landtag debattiert Doppelhaushalt 2027/2028 kontrovers"
     }
    ]
   }
