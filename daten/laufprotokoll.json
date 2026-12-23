@@ -1,16 +1,5 @@
 [
  {
-  "zeit": "2026-12-03T12:39:23.701Z",
-  "anlass": "zeitgeber",
-  "ergebnis": "ok",
-  "exitcode": 0,
-  "zusammenfassung": "37 neue Kandidaten (0 verworfen), 0 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört.",
-  "auffaellig": [
-   "    → gestoert: seit 18 Läufen keine brauchbaren Treffer (zuletzt Treffer am 30.11., 13:36) – Seitenstruktur prüfen (Sonderleser)",
-   "37 neue Kandidaten (0 verworfen), 0 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört."
-  ]
- },
- {
   "zeit": "2026-12-03T16:39:47.234Z",
   "anlass": "zeitgeber",
   "ergebnis": "ok",
@@ -1698,6 +1687,19 @@
   "zusammenfassung": "1 neue Kandidaten (5 verworfen), 3 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 82 ok, 1 auffällig, 0 gestört.",
   "auffaellig": [
    "1 neue Kandidaten (5 verworfen), 3 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 82 ok, 1 auffällig, 0 gestört."
+  ]
+ },
+ {
+  "zeit": "2026-12-23T22:10:14.378Z",
+  "anlass": "zeitgeber",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "5 neue Kandidaten (2 verworfen), 3 Sitzungstermine, 3 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört.",
+  "auffaellig": [
+   "✗ bundesrat                0 gefunden,   0 neu  ⚠ www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "✗ bildungsserver           0 gefunden,   0 neu  ⚠ www.bildungsserver.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "✗ bagljae                  0 gefunden,   0 neu  ⚠ www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)",
+   "5 neue Kandidaten (2 verworfen), 3 Sitzungstermine, 3 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört."
   ]
  }
 ]
