@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-23T17:08:13.645Z",
+ "stand": "2026-12-23T18:14:53.136Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 162,
+   "treffer": 161,
    "zustand": "ok",
-   "hinweis": "unauffällig – 162 Treffer"
+   "hinweis": "unauffällig – 161 Treffer"
   },
   {
    "id": "merkurist",
@@ -59,7 +59,7 @@
    "ok": true,
    "treffer": 9,
    "zustand": "ok",
-   "hinweis": "unauffällig – 9 Treffer (über den Umweg geholt)"
+   "hinweis": "unauffällig – 9 Treffer"
   },
   {
    "id": "mainz-mastodon",
@@ -286,10 +286,10 @@
    "name": "Deutsches Jugendinstitut",
    "kurz": "DJI",
    "ebene": "fach",
-   "ok": false,
-   "treffer": 0,
-   "zustand": "auffaellig",
-   "hinweis": "Abruffehler (1. Lauf in Folge): www.dji.de: HTTP 415"
+   "ok": true,
+   "treffer": 30,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 30 Treffer"
   },
   {
    "id": "difu",
@@ -419,7 +419,7 @@
    "ok": true,
    "treffer": 14,
    "zustand": "auffaellig",
-   "hinweis": "2 von 3 neuen Links nicht erreichbar (Zeitüberschreitung (10 s)), 1. Lauf in Folge"
+   "hinweis": "3 von 3 neuen Links nicht erreichbar (Zeitüberschreitung (10 s)), 2. Lauf in Folge"
   },
   {
    "id": "sozial-de",
@@ -606,10 +606,10 @@
    "name": "Landesstelle für Suchtfragen Rheinland-Pfalz (LIGA) – Aktuelles",
    "kurz": "Landesstelle Sucht RLP",
    "ebene": "land",
-   "ok": false,
-   "treffer": 0,
-   "zustand": "auffaellig",
-   "hinweis": "Abruffehler (1. Lauf in Folge): www.liga-rlp.de: HTTP 415"
+   "ok": true,
+   "treffer": 10,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 10 Treffer"
   },
   {
    "id": "landkreistag-rlp",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 372,
+   "treffer": 374,
    "zustand": "ok",
-   "hinweis": "unauffällig – 372 Treffer"
+   "hinweis": "unauffällig – 374 Treffer"
   },
   {
    "id": "aerztezeitung",

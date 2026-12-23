@@ -1,16 +1,5 @@
 [
  {
-  "zeit": "2026-12-03T08:39:31.590Z",
-  "anlass": "zeitgeber",
-  "ergebnis": "ok",
-  "exitcode": 0,
-  "zusammenfassung": "22 neue Kandidaten (0 verworfen), 0 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört.",
-  "auffaellig": [
-   "    → gestoert: seit 17 Läufen keine brauchbaren Treffer (zuletzt Treffer am 30.11., 13:36) – Seitenstruktur prüfen (Sonderleser)",
-   "22 neue Kandidaten (0 verworfen), 0 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört."
-  ]
- },
- {
   "zeit": "2026-12-03T12:39:23.701Z",
   "anlass": "zeitgeber",
   "ergebnis": "ok",
@@ -1699,6 +1688,16 @@
    "✗ dji                      0 gefunden,   0 neu  ⚠ www.dji.de: HTTP 415",
    "✗ lss-rlp                  0 gefunden,   0 neu  ⚠ www.liga-rlp.de: HTTP 415",
    "24 neue Kandidaten (5 verworfen), 3 Sitzungstermine, 2 Quellen mit Fehlern. Zustand: 80 ok, 3 auffällig, 0 gestört."
+  ]
+ },
+ {
+  "zeit": "2026-12-23T18:16:20.415Z",
+  "anlass": "zeitplan",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "1 neue Kandidaten (5 verworfen), 3 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 82 ok, 1 auffällig, 0 gestört.",
+  "auffaellig": [
+   "1 neue Kandidaten (5 verworfen), 3 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 82 ok, 1 auffällig, 0 gestört."
   ]
  }
 ]
