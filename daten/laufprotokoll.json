@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-03T04:38:50.004Z",
-  "anlass": "zeitgeber",
-  "ergebnis": "ok",
-  "exitcode": 0,
-  "zusammenfassung": "6 neue Kandidaten (0 verworfen), 0 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 81 ok, 1 auffällig, 1 gestört.",
-  "auffaellig": [
-   "    → gestoert: seit 16 Läufen keine brauchbaren Treffer (zuletzt Treffer am 30.11., 13:36) – Seitenstruktur prüfen (Sonderleser)",
-   "✗ bgbl                     0 gefunden,   0 neu  ⚠ www.recht.bund.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-   "6 neue Kandidaten (0 verworfen), 0 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 81 ok, 1 auffällig, 1 gestört."
-  ]
- },
- {
   "zeit": "2026-12-03T08:39:31.590Z",
   "anlass": "zeitgeber",
   "ergebnis": "ok",
@@ -1699,6 +1687,18 @@
   "zusammenfassung": "20 neue Kandidaten (3 verworfen), 3 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört.",
   "auffaellig": [
    "20 neue Kandidaten (3 verworfen), 3 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört."
+  ]
+ },
+ {
+  "zeit": "2026-12-23T17:09:22.463Z",
+  "anlass": "zeitgeber",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "24 neue Kandidaten (5 verworfen), 3 Sitzungstermine, 2 Quellen mit Fehlern. Zustand: 80 ok, 3 auffällig, 0 gestört.",
+  "auffaellig": [
+   "✗ dji                      0 gefunden,   0 neu  ⚠ www.dji.de: HTTP 415",
+   "✗ lss-rlp                  0 gefunden,   0 neu  ⚠ www.liga-rlp.de: HTTP 415",
+   "24 neue Kandidaten (5 verworfen), 3 Sitzungstermine, 2 Quellen mit Fehlern. Zustand: 80 ok, 3 auffällig, 0 gestört."
   ]
  }
 ]
