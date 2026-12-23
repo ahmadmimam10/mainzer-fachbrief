@@ -1,2 +1,2 @@
 /* Wetterlage je Tag in Mainz (Quelle: Open-Meteo, CC BY 4.0) – erzeugt von werkzeuge/wetter.mjs */
-window.FACHBRIEF_WETTER={"2026-12-22":"bewoelkt","2026-12-23":"bewoelkt","2026-12-24":"bewoelkt","2026-12-25":"bewoelkt","2026-12-26":"bewoelkt","2026-12-27":"bewoelkt","2026-12-28":"bewoelkt"};
+window.FACHBRIEF_WETTER={"2026-12-23":"bewoelkt","2026-12-24":"bewoelkt","2026-12-25":"bewoelkt","2026-12-26":"bewoelkt","2026-12-27":"bewoelkt","2026-12-28":"bewoelkt","2026-12-29":"bewoelkt"};
