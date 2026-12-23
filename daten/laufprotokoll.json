@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-03T01:08:11.518Z",
-  "anlass": "zeitplan",
-  "ergebnis": "ok",
-  "exitcode": 0,
-  "zusammenfassung": "2 neue Kandidaten (0 verworfen), 0 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 81 ok, 1 auffällig, 1 gestört.",
-  "auffaellig": [
-   "    → gestoert: seit 15 Läufen keine brauchbaren Treffer (zuletzt Treffer am 30.11., 13:36) – Seitenstruktur prüfen (Sonderleser)",
-   "✗ bgbl                     0 gefunden,   0 neu  ⚠ www.recht.bund.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-   "2 neue Kandidaten (0 verworfen), 0 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 81 ok, 1 auffällig, 1 gestört."
-  ]
- },
- {
   "zeit": "2026-12-03T04:38:50.004Z",
   "anlass": "zeitgeber",
   "ergebnis": "ok",
@@ -1701,6 +1689,16 @@
   "auffaellig": [
    "✗ bundesrat                0 gefunden,   0 neu  ⚠ www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "9 neue Kandidaten (2 verworfen), 3 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört."
+  ]
+ },
+ {
+  "zeit": "2026-12-23T13:09:25.111Z",
+  "anlass": "zeitgeber",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "20 neue Kandidaten (3 verworfen), 3 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört.",
+  "auffaellig": [
+   "20 neue Kandidaten (3 verworfen), 3 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört."
   ]
  }
 ]
