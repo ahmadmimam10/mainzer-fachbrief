@@ -10306,6 +10306,393 @@
      }
     }
    }
+  },
+  {
+   "datum": "2026-12-23",
+   "erstellt": "2026-12-23T04:17:28.670Z",
+   "kandidaten": 114,
+   "claude": {
+    "jugendhilfeplanung": [
+     {
+      "id": "6a712d5084",
+      "stufe": "aufmacher",
+      "titel": "Rheinland-Pfalz: Höchste Schülerzahl seit 2010, Höchststände bei Migrationshintergrund und Förderbedarf"
+     },
+     {
+      "id": "e9739ee543",
+      "stufe": "wichtig",
+      "titel": "AGJ-Zwischenruf: Plurale Zivilgesellschaft muss Maßstab jugendpolitischen Handelns sein"
+     },
+     {
+      "id": "e33fdfd325",
+      "stufe": "wichtig",
+      "titel": "Rheinland-Pfalz: Mehr Anlaufstellen bei Ängsten und Sorgen für Schüler"
+     },
+     {
+      "id": "28dccb5f5a",
+      "stufe": "kurz",
+      "titel": "Düsseldorfer Tabelle 2027 liegt zum Abruf bereit"
+     },
+     {
+      "id": "4de540eb09",
+      "stufe": "kurz",
+      "titel": "Was Eltern über die Frühstartrente wissen sollten"
+     }
+    ],
+    "fruehe-hilfen": [
+     {
+      "id": "4de540eb09",
+      "stufe": "aufmacher",
+      "titel": "Frühstartrente: Ab Januar zehn Euro im Monat für Kinder – Verbraucherschützer raten zum Kostenvergleich"
+     },
+     {
+      "id": "28dccb5f5a",
+      "stufe": "wichtig",
+      "titel": "Düsseldorfer Tabelle 2027 liegt zum 1. Januar zum Abruf bereit"
+     },
+     {
+      "id": "9b820f9808",
+      "stufe": "kurz",
+      "titel": "Im Schnitt 1 459 Babys werden an Heiligabend geboren – so wenige wie sonst nie"
+     },
+     {
+      "id": "e9739ee543",
+      "stufe": "kurz",
+      "titel": "AGJ warnt: Haushaltssperren gefährden Infrastruktur für Kinderschutz und Beteiligung"
+     }
+    ],
+    "quartiersmanagement": [
+     {
+      "id": "629680badc",
+      "stufe": "aufmacher",
+      "titel": "Abriss der Hochstraße: Mombacher Straße ab 11. Januar voll gesperrt"
+     },
+     {
+      "id": "803f75c19a",
+      "stufe": "wichtig",
+      "titel": "Nach CDU-Vorstoß: OB Haase und Koalition halten am Straßenbahnausbau fest"
+     },
+     {
+      "id": "32b243f405",
+      "stufe": "wichtig",
+      "titel": "Bahnhof Mombach: Aufzug kann laut Stadt nicht früher kommen"
+     },
+     {
+      "id": "77b2d74bdf",
+      "stufe": "kurz",
+      "titel": "Neue Anna-Seghers-Bibliothek: Stadt unterzeichnet Kaufvertrag für Standort Fuststraße"
+     },
+     {
+      "id": "cf99e90dc7",
+      "stufe": "kurz",
+      "titel": "Finanzdezernent stoppt Neubau des Gutenberg-Museums"
+     }
+    ],
+    "drogenhilfe": [
+     {
+      "id": "7a8d493a03",
+      "stufe": "aufmacher",
+      "titel": "REITOX-Bericht 2026 der Deutschen Beobachtungsstelle für Drogen und Drogensucht ist erschienen"
+     },
+     {
+      "id": "ad755e3a18",
+      "stufe": "wichtig",
+      "titel": "Koblenz: Immer mehr junge Menschen und Frauen obdachlos – Kältebus versorgt sie"
+     },
+     {
+      "id": "e5583d2511",
+      "stufe": "kurz",
+      "titel": "DHS-Konferenz Sucht-Selbsthilfe im April 2027 in Essen: Anmeldung online"
+     }
+    ]
+   },
+   "claudeHoer": {
+    "jugendhilfeplanung": "Guten Morgen, hier ist das Mainzer Boniblatt für die Jugendhilfeplanung am Mittwoch, 23. Dezember.\n\nIn Rheinland-Pfalz gehen so viele Kinder und Jugendliche zur Schule wie seit 2010 nicht mehr. Nach vorläufigen Berechnungen des Statistischen Landesamtes besuchen annähernd 444.000 junge Menschen im Schuljahr 2026/27 eine allgemeinbildende Schule. Das sind rund 3.300 mehr als zuvor. Höchststände gibt es bei Schülern mit Migrationshintergrund und bei sonderpädagogischer Förderung.\n\nZwei weitere Meldungen sind heute wichtig. Die Arbeitsgemeinschaft für Kinder- und Jugendhilfe warnt in einem Zwischenruf vor den Auswirkungen aktueller Haushaltssperren. Sie betont die Bedeutung einer pluralen, demokratischen Infrastruktur für Kinderschutz, Beteiligung und gutes Aufwachsen.\n\nUnd in Rheinland-Pfalz wächst der Bedarf an Anlaufstellen bei Ängsten und Sorgen. Kinder und Jugendliche wollen gesehen werden, sagt die Bildungsministerin.\n\nKurz notiert: Die Düsseldorfer Tabelle für 2027 steht zum Abruf bereit. Außerdem erklärt der SWR, was Eltern über die Frühstartrente wissen sollten.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+    "fruehe-hilfen": "Guten Morgen, hier ist das Mainzer Boniblatt für Frühe Hilfen, Kinderschutz und Familienbildung am Mittwoch, 23. Dezember.\n\nAb Januar zahlt der Staat Kindern zehn Euro im Monat in ein Altersvorsorge-Depot, die sogenannte Frühstartrente. Verbraucherschützer raten Eltern, die Kosten genau zu prüfen. Denn sie sind entscheidend für den Erfolg.\n\nWichtig für Familien mit Unterhaltsfragen: Die zum ersten Januar aktualisierte Düsseldorfer Tabelle 2027 steht ab sofort auf der Internetseite des Oberlandesgerichts Düsseldorf zum Abruf bereit.\n\nKurz notiert: Das Statistische Bundesamt meldet, dass an Heiligabend im Schnitt 1.459 Babys zur Welt kommen. Das ist der Durchschnitt der Jahre 2016 bis 2025. An den Weihnachtsfeiertagen kommen so wenige Kinder zur Welt wie zu keiner anderen Zeit des Jahres. Dazu warnt die Arbeitsgemeinschaft für Kinder- und Jugendhilfe vor den Auswirkungen aktueller Haushaltssperren auf Kinderschutz, Beteiligung und gutes Aufwachsen.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+    "quartiersmanagement": "Guten Morgen, hier ist das Mainzer Boniblatt für das Quartiermanagement am Mittwoch, 23. Dezember.\n\nAm 11. Januar beginnt der Abriss der Hochstraße in der Mombacher Straße. Die Arbeiten starten im südlichen Teil in Höhe Rheingauwall. Die Mombacher Straße ist dann voll gesperrt. Für Anlieger bleibt eine Zufahrt offen.\n\nZwei weitere Meldungen sind heute wichtig. Nach dem Vorstoß der CDU zum Straßenbahnausbau halten Oberbürgermeister Haase und die Koalition aus SPD und Grünen am Ausbau fest. Die Jusos reagieren mit Kritik.\n\nAm Bahnhof Mombach kann der Aufzug laut Stadt nicht früher kommen. Die Stadt will ihn bezahlen. Weil Bahnsteige und Unterführung damit zusammenhängen, bleibt sie an den Zeitplan der Deutschen Bahn gebunden.\n\nKurz notiert: Die Stadt Mainz hat den Kaufvertrag für den Standort der neuen Anna-Seghers-Bibliothek an der Fuststraße unterzeichnet. Und der Finanzdezernent stoppt den Neubau des Gutenberg-Museums.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+    "drogenhilfe": "Guten Morgen, hier ist das Mainzer Boniblatt für die Drogenhilfe am Mittwoch, 23. Dezember.\n\nDie Deutsche Beobachtungsstelle für Drogen und Drogensucht hat den REITOX-Bericht 2026 veröffentlicht. Er gibt einen aktuellen Überblick über die Datenlage rund um illegale Drogen in Deutschland. Das ist relevant, weil solche Berichte zeigen, wie sich Konsum und Märkte entwickeln. Für die Drogenhilfe vor Ort heißt das voraussichtlich: Die Daten könnten Hinweise auf veränderte Bedarfe liefern. Es wäre zu prüfen, welche Befunde die kommunale Arbeit berühren.\n\nAußerdem wichtig: In Koblenz gibt es immer mehr obdachlose junge Menschen und Frauen. Ein Kältebus versorgt sie. Für Frauen ist die Obdachlosigkeit besonders schwer. Das könnte bedeuten, dass auch Streetwork und niedrigschwellige Hilfen vor Ort neue Anforderungen bekommen, weil sich Wohnungslosigkeit und Sucht stark überschneiden.\n\nKurz notiert: Die Deutsche Hauptstelle für Suchtfragen lädt zur Sucht-Selbsthilfe Konferenz am 17. und 18. April 2027 nach Essen. Die Anmeldung ist online möglich.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen."
+   },
+   "claudeTermine": [
+    {
+     "art": "kino",
+     "tag": "2026-12-24",
+     "wann": "",
+     "titel": "King",
+     "ort": "Kinostart · Action-Thriller",
+     "url": "https://www.filmstarts.de/filme-vorschau/de/week-2026-12-24/"
+    },
+    {
+     "art": "filmtipp",
+     "tag": "2026-12-23",
+     "wann": "",
+     "titel": "Making a Murderer",
+     "ort": "Netflix · True-Crime-Doku",
+     "url": "https://guides.justwatch.com/de/die-besten-true-crime-serien-netflix"
+    },
+    {
+     "art": "spieltipp",
+     "tag": "2026-12-23",
+     "wann": "",
+     "titel": "Celeste",
+     "ort": "PC · Indie-Plattformer",
+     "url": "https://store.steampowered.com/app/504230/Celeste/"
+    },
+    {
+     "art": "restaurant",
+     "tag": "2026-12-23",
+     "wann": "",
+     "titel": "Brunfels",
+     "ort": "Mainz, Münsterstraße",
+     "url": "https://www.opentable.ca/r/brunfels-restaurant-mainz"
+    }
+   ],
+   "modelle": {
+    "deepseek-flash": {
+     "denken": "max (Suche: high)",
+     "tarif": "Nebenzeit",
+     "anweisungen": "937d40a2",
+     "sekunden": 606,
+     "usd": 0.08829,
+     "tokens": {
+      "eingabe": 48896,
+      "cache": 278400,
+      "ausgabe": 102292
+     },
+     "verstoesse": [],
+     "ressorts": {
+      "jugendhilfeplanung": [
+       {
+        "id": "6a712d5084",
+        "stufe": "aufmacher",
+        "titel": "Höchste Schülerzahl seit 2010 – Höchststände bei Migrationshintergrund und sonderpädagogischer Förderung",
+        "thema": "Schulstatistik"
+       },
+       {
+        "id": "e33fdfd325",
+        "stufe": "wichtig",
+        "titel": "Anlaufstellen bei Ängsten und Sorgen für Schüler",
+        "thema": "Schülerberatung"
+       },
+       {
+        "id": "0f443a5a40",
+        "stufe": "wichtig",
+        "titel": "Weniger Geld vom Land: Städte im Norden von Rheinland-Pfalz kritisieren Kürzungen",
+        "thema": "Landesmittel"
+       },
+       {
+        "id": "115ecce8c6",
+        "stufe": "wichtig",
+        "titel": "Städtetag: Kommunen brauchen endlich Schutz vor finanzieller Überlastung",
+        "thema": "Kommunalfinanzen"
+       },
+       {
+        "id": "28dccb5f5a",
+        "stufe": "kurz",
+        "titel": "Düsseldorfer Tabelle 2027 steht ab sofort zum Abruf bereit",
+        "thema": "Unterhaltsrecht"
+       },
+       {
+        "id": "4de540eb09",
+        "stufe": "kurz",
+        "titel": "Frühstartrente: Staat zahlt ab Januar zehn Euro monatlich für Kinder",
+        "thema": "Frühstartrente"
+       },
+       {
+        "id": "e9739ee543",
+        "stufe": "kurz",
+        "titel": "AGJ warnt vor Folgen von Haushaltssperren für Kinderschutz und Beteiligung",
+        "thema": "Haushaltssperren"
+       },
+       {
+        "id": "cf99e90dc7",
+        "stufe": "kurz",
+        "titel": "Finanzdezernent stoppt Neubau des Gutenberg-Museums",
+        "thema": "Stadtfinanzen"
+       },
+       {
+        "id": "7eaeb79bd5",
+        "stufe": "kurz",
+        "titel": "Präventionstag im Haus des Jugendrechts befasst sich mit Vorurteilen und Gruppendruck",
+        "thema": "Jugendprävention"
+       }
+      ],
+      "fruehe-hilfen": [
+       {
+        "id": "28dccb5f5a",
+        "stufe": "aufmacher",
+        "titel": "Düsseldorfer Tabelle 2027 steht ab sofort zum Abruf bereit",
+        "thema": "Unterhaltsrecht"
+       },
+       {
+        "id": "4de540eb09",
+        "stufe": "wichtig",
+        "titel": "Frühstartrente: Staat zahlt ab Januar zehn Euro monatlich für Kinder",
+        "thema": "Frühstartrente"
+       },
+       {
+        "id": "9b820f9808",
+        "stufe": "kurz",
+        "titel": "1 459 Babys werden im Schnitt an Heiligabend geboren",
+        "thema": "Geburtenstatistik"
+       }
+      ],
+      "quartiersmanagement": [
+       {
+        "id": "629680badc",
+        "stufe": "aufmacher",
+        "titel": "Abriss der Hochstraße beginnt am 11. Januar – Mombacher Straße voll gesperrt",
+        "thema": "Hochstraße"
+       },
+       {
+        "id": "803f75c19a",
+        "stufe": "wichtig",
+        "titel": "OB und Koalition halten am Ausbau der Straßenbahn fest",
+        "thema": "Straßenbahn"
+       },
+       {
+        "id": "77b2d74bdf",
+        "stufe": "wichtig",
+        "titel": "Neue Anna-Seghers-Bibliothek: Stadt Mainz unterzeichnet Kaufvertrag",
+        "thema": "Bibliothek"
+       },
+       {
+        "id": "32b243f405",
+        "stufe": "kurz",
+        "titel": "Aufzug am Bahnhof Mombach bleibt an den Zeitplan der Bahn gebunden",
+        "thema": "Bahnhof Mombach"
+       },
+       {
+        "id": "cf99e90dc7",
+        "stufe": "kurz",
+        "titel": "Finanzdezernent stoppt Neubau des Gutenberg-Museums",
+        "thema": "Gutenberg-Museum"
+       },
+       {
+        "id": "494a403c0a",
+        "stufe": "kurz",
+        "titel": "Webinarreihe Städtebaulicher Denkmalschutz am 20. Januar 2027",
+        "thema": "Städtebauförderung"
+       }
+      ],
+      "drogenhilfe": [
+       {
+        "id": "7a8d493a03",
+        "stufe": "aufmacher",
+        "titel": "DBDD veröffentlicht REITOX-Bericht 2026 zur Drogenlage",
+        "thema": "REITOX-Bericht"
+       },
+       {
+        "id": "ad755e3a18",
+        "stufe": "kurz",
+        "titel": "Obdachlos in Koblenz: Für Frauen ist die Wohnungslosigkeit besonders hart",
+        "thema": "Wohnungslosigkeit"
+       },
+       {
+        "id": "115ecce8c6",
+        "stufe": "kurz",
+        "titel": "Städtetag: Kommunen brauchen endlich Schutz vor finanzieller Überlastung",
+        "thema": "Kommunalfinanzen"
+       },
+       {
+        "id": "0f443a5a40",
+        "stufe": "kurz",
+        "titel": "Weniger Geld vom Land: Städte im Norden von Rheinland-Pfalz kritisieren Kürzungen",
+        "thema": "Landesmittel"
+       },
+       {
+        "id": "e5583d2511",
+        "stufe": "kurz",
+        "titel": "15. DHS-Sucht-Selbsthilfe-Konferenz im April 2027 in Essen",
+        "thema": "Sucht-Selbsthilfe"
+       }
+      ]
+     },
+     "hoer": {
+      "jugendhilfeplanung": "Guten Morgen, hier ist das Mainzer Boniblatt für die Jugendhilfeplanung am Mittwoch, 23. Dezember.\n\nIm Schuljahr 2026/27 besuchen annähernd 444.000 Kinder und Jugendliche die knapp 1.500 allgemeinbildenden Schulen in Rheinland-Pfalz. Das sind so viele wie seit 2010 nicht mehr. Die Schülerzahl erreicht damit den höchsten Stand seit 2010. Hinzu kommen Höchststände bei Migrationshintergrund und sonderpädagogischer Förderung.\n\nDas Bedürfnis nach Ansprechstellen und vertrauensvollen Menschen in der Schülerschaft nimmt zu. Kinder und Jugendliche wollen gesehen werden, sagt die Bildungsministerin. Die Anlaufstellen bei Ängsten und Sorgen für Schüler sind deshalb ein wichtiges Thema.\n\nMehrere Städte im Norden von Rheinland-Pfalz kritisieren, dass sie künftig mehrere Millionen Euro weniger vom Land bekommen sollen. Die Kürzungen stehen im Mittelpunkt ihrer Kritik.\n\nNach der abgewiesenen Klage von sieben Städten und Kreisen gegen das Angehörigen-Entlastungsgesetz fordert der Deutsche Städtetag weiter Schutz der Kommunen vor finanzieller Überlastung.\n\nKurz notiert: Die Düsseldorfer Tabelle 2027 steht ab sofort zum Abruf bereit. Mit der Frühstartrente zahlt der Staat ab Januar zehn Euro monatlich für Kinder. Die Arbeitsgemeinschaft für Kinder- und Jugendhilfe warnt vor Folgen von Haushaltssperren für Kinderschutz und Beteiligung.\n\nAlle Meldungen und Quellen stehen auf der Seite. Bis morgen.",
+      "fruehe-hilfen": "Guten Morgen, hier ist das Mainzer Boniblatt für die Frühen Hilfen am Mittwoch, 23. Dezember.\n\nDie Düsseldorfer Tabelle 2027 ist zum 1. Januar 2027 aktualisiert. Sie steht ab sofort auf der Internetseite des Oberlandesgerichts Düsseldorf zum Abruf bereit. Damit ist die neue Fassung schon vor dem Jahreswechsel verfügbar. Das Oberlandesgericht Düsseldorf hat die Tabelle im Internet eingestellt. Dort kann die aktualisierte Tabelle abgerufen werden. Die Tabelle 2027 ist die aktuelle Fassung. Die Internetseite des Oberlandesgerichts Düsseldorf hält sie zum Abruf bereit.\n\nEin weiteres Thema ist die Frühstartrente. Ab Januar zahlt der Staat Kindern zehn Euro monatlich in ein Altersvorsorge-Depot. Das Depot ist für Kinder bestimmt. Verbraucherschützer raten, die Kosten genau zu prüfen. Die Zahlung beginnt im Januar. Die Kosten des Angebots sollen genau geprüft werden. Das raten die Verbraucherschützer.\n\nKurz notiert: 1 459 Babys werden im Schnitt an Heiligabend geboren. Die Meldung nennt diese Zahl für Heiligabend. Sie bezieht sich auf den Durchschnitt.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.",
+      "quartiersmanagement": "Guten Morgen, hier ist das Mainzer Boniblatt für das Quartiermanagement am Mittwoch, 23. Dezember.\n\nDer Abriss der Hochstraße beginnt am 11. Januar. Die Mombacher Straße ist ab Montag, 11. Januar 2027, voll gesperrt. Die Arbeiten beginnen im südlichen Teil in Höhe Rheingauwall. Die Vollsperrung der Mombacher Straße hängt mit dem Abriss der Hochstraße zusammen. Betroffen ist die Mombacher Straße. Der Beginn der Arbeiten liegt im südlichen Teil in Höhe Rheingauwall.\n\nOberbürgermeister Haase positioniert sich klar für den Ausbau der Straßenbahn. Nach einem Vorstoß der CDU zeigen sich SPD und Grüne gelassen. Die Jusos üben Kritik. Die Koalition hält am Ausbau der Straßenbahn fest.\n\nDie Landeshauptstadt Mainz hat den Kaufvertrag für die Fuststraße 2 notariell beurkundet. Damit sichert sie sich den künftigen Standort der Anna-Seghers-Bibliothek. Die neue Anna-Seghers-Bibliothek erhält damit ihren Standort. Der Kaufvertrag ist beurkundet.\n\nKurz notiert: Der Aufzug am Bahnhof Mombach bleibt an den Zeitplan der Bahn gebunden. Der Finanzdezernent stoppt den Neubau des Gutenberg-Museums. Die Webinarreihe Städtebaulicher Denkmalschutz findet am 20. Januar 2027 statt.\n\nAlle Einzelheiten und Quellen stehen auf der Seite. Bis morgen.",
+      "drogenhilfe": "Guten Morgen, hier ist das Mainzer Boniblatt für die Drogenhilfe am Mittwoch, 23. Dezember.\n\nDer REITOX-Bericht 2026 ist veröffentlicht. Herausgeberin ist die Deutsche Beobachtungsstelle für Drogen und Drogensucht. Der Bericht gibt einen aktuellen Überblick über die Datenlage zu illegalen Drogen. Er bündelt die aktuelle Datenlage. Für die Drogenhilfe vor Ort heißt das voraussichtlich: Der Bericht dürfte eine wichtige Datengrundlage sein. Er könnte helfen, Beratungs-, Präventions- und Harm-Reduction-Angebote vor Ort zu prüfen. Das könnte bedeuten, dass diese Angebote anhand der gebündelten Datenlage geprüft werden. Die Beobachtungsstelle legt mit dem Bericht eine aktuelle Übersicht vor. Der Bericht 2026 ist die aktuelle Veröffentlichung der Beobachtungsstelle.\n\nKurz notiert: In Koblenz ist die Wohnungslosigkeit für Frauen besonders hart. Der Deutsche Städtetag fordert endlich Schutz der Kommunen vor finanzieller Überlastung. Die 15. Sucht-Selbsthilfe-Konferenz der Deutschen Hauptstelle für Suchtfragen findet im April 2027 in Essen statt.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen."
+     },
+     "hintergrund": {
+      "suchen": 0,
+      "abrufe": 0,
+      "hinweis": "alle Ressorts haben mindestens 3 Meldungen – kein Hintergrund nötig"
+     },
+     "gremien": {
+      "hinweis": "keine neue Sitzung zum Vergleichen"
+     },
+     "termine": {
+      "tokens": {
+       "eingabe": 37116,
+       "cache": 266240,
+       "ausgabe": 21124
+      },
+      "usd": 0.03779,
+      "sekunden": 95.2,
+      "suchen": 15,
+      "abrufe": 10,
+      "verstoesse": [],
+      "termine": [
+       {
+        "art": "fussball",
+        "tag": "2026-12-26",
+        "wann": "16 Uhr",
+        "titel": "Ägypten – Südafrika",
+        "ort": "Afrika-Cup, Gruppe B",
+        "url": "https://www.trtafrika.com/francais/article/18260919"
+       },
+       {
+        "art": "kino",
+        "tag": "2026-12-24",
+        "wann": "",
+        "titel": "King",
+        "ort": "Kinostart · Action",
+        "url": "https://www.filmstarts.de/filme-vorschau/de/monat/monat-2026-12/"
+       },
+       {
+        "art": "filmtipp",
+        "tag": "2026-12-23",
+        "wann": "",
+        "titel": "Die Åre-Morde: Staffel 2",
+        "ort": "Netflix · Krimi-Serie",
+        "url": "https://www.tvspielfilm.de/news/streaming/neu-bei-netflix-diese-serien-und-filme-lohnen-sich,8941871,ApplicationArticle.html"
+       },
+       {
+        "art": "spieltipp",
+        "tag": "2026-12-23",
+        "wann": "",
+        "titel": "Rematch – Fußball-Action",
+        "ort": "PC, Xbox · Fußballspiel",
+        "url": "https://store.steampowered.com/search/?term=Rematch"
+       },
+       {
+        "art": "techtipp",
+        "tag": "2026-12-23",
+        "wann": "",
+        "titel": "Bienenelfe 1.1 (Aleph Alpha)",
+        "ort": "KI-Modell",
+        "url": "https://www.heise.de/en/background/Model-roundup-New-models-architectures-and-ideas-11565895.html"
+       },
+       {
+        "art": "neu",
+        "tag": "2026-12-23",
+        "wann": "",
+        "titel": "Restaurant Wilde Feige",
+        "ort": "Mainz, Goetheplatz",
+        "url": "https://www.merkurist.de/mainz/gastronomie/restaurant-wilde-feige-am-mainzer-goetheplatz-eroeffnet-art-29498"
+       },
+       {
+        "art": "markt",
+        "tag": "2026-12-23",
+        "wann": "",
+        "titel": "Weihnachtsmarkt am Mainzer Dom",
+        "ort": "Mainz, Domplätze",
+        "url": "https://internet.mainz.de/angebote-entdecken/freizeit/feste-und-veranstaltungen/weihnachtsmarkt"
+       }
+      ]
+     }
+    }
+   }
   }
  ],
  "info": "DeepSeek-Schattenlauf, geschrieben von werkzeuge/schatten.mjs. Je Ausgabe: Claudes Arbeit und die von DeepSeek aus denselben Vorgaben – Auswahl, Hintergrund, Hörfassung, Gremien-Notizen, „Was geht?“ – mit Tokens, Kosten in US-Dollar und den Regelverstößen nach derselben Prüfung wie bei Claude (redaktion.mjs)."
