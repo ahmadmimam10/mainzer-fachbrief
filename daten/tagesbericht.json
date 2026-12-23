@@ -1,6 +1,36 @@
 {
  "berichte": [
   {
+   "datum": "2026-12-23",
+   "erstellt": "2026-12-23T04:05:47.365Z",
+   "weg": "morgenlauf",
+   "ampel": "achtung",
+   "kurz": "Lief, mit einem Hinweis: Abruf.",
+   "punkte": [
+    {
+     "t": "Abruf",
+     "a": "achtung",
+     "x": "Stand von 05:01 Uhr, von der Redaktion bei GitHub angestoßen. 82 von 83 Quellen in Ordnung, gestört: bildungsserver. 114 Kandidaten gesichtet. Volle Abrufe in den 24 Stunden davor: 8."
+    },
+    {
+     "t": "Ausgabe",
+     "a": "gut",
+     "x": "Erschienen um 05:05 Uhr. Jugendhilfeplanung 5 · Frühe Hilfen 4 · Quartiermanagement 5 · Drogenhilfe 3."
+    },
+    {
+     "t": "Was geht?",
+     "a": "gut",
+     "x": "4 Einträge, davon 3 Tipps. Fußball: kein Spiel der vier Mannschaften eingetragen."
+    },
+    {
+     "t": "Verbrauch",
+     "a": "gut",
+     "x": "Morgenausgabe: etwa 4 % des 5-Stunden-Kontingents im 20-€-Tarif (Schätzung; 108 Tsd. Tokens neu gelesen, 13 Tsd. geschrieben, 4,2 Minuten)."
+    }
+   ],
+   "redaktion": "Ruhige Lage kurz vor Weihnachten: In der Drogenhilfe kamen nur drei Meldungen aus den Quellen, der DBDD-Bericht ohne Detailtext. Hintergrundstücke waren nicht nötig. In „Was geht?“ spielen Barcelona und Real Madrid bis zum 30. Dezember nicht, Spanien und Ägypten haben keine Länderspiele. Technik und Neueröffnungen ließen sich nicht belegen; meininger.de war nicht erreichbar, das Restaurant stützt sich auf Suchtreffer."
+  },
+  {
    "datum": "2026-12-22",
    "erstellt": "2026-12-22T04:03:49.902Z",
    "weg": "morgenlauf",
