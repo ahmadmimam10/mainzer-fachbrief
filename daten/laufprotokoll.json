@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-03T20:39:23.362Z",
-  "anlass": "zeitgeber",
-  "ergebnis": "ok",
-  "exitcode": 0,
-  "zusammenfassung": "15 neue Kandidaten (0 verworfen), 0 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört.",
-  "auffaellig": [
-   "    → gestoert: seit 20 Läufen keine brauchbaren Treffer (zuletzt Treffer am 30.11., 13:36) – Seitenstruktur prüfen (Sonderleser)",
-   "✗ bildungsserver           0 gefunden,   0 neu  ⚠ www.bildungsserver.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-   "15 neue Kandidaten (0 verworfen), 0 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört."
-  ]
- },
- {
   "zeit": "2026-12-04T00:39:36.329Z",
   "anlass": "zeitgeber",
   "ergebnis": "ok",
@@ -1699,6 +1687,21 @@
   "auffaellig": [
    "✗ bagljae                  0 gefunden,   0 neu  ⚠ www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)",
    "3 neue Kandidaten (3 verworfen), 3 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört."
+  ]
+ },
+ {
+  "zeit": "2026-12-24T04:05:04.782Z",
+  "anlass": "anstoss",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "5 neue Kandidaten (3 verworfen), 3 Sitzungstermine, 5 Quellen mit Fehlern. Zustand: 81 ok, 2 auffällig, 0 gestört.",
+  "auffaellig": [
+   "✗ bundesrat                0 gefunden,   0 neu  ⚠ www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "✗ staedtebaufoerderung     0 gefunden,   0 neu  ⚠ www.staedtebaufoerderung.info: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "✗ dji                      0 gefunden,   0 neu  ⚠ www.dji.de: HTTP 415",
+   "✗ bagljae                  0 gefunden,   0 neu  ⚠ www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)",
+   "✗ lss-rlp                  0 gefunden,   0 neu  ⚠ www.liga-rlp.de: HTTP 415",
+   "5 neue Kandidaten (3 verworfen), 3 Sitzungstermine, 5 Quellen mit Fehlern. Zustand: 81 ok, 2 auffällig, 0 gestört."
   ]
  }
 ]
