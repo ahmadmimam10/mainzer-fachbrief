@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-24T04:02:09.569Z",
+ "stand": "2026-12-24T07:38:03.473Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 162,
+   "treffer": 100,
    "zustand": "ok",
-   "hinweis": "unauffällig – 162 Treffer"
+   "hinweis": "unauffällig – 100 Treffer"
   },
   {
    "id": "merkurist",
@@ -59,7 +59,7 @@
    "ok": true,
    "treffer": 9,
    "zustand": "ok",
-   "hinweis": "unauffällig – 9 Treffer (über den Umweg geholt)"
+   "hinweis": "unauffällig – 9 Treffer"
   },
   {
    "id": "mainz-mastodon",
@@ -77,9 +77,9 @@
    "kurz": "SWR Aktuell",
    "ebene": "land",
    "ok": true,
-   "treffer": 43,
+   "treffer": 45,
    "zustand": "ok",
-   "hinweis": "unauffällig – 37 Treffer, 1 neuer Kandidat verworfen (Link auf fremden Host (www.sportschau.de))"
+   "hinweis": "unauffällig – 39 Treffer, 1 neuer Kandidat verworfen (Link auf fremden Host (www.sportschau.de))"
   },
   {
    "id": "landtag",
@@ -246,10 +246,10 @@
    "name": "Städtebauförderung (Bund/Länder) – Aktuelles",
    "kurz": "Städtebauförderung",
    "ebene": "bund",
-   "ok": false,
-   "treffer": 0,
+   "ok": true,
+   "treffer": 40,
    "zustand": "ok",
-   "hinweis": "letzter Abruf nicht erreichbar (www.staedtebaufoerderung.info: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
+   "hinweis": "unauffällig – 40 Treffer"
   },
   {
    "id": "ism",
@@ -286,10 +286,10 @@
    "name": "Deutsches Jugendinstitut",
    "kurz": "DJI",
    "ebene": "fach",
-   "ok": false,
-   "treffer": 0,
-   "zustand": "auffaellig",
-   "hinweis": "Abruffehler (1. Lauf in Folge): www.dji.de: HTTP 415"
+   "ok": true,
+   "treffer": 30,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 30 Treffer"
   },
   {
    "id": "difu",
@@ -606,10 +606,10 @@
    "name": "Landesstelle für Suchtfragen Rheinland-Pfalz (LIGA) – Aktuelles",
    "kurz": "Landesstelle Sucht RLP",
    "ebene": "land",
-   "ok": false,
-   "treffer": 0,
-   "zustand": "auffaellig",
-   "hinweis": "Abruffehler (1. Lauf in Folge): www.liga-rlp.de: HTTP 415"
+   "ok": true,
+   "treffer": 10,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 10 Treffer"
   },
   {
    "id": "landkreistag-rlp",
@@ -707,19 +707,19 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 338,
+   "treffer": 344,
    "zustand": "ok",
-   "hinweis": "unauffällig – 338 Treffer"
+   "hinweis": "unauffällig – 344 Treffer"
   },
   {
    "id": "aerztezeitung",
    "name": "Ärzte Zeitung",
    "kurz": "Ärzte Zeitung",
    "ebene": "bund",
-   "ok": true,
-   "treffer": 54,
+   "ok": false,
+   "treffer": 0,
    "zustand": "ok",
-   "hinweis": "unauffällig – 54 Treffer"
+   "hinweis": "letzter Abruf nicht erreichbar (www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
   },
   {
    "id": "dbdd",
