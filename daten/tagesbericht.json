@@ -1,6 +1,36 @@
 {
  "berichte": [
   {
+   "datum": "2026-12-24",
+   "erstellt": "2026-12-24T04:06:51.877Z",
+   "weg": "morgenlauf",
+   "ampel": "gut",
+   "kurz": "Alles lief wie geplant.",
+   "punkte": [
+    {
+     "t": "Abruf",
+     "a": "gut",
+     "x": "Stand von 05:02 Uhr, von der Redaktion bei GitHub angestoßen. 81 von 83 Quellen in Ordnung, 2 auffällig. 86 Kandidaten gesichtet. Volle Abrufe in den 24 Stunden davor: 8."
+    },
+    {
+     "t": "Ausgabe",
+     "a": "gut",
+     "x": "Erschienen um 05:06 Uhr. Jugendhilfeplanung 5 · Frühe Hilfen 4 · Quartiermanagement 3 · Drogenhilfe 3."
+    },
+    {
+     "t": "Was geht?",
+     "a": "gut",
+     "x": "4 Einträge, davon 3 Tipps. Fußball: kein Spiel der vier Mannschaften eingetragen."
+    },
+    {
+     "t": "Verbrauch",
+     "a": "gut",
+     "x": "Morgenausgabe: etwa 3 % des 5-Stunden-Kontingents im 20-€-Tarif (Schätzung; 106 Tsd. Tokens neu gelesen, 11 Tsd. geschrieben, 5,2 Minuten)."
+    }
+   ],
+   "redaktion": "Dünne Lage am Heiligabend: Quartiermanagement und Drogenhilfe kamen nur knapp auf drei Meldungen, Hintergrund war nicht nötig. Bei „Was geht?“ spielen Barcelona und Real Madrid laut Suche erst am 3. Januar, für Spanien und Ägypten fand sich im Zeitraum kein Spiel. Spiele-Neuheiten, Technik-Termine und Neueröffnungen ließen sich nicht belegen; deshalb Tipps und ein Kinostart. Die Gudn-Michelin-Empfehlung ließ sich nur über Regionalquellen belegen."
+  },
+  {
    "datum": "2026-12-23",
    "erstellt": "2026-12-23T04:05:47.365Z",
    "weg": "morgenlauf",
