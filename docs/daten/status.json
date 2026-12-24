@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-24T09:26:39.909Z",
+ "stand": "2026-12-24T13:07:58.006Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 153,
+   "treffer": 152,
    "zustand": "ok",
-   "hinweis": "unauffällig – 153 Treffer"
+   "hinweis": "unauffällig – 152 Treffer"
   },
   {
    "id": "merkurist",
@@ -37,9 +37,9 @@
    "kurz": "Merkurist",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 17,
+   "treffer": 16,
    "zustand": "ok",
-   "hinweis": "unauffällig – 17 Treffer"
+   "hinweis": "unauffällig – 16 Treffer"
   },
   {
    "id": "sensor",
@@ -59,7 +59,7 @@
    "ok": true,
    "treffer": 9,
    "zustand": "ok",
-   "hinweis": "unauffällig – 9 Treffer (über den Umweg geholt)"
+   "hinweis": "unauffällig – 9 Treffer"
   },
   {
    "id": "mainz-mastodon",
@@ -286,10 +286,10 @@
    "name": "Deutsches Jugendinstitut",
    "kurz": "DJI",
    "ebene": "fach",
-   "ok": false,
-   "treffer": 0,
-   "zustand": "auffaellig",
-   "hinweis": "Abruffehler (1. Lauf in Folge): www.dji.de: HTTP 415"
+   "ok": true,
+   "treffer": 30,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 30 Treffer"
   },
   {
    "id": "difu",
@@ -419,7 +419,7 @@
    "ok": true,
    "treffer": 14,
    "zustand": "ok",
-   "hinweis": "unauffällig – 13 Treffer, 1 neuer Kandidat verworfen (HTTP 404)"
+   "hinweis": "unauffällig – 14 Treffer, 1 neuer Kandidat verworfen (Zeitüberschreitung (10 s))"
   },
   {
    "id": "sozial-de",
@@ -606,10 +606,10 @@
    "name": "Landesstelle für Suchtfragen Rheinland-Pfalz (LIGA) – Aktuelles",
    "kurz": "Landesstelle Sucht RLP",
    "ebene": "land",
-   "ok": false,
-   "treffer": 0,
-   "zustand": "auffaellig",
-   "hinweis": "Abruffehler (1. Lauf in Folge): www.liga-rlp.de: HTTP 415"
+   "ok": true,
+   "treffer": 10,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 10 Treffer"
   },
   {
    "id": "landkreistag-rlp",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 352,
+   "treffer": 356,
    "zustand": "ok",
-   "hinweis": "unauffällig – 352 Treffer"
+   "hinweis": "unauffällig – 356 Treffer"
   },
   {
    "id": "aerztezeitung",
