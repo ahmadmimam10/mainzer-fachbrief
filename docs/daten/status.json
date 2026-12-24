@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-24T17:07:57.228Z",
+ "stand": "2026-12-24T17:56:27.876Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -196,10 +196,10 @@
    "name": "BundesratKompakt",
    "kurz": "Bundesrat",
    "ebene": "bund",
-   "ok": false,
-   "treffer": 0,
+   "ok": true,
+   "treffer": 30,
    "zustand": "ok",
-   "hinweis": "letzter Abruf nicht erreichbar (www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
+   "hinweis": "unauffällig – 30 Treffer"
   },
   {
    "id": "spiegel",
@@ -419,7 +419,7 @@
    "ok": true,
    "treffer": 14,
    "zustand": "ok",
-   "hinweis": "unauffällig – 14 Treffer, 1 neuer Kandidat verworfen (Zeitüberschreitung (10 s))"
+   "hinweis": "unauffällig – 13 Treffer, 1 neuer Kandidat verworfen (HTTP 404)"
   },
   {
    "id": "sozial-de",
@@ -489,7 +489,7 @@
    "ok": true,
    "treffer": 5,
    "zustand": "ok",
-   "hinweis": "unauffällig – 5 Treffer (über den Umweg geholt)"
+   "hinweis": "unauffällig – 5 Treffer"
   },
   {
    "id": "liga-kind",
