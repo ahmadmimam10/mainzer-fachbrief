@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-24T21:37:56.794Z",
+ "stand": "2026-12-25T00:49:44.867Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -77,9 +77,9 @@
    "kurz": "SWR Aktuell",
    "ebene": "land",
    "ok": true,
-   "treffer": 44,
+   "treffer": 45,
    "zustand": "ok",
-   "hinweis": "unauffällig – 38 Treffer, 1 neuer Kandidat verworfen (Link auf fremden Host (www.sportschau.de))"
+   "hinweis": "unauffällig – 39 Treffer, 1 neuer Kandidat verworfen (Link auf fremden Host (www.sportschau.de))"
   },
   {
    "id": "landtag",
@@ -469,7 +469,7 @@
    "ok": false,
    "treffer": 0,
    "zustand": "auffaellig",
-   "hinweis": "seit 27 Stunden nicht erreichbar: www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)"
+   "hinweis": "seit 31 Stunden nicht erreichbar: www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)"
   },
   {
    "id": "dksb",
@@ -529,7 +529,7 @@
    "ok": true,
    "treffer": 30,
    "zustand": "ok",
-   "hinweis": "unauffällig – 30 Treffer"
+   "hinweis": "unauffällig – 30 Treffer (über den Umweg geholt)"
   },
   {
    "id": "bertelsmann",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 370,
+   "treffer": 339,
    "zustand": "ok",
-   "hinweis": "unauffällig – 370 Treffer"
+   "hinweis": "unauffällig – 339 Treffer"
   },
   {
    "id": "aerztezeitung",
