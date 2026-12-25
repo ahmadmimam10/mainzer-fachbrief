@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-25T07:38:00.668Z",
+ "stand": "2026-12-25T09:32:00.598Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -9,7 +9,7 @@
    "ok": true,
    "treffer": 38,
    "zustand": "ok",
-   "hinweis": "unauffällig – 38 Treffer"
+   "hinweis": "unauffällig – 38 Treffer (über den Umweg geholt)"
   },
   {
    "id": "stadt-mainz",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 143,
+   "treffer": 141,
    "zustand": "ok",
-   "hinweis": "unauffällig – 143 Treffer"
+   "hinweis": "unauffällig – 141 Treffer"
   },
   {
    "id": "merkurist",
@@ -77,9 +77,9 @@
    "kurz": "SWR Aktuell",
    "ebene": "land",
    "ok": true,
-   "treffer": 47,
+   "treffer": 48,
    "zustand": "ok",
-   "hinweis": "unauffällig – 41 Treffer, 1 neuer Kandidat verworfen (Link auf fremden Host (www.sportschau.de))"
+   "hinweis": "unauffällig – 43 Treffer"
   },
   {
    "id": "landtag",
@@ -299,7 +299,7 @@
    "ok": true,
    "treffer": 114,
    "zustand": "ok",
-   "hinweis": "unauffällig – 113 Treffer"
+   "hinweis": "unauffällig – 113 Treffer (über den Umweg geholt)"
   },
   {
    "id": "nzfh",
@@ -416,10 +416,10 @@
    "name": "Deutscher Bildungsserver",
    "kurz": "Bildungsserver",
    "ebene": "fach",
-   "ok": false,
-   "treffer": 0,
+   "ok": true,
+   "treffer": 14,
    "zustand": "ok",
-   "hinweis": "letzter Abruf nicht erreichbar (www.bildungsserver.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
+   "hinweis": "unauffällig – 14 Treffer"
   },
   {
    "id": "sozial-de",
@@ -469,7 +469,7 @@
    "ok": false,
    "treffer": 0,
    "zustand": "auffaellig",
-   "hinweis": "seit 37 Stunden nicht erreichbar: www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)"
+   "hinweis": "seit 39 Stunden nicht erreichbar: www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)"
   },
   {
    "id": "dksb",
@@ -719,7 +719,7 @@
    "ok": false,
    "treffer": 0,
    "zustand": "auffaellig",
-   "hinweis": "seit 28 Stunden nicht erreichbar: www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
+   "hinweis": "seit 29 Stunden nicht erreichbar: www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
   },
   {
    "id": "dbdd",
@@ -807,9 +807,9 @@
    "kurz": "Deutsche Aidshilfe",
    "ebene": "fach",
    "ok": true,
-   "treffer": 4,
+   "treffer": 9,
    "zustand": "ok",
-   "hinweis": "letzter Abruf nicht erreichbar (www.aidshilfe.de: Zeitüberschreitung) – wird beim nächsten Lauf nachgeholt"
+   "hinweis": "unauffällig – 9 Treffer"
   },
   {
    "id": "caritas",
