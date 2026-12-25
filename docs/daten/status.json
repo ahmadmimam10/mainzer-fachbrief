@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-25T13:07:55.821Z",
+ "stand": "2026-12-25T17:07:59.142Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 144,
+   "treffer": 140,
    "zustand": "ok",
-   "hinweis": "unauffällig – 144 Treffer"
+   "hinweis": "unauffällig – 140 Treffer"
   },
   {
    "id": "merkurist",
@@ -77,9 +77,9 @@
    "kurz": "SWR Aktuell",
    "ebene": "land",
    "ok": true,
-   "treffer": 49,
+   "treffer": 48,
    "zustand": "ok",
-   "hinweis": "unauffällig – 44 Treffer"
+   "hinweis": "unauffällig – 43 Treffer"
   },
   {
    "id": "landtag",
@@ -416,10 +416,10 @@
    "name": "Deutscher Bildungsserver",
    "kurz": "Bildungsserver",
    "ebene": "fach",
-   "ok": true,
-   "treffer": 14,
+   "ok": false,
+   "treffer": 0,
    "zustand": "ok",
-   "hinweis": "unauffällig – 14 Treffer"
+   "hinweis": "letzter Abruf nicht erreichbar (www.bildungsserver.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
   },
   {
    "id": "sozial-de",
@@ -427,9 +427,9 @@
    "kurz": "sozial.de",
    "ebene": "fach",
    "ok": true,
-   "treffer": 23,
+   "treffer": 22,
    "zustand": "ok",
-   "hinweis": "unauffällig – 22 Treffer, 1 neuer Kandidat verworfen (Titel generisch)"
+   "hinweis": "unauffällig – 21 Treffer, 1 neuer Kandidat verworfen (Titel generisch)"
   },
   {
    "id": "jadigital",
@@ -469,7 +469,7 @@
    "ok": false,
    "treffer": 0,
    "zustand": "auffaellig",
-   "hinweis": "seit 43 Stunden nicht erreichbar: www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)"
+   "hinweis": "seit 47 Stunden nicht erreichbar: www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)"
   },
   {
    "id": "dksb",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 352,
+   "treffer": 354,
    "zustand": "ok",
-   "hinweis": "unauffällig – 352 Treffer"
+   "hinweis": "unauffällig – 354 Treffer"
   },
   {
    "id": "aerztezeitung",
@@ -719,7 +719,7 @@
    "ok": false,
    "treffer": 0,
    "zustand": "auffaellig",
-   "hinweis": "seit 33 Stunden nicht erreichbar: www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
+   "hinweis": "seit 37 Stunden nicht erreichbar: www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
   },
   {
    "id": "dbdd",
