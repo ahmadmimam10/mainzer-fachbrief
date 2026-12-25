@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-25T00:49:44.867Z",
+ "stand": "2026-12-25T04:01:51.096Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 151,
+   "treffer": 152,
    "zustand": "ok",
-   "hinweis": "unauffällig – 151 Treffer"
+   "hinweis": "unauffällig – 152 Treffer"
   },
   {
    "id": "merkurist",
@@ -469,7 +469,7 @@
    "ok": false,
    "treffer": 0,
    "zustand": "auffaellig",
-   "hinweis": "seit 31 Stunden nicht erreichbar: www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)"
+   "hinweis": "seit 34 Stunden nicht erreichbar: www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)"
   },
   {
    "id": "dksb",
@@ -529,7 +529,7 @@
    "ok": true,
    "treffer": 30,
    "zustand": "ok",
-   "hinweis": "unauffällig – 30 Treffer (über den Umweg geholt)"
+   "hinweis": "unauffällig – 30 Treffer"
   },
   {
    "id": "bertelsmann",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 339,
+   "treffer": 343,
    "zustand": "ok",
-   "hinweis": "unauffällig – 339 Treffer"
+   "hinweis": "unauffällig – 343 Treffer"
   },
   {
    "id": "aerztezeitung",
