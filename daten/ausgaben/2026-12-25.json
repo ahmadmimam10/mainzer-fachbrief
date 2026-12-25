@@ -1,0 +1,271 @@
+{
+ "datum": "2026-12-25",
+ "flieger": "Fristen ruhen. Frohe Weihnachten.",
+ "bericht": "Dünne Lage am Weihnachtstag: Aus den Kandidaten ergab sich nur das Kindergeld für zwei Ressorts, Quartiermanagement und Drogenhilfe füllen Hintergrundstücke. Mehrere Hosts (unter anderem berlin.de, bundesregierung.de, aerzteblatt.de, euda.europa.eu) ließen sich nicht öffnen, PDFs wurden lokal ausgelesen. Fußball: Bis 1. Januar spielen weder Barcelona noch Real Madrid noch Spanien oder Ägypten; nächste Spiele am 3. Januar. Für Kino und Streaming fanden sich keine belegten Starts im Zeitraum, daher drei Tipps.",
+ "termine": [
+  {
+   "art": "cafe",
+   "tag": "2026-12-25",
+   "wann": "",
+   "titel": "Müller Kaffeerösterei",
+   "ort": "Mainz, Altstadt",
+   "url": "https://www.mainz.de/en/angebote-entdecken/einkaufen/kaffeeroesterei"
+  },
+  {
+   "art": "spieltipp",
+   "tag": "2026-12-25",
+   "wann": "",
+   "titel": "Slay the Spire",
+   "ort": "PC · Indie-Deckbuilder",
+   "url": "https://store.steampowered.com/app/646570/Slay_the_Spire/"
+  },
+  {
+   "art": "filmtipp",
+   "tag": "2026-12-25",
+   "wann": "",
+   "titel": "The Night Agent",
+   "ort": "Netflix · Thriller-Serie",
+   "url": "https://www.netflix.com/de/title/81450827"
+  }
+ ],
+ "ressorts": {
+  "jugendhilfeplanung": {
+   "meldungen": [
+    {
+     "id": "eccdd3d355",
+     "stufe": "aufmacher",
+     "thema": "Kindergeld",
+     "titel": "Kindergeld: Erhöhung auf 267 Euro zum Jahreswechsel bleibt offen",
+     "kurz": "Die Koalition hatte 267 Euro ab 1. Januar angekündigt, die Umsetzung über den Jahreswechsel ist verschleppt; die Grünen sehen acht Euro pro Kind und Monat geschuldet.",
+     "icon": "familie",
+     "rubrik": "bund",
+     "quelle": "spiegel",
+     "url": "https://www.spiegel.de/politik/deutschland/regierung-schuldet-familien-ab-neujahr-acht-euro-pro-kind-und-monat-finden-gruene-a-714fa1f4-7841-419d-bb69-f08165b81b5d",
+     "datum": "2026-12-24",
+     "originaltitel": "Regierung schuldet Familien ab Neujahr acht Euro pro Kind und Monat, finden Grüne"
+    },
+    {
+     "id": "hb3aa31e61",
+     "hintergrund": true,
+     "stufe": "wichtig",
+     "thema": "Hilfen zur Erziehung",
+     "titel": "Hilfen zur Erziehung 2024: 1,26 Millionen junge Menschen erreicht, neuer Höchststand",
+     "kurz": "Kurzanalyse vom April 2026: 1.259.794 junge Menschen unter 27 erhielten 2024 eine Hilfe zur Erziehung, knapp 4 Prozent mehr als im Vorjahr; Anstiege bei Erziehungsberatung, familienorientierten Hilfen und 35a-Hilfen.",
+     "icon": "zahl-des-tages",
+     "rubrik": "fach",
+     "quelle": "Arbeitsstelle Kinder- und Jugendhilfestatistik",
+     "url": "https://www.forschungsverbund.tu-dortmund.de/fileadmin/user_upload/Kurzanalyse_HzE_2024_AKJStat.pdf",
+     "datum": "2026-04",
+     "originaltitel": "Hilfen zur Erziehung 2024: 1,26 Millionen junge Menschen erreicht, neuer Höchststand"
+    },
+    {
+     "id": "2fcf180866",
+     "stufe": "kurz",
+     "thema": "Kinder und Jugend",
+     "titel": "Neue Initiative „MAINZ HILFT!“ fördert Projekte für Kinder und Jugendliche",
+     "icon": "jugendhilfeplanung",
+     "rubrik": "mainz",
+     "quelle": "merkurist",
+     "url": "https://www.merkurist.de/mainz/gesellschaft/neue-mainzer-initiative-foerdert-projekte-fuer-kinder-und-jugendliche-art-29847",
+     "datum": "2026-12-24",
+     "originaltitel": "Neue Mainzer Initiative fördert Projekte für Kinder und ..."
+    }
+   ],
+   "hoerfassung": "Guten Morgen, hier ist das Mainzer Boniblatt für die Jugendhilfeplanung am Freitag, 25. Dezember.\n\nZum Aufmacher: Beim Kindergeld bleibt die Erhöhung zum Jahreswechsel offen. Die schwarz-rote Koalition hatte angekündigt, das Kindergeld zum 1. Januar auf 267 Euro anzuheben. Die Umsetzung über den Jahreswechsel ist aber verschleppt worden. Die Grünen machen Druck und sehen die Regierung ab Neujahr mit acht Euro pro Kind und Monat in der Schuld.\n\nAus der Nachrichtenlage der Quellen kam heute sonst nur wenig Fachliches. Deshalb ergänzt die Redaktion ein Hintergrundstück. Es stammt aus der Arbeitsstelle Kinder- und Jugendhilfestatistik und ist eine Kurzanalyse vom April 2026. Danach zählten Jugendämter und Erziehungsberatungsstellen im Jahr 2024 knapp eine Million zweihundertsechzigtausend junge Menschen unter 27 Jahren mit einer Hilfe zur Erziehung. Genau waren es 1.259.794, knapp 4 Prozent mehr als im Vorjahr und ein neuer Höchststand. Gestiegen sind vor allem Erziehungsberatungen, familienorientierte Hilfen und Hilfen nach Paragraf 35a.\n\nKurz notiert: In Mainz gibt es eine neue Initiative mit dem Namen „MAINZ HILFT!“. Sie unterstützt Kinder und Jugendliche an mehreren Orten, darunter einen Treff in Finthen und kostenlose Lernhilfe an sechs Mainzer Standorten.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Schöne Feiertage und ein gutes Wochenende, bis Montag."
+  },
+  "fruehe-hilfen": {
+   "meldungen": [
+    {
+     "id": "eccdd3d355",
+     "stufe": "aufmacher",
+     "thema": "Kindergeld",
+     "titel": "Kindergeld: Erhöhung auf 267 Euro zum Jahreswechsel bleibt offen",
+     "kurz": "Die Koalition hatte 267 Euro ab 1. Januar angekündigt, die Umsetzung über den Jahreswechsel ist verschleppt; die Grünen sehen acht Euro pro Kind und Monat geschuldet.",
+     "icon": "familie",
+     "rubrik": "bund",
+     "quelle": "spiegel",
+     "url": "https://www.spiegel.de/politik/deutschland/regierung-schuldet-familien-ab-neujahr-acht-euro-pro-kind-und-monat-finden-gruene-a-714fa1f4-7841-419d-bb69-f08165b81b5d",
+     "datum": "2026-12-24",
+     "originaltitel": "Regierung schuldet Familien ab Neujahr acht Euro pro Kind und Monat, finden Grüne"
+    },
+    {
+     "id": "hb3b1bb90f",
+     "hintergrund": true,
+     "stufe": "wichtig",
+     "thema": "Schutzauftrag",
+     "titel": "Statistik zum Schutzauftrag bei Kindeswohlgefährdung: Was das Statistische Bundesamt erhebt",
+     "kurz": "Die Statistik erfasst, wie Jugendämter den Schutzauftrag nach Paragraf 8a wahrnehmen; die Ergebnisse sollen die Jugendhilfeplanung vor Ort und überörtlich unterstützen (Seite vom August 2026).",
+     "icon": "zahl-des-tages",
+     "rubrik": "bund",
+     "quelle": "Statistisches Bundesamt",
+     "url": "https://www.destatis.de/DE/Methoden/Qualitaet/Qualitaetsberichte/Soziales/schutzauftrag-kindeswohlgefaehrdung.html",
+     "datum": "2026-08-13",
+     "originaltitel": "Statistik zum Schutzauftrag bei Kindeswohlgefährdung: Was das Statistische Bundesamt erhebt"
+    },
+    {
+     "id": "2fcf180866",
+     "stufe": "kurz",
+     "thema": "Kinderschutz",
+     "titel": "Neue Initiative „MAINZ HILFT!“: Treff in Finthen, Lernhilfe und Kinderschutzprojekt",
+     "icon": "kinderschutz",
+     "rubrik": "mainz",
+     "quelle": "merkurist",
+     "url": "https://www.merkurist.de/mainz/gesellschaft/neue-mainzer-initiative-foerdert-projekte-fuer-kinder-und-jugendliche-art-29847",
+     "datum": "2026-12-24",
+     "originaltitel": "Neue Mainzer Initiative fördert Projekte für Kinder und ..."
+    }
+   ],
+   "hoerfassung": "Guten Morgen, hier ist das Mainzer Boniblatt für Frühe Hilfen, Kinderschutz und Familienbildung am Freitag, 25. Dezember.\n\nZum Aufmacher: Beim Kindergeld bleibt die Erhöhung zum Jahreswechsel offen. Die Koalition hatte angekündigt, das Kindergeld zum 1. Januar auf 267 Euro anzuheben. Die Umsetzung über den Jahreswechsel ist verschleppt worden. Die Grünen machen Druck und sehen die Regierung ab Neujahr mit acht Euro pro Kind und Monat in der Schuld. Für Familien mit kleinen Kindern geht es dabei um planbares Einkommen.\n\nHeute kam aus den Quellen wenig Fachliches für dieses Ressort. Deshalb gibt es ein Hintergrundstück vom Statistischen Bundesamt. Es beschreibt die Statistik zum Schutzauftrag bei Kindeswohlgefährdung. Sie erfasst, wie Jugendämter den Schutzauftrag nach Paragraf 8a wahrnehmen. Erhoben werden Angaben zur Situation der betroffenen Kinder, zum familiären Hintergrund, zur Gefährdungseinschätzung und zu anschließenden Hilfen. Die Ergebnisse sollen die Jugendhilfeplanung vor Ort und überörtlich unterstützen.\n\nKurz notiert: In Mainz startet die neue Initiative „MAINZ HILFT!“. Sie fördert unter anderem einen Treff in Finthen, kostenlose Lernhilfe an sechs Mainzer Standorten und ein Kinderschutzprojekt in Ruanda.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Schöne Feiertage und ein gutes Wochenende, bis Montag."
+  },
+  "quartiersmanagement": {
+   "meldungen": [
+    {
+     "id": "h7ca2707a3",
+     "hintergrund": true,
+     "stufe": "aufmacher",
+     "thema": "Städtebauförderung",
+     "titel": "Bundestag-Antrag zur Städtebauförderung: 1 Milliarde Euro im Jahr 2026, 9,1 Millionen Menschen in Fördergebieten",
+     "kurz": "Der Antrag von CDU/CSU und SPD vom Mai 2026 nennt die Aufstockung von 790 Millionen auf 1 Milliarde Euro; laut BBSR leben rund 9,1 Millionen Menschen, etwa 11 Prozent, in Fördergebieten.",
+     "icon": "quartier",
+     "rubrik": "bund",
+     "quelle": "Deutscher Bundestag",
+     "url": "https://dserver.bundestag.de/btd/21/057/2105750.pdf",
+     "datum": "2026-05-05",
+     "originaltitel": "Bundestag-Antrag zur Städtebauförderung: 1 Milliarde Euro im Jahr 2026, 9,1 Millionen Menschen in Fördergebieten"
+    },
+    {
+     "id": "h14711a438",
+     "hintergrund": true,
+     "stufe": "wichtig",
+     "thema": "Förderprogramme",
+     "titel": "Bundesregierung zur Steuerung der Städtebauförderung: Drei Programme, darunter Sozialer Zusammenhalt",
+     "kurz": "In ihrer Antwort vom 12. März 2026 auf eine AfD-Anfrage beschreibt die Bundesregierung die Städtebauförderung mit den Programmen „Lebendige Zentren“, „Sozialer Zusammenhalt“ und „Wachstum und nachhaltige Erneuerung“.",
+     "icon": "haushalt",
+     "rubrik": "bund",
+     "quelle": "Deutscher Bundestag",
+     "url": "https://dserver.bundestag.de/btd/21/047/2104729.pdf",
+     "datum": "2026-03-12",
+     "originaltitel": "Bundesregierung zur Steuerung der Städtebauförderung: Drei Programme, darunter Sozialer Zusammenhalt"
+    },
+    {
+     "id": "hf7edccd3d",
+     "hintergrund": true,
+     "stufe": "wichtig",
+     "thema": "Programmstrategie",
+     "titel": "Programmstrategie Sozialer Zusammenhalt: Orientierung für die soziale Quartiersentwicklung",
+     "kurz": "Die Strategie von Bund, Ländern und Spitzenverbänden stellt Ziele und Förderinhalte vor, ersetzt die Programmstrategie Soziale Stadt von 2018 und sieht das Quartiermanagement als Schnittstelle zur Verwaltung.",
+     "icon": "quellen",
+     "rubrik": "bund",
+     "quelle": "Bund, Länder und kommunale Spitzenverbände",
+     "url": "https://www.staedtebaufoerderung.info/SharedDocs/downloads/DE/Programme/SozialerZusammenhalt/Programmstrategie_Sozialer_Zusammenhalt_2023.pdf?__blob=publicationFile&v=5",
+     "datum": "2020",
+     "originaltitel": "Programmstrategie Sozialer Zusammenhalt: Orientierung für die soziale Quartiersentwicklung"
+    }
+   ],
+   "hoerfassung": "Guten Morgen, hier ist das Mainzer Boniblatt für das Quartiermanagement am Freitag, 25. Dezember.\n\nAus den Quellen kam heute keine neue Meldung für dieses Ressort. Deshalb gibt es drei Hintergrundstücke zur Städtebauförderung.\n\nErstens ein Antrag der Fraktionen von CDU, CSU und SPD im Bundestag vom Mai 2026. Er hält fest, dass die Programmmittel des Bundes von 790 Millionen Euro bis zum Jahr 2025 auf 1 Milliarde Euro im Förderjahr 2026 aufgestockt wurden. Nach einer Auswertung des Bundesinstituts für Bau-, Stadt- und Raumforschung leben rund 9,1 Millionen Menschen in den Fördergebieten. Das entspricht rund 11 Prozent der Bevölkerung.\n\nZweitens eine Antwort der Bundesregierung vom 12. März 2026 auf eine Kleine Anfrage zur Steuerung der Städtebauförderung. Sie nennt die drei Programme Lebendige Zentren, Sozialer Zusammenhalt sowie Wachstum und nachhaltige Erneuerung.\n\nDrittens die Programmstrategie Sozialer Zusammenhalt von Bund, Ländern und kommunalen Spitzenverbänden. Sie stellt Ausgangslage, Ziele und Förderinhalte vor und dient als Orientierung für die soziale Quartiersentwicklung vor Ort. Sie ersetzt die Programmstrategie Soziale Stadt aus dem Jahr 2018 und beschreibt das Quartiermanagement als Schnittstelle zwischen Bewohnerschaft und Verwaltung.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Schöne Feiertage und ein gutes Wochenende, bis Montag."
+  },
+  "drogenhilfe": {
+   "meldungen": [
+    {
+     "id": "hbc83eb90c",
+     "hintergrund": true,
+     "stufe": "aufmacher",
+     "thema": "Suchtberatung",
+     "titel": "DHS-Umfrage 2026: Finanzierung der Suchtberatung bei 76,9 Prozent nicht kostendeckend oder ungeklärt",
+     "kurz": "Nur 12,7 Prozent der Rückmeldenden gehen von gesicherter Finanzierung aus; die Umfrage vom September 2026 nennt verkürzte Öffnungs- und Beratungszeiten und Schließungen von Beratungsstellen als Folgen.",
+     "bedeutung": "Träger und Kommunen dürften unter Druck stehen, die Finanzierung der Beratungsstellen früh zu klären. Für die kommunale Drogenhilfe spricht das dafür, Zuschüsse und Kostenentwicklung im Blick zu behalten.",
+     "icon": "drogenhilfe",
+     "rubrik": "bund",
+     "quelle": "Deutsche Hauptstelle für Suchtfragen",
+     "url": "https://www.dhs.de/service/aktuelles/meldung/finanzierung-der-suchtberatung-ergebnisse-der-umfrage-2026-erschienen/",
+     "datum": "2026-09-28",
+     "originaltitel": "DHS-Umfrage 2026: Finanzierung der Suchtberatung bei 76,9 Prozent nicht kostendeckend oder ungeklärt"
+    },
+    {
+     "id": "h223c21e2b",
+     "hintergrund": true,
+     "stufe": "wichtig",
+     "thema": "Cannabis",
+     "titel": "Jahrbuch Sucht 2026: Ambulante Cannabisfälle sinken erstmals, stationäre steigen weiter",
+     "kurz": "Ambulant sank die Zahl der Fälle von 26.633 (2023) auf 22.231 (2024), stationär stieg sie von 3.056 auf 3.430; Cannabisstörungen sind nach Alkohol der zweithäufigste Anlass für Suchthilfe.",
+     "bedeutung": "Der Rückgang in der ambulanten Versorgung bei steigender stationärer Behandlung könnte für Beratungsstellen heißen, Zugänge und Frühintervention zu prüfen. Aus der Meldung allein lässt sich die Ursache nicht ableiten.",
+     "icon": "drogenhilfe",
+     "rubrik": "fach",
+     "quelle": "Deutsche Hauptstelle für Suchtfragen",
+     "url": "https://www.dhs.de/fileadmin/user_upload/pdf/Jahrbuch_Sucht/JBS2026_S151_Kap2-6_web_neu.pdf",
+     "datum": "2026-03",
+     "originaltitel": "Jahrbuch Sucht 2026: Ambulante Cannabisfälle sinken erstmals, stationäre steigen weiter"
+    },
+    {
+     "id": "h03f16a29f",
+     "hintergrund": true,
+     "stufe": "wichtig",
+     "thema": "Fentanyl-Schnelltests",
+     "titel": "Bundesmodellprojekt RAFT: Fentanyl-Schnelltests in Drogenkonsumräumen, rund 3 Prozent positiv",
+     "kurz": "Sachbericht vom März 2025: Von 1.405 auswertbaren Tests in 17 Konsumräumen waren etwa 3 Prozent (50) positiv; 70 Prozent der Angesprochenen nahmen das Testangebot an.",
+     "bedeutung": "Das Modell zeigt, dass Substanztests in Konsumräumen auf Interesse stoßen und umsetzbar sind. Für kommunale Drogenhilfe wäre prüfenswert, ob Tests samt Beratungsleitfaden als Harm-Reduction-Baustein passen.",
+     "icon": "drogenhilfe",
+     "rubrik": "fach",
+     "quelle": "Deutsche Aidshilfe",
+     "url": "https://bundesgesundheitsministerium.de/fileadmin/Dateien/5_Publikationen/Drogen_und_Sucht/Abschlussbericht/Abschlussbericht_RaFT_bf.pdf",
+     "datum": "2025-03",
+     "originaltitel": "Bundesmodellprojekt RAFT: Fentanyl-Schnelltests in Drogenkonsumräumen, rund 3 Prozent positiv"
+    }
+   ],
+   "hoerfassung": "Guten Morgen, hier ist das Mainzer Boniblatt für die Drogenhilfe am Freitag, 25. Dezember.\n\nAus den Quellen kam heute keine neue Meldung für dieses Ressort. Deshalb gibt es drei Hintergrundstücke.\n\nZuerst die Finanzierung der Suchtberatung. Die Deutsche Hauptstelle für Suchtfragen hat im September die Ergebnisse ihrer Umfrage 2026 veröffentlicht. Bei 76,9 Prozent der Rückmeldenden ist die Finanzierung nicht kostendeckend oder noch nicht abschließend geklärt. Nur 12,7 Prozent gehen von einer gesicherten Finanzierung aus. Genannt werden verkürzte Öffnungs- und Beratungszeiten und Schließungen von Beratungsstellen. Für die Drogenhilfe vor Ort heißt das voraussichtlich, dass Träger und Kommunen die Finanzierung früh klären müssen und Zuschüsse im Blick behalten sollten.\n\nZweitens das Jahrbuch Sucht 2026. Bei Cannabis sank die Zahl der ambulanten Fälle erstmals, von 26.633 im Jahr 2023 auf 22.231 im Jahr 2024. Stationär stieg sie von 3.056 auf 3.430. Das könnte für Beratungsstellen bedeuten, Zugänge und Frühintervention zu prüfen. Die Ursache lässt sich aus der Meldung nicht ableiten.\n\nDrittens der Sachbericht zum Bundesmodellprojekt RAFT vom März 2025. In 17 Drogenkonsumräumen wurden Heroinproben auf Fentanyl getestet. Von 1.405 auswertbaren Tests waren rund 3 Prozent positiv, und 70 Prozent der Angesprochenen nahmen das Angebot an. Das könnte zeigen, dass Substanztests samt Beratung als Baustein der Schadensminderung umsetzbar sind.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Schöne Feiertage und ein gutes Wochenende, bis Montag."
+  }
+ },
+ "gesichtet": [
+  "25e861c8e1",
+  "765bab05d5",
+  "2e7e2d87ee",
+  "863b92e194",
+  "0dde3c6c9b",
+  "d910cbfb38",
+  "194be68ed5",
+  "8e95d7c580",
+  "6a9b49f425",
+  "dff1ee120a",
+  "300b01a558",
+  "b29c4568e8",
+  "1eebf44a0d",
+  "06e686ad40",
+  "cab06e9ff4",
+  "f1072a8842",
+  "bcb6c9adba",
+  "a32bd53d43",
+  "ad3a14d4df",
+  "d9ad3faae7",
+  "8801f921f8",
+  "2fcf180866",
+  "e599144dd2",
+  "18b387073a",
+  "10c157cbbf",
+  "d03f1efd33",
+  "f369196f05",
+  "d69bca4463",
+  "909110f6a2",
+  "c62a58abda",
+  "9312c61d0b",
+  "6ef5ee3106",
+  "5f2defadad",
+  "e89ac68d91",
+  "89de23471e",
+  "b84101c8fb",
+  "46ba25d68b",
+  "3c9a9bd5c5",
+  "4128a433a9",
+  "fcbff7f4ae",
+  "2c7ff781bb",
+  "eccdd3d355",
+  "8b22d4fda7",
+  "1dd4956b2d",
+  "1784590102",
+  "b2e31e197e",
+  "7f5bf686c0",
+  "e39d0444c0",
+  "f30f8b9a3c"
+ ],
+ "erstellt": "2026-12-25T04:08:50.058Z",
+ "aktualisiert": "2026-12-25T04:08:50.058Z"
+}

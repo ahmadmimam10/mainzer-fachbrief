@@ -1,6 +1,36 @@
 {
  "berichte": [
   {
+   "datum": "2026-12-25",
+   "erstellt": "2026-12-25T04:08:50.058Z",
+   "weg": "morgenlauf",
+   "ampel": "gut",
+   "kurz": "Alles lief wie geplant.",
+   "punkte": [
+    {
+     "t": "Abruf",
+     "a": "gut",
+     "x": "Stand von 05:01 Uhr, von der Redaktion bei GitHub angestoßen. 82 von 83 Quellen in Ordnung, 1 auffällig. 49 Kandidaten gesichtet. Volle Abrufe in den 24 Stunden davor: 8."
+    },
+    {
+     "t": "Ausgabe",
+     "a": "gut",
+     "x": "Erschienen um 05:08 Uhr. Jugendhilfeplanung 3 (davon 1 Hintergrund) · Frühe Hilfen 3 (davon 1 Hintergrund) · Quartiermanagement 3 (davon 3 Hintergrund) · Drogenhilfe 3 (davon 3 Hintergrund)."
+    },
+    {
+     "t": "Was geht?",
+     "a": "gut",
+     "x": "3 Einträge, davon 3 Tipps. Fußball: kein Spiel der vier Mannschaften eingetragen."
+    },
+    {
+     "t": "Verbrauch",
+     "a": "gut",
+     "x": "Morgenausgabe: etwa 6 % des 5-Stunden-Kontingents im 20-€-Tarif (Schätzung; 136 Tsd. Tokens neu gelesen, 22 Tsd. geschrieben, 7,3 Minuten)."
+    }
+   ],
+   "redaktion": "Dünne Lage am Weihnachtstag: Aus den Kandidaten ergab sich nur das Kindergeld für zwei Ressorts, Quartiermanagement und Drogenhilfe füllen Hintergrundstücke. Mehrere Hosts (unter anderem berlin.de, bundesregierung.de, aerzteblatt.de, euda.europa.eu) ließen sich nicht öffnen, PDFs wurden lokal ausgelesen. Fußball: Bis 1. Januar spielen weder Barcelona noch Real Madrid noch Spanien oder Ägypten; nächste Spiele am 3. Januar. Für Kino und Streaming fanden sich keine belegten Starts im Zeitraum, daher drei Tipps."
+  },
+  {
    "datum": "2026-12-24",
    "erstellt": "2026-12-24T04:06:51.877Z",
    "weg": "morgenlauf",
