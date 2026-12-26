@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-26T20:37:59.704Z",
+ "stand": "2026-12-26T21:05:50.875Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -319,7 +319,7 @@
    "ok": true,
    "treffer": 0,
    "zustand": "gestoert",
-   "hinweis": "seit 4 Läufen keine brauchbaren Treffer (zuvor 10) – Seitenstruktur prüfen (muster, bereich)"
+   "hinweis": "seit 5 Läufen keine brauchbaren Treffer (zuvor 10) – Seitenstruktur prüfen (muster, bereich)"
   },
   {
    "id": "agj",
@@ -469,7 +469,7 @@
    "ok": false,
    "treffer": 0,
    "zustand": "gestoert",
-   "hinweis": "seit 74 Stunden nicht erreichbar (auch nicht über den Umweg): www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)"
+   "hinweis": "seit 75 Stunden nicht erreichbar (auch nicht über den Umweg): www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)"
   },
   {
    "id": "dksb",
