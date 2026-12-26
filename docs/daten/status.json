@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-26T16:37:57.077Z",
+ "stand": "2026-12-26T16:59:15.736Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 131,
+   "treffer": 130,
    "zustand": "ok",
-   "hinweis": "unauffällig – 131 Treffer"
+   "hinweis": "unauffällig – 130 Treffer"
   },
   {
    "id": "merkurist",
@@ -196,10 +196,10 @@
    "name": "BundesratKompakt",
    "kurz": "Bundesrat",
    "ebene": "bund",
-   "ok": true,
-   "treffer": 30,
+   "ok": false,
+   "treffer": 0,
    "zustand": "ok",
-   "hinweis": "unauffällig – 30 Treffer (über den Umweg geholt)"
+   "hinweis": "letzter Abruf nicht erreichbar (www.bundesrat.de: Zeitüberschreitung) – wird beim nächsten Lauf nachgeholt"
   },
   {
    "id": "spiegel",
@@ -286,10 +286,10 @@
    "name": "Deutsches Jugendinstitut",
    "kurz": "DJI",
    "ebene": "fach",
-   "ok": true,
-   "treffer": 30,
-   "zustand": "ok",
-   "hinweis": "unauffällig – 30 Treffer"
+   "ok": false,
+   "treffer": 0,
+   "zustand": "auffaellig",
+   "hinweis": "Abruffehler (1. Lauf in Folge): www.dji.de: HTTP 415"
   },
   {
    "id": "difu",
@@ -319,7 +319,7 @@
    "ok": true,
    "treffer": 0,
    "zustand": "auffaellig",
-   "hinweis": "keine brauchbaren Treffer (2. Lauf in Folge)"
+   "hinweis": "keine brauchbaren Treffer (3. Lauf in Folge)"
   },
   {
    "id": "agj",
@@ -419,7 +419,7 @@
    "ok": true,
    "treffer": 14,
    "zustand": "ok",
-   "hinweis": "unauffällig – 14 Treffer (über den Umweg geholt)"
+   "hinweis": "unauffällig – 14 Treffer"
   },
   {
    "id": "sozial-de",
@@ -427,9 +427,9 @@
    "kurz": "sozial.de",
    "ebene": "fach",
    "ok": true,
-   "treffer": 23,
+   "treffer": 22,
    "zustand": "ok",
-   "hinweis": "unauffällig – 22 Treffer"
+   "hinweis": "unauffällig – 21 Treffer"
   },
   {
    "id": "jadigital",
@@ -469,7 +469,7 @@
    "ok": false,
    "treffer": 0,
    "zustand": "gestoert",
-   "hinweis": "seit 70 Stunden nicht erreichbar (auch nicht über den Umweg): www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)"
+   "hinweis": "seit 71 Stunden nicht erreichbar (auch nicht über den Umweg): www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)"
   },
   {
    "id": "dksb",
@@ -606,10 +606,10 @@
    "name": "Landesstelle für Suchtfragen Rheinland-Pfalz (LIGA) – Aktuelles",
    "kurz": "Landesstelle Sucht RLP",
    "ebene": "land",
-   "ok": true,
-   "treffer": 10,
-   "zustand": "ok",
-   "hinweis": "unauffällig – 10 Treffer"
+   "ok": false,
+   "treffer": 0,
+   "zustand": "auffaellig",
+   "hinweis": "Abruffehler (1. Lauf in Folge): www.liga-rlp.de: HTTP 415"
   },
   {
    "id": "landkreistag-rlp",

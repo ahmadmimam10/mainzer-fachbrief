@@ -1,16 +1,5 @@
 [
  {
-  "zeit": "2026-12-06T14:39:08.046Z",
-  "anlass": "zeitgeber",
-  "ergebnis": "ok",
-  "exitcode": 0,
-  "zusammenfassung": "7 neue Kandidaten (0 verworfen), 0 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört.",
-  "auffaellig": [
-   "    → gestoert: seit 41 Läufen keine brauchbaren Treffer (zuletzt Treffer am 30.11., 13:36) – Seitenstruktur prüfen (Sonderleser)",
-   "7 neue Kandidaten (0 verworfen), 0 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört."
-  ]
- },
- {
   "zeit": "2026-12-06T18:39:31.408Z",
   "anlass": "zeitgeber",
   "ergebnis": "ok",
@@ -1728,6 +1717,24 @@
    "    → gestoert: seit 61 Stunden nicht erreichbar (auch nicht über den Umweg): www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "✗ konturen                 0 gefunden,   0 neu  ⚠ konturen.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | konturen.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "4 neue Kandidaten (0 verworfen), 3 Sitzungstermine, 3 Quellen mit Fehlern. Zustand: 80 ok, 1 auffällig, 2 gestört."
+  ]
+ },
+ {
+  "zeit": "2026-12-26T17:02:54.783Z",
+  "anlass": "zeitplan",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "1 neue Kandidaten (0 verworfen), 3 Sitzungstermine, 6 Quellen mit Fehlern. Zustand: 78 ok, 3 auffällig, 2 gestört.",
+  "auffaellig": [
+   "✗ bundesrat                0 gefunden,   0 neu  ⚠ www.bundesrat.de: Zeitüberschreitung",
+   "✗ dji                      0 gefunden,   0 neu  ⚠ www.dji.de: HTTP 415",
+   "✗ bagljae                  0 gefunden,   0 neu  ⚠ www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)",
+   "    → gestoert: seit 71 Stunden nicht erreichbar (auch nicht über den Umweg): www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)",
+   "✗ lss-rlp                  0 gefunden,   0 neu  ⚠ www.liga-rlp.de: HTTP 415",
+   "✗ aerztezeitung            0 gefunden,   0 neu  ⚠ www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "    → gestoert: seit 61 Stunden nicht erreichbar (auch nicht über den Umweg): www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "✗ konturen                 0 gefunden,   0 neu  ⚠ konturen.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | konturen.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "1 neue Kandidaten (0 verworfen), 3 Sitzungstermine, 6 Quellen mit Fehlern. Zustand: 78 ok, 3 auffällig, 2 gestört."
   ]
  }
 ]
