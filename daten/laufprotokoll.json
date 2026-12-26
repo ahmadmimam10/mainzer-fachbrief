@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-05T23:08:51.071Z",
-  "anlass": "zeitgeber",
-  "ergebnis": "ok",
-  "exitcode": 0,
-  "zusammenfassung": "5 neue Kandidaten (0 verworfen), 0 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört.",
-  "auffaellig": [
-   "    → gestoert: seit 36 Läufen keine brauchbaren Treffer (zuletzt Treffer am 30.11., 13:36) – Seitenstruktur prüfen (Sonderleser)",
-   "✗ bgbl                     0 gefunden,   0 neu  ⚠ www.recht.bund.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-   "5 neue Kandidaten (0 verworfen), 0 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört."
-  ]
- },
- {
   "zeit": "2026-12-06T01:56:02.246Z",
   "anlass": "zeitplan",
   "ergebnis": "ok",
@@ -1716,6 +1704,20 @@
    "    → gestoert: seit 54 Stunden nicht erreichbar (auch nicht über den Umweg): www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)",
    "✗ aerztezeitung            0 gefunden,   0 neu  ⚠ www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "2 neue Kandidaten (0 verworfen), 3 Sitzungstermine, 3 Quellen mit Fehlern. Zustand: 81 ok, 1 auffällig, 1 gestört."
+  ]
+ },
+ {
+  "zeit": "2026-12-26T04:10:13.727Z",
+  "anlass": "zeitgeber",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "9 neue Kandidaten (0 verworfen), 3 Sitzungstermine, 2 Quellen mit Fehlern. Zustand: 81 ok, 0 auffällig, 2 gestört.",
+  "auffaellig": [
+   "✗ bagljae                  0 gefunden,   0 neu  ⚠ www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)",
+   "    → gestoert: seit 58 Stunden nicht erreichbar (auch nicht über den Umweg): www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)",
+   "✗ aerztezeitung            0 gefunden,   0 neu  ⚠ www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "    → gestoert: seit 48 Stunden nicht erreichbar (auch nicht über den Umweg): www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "9 neue Kandidaten (0 verworfen), 3 Sitzungstermine, 2 Quellen mit Fehlern. Zustand: 81 ok, 0 auffällig, 2 gestört."
   ]
  }
 ]

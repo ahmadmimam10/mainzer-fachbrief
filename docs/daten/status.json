@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-26T00:37:12.756Z",
+ "stand": "2026-12-26T04:07:55.507Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 143,
+   "treffer": 146,
    "zustand": "ok",
-   "hinweis": "unauffällig – 143 Treffer"
+   "hinweis": "unauffällig – 146 Treffer"
   },
   {
    "id": "merkurist",
@@ -77,9 +77,9 @@
    "kurz": "SWR Aktuell",
    "ebene": "land",
    "ok": true,
-   "treffer": 48,
+   "treffer": 49,
    "zustand": "ok",
-   "hinweis": "unauffällig – 43 Treffer"
+   "hinweis": "unauffällig – 44 Treffer"
   },
   {
    "id": "landtag",
@@ -416,10 +416,10 @@
    "name": "Deutscher Bildungsserver",
    "kurz": "Bildungsserver",
    "ebene": "fach",
-   "ok": false,
-   "treffer": 0,
+   "ok": true,
+   "treffer": 14,
    "zustand": "ok",
-   "hinweis": "letzter Abruf nicht erreichbar (www.bildungsserver.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
+   "hinweis": "unauffällig – 14 Treffer"
   },
   {
    "id": "sozial-de",
@@ -469,7 +469,7 @@
    "ok": false,
    "treffer": 0,
    "zustand": "gestoert",
-   "hinweis": "seit 54 Stunden nicht erreichbar (auch nicht über den Umweg): www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)"
+   "hinweis": "seit 58 Stunden nicht erreichbar (auch nicht über den Umweg): www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)"
   },
   {
    "id": "dksb",
@@ -529,7 +529,7 @@
    "ok": true,
    "treffer": 30,
    "zustand": "ok",
-   "hinweis": "unauffällig – 30 Treffer (über den Umweg geholt)"
+   "hinweis": "unauffällig – 30 Treffer"
   },
   {
    "id": "bertelsmann",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 338,
+   "treffer": 341,
    "zustand": "ok",
-   "hinweis": "unauffällig – 338 Treffer"
+   "hinweis": "unauffällig – 341 Treffer"
   },
   {
    "id": "aerztezeitung",
@@ -718,8 +718,8 @@
    "ebene": "bund",
    "ok": false,
    "treffer": 0,
-   "zustand": "auffaellig",
-   "hinweis": "seit 45 Stunden nicht erreichbar: www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
+   "zustand": "gestoert",
+   "hinweis": "seit 48 Stunden nicht erreichbar (auch nicht über den Umweg): www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
   },
   {
    "id": "dbdd",
