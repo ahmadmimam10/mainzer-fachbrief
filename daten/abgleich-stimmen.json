@@ -1,6 +1,6 @@
 {
  "info": "Häkchen aus der Verwaltung (Vergleich Claude ↔ DeepSeek): je Ausgabe die Meldungen und Gremien-Notizen, die nur eine Seite hatte, und ob sie in die Zeitung gehören (rein). Geholt von werkzeuge/stimmen.mjs; Auswertung: node werkzeuge/stimmen.mjs abgleich",
- "stand": "2026-12-22T03:49:13.384Z",
+ "stand": "2026-12-27T17:21:38.400Z",
  "tage": {
   "2026-11-20": {
    "tag": "2026-11-20",
@@ -2328,6 +2328,160 @@
      "rein": true,
      "id": "36ad963e2e",
      "titel": "Landtag debattiert Doppelhaushalt 2027/2028 kontrovers"
+    }
+   ]
+  },
+  "2026-12-22": {
+   "tag": "2026-12-22",
+   "gesendet": "2026-12-27T15:03:55.286Z",
+   "stimmen": [
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "claude",
+     "rein": true,
+     "id": "e56d1f8e91",
+     "titel": "Das Portal der Kinder- und Jugendhilfe stellt sich neu auf"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": true,
+     "id": "6dbb3ed844",
+     "titel": "Deutsches Kinderhilfswerk: Gesetzentwurf zum Schutz vor digitaler Gewalt bleibt unzureichend"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": true,
+     "id": "b837d50cc1",
+     "titel": "Rheinland-Pfalz will fast drei Milliarden Euro neue Schulden aufnehmen"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "claude",
+     "rein": true,
+     "id": "d78dfd9513",
+     "titel": "Modellprojekt klärt an Schulen gegen Gewalt in Partnerschaften auf"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "claude",
+     "rein": true,
+     "id": "27afd556c6",
+     "titel": "BAJ: Digitaler Elternabend zum Safer Internet Day"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "deepseek",
+     "rein": false,
+     "id": "1ebfdb1ce5",
+     "titel": "Statistisches Landesamt: 66 Kinder am Heiligabend 2025 in Rheinland-Pfalz geboren"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "claude",
+     "rein": true,
+     "id": "16ac027c2b",
+     "titel": "Difu: Werkzeuge für die treibhausgasneutrale Kommune – Klimaschutz an Schulen"
+    },
+    {
+     "art": "artikel",
+     "ressort": "drogenhilfe",
+     "von": "deepseek",
+     "rein": false,
+     "id": "b837d50cc1",
+     "titel": "Rheinland-Pfalz will fast drei Milliarden Euro neue Schulden aufnehmen"
+    }
+   ]
+  },
+  "2026-12-23": {
+   "tag": "2026-12-23",
+   "gesendet": "2026-12-27T15:04:51.105Z",
+   "stimmen": [
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": true,
+     "id": "0f443a5a40",
+     "titel": "Weniger Geld vom Land: Städte im Norden von Rheinland-Pfalz kritisieren Kürzungen"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": true,
+     "id": "115ecce8c6",
+     "titel": "Städtetag: Kommunen brauchen endlich Schutz vor finanzieller Überlastung"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": false,
+     "id": "cf99e90dc7",
+     "titel": "Finanzdezernent stoppt Neubau des Gutenberg-Museums"
+    },
+    {
+     "art": "artikel",
+     "ressort": "jugendhilfeplanung",
+     "von": "deepseek",
+     "rein": true,
+     "id": "7eaeb79bd5",
+     "titel": "Präventionstag im Haus des Jugendrechts befasst sich mit Vorurteilen und Gruppendruck"
+    },
+    {
+     "art": "artikel",
+     "ressort": "fruehe-hilfen",
+     "von": "claude",
+     "rein": true,
+     "id": "e9739ee543",
+     "titel": "AGJ warnt: Haushaltssperren gefährden Infrastruktur für Kinderschutz und Beteiligung"
+    },
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "deepseek",
+     "rein": false,
+     "id": "494a403c0a",
+     "titel": "Webinarreihe Städtebaulicher Denkmalschutz am 20. Januar 2027"
+    },
+    {
+     "art": "artikel",
+     "ressort": "drogenhilfe",
+     "von": "deepseek",
+     "rein": true,
+     "id": "115ecce8c6",
+     "titel": "Städtetag: Kommunen brauchen endlich Schutz vor finanzieller Überlastung"
+    },
+    {
+     "art": "artikel",
+     "ressort": "drogenhilfe",
+     "von": "deepseek",
+     "rein": false,
+     "id": "0f443a5a40",
+     "titel": "Weniger Geld vom Land: Städte im Norden von Rheinland-Pfalz kritisieren Kürzungen"
+    }
+   ]
+  },
+  "2026-12-24": {
+   "tag": "2026-12-24",
+   "gesendet": "2026-12-27T15:05:02.728Z",
+   "stimmen": [
+    {
+     "art": "artikel",
+     "ressort": "quartiersmanagement",
+     "von": "deepseek",
+     "rein": true,
+     "id": "b444780eb0",
+     "titel": "Neustadt-Kneipe „Krokodil“ nach Brand weiter geschlossen – Kiosk hilft bis Silvester"
     }
    ]
   }
