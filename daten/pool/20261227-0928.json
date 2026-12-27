@@ -1,0 +1,21 @@
+{
+ "abgerufen": "2026-12-27T09:28:13.804Z",
+ "kandidaten": [
+  {
+   "id": "6e70862326",
+   "url": "https://www.allgemeine-zeitung.de/lokales/rheinland-pfalz/wetter-bleibt-grau-und-trueb-7497117",
+   "quelle": "az",
+   "titel": "Wetter bleibt grau und trüb",
+   "teaser": "Von seiner ungemütlichen Seite zeigt sich das Wetter in Rheinland-Pfalz und dem Saarland in den folgenden Tagen. In Hochlagen kann zeitweise Schnee fallen und die Straßen werden glatt.",
+   "datum": "2026-12-27"
+  },
+  {
+   "id": "cb82b1ffab",
+   "url": "https://www.tagesschau.de/ausland/amerika/kuba-usa-angriff-100.html",
+   "quelle": "swr",
+   "titel": "Sorge vor einem möglichen US-Angriff auf Kuba wächst",
+   "teaser": "Mehre Tankflugzeuge, ein Kriegsschiff und Drohungen - die US-Regierung erhöht den Druck auf Kuba. Planen die USA einen Angriff? Von den US-Demokraten kommen warnende Worte in Rich…",
+   "datum": "2026-12-27"
+  }
+ ]
+}
