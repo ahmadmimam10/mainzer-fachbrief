@@ -1,16 +1,5 @@
 [
  {
-  "zeit": "2026-12-08T00:08:38.406Z",
-  "anlass": "zeitgeber",
-  "ergebnis": "ok",
-  "exitcode": 0,
-  "zusammenfassung": "4 neue Kandidaten (1 verworfen), 0 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört.",
-  "auffaellig": [
-   "    → gestoert: seit 51 Läufen keine brauchbaren Treffer (zuletzt Treffer am 30.11., 13:36) – Seitenstruktur prüfen (Sonderleser)",
-   "4 neue Kandidaten (1 verworfen), 0 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört."
-  ]
- },
- {
   "zeit": "2026-12-08T03:50:36.119Z",
   "anlass": "zeitplan",
   "ergebnis": "ok",
@@ -1771,6 +1760,20 @@
    "✗ aerztezeitung            0 gefunden,   0 neu  ⚠ www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "    → gestoert: seit 85 Stunden nicht erreichbar (auch nicht über den Umweg): www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "0 neue Kandidaten (0 verworfen), 3 Sitzungstermine, 5 Quellen mit Fehlern. Zustand: 81 ok, 0 auffällig, 2 gestört."
+  ]
+ },
+ {
+  "zeit": "2026-12-27T21:10:14.810Z",
+  "anlass": "zeitgeber",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "10 neue Kandidaten (0 verworfen), 3 Sitzungstermine, 2 Quellen mit Fehlern. Zustand: 81 ok, 0 auffällig, 2 gestört.",
+  "auffaellig": [
+   "✗ bagljae                  0 gefunden,   0 neu  ⚠ www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)",
+   "    → gestoert: seit 99 Stunden nicht erreichbar (auch nicht über den Umweg): www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)",
+   "✗ aerztezeitung            0 gefunden,   0 neu  ⚠ www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "    → gestoert: seit 89 Stunden nicht erreichbar (auch nicht über den Umweg): www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "10 neue Kandidaten (0 verworfen), 3 Sitzungstermine, 2 Quellen mit Fehlern. Zustand: 81 ok, 0 auffällig, 2 gestört."
   ]
  }
 ]
