@@ -29,7 +29,7 @@ export const PREISE = { fable: [8, 40, 0.2], mythos: [8, 40, 0.2], opus: [4, 20,
 // Rechenwert, 100 % also etwa 85 $. Der Herausgeber will am Tarif für 20 € (Pro, ein Fünftel davon) gemessen werden: rund 17 $.
 // Gerechnet wird etwas vorsichtiger – die Anzeige überschätzt den Anteil eher, als ihn zu unterschätzen.
 export const FENSTER_USD = 15;
-export const BUDGET_ANTEIL = 0.30;        // Vorgabe des Herausgebers: höchstens etwa 30 % eines Fensters im 20-€-Tarif; der Podcast läuft dafür sonntagabends in einem eigenen Fenster
+export const BUDGET_ANTEIL = 0.51;        // Vorgabe des Herausgebers: höchstens etwa 51 % eines Fensters im 20-€-Tarif (am 27.12.2026 um 70 % angehoben, vorher 30 %); der Podcast läuft dafür sonntagabends in einem eigenen Fenster
 export function rechenwert(l) {
   const [ein, aus, lesen] = PREISE[Object.keys(PREISE).find(k => String(l.modell || "").includes(k)) || "sonnet"];
   return ((l.eingabe || 0) * ein + (l.cache_schreiben || 0) * ein * 1.25 + (l.cache_lesen || 0) * lesen + (l.ausgabe || 0) * aus) / 1e6;

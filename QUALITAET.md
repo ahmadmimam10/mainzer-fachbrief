@@ -90,7 +90,8 @@ Im Mittelpunkt stehen die **Quellen**: Funktioniert jede? Wenn nein: warum – u
      Morgenroutine (`werkzeuge/abruf-anstossen.mjs`) die Lücke vor der Ausgabe geschlossen hat;
    - kommen die vollen Abrufe überwiegend vom Ersatz-Zeitgeber und die Lücke bleibt unter 4,5 Stunden → der Ersatz trägt,
      GitHubs Zeitplan nicht: kein Befund, ein Satz im Schlussbericht genügt (mit den beiden Zahlen);
-   - ein Lauf über etwa 15 % oder ein Fenster über 30 % des Kontingents im 20-€-Tarif (der Podcast läuft sonntags um 22 Uhr
+   - ein Lauf am Morgen über etwa 25 % oder ein Fenster über 51 % des Kontingents im 20-€-Tarif (Grenzen am
+     27.12.2026 um 70 % angehoben; der Podcast läuft sonntags um 22 Uhr
      für sich; Morgenausgabe, Nachlauf und Qualitätssicherung teilen sich das Fenster am Morgen) → mit den Zahlen und einem
      Vorschlag (weniger Suchen, kleineres Modell für den Podcast);
    - derselbe Hinweis an drei oder mehr Tagen (zum Beispiel immer dieselbe gestörte Quelle, immer fehlende Hörfassung).

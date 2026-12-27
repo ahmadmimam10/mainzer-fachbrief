@@ -41,6 +41,10 @@ geht und woher es stammt**. Lieber eine strenge, treffsichere Auswahl als eine l
    Meldet es Prüffehler: Datei korrigieren und denselben Befehl erneut ausführen. Nie selbst `git commit`/`git push`
    aufrufen.
 
+**Keine Rückfragen:** Der Lauf ist unbeaufsichtigt, niemand antwortet. Nicht nachfragen und nicht auf eine Freigabe warten:
+Ist etwas unklar, die sinnvollste Lösung im Rahmen dieser Regeln selbst wählen, zu Ende arbeiten und die Entscheidung im Feld
+`bericht` und in der Schlusszusammenfassung vermerken. Das erweitert keine Befugnisse: Was hier verboten ist, bleibt verboten.
+
 **Sonderfälle**
 - Gibt es keine offenen Kandidaten, **keine** Ausgabe anlegen – das deutet auf einen gestörten Abruf hin. Nur berichten.
 - Existiert die Datei für heute schon (zweiter Lauf am selben Tag), sie **ergänzen**: bestehende Meldungen
@@ -739,8 +743,8 @@ Meldung. Keine Zahlen wiederholen: Die prüft `werkzeuge/tagesbericht.mjs` beim 
 Ressort, Hörfassungen, „Was geht?“, Verbrauch) und schreibt sie nach `daten/tagesbericht.json`; die Verwaltung zeigt den
 Bericht von heute und die zehn davor. Dein Text steht dort als „Anmerkung der Redaktion“ darunter.
 
-**Sparsam arbeiten:** Die Läufe sollen unter etwa 30 % eines 5-Stunden-Kontingents im 20-€-Tarif bleiben (Vorgabe des
-Herausgebers vom 1.12.2026; der Podcast läuft deshalb sonntags um 22 Uhr in einem eigenen Fenster). Deshalb: nicht mehr suchen und öffnen als nötig (Hintergrund höchstens 10,
+**Sparsam arbeiten:** Die Läufe sollen unter etwa 51 % eines 5-Stunden-Kontingents im 20-€-Tarif bleiben (Vorgabe des
+Herausgebers vom 27.12.2026, vorher 30 %; der Podcast läuft deshalb sonntags um 22 Uhr in einem eigenen Fenster). Deshalb: nicht mehr suchen und öffnen als nötig (Hintergrund höchstens 10,
 „Was geht?“ höchstens 15 Suchen und Abrufe), keine Datei zweimal lesen, keine Schleifen aus Versuch und Irrtum. Der
 Tagesbericht nennt den geschätzten Anteil jedes Laufs.
 Die Felder `gesichtet`, `erstellt`, Links, Quellen und Daten ergänzt `redaktion.mjs abschliessen` selbst – nur bei
