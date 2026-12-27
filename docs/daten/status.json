@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-27T17:08:03.323Z",
+ "stand": "2026-12-27T17:30:39.555Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 121,
+   "treffer": 122,
    "zustand": "ok",
-   "hinweis": "unauffällig – 121 Treffer"
+   "hinweis": "unauffällig – 122 Treffer"
   },
   {
    "id": "merkurist",
@@ -196,10 +196,10 @@
    "name": "BundesratKompakt",
    "kurz": "Bundesrat",
    "ebene": "bund",
-   "ok": true,
-   "treffer": 30,
+   "ok": false,
+   "treffer": 0,
    "zustand": "ok",
-   "hinweis": "unauffällig – 30 Treffer"
+   "hinweis": "letzter Abruf nicht erreichbar (www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
   },
   {
    "id": "spiegel",
@@ -246,10 +246,10 @@
    "name": "Städtebauförderung (Bund/Länder) – Aktuelles",
    "kurz": "Städtebauförderung",
    "ebene": "bund",
-   "ok": true,
-   "treffer": 40,
+   "ok": false,
+   "treffer": 0,
    "zustand": "ok",
-   "hinweis": "unauffällig – 40 Treffer"
+   "hinweis": "letzter Abruf nicht erreichbar (www.staedtebaufoerderung.info: Zeitüberschreitung) – wird beim nächsten Lauf nachgeholt"
   },
   {
    "id": "ism",
@@ -416,10 +416,10 @@
    "name": "Deutscher Bildungsserver",
    "kurz": "Bildungsserver",
    "ebene": "fach",
-   "ok": true,
-   "treffer": 14,
+   "ok": false,
+   "treffer": 0,
    "zustand": "ok",
-   "hinweis": "unauffällig – 14 Treffer"
+   "hinweis": "letzter Abruf nicht erreichbar (www.bildungsserver.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
   },
   {
    "id": "sozial-de",
