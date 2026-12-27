@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-27T09:28:13.804Z",
+ "stand": "2026-12-27T13:07:58.298Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 129,
+   "treffer": 125,
    "zustand": "ok",
-   "hinweis": "unauffällig – 129 Treffer"
+   "hinweis": "unauffällig – 125 Treffer"
   },
   {
    "id": "merkurist",
@@ -317,9 +317,9 @@
    "kurz": "DIJuF",
    "ebene": "fach",
    "ok": true,
-   "treffer": 0,
-   "zustand": "gestoert",
-   "hinweis": "seit 9 Läufen keine brauchbaren Treffer (zuvor 10) – Seitenstruktur prüfen (muster, bereich)"
+   "treffer": 10,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 10 Treffer"
   },
   {
    "id": "agj",
@@ -416,10 +416,10 @@
    "name": "Deutscher Bildungsserver",
    "kurz": "Bildungsserver",
    "ebene": "fach",
-   "ok": false,
-   "treffer": 0,
+   "ok": true,
+   "treffer": 14,
    "zustand": "ok",
-   "hinweis": "letzter Abruf nicht erreichbar (www.bildungsserver.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
+   "hinweis": "unauffällig – 14 Treffer"
   },
   {
    "id": "sozial-de",
@@ -469,7 +469,7 @@
    "ok": false,
    "treffer": 0,
    "zustand": "gestoert",
-   "hinweis": "seit 87 Stunden nicht erreichbar (auch nicht über den Umweg): www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)"
+   "hinweis": "seit 91 Stunden nicht erreichbar (auch nicht über den Umweg): www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)"
   },
   {
    "id": "dksb",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 341,
+   "treffer": 342,
    "zustand": "ok",
-   "hinweis": "unauffällig – 341 Treffer"
+   "hinweis": "unauffällig – 342 Treffer"
   },
   {
    "id": "aerztezeitung",
@@ -719,7 +719,7 @@
    "ok": false,
    "treffer": 0,
    "zustand": "gestoert",
-   "hinweis": "seit 77 Stunden nicht erreichbar (auch nicht über den Umweg): www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
+   "hinweis": "seit 81 Stunden nicht erreichbar (auch nicht über den Umweg): www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
   },
   {
    "id": "dbdd",
