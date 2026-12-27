@@ -1,7 +1,7 @@
 # Routine „Mainzer Boniblatt – Morgenausgabe“
 
 Claude-Cloud-Routine (claude.ai/code/routines). Einstellungen: Zeitplan `0 4 * * 1-5` (UTC, werktags 5 Uhr Winter-, 6 Uhr Sommerzeit), Modell
-`claude-sonnet-5-5`, Repository `ahmadmimam10/mainzer-fachbrief`, Werkzeuge Bash, Read, Write, Edit, Glob, Grep, WebSearch, WebFetch,
+`claude-sonnet-5-6`, Repository `ahmadmimam10/mainzer-fachbrief`, Werkzeuge Bash, Read, Write, Edit, Glob, Grep, WebSearch, WebFetch,
 **keine Konnektoren**. Kennung `trig_017KWJgZxMYCsDqgwp1c5hEC`. Bringt dieser Lauf keine Ausgabe, holt der Nachlauf sie nach (`routinen/nachlauf.md`) –
 der Nachlauf liest den Auftrag aus dieser Datei, sie muss also immer dem Stand in der Cloud entsprechen. Für eine andere Stadt Name, Repository und Webadresse im Text ersetzen (siehe NEUE-STADT.md).
 

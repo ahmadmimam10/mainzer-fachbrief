@@ -1,7 +1,7 @@
 # Routine „Mainzer Boniblatt – Qualitätssicherung“
 
 Claude-Cloud-Routine (claude.ai/code/routines). Einstellungen: Zeitplan `30 5 * * 1` (UTC, jeden Montag morgens), Modell
-`claude-sonnet-5-5`, Repository `ahmadmimam10/mainzer-fachbrief`, Werkzeuge Bash, Read, Write, Edit, Glob, Grep, WebFetch, WebSearch
+`claude-sonnet-5-6`, Repository `ahmadmimam10/mainzer-fachbrief`, Werkzeuge Bash, Read, Write, Edit, Glob, Grep, WebFetch, WebSearch
 (die beiden letzten zum Ansehen der Quellen – per Bash kommt die Cloud-Umgebung nicht an fremde Seiten), **keine Konnektoren**. Für eine andere Stadt Name, Repository und Webadresse im Text ersetzen (siehe NEUE-STADT.md).
 
 ## Auftrag (wörtlich)

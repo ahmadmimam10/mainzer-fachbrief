@@ -1,7 +1,7 @@
 # Routine „Mainzer Boniblatt – Nachlauf“
 
 Claude-Cloud-Routine (claude.ai/code/routines). Einstellungen: Zeitplan `0 5 * * 1-5` (UTC, werktags 6 Uhr Winter-, 7 Uhr Sommerzeit),
-Modell `claude-sonnet-5-5`, Repository `ahmadmimam10/mainzer-fachbrief`, Umgebung „Default“, Werkzeuge Bash, Read, Write, Edit, Glob,
+Modell `claude-sonnet-5-6`, Repository `ahmadmimam10/mainzer-fachbrief`, Umgebung „Default“, Werkzeuge Bash, Read, Write, Edit, Glob,
 Grep, WebSearch, WebFetch, **keine Konnektoren**. Kennung `trig_01Sk6Vhytwn7rdSpU73mfoks`, angelegt am 1.12.2026.
 
 Wozu: Der Umweg, falls die Morgenausgabe (`routinen/morgenausgabe.md`, 5 Uhr) keine Ausgabe gebracht hat – nicht gestartet,

@@ -2,7 +2,7 @@
 
 Claude-Cloud-Routine (claude.ai/code/routines). Einstellungen: Zeitplan `0 21 * * 0` (UTC, sonntags 22 Uhr Winter-, 23 Uhr Sommerzeit – seit dem
 1.12.2026, damit Podcast und Morgenausgabe nicht aus demselben 5-Stunden-Kontingent des Abos laufen; vorher montags 2 Uhr), Modell
-`claude-opus-5-5`, Repository `ahmadmimam10/mainzer-fachbrief`, Umgebung „Default“ (Netzwerk eingeschränkt, siehe `daten/netzfreigabe.txt`),
+`claude-opus-5-6` mit Denkstufe „high“, Repository `ahmadmimam10/mainzer-fachbrief`, Umgebung „Default“ (Netzwerk eingeschränkt, siehe `daten/netzfreigabe.txt`),
 Werkzeuge Bash, Read, Write, Edit, Glob, Grep, WebSearch, WebFetch, **keine Konnektoren**.
 
 Ablauf drumherum (Einzelheiten in `podcast/LEITFADEN.md`, Abschnitt 8):
