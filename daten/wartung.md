@@ -8,6 +8,16 @@ Neueste Einträge oben, eine Zeile je Quelle und Eingriff:
 - 2026-12-28 · aerztezeitung · aktiv → false · pausiert: seit über 90 Stunden Verbindungs-Timeout (auch über den Umweg), offline nicht reparierbar; im Januar erneut prüfen
 - 2026-12-04 · ratsinfo · nicht geändert · Probe offline: Seite lädt, zeigt im Dezember nur Klimaschutzbeirat und Vergabeausschuss (kein gesuchtes Gremium); keine Strukturstörung, Leser unverändert
 
+## 2026-12-28 · Qualitätsprüfung
+
+- Lage: 81 ok, 3 pausiert (startchancen; bagljae, aerztezeitung seit heute früh). Keine Versuche, keine Schnappschuss-Anfragen. Laufprotokoll: Netzfehler (bagljae, aerztezeitung, bildungsserver, bundesrat, dji/lss-rlp HTTP 415).
+- aerztezeitung, bagljae: aktiv false → eingeschaltet, als Versuch (Ausfall erst 3–4 Tage; Probe weiterhin Zeitüberschreitung). Ist er am 04.01. noch gestört: zurück auf die Werte in versuch.vorher.
+- startchancen: unverändert (neuester Beitrag 01.12.2025, kein Feed).
+- Stichprobe: 6 aktuell (afet, dbjr, kosmo, bildungsserver, sozial-de, jadigital), 2 Lücken (dv: dvLesen schneidet nach 40 Veranstaltungen ab; jugendgerecht: vermutlich rückdatiert) → Notizen.
+- Abruftakt: az „…/mainz/stadt-mainz/“ stündlich → 3-stündlich; bundestag-gesundheit → stündlich (110× ohne Überlappung). Übrige 11 Empfehlungen: Notiz.
+- Ausgaben der letzten 5 Werktage vorhanden, Pflichtfelder der Meldungen ohne Befund. Betrieb: 0 fehlende Ausgaben, größte Lücke 4,1 h. Gremien: keine Fehler, Stadtrat 16.12. notiert. Webseite (auch live): keine Befunde.
+- Termine: TERMINE 2027 johannisnacht 25.–28.06. (mainz.de, Faustregel hätte 18.–21.06. ergeben); Weinmarkt 2027 noch nicht veröffentlicht.
+
 ## 2026-12-21 · Qualitätsprüfung
 
 - Lage: 81 ok, 1 auffällig (ratsinfo, ruhiger Dezember, Notiz besteht), 1 still (liga-kind), startchancen pausiert. Keine Versuche, keine Schnappschuss-Anfragen, keine Lauffehler.

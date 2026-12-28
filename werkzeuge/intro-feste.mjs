@@ -25,7 +25,9 @@ export const FERIEN = [
 // Mainzer Feste mit wechselnden Terminen (erster und letzter Festtag laut mainz.de). Fehlt ein Jahr, gilt die Faustregel
 // in festeFuer(): Johannisnacht = Freitag vor dem 24. Juni bis Montag, Weinmarkt = die zwei Wochenenden um den letzten
 // Augustsonntag (Do–So). Form: { "2027": { johannisnacht: ["2027-06-18", "2027-06-21"], weinmarkt: [["…", "…"], ["…", "…"]] } }
-export const TERMINE = {};
+export const TERMINE = {
+  "2027": { johannisnacht: ["2027-06-25", "2027-06-28"] },   // Pressemeldung der Stadt Mainz (mainz.de, Juni 2026)
+};
 
 // d: Datum (Ortszeit Mainz, ohne Uhrzeit), zeit: fruehling|sommer|herbst|winter, wetter: sonne|bewoelkt|regen|schnee,
 // wuerfel: nicht mehr benutzt (früher für gelegentliche Überraschungen), ferien/termine: Tabellen oben. Ergebnis: { anlaesse, elemente }.

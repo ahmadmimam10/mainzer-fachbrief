@@ -593,7 +593,7 @@ html.intro-vorn .bb-nieder i,html.intro-vorn .w-tropfen,html.intro-vorn .w-flock
   if (wetter === "schnee") elemente.push("schneemann");                               // Schnee ist selten: immer mit Schneemann
   return { anlaesse: anlaesse, elemente: elemente, alle: liste.map(a => [a[0], a[2]]) };
 };
-  const hd = heute.split("-"), fest = festeFuer(new Date(+hd[0], +hd[1] - 1, +hd[2]), zeit, wetter, Math.random(), [["2026-12-23","2027-01-08","w"],["2027-03-22","2027-04-02","o"],["2027-06-28","2027-08-06","s"],["2027-10-04","2027-10-15","h"],["2027-12-23","2028-01-07","w"],["2028-04-10","2028-04-21","o"],["2028-07-03","2028-08-11","s"],["2028-10-09","2028-10-20","h"]], {});
+  const hd = heute.split("-"), fest = festeFuer(new Date(+hd[0], +hd[1] - 1, +hd[2]), zeit, wetter, Math.random(), [["2026-12-23","2027-01-08","w"],["2027-03-22","2027-04-02","o"],["2027-06-28","2027-08-06","s"],["2027-10-04","2027-10-15","h"],["2027-12-23","2028-01-07","w"],["2028-04-10","2028-04-21","o"],["2028-07-03","2028-08-11","s"],["2028-10-09","2028-10-20","h"]], {"2027":{"johannisnacht":["2027-06-25","2027-06-28"]}});
   let elemente = fest.elemente;
   if (q.has("fest")) {
     elemente = wetter === "schnee" ? ["schneemann"] : [];

@@ -226,5 +226,53 @@
   "am": "2026-12-21",
   "ergebnis": "aktuell",
   "neuester": "Monitor Hilfen zur Erziehung 2026 ist erschienen"
+ },
+ "afet": {
+  "am": "2026-12-28",
+  "ergebnis": "aktuell",
+  "neuester": "Appell: Junge Menschen brauchen passende Hilfen (09.11.)",
+  "notiz": "Älter als drei Tage."
+ },
+ "dv": {
+  "am": "2026-12-28",
+  "ergebnis": "luecke",
+  "neuester": "Stellungnahme zur Rechtsvereinfachung im Sozialleistungsbereich (21.12.)",
+  "notiz": "Leser nimmt nur die ersten 40 Einträge, das sind nur Veranstaltungen."
+ },
+ "dbjr": {
+  "am": "2026-12-28",
+  "ergebnis": "aktuell",
+  "neuester": "Offener Brief zum AfD-Verbotsantrag (22.12.)",
+  "notiz": ""
+ },
+ "jugendgerecht": {
+  "am": "2026-12-28",
+  "ergebnis": "luecke",
+  "neuester": "Appell für demokratiefördernde Bildungspolitik (10.12.)",
+  "notiz": "Neuere Artikel nie übernommen; vermutlich erscheinen sie mit zurückliegendem Datum."
+ },
+ "kosmo": {
+  "am": "2026-12-28",
+  "ergebnis": "aktuell",
+  "neuester": "KOSMO Keynote 2026: Dokumentation verfügbar (07.12.)",
+  "notiz": ""
+ },
+ "bildungsserver": {
+  "am": "2026-12-28",
+  "ergebnis": "aktuell",
+  "neuester": "Am 4. Januar ist Welt-Braille-Tag",
+  "notiz": "WebFetch 503; Probe liest 14 Einträge, alle bekannt."
+ },
+ "sozial-de": {
+  "am": "2026-12-28",
+  "ergebnis": "aktuell",
+  "neuester": "Caritasverband übernimmt Federführung (19.12.)",
+  "notiz": ""
+ },
+ "jadigital": {
+  "am": "2026-12-28",
+  "ergebnis": "aktuell",
+  "neuester": "Leaving Care – digitale Beratung (13.11.)",
+  "notiz": "Älter als drei Tage."
  }
 }

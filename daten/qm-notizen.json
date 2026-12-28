@@ -1,15 +1,24 @@
 {
   "info": "Notizen des Qualitätsmanagers für die Verwaltung (docs/verwaltung.html). Format und Regeln: QUALITAET.md, Abschnitt „Notizen“. Prüfen: node werkzeuge/qm-notiz.mjs pruefen",
   "lauf": {
-    "datum": "2026-12-21",
-    "kurz": "Fast alle Quellen laufen. Die Liga für das Kind galt als still (letzter Beitrag 5.11.), veröffentlicht aber wirklich selten; die Erwartungsfrist wurde verlängert. Das Ratsinformationssystem bleibt auffällig, weil im Dezember kaum Sitzungen stattfinden.",
-    "geprueft": "84 Quellen (81 in Ordnung, 1 auffällig, 1 still, 1 pausiert), 8 in der Stichprobe: 7 aktuell, 1 nicht prüfbar",
+    "datum": "2026-12-28",
+    "kurz": "Alle eingeschalteten Quellen waren beim letzten Abruf in Ordnung, zwei waren wegen Netzausfalls pausiert und laufen jetzt wieder als Versuch. Die Stichprobe zeigt zwei Lücken: Beim Deutschen Verein und bei jugendgerecht.de kommt Neues nicht im Blatt an.",
+    "geprueft": "84 Quellen (81 in Ordnung, 3 pausiert zu Beginn), 8 in der Stichprobe: 6 aktuell, 2 mit Lücke",
     "erledigt": [
-      "Liga für das Kind: erwarteter Höchstabstand auf 75 Tage gesetzt (Feed live bestätigt, jüngster Eintrag 5.11.); nicht mehr „still“",
-      "Stichprobe eingetragen (7 aktuell, 1 nicht prüfbar)"
+      "Ärzte Zeitung und BAG Landesjugendämter wieder eingeschaltet (die Pause kam vor Ablauf einer Woche Ausfall)",
+      "Stundenabruf: Bundestag (Gesundheit) neu, Allgemeine Zeitung Stadt Mainz wieder normal",
+      "Johannisnacht 2027 eingetragen: 25. bis 28. Juni (laut Stadt Mainz eine Woche später als die Faustregel)",
+      "Ratsinformationssystem läuft wieder, auch die Stadtrat-Sondersitzung wird erfasst; Notiz entfernt",
+      "Podcast-Verbrauch (38 %) liegt unter der angehobenen Grenze von 51 %; Notiz entfernt"
     ]
   },
   "laeufe": [
+    {
+      "datum": "2026-12-28",
+      "kurz": "Alle eingeschalteten Quellen waren beim letzten Abruf in Ordnung, zwei waren wegen Netzausfalls pausiert und laufen jetzt wieder als Versuch. Die Stichprobe zeigt zwei Lücken: Beim Deutschen Verein und bei jugendgerecht.de kommt Neues nicht im Blatt an.",
+      "erledigt": 3,
+      "notizen": 4
+    },
     {
       "datum": "2026-12-21",
       "kurz": "Fast alle Quellen laufen. Die Liga für das Kind galt als still (letzter Beitrag 5.11.), veröffentlicht aber wirklich selten; die Erwartungsfrist wurde verlängert. Das Ratsinformationssystem bleibt auffällig, weil im Dezember kaum Sitzungen stattfinden.",
@@ -43,38 +52,50 @@
   ],
   "notizen": [
     {
-      "id": "quelle-ratsinfo-stadtrat-sonder",
-      "seit": "2026-12-07",
-      "zuletzt": "2026-12-21",
+      "seit": "2026-12-28",
+      "zuletzt": "2026-12-28",
+      "id": "quelle-dv-nur-veranstaltungen",
       "bereich": "quelle",
-      "titel": "Ratsinformationssystem steht auf „gestört“, ist aber nur ein ruhiger Dezember",
-      "lage": "Die Seite des Ratsinformationssystems lädt einwandfrei. Im Dezember stehen dort aber nur Klimaschutzbeirat, Vergabeausschuss, Mobilitätsbeirat und – am 16.12. – ein Stadtrat „Sondersitzung Haushalt“. Der Filter nimmt nur Gremien, die exakt „Stadtrat“ heißen; die Sondersitzung fällt deshalb heraus. Seit dem 30.11. kommt kein Treffer mehr, die Ampel stand zeitweise auf gestört, steht heute wieder auf grün.",
-      "versucht": "Seite live und offline angesehen; keine Strukturänderung gefunden. Nichts verändert, weil der Gremienfilter nicht zu meinen Aufgaben gehört.",
-      "vorschlag": "Entscheiden, ob Sondersitzungen des Stadtrats ins Blatt sollen. Wenn ja: Gremienfilter so erweitern, dass „Stadtrat (Sondersitzung …)“ passt (kleiner Eingriff). Wenn nein: nichts tun, im Januar kommen wieder reguläre Sitzungen; die Ampel schlägt bis dahin weiter an.",
+      "titel": "Deutscher Verein: Stellungnahmen und Meldungen kommen nicht im Blatt an",
+      "lage": "Auf der Seite stehen zuerst alle künftigen Veranstaltungen (63 Stück), erst danach Stellungnahmen und Meldungen. Der Abruf liest nur die ersten 40 Einträge, also ausschließlich Veranstaltungen. So fehlt zum Beispiel die Stellungnahme zur Rechtsvereinfachung bei Sozialleistungen vom 21.12.",
+      "versucht": "Seite gelesen und die Reihenfolge der Einträge geprüft. Die Ursache liegt im Programm, das ich nicht ändern darf; mit den Einstellungen der Quelle lässt sie sich nicht beheben.",
+      "vorschlag": "In werkzeuge/sammeln.mjs, Funktion dvLesen: vor dem Abschneiden bei 40 die Veranstaltungen getrennt begrenzen (oder die übrigen Einträge nach Datum sortiert zuerst nehmen). Auch die Kürzung des Schnappschusses auf 80 Einträge beachten.",
+      "aufwand": "klein",
+      "dringend": true
+    },
+    {
+      "seit": "2026-12-28",
+      "zuletzt": "2026-12-28",
+      "id": "quelle-jugendgerecht-rueckdatiert",
+      "bereich": "quelle",
+      "titel": "jugendgerecht.de: neuere Artikel werden als zu alt übergangen",
+      "lage": "Die Seite zeigt Artikel vom 26.11., 8.12. und 10.12., das Blatt hat keinen davon übernommen. Vermutlich stellt die Seite Beiträge erst Tage nach dem angegebenen Datum online; dann gelten sie beim ersten Sehen als älter als drei Tage.",
+      "versucht": "Seite live gelesen: Titel und Daten werden richtig erkannt. Wann die Artikel wirklich online gingen, lässt sich nicht nachweisen.",
+      "vorschlag": "Möglich: für diese Quelle das Alter ab dem ersten Auftauchen rechnen (Programmänderung). Oder so lassen und in Kauf nehmen, dass die Quelle kaum etwas beiträgt.",
+      "aufwand": "mittel",
+      "dringend": false
+    },
+    {
+      "seit": "2026-12-28",
+      "zuletzt": "2026-12-28",
+      "id": "quellen-netzausfall-aerztezeitung-bagljae",
+      "bereich": "quelle",
+      "titel": "Ärzte Zeitung und BAG Landesjugendämter seit Weihnachten nicht erreichbar",
+      "lage": "Seit dem 25. und 26.12. antworten beide Seiten nicht, auch bei meinem Test heute. Beide waren heute früh pausiert worden; ich habe sie wieder eingeschaltet, weil ein Ausfall erst nach einer Woche als Störung gilt.",
+      "versucht": "Mehrere Abrufe von hier: Zeitüberschreitung, Verbindungsabbruch bzw. Fehler 503.",
+      "vorschlag": "Nichts zu entscheiden. Nächste Woche prüfe ich erneut und pausiere sie, falls sie dann noch ausfallen. Bis dahin kann die Ampel rot sein.",
       "aufwand": "klein",
       "dringend": false
     },
     {
       "id": "abruftakt-empfehlungen",
       "seit": "2026-12-07",
-      "zuletzt": "2026-12-21",
+      "zuletzt": "2026-12-28",
       "bereich": "abruf",
-      "titel": "Abruftakt schlägt 31 Feeds für den Stundenabruf vor – ich habe keinen übernommen",
-      "lage": "Die Messung empfiehlt viele Feeds (Ärzte Zeitung, Bundestag Gesundheit, Deutschlandfunk, Volksfreund, Wochenblatt-Reporter …) für den Stundenabruf, weil sie bei den dreistündigen Abständen oft ohne Überlappung sind. Erlaubt sind höchstens vier Adressen; drei sind schon belegt (Allgemeine Zeitung).",
-      "versucht": "Liste geprüft; die meisten Vorschläge sind für ein Mainzer Sozialblatt wenig relevant.",
-      "vorschlag": "So lassen: Ein Platz ist frei. Wer ihn belegen will: Wochenblatt-Reporter Kaiserslautern oder Deutschlandfunk (je 44–45 Läufe ohne Überlappung) – eher nicht nötig.",
-      "aufwand": "klein",
-      "dringend": false
-    },
-    {
-      "id": "verbrauch-podcast-38",
-      "seit": "2026-12-14",
-      "zuletzt": "2026-12-14",
-      "bereich": "system",
-      "titel": "Die Podcast-Folge vom Sonntag verbrauchte etwa 38 % des Kontingents",
-      "lage": "Laut Tagesbericht lag der Podcast am Sonntagabend bei etwa 38 % des 5-Stunden-Kontingents im 20-€-Tarif; die Grenze ist 30 %. Die Morgenausgabe war mit etwa 5 % unauffällig. Der Tagesbericht steht deshalb heute auf „Störung: Verbrauch“, obwohl die Ausgabe erschien.",
-      "versucht": "Zahlen ausgewertet; an Routinen, Modellen und Zeitplänen nichts geändert (das ist nicht meine Aufgabe).",
-      "vorschlag": "Weniger Suchen in der Podcast-Routine oder ein kleineres Modell für den Podcast. Oder die Grenze von 30 % anheben, wenn der Podcast im eigenen Fenster liegt und nichts anderes stört.",
+      "titel": "Elf Feeds bräuchten den Stundenabruf, aber nur vier Plätze sind erlaubt",
+      "lage": "Volksfreund (2 Feeds), Wochenblatt-Reporter (6), Deutschlandfunk (2) und Polizei Mainz zeigten bei mehreren Abrufen fast nur Unbekanntes; dort können Meldungen durchrutschen. Den freien Platz habe ich an Bundestag Gesundheit vergeben, die anderen drei belegen Allgemeine Zeitung (2) und Statistisches Bundesamt.",
+      "versucht": "Messwerte der letzten 14 Tage ausgewertet.",
+      "vorschlag": "So lassen, wenn die übrigen Feeds für das Blatt wenig wichtig sind. Sonst die Grenze von vier anheben oder einen Allgemeine-Zeitung-Platz zugunsten von Volksfreund oder Deutschlandfunk freigeben.",
       "aufwand": "klein",
       "dringend": false
     }
