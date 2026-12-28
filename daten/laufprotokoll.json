@@ -1,15 +1,5 @@
 [
  {
-  "zeit": "2026-12-08T14:32:26.314Z",
-  "anlass": "hand",
-  "ergebnis": "ok",
-  "exitcode": 0,
-  "zusammenfassung": "29 neue Kandidaten (2 verworfen), 1 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört.",
-  "auffaellig": [
-   "29 neue Kandidaten (2 verworfen), 1 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört."
-  ]
- },
- {
   "zeit": "2026-12-08T17:14:52.927Z",
   "anlass": "zeitplan",
   "ergebnis": "ok",
@@ -1783,6 +1773,18 @@
   "auffaellig": [
    "✗ bundesrat                0 gefunden,   0 neu  ⚠ www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "14 neue Kandidaten (0 verworfen), 3 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 81 ok, 0 auffällig, 0 gestört."
+  ]
+ },
+ {
+  "zeit": "2026-12-28T09:10:32.881Z",
+  "anlass": "zeitgeber",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "11 neue Kandidaten (0 verworfen), 3 Sitzungstermine, 2 Quellen mit Fehlern. Zustand: 81 ok, 2 auffällig, 0 gestört.",
+  "auffaellig": [
+   "✗ bagljae                  0 gefunden,   0 neu  ⚠ www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)",
+   "✗ aerztezeitung            0 gefunden,   0 neu  ⚠ www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "11 neue Kandidaten (0 verworfen), 3 Sitzungstermine, 2 Quellen mit Fehlern. Zustand: 81 ok, 2 auffällig, 0 gestört."
   ]
  }
 ]
