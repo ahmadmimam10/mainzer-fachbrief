@@ -67,8 +67,11 @@ const FLIEGER_TAGE = 30;                   // so viele Tage stehen die Sprüche 
 // „Was geht?“: Termine der nächsten 7 Tage (Feld „termine“ der Ausgabe, Regeln in REDAKTION.md)
 // Die Auswahl folgt dem Geschmack des Herausgebers (REDAKTION.md): keine Bühne, keine Konzerte, nichts für Kinder, kein anderer Sport.
 const HEUTE_ARTEN = ["fussball", "kino", "serie", "spiel", "technik", "neu", "essen", "markt", "fest", "fastnacht", "wein", "restaurant", "cafe", "entdecken", "spieltipp", "filmtipp", "techtipp"];
-// Empfehlungen: montags, mittwochs und freitags ein Tipp, reihum aus diesen Bereichen; keiner doppelt innerhalb von acht Wochen
-const TIPP_ARTEN = ["restaurant", "cafe", "entdecken", "spieltipp", "filmtipp", "techtipp"], TIPP_TAGE = [1, 3, 5], TIPP_WOCHEN = 8;
+// Empfehlungen: Tipps rotieren (seit 29.12.2026), damit der Vorrat an guten Orten reicht.
+// Jeder Tipp bleibt TIPP_BLEIBT Ausgaben stehen – das Werkzeug trägt ihn selbst weiter –, danach ist er acht Wochen gesperrt. Ein neuer kommt
+// erst, wenn weniger als TIPPS_LAUFEND laufen oder der Mischung ein Bereich fehlt, reihum aus den Bereichen, in denen gerade keiner läuft.
+const TIPP_ARTEN = ["restaurant", "cafe", "entdecken", "spieltipp", "filmtipp", "techtipp"], TIPP_WOCHEN = 8;
+const TIPP_BLEIBT = 3, TIPPS_LAUFEND = 2, ROTATION_AB = "2026-12-29";
 const TIPP_NAMEN = { restaurant: "Restaurant, das sich lohnt", cafe: "Café, Frühstück oder Süßes", entdecken: "besonderer Ort für zwei", spieltipp: "Videospiel für PC, Xbox oder Switch", filmtipp: "Film, Serie oder Doku zum Streamen", techtipp: "KI-Werkzeug, Programm oder Gerät" };
 const ERGEBNISSE = ["beschlossen", "einstimmig", "mehrheitlich", "abgelehnt", "vertagt", "zurückgestellt", "zur Kenntnis"];
 const HEUTE_MAX = 8, HEUTE_TAGE = 7;   // Vorgabe des Herausgebers vom 1.12.2026: mindestens 2, höchstens 8 Einträge
@@ -85,6 +88,35 @@ const BEREICHE_TEXT = Object.entries(LOS_BEREICHE).map(([b, arten]) => `${LOS_BE
 const heuteListe = a => Array.isArray(a?.termine) ? a.termine.filter(x => x && typeof x === "object").map(x => Object.fromEntries(["art", "tag", "wann", "titel", "ort", "url"].map(f => [f, String(x[f] ?? "").replace(/\s+/g, " ").trim()]))) : [];
 /** Stunden, die Berlin an diesem Tag vor UTC liegt (1 im Winter, 2 im Sommer) */
 const berlinVersatz = tag => Number(new Date(tag + "T12:00:00Z").toLocaleString("en-GB", { timeZone: "Europe/Berlin", hour: "2-digit", hour12: false })) - 12;
+
+/* ---------- Tipps rotieren ---------- */
+const OERTLICH = [...LOS_BEREICHE.essen, "entdecken"];   // Orte: dieselbe Adresse ist derselbe Tipp, auch unter anderem Titel
+/** Ohne festen Tag: alle Tipps und Läden, die schon aufgemacht haben („neu“ mit einem Tag in der Zukunft ist ein Termin). */
+const istTipp = (x, datum) => TIPP_ARTEN.includes(x.art) || (x.art === "neu" && x.tag <= datum);
+const gleicherTipp = (a, b) => themaKern(a.titel) === themaKern(b.titel)
+  || (OERTLICH.includes(a.art) && OERTLICH.includes(b.art) && urlKern(a.url) !== "" && urlKern(a.url) === urlKern(b.url));
+/** Tipps der letzten acht Wochen, jeder einmal: { …, seit, zuletzt, ausgaben } – und welche davon in die nächste Ausgabe weiterlaufen. */
+function tippVerlauf(ausgaben, DATUM) {
+  const frueher = ausgaben.filter(a => a.datum < DATUM && a.datum >= dayOffset(DATUM, -7 * TIPP_WOCHEN)).sort((a, b) => a.datum.localeCompare(b.datum));
+  const letzte = frueher.at(-1)?.datum, alle = [];
+  for (const a of frueher) for (const x of heuteListe(a).filter(y => istTipp(y, a.datum))) {
+    const da = alle.find(t => gleicherTipp(t, x));
+    if (!da) alle.push({ ...x, seit: a.datum, zuletzt: a.datum, ausgaben: 1 });
+    else if (da.zuletzt !== a.datum) { da.zuletzt = a.datum; da.ausgaben++; }
+  }
+  // die frischesten zuerst: Wird der Platz knapp, fällt der Tipp weg, der am längsten steht
+  return { alle, laufend: DATUM < ROTATION_AB ? [] : alle.filter(t => t.zuletzt === letzte && t.ausgaben < TIPP_BLEIBT).sort((a, b) => a.ausgaben - b.ausgaben) };
+}
+/** Laufende Tipps an die Liste des Tages anhängen, soweit Platz ist (Höchstzahl, je Art und je Bereich); Termine und neue Einträge gehen vor. */
+export function mitLaufendenTipps(termine, ausgaben, DATUM) {
+  const liste = termine.slice();
+  for (const t of tippVerlauf(ausgaben, DATUM).laufend) {
+    if (liste.length >= HEUTE_MAX || liste.some(x => gleicherTipp(x, t))) continue;
+    if (liste.filter(x => x.art === t.art).length >= (ART_ENGER[t.art] || ART_MAX) || liste.filter(x => losBereich(x.art) === losBereich(t.art)).length >= BEREICH_MAX) continue;
+    liste.push({ art: t.art, tag: DATUM, wann: "", titel: t.titel, ort: t.ort, url: t.url });
+  }
+  return liste;
+}
 const fliegerText = a => typeof a?.flieger === "string" ? a.flieger.replace(/\s+/g, " ").trim() : "";
 
 /** Lage für den Werbeflieger: Wetter, besondere Tage, letzte Flüge und ob er heute dran ist. */
@@ -136,7 +168,7 @@ export function kandidatenListe(kandidaten, quellen) {
     const q = quellen[k.quelle] || { kurz: k.quelle, ebene: "fach" };
     if (q.ebene !== ebene) { ebene = q.ebene; md += `\n## ${EBENEN_TITEL[ebene] || ebene}\n`; quelle = ""; }
     if (k.quelle !== quelle) { quelle = k.quelle; md += `\n### ${q.name} (Quelle: ${k.quelle})\n`; }
-    const datum = k.termin ? `Termin ${k.termin}` : (k.datum || "ohne Datum");
+    const datum = k.termin ? `Termin ${k.termin}` : (k.datum || "ohne Datum") + (k.nachzuegler ? ", erst jetzt eingestellt" : "");
     md += `- [${k.id}] ${k.titel} (${datum})${k.teaser ? " — " + cut(k.teaser, 260) : ""}\n`;
   }
   return md;
@@ -145,19 +177,20 @@ export function kandidatenListe(kandidaten, quellen) {
 /** Abschnitt „Was geht?“ von arbeit/kandidaten.md: Zeitraum, Pflichtzahl, Abrufadressen, Fußball, Geschmack und Tipps. */
 export function wasGehtLage(ausgaben, DATUM) {
   let md = `\n## Was geht? – Termine vom ${DATUM} bis ${dayOffset(DATUM, HEUTE_TAGE)} (Regeln: REDAKTION.md, Abschnitt „Was geht?“)\n`
-    + `- PFLICHT: Feld „termine“ der Ausgabe mit ${HEUTE_MIN} bis ${HEUTE_MAX} belegten Einträgen der nächsten ${HEUTE_TAGE} Tage, jeder mit „tag“ (JJJJ-MM-TT) – die Prüfung lehnt weniger als ${HEUTE_MIN} und mehr als ${HEUTE_MAX} ab. Aus allem Belegten die ${HEUTE_MAX} besten auswählen, möglichst gemischt (Fußball der vier Mannschaften zuerst). Nicht nach wenigen Suchen aufgeben: je Bereich mindestens eine Suche (Fußball, Kino, Streaming, Spiele, Technik, Essen und Neueröffnungen). Reichen die belegten Termine nicht, mit Tipps auffüllen.\n`
+    + `- PFLICHT: Feld „termine“ der Ausgabe mit ${HEUTE_MIN} bis ${HEUTE_MAX} belegten Einträgen der nächsten ${HEUTE_TAGE} Tage, jeder mit „tag“ (JJJJ-MM-TT) – die Prüfung lehnt weniger als ${HEUTE_MIN} und mehr als ${HEUTE_MAX} ab. Aus allem Belegten die ${HEUTE_MAX} besten auswählen, möglichst gemischt (Fußball der vier Mannschaften zuerst). Nicht nach wenigen Suchen aufgeben: je Bereich mindestens eine Suche (Fußball, Kino, Streaming, Spiele, Technik, Essen und Neueröffnungen) – außer in Bereichen, in denen laut „Laufende Tipps“ unten schon ein Tipp steht; dort nur nach Terminen suchen, nicht nach weiteren Tipps.\n`
     + `- Direkt abrufbar: Kinostarts ${Array.from({ length: HEUTE_TAGE + 1 }, (_, i) => dayOffset(DATUM, i)).filter(d => new Date(d + "T12:00:00Z").getUTCDay() === 4).map(d => `https://www.filmstarts.de/filme-vorschau/de/week-${d}/`).join(" und ")} · Spiele von Real Madrid: Suche nach der Spielseite auf realmadrid.com (dort steht der Anstoß in deutscher Zeit) · Streaming: Suche „Neu auf Netflix ${new Date(DATUM + "T12:00:00Z").toLocaleDateString("de-DE", { month: "long", year: "numeric", timeZone: "UTC" })} kino.de“ · Spiele: Suche „Spiele-Releases ${new Date(DATUM + "T12:00:00Z").toLocaleDateString("de-DE", { month: "long", year: "numeric", timeZone: "UTC" })}“ · Tipps belegen: Seite im Steam-Shop (store.steampowered.com) bzw. bei justwatch.com. Lässt sich eine Seite nicht öffnen, NICHT abbrechen: Dann genügt der Suchtreffer, und die anderen Bereiche trotzdem abarbeiten.\n`
     + `- ZUERST Fußball, für jede der vier Mannschaften einzeln nachsehen: FC Barcelona, Real Madrid, Spanien und Ägypten (Nationalmannschaften). Von jeder Mannschaft mindestens das NÄCHSTE Spiel im Zeitraum eintragen – auch Spiele unter der Woche (Nachholspiele, Pokal, Champions League der beiden Vereine). Keine anderen Vereine. Spielpläne: https://www.laliga.com/en-GB/clubs/fc-barcelona/next-matches und https://www.laliga.com/en-GB/clubs/real-madrid/next-matches – die Uhrzeiten dort sind UTC, für die deutsche Zeit heute ${berlinVersatz(DATUM)} Stunde(n) dazuzählen; die Spielseiten auf fcbarcelona.com und realmadrid.com nennen den Anstoß schon in deutscher Zeit (CET/CEST). Fehlt eine Mannschaft in der Liste, im Bericht sagen, warum (kein Spiel im Zeitraum).\n`
     + `- Dazu nach dem Geschmack des Herausgebers: Kinostarts und Streaming-Starts (Action, Thriller, Krimi, Dokus), Spiele-Neuheiten für PC, Xbox, Switch (auch Indie), Technik (KI, Software, Geräte), Neueröffnungen und Essens-Ereignisse, dazu nur große Märkte und Feste. NICHT: Theater, Kabarett, Comedy, Konzerte, Kinder- und Familienprogramm, anderer Sport, Ausstellungen, Vereine, kleine Märkte (die Prüfung lehnt diese Arten ab). Je Art höchstens ${ART_MAX}, Wein 1. Nur mit Quelle – ein unbelegter Eintrag bleibt weg, das Feld selbst nie.\n`
-    + `- PFLICHT MISCHUNG (Herausgeber am 8.12.2026: „fast nur Fußball und Netflix – ich will etwas Mischung“): Fußball bleibt immer dabei, wenn die Mannschaften spielen. Außer Fußball mindestens ${BEREICHE_MIN} verschiedene Bereiche, jeder höchstens ${BEREICH_MAX} Einträge: ${BEREICHE_TEXT}. Film und Serie also zusammen höchstens ${BEREICH_MAX} (Kino, Streaming und Filmtipp zählen gemeinsam). Fehlt ein Bereich, ihn mit einem Tipp füllen – Tipps sind dafür an jedem Tag erlaubt (nicht aus den letzten acht Wochen, Liste unten). Die Prüfung lehnt eine Liste ohne diese Mischung ab.\n`;
-  { // Empfehlungen: Tipp-Tag? Welcher Bereich ist dran? Was kam in den letzten acht Wochen schon?
-    const frueher = ausgaben.filter(a => a.datum < DATUM && a.datum >= dayOffset(DATUM, -7 * TIPP_WOCHEN)).sort((a, b) => b.datum.localeCompare(a.datum))
-      .flatMap(a => (Array.isArray(a.termine) ? a.termine : []).filter(x => TIPP_ARTEN.includes(x.art)).map(x => ({ ...x, am: a.datum })));
-    const dran = TIPP_ARTEN[(TIPP_ARTEN.indexOf(frueher[0]?.art) + 1) % TIPP_ARTEN.length], tippTag = TIPP_TAGE.includes(new Date(DATUM + "T12:00:00Z").getUTCDay());
-    // Neustart: Gab es in den letzten acht Wochen noch keinen Tipp aus den heutigen Bereichen, beginnt die Reihe gleich heute – mit drei Tipps, egal welcher Wochentag ist
-    const start = !frueher.length;   // noch kein Tipp in den letzten acht Wochen: die Reihe beginnt heute, egal welcher Wochentag ist
-    md += `- Tipp heute: ${start || tippTag ? `ein Tipp aus dem Bereich „${TIPP_NAMEN[start ? "restaurant" : dran]}“ (art „${start ? "restaurant" : dran}“)` : "heute kein fester Tipp"}; dazu weitere Tipps, wo der Mischung ein Bereich fehlt (siehe PFLICHT MISCHUNG) – und immer mindestens ${HEUTE_MIN} Einträge.\n`
-      + `- Tipps der letzten ${TIPP_WOCHEN} Wochen (nicht wiederholen): ${frueher.length ? frueher.map(x => `${x.am} ${x.art}: ${x.titel} (${x.ort})`).join(" · ") : "noch keine"}\n`;
+    + `- PFLICHT MISCHUNG (Herausgeber am 8.12.2026: „fast nur Fußball und Netflix – ich will etwas Mischung“): Fußball bleibt immer dabei, wenn die Mannschaften spielen. Außer Fußball mindestens ${BEREICHE_MIN} verschiedene Bereiche, jeder höchstens ${BEREICH_MAX} Einträge: ${BEREICHE_TEXT}. Film und Serie also zusammen höchstens ${BEREICH_MAX} (Kino, Streaming und Filmtipp zählen gemeinsam). Laufende Tipps (unten) zählen mit. Fehlt danach noch ein Bereich, ihn mit einem neuen Tipp füllen (nicht aus den letzten acht Wochen, Liste unten). Die Prüfung lehnt eine Liste ohne diese Mischung ab.\n`;
+  { // Empfehlungen: Was läuft weiter, wird heute ein neuer Tipp gebraucht – und aus welchem Bereich?
+    const { alle, laufend } = tippVerlauf(ausgaben, DATUM), belegt = new Set(laufend.map(t => losBereich(t.art)));
+    // reihum: zuerst die Art, die am längsten nicht dran war (noch nie = zuerst)
+    const zuletzt = art => alle.filter(t => t.art === art).map(t => t.seit).sort().at(-1) || "";
+    const reihe = TIPP_ARTEN.filter(art => !belegt.has(losBereich(art))).sort((x, y) => zuletzt(x).localeCompare(zuletzt(y)));
+    const name = art => `„${TIPP_NAMEN[art]}“ (art „${art}“)`, neu = Math.max(0, TIPPS_LAUFEND - laufend.length);
+    md += `- Laufende Tipps: ${laufend.length ? `${laufend.map(t => `„${t.titel}“ (${t.art}, heute Ausgabe ${t.ausgaben + 1} von ${TIPP_BLEIBT})`).join(" · ")} – jeder Tipp bleibt ${TIPP_BLEIBT} Ausgaben stehen. Das Werkzeug trägt sie beim Veröffentlichen SELBST ein: nicht suchen, nicht abschreiben, keinen Ersatz dafür. Sie decken schon ab: ${[...belegt].map(b => LOS_BEREICH_NAMEN[b]).join(", ")}` : "keine"}.\n`
+      + `- Tipp heute: ${neu ? `${neu === 1 ? "ein neuer Tipp" : neu + " neue Tipps aus verschiedenen Bereichen"}, zuerst aus ${name(reihe[0])}` : "kein neuer Tipp – es laufen genug"}. Einen ${neu ? "weiteren" : "neuen"} nur, wenn nach Terminen und laufenden Tipps außer Fußball weniger als ${BEREICHE_MIN} Bereiche da sind. Reihenfolge, falls sich nichts Belegtes findet oder ein Bereich fehlt: ${reihe.join(", ")}. In einem Bereich, in dem schon ein Tipp läuft, kommt kein zweiter dazu – auch keine weitere Neueröffnung (die Prüfung lehnt das ab).\n`
+      + `- Tipps der letzten ${TIPP_WOCHEN} Wochen (gesperrt, nicht wiederholen): ${alle.length ? alle.slice().reverse().filter(t => !laufend.includes(t)).map(t => `${t.seit} ${t.art}: ${t.titel} (${t.ort})`).join(" · ") || "nur die laufenden" : "noch keine"}\n`;
   }
   return md;
 }
@@ -192,7 +225,7 @@ async function vorbereiten() {
   const schonErschienen = k => erschienen.has(k.id) || erschienen.has(artikelNummer(quellen[k.quelle], k.url) || "-");
   const bestehend = ausgaben.find(a => a.datum === DATUM);
   const grenze = dayOffset(DATUM, -OFFEN_TAGE);
-  const offen = kandidatenSortieren([...pool.values()].filter(k => !gesichtet.has(k.id) && !schonErschienen(k) && k.gefunden >= grenze && k.gefunden <= DATUM && (!k.datum || k.datum >= grenze)), quellen);
+  const offen = kandidatenSortieren([...pool.values()].filter(k => !gesichtet.has(k.id) && !schonErschienen(k) && k.gefunden >= grenze && k.gefunden <= DATUM && (!k.datum || k.datum >= grenze || k.nachzuegler)), quellen);
   await writeJson("arbeit/kandidaten.json", { datum: DATUM, kandidaten: offen });
 
   let md = `# Kandidaten für die Ausgabe vom ${DATUM}\n\n${offen.length} noch nicht gesichtete Meldungen. Format: [id] Titel (Datum) — Kurzbeschreibung der Quelle\n`
@@ -221,13 +254,14 @@ export function pruefen(ausgabe, bekannte, ausgaben = [], tag = DATUM) {
   if (ausgabe.datum !== DATUM) fehler.push(`„datum“ muss ${DATUM} sein.`);
   // „Was geht?“: 2 bis 8 Einträge der nächsten 7 Tage, jeder mit Art, Tag, Titel, Ort und Quelle
   // Pflicht seit dem 2.12.2026: Am 1.12. fehlte die Kachel, weil der Lauf nach vier Suchen aufgab und das Feld wegließ.
-  if (String(ausgabe.datum) >= HEUTE_PFLICHT_AB && heuteListe(ausgabe).length < HEUTE_MIN && !(typeof ausgabe.luecke === "string" && ausgabe.luecke.trim().length >= 8))
-    fehler.push(`„termine“: nur ${heuteListe(ausgabe).length} Einträge – „Was geht?“ braucht mindestens ${HEUTE_MIN}. Je Bereich mindestens einmal suchen (Fußball, Kino, Streaming, Spiele, Technik, Essen); reichen die belegten Termine nicht, mit Tipps auffüllen (art ${TIPP_ARTEN.join(", ")} – sie brauchen kein Datum, nur eine Seite, die sie belegt). Nur wenn die Websuche gar nicht bereitsteht: oben in der Ausgabe "luecke": "<Grund>" eintragen.`);
+  const rotation = String(ausgabe.datum) >= ROTATION_AB, wasGeht = rotation ? mitLaufendenTipps(heuteListe(ausgabe), ausgaben, DATUM) : heuteListe(ausgabe);
+  if (String(ausgabe.datum) >= HEUTE_PFLICHT_AB && (wasGeht.length < HEUTE_MIN || !heuteListe(ausgabe).length) && !(typeof ausgabe.luecke === "string" && ausgabe.luecke.trim().length >= 8))
+    fehler.push(`„termine“: nur ${heuteListe(ausgabe).length} Einträge${wasGeht.length > heuteListe(ausgabe).length ? " (die laufenden Tipps allein genügen nicht)" : ""} – „Was geht?“ braucht mindestens ${HEUTE_MIN}. Je Bereich mindestens einmal suchen (Fußball, Kino, Streaming, Spiele, Technik, Essen); reichen die belegten Termine nicht, mit Tipps auffüllen (art ${TIPP_ARTEN.join(", ")} – sie brauchen kein Datum, nur eine Seite, die sie belegt). Nur wenn die Websuche gar nicht bereitsteht: oben in der Ausgabe "luecke": "<Grund>" eintragen.`);
   if (ausgabe.termine !== undefined && ausgabe.termine !== null) {
     if (!Array.isArray(ausgabe.termine)) fehler.push("„termine“ muss eine Liste sein (oder fehlen).");
     else {
-      const termine = heuteListe(ausgabe), bis = dayOffset(DATUM, HEUTE_TAGE);
-      const tippsFrueher = ausgaben.filter(a => a.datum < DATUM && a.datum >= dayOffset(DATUM, -7 * TIPP_WOCHEN)).flatMap(a => heuteListe(a).filter(y => TIPP_ARTEN.includes(y.art)).map(y => ({ ...y, am: a.datum })));
+      const termine = wasGeht, bis = dayOffset(DATUM, HEUTE_TAGE);
+      const { alle: tippsFrueher, laufend } = tippVerlauf(ausgaben, DATUM), laeuft = x => laufend.some(t => gleicherTipp(t, x));
       if (termine.length > HEUTE_MAX && String(ausgabe.datum) >= "2026-12-01") fehler.push(`„termine“: höchstens ${HEUTE_MAX} Einträge (sind ${termine.length}) – die besten auswählen, möglichst gemischt.`);
       // Mischung: jede Art höchstens zweimal (Fußball ausgenommen), Wein einmal – siehe REDAKTION.md, „Was geht?“
       const jeArt = termine.reduce((z, x) => (z[x.art] = (z[x.art] || 0) + 1, z), {});
@@ -238,7 +272,19 @@ export function pruefen(ausgabe, bekannte, ausgaben = [], tag = DATUM) {
         for (const x of termine) { const b = losBereich(x.art); if (b) jeBereich[b] = (jeBereich[b] || 0) + 1; }
         for (const [b, n] of Object.entries(jeBereich)) if (n > BEREICH_MAX) fehler.push(`„termine“: ${n} Einträge aus „${LOS_BEREICH_NAMEN[b]}“ (${LOS_BEREICHE[b].join(", ")} zählen zusammen) – höchstens ${BEREICH_MAX}, damit die Liste gemischt bleibt.`);
         const da = Object.keys(jeBereich);
-        if (da.length < BEREICHE_MIN) fehler.push(`„termine“: außer Fußball ${da.length ? `nur ${da.length} Bereich${da.length > 1 ? "e" : ""} (${da.map(b => LOS_BEREICH_NAMEN[b]).join(", ")})` : "kein weiterer Bereich"} – nötig sind mindestens ${BEREICHE_MIN} verschiedene: ${BEREICHE_TEXT}. Fehlende Bereiche mit einem Tipp auffüllen (${TIPP_ARTEN.join(", ")} – an jedem Tag erlaubt, nicht aus den letzten acht Wochen).`);
+        if (da.length < BEREICHE_MIN) fehler.push(`„termine“: außer Fußball ${da.length ? `nur ${da.length} Bereich${da.length > 1 ? "e" : ""} (${da.map(b => LOS_BEREICH_NAMEN[b]).join(", ")})` : "kein weiterer Bereich"} – nötig sind mindestens ${BEREICHE_MIN} verschiedene: ${BEREICHE_TEXT}. Fehlende Bereiche mit einem Tipp auffüllen (${TIPP_ARTEN.join(", ")} – nicht aus den letzten acht Wochen).`);
+      }
+      // Rotation: Neue Tipps nur, wenn einer gebraucht wird, und nie in einem Bereich, in dem schon einer läuft
+      if (rotation) {
+        const frisch = termine.filter(x => istTipp(x, DATUM) && !laeuft(x)), steht = termine.filter(laeuft), neueTipps = frisch.filter(x => TIPP_ARTEN.includes(x.art));
+        for (const [i, x] of frisch.entries()) {
+          const b = losBereich(x.art), alt = steht.find(t => losBereich(t.art) === b), doppelt = frisch.slice(0, i).find(t => losBereich(t.art) === b);
+          if (alt) fehler.push(`„termine“: „${x.titel}“ streichen – im Bereich „${LOS_BEREICH_NAMEN[b]}“ läuft noch der Tipp „${alt.titel}“. Ein neuer kommt erst, wenn der ausgelaufen ist (jeder bleibt ${TIPP_BLEIBT} Ausgaben).`);
+          else if (doppelt) fehler.push(`„termine“: „${doppelt.titel}“ und „${x.titel}“ sind zwei neue Tipps aus „${LOS_BEREICH_NAMEN[b]}“ – einen davon streichen und für später aufheben.`);
+        }
+        const rest = termine.filter(x => !neueTipps.includes(x)), bereiche = new Set(rest.map(x => losBereich(x.art)).filter(Boolean)).size;
+        const noetig = Math.max(0, TIPPS_LAUFEND - steht.length, BEREICHE_MIN - bereiche, HEUTE_MIN - rest.length);
+        if (neueTipps.length > noetig) fehler.push(`„termine“: ${neueTipps.length === 1 ? "ein neuer Tipp" : neueTipps.length + " neue Tipps"} (${neueTipps.map(x => `„${x.titel}“`).join(", ")}) – heute ${noetig ? `höchstens ${noetig}` : "wird keiner gebraucht"}. ${steht.length ? `Es laufen noch: ${steht.map(x => `„${x.titel}“`).join(", ")} (trägt das Werkzeug selbst ein). ` : ""}Überzählige streichen.`);
       }
       termine.forEach((x, i) => {
         const wo = `„termine“ Nr. ${i + 1}`;
@@ -250,10 +296,10 @@ export function pruefen(ausgabe, bekannte, ausgaben = [], tag = DATUM) {
         if (!/^https:\/\/[^\s<>"]+$/.test(x.url)) fehler.push(`${wo}: „url“ muss die Quelle sein (https://…).`);
         if (/[<>{}]/.test(x.wann + x.titel + x.ort)) fehler.push(`${wo}: keine Zeichen wie < > { }.`);
         // Keine Dopplungen: Ein Tipp, der in den letzten acht Wochen schon kam, kommt nicht noch einmal
-        if (TIPP_ARTEN.includes(x.art)) {
-          const schon = tippsFrueher.find(y => themaKern(y.titel) === themaKern(x.titel));
-          if (schon) fehler.push(`${wo}: Den Tipp „${x.titel}“ gab es schon am ${schon.am} – einen anderen wählen.`);
-          if (termine.findIndex(y => TIPP_ARTEN.includes(y.art) && themaKern(y.titel) === themaKern(x.titel)) !== i) fehler.push(`${wo}: Der Tipp „${x.titel}“ steht doppelt in der Liste.`);
+        if (rotation ? istTipp(x, DATUM) : TIPP_ARTEN.includes(x.art)) {
+          const schon = !laeuft(x) && tippsFrueher.find(y => (rotation || TIPP_ARTEN.includes(y.art)) && gleicherTipp(y, x));
+          if (schon) fehler.push(`${wo}: Den Tipp „${x.titel}“ gab es schon am ${schon.seit} – einen anderen wählen.`);
+          if (termine.findIndex(y => istTipp(y, DATUM) && gleicherTipp(y, x)) !== i) fehler.push(`${wo}: Der Tipp „${x.titel}“ steht doppelt in der Liste.`);
         }
       });
     }
@@ -392,8 +438,8 @@ async function abschliessen() {
   const datei = `daten/ausgaben/${DATUM}.json`;
   const ausgabe = await readJson(datei);
   const vorbereitet = await readJson("arbeit/kandidaten.json", { kandidaten: [] });
-  const pool = await poolLesen();
-  const fehler = [...pruefen(ausgabe, new Set(pool.keys()), await ausgabenLesen()), ...notizenPruefen(await readJson("daten/gremien-notizen.json", { notizen: {} }))];
+  const pool = await poolLesen(), ausgaben = await ausgabenLesen();
+  const fehler = [...pruefen(ausgabe, new Set(pool.keys()), ausgaben), ...notizenPruefen(await readJson("daten/gremien-notizen.json", { notizen: {} }))];
   if (fehler.length) {
     console.error(`Prüfung nicht bestanden – ${fehler.length} Fehler in ${datei} bzw. daten/gremien-notizen.json:\n- ` + fehler.join("\n- "));
     process.exit(2);
@@ -425,7 +471,9 @@ async function abschliessen() {
   else delete ausgabe.hoerfassung;
   if (fliegerText(ausgabe)) ausgabe.flieger = fliegerText(ausgabe); else delete ausgabe.flieger;
   if (typeof ausgabe.luecke === "string" && ausgabe.luecke.trim()) ausgabe.luecke = ausgabe.luecke.replace(/\s+/g, " ").trim(); else delete ausgabe.luecke;
-  if (heuteListe(ausgabe).length) ausgabe.termine = heuteListe(ausgabe); else delete ausgabe.termine;
+  const eigene = heuteListe(ausgabe), wasGeht = mitLaufendenTipps(eigene, ausgaben, DATUM);
+  if (wasGeht.length) ausgabe.termine = wasGeht; else delete ausgabe.termine;
+  if (wasGeht.length > eigene.length) console.log(`„Was geht?“: ${wasGeht.length - eigene.length} laufende Tipps übernommen (${wasGeht.slice(eigene.length).map(x => x.titel).join(", ")}).`);
   ausgabe.gesichtet = [...new Set([...(ausgabe.gesichtet || []), ...vorbereitet.kandidaten.map(k => k.id)])];
   ausgabe.erstellt = ausgabe.erstellt || new Date().toISOString();
   ausgabe.aktualisiert = new Date().toISOString();

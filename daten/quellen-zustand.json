@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-28T10:25:52.251Z",
+ "stand": "2026-12-28T12:35:14.037Z",
  "info": "Vom Quellenabruf (werkzeuge/sammeln.mjs) geschrieben, nicht von Hand ändern. zustand: ok | auffaellig | gestoert; trefferVerlauf: brauchbare Treffer der letzten 14 Läufe (null = Abruf fehlgeschlagen); verworfen: neue Kandidaten des letzten Laufs, die an Titel-, Link- oder Linkprüfung scheiterten. Reparatur: REDAKTION.md, Abschnitt „Quellenpflege“.",
  "quellen": {
   "ratsinfo": {
@@ -2020,16 +2020,16 @@
   },
   "dv": {
    "zustand": "ok",
-   "hinweis": "unauffällig – 80 Treffer",
+   "hinweis": "unauffällig – 120 Treffer",
    "seit": "2026-11-27T01:10:08.188Z",
-   "letzterLauf": "2026-12-28T10:25:52.251Z",
-   "letzterErfolg": "2026-12-28T10:25:52.251Z",
+   "letzterLauf": "2026-12-28T12:35:14.037Z",
+   "letzterErfolg": "2026-12-28T12:35:14.037Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
-   "gefunden": 80,
-   "brauchbar": 80,
-   "neu": 0,
+   "gefunden": 120,
+   "brauchbar": 120,
+   "neu": 7,
    "verworfen": 0,
    "verworfenNach": {
     "titel": 0,
@@ -2037,12 +2037,12 @@
     "linkpruefung": 0
    },
    "beispiele": [],
-   "trefferVerlauf": [80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80],
+   "trefferVerlauf": [80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 120],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
-   "juengstes": "",
+   "juengstes": "2026-12-22",
    "letzteNeu": {
-    "am": "2026-12-18T20:38:10.505Z",
-    "titel": "Veranstaltung: Mentale Gesundheit junger Menschen mit Schulsozialarbeit erhalten – Ansätze und neue Entwicklungen in …"
+    "am": "2026-12-28T12:35:14.037Z",
+    "titel": "Empfehlungen des Deutschen Vereins für öffentliche und private Fürsorge e.V. zum Übergangsmanagement für Menschen im …"
    },
    "neuTage": {
     "2026-11-23": 1,
@@ -2056,10 +2056,60 @@
     "2026-12-10": 8,
     "2026-12-11": 1,
     "2026-12-17": 5,
-    "2026-12-18": 12
+    "2026-12-18": 12,
+    "2026-12-28": 7
    },
    "fehler": [],
-   "zuAlt": []
+   "zuAlt": [
+    {
+     "url": "https://www.deutscher-verein.de/empfehlungen-stellungnahmen/detail/stellungnahme-der-geschaeftsstelle-des-deutschen-vereins-fuer-oeffentliche-und-private-fuersorge-ev-zum-entwurf-eines-gesetzes-zur-verbesserung-des-unterhaltsrueckgriffs-nach-dem-unterhaltsvorschussgesetz-vom-18-november-2026/",
+     "datum": "2026-11-30"
+    },
+    {
+     "url": "https://www.deutscher-verein.de/presse/detail/jetzt-anmelden-qualitaetssichernde-foerderung-von-quereinstiegen-in-sozialen-einrichtungen-und-diensten/",
+     "datum": "2026-11-16"
+    },
+    {
+     "url": "https://www.deutscher-verein.de/presse/detail/icsw-expertinnentreffen-in-wien/",
+     "datum": "2026-11-12"
+    },
+    {
+     "url": "https://www.deutscher-verein.de/presse/detail/70-jahre-oeksa-dv-vorstaendin-mit-bericht-auf-festkonferenz/",
+     "datum": "2026-11-11"
+    },
+    {
+     "url": "https://www.deutscher-verein.de/presse/detail/besuch-der-studierenden-der-katholischen-hochschule-fuer-sozialwesen-berlin-khsb-im-deutschen-verein-dv/",
+     "datum": "2026-11-10"
+    },
+    {
+     "url": "https://www.deutscher-verein.de/presse/detail/30-jahre-kinderschutzuebereinkommens-ksue-15-jahre-internationaler-sozialdienst-isd/",
+     "datum": "2026-11-09"
+    },
+    {
+     "url": "https://www.deutscher-verein.de/presse/detail/wirksamkeit-des-familienrat-verfahrens-bestaetigt-leitfaden-des-deutschen-vereins-bietet-praxishilfe/",
+     "datum": "2026-11-06"
+    },
+    {
+     "url": "https://www.deutscher-verein.de/presse/detail/inklusive-bildung-zwischen-wunsch-und-wirklichkeit/",
+     "datum": "2026-11-05"
+    },
+    {
+     "url": "https://www.deutscher-verein.de/presse/detail/dv-moderation-des-start-guides-fachtags-der-caritas-osnabrueck-und-des-niedersaechsischen-sozialministeriums/",
+     "datum": "2026-11-04"
+    },
+    {
+     "url": "https://www.deutscher-verein.de/presse/detail/neuer-dv-praesident-beim-antrittsbesuch-bei-der-diakonie-deutschland/",
+     "datum": "2026-11-03"
+    },
+    {
+     "url": "https://www.deutscher-verein.de/presse/detail/dv-mit-eroeffnungsvortrag-beim-ebet-kongress-wohnungsnotfallhilfe-im-blick-perspektiven-fuer-heute-und-morgen/",
+     "datum": "2026-11-02"
+    },
+    {
+     "url": "https://www.deutscher-verein.de/presse/detail/prof-hisashi-fukawa-of-hosei-university-in-tokyo-visiting-the-german-association/",
+     "datum": "2026-11-01"
+    }
+   ]
   },
   "dbjr": {
    "zustand": "ok",
@@ -2142,14 +2192,14 @@
    "zustand": "ok",
    "hinweis": "unauffällig – 40 Treffer",
    "seit": "2026-11-20T11:48:20.171Z",
-   "letzterLauf": "2026-12-28T10:25:52.251Z",
-   "letzterErfolg": "2026-12-28T10:25:52.251Z",
+   "letzterLauf": "2026-12-28T12:35:14.037Z",
+   "letzterErfolg": "2026-12-28T12:35:14.037Z",
    "fehlerInFolge": 0,
    "nullTrefferInFolge": 0,
    "linkStoerungInFolge": 0,
    "gefunden": 40,
    "brauchbar": 40,
-   "neu": 0,
+   "neu": 1,
    "verworfen": 0,
    "verworfenNach": {
     "titel": 0,
@@ -2160,14 +2210,15 @@
    "trefferVerlauf": [40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40],
    "seitBeobachtung": "2026-11-20T11:48:20.171Z",
    "juengstes": "2026-12-10",
-   "letzteNeu": null,
-   "neuTage": {},
+   "letzteNeu": {
+    "am": "2026-12-28T12:35:14.037Z",
+    "titel": "Appell für demokratiefördernde Bildungspolitik"
+   },
+   "neuTage": {
+    "2026-12-28": 1
+   },
    "fehler": [],
    "zuAlt": [
-    {
-     "url": "https://www.jugendgerecht.de/eigenstaendige-jugendpolitik/aktuelles/appell-fuer-demokratiefoerdernde-bildungspolitik/",
-     "datum": "2026-12-10"
-    },
     {
      "url": "https://www.jugendgerecht.de/eigenstaendige-jugendpolitik/aktuelles/bundesjugendkuratorium-fordert-staerkung-junger-menschen/",
      "datum": "2026-11-26"

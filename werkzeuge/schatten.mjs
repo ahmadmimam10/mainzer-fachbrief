@@ -33,7 +33,7 @@ import { readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { ROOT, berlinDay, dayOffset, readJson, writeJson, cut } from "./lib.mjs";
-import { pruefen, notizenPruefen, kandidatenListe, wasGehtLage, hintergrundLage, ausgabenLesen, poolLesen, istHg, hgId, RESSORTS as RESSORT_DEF, MIN_BEITRAEGE } from "./redaktion.mjs";
+import { pruefen, notizenPruefen, kandidatenListe, wasGehtLage, mitLaufendenTipps, hintergrundLage, ausgabenLesen, poolLesen, istHg, hgId, RESSORTS as RESSORT_DEF, MIN_BEITRAEGE } from "./redaktion.mjs";
 
 const MODELL = "deepseek-flash";
 // US-Dollar je 1 Mio. Tokens zur Hauptzeit und je Such-/Abruf-Anfrage (Preisliste api-docs.deepseek.com vom 22.11.2026); außerhalb der
@@ -312,7 +312,7 @@ ${wasGehtLage(k.vorher, k.tag)}`;
   const roh = (await jsonSchluss(z, gespraech, antwort)).termine;
   const termine = (Array.isArray(roh) ? roh : []).slice(0, 30).map(t => Object.fromEntries(["art", "tag", "wann", "titel", "ort", "url"].map(f => [f, String(t?.[f] ?? "").replace(/\s+/g, " ").trim().slice(0, 400)])));
   const verstoesse = termine.filter(t => t.art === "fussball" && !MANNSCHAFTEN.some(n => t.titel.includes(n))).map(t => `„${cut(t.titel, 40)}“: Fußball außerhalb der vier Mannschaften`);
-  return { ...runden(z), suchen, abrufe, verstoesse, termine };
+  return { ...runden(z), suchen, abrufe, verstoesse, termine: mitLaufendenTipps(termine, k.vorher, k.tag) };   // laufende Tipps wie bei Claude ergänzen
 }
 
 /* ---------- Ein Tag: alle Teile, dann dieselbe Prüfung wie bei Claude ---------- */

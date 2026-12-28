@@ -362,16 +362,6 @@
    "hinweis": "unauffällig – 80 Treffer"
   },
   {
-   "id": "dv",
-   "name": "Deutscher Verein für öffentliche und private Fürsorge",
-   "kurz": "Deutscher Verein",
-   "ebene": "fach",
-   "ok": true,
-   "treffer": 80,
-   "zustand": "ok",
-   "hinweis": "unauffällig – 80 Treffer"
-  },
-  {
    "id": "dbjr",
    "name": "Deutscher Bundesjugendring",
    "kurz": "DBJR",
@@ -380,16 +370,6 @@
    "treffer": 30,
    "zustand": "ok",
    "hinweis": "unauffällig – 30 Treffer"
-  },
-  {
-   "id": "jugendgerecht",
-   "name": "jugendgerecht.de",
-   "kurz": "jugendgerecht.de",
-   "ebene": "fach",
-   "ok": true,
-   "treffer": 40,
-   "zustand": "ok",
-   "hinweis": "unauffällig – 40 Treffer"
   },
   {
    "id": "kommune360",
@@ -825,6 +805,26 @@
    "id": "diakonie",
    "name": "Diakonie Deutschland – Pressemitteilungen",
    "kurz": "Diakonie",
+   "ebene": "fach",
+   "ok": true,
+   "treffer": 40,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 40 Treffer"
+  },
+  {
+   "id": "dv",
+   "name": "Deutscher Verein für öffentliche und private Fürsorge",
+   "kurz": "Deutscher Verein",
+   "ebene": "fach",
+   "ok": true,
+   "treffer": 120,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 120 Treffer"
+  },
+  {
+   "id": "jugendgerecht",
+   "name": "jugendgerecht.de",
+   "kurz": "jugendgerecht.de",
    "ebene": "fach",
    "ok": true,
    "treffer": 40,

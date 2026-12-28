@@ -63,11 +63,12 @@ Im Mittelpunkt stehen die **Quellen**: Funktioniert jede? Wenn nein: warum – u
    fehlt. Je Quelle: die Adresse (`urls[0]`, bei Feeds die Webseite des Anbieters) mit WebFetch ansehen, den **neuesten
    Artikel** dort bestimmen (Titel, Datum, Link) und mit `--kennt=<Link>` prüfen, ob unser Abruf ihn hat.
    - Hat er ihn (oder ist der Artikel jünger als sechs Stunden): `"ergebnis": "aktuell"`.
-   - Fehlt er: Ursache suchen (Liste umgezogen? anderes Datumsformat? Filter zu eng? Artikel älter als drei Tage und
-     deshalb übergangen – das ist in Ordnung) und reparieren wie unter 4.; sonst `"ergebnis": "luecke"` und Notiz.
+   - Fehlt er: Ursache suchen (Liste umgezogen? anderes Datumsformat? Filter zu eng? Artikel beim ersten Auftauchen älter als
+     14 Tage und deshalb übergangen – das ist in Ordnung; jüngere Nachzügler nimmt der Abruf seit dem 28.12.2026 auf) und reparieren wie unter 4.; sonst `"ergebnis": "luecke"` und Notiz.
    - Nicht prüfbar (Seite verweigert WebFetch, keine erkennbare Liste): `"ergebnis": "nicht pruefbar"`.
    Eintragen: `{"<id>": {"am": "JJJJ-MM-TT", "ergebnis": "…", "neuester": "<Titel, gekürzt>", "notiz": "<ein Satz, falls nötig>"}}`.
-6. **Abruftakt:** `node werkzeuge/abruf-takt.mjs`. Empfehlungen auf Plausibilität prüfen und mit `--anwenden` eintragen
+6. **Abruftakt:** `node werkzeuge/abruf-takt.mjs`. Feeds mit Filter werden seit dem 28.12.2026 richtig gemessen (vorher galten aussortierte
+   Meldungen immer als neu); ihre Messreihen beginnen an diesem Tag, vor dem 11.1.2027 daraus nichts ableiten. Empfehlungen auf Plausibilität prüfen und mit `--anwenden` eintragen
    (↑ hochstufen, ↓ zurückstufen). Höchstens **vier** Adressen im stündlichen Abruf; wären es mehr, die mit den meisten
    Läufen ohne Überlappung nehmen, den Rest notieren. Öfter als stündlich rufen wir nicht ab.
 7. **Ausgaben** der letzten 5 Werktage in `daten/ausgaben/`: Gibt es für jeden Werktag (Mo–Fr) eine? (Samstag und Sonntag

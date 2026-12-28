@@ -286,6 +286,8 @@ Englische Quellen (z. B. EUDA): `titel`, `kurz` und `bedeutung` auf Deutsch schr
   Kita, Kinderschutz, Bildung, Armut oder Wohnen/Stadtentwicklung – für die Drogenhilfe bei Bezug zu Drogen, Sucht,
   Drogentodesfällen, Suchthilfe oder Wohnungslosigkeit.
 - Veranstaltungen/Fachtage nur, wenn sie für das Ressort wirklich relevant sind (Stufe meist `kurz`).
+- **„erst jetzt eingestellt“** hinter dem Datum: Die Quelle hat den Beitrag erst Tage nach dem angegebenen Datum online gestellt.
+  Er ist für uns neu und zählt nach seinem Inhalt wie jeder andere; überholte Ankündigungen und Grüße weglassen.
 - Nichts erfinden. Jede Aussage muss sich aus Titel und Kurzbeschreibung des Kandidaten ergeben.
 
 ## Gewichtung (Stufen)
@@ -530,7 +532,7 @@ seinem Tag. Die Seite zeigt daraus immer nur, was noch nicht vorbei ist. **Das F
 ich gerade gar nicht“). Die Prüfung lehnt weniger als zwei und mehr als acht Einträge ab. Je Bereich mindestens einmal suchen (Fußball,
 Kino, Streaming, Spiele, Technik, Essen und Neueröffnungen); die Abrufadressen stehen oben in `arbeit/kandidaten.md`.
 Lässt sich eine Seite nicht öffnen, mit den anderen Bereichen weitermachen. Reichen die belegten Termine nicht, füllen
-Tipps auf zwei auf – sie brauchen kein Datum. Nur wenn die Websuche gar nicht bereitsteht, ganz oben in der Ausgabe
+Tipps auf zwei auf – sie brauchen kein Datum (laufende Tipps zählen mit, siehe „Empfehlungen“). Nur wenn die Websuche gar nicht bereitsteht, ganz oben in der Ausgabe
 `"luecke": "<Grund>"` eintragen; dann darf das Feld fehlen.
 
 **Für wen:** Die Auswahl folgt allein dem Geschmack des Herausgebers (Rückmeldung vom 30.11.2026: „gerade ist alles Theater
@@ -564,8 +566,8 @@ Technik, Videospiele, Filme und Serien, Fußball. Aus allem Belegten die acht be
   Software-Veröffentlichung, die Vorstellung oder der Verkaufsstart eines Geräts (Smartphone, Laptop, Kopfhörer, Konsole,
   Smart Home), eine große Herstellerveranstaltung. `ort` nennt Hersteller oder Art („Apple · Vorstellung“). Höchstens zwei
   je Ausgabe. Keine Treffen, Meetups, Messen oder Vorträge vor Ort, keine Gerüchte ohne Termin.
-- **Neu eröffnet** (`art: "neu"`): neue Restaurants, Cafés und Läden, die in den 7 Tagen aufmachen oder gerade aufgemacht
-  haben.
+- **Neu eröffnet** (`art: "neu"`): neue Restaurants, Cafés und Läden, die in den 7 Tagen aufmachen (`tag` = Eröffnungstag)
+  oder gerade aufgemacht haben (`tag` = heute). Schon offene laufen wie ein Tipp drei Ausgaben lang; höchstens eine neue je Ausgabe.
 - **Essen** (`art: "essen"`): Ereignisse rund ums Essen – Streetfood-Markt, Food-Festival, besondere Aktionswoche.
 - **Große Märkte und Feste** (`art: "markt"`, `"fest"`, `"fastnacht"`): nur die großen, die jeder kennt – Weihnachtsmarkt,
   Johannisnacht, Fastnacht, große Stadtfeste. **Keine** kleinen Stadtteil-, Advents-, Floh- oder Sammlermärkte. Ein Markt,
@@ -589,11 +591,19 @@ Ich will etwas Mischung. Fußball ist aber immer dabei, falls die Mannschaften a
   **Märkte, Feste & Ausflüge** (`markt`, `fest`, `fastnacht`, `wein`, `entdecken`).
 - Außer Fußball **mindestens drei verschiedene Bereiche**, jeder Bereich **höchstens zwei** Einträge – Film und Serie also
   zusammen höchstens zwei. Dazu bleibt: jede Art höchstens zweimal, Wein einmal.
-- Fehlt ein Bereich, füllt ihn ein Tipp aus genau diesem Bereich (siehe „Empfehlungen“) – dafür sind Tipps an jedem Tag erlaubt.
+- Laufende Tipps zählen mit. Fehlt danach noch ein Bereich, füllt ihn ein neuer Tipp aus genau diesem Bereich (siehe „Empfehlungen“).
 - Nicht alles aus einer Fundstelle holen. Die Prüfung in `redaktion.mjs` lehnt eine Liste ohne diese Mischung ab.
 
-**Empfehlungen** – **montags, mittwochs und freitags kommt ein Tipp dazu**, reihum aus sechs Bereichen (welcher dran ist,
-steht in `arbeit/kandidaten.md`):
+**Empfehlungen – Tipps rotieren** (seit 29.12.2026, damit der Vorrat an guten Orten reicht):
+- **Jeder Tipp bleibt drei Ausgaben stehen.** Das Werkzeug trägt laufende Tipps beim Veröffentlichen selbst ein: nicht suchen, nicht
+  abschreiben. Wird der Platz knapp, gehen Termine vor.
+- **Es laufen immer etwa zwei Tipps.** Ein neuer kommt erst, wenn einer ausgelaufen ist oder der Mischung ein Bereich fehlt.
+- **Nie zwei Tipps aus demselben Bereich:** Solange ein Restaurant, Café oder eine Neueröffnung läuft, kommt kein weiteres Lokal dazu.
+- Danach ist ein Tipp **acht Wochen gesperrt** und darf dann wiederkommen.
+- Was läuft, ob heute ein neuer Tipp dran ist und aus welchem Bereich, steht unter „Laufende Tipps“ und „Tipp heute“ in
+  `arbeit/kandidaten.md`. Die Prüfung lehnt überzählige Tipps ab.
+
+Die sechs Bereiche:
 - `restaurant` – ein Restaurant, das sich lohnt: gern neu und mit eigenem Konzept, gern orientalische und levantinische
   Küche (arabisch, türkisch, persisch, libanesisch), sonst bunt gemischt. Kein Lokal, dessen Reiz die Weinkarte oder die Bar ist.
 - `cafe` – ein Café, ein Frühstücks- oder Brunch-Ort, eine Patisserie, ein Eis- oder Dessertladen, guter Kaffee.
@@ -605,16 +615,10 @@ steht in `arbeit/kandidaten.md`):
   `ort` nennt Dienst und Art („Netflix · Thriller-Serie“).
 - `techtipp` – ein KI-Werkzeug, ein Programm oder ein Gerät, das sich lohnt. `ort` nennt die Art („KI-Werkzeug“, „Kopfhörer“).
 
-Beginnt die Reihe neu (in den letzten acht Wochen noch kein Tipp aus diesen Bereichen), gibt es am ersten Tag gleich drei
-Tipps, egal welcher Wochentag ist – welche, steht unter „Tipp heute“ in `arbeit/kandidaten.md`.
-
-Die Tipps müssen nicht neu sein, aber besonders – und sie sollen Spaß machen. Kommen zu wenige belegte Termine
-zusammen – also weniger als zwei –, füllen Tipps auf zwei Einträge auf. Fehlt der Liste ein Bereich der Mischung, kommt an jedem
-Tag ein Tipp aus diesem Bereich dazu (zum Beispiel `spieltipp`, wenn diese Woche kein passendes Spiel erscheint). Kein Tipp, der in den letzten acht
-Wochen schon kam (die Liste steht in `arbeit/kandidaten.md`; die Prüfung lehnt einen Tipp mit demselben Titel ab). Nur Orte und Angebote, die es nachweislich gibt und die geöffnet haben bzw.
-erhältlich sind (eigene Seite oder ein seriöser Führer, siehe „Fundstellen“), keine Ketten, keine Werbung, keine
-Verkaufslinks zu Großhändlern. `tag` ist der Erscheinungstag, `wann` bleibt leer; die Seite schreibt statt des Tages
-„Tipp“ und zeigt den Tipp eine Woche lang.
+Die Tipps müssen nicht neu sein, aber besonders – und sie sollen Spaß machen. Nur Orte und Angebote, die es nachweislich gibt und die
+geöffnet haben bzw. erhältlich sind (eigene Seite oder ein seriöser Führer, siehe „Fundstellen“), keine Ketten, keine Werbung, keine
+Verkaufslinks zu Großhändlern. `tag` ist der Erscheinungstag, `wann` bleibt leer; die Seite schreibt statt des Tages „Tipp“
+(bei Neueröffnungen „Neu“).
 
 **Fundstellen** – hier wird gut gesammelt (diese Seiten stehen auch in der Netzfreigabe der Routine, `daten/netzfreigabe.txt`;
 die Websuche funktioniert immer):

@@ -39,7 +39,9 @@ const ZUSTAND = argv.includes("--zustand");
 const STRENG = argv.includes("--streng");
 const ZWISCHEN = argv.includes("--zwischen");   // nur die schnell drehenden Feeds ("stuendlich" in quellen.json)
 const HEUTE = berlinDay();
-const ALTER_MAX = Number((argv.find(a => /^--alter=[0-9]+$/.test(a)) || "").slice(8)) || 3;   // datierte Meldungen älter als 3 Tage werden ignoriert; --alter=14 holt beim Start eines neuen Bereichs einmalig weiter zurück
+const ALTER_TAGE = 3;           // datierte Meldungen, die beim ersten Auftauchen älter sind, gelten als alt …
+const NACHZUEGLER_TAGE = 14;    // … außer die Quelle wird schon länger beobachtet: Dann hat sie den Artikel erst nachträglich eingestellt (rückdatiert)
+const ALTER_MAX = Number((argv.find(a => /^--alter=[0-9]+$/.test(a)) || "").slice(8)) || ALTER_TAGE;   // datierte Meldungen älter als 3 Tage werden ignoriert; --alter=14 holt beim Start eines neuen Bereichs einmalig weiter zurück
 const POOL_TAGE = 10;           // Poolabrufe älter als 10 Tage werden gelöscht
 const GESEHEN_TAGE = 400;       // so lange merkt sich der Abruf bekannte Links
 const LINK_TIMEOUT = 10_000;    // Linkprüfung: Zeitlimit je Anfrage
@@ -212,13 +214,22 @@ function listeLesen(html, quelle, basis) {
 }
 
 // ---------- Deutscher Verein: Artikeldaten stehen als JSON in der Seite ----------
+/** Die Seite nennt zuerst alle künftigen Veranstaltungen, erst dahinter Stellungnahmen und Meldungen. Beide Gruppen deshalb getrennt
+ *  begrenzen – sonst füllen die Veranstaltungen allein die Liste. Die übrigen Einträge nach Datum, neueste zuerst. */
+function dvAuswahl(eintraege, max = 40) {
+  const brauchbar = eintraege.filter(x => x && x.link && x.name), istTermin = x => /veranstaltung/i.test(x.article_type_name || "");
+  const rest = brauchbar.filter(x => !istTermin(x)).sort((a, b) => (parseDate(b.start_date || "") || "").localeCompare(parseDate(a.start_date || "") || ""));
+  return [...rest.slice(0, max), ...brauchbar.filter(istTermin).slice(0, max)];
+}
+
 function dvLesen(html, quelle, basis) {
   const m = html.match(/articleJson\s*=\s*(\[[\s\S]*?\])\s*;\s*(?:<\/script>|\n|const|var|let|window)/);
   if (!m) throw new Error("Artikeldaten nicht gefunden");
-  return JSON.parse(m[1]).filter(x => x && x.link && x.name).slice(0, 40).map(x => {
+  return dvAuswahl(JSON.parse(m[1])).map(x => {
     const datum = parseDate(x.start_date || "");
-    const art = x.article_type_name || "";
-    return { url: cleanUrl(x.link, basis), titel: (art && !/meldung/i.test(art) ? art.replace(/en$/, "") + ": " : "") + text(x.name), teaser: text(x.text_short || ""), datum };
+    const art = x.article_type_name || "", name = text(x.name);
+    const vorsatz = art && !/meldung/i.test(art) && !/^(?:stellungnahme|empfehlung)/i.test(name) ? art.replace(/en$/, "") + ": " : "";
+    return { url: cleanUrl(x.link, basis), titel: vorsatz + name, teaser: text(x.text_short || ""), datum };
   });
 }
 
@@ -668,10 +679,10 @@ async function diagnoseLoeschen(id) {
 /** Ballast entfernen, ohne die Struktur anzutasten: Stile, Grafiken, Kommentare, eingebettete Bilder. */
 function entruempeln(body, quelle) {
   let b = body;
-  // Deutscher Verein: die Artikeldaten (JSON) auf die ersten 80 Einträge kürzen – der Leser nimmt ohnehin nur 40
+  // Deutscher Verein: die Artikeldaten (JSON) auf das kürzen, was der Leser höchstens nimmt (dvAuswahl)
   if (quelle.typ === "dv") {
     b = b.replace(/(articleJson\s*=\s*)(\[[\s\S]*?\])(\s*;\s*(?:<\/script>|\n|const|var|let|window))/, (m, a, json, z) => {
-      try { return a + JSON.stringify(JSON.parse(json).slice(0, 80)) + z; } catch { return m; }
+      try { return a + JSON.stringify(dvAuswahl(JSON.parse(json))) + z; } catch { return m; }
     });
   }
   return b.replace(/<style\b[\s\S]*?<\/style>/gi, "<style></style>").replace(/<svg\b[\s\S]*?<\/svg>/gi, "<svg></svg>")
@@ -842,7 +853,7 @@ function dateiBericht(q, p, z) {
     + `${tage.length ? ` (${tage.length} verschiedene, ${tage[0]} bis ${tage[tage.length - 1]})` : ""}.`);
   if (mitDatum.length >= 4 && tage.length === 1) console.log("  ⚠ Alle Einträge tragen dasselbe Datum – Datumserkennung prüfen (z. B. datumNach).");
   for (const e of p.eintraege.slice(0, 40)) {
-    const merk = e.grund ? `   [${e.grund}]` : e.bekannt ? "   (schon bekannt)" : e.zuAlt ? "   (älter als 3 Tage)" : "   (neu)";
+    const merk = e.grund ? `   [${e.grund}]` : e.bekannt ? "   (schon bekannt)" : e.zuAlt ? "   (zu alt)" : e.nachzuegler ? "   (neu, nachträglich eingestellt)" : "   (neu)";
     console.log(`  ${e.grund ? "✗" : "✓"} ${(e.datum || "----------").padEnd(10)}  ${cut(e.titel || "(ohne Titel)", 100)}${merk}\n                ${(e.url || "(ohne Link)").slice(0, 120)}`);
   }
   if (p.eintraege.length > 40) console.log(`  … und ${p.eintraege.length - 40} weitere`);
@@ -862,6 +873,9 @@ async function main() {
     : alleQuellen.filter(q => (q.aktiv !== false || (PROBE && ONLY.includes(q.id))) && (!ONLY.length || ONLY.includes(q.id)));
   if (ZWISCHEN && !quellen.length) { console.log("Zwischenabruf: Keine Quelle hat „stuendlich“-Adressen – nichts zu tun."); return; }
   const takt = {};                 // je Feed-Adresse: gezeigte und noch unbekannte Einträge dieses Laufs
+  const messung = await readJson("daten/abruf-takt.json", { adressen: {} });
+  const vorigeAnzeige = new Map();   // Feeds mit Filter: Kurzkennungen dessen, was der Feed beim vorigen Abruf zeigte
+  const zuletztGezeigt = adr => { if (!vorigeAnzeige.has(adr)) vorigeAnzeige.set(adr, new Set(messung.adressen[adr]?.zuletzt || [])); return vorigeAnzeige.get(adr); };
   const unbekannt = ONLY.filter(id => !alleQuellen.some(q => q.id === id));
   if (unbekannt.length) console.log(`Unbekannte Quelle(n) in --nur: ${unbekannt.join(", ")}`);
   if (DATEI && !quellen.length) { console.error(`Keine Quelle „${ONLY[0]}“ in quellen.json.`); process.exit(1); }
@@ -873,6 +887,10 @@ async function main() {
   let gesehenNeu = false;          // etwas als bekannt gemerkt, ohne dass ein Kandidat dazukam (der Zwischenabruf speichert sonst nicht)
   const jetzt = new Date();
 
+  const zustandAlt = await readJson(ZUSTAND_DATEI, { quellen: {} }).catch(error => {
+    console.log(`Warnung: ${ZUSTAND_DATEI} nicht lesbar (${error.message}) – Zustandsverlauf beginnt neu.`);
+    return { quellen: {} };
+  });
   const status = {};
   const kandidaten = [];
   const termine = [];
@@ -898,6 +916,8 @@ async function main() {
       continue;
     }
     const ctx = schrankenKontext(q, abruf);
+    // Nachzügler nur bei Quellen, die der Abruf schon lange genug kennt – bei einer neuen Quelle ist alles Ältere schlicht alt
+    const eingespielt = (zustandAlt.quellen?.[q.id]?.seitBeobachtung || "9").slice(0, 10) <= dayOffset(HEUTE, -NACHZUEGLER_TAGE);
     for (const it of abruf.ergebnisse) {
       const titel = titelFuer(q, it.titel);
       const grund = titelGrund(titel, ctx) || linkGrund(it.url, ctx);
@@ -905,12 +925,23 @@ async function main() {
       let id = "";
       try { id = it.url ? idOf(it.url) : ""; } catch { /* ungültiger Link – schon als unbrauchbar gezählt */ }
       const zukunft = it.datum && it.datum > dayOffset(HEUTE, 1);
-      const zuAlt = it.datum && !zukunft && it.datum < dayOffset(HEUTE, -ALTER_MAX);
       if (it.datum && !zukunft && it.datum > p.juengstes) p.juengstes = it.datum;
       const nr = artikelNummer(q, it.url);   // dieselbe Nummer unter neuer Adresse = derselbe Artikel
       const bekannt = Boolean(id && gesehen.links[id]) || Boolean(nr && (gesehen.links[nr] || nummernBekannt.has(nr)));
-      if (q.typ === "rss" && it.adr) { const m = takt[it.adr] ||= { quelle: q.id, gezeigt: 0, unbekannt: 0 }; m.gezeigt++; if (id && !bekannt && !zuAlt) m.unbekannt++; }
-      if (DATEI) p.eintraege.push({ titel, url: it.url || "", datum: it.datum || "", grund, bekannt, zuAlt });
+      // Älter als drei Tage und trotzdem noch nie gesehen: Der Abruf liest die Liste alle drei Stunden, also stand der Artikel vorher nicht da –
+      // die Quelle hat ihn mit zurückliegendem Datum eingestellt. Bis 14 Tage zählt er als neu (Nachrichten-Sitemaps haben ihre eigene Prüfung, 2a).
+      const alt = Boolean(it.datum && !zukunft && it.datum < dayOffset(HEUTE, -ALTER_TAGE));
+      const nachzuegler = alt && !bekannt && !it.ausSitemap && it.datum >= dayOffset(HEUTE, -(eingespielt ? Math.max(NACHZUEGLER_TAGE, ALTER_MAX) : ALTER_MAX));
+      const zuAlt = alt && !nachzuegler && it.datum < dayOffset(HEUTE, -ALTER_MAX);
+      if (q.typ === "rss" && it.adr) {
+        const m = takt[it.adr] ||= { quelle: q.id, gezeigt: 0, unbekannt: 0 };
+        m.gezeigt++;
+        // Quellen mit Filter: Aussortierte Meldungen landen nie unter den bekannten Links und sähen bei jedem Abruf neu aus. Dort zählt
+        // deshalb der Vergleich mit dem, was derselbe Feed beim vorigen Abruf zeigte.
+        if (q.filter) { m.kurz ||= []; if (id) { const k = id.slice(0, 6); m.kurz.push(k); if (!zuletztGezeigt(it.adr).has(k)) m.unbekannt++; } }
+        else if (id && !bekannt && !zuAlt) m.unbekannt++;
+      }
+      if (DATEI) p.eintraege.push({ titel, url: it.url || "", datum: it.datum || "", grund, bekannt, zuAlt, nachzuegler });
       if (zuAlt && !bekannt && it.url) (p.zuAlt ||= []).push({ url: it.url, datum: it.datum });
       if (!id || zuAlt || bekannt || vergeben.has(id) || (nr && vergeben.has(nr))) continue;
       if (q.filter && !new RegExp(q.filter, "i").test(it.titel + " " + it.teaser + " " + it.url)) continue;
@@ -926,7 +957,7 @@ async function main() {
       if ((GRUNDSTAND || (q.grundstand && HEUTE <= q.grundstand)) && !it.datum) { gesehen.links[id] = HEUTE; if (nr) gesehen.links[nr] = HEUTE; continue; }
       vorgemerkt.push({ p, nr, sitemap: Boolean(it.ausSitemap), k: {
         id, url: it.url, quelle: q.id, titel, teaser: MUELL.test(it.teaser || "") ? "" : cut(it.teaser, 420),
-        datum: zukunft ? "" : (it.datum || ""), ...(zukunft ? { termin: it.datum } : {}),
+        datum: zukunft ? "" : (it.datum || ""), ...(zukunft ? { termin: it.datum } : {}), ...(nachzuegler ? { nachzuegler: true } : {}),
       } });
     }
   }
@@ -964,6 +995,8 @@ async function main() {
   const nummerVon = new Map();     // Kandidat → Artikelnummer, damit auch die Nummer als bekannt gilt
   for (const { p, k, nr } of frisch) {
     const r = linkErgebnis.get(k.url);
+    // Nachzügler mit totem Link: still übergehen – er käme sonst zwei Wochen lang bei jedem Abruf wieder und machte die Quelle „auffällig“
+    if (r && !r.ok && k.nachzuegler) { (p.zuAlt ||= []).push({ url: k.url, datum: k.datum }); continue; }
     if (r) {
       p.linkGeprueft++;
       if (!r.ok) {
@@ -990,10 +1023,6 @@ async function main() {
 
   // 3. Zustand je Quelle aus Verlauf und diesem Lauf (bei --probe nur angezeigt, nicht gespeichert)
   // eine beschädigte Zustandsdatei darf den Abruf nicht aufhalten: dann beginnt der Verlauf neu
-  const zustandAlt = await readJson(ZUSTAND_DATEI, { quellen: {} }).catch(error => {
-    console.log(`Warnung: ${ZUSTAND_DATEI} nicht lesbar (${error.message}) – Zustandsverlauf beginnt neu.`);
-    return { quellen: {} };
-  });
   const statusAlt = await readJson("docs/daten/status.json", { stand: "", quellen: [] }).catch(() => ({ stand: "", quellen: [] }));
   const zustand = {};
   for (const [q, abruf] of ergebnisse) {
@@ -1036,11 +1065,12 @@ async function main() {
   // Abruftakt: je Feed-Adresse festhalten, wie viele Einträge der Feed zeigte und wie viele davon noch unbekannt waren. Waren (fast) alle
   // unbekannt, gab es keine Überlappung mit dem vorigen Abruf – dann können Meldungen durchgerutscht sein. Wertet werkzeuge/abruf-takt.mjs aus.
   if (!ONLY.length && (!ZWISCHEN || kandidaten.length)) {
-    const messung = await readJson("daten/abruf-takt.json", { adressen: {} });
     messung.info = "Vom Quellenabruf geschrieben. Je Feed-Adresse: [Zeit (UTC), gezeigte Einträge, davon unbekannt, v = voller Abruf / z = Zwischenabruf]. Auswertung: node werkzeuge/abruf-takt.mjs";
     for (const [adr, m] of Object.entries(takt)) {
       const e = messung.adressen[adr] ||= { quelle: m.quelle, beobachtungen: [] };
-      e.quelle = m.quelle; e.beobachtungen.push([jetzt.toISOString().slice(0, 16), m.gezeigt, m.unbekannt, ZWISCHEN ? "z" : "v"]);
+      e.quelle = m.quelle;
+      if (m.kurz) { const erste = !e.zuletzt; e.zuletzt = m.kurz; if (erste) continue; }   // Feed mit Filter: Der erste Abruf legt nur den Vergleichsstand an
+      e.beobachtungen.push([jetzt.toISOString().slice(0, 16), m.gezeigt, m.unbekannt, ZWISCHEN ? "z" : "v"]);
       e.beobachtungen = e.beobachtungen.slice(-200);
     }
     await writeJson("daten/abruf-takt.json", messung, false);

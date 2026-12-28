@@ -235,9 +235,9 @@
  },
  "dv": {
   "am": "2026-12-28",
-  "ergebnis": "luecke",
+  "ergebnis": "aktuell",
   "neuester": "Stellungnahme zur Rechtsvereinfachung im Sozialleistungsbereich (21.12.)",
-  "notiz": "Leser nimmt nur die ersten 40 Einträge, das sind nur Veranstaltungen."
+  "notiz": "Lücke am 28.12. behoben: Veranstaltungen und übrige Einträge werden getrennt gelesen."
  },
  "dbjr": {
   "am": "2026-12-28",
@@ -247,9 +247,9 @@
  },
  "jugendgerecht": {
   "am": "2026-12-28",
-  "ergebnis": "luecke",
+  "ergebnis": "aktuell",
   "neuester": "Appell für demokratiefördernde Bildungspolitik (10.12.)",
-  "notiz": "Neuere Artikel nie übernommen; vermutlich erscheinen sie mit zurückliegendem Datum."
+  "notiz": "Stellt Artikel Tage nach dem angegebenen Datum online; seit 28.12. zählen sie bis zu 14 Tage als neu."
  },
  "kosmo": {
   "am": "2026-12-28",

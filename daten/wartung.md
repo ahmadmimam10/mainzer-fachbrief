@@ -8,6 +8,14 @@ Neueste Einträge oben, eine Zeile je Quelle und Eingriff:
 - 2026-12-28 · aerztezeitung · aktiv → false · pausiert: seit über 90 Stunden Verbindungs-Timeout (auch über den Umweg), offline nicht reparierbar; im Januar erneut prüfen
 - 2026-12-04 · ratsinfo · nicht geändert · Probe offline: Seite lädt, zeigt im Dezember nur Klimaschutzbeirat und Vergabeausschuss (kein gesuchtes Gremium); keine Strukturstörung, Leser unverändert
 
+## 2026-12-28 · Nacharbeit zu den Notizen
+
+- dv: `dvLesen` begrenzt Veranstaltungen und übrige Einträge getrennt (je 40, übrige nach Datum) · vorher 80 Treffer, nur Veranstaltungen, nachher 120 · einmalig mit `--alter=20` nachgeholt: 7 Einträge seit 09.12.
+- jugendgerecht und alle anderen Quellen: Was älter als 3 Tage ist, beim ersten Auftauchen aber noch nie gesehen wurde, zählt bis 14 Tage als neu (`nachzuegler`); nur bei Quellen, die seit mindestens 14 Tagen beobachtet werden. Betraf auch dksb, bagw, dbdd, bmbfsfj, dstgb.
+- Abruftakt: Bei Feeds mit Filter zählten aussortierte Meldungen bei jedem Abruf als unbekannt (Bundestag Gesundheit 15 von 15 auch im Abstand von 22 Minuten). Jetzt Vergleich mit dem vorigen Abruf (`zuletzt`); die 30 verfälschten Messreihen beginnen neu. bundestag-gesundheit: stündlich → normaler Takt.
+- aerztezeitung: Server 195.128.8.58 aus drei Netzen nicht erreichbar, Ausfall beim Anbieter; Versuch bleibt offen. bagljae: antwortet wieder.
+- Umweg (Cloudflare-Dienst): 25 fehlende Adressen der Ende November ergänzten Quellen nachgetragen (59 → 84).
+
 ## 2026-12-28 · Qualitätsprüfung
 
 - Lage: 81 ok, 3 pausiert (startchancen; bagljae, aerztezeitung seit heute früh). Keine Versuche, keine Schnappschuss-Anfragen. Laufprotokoll: Netzfehler (bagljae, aerztezeitung, bildungsserver, bundesrat, dji/lss-rlp HTTP 415).
