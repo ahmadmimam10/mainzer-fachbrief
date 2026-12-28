@@ -82,6 +82,8 @@ Nach `git pull --rebase`, vor `vorbereiten`:
 3. Keine Reparatur möglich (Inhalte nur per JavaScript, Seite gesperrt, Quelle eingestellt, Schnappschuss ohne
    Meldungen): in `quellen.json` `"aktiv": false` und `"hinweis": "<Grund> (seit JJJJ-MM-TT)"` setzen.
    Einzelne Netzaussetzer (Zeitüberschreitung, HTTP 403/429/5xx in einzelnen Läufen) sind kein Grund zum Abschalten.
+   Nimmt der Server gar keine Verbindung an (Zeitüberschreitung, ETIMEDOUT, ECONNREFUSED), ebenso: erst abschalten, wenn das länger
+   als eine Woche anhält. Bis dahin nichts ändern – der Qualitätsmanager behält solche Ausfälle im Blick.
 4. Jede Änderung in `daten/wartung.md` protokollieren (neuester Eintrag oben, eine Zeile je Quelle):
    `- JJJJ-MM-TT · <id> · was geändert wurde (alt → neu) · Ergebnis` – z. B. „Probe offline: 10 Einträge, Titel
    und Daten plausibel“ oder „abgeschaltet: Inhalte nur per JavaScript“.

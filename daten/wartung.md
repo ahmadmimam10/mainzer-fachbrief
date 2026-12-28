@@ -13,7 +13,7 @@ Neueste Einträge oben, eine Zeile je Quelle und Eingriff:
 - dv: `dvLesen` begrenzt Veranstaltungen und übrige Einträge getrennt (je 40, übrige nach Datum) · vorher 80 Treffer, nur Veranstaltungen, nachher 120 · einmalig mit `--alter=20` nachgeholt: 7 Einträge seit 09.12.
 - jugendgerecht und alle anderen Quellen: Was älter als 3 Tage ist, beim ersten Auftauchen aber noch nie gesehen wurde, zählt bis 14 Tage als neu (`nachzuegler`); nur bei Quellen, die seit mindestens 14 Tagen beobachtet werden. Betraf auch dksb, bagw, dbdd, bmbfsfj, dstgb.
 - Abruftakt: Bei Feeds mit Filter zählten aussortierte Meldungen bei jedem Abruf als unbekannt (Bundestag Gesundheit 15 von 15 auch im Abstand von 22 Minuten). Jetzt Vergleich mit dem vorigen Abruf (`zuletzt`); die 30 verfälschten Messreihen beginnen neu. bundestag-gesundheit: stündlich → normaler Takt.
-- aerztezeitung: Server 195.128.8.58 aus drei Netzen nicht erreichbar, Ausfall beim Anbieter; Versuch bleibt offen. bagljae: antwortet wieder.
+- aerztezeitung: Server 195.128.8.58 aus drei Netzen nicht erreichbar, Ausfall beim Anbieter; Versuch bleibt offen. bagljae: aus Deutschland erreichbar (unter 2 s), von GitHub aus weiter ETIMEDOUT, Umweg teils über 20 s – vermutlich Sperre für Zugriffe aus dem Ausland; Versuch bleibt offen.
 - Umweg (Cloudflare-Dienst): 25 fehlende Adressen der Ende November ergänzten Quellen nachgetragen (59 → 84).
 
 ## 2026-12-28 · Qualitätsprüfung

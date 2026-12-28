@@ -2,7 +2,7 @@
   "info": "Notizen des Qualitätsmanagers für die Verwaltung (docs/verwaltung.html). Format und Regeln: QUALITAET.md, Abschnitt „Notizen“. Prüfen: node werkzeuge/qm-notiz.mjs pruefen",
   "lauf": {
     "datum": "2026-12-28",
-    "kurz": "Alle eingeschalteten Quellen laufen, nur die Ärzte Zeitung ist seit Weihnachten nicht erreichbar. Die beiden Lücken aus der Stichprobe (Deutscher Verein, jugendgerecht.de) sind seit dem 28.12. behoben, der Alarm zum Stundenabruf war ein Messfehler.",
+    "kurz": "Alle eingeschalteten Quellen laufen, nur die Ärzte Zeitung und die BAG Landesjugendämter sind seit Weihnachten nicht abrufbar. Die beiden Lücken aus der Stichprobe (Deutscher Verein, jugendgerecht.de) sind behoben, der Alarm zum Stundenabruf war ein Messfehler.",
     "geprueft": "84 Quellen (81 in Ordnung, 3 pausiert zu Beginn), 8 in der Stichprobe: 6 aktuell, 2 mit Lücke",
     "erledigt": [
       "Ärzte Zeitung und BAG Landesjugendämter wieder eingeschaltet (die Pause kam vor Ablauf einer Woche Ausfall)",
@@ -18,7 +18,7 @@
   "laeufe": [
     {
       "datum": "2026-12-28",
-      "kurz": "Alle eingeschalteten Quellen laufen, nur die Ärzte Zeitung ist seit Weihnachten nicht erreichbar. Die beiden Lücken aus der Stichprobe (Deutscher Verein, jugendgerecht.de) sind seit dem 28.12. behoben, der Alarm zum Stundenabruf war ein Messfehler.",
+      "kurz": "Alle eingeschalteten Quellen laufen, nur die Ärzte Zeitung und die BAG Landesjugendämter sind seit Weihnachten nicht abrufbar. Die beiden Lücken aus der Stichprobe (Deutscher Verein, jugendgerecht.de) sind behoben, der Alarm zum Stundenabruf war ein Messfehler.",
       "erledigt": 8,
       "notizen": 1
     },
@@ -59,10 +59,10 @@
       "zuletzt": "2026-12-28",
       "id": "quellen-netzausfall-aerztezeitung-bagljae",
       "bereich": "quelle",
-      "titel": "Ärzte Zeitung seit dem 26.12. nicht erreichbar",
-      "lage": "Der Server der Ärzte Zeitung nimmt keine Verbindung an, auch nicht aus anderen Netzen. Der Ausfall liegt also beim Anbieter, nicht bei unserem Abruf. Die BAG Landesjugendämter antwortet seit dem 28.12. wieder.",
-      "versucht": "Abrufe von GitHub und aus zwei weiteren Netzen: überall Zeitüberschreitung schon beim Verbindungsaufbau.",
-      "vorschlag": "Nichts zu entscheiden. Nächste Woche prüfe ich erneut und pausiere die Quelle, falls sie dann noch ausfällt. Bis dahin kann die Ampel rot sein.",
+      "titel": "Ärzte Zeitung und BAG Landesjugendämter seit Weihnachten nicht abrufbar",
+      "lage": "Der Server der Ärzte Zeitung nimmt nirgends eine Verbindung an, der Ausfall liegt also beim Anbieter. Die Seite der BAG Landesjugendämter antwortet aus Deutschland sofort, von GitHub aus aber nicht; vermutlich sperrt der Anbieter Zugriffe aus dem Ausland. Verpasst wurde bei der BAG bisher nichts, sie veröffentlicht selten.",
+      "versucht": "Abrufe von GitHub, aus Deutschland und über den Umweg bei Cloudflare. Der Umweg erreicht die BAG nur aus Deutschland zuverlässig, die Ärzte Zeitung gar nicht.",
+      "vorschlag": "Nächste Woche erneut prüfen. Bleibt die BAG für GitHub gesperrt, den Umweg fest in Europa laufen lassen (kleine Änderung am Cloudflare-Dienst) oder die Quelle pausieren. Bis dahin kann die Ampel rot sein.",
       "aufwand": "klein",
       "dringend": false
     }
