@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-28T20:38:00.727Z",
+ "stand": "2026-12-28T21:41:59.808Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 143,
+   "treffer": 142,
    "zustand": "ok",
-   "hinweis": "unauffällig – 143 Treffer"
+   "hinweis": "unauffällig – 142 Treffer"
   },
   {
    "id": "merkurist",
@@ -469,7 +469,7 @@
    "ok": false,
    "treffer": 0,
    "zustand": "gestoert",
-   "hinweis": "Abruf seit 5 Läufen fehlerhaft: www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)"
+   "hinweis": "Abruf seit 6 Läufen fehlerhaft: www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)"
   },
   {
    "id": "dksb",
@@ -719,7 +719,7 @@
    "ok": false,
    "treffer": 0,
    "zustand": "gestoert",
-   "hinweis": "Abruf seit 5 Läufen fehlerhaft: www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
+   "hinweis": "Abruf seit 6 Läufen fehlerhaft: www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
   },
   {
    "id": "dbdd",
