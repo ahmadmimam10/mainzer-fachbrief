@@ -4,6 +4,8 @@ Protokoll der Quellenreparaturen durch die Morgenroutine (REDAKTION.md, Abschnit
 Neueste Einträge oben, eine Zeile je Quelle und Eingriff:
 `- JJJJ-MM-TT · <id> · was geändert wurde (alt → neu) · Ergebnis`
 
+- 2026-12-28 · bagljae · aktiv → false · pausiert: seit über 100 Stunden ETIMEDOUT (auch über den Umweg), offline nicht reparierbar; im Januar erneut prüfen
+- 2026-12-28 · aerztezeitung · aktiv → false · pausiert: seit über 90 Stunden Verbindungs-Timeout (auch über den Umweg), offline nicht reparierbar; im Januar erneut prüfen
 - 2026-12-04 · ratsinfo · nicht geändert · Probe offline: Seite lädt, zeigt im Dezember nur Klimaschutzbeirat und Vergabeausschuss (kein gesuchtes Gremium); keine Strukturstörung, Leser unverändert
 
 ## 2026-12-21 · Qualitätsprüfung

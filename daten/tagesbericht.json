@@ -1,6 +1,41 @@
 {
  "berichte": [
   {
+   "datum": "2026-12-28",
+   "erstellt": "2026-12-28T04:08:31.415Z",
+   "weg": "morgenlauf",
+   "ampel": "achtung",
+   "kurz": "Lief, mit einem Hinweis: Abruf.",
+   "punkte": [
+    {
+     "t": "Abruf",
+     "a": "achtung",
+     "x": "Stand von 02:07 Uhr (3 Stunden vor der Ausgabe), kam über GitHubs Zeitplan. 81 von 83 Quellen in Ordnung, gestört: bagljae, aerztezeitung. 116 Kandidaten gesichtet. Volle Abrufe in den 24 Stunden davor: 9."
+    },
+    {
+     "t": "Ausgabe",
+     "a": "gut",
+     "x": "Erschienen um 05:08 Uhr. Jugendhilfeplanung 3 (davon 3 Hintergrund) · Frühe Hilfen 3 (davon 3 Hintergrund) · Quartiermanagement 3 (davon 3 Hintergrund) · Drogenhilfe 3 (davon 3 Hintergrund)."
+    },
+    {
+     "t": "Was geht?",
+     "a": "gut",
+     "x": "7 Einträge, davon 3 Tipps. Fußball: FC Barcelona, Real Madrid."
+    },
+    {
+     "t": "Podcast",
+     "a": "gut",
+     "x": "Ausgesetzt: An diesem Montag erscheint auf Wunsch des Herausgebers keine Folge (Verwaltung, Podcast-Themen)."
+    },
+    {
+     "t": "Verbrauch",
+     "a": "gut",
+     "x": "Morgenausgabe: etwa 9 % des 5-Stunden-Kontingents im 20-€-Tarif (Schätzung; 197 Tsd. Tokens neu gelesen, 34 Tsd. geschrieben, 7 Minuten)."
+    }
+   ],
+   "redaktion": "Zwischen den Jahren gab es in den Kandidaten nichts Tragfähiges, alle vier Ressorts bestehen heute aus Hintergrundstücken. Mehrere Seiten ließen sich nicht öffnen (unter anderem berlin.de, bundesregierung.de, aerzteblatt.de, ubskm.de). Ärzte Zeitung und die Landesjugendämter waren seit Tagen nicht erreichbar und sind pausiert, bitte im Januar wieder prüfen. Spanien und Ägypten spielen im Zeitraum nach meinem Stand nicht, beim Kino passte kein Start."
+  },
+  {
    "datum": "2026-12-25",
    "erstellt": "2026-12-25T04:08:50.058Z",
    "weg": "morgenlauf",
