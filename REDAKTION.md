@@ -245,12 +245,18 @@ Englische Quellen (z. B. EUDA): `titel`, `kurz` und `bedeutung` auf Deutsch schr
   Ressort verschieden sein, weil dieselbe Nachricht für jedes Fach etwas anderes heißt. Maßstab bleibt das Profil des
   Ressorts: nicht kopieren, nur um zu füllen. Fast immer in beide gehören: **Kita** (Kita-Gesetze, Kita-Plätze, Schließung
   einer Kita, Kita-Fachkräfte und Studien dazu, Prognosen zu Kinderzahlen) und Familienleistungen (Elterngeld,
-  Unterhaltsvorschuss) – Jugendhilfeplanung **und** Frühe Hilfen; Mainzer Haushalt und Schulen – Jugendhilfeplanung **und**
-  Quartiermanagement.
+  Unterhaltsvorschuss), Gesetzentwürfe zum Familienrecht (Verfahren vor dem Familiengericht, Unterhalt) und Kinderbetreuung
+  für berufstätige Eltern – Jugendhilfeplanung **und** Frühe Hilfen; Mainzer Haushalt und Schulen – Jugendhilfeplanung
+  **und** Quartiermanagement.
 - **Forderungen und Appelle** von Verbänden, Stiftungen, Initiativen oder Parteien: Allgemeine Forderungen ohne konkreten
   Anlass bleiben draußen (Kinderrechte ins Grundgesetz, mehr Mitbestimmung, Zehn-Punkte-Pläne). Stellungnahmen zu einem
   laufenden Vorhaben – Gesetzentwurf, Reform, Haushalt, Kürzung bei Leistungen für Familien und junge Menschen (Elterngeld,
   Regelsätze, Unterhaltsvorschuss, Startchancen) – gehören dagegen hinein, meist als `kurz`.
+- **Haushalt und Finanzen von Land und Kommunen** gehören in die Jugendhilfeplanung (Profil: Haushaltslage und
+  Finanzierung), meist als `kurz`: der Landeshaushalt Rheinland-Pfalz (Einbringung, Beratung, Beschluss, neue Schulden),
+  Kürzungen des Landes bei den Kommunen und die Kritik daran, Städtetag, Finanzausgleich, die Finanzlage der Stadt Mainz –
+  auch an Folgetagen, solange es Neues gibt. Nicht: Haushalte anderer Länder, Defizite einzelner anderer Städte. In der
+  Drogenhilfe nur sparsam (siehe Profil: nicht jede allgemeine Haushaltszahl).
 - **Aktionen und Mitmachformate** von Ministerien, Verbänden und Initiativen (Schulstunden, Lese- und Adventsaktionen,
   Mitmach- und Ideenwettbewerbe) bleiben draußen – ihr Start ebenso wie ihre Teilnehmerzahlen. Hinein gehört eine Aktion nur,
   wenn sie eine fachliche Neuigkeit trägt (Stellungnahme zu einem laufenden Vorhaben, neue Daten) oder in Mainz stattfindet.
