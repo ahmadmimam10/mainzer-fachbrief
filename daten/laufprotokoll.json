@@ -1,15 +1,5 @@
 [
  {
-  "zeit": "2026-12-08T17:14:52.927Z",
-  "anlass": "zeitplan",
-  "ergebnis": "ok",
-  "exitcode": 0,
-  "zusammenfassung": "33 neue Kandidaten (1 verworfen), 1 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört.",
-  "auffaellig": [
-   "33 neue Kandidaten (1 verworfen), 1 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört."
-  ]
- },
- {
   "zeit": "2026-12-08T21:08:44.328Z",
   "anlass": "zeitgeber",
   "ergebnis": "ok",
@@ -1785,6 +1775,18 @@
    "✗ bagljae                  0 gefunden,   0 neu  ⚠ www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)",
    "✗ aerztezeitung            0 gefunden,   0 neu  ⚠ www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "11 neue Kandidaten (0 verworfen), 3 Sitzungstermine, 2 Quellen mit Fehlern. Zustand: 81 ok, 2 auffällig, 0 gestört."
+  ]
+ },
+ {
+  "zeit": "2026-12-28T10:28:13.428Z",
+  "anlass": "zeitplan",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "6 neue Kandidaten (0 verworfen), 3 Sitzungstermine, 2 Quellen mit Fehlern. Zustand: 81 ok, 2 auffällig, 0 gestört.",
+  "auffaellig": [
+   "✗ bagljae                  0 gefunden,   0 neu  ⚠ www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)",
+   "✗ aerztezeitung            0 gefunden,   0 neu  ⚠ www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "6 neue Kandidaten (0 verworfen), 3 Sitzungstermine, 2 Quellen mit Fehlern. Zustand: 81 ok, 2 auffällig, 0 gestört."
   ]
  }
 ]
