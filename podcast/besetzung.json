@@ -41,6 +41,32 @@
         "similarity": 0.9,
         "clone_strength": 1
       },
+      "klang": {
+        "hinweis": "Klangkorrektur beim Abmischen (Frequenz: Dezibel), nimmt dem Stimmklon die Dämpfung",
+        "kurve": {
+          "60": 0.0,
+          "100": -0.88,
+          "125": -3.5,
+          "200": -5.25,
+          "250": -3.94,
+          "350": 0.0,
+          "630": 0.0,
+          "1000": 0.44,
+          "1300": 3.5,
+          "1600": 7.0,
+          "2100": 7.0,
+          "2700": 7.44,
+          "3300": 9.19,
+          "4200": 10.94,
+          "5200": 10.94,
+          "6500": 10.5,
+          "8000": 9.19,
+          "10000": 8.75,
+          "12500": 7.88,
+          "14500": 5.25,
+          "17000": 0.0
+        }
+      },
       "nurAufWunsch": true,
       "redeprofil": "podcast/figuren/ahmed.md",
       "rhythmus": {
