@@ -219,6 +219,7 @@ button{font:inherit;color:inherit}
 .bb .pc-glaube li{margin:0;padding:0;font:480 16.5px/1.36 "Fraunces",serif;letter-spacing:-.012em;text-wrap:pretty}
 .bb .pc-themen{margin:auto 0 0;padding-top:12px;border-top:1.5px solid color-mix(in srgb,var(--tinte) 9%,transparent);font:450 13.5px/1.45 "Bricolage Grotesque",var(--sans);opacity:.66}
 [data-thema="dunkel"] .pc-kopfbild{box-shadow:0 0 0 4px var(--pap),0 10px 22px -12px rgba(0,0,0,.7)}
+@media (min-width:1041px){.pc-figur:last-child:nth-child(odd){grid-column:1/-1}.pc-figur:last-child:nth-child(odd) .pc-ueber{max-width:62em}}
 @media (max-width:1040px){.pc-figuren{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){
   .pc-runde{margin-top:44px}

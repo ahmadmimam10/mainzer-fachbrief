@@ -75,6 +75,8 @@ if (meta.id !== undefined) {
     if (name) NAMEN.push(...new Set([name, vorname, name.split(/\s+/).pop()].filter((n) => n.length > 1)));   // auch den Gast nicht mit Namen anreden
   } else if (meta.gast === EIGEN) fehler.push(`Einen eigenen Gast (${EIGEN}) gibt es nur, wenn der Herausgeber ihn beim Thema in der Verwaltung beschrieben hat – sonst moderiert jemand aus der Besetzung mit: ${WAEHLBAR.join(', ')}.`);
   else if (!meta.gast || !WAEHLBAR.includes(meta.gast)) fehler.push(`folge.json: „gast“ muss eine Figur mit Stimme aus podcast/besetzung.json sein: ${WAEHLBAR.join(', ')}.`);
+  // Figuren mit „nurAufWunsch“ (Ahmed, eine echte Person) wählt die Redaktion nie von sich aus
+  if (FIGUREN[meta.gast]?.nurAufWunsch && (thema || {}).gast !== meta.gast) fehler.push(`${FIGUREN[meta.gast].name} moderiert nur mit, wenn der Herausgeber es beim Thema in der Verwaltung eingetragen hat – sonst jemand anderen wählen (LEITFADEN Abschnitt 2, „Redeprofile“).`);
   const tempoVon = (k) => k === EIGEN ? (POOL[gf.stimme] || {}).tempo || 1 : FIGUREN[k].tempo || 1;
   const soll = Object.fromEntries([GASTGEBER, meta.gast].filter((k) => FIGUREN[k] || (k === EIGEN && eigen)).map((k) => [k, tempoVon(k)]));
   const ok = meta.tempo && typeof meta.tempo === 'object' && Object.keys(soll).every((k) => meta.tempo[k] > 0.9 && meta.tempo[k] < 1.12);
@@ -118,6 +120,7 @@ if (skript) {
     if (!m || z.startsWith('#')) return;
     if (![GASTGEBER, meta.gast].includes(m[2])) { fehler.push(`${wo}: „${m[2]}“ spricht hier nicht mit – in dieser Folge nur ${GASTGEBER} und der Gast ${meta.gast || '(folge.json → gast)'}.`); return; }
     if (!m[1]) sprecher.add(m[2]);
+    if (FIGUREN[m[2]]?.regler && /\[[^\]]*(sigh|groan|exhale|breath|gasp)[^\]]*\]/i.test(m[3])) fehler.push(`${wo}: keine Seufzer bei ${FIGUREN[m[2]].name} – Regieanweisung entfernen (${FIGUREN[m[2]].redeprofil || 'Redeprofil'}).`);
     const gesprochen = m[3].replace(/\[[^\]]*\]/g, ' ');
     if (/[§%€]/.test(gesprochen)) fehler.push(`${wo}: Zeichen § % € ausschreiben („Paragraf“, „Prozent“, „Euro“).`);
     if (/\b(Abs|Nr|bzw|ca|ggf|usw|vgl|inkl|evtl)\.|\b[zZ]\.\s?[bB]\.|\bd\.\s?h\./.test(gesprochen)) fehler.push(`${wo}: Abkürzung ausschreiben (Absatz, Nummer, beziehungsweise, zum Beispiel …).`);

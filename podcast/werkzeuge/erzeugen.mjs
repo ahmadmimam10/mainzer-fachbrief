@@ -32,6 +32,10 @@ const E = {
   seed: Number(wert('--seed', '4711')),
 };
 
+// Eigene Stimm-Einstellungen einer Figur (besetzung.json → „regler“, zum Beispiel für einen Stimmklon). Die Dialog-Schnittstelle kennt nur
+// eine Einstellung je Anfrage: Spricht so eine Figur mit, gelten ihre Werte für die ganze Folge.
+let REGLER = null;
+
 // ---------- Skript lesen ----------
 // NAME: Text | +NAME: Einwurf | ## Abschnitt | #> musik NAME | #@ Aussage | Quelle | Link | # Kommentar
 function lies(text) {
@@ -126,11 +130,11 @@ const teilDatei = (n, endung = 'mp3') => join(AUDIO, `teil-${nr2(n)}.${endung}`)
 const einwurfDatei = (w, endung = 'mp3') => join(AUDIO, `einwurf-${nr2(w.nr)}-${w.sprecher.toLowerCase()}.${endung}`);
 const gibt = async (p) => access(p).then(() => true, () => false);
 const warte = (ms) => new Promise((r) => setTimeout(r, ms));
-const signatur = (inputs) => createHash('sha1').update(JSON.stringify({ inputs, m: E.modell, s: E.stabilitaet, f: E.format })).digest('hex').slice(0, 12);
+const signatur = (inputs) => createHash('sha1').update(JSON.stringify({ inputs, m: E.modell, s: E.stabilitaet, f: E.format, ...(REGLER ? { r: REGLER } : {}) })).digest('hex').slice(0, 12);
 
 // ---------- ElevenLabs ----------
 async function erzeuge(inputs, seed, vorherIds, schluessel) {
-  const body = { inputs, model_id: E.modell, language_code: 'de', settings: { stability: E.stabilitaet }, seed };
+  const body = { inputs, model_id: E.modell, language_code: 'de', settings: { stability: E.stabilitaet, ...(REGLER || {}) }, seed };
   if (vorherIds?.length) body.previous_request_ids = vorherIds.slice(-3);
   for (let versuch = 1; versuch <= 4; versuch++) {
     const res = await fetch(`${API}?output_format=${E.format}`, {
@@ -200,6 +204,7 @@ async function main() {
   if (await gibt(join(WERKSTATT, 'besetzung.json'))) {
     const besetzung = JSON.parse(await readFile(join(WERKSTATT, 'besetzung.json'), 'utf8'));
     for (const [k, f] of Object.entries(besetzung.figuren || {})) if (!stimmen[k] && f.stimme) stimmen[k] = f.stimme;
+    for (const s of sprecher) if ((besetzung.figuren || {})[s]?.regler) REGLER = { ...REGLER, ...besetzung.figuren[s].regler };
     // Eigener Gast (folge.json → "gast": "GAST", "gastFigur": { "stimme": <Schlüssel aus „gaststimmen“> })
     const meta = JSON.parse(await readFile(join(FOLGE, 'folge.json'), 'utf8').catch(() => '{}'));
     const gs = meta.gast === 'GAST' && meta.gastFigur && (besetzung.gaststimmen || {})[meta.gastFigur.stimme];

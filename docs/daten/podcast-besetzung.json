@@ -16,6 +16,24 @@
    "farbe": 0,
    "bild": "bilder/figuren/jonas.webp?v=8f99121e"
   },
+  "AHMED": {
+   "name": "Ahmed",
+   "rolle": "Macher des Boniblatts",
+   "ort": "nach Feierabend",
+   "kurz": "Freund von Jonas und Macher des Boniblatts – reflektiert mit ihm nach Feierabend, entspannt, nimmt gern Umwege und Regeln nicht so wichtig",
+   "themen": [
+    "Rückblick",
+    "Grundsatzfragen",
+    "Neue Ideen"
+   ],
+   "vorstellung": "Ahmed hat das Boniblatt gemacht. Hier ist er als Freund von Jonas dabei: Nach Feierabend sitzen die beiden zusammen und denken noch mal über alles nach. Ahmed ist entspannt, nimmt gern Umwege und fängt am liebsten etwas Neues an. Regeln hält er für nicht so wichtig. Für Jonas, der alles dreimal prüft, ist das manchmal anstrengend.",
+   "glaubenssaetze": [
+    "No risk, no fun.",
+    "Umwege lohnen sich. Sonst erkennt man nie was Neues."
+   ],
+   "farbe": 4,
+   "bild": "bilder/figuren/ahmed.webp?v=e967944e"
+  },
   "LAILA": {
    "name": "Laila",
    "rolle": "Jugendhilfeplanung",
