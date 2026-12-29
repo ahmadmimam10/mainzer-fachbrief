@@ -1,6 +1,36 @@
 {
  "berichte": [
   {
+   "datum": "2026-12-29",
+   "erstellt": "2026-12-29T04:03:30.649Z",
+   "weg": "morgenlauf",
+   "ampel": "achtung",
+   "kurz": "Lief, mit einem Hinweis: Abruf.",
+   "punkte": [
+    {
+     "t": "Abruf",
+     "a": "achtung",
+     "x": "Stand von 02:38 Uhr (2,4 Stunden vor der Ausgabe), kam über GitHubs Zeitplan. 81 von 83 Quellen in Ordnung, gestört: bagljae, aerztezeitung. 90 Kandidaten gesichtet. Volle Abrufe in den 24 Stunden davor: 8."
+    },
+    {
+     "t": "Ausgabe",
+     "a": "gut",
+     "x": "Erschienen um 05:03 Uhr. Jugendhilfeplanung 4 · Frühe Hilfen 3 (davon 2 Hintergrund) · Quartiermanagement 3 · Drogenhilfe 3."
+    },
+    {
+     "t": "Was geht?",
+     "a": "gut",
+     "x": "8 Einträge, davon 3 Tipps. Fußball: FC Barcelona, Real Madrid."
+    },
+    {
+     "t": "Verbrauch",
+     "a": "gut",
+     "x": "Morgenausgabe: etwa 4 % des 5-Stunden-Kontingents im 20-€-Tarif (Schätzung; 121 Tsd. Tokens neu gelesen, 13 Tsd. geschrieben, 2,1 Minuten)."
+    }
+   ],
+   "redaktion": "Die Kandidatenlage war zwischen den Jahren dünn; bei den Frühen Hilfen tragen zwei Hintergrundstücke das Ressort. Zwei Seiten ließen sich nicht öffnen (ces.tech und awo.org); der CES-Termin beruht deshalb auf der Websuche. Spanien und Ägypten haben nach meinem Stand kein Spiel im Zeitraum, bei Kino, Streaming und neuen Spielen passte nichts. Ärzte Zeitung und Landesjugendämter sind wieder eingeschaltet, werden aber noch als gestört geführt."
+  },
+  {
    "datum": "2026-12-28",
    "erstellt": "2026-12-28T04:08:31.415Z",
    "weg": "morgenlauf",
