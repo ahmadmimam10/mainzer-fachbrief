@@ -205,6 +205,7 @@ async function main() {
     const besetzung = JSON.parse(await readFile(join(WERKSTATT, 'besetzung.json'), 'utf8'));
     for (const [k, f] of Object.entries(besetzung.figuren || {})) if (!stimmen[k] && f.stimme) stimmen[k] = f.stimme;
     for (const s of sprecher) if ((besetzung.figuren || {})[s]?.regler) REGLER = { ...REGLER, ...besetzung.figuren[s].regler };
+    if (REGLER && !hat('--format')) E.format = 'mp3_44100_192';   // eigene Regler = Stimmklon mit Klangkorrektur: angehobene Höhen brauchen die bessere Tonqualität
     // Eigener Gast (folge.json → "gast": "GAST", "gastFigur": { "stimme": <Schlüssel aus „gaststimmen“> })
     const meta = JSON.parse(await readFile(join(FOLGE, 'folge.json'), 'utf8').catch(() => '{}'));
     const gs = meta.gast === 'GAST' && meta.gastFigur && (besetzung.gaststimmen || {})[meta.gastFigur.stimme];

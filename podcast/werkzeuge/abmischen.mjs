@@ -66,22 +66,21 @@ const tempoRegel = (t) => (sprecher) => {
   return 1;
 };
 
-// Klang je Stimme (podcast/besetzung.json → figuren → "klang": { "kurve": { Hz: dB } }): Kurve, S-Laute bremsen, Raum trocknen, leicht verdichten.
-// Die Schwellen gelten für −22 LUFS am Eingang. firequalizer verschiebt um KLANG_VERZUG Sekunden, das wird wieder abgeschnitten.
+// Klang je Stimme (podcast/besetzung.json → figuren → "klang": { "kurve": { Hz: dB } }): eine feste Klangfarbe, sonst nichts. Filter, die sich im
+// Verlauf bewegen (Gate, Kompressor, Nachhall-Abzug), klangen abgehackt oder wie unter Wasser (Rückmeldung vom 29.12.2026).
+// firequalizer verschiebt um KLANG_VERZUG Sekunden, das wird wieder abgeschnitten.
 const KLANG_VERZUG = 0.03;
-const klangKette = (kurve) => `highpass=f=70,firequalizer=gain_entry='${Object.entries(kurve).map(([f, g]) => `entry(${f},${g})`).join(';')}':delay=${KLANG_VERZUG}:accuracy=5,`
-  + 'adynamicequalizer=threshold=8:dfrequency=6800:dqfactor=1.2:tfrequency=6800:tqfactor=1.0:attack=2:release=60:ratio=3:range=8:mode=cutabove,'
-  + 'agate=threshold=0.03:ratio=1.8:attack=4:release=70:range=0.2:knee=6:detection=rms,acompressor=threshold=-26dB:ratio=1.8:attack=12:release=160:knee=6';
-// Filter für ein Stück der Länge d: anheben auf −22 LUFS, korrigieren, zurück auf die alte Lautheit; Länge bleibt gleich
-const klangStueck = (k, d) => `aresample=44100,aformat=sample_fmts=fltp:channel_layouts=mono,volume=${k.vor.toFixed(2)}dB,apad=pad_dur=0.1,${klangKette(k.kurve)},atrim=start=${KLANG_VERZUG}:duration=${d.toFixed(4)},asetpts=PTS-STARTPTS,volume=${k.nach.toFixed(2)}dB`;
-// Lautheit einer Figur in einem Teil vor und nach der Korrektur messen → Pegel davor und danach
+const KLANG_LUFT = -4;          // Folgen mit so einer Figur laufen für alle Stimmen 4 dB leiser in die Endmischung: Der Summen-Kompressor greift weniger, die Stimme bleibt lebendig
+const klangKette = (kurve) => `highpass=f=60,firequalizer=gain_entry='${Object.entries(kurve).map(([f, g]) => `entry(${f},${g})`).join(';')}':delay=${KLANG_VERZUG}:accuracy=5`;
+// Filter für ein Stück der Länge d: Klangfarbe, dann zurück auf die alte Lautheit; Länge bleibt gleich
+const klangStueck = (k, d) => `aresample=44100,aformat=sample_fmts=fltp:channel_layouts=mono,apad=pad_dur=0.1,${klangKette(k.kurve)},atrim=start=${KLANG_VERZUG}:duration=${d.toFixed(4)},asetpts=PTS-STARTPTS,volume=${k.pegel.toFixed(2)}dB`;
+// Lautheit einer Figur in einem Teil vor und nach der Korrektur messen → Ausgleich, damit sie so laut bleibt wie aufgenommen
 function klangPegel(mp3, stuecke, kurve) {
   const wahl = `aselect='${stuecke.map((s) => `between(t,${s.von.toFixed(3)},${s.bis.toFixed(3)})`).join('+')}',asetpts=N/SR/TB,aresample=44100,aformat=sample_fmts=fltp:channel_layouts=mono`;
   const misst = (af) => { const m = [...ff(['-i', mp3, '-af', `${af},ebur128=framelog=quiet`, '-f', 'null', '-']).matchAll(/I:\s+(-?[\d.]+) LUFS/g)].pop(); return m ? +m[1] : NaN; };
   const vorher = misst(wahl);
   if (!(vorher > -50)) return null;   // zu kurz oder zu leise zum Messen
-  const vor = -22 - vorher, danach = misst(`${wahl},volume=${vor.toFixed(2)}dB,${klangKette(kurve)}`);
-  return { kurve, vor, nach: vorher - danach };
+  return { kurve, pegel: vorher - misst(`${wahl},${klangKette(kurve)}`) };
 }
 
 // Sprechzeit jeder Zeile eines Teils: erstes bis letztes gesprochenes Zeichen (Regieanweisungen in [ ] zählen nicht)
@@ -130,15 +129,16 @@ function tempoTeil(t, info, mp3, tempo, d, klang = {}) {
   let pos = 0;
   for (const s of stuecke) { s.neu = pos; pos += (s.bis - s.von) / s.tempo; }
   const zeilenTempo = z.map((x) => ({ ...x, sprecher: t.zeilen[x.i]?.sprecher, tempo: tempo(t.zeilen[x.i]?.sprecher) }));
-  if (stuecke.every((s) => s.tempo === 1 && !s.klang)) return { datei: mp3, zt: (sek) => sek, zeilen: zeilenTempo, temp: false };
+  const luft = Object.keys(klang).length ? `,aresample=44100,aformat=sample_fmts=fltp:channel_layouts=mono,volume=${KLANG_LUFT}dB` : '';
+  if (!luft && stuecke.every((s) => s.tempo === 1)) return { datei: mp3, zt: (sek) => sek, zeilen: zeilenTempo, temp: false };
   const ziel = join(AUDIO, `_teil-${nr2(t.nr)}-tempo.wav`);
   const f = [`[0:a]asplit=${stuecke.length}${stuecke.map((_, j) => `[s${j}]`).join('')}`];
   stuecke.forEach((s, j) => {
     const neu = (s.bis - s.von) / s.tempo;
-    f.push(`[s${j}]atrim=start=${s.von.toFixed(4)}:end=${s.bis.toFixed(4)},asetpts=PTS-STARTPTS${s.klang ? `,${klangStueck(s.klang, s.bis - s.von)}` : stuecke.some((x) => x.klang) ? ',aresample=44100,aformat=sample_fmts=fltp:channel_layouts=mono' : ''}${s.tempo !== 1 ? `,atempo=${s.tempo}` : ''},afade=t=in:d=0.004,afade=t=out:st=${Math.max(0, neu - 0.004).toFixed(4)}:d=0.004[o${j}]`);
+    f.push(`[s${j}]atrim=start=${s.von.toFixed(4)}:end=${s.bis.toFixed(4)},asetpts=PTS-STARTPTS${s.klang ? `,${klangStueck(s.klang, s.bis - s.von)}` : ''}${luft}${s.tempo !== 1 ? `,atempo=${s.tempo}` : ''},afade=t=in:d=0.004,afade=t=out:st=${Math.max(0, neu - 0.004).toFixed(4)}:d=0.004[o${j}]`);
   });
   f.push(`${stuecke.map((_, j) => `[o${j}]`).join('')}concat=n=${stuecke.length}:v=0:a=1[aus]`);
-  ff(['-i', mp3, '-filter_complex', f.join(';'), '-map', '[aus]', '-ar', '44100', '-c:a', 'pcm_s16le', ziel]);
+  ff(['-i', mp3, '-filter_complex', f.join(';'), '-map', '[aus]', '-ar', '44100', '-c:a', luft ? 'pcm_f32le' : 'pcm_s16le', ziel]);   // Fließkomma: angehobene Höhen dürfen nicht übersteuern
   const faktor = laenge(ziel) / pos; // atempo rundet minimal – Abweichung gleichmäßig verteilen
   const zt = (sek) => {
     const s = stuecke.find((x) => sek < x.bis) || stuecke[stuecke.length - 1];
@@ -287,7 +287,7 @@ async function main() {
   const misch = ['[sprache]'];
   einwuerfe.forEach((w, j) => {
     const wk = klang[w.sprecher]?.pegel;
-    f.push(`[${ein.length}:a]atrim=start=${w.von.toFixed(3)}:end=${w.bis.toFixed(3)},asetpts=PTS-STARTPTS${wk ? `,${klangStueck(wk, w.bis - w.von)}` : ''}${w.tempo !== 1 ? `,atempo=${w.tempo}` : ''},aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo,volume=${EINWURF_DB}dB,adelay=${Math.round(w.bei * 1000)}:all=1[e${j}]`);
+    f.push(`[${ein.length}:a]atrim=start=${w.von.toFixed(3)}:end=${w.bis.toFixed(3)},asetpts=PTS-STARTPTS${wk ? `,${klangStueck(wk, w.bis - w.von)}` : ''}${Object.keys(klang).length ? `,volume=${KLANG_LUFT}dB` : ''}${w.tempo !== 1 ? `,atempo=${w.tempo}` : ''},aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo,volume=${EINWURF_DB}dB,adelay=${Math.round(w.bei * 1000)}:all=1[e${j}]`);
     ein.push(w.mp3); misch.push(`[e${j}]`);
   });
   musikSpur.forEach((m, j) => {
