@@ -151,13 +151,29 @@ Für eine ganze Folge mit etwa 1.500 Wörtern Redeanteil, sonst entsprechend wen
 
 ## 7. Gefühl, Regie und Stimme
 
-Grundton entspannt und freundlich, beim Erzählen lebhafter. Trockener Humor, gern über sich selbst.
+Grundton entspannt und freundlich. Trockener Humor, gern über sich selbst.
 
-- Tags: `[calm]` `[warmly]` `[thoughtful]` `[curious]` `[matter-of-fact]`, je Minute höchstens ein `[slightly amused]`. Kein Lachen, kein Flüstern.
-- **Nie Seufzer:** kein `[sighs]`, `[groans]`, `[exhales]` oder Ähnliches.
+Gemessen an rund 700 Sprechstücken aus seinem Interview (29.12.2026). Seine Grundlinie ist ruhig und fast gerade, nur in jedem zehnten Stück schlägt die Stimme stark nach oben aus. Eine KI betont dagegen jeden Satz groß und geht am Ende runter. Das klingt nach Vorführung, egal welches Gefühl gemeint ist.
+
+| Gefühl | so klingt er | so schreiben |
+|---|---|---|
+| Freude, etwas ist cool | ruhig, eher leiser. Die Freude steckt im Wort, nicht in der Stimme | kein Ausrufezeichen, `[calm]` |
+| Unsicherheit, innere Frage | höher und schneller | `[unsure]` vor genau diesem Satz, dazu wörtliche Rede |
+| Ärger, Unverständnis | hoch auf einem Wort, dann Aufzählung in einem Rutsch | `[incredulous]` oder `[annoyed]`, danach `[flatly]` |
+| andere nachmachen | höher und schneller | wörtliche Rede, kein Tag |
+| Stolz | laut und fest, nicht hoch | `[firmly]` |
+| Staunen | nur im Wort, Stimme bleibt normal | kein Tag oder `[calm]` |
+| abhaken, egal | tief, kurz, beiläufig | `[flatly]`, sehr kurzer Satz |
+
+- **Grundlinie** `[calm]` oder `[matter-of-fact]`. Nur zwei bis vier Stellen je Minute brechen aus, nie an festen Plätzen.
+- **Im Zweifel eine Stufe weniger.** Zu wenig Gefühl klingt noch nach ihm, zu viel sofort künstlich.
+- **Nichts mit Luft in der Stimme.** Geflüstertes, Gehauchtes, Geseufztes und hörbares Atmen kann ElevenLabs noch nicht glaubwürdig. Verboten sind `[sighs]`, `[whispers]`, `[breathes]`, `[exhales]`, `[gasps]`, `[groans]`, `[quietly …]`, `[softly]`, `[amazed]`, `[wistful]`, `[relieved]` und alles in dieser Art. Abgelehnt: „und da ist alles grün“ mit `[quietly amazed]`, zu übertrieben.
+- Keine Ausrufezeichen für Freude. Höchstens eins je Minute, für eine echte Überraschung.
+- Sätze mit Komma und „und“ weiterlaufen lassen, dann fällt die Stimme nicht nach jedem Satz ab.
+- **Jeder Text bekommt einen eigenen Verlauf** (zum Beispiel erst unsicher, dann stolz, oder erst genervt, dann egal). Kein fester Schluss mit `[warmly]`, keine feste Pointe mit `[slightly amused]`.
 - „...“ höchstens einmal je Folge, sonst entstehen lange Pausen.
 - Zahlen ausschreiben.
-- Stimme: „Ahmed - German“, Eleven v4, Stability 0,35, Similarity 0,9, Clone Strength 1, Tempo 4 Prozent schneller, Pausen höchstens 0,8 Sekunden. Im Podcast stehen die Werte in `besetzung.json`.
+- Stimme, Regler und Klang stehen im Skill und für den Podcast in `besetzung.json`.
 
 ## 8. Mit Jonas
 
