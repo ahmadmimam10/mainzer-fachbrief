@@ -96,6 +96,34 @@ Derselbe Gedanke, zweimal geschrieben:
 
 > **Ahmed:** Also ich versteh schon, warum man die Regel gemacht hat, weil irgendwann ist mal was schiefgegangen, und dann hat jemand gesagt, okay, das schreiben wir jetzt auf, damit das nicht noch mal passiert. Und zehn Jahre später sitzt man da und hält sich dran, und keiner weiß mehr, was damals überhaupt war. Und dann frag ich mich schon: Für was genau?
 
+### Stocken und Tempo: er spricht fließend, aber nicht wie ein Muttersprachler
+
+Er überlegt beim Reden. Ohne das klingt er wie ein deutscher Sprecher, zu glatt und zu schnell.
+
+| | Interview | zu flüssige Aufnahme |
+|---|---|---|
+| kleine Pausen mitten im Satz (0,12 bis 0,25 s) | 12 je Minute | 7 |
+| mittlere (0,25 bis 0,45 s) | 5 | 4 |
+| längere (0,45 bis 0,8 s) | 6 | 4 |
+| Wörter am Stück | meist 3 bis 4, selten über 9 | 6, oft 12 |
+| Tempo, langsame und schnelle Stücke | 12 bis 20 Buchstaben je Sekunde | 15 bis 19 |
+
+**Wo er stockt**
+- **Vor dem wichtigen Wort**, das er gerade sucht: „von A1 bis B2 … gelernt“, „auf die verfügbaren Apps … angewiesen“, „gleichzeitig sehr viel … Bestimmtheit“.
+- **Nach kleinen Wörtern**, die er dabei dehnt: und, so, also, dann, ist, der, in.
+- **Vor einem neuen Gedanken**, vor „und“, „weil“, „dass“, „sondern“.
+- Manchmal setzt er neu an: „was, was zu uns passt“, „aus so einem, so einem Laden“. Höchstens zweimal je Minute.
+- **Nicht** in festen Wendungen („wir kommen nach Hause“) und nicht bei jedem zweiten Wort.
+
+**Wo er schnell wird:** bei Bekanntem, Aufzählungen und nachgemachten Leuten. **Wo er langsam wird:** wenn er etwas erklärt oder ihm etwas wichtig ist.
+
+**So schreiben**
+- „…“ vor einem gesuchten Wort, für eine längere Pause. Höchstens drei bis vier je Minute.
+- `[short pause]` für eine mittlere, höchstens drei je Minute.
+- Ein Komma an einer Denkstelle für eine ganz kleine („Und normalerweise, holt sich der Fernseher …“).
+- `[quickly]` und `[slowly]` vor einzelnen Sätzen, zusammen drei bis vier je Minute.
+- Die Zeichen mischen, sonst sind alle Pausen gleich lang. Immer fragen: Worüber denkt er hier nach? Gibt es keine Antwort, keine Pause.
+
 ## 5. Wie er argumentiert: zehn Wege
 
 1. **Vom Ärger zum Ausprobieren.** Was dauert zu lange oder kommt immer wieder, warum ist das so, und warum macht man es nicht einfach mal anders?
@@ -171,7 +199,7 @@ Gemessen an rund 700 Sprechstücken aus seinem Interview (29.12.2026). Seine Gru
 - Keine Ausrufezeichen für Freude. Höchstens eins je Minute, für eine echte Überraschung.
 - Sätze mit Komma und „und“ weiterlaufen lassen, dann fällt die Stimme nicht nach jedem Satz ab.
 - **Jeder Text bekommt einen eigenen Verlauf** (zum Beispiel erst unsicher, dann stolz, oder erst genervt, dann egal). Kein fester Schluss mit `[warmly]`, keine feste Pointe mit `[slightly amused]`.
-- „...“ höchstens einmal je Folge, sonst entstehen lange Pausen.
+- Pausen und Tempowechsel wie in Abschnitt 4, „Stocken und Tempo“.
 - Zahlen ausschreiben.
 - Stimme, Regler und Klang stehen im Skill und für den Podcast in `besetzung.json`.
 
