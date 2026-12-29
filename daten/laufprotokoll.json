@@ -1,16 +1,5 @@
 [
  {
-  "zeit": "2026-12-09T19:29:04.995Z",
-  "anlass": "zeitplan",
-  "ergebnis": "ok",
-  "exitcode": 0,
-  "zusammenfassung": "6 neue Kandidaten (3 verworfen), 1 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört.",
-  "auffaellig": [
-   "    → gestoert: 2 von 2 neuen Links nicht erreichbar (Zeitüberschreitung (10 s)), 5. Lauf in Folge",
-   "6 neue Kandidaten (3 verworfen), 1 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört."
-  ]
- },
- {
   "zeit": "2026-12-09T23:12:31.937Z",
   "anlass": "zeitgeber",
   "ergebnis": "ok",
@@ -1820,6 +1809,21 @@
    "    → gestoert: Abruf seit 9 Läufen fehlerhaft: www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "✗ aidshilfe                0 gefunden,   0 neu  ⚠ www.aidshilfe.de: Zeitüberschreitung | www.aidshilfe.de: Zeitüberschreitung",
    "12 neue Kandidaten (0 verworfen), 3 Sitzungstermine, 6 Quellen mit Fehlern. Zustand: 79 ok, 2 auffällig, 2 gestört."
+  ]
+ },
+ {
+  "zeit": "2026-12-29T10:06:44.700Z",
+  "anlass": "zeitplan",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "2 neue Kandidaten (0 verworfen), 3 Sitzungstermine, 3 Quellen mit Fehlern. Zustand: 81 ok, 0 auffällig, 2 gestört.",
+  "auffaellig": [
+   "✗ bagljae                  0 gefunden,   0 neu  ⚠ www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)",
+   "    → gestoert: Abruf seit 10 Läufen fehlerhaft: www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)",
+   "✗ bgbl                     0 gefunden,   0 neu  ⚠ www.recht.bund.de: Zeitüberschreitung",
+   "✗ aerztezeitung            0 gefunden,   0 neu  ⚠ www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "    → gestoert: Abruf seit 10 Läufen fehlerhaft: www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "2 neue Kandidaten (0 verworfen), 3 Sitzungstermine, 3 Quellen mit Fehlern. Zustand: 81 ok, 0 auffällig, 2 gestört."
   ]
  }
 ]

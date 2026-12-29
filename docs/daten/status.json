@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-29T09:38:18.596Z",
+ "stand": "2026-12-29T10:03:02.452Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 148,
+   "treffer": 147,
    "zustand": "ok",
-   "hinweis": "unauffällig – 148 Treffer"
+   "hinweis": "unauffällig – 147 Treffer"
   },
   {
    "id": "merkurist",
@@ -286,10 +286,10 @@
    "name": "Deutsches Jugendinstitut",
    "kurz": "DJI",
    "ebene": "fach",
-   "ok": false,
-   "treffer": 0,
-   "zustand": "auffaellig",
-   "hinweis": "Abruffehler (1. Lauf in Folge): www.dji.de: HTTP 415"
+   "ok": true,
+   "treffer": 30,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 30 Treffer"
   },
   {
    "id": "difu",
@@ -416,10 +416,10 @@
    "name": "Deutscher Bildungsserver",
    "kurz": "Bildungsserver",
    "ebene": "fach",
-   "ok": false,
-   "treffer": 0,
+   "ok": true,
+   "treffer": 14,
    "zustand": "ok",
-   "hinweis": "letzter Abruf nicht erreichbar (www.bildungsserver.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
+   "hinweis": "unauffällig – 14 Treffer (über den Umweg geholt)"
   },
   {
    "id": "sozial-de",
@@ -469,7 +469,7 @@
    "ok": false,
    "treffer": 0,
    "zustand": "gestoert",
-   "hinweis": "Abruf seit 9 Läufen fehlerhaft: www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)"
+   "hinweis": "Abruf seit 10 Läufen fehlerhaft: www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)"
   },
   {
    "id": "dksb",
@@ -606,10 +606,10 @@
    "name": "Landesstelle für Suchtfragen Rheinland-Pfalz (LIGA) – Aktuelles",
    "kurz": "Landesstelle Sucht RLP",
    "ebene": "land",
-   "ok": false,
-   "treffer": 0,
-   "zustand": "auffaellig",
-   "hinweis": "Abruffehler (1. Lauf in Folge): www.liga-rlp.de: HTTP 415"
+   "ok": true,
+   "treffer": 10,
+   "zustand": "ok",
+   "hinweis": "unauffällig – 10 Treffer"
   },
   {
    "id": "landkreistag-rlp",
@@ -686,10 +686,10 @@
    "name": "Bundesgesetzblatt (recht.bund.de)",
    "kurz": "Bundesgesetzblatt",
    "ebene": "bund",
-   "ok": true,
-   "treffer": 500,
+   "ok": false,
+   "treffer": 0,
    "zustand": "ok",
-   "hinweis": "unauffällig – 500 Treffer"
+   "hinweis": "letzter Abruf nicht erreichbar (www.recht.bund.de: Zeitüberschreitung) – wird beim nächsten Lauf nachgeholt"
   },
   {
    "id": "tagesschau",
@@ -719,7 +719,7 @@
    "ok": false,
    "treffer": 0,
    "zustand": "gestoert",
-   "hinweis": "Abruf seit 9 Läufen fehlerhaft: www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
+   "hinweis": "Abruf seit 10 Läufen fehlerhaft: www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
   },
   {
    "id": "dbdd",
@@ -806,10 +806,10 @@
    "name": "Deutsche Aidshilfe – Meldungen und Pressemitteilungen",
    "kurz": "Deutsche Aidshilfe",
    "ebene": "fach",
-   "ok": false,
-   "treffer": 0,
+   "ok": true,
+   "treffer": 9,
    "zustand": "ok",
-   "hinweis": "letzter Abruf nicht erreichbar (www.aidshilfe.de: Zeitüberschreitung) – wird beim nächsten Lauf nachgeholt"
+   "hinweis": "unauffällig – 9 Treffer"
   },
   {
    "id": "caritas",
@@ -819,7 +819,7 @@
    "ok": true,
    "treffer": 10,
    "zustand": "ok",
-   "hinweis": "unauffällig – 10 Treffer (über den Umweg geholt)"
+   "hinweis": "unauffällig – 10 Treffer"
   },
   {
    "id": "diakonie",
