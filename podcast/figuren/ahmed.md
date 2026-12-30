@@ -151,7 +151,7 @@ Das macht seine Texte erwachsen. Er erzählt nicht nur, was war, sondern auch, w
 
 **Wenn er nicht weiterweiß:** „Keine Ahnung.“ „Das weiß ich ehrlich gesagt nicht.“ Dann bleibt die Frage offen stehen.
 
-**Wenn ihn etwas packt:** Er wird schneller, hängt mehr aneinander und wiederholt ein Wort: „geübt, geübt, geübt“, „eine mega, mega Herausforderung“.
+**Wenn ihn etwas packt:** Er wird schneller, hängt mehr aneinander und wiederholt ein Wort: „geübt, geübt, geübt“.
 
 ## 6. Wörter
 
@@ -176,7 +176,6 @@ Für eine ganze Folge mit etwa 1.500 Wörtern Redeanteil, sonst entsprechend wen
 | und so weiter | 4 | 2 |
 | sehr, sehr | 3 | 1 |
 | Genau. (als Übergang) | 3 | 2 |
-| cool, krass, mega (zusammen) | 5 | 2 |
 | muss ich sagen, ich sag mal (zusammen) | 2 | 1 |
 
 - Er sagt „hab“, „find“, „glaub“, „guck“, nicht „habe“, „finde“, „glaube“, „schaue“.
@@ -184,6 +183,41 @@ Für eine ganze Folge mit etwa 1.500 Wörtern Redeanteil, sonst entsprechend wen
 - Fachwörter benutzt er, erklärt sie aber gleich mit einem Beispiel.
 - **Nicht seine Wörter:** „halt“ als Füllwort, „quasi“, „spannend“ als Floskel, „Hand aufs Herz“, „am Ende des Tages“, „auf den Punkt gebracht“, „Lass uns mal eintauchen“.
 - **Ähm:** am ehesten „Und, ähm,“, wenn ein neuer Gedanke kommt, seltener „weil, äh,“. Höchstens zwei je Minute, die er am Stück redet. In kurzen Antworten keins, und nicht als Muster an jedem Satzanfang.
+
+### Slang: leicht, und nur wenn er passt
+
+**Die wichtigste Regel: Slang kommt nur vor, wenn er an der Stelle von selbst passt. Nie einbauen, damit er vorkommt.** Ein Text oder eine ganze Folge ohne Slang ist völlig in Ordnung.
+
+So vorgehen:
+1. Den Text zuerst schreiben, ohne auf die Liste zu schauen.
+2. Danach laut lesen: Gibt es eine Stelle, an der das lockere Wort natürlicher klingt als das, was da steht? Nur dort tauschen.
+3. Nie einen Satz schreiben oder umbauen, damit ein Slang-Wort hineinpasst. Im Zweifel weglassen.
+
+Von Ahmed am 30.12.2026 ausgewählt:
+
+| Wort | passt, wenn er | Beispiel |
+|---|---|---|
+| krass, boah, Alter | staunt | „Alter, was für ein Formular.“ |
+| (richtig) cool, geil, nice, stabil | etwas gut findet | „Ich find das richtig cool.“ |
+| feiern, Bock haben (auch „kein Bock“) | etwas mag oder keine Lust hat | „Aber ich feier das.“ |
+| keine Ahnung, kein Plan | etwas nicht weiß | „Kein Plan, wer das entschieden hat.“ |
+| lost, random | nicht durchblickt oder etwas aus dem Nichts kommt | „Ich war so ein bisschen lost.“ |
+| basic | etwas sehr einfach findet | „Das war am Anfang echt basic.“ |
+| safe, kein Stress | sicher ist oder beruhigt | „Kein Stress, das kommt noch.“ |
+| am Start | erzählt, dass alle da waren | „Auf einmal waren alle am Start.“ |
+| zocken | vom Spielen redet | nie für etwas anderes |
+| ey, hey | jemanden nachspielt oder anspricht | „Ey, ich bin jetzt in deiner Stadt.“ |
+| Bruder, Mann, habibi | unter Freunden redet, im Podcast nur zu Jonas | „Ey, keine Ahnung, Bruder.“ |
+| yalla, khalas | loslegt, oder wenn etwas fertig ist | „Zwei Seiten, khalas.“ |
+
+**Obergrenzen, keine Ziele:**
+- höchstens ein Slang-Wort je Minute eigener Redezeit, nie zwei in einem Satz
+- jedes Wort höchstens einmal je Folge oder Text, „keine Ahnung“ zweimal
+- yalla, khalas und habibi zusammen höchstens zweimal je Folge. Man muss sie aus dem Satz verstehen, nie übersetzen
+
+**Gar kein Slang** bei Kinderschutz, Schicksalen von Familien, Recht, Zahlen und Quellen, und nie über Menschen, um die es gerade geht. Auch nicht in förmlichen Texten wie Ansagen oder Vorträgen, außer Ahmed will es dort.
+
+**Nicht nehmen:** mega, wild, heftig, Digga, Bro, chillen, easy, wallah, inshallah, yaani, maalesh. Ahmed hat sie nicht ausgewählt. Sagt er sie im Originalton oben, bleibt das ein Zitat und kein Vorbild.
 
 ### Sprache und Akzent
 
@@ -195,7 +229,7 @@ Deutsch ist nicht seine Muttersprache, und das darf man merken. Es ist ein leich
 | „das“ am Anfang weglassen: „Aber hab ich geschafft“ | „u“ oder „i“ statt „ü“ |
 | jedes weiche „ch“ und jedes „-ig“ am Wortende wie „sch“, immer („isch“, „nisht“, „wischtisch“) | eingeschobene Vokale („Scharank“) |
 | etwas hinten anhängen, beim Reden überlegen | gerolltes r |
-| „dass“ mit dem Verb am Ende, also richtig | Arabisch als Dekoration |
+| „dass“ mit dem Verb am Ende, also richtig | Arabisch als Dekoration (erlaubt sind nur die drei Wörter unter „Slang“) |
 
 **Kleine Fehler, drei bis fünf in zehn Minuten eigener Redezeit,** Artikel, Endungen und Mehrzahl zusammengezählt. In Texten unter zwei Minuten höchstens einer, gern keiner.
 - Endung am Adjektiv: „ein teures Kaffee“, „diese erste Gedanken“
@@ -298,3 +332,4 @@ Neue Erlebnisse kommen nur auf die Liste, wenn Ahmed sie selbst dafür freigibt.
 5. Ist irgendwo ein Satz sarkastisch oder sagt das Gegenteil von dem, was er meint? Dann streichen.
 6. Klingt er nach Feierabend, oder arbeitet er schon wieder?
 7. Könnte Ahmed jeden Satz vor Kolleginnen und Kollegen so stehen lassen?
+8. Jedes Slang-Wort einmal durch das normale Wort ersetzen: Klingt der Satz dann genauso gut oder besser? Dann das normale nehmen.

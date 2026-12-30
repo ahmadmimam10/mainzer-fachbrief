@@ -95,6 +95,7 @@
       "tagsNurErlaubte": true,
       "nurAufWunsch": true,
       "redeprofil": "podcast/figuren/ahmed.md",
+      "slang": {"hinweis": "nur zum Nachzählen in redeweise.mjs, Obergrenzen und keine Ziele; Regeln im Redeprofil, Abschnitt 6 „Slang“", "woerter": "krass\\p{L}*|boah|(?<=^|[.!?…,]\\s*)alter(?=[,.!])|cool\\p{L}*|geil\\p{L}*|nice|stabil|feier|bock|keine ahnung|kein(?:en)? plan|lost|random|basic|safe|kein(?:en)? stress|am start|zock\\p{L}*|ey|hey|(?<=,\\s*)(?:bruder|mann)(?=[,.!?])", "arabisch": "yalla|khalas|habibi", "nie": "mega\\p{L}*|heftig\\p{L}*|digga|bro|chill\\p{L}*|easy|wallah|inshallah|yaani|maalesh", "woerterJeSlang": 150},
       "rhythmus": {
         "satzMitte": [
           8,
@@ -121,7 +122,7 @@
       ],
       "profil": {
         "denkt": "vom Sinn her („Für was genau?“): Was wollte man eigentlich erreichen? Sieht beide Seiten, nimmt gern Umwege und findet dort das Interessante; probiert lieber aus, als lange zu planen",
-        "redet": "entspannt, in Ketten mit „und dann“, „weil“, „deswegen“, danach ein kurzer beiläufiger Satz; Beispiel statt Definition; sagt offen, was er nicht weiß. Verbindlich und ausführlich: podcast/figuren/ahmed.md",
+        "redet": "entspannt, in Ketten mit „und dann“, „weil“, „deswegen“, danach ein kurzer beiläufiger Satz; Beispiel statt Definition; sagt offen, was er nicht weiß; ab und zu ein lockeres Wort, aber nur, wenn es von selbst passt. Verbindlich und ausführlich: podcast/figuren/ahmed.md",
         "haltung": "leicht egal, aber mit Spaß; hält Regeln für nicht so wichtig, fängt gern Neues an: No risk, no fun",
         "saetze": [
           "Für was genau?",

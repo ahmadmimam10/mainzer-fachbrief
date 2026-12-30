@@ -28,6 +28,15 @@ for (const [k, texte] of Object.entries(beitraege)) {
   wert.bindung = Math.round((texte.join(' ').match(/(?<!\p{L})(weil|also|und dann|einfach|deswegen)(?!\p{L})/giu) || []).length / summe * 1000) / 10;
   const lange = texte.filter((t) => woerter(t) >= 70).length;
   console.log(`${k}: ${summe} Wörter in ${texte.length} Beiträgen, davon ${lange} lange (ab 70 Wörtern) · mittlerer Satz ${wert.satzMitte} Wörter · kurze Sätze ${prozent(wert.kurz)} · lange Sätze ${prozent(wert.lang)} · Bindewörter ${wert.bindung} je 100`);
+  // Slang nur nachzählen (besetzung.json → „slang“): Es gibt eine Obergrenze, aber nie ein Zuwenig
+  const slang = (figuren[k] || {}).slang;
+  if (slang) {
+    const finde = (muster) => texte.flatMap((t) => t.match(new RegExp(`(?<!\\p{L})(?:${muster})(?!\\p{L})`, 'giu')) || []).map((x) => x.toLowerCase());
+    const arabisch = finde(slang.arabisch), alle = [...finde(slang.woerter), ...arabisch], nie = finde(slang.nie), grenze = Math.max(1, Math.round(summe / slang.woerterJeSlang));
+    const doppelt = [...new Set(alle)].filter((x) => alle.filter((y) => y === x).length > (x === 'keine ahnung' ? 2 : 1));
+    const zuViel = [alle.length > grenze && `mehr als ${grenze}, das Unnötigste streichen`, arabisch.length > 2 && 'mehr als zwei arabische Wörter', doppelt.length && `mehrfach: ${doppelt.join(', ')}`, nie.length && `nicht seine Wörter: ${nie.join(', ')}`].filter(Boolean);
+    console.log(`  Slang: ${alle.length ? alle.join(', ') : 'keiner, das ist in Ordnung'}${zuViel.length ? ` · ${zuViel.join('; ')}` : ''}`);
+  }
   const soll = (figuren[k] || {}).rhythmus;
   if (!soll) continue;
   const namen = { satzMitte: 'mittlerer Satz', kurz: 'kurze Sätze', lang: 'lange Sätze', bindung: 'Bindewörter' }, zeig = (n, x) => n === 'satzMitte' ? `${x} Wörter` : n === 'bindung' ? `${x} je 100` : prozent(x);
