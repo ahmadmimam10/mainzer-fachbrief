@@ -17,7 +17,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { sprechtext } from './akzent.mjs';
-import { mische, reinreden, zeileLesen } from './gespraech.mjs';
+import { mische, reinreden, zeileLesen, zuHoeren, zuSprechen } from './gespraech.mjs';
 
 const WERKSTATT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -58,7 +58,8 @@ function lies(text) {
     if (z.startsWith('#')) return;
     const m = zeileLesen(z);
     if (!m || !m.text) throw new Error(`skript.txt, Zeile ${i + 1} nicht verstanden: „${z.slice(0, 60)}“`);
-    const e = { art: 'zeile', einwurf: m.einwurf, sprecher: m.sprecher.toUpperCase(), text: m.text, rest: m.rest, pause: m.pause, heftig: m.heftig, zeile: i + 1 };
+    const e = { art: 'zeile', einwurf: m.einwurf, sprecher: m.sprecher.toUpperCase(), text: m.text, rest: m.rest, nachlauf: m.nachlauf, schluss: m.schluss, pause: m.pause, heftig: m.heftig, zeile: i + 1 };
+    if (!e.einwurf && letzteZeile?.rest && e.pause === null) e.pause = -0.05;     // nach „//“ redet die nächste Person immer hinein
     elemente.push(e);
     if (!e.einwurf) letzteZeile = e;
   });
@@ -199,7 +200,7 @@ async function einzeln(t, { stimmen, tempo, seed, neu, alt, vorher, vorige, schl
   const eingaben = {};
   for (const n of sprecher) {
     eingaben[n] = t.zeilen.map((z, i) => i).filter((i) => t.zeilen[i].sprecher === n && !extra.includes(i));
-    auftrag(n.toLowerCase(), eingaben[n].map((i) => ({ text: sprechtext([t.zeilen[i].text, t.zeilen[i].rest].filter(Boolean).join(' '), FIGUREN[n]), voice_id: stimmen[n] })), FIGUREN[n]?.regler || null, seed, vorher(n.toLowerCase()));
+    auftrag(n.toLowerCase(), eingaben[n].map((i) => ({ text: sprechtext(zuSprechen(t.zeilen[i]), FIGUREN[n]), voice_id: stimmen[n] })), FIGUREN[n]?.regler || null, seed, vorher(n.toLowerCase()));
   }
   for (const i of extra) {
     const z = t.zeilen[i], text = sprechtext(z.text.replace(/^(\s*\[[^\]]*\])+\s*/, ''), FIGUREN[z.sprecher]);
@@ -258,7 +259,7 @@ async function main() {
   await mkdir(AUDIO, { recursive: true });
   await writeFile(join(AUDIO, 'plan.json'), JSON.stringify({
     musikEnde,
-    teile: teile.map((t) => ({ nr: t.nr, abschnitte: t.abschnitte, zeichen: t.zeichen, zeilen: t.zeilen.map((z) => ({ sprecher: z.sprecher, text: z.text, quellen: z.quellen || [] })) })),
+    teile: teile.map((t) => ({ nr: t.nr, abschnitte: t.abschnitte, zeichen: t.zeichen, zeilen: t.zeilen.map((z) => ({ sprecher: z.sprecher, text: zuHoeren(z), quellen: z.quellen || [] })) })),
     einwuerfe: extras.map((w) => ({ nr: w.nr, sprecher: w.sprecher, text: w.text, teil: w.teil, index: w.index, datei: einwurfDatei(w).split(/[\\/]/).pop() })),
   }, null, 1));
 
@@ -273,7 +274,7 @@ async function main() {
     if (auswahl && !auswahl.includes(t.nr)) continue;
     const inputs = t.zeilen.map((z) => ({ text: sprechtext(z.text, FIGUREN[z.sprecher]), voice_id: stimmen[z.sprecher] }));
     const getrennt = !hat('--gemeinsam'), vorige = t.abschnitte[0].forts ? teile[t.nr - 2]?.zeilen.at(-1) : null;     // mitten im Gespräch geteilt: die Pause richtet sich nach dem Beitrag davor
-    const sig = getrennt ? signatur([inputs, t.zeilen.map((z) => [z.pause, z.heftig, z.rest, tempo(z.sprecher), FIGUREN[z.sprecher]?.regler, FIGUREN[z.sprecher]?.klang?.kurve]), t.abschnitte.map((x) => x.ab), vorige?.text, 'einzeln']) : signatur(inputs);
+    const sig = getrennt ? signatur([inputs, t.zeilen.map((z) => [z.pause, z.heftig, z.rest, tempo(z.sprecher), FIGUREN[z.sprecher]?.regler, FIGUREN[z.sprecher]?.klang?.kurve]), t.abschnitte.map((x) => x.ab), vorige?.text, 'einzeln3']) : signatur(inputs);
     if (!erzwingen(t.nr) && (await gibt(teilDatei(t.nr)))) {
       if (bericht.teile[t.nr]?.sig === sig) { console.log(`Teil ${nr2(t.nr)} liegt schon vor – übersprungen.`); continue; }
       console.log(`Teil ${nr2(t.nr)}: Skript, Stimme oder Einstellung geändert – wird neu erzeugt.`);

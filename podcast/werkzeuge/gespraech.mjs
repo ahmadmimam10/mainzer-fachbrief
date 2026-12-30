@@ -6,7 +6,9 @@
 //               NAME 0.8: Text          Pause davor in Sekunden, etwa vor einer Antwort, über die man nachdenken muss
 //               NAME -0.1: Ja, aber …   ruhig hineinreden: überlappt mit dem Satzende davor; wird mehrfach aufgenommen, gewählt wird ein leicht höherer Einstieg
 //               NAME -0.3!: Moment!     aufgebracht hineinreden, nur wenn jemand persönlich betroffen ist
-//               NAME: … in der Liste, aber // am Ende ist da keiner.     bei // wird abgeschnitten; der Rest sorgt nur für den richtigen Tonfall
+//               NAME: … dann sind die Plätze ja // auch wirklich vorhanden.     bei // fängt die andere Person an. Wer unterbrochen wird, redet noch
+//                         etwa eine halbe Sekunde weiter („auch …“), merkt es, wird leiser und lässt den Satz stehen. Ein eigenes „…“ im Rest legt fest, bis wohin.
+//               Unterbrechung:  -0.1: Nee, warte kurz. Die sind … – erst ein Signal, währenddessen klingt der andere aus, dann der eigentliche Satz
 //               +NAME: Mhm.             leise unter dem Beitrag davor (setzt abmischen.mjs)
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -23,8 +25,15 @@ export function zeileLesen(z) {
   const m = z.match(/^(\+)?([A-Za-zÄÖÜäöüß]+)(?:[ \t]+([+-]?\d+(?:[.,]\d+)?)(!)?)?:\s*(.*)$/);
   if (!m) return null;
   const [text, ...rest] = m[5].split('//');
-  return { einwurf: !!m[1], sprecher: m[2], pause: m[3] === undefined ? null : Number(m[3].replace(',', '.')), heftig: !!m[4], text: text.trim(), rest: rest.join(' ').trim() };
+  // Rest nach „//“: nachlauf = was noch zu hören ist, während die andere Person schon redet; danach kommt eine Sprechpause, der Schluss wird weggelassen
+  const w = rest.join(' ').trim().split(/\s+/).filter(Boolean), eigen = w.findIndex((x) => x.includes('…'));
+  let n = Math.min(1, w.length); while (n < w.length && w.slice(0, n + 1).join('').length <= 8) n++;     // etwa eine halbe Sekunde: ein Wort oder ein paar ganz kurze
+  if (eigen >= 0) n = eigen + (w[eigen] === '…' ? 0 : 1);
+  const nachlauf = w.slice(0, n).join(' ').replace(/[….,]+$/, ''), schluss = w.slice(n).join(' ').replace(/^…\s*/, '');
+  return { einwurf: !!m[1], sprecher: m[2], pause: m[3] === undefined ? null : Number(m[3].replace(',', '.')), heftig: !!m[4], text: text.trim(), rest: rest.join(' ').trim(), nachlauf, schluss };
 }
+export const zuHoeren = (z) => (z.nachlauf ? `${z.text} ${z.nachlauf} …` : z.text);                              // was in der Folge zu hören ist
+export const zuSprechen = (z) => [zuHoeren(z), z.nachlauf ? z.schluss : ''].filter(Boolean).join(' ');             // was die Stimme aufnimmt
 export const PAUSE_ERLAUBT = PAUSE;
 const ohneTags = (t) => t.replace(/\[[^\]]*\]/g, ' ').replace(/\s+/g, ' ').trim();
 export const reinreden = (z) => z.pause !== null && z.pause !== undefined && z.pause < 0;
@@ -131,7 +140,7 @@ function schneide(x, von, bis, vor, nach, blende) {
 // ---------- Mischen ----------
 // zeilen: Beiträge eines Teils · stimmen: { NAME: { mp3, info, eingaben: [Zeilennummer je Eingabe] } } · extra: Map Zeilennummer → [{ mp3, info }] (Hineinreden, mehrere Fassungen)
 export function mische({ zeilen, stimmen, extra, figuren, tempo, neueAbschnitte, vorige }) {
-  const P = pausen(zeilen, neueAbschnitte, vorige), teile = new Array(zeilen.length), meldungen = [], lautstaerke = {}, grund = {};
+  const P = pausen(zeilen, neueAbschnitte, vorige), teile = new Array(zeilen.length), meldungen = [], lautstaerke = {}, grund = {}, pegelVon = {};
   const laden = (mp3, name) => {
     const t = tempo(name), k = figuren[name]?.klang?.kurve;
     return dekodiere(mp3, ['aresample=44100', 'aformat=sample_fmts=fltp:channel_layouts=mono', ...(k ? ['apad=pad_dur=0.1', klangKette(k), `atrim=start=${KLANG_VERZUG}`, 'asetpts=PTS-STARTPTS'] : []), ...(t !== 1 ? [`atempo=${t}`] : [])].join(','));
@@ -145,12 +154,21 @@ export function mische({ zeilen, stimmen, extra, figuren, tempo, neueAbschnitte,
       const i = s.eingaben[b.i], z = zeilen[i]; if (i === undefined) return;
       const links = k ? (b.von - B[k - 1].bis) / 2 : VOR, rechts = k + 1 < B.length ? (B[k + 1].von - b.bis) / 2 : 1;
       let bis = b.bis, nach = Math.max(0.01, Math.min(Math.max(NACH, b.letztes + 0.1 - b.bis), rechts)), blende = 0.08, zeichen = b.zeichen;
-      if (z.rest) {     // bei // abschneiden: so viele Zeichen, wie vor der Marke stehen
-        const n = sprechtext(z.text, figuren[name]).replace(/\s/g, '').length; let c = 0, k2 = 0;
-        while (k2 < zeichen.length && c < n) { if (/\S/.test(zeichen[k2].c)) c++; k2++; }
-        if (k2) { bis = Math.min(bis, zeichen[k2 - 1].e + 0.04); zeichen = zeichen.slice(0, k2); nach = 0.02; blende = 0.06; }
+      let marke = null;
+      if (z.nachlauf) {     // unterbrochen: marke = hier fängt die andere Person an; bis = Ende des Nachlaufs, danach folgt in der Aufnahme eine Sprechpause
+        const stelle = (t2) => { const n = sprechtext(t2, figuren[name]).replace(/\s/g, '').length; let c = 0, k2 = 0; while (k2 < zeichen.length && c < n) { if (/\S/.test(zeichen[k2].c)) c++; k2++; } return k2; };
+        const k1 = stelle(z.text), k2 = stelle(`${z.text} ${z.nachlauf}`);
+        if (k1 && k2 > k1) {
+          // Das Ende eines Worts vor einer Sprechpause ist in den Zeitmarken ungenau, der Anfang des nächsten stimmt. Aufgehört wird an der leisesten Stelle dazwischen.
+          let w0 = k2 - 1; while (w0 > k1 && /\S/.test(zeichen[w0 - 1].c)) w0--;
+          const danach = zeichen.slice(k2).find((q) => /[\p{L}\p{N}]/u.test(q.c)), D = (pegelVon[name] ||= pegel(x)), glatt = (q) => (D[q - 2] + D[q - 1] + D[q] + D[q + 1] + D[q + 2]) / 5;
+          const p0 = Math.round((zeichen[w0].a + 0.08) * 100), p1 = Math.min(D.length - 3, Math.round(((danach?.a ?? zeichen[k2 - 1].e + 0.3) - 0.02) * 100));
+          let tal = p0; for (let q = p0; q <= p1; q++) if (glatt(q) < glatt(tal)) tal = q;
+          let e = tal, f = tal; while (e > p0 && D[e - 1] < glatt(tal) + 8) e--; while (f < p1 && D[f + 1] < glatt(tal) + 8) f++;
+          marke = zeichen[k1 - 1].e; bis = Math.max(marke + 0.05, e / 100 + 0.02); zeichen = zeichen.slice(0, k2); nach = Math.min(0.12, Math.max(0.01, f / 100 - bis)); blende = Math.min(0.14, nach + 0.06);
+        }
       }
-      teile[i] = { ...schneide(x, b.von, bis, Math.max(0.01, Math.min(VOR, links)), nach, blende), dauer: bis - b.von, zeichen: zeichen.map((q) => ({ c: q.c, a: q.a - b.von, e: q.e - b.von })) };
+      teile[i] = { ...schneide(x, b.von, bis, Math.max(0.01, Math.min(VOR, links)), nach, blende), dauer: (marke ?? bis) - b.von, ganz: bis - b.von, zeichen: zeichen.map((q) => ({ c: q.c, a: Math.min(q.a, bis) - b.von, e: Math.min(q.e, bis) - b.von })) };
     });
     const n = Math.round(0.35 * FS); let best = null;     // leiseste Stelle als Raumton
     for (let q = 0; q + n < x.length; q += Math.round(0.05 * FS)) { let e = 0; for (let k = q; k < q + n; k += 4) e += x[k] * x[k]; e = Math.sqrt(e / (n / 4)); if (e > 1e-5 && (!best || e < best.e)) best = { e, y: x.slice(q, q + n) }; }
@@ -180,8 +198,16 @@ export function mische({ zeilen, stimmen, extra, figuren, tempo, neueAbschnitte,
   }
   const fehlt = teile.findIndex((t, i) => !t && zeilen[i]); if (fehlt >= 0 || teile.length !== zeilen.length) throw new Error(`Beitrag ${fehlt + 1} ohne Ton.`);
   // Zeitleiste
-  let t = 0.1; const beginn = teile.map((b, i) => { const s = Math.max(b.vor, t + (i ? P[i] : 0)); t = s + b.dauer; return s; });
-  const ende = Math.max(...teile.map((b, i) => beginn[i] + b.dauer)), aus = new Float32Array(Math.round((ende + 0.4) * FS));
+  let t = 0.1; const beginn = [];
+  teile.forEach((b, i) => {
+    const v = teile[i - 1], s = Math.max(b.vor, t + (i ? P[i] : 0)); beginn.push(s); t = s + b.dauer;
+    if (!v?.ganz || v.ganz <= v.dauer + 0.02) return;
+    // Wer unterbrochen wird, merkt es nach 0,1 bis 0,2 Sekunden und wird bis zum letzten Wort gleichmäßig leiser
+    const ende = v.ganz, da = s - beginn[i - 1], ab = da + Math.min(0.2, (ende - da) * 0.4); t = Math.max(t, beginn[i - 1] + ende);
+    for (let k = Math.max(0, Math.round((ab + v.vor) * FS)); k < v.y.length; k++) v.y[k] *= 10 ** (-9 * Math.min(1, (k / FS - v.vor - ab) / Math.max(0.1, ende - ab)) / 20);
+    meldungen.push(`Unterbrochen: „… ${zeilen[i - 1].nachlauf} …“ klingt noch ${(beginn[i - 1] + ende - s).toFixed(2)} s aus`);
+  });
+  const ende = Math.max(...teile.map((b, i) => beginn[i] + Math.max(b.dauer, b.ganz || 0))), aus = new Float32Array(Math.round((ende + 0.4) * FS));
   teile.forEach((b, i) => { const k0 = Math.round((beginn[i] - b.vor) * FS); for (let k = 0; k < b.y.length && k0 + k < aus.length; k++) if (k0 + k >= 0) aus[k0 + k] += b.y[k]; });
   if (raum.length) {     // leiser Raumton, damit die Pausen nicht tot sind
     const y = raum.sort((p, q) => q.e - p.e)[0].y, n = y.length, f = Math.round(0.1 * FS);
@@ -193,7 +219,7 @@ export function mische({ zeilen, stimmen, extra, figuren, tempo, neueAbschnitte,
   teile.forEach((b, i) => {
     const cs = al.characters.length;
     for (const q of b.zeichen) { al.characters.push(q.c); al.character_start_times_seconds.push(+(beginn[i] + q.a).toFixed(3)); al.character_end_times_seconds.push(+(beginn[i] + q.e).toFixed(3)); }
-    segmente.push({ dialogue_input_index: i, start_time_seconds: +beginn[i].toFixed(3), end_time_seconds: +(beginn[i] + b.dauer).toFixed(3), character_start_index: cs, character_end_index: al.characters.length });
+    segmente.push({ dialogue_input_index: i, start_time_seconds: +beginn[i].toFixed(3), end_time_seconds: +(beginn[i] + Math.max(b.dauer, b.ganz || 0)).toFixed(3), character_start_index: cs, character_end_index: al.characters.length });
   });
   return { mp3, segmente, alignment: al, lautstaerke, pausen: P, meldungen };
 }

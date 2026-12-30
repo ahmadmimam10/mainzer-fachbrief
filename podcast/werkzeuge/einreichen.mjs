@@ -123,7 +123,7 @@ if (skript) {
     if (!b) return;
     const m = [z, b.einwurf ? '+' : '', b.sprecher, [b.text, b.rest].filter(Boolean).join(' ')];
     if (![GASTGEBER, meta.gast].includes(m[2])) { fehler.push(`${wo}: „${m[2]}“ spricht hier nicht mit – in dieser Folge nur ${GASTGEBER} und der Gast ${meta.gast || '(folge.json → gast)'}.`); return; }
-    if (!m[1]) { sprecher.add(m[2]); haupt.push({ ...b, wo }); } else einwuerfe++;
+    if (!m[1]) { if (haupt.at(-1)?.rest && b.pause === null) b.pause = -0.05; sprecher.add(m[2]); haupt.push({ ...b, wo }); } else einwuerfe++;
     if (b.pause !== null && (b.pause < PAUSE_ERLAUBT[0] || b.pause > PAUSE_ERLAUBT[1])) fehler.push(`${wo}: Pause ${b.pause} – erlaubt sind ${PAUSE_ERLAUBT[0]} bis ${PAUSE_ERLAUBT[1]} Sekunden (LEITFADEN Abschnitt 4 „Gespräch“).`);
     if (b.einwurf && (b.pause !== null || b.rest)) fehler.push(`${wo}: Ein Einwurf („+NAME:“) bekommt keine Pause und kein „//“.`);
     if (FIGUREN[m[2]]?.tagsNurErlaubte && /\[[^\]]*(sigh|groan|exhale|inhale|breath|gasp|whisper|quiet|soft|hush|amaze|wistful|relie)[^\]]*\]/i.test(m[3])) fehler.push(`${wo}: bei ${FIGUREN[m[2]].name} nichts Geseufztes, Geflüstertes oder Gehauchtes – Regieanweisung entfernen (${FIGUREN[m[2]].redeprofil || 'Redeprofil'}).`);
@@ -144,6 +144,7 @@ if (skript) {
   haupt.forEach((b, i) => {
     const vor = haupt[i - 1], nach = haupt[i + 1];
     if (b.rest && (!nach || nach.sprecher === b.sprecher)) fehler.push(`${b.wo}: Nach „//“ muss die andere Person übernehmen.`);
+    if (b.rest && worte(b.rest) < 3) fehler.push(`${b.wo}: Nach „//“ den Satz ganz zu Ende schreiben (mindestens drei Wörter) – der Anfang ist noch zu hören, während die andere Person schon anfängt.`);
     if (!reinreden(b)) return;
     if (!vor || vor.sprecher === b.sprecher) fehler.push(`${b.wo}: Hineinreden (Pause unter null) geht nur in den Satz der anderen Person.`);
     if (worte(b.text) > 14) fehler.push(`${b.wo}: Hineinreden kurz halten (höchstens 14 Wörter) – den Rest in eine eigene Zeile derselben Person schreiben.`);
@@ -155,7 +156,7 @@ if (skript) {
     const stellen = haupt.map((b, i) => (reinreden(b) ? i : -1)).filter((i) => i >= 0);
     for (const i of stellen) {
       const b = haupt[i], nie = /^gar nicht/.test(FIGUREN[b.sprecher]?.profil?.reinreden || '');
-      hinweise.push(`${b.wo}: ${FIGUREN[b.sprecher]?.name || b.sprecher} redet hinein („${b.text.replace(/\[[^\]]*\]/g, ' ').trim().slice(0, 50)}“) – Widerspruch, Ergänzung oder eine Idee? Sonst ausreden lassen.${nie ? ' Diese Figur redet normalerweise nie hinein.' : ''}`);
+      hinweise.push(`${b.wo}: ${FIGUREN[b.sprecher]?.name || b.sprecher} redet hinein („${b.text.replace(/\[[^\]]*\]/g, ' ').trim().slice(0, 50)}“) – Widerspruch, Ergänzung oder eine Idee? Und fängt es mit einem Signal an („Warte kurz, …“, „Ja, und …“, eine Gegenfrage)? Sonst ausreden lassen.${nie ? ' Diese Figur redet normalerweise nie hinein.' : ''}`);
     }
     // Takt: Abstände in Wörtern fast gleich → klingt mechanisch
     const ab = stellen.slice(1).map((i, k) => w.slice(stellen[k], i).reduce((a, n) => a + n, 0)), mittel = ab.reduce((a, n) => a + n, 0) / (ab.length || 1);

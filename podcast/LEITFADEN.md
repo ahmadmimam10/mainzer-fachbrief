@@ -205,7 +205,14 @@ Zwei Leute vom Fach reden miteinander. Sie wissen, was sie sagen, aber sie sind 
    - **Ergänzen:** Jemand bringt etwas dazu, das im Satz des anderen wirklich fehlt, einen weiteren Aspekt oder einen Haken. Bloßes Zustimmen reicht nicht.
    - **Eine Idee haben:** Jemand ist vom Typ her schnell begeistert und kann nicht warten. Auch das **dezent**: ein etwas wacherer Ton, nie aufgedreht.
 
-   Prüffrage: Geht etwas verloren, wenn die Person den Satz abwartet? Wenn nein, wartet sie. **Wie:** ruhig, höchstens 14 Wörter, kleine Überlappung (`MIRA -0.1:`), mit einem Anschluss, der zeigt, dass sie zugehört hat („Ja, aber …“, „Nee, das …“, „Und dann …“, wechselnd). Nie in Fakten, Zahlen, Recht und Quellen hinein, und kurze Aussagen lässt man ausreden.
+   Prüffrage: Geht etwas verloren, wenn die Person den Satz abwartet? Wenn nein, wartet sie.
+
+   **So läuft es ab,** wie im echten Gespräch in drei Schritten:
+   1. **Signal:** Die Person meldet sich kurz an, damit der andere merkt, dass sie etwas sagen will: „Warte kurz, aber …“, „Ja, und …“, „Genau, und …“, „Nee, nee, warte …“ oder eine Gegenfrage („Ist das wirklich so?“). Jedes Mal ein anderes und passend zur Figur: Jonas fragt eher zurück, Mira sagt eher „Nee, warte“.
+   2. **Ausklingen:** Der andere redet noch etwa eine halbe Sekunde weiter, merkt es, wird leiser und lässt den Satz stehen. Niemand hört von einem Moment auf den anderen auf, das klingt wie abgeschnitten. Im Skript steht dafür `//` an der Stelle, wo die Person anfängt, und danach der ganze Rest des Satzes. Das Ausklingen macht `gespraech.mjs`.
+   3. **Der eigentliche Satz,** in derselben Zeile oder in einer eigenen danach.
+
+   Ruhig, höchstens 14 Wörter, kleine Überlappung (`MIRA -0.1:`). Nie in Fakten, Zahlen, Recht und Quellen hinein, und kurze Aussagen lässt man ausreden.
 
    **Wer dazu neigt, hängt am Charakter** (in `besetzung.json` unter „profil.reinreden“). Wer viel und schnell redet oder stur ist, tut es eher, wer ruhig und entspannt redet, kaum. Das ist eine Neigung und keine Pflicht:
 
@@ -380,7 +387,8 @@ MIRA: [engaged] Text …         gesprochene Zeile (nur JONAS und die Mitmoderat
 JONAS 0.8: Text …              Pause davor in Sekunden (−0,6 bis 2); ohne Zahl passt sie sich von selbst an
 MIRA -0.1: Ja, aber …          ruhig in das Satzende davor hineinreden, höchstens 14 Wörter
 MIRA -0.3!: Moment!            aufgebracht hineinreden, nur bei persönlicher Betroffenheit
-JONAS: … Text, aber // Rest    bei // unterbrochen: Der Rest wird mitgesprochen, damit der Ton stimmt, und dann abgeschnitten
+JONAS: … sind ja // auch da.   bei // fängt die andere Person an: Der Anfang des Rests klingt noch aus („auch …“), der Schluss entfällt.
+                               Den Satz immer ganz ausschreiben, mindestens drei Wörter nach //
 #@ Aussage | Fundstelle | Link Quelle zur vorigen Zeile (mehrere erlaubt, Link mit https://)
 #@ Aus der Praxis: … | … | …   Fundstelle zu einem Beispiel aus dem Arbeitsalltag (Abschnitt 6)
 +JONAS: [calm] Mhm.            Einwurf: wird extra erzeugt und leise unter die vorige Zeile gelegt
@@ -440,7 +448,7 @@ Voraussetzungen: `ELEVENLABS_API_KEY` als Windows-Benutzervariable, ffmpeg (wing
 
 **Musik:** `podcast/musik/` – thema (≈ 9 s) und outro (≈ 12 s) aus Eleven Music, für alle Folgen dieselbe (Wiedererkennung). Seit 27.11.2026 Richtung „Gitarre“: entspannter Neo-Soul-Beat (92 Schläge pro Minute, satte Snare, runder Bass) mit einer einfachen, merkbaren Melodie auf der E-Gitarre, beantwortet von einer gedämpften Trompete – vom Herausgeber aus vier Richtungen gewählt. Sein Maßstab: moderner Beat, cool, morgens, entspannt bis inspirierend, mit einer Melodie, die man sich merkt; der „Redaktions-Beat“ davor war „okay, aber schon hundertmal gehört“, die erste Musik „Wartezimmermusik“. Neu erzeugen: `node podcast/werkzeuge/musik.mjs --neu NAME`, Stil in `musik/musik.json`. Vor einem Wechsel mehrere Richtungen zur Wahl erzeugen und anhören lassen.
 
-**Einzeln aufgenommen (seit 30.12.2026):** `erzeugen.mjs` nimmt in jedem Teil jede Person für sich auf (`audio/stimme-NN-name.mp3`), `gespraech.mjs` setzt daraus das Gespräch zusammen: gleiche Lautheit, Klang und Tempo je Stimme, Pausen, Hineinreden (acht Fassungen, gewählt wird der passende Einstieg), leiser Raumton in den Pausen. In einer gemeinsamen Anfrage bestimmt ElevenLabs die Pausen, und Stimmen klangen aufgeregter. Wer nur Pausen im Skript ändert, mischt ohne neue Kosten neu. `--gemeinsam` nimmt wie bis Folge 4 beide zusammen auf.
+**Einzeln aufgenommen (seit 30.12.2026):** `erzeugen.mjs` nimmt in jedem Teil jede Person für sich auf (`audio/stimme-NN-name.mp3`), `gespraech.mjs` setzt daraus das Gespräch zusammen: gleiche Lautheit, Klang und Tempo je Stimme, Pausen, Hineinreden (acht Fassungen, gewählt wird der passende Einstieg), Ausklingen des Unterbrochenen, leiser Raumton in den Pausen. In einer gemeinsamen Anfrage bestimmt ElevenLabs die Pausen, und Stimmen klangen aufgeregter. Wer nur Pausen im Skript ändert, mischt ohne neue Kosten neu. `--gemeinsam` nimmt wie bis Folge 4 beide zusammen auf.
 
 **Einstellungen** (seit Fassung 3): Eleven v4, Stabilität 0,4 (Jonas 0,5 und Ahmed 0,35, siehe „regler“ in `besetzung.json`), Deutsch; höchstens 1.900 Zeichen je Teil; Tempo je Stimme aus `folge.json`; 0,75 s an Kapiteln; Stille über 1,4 s → 1,0 s; Einwürfe −7 dB; −16 LUFS; Web-MP3 112 kbit/s Stereo. **Musik und Sprache überlappen:** Die Sprache setzt 1,5 s vor dem Ende der Titelmelodie ein, die dabei ausblendet (leichte Überlappung); der Abspann beginnt 3 s vor dem letzten Wort und blendet über 4 s ein (etwas längere Überlappung) – `MUSIK_REGEL` in `abmischen.mjs`.
 
@@ -575,3 +583,4 @@ Abo **Creator**, ≈ 130.000 Credits im Monat (Kontingent wird am 24. neu aufgel
 | 30.12.2026: Die Gespräche laufen zu oft darauf hinaus, dass am Ende jemand seinen Fehler zugibt; zu eindimensional, bitte komplexer. Zugeben bleibt erlaubt, nur nicht als festes Muster; zu einem Beispiel gehören mehrere berechtigte Sichtweisen | Abschnitt 2 „Kein Geständnis-Muster“, „Rahmen, kein Käfig“, „Kanten“, Checkliste Punkt 12, `podcast/figuren/ahmed.md` Abschnitt 8 |
 | 30.12.2026: Gespräche zu sehr Pingpong; mehr Denken, kurze Pausen, ruhiges Hineinreden, Schmunzeln über die eigene Arbeit und die Verwaltung. Nach mehreren Hörproben („klingt jetzt perfekt“) für alle Folgen festgelegt | Abschnitt 4 „Gespräch“, Abschnitt 7 (Skriptformat), Abschnitt 8 „Einzeln aufgenommen“, `gespraech.mjs`, `einreichen.mjs`, Auftrag der Wochenroutine |
 | 30.12.2026: Hineinreden nur, wenn es Sinn ergibt (widersprechen, ergänzen, begeistert von einer Idee), nicht im Takt und passend zum Charakter; immer dezent | Abschnitt 4 „Gespräch“ Punkt 4, `besetzung.json` („profil.reinreden“), `einreichen.mjs` ohne Richtwert, Auftrag der Wochenroutine |
+| 30.12.2026: Beim Unterbrechen hörte der andere wie abgeschnitten auf. Erst ein Signal, dann ausklingen, dann der eigentliche Satz | Abschnitt 4 „Gespräch“ Punkt 4 („So läuft es ab“), Abschnitt 7 („//“), `gespraech.mjs` |
