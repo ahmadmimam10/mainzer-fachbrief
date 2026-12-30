@@ -14,13 +14,11 @@ button{font:inherit;color:inherit}
 .marke a{display:inline-block;max-width:100%}
 @media (max-width:760px){.kopf-zeile{grid-template-columns:30px minmax(0,1fr) 30px;column-gap:6px;padding-top:18px;padding-bottom:14px}}
 
-/* ---- Kopfbereich ---- */
-.pc-oben{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:end;padding:14px 4px 26px;max-width:860px}
-.pc-kimarke{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0;font:500 14px/1.3 "Bricolage Grotesque",var(--sans);opacity:.85}
-.pc-kimarke span{display:inline-block;padding:5px 12px;border-radius:99px;background:var(--ra);color:var(--at);font-weight:700;font-size:14.5px}
-.bb .pc-oben .bb-gruss{grid-area:auto;margin:0;white-space:normal;font-family:"Fraunces",serif;font-weight:560;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;letter-spacing:-.04em}
+/* ---- Vorstellung: Titel, ein Text, die Figuren – alles auf einer Mittelachse wie der Kopf der Seite ---- */
+.pc-oben{display:flex;flex-direction:column;align-items:center;padding:16px 0 34px;text-align:center}
+.bb .pc-oben .bb-gruss{grid-area:auto;margin:0;white-space:normal;line-height:.95;font-family:"Fraunces",serif;font-weight:560;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;letter-spacing:-.04em}
 .pc-oben .bb-gruss i{font-weight:340;color:var(--ra)}
-.bb .pc-oben .bb-gruss small{max-width:36em;margin-top:16px;font-size:16px;line-height:1.45;opacity:.85}
+.bb .pc-intro{max-width:47em;margin:20px 0 32px;font:480 16.5px/1.58 "Bricolage Grotesque",var(--sans);opacity:.86;text-wrap:pretty}
 
 
 /* ---- Bühne: aktuelle Folge (dunkle Kachel wie „Anhören“) ---- */
@@ -36,7 +34,6 @@ button{font:inherit;color:inherit}
 .pc-ki{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.25);font:500 12px/1.2 "Bricolage Grotesque",var(--sans);opacity:.8;cursor:help}
 .pc-ki svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2}
 .pc-buehne h2{margin:4px 0 0;font:500 clamp(30px,3.8vw,52px)/1 "Fraunces",serif;font-variation-settings:"SOFT" 100,"opsz" 144;letter-spacing:-.035em}
-.pc-buehne h2 small{display:block;margin-bottom:8px;font:600 13px/1 "Bricolage Grotesque",var(--sans);letter-spacing:.02em;opacity:.65}
 .bb .pc-buehne p.pc-text{max-width:52em;font-size:16px;opacity:.86}
 /* Beim Abspielen macht die Beschreibung dem Transkript Platz: dieselbe Fläche, der Knopf darunter bleibt an seiner Stelle. Ein eigenes Feld mit
    Porträt, Name und Uhrzeit je Beitrag. Die laufende Zeile ist voll zu sehen, nach oben und unten blendet der Text aus; --y (Mitte der laufenden
@@ -151,7 +148,6 @@ button{font:inherit;color:inherit}
 .pc-alleliste button.laeuft{background:var(--rb,#dba63f);color:var(--bt,#231d14)}
 .pc-alleliste b{font-weight:700;text-align:right;opacity:.6}.pc-alleliste span{font-size:15px;font-weight:560;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pc-alleliste i{font-style:normal;opacity:.7;text-align:right;white-space:nowrap}
-.bb .pc-fuss{margin:36px 4px 0;font:450 13.5px/1.5 "Bricolage Grotesque",var(--sans);opacity:.7;max-width:60em}
 
 /* ---- Quellen-Fenster ---- */
 .pc-fenster{width:min(760px,calc(100vw - 24px));max-height:min(86vh,900px);padding:0;border:0;border-radius:26px;background:var(--pap,#fbf6ea);color:var(--tinte,#1f1c18);box-shadow:0 30px 80px rgba(0,0,0,.35)}
@@ -181,7 +177,7 @@ button{font:inherit;color:inherit}
   .pc-leiste{grid-area:leiste;gap:8px 10px}.pc-kapitel-jetzt{order:3;flex-basis:100%;min-width:0}
   .pc-quellen-knopf{padding:7px 12px}
   /* Handy: oben die beiden Bilder, daneben Nummer, Datum und Länge, rechts der Knopf; darunter Titel und zwei Zeilen Kurztext.
-     Die Namen stehen hier nicht eigens – sie sind unten bei „Wer hier spricht“ und in der Beschriftung für Vorlesehilfen. */
+     Die Namen stehen hier nicht eigens – sie stehen oben auf den Karten und in der Beschriftung für Vorlesehilfen. */
   .bb .pc-folge{grid-template-areas:"koepfe nr los" "titel titel titel" "text text text";gap:6px 13px;padding:15px 16px 17px 17px;border-radius:20px}
   .pc-koepfe{display:contents}.pc-namen{display:none}
   .pc-paar{grid-area:koepfe;margin-bottom:6px}
@@ -223,39 +219,27 @@ button{font:inherit;color:inherit}
 @keyframes pc-q-ton{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
 @media (prefers-reduced-motion:reduce){.pc-q.jetzt .pc-q-ton b{animation:none}}
 
-/* Kopf der Podcast-Seite, aufgeräumt und über die ganze Breite (wie der Spieler darunter): oben der Titel, rechts auf derselben Linie die
-   KI-Marke; darunter eine feine Linie und die Erklärung in zwei gleichen Spalten. Schmal steht alles untereinander. */
-.pc-oben{max-width:none;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"titel marke" "text text";align-items:end;gap:0 28px;padding:20px 4px 30px}
-.pc-oben .pc-kimarke{grid-area:marke;justify-self:end;margin:0 0 .85em;flex-wrap:nowrap}
-.bb .pc-oben .bb-gruss{grid-area:titel;white-space:nowrap;line-height:.95}
-.bb .pc-intro{grid-area:text;margin:20px 0 0;padding-top:20px;border-top:1.5px solid color-mix(in srgb,var(--tinte) 13%,transparent);columns:2;column-gap:clamp(30px,5vw,68px);
-  font:500 16px/1.55 "Bricolage Grotesque",var(--sans);opacity:.86;text-wrap:pretty}
-.bb .pc-intro span{display:block;break-inside:avoid}
-@media (max-width:980px){.pc-oben{grid-template-columns:minmax(0,1fr);grid-template-areas:"marke" "titel" "text";gap:12px 0}.pc-oben .pc-kimarke{justify-self:start;margin:0;flex-wrap:wrap}
-  .bb .pc-oben .bb-gruss{white-space:normal}.bb .pc-intro{columns:1;margin-top:6px;padding-top:16px}.bb .pc-intro span+span{margin-top:.5em}}
 /* Kopfzeile wie auf der Startseite: Bildzeichen und Schriftzug mittig nebeneinander */
 .bb-kopf .bb-marke a{display:inline-flex;align-items:center}
 
-/* ---- Wer hier spricht: die Figuren über dem Spieler ----
+/* ---- Die Figuren in der Vorstellung ----
    Kärtchen zum Wenden: vorn das Porträt vor einer farbigen Scheibe (wie die Sonne im Logo), Name und wer das ist; hinten Beschreibung, Glaubenssätze
    und Themen. Dass sie sich drehen lassen, zeigen der farbige Knopf in der Ecke, die angehobene Kante beim Überfahren und das kurze Winken, wenn die
-   Karten ins Bild kommen. Gewendet wächst eine Karte über ihre Nachbarn hinaus (Maße setzt podcast.js), die Seite selbst wird dabei nicht länger. */
-.pc-runde{margin:4px 0 30px}
-.pc-runde .pc-titelzeile{margin-top:0;margin-bottom:8px}
-.bb .pc-runde-text{margin:0 4px 24px;max-width:46em;font:450 15px/1.5 "Bricolage Grotesque",var(--sans);opacity:.75}
+   Karten ins Bild kommen. Gewendet wächst eine Karte über ihre Nachbarn hinaus, die Seite selbst wird dabei nicht länger. Die Rückseite ist von
+   Anfang an in voller Größe gesetzt (--b breit) und nur verkleinert (--kl); beim Wenden wächst sie als Ganzes, kein Wort rutscht in eine andere Zeile.
+   --gr, --kl, --dx und --dy setzt podcast.js. */
 .pc-figuren:empty{min-height:530px}   /* Platz bis zum Laden der Figuren, damit der Spieler darunter nicht nachrutscht */
-.pc-figuren{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.pc-figuren{position:relative;align-self:stretch;display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
 .pc-karte{position:relative;flex:0 0 calc((100% - 56px)/5);height:258px;perspective:1300px;z-index:0;--fa:var(--p1);--ft:var(--t1);transition:z-index 0s .65s,opacity .4s}
 .pc-karte[style*="--nr:1"]{--fa:var(--p2);--ft:var(--t2)}.pc-karte[style*="--nr:2"]{--fa:var(--p3);--ft:var(--t3)}
 .pc-karte[style*="--nr:3"]{--fa:var(--p4);--ft:var(--t4)}.pc-karte[style*="--nr:4"]{--fa:var(--p5);--ft:var(--t5)}
 .pc-karte.offen{z-index:3;transition:z-index 0s,opacity .4s}
 .eine-offen .pc-karte:not(.offen){opacity:.5}
-.pc-dreh{position:absolute;left:0;top:0;width:100%;height:100%;transform-style:preserve-3d;
-  transition:transform .65s cubic-bezier(.45,.05,.25,1),left .65s cubic-bezier(.45,.05,.25,1),top .65s cubic-bezier(.45,.05,.25,1),width .65s cubic-bezier(.45,.05,.25,1),height .65s cubic-bezier(.45,.05,.25,1)}
-.pc-karte.offen .pc-dreh{transform:rotateY(180deg)}
-.pc-vorn,.pc-hinten{position:absolute;inset:0;overflow:hidden;border-radius:24px;-webkit-backface-visibility:hidden;backface-visibility:hidden;cursor:pointer}
-.pc-vorn{display:flex;flex-direction:column;align-items:center;background:var(--pap);text-align:center;box-shadow:0 1px 0 color-mix(in srgb,var(--fa) 30%,transparent);transition:box-shadow .4s}
-.pc-hinten{transform:rotateY(180deg);background:color-mix(in srgb,var(--fa) 15%,var(--pap));box-shadow:0 0 0 2px var(--fa),0 26px 60px -22px rgba(31,28,24,.55)}
+.pc-dreh{position:absolute;inset:0;transform-style:preserve-3d;rotate:y 0deg;scale:1;translate:0 0;--zeit:.65s cubic-bezier(.45,.05,.25,1);transition:rotate var(--zeit),scale var(--zeit),translate var(--zeit)}
+.pc-karte.offen .pc-dreh{rotate:y 180deg;scale:var(--gr,1);translate:var(--dx,0) var(--dy,0)}
+.pc-vorn,.pc-hinten{overflow:hidden;border-radius:24px;-webkit-backface-visibility:hidden;backface-visibility:hidden;cursor:pointer}
+.pc-vorn{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;background:var(--pap);text-align:center;box-shadow:0 1px 0 color-mix(in srgb,var(--fa) 30%,transparent);transition:box-shadow .4s}
+.pc-hinten{position:absolute;left:50%;top:50%;width:var(--b,400px);transform:translate(-50%,-50%) rotateY(180deg) scale(var(--kl,1));background:color-mix(in srgb,var(--fa) 15%,var(--pap));box-shadow:0 0 0 2px var(--fa),0 26px 60px -22px rgba(31,28,24,.55)}
 .pc-bildfeld{position:relative;align-self:stretch;display:grid;place-items:center;height:140px;margin-bottom:13px;background:color-mix(in srgb,var(--fa) 14%,var(--pap))}
 .pc-sonne{position:absolute;left:50%;top:50%;width:104px;height:104px;border-radius:50%;background:var(--fa);translate:calc(-50% + 9px) calc(-50% + 7px);opacity:.92;transition:translate .6s cubic-bezier(.3,1.5,.5,1)}
 .pc-kreis{position:absolute;left:50%;top:50%;width:122px;height:122px;border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--fa) 46%,transparent);translate:-50% -50%;transition:rotate 1.2s cubic-bezier(.3,1,.4,1)}
@@ -272,14 +256,15 @@ button{font:inherit;color:inherit}
 .pc-wenden:focus-visible{outline-offset:-4px;outline-color:var(--ft)}
 .pc-vorn:has(.pc-wenden:focus-visible){box-shadow:0 0 0 3px var(--fa)}
 @media (hover:hover){
-  .pc-karte:not(.offen):hover .pc-dreh{transform:rotateY(-13deg) translateY(-4px);transition-duration:.35s}
+  .pc-karte:not(.offen):hover .pc-dreh{rotate:y -13deg;translate:0 -4px;transition-duration:.35s}
   .pc-karte:not(.offen):hover .pc-vorn{box-shadow:0 18px 34px -18px rgba(31,28,24,.5)}
   .pc-karte:hover .pc-wenden{width:48px;height:48px}.pc-karte:hover .pc-wenden svg{rotate:180deg}
   .pc-karte:hover .pc-sonne{translate:calc(-50% + 13px) calc(-50% + 11px)}.pc-karte:hover .pc-kreis{rotate:24deg}
 }
 .winkt .pc-karte:not(.offen) .pc-dreh{animation:pc-winken .85s cubic-bezier(.4,0,.3,1) calc(var(--i)*80ms) backwards}
-@keyframes pc-winken{0%,100%{transform:none}42%{transform:rotateY(-30deg)}}
+@keyframes pc-winken{0%,100%{rotate:y 0deg}42%{rotate:y -30deg}}
 /* Rückseite */
+.pc-hinten{text-align:left}
 .pc-blatt{display:flex;flex-direction:column;gap:12px;width:100%;padding:20px 22px 24px}
 .pc-hkopf{display:flex;align-items:center;gap:13px}
 .pc-hkopf .pc-kopfbild{width:52px;height:52px;box-shadow:0 0 0 2.5px var(--fa)}.pc-hkopf .pc-kopfbild span{font-size:26px}
@@ -294,8 +279,8 @@ button{font:inherit;color:inherit}
 @media (max-width:1100px){.pc-karte{flex-basis:calc((100% - 28px)/3)}.pc-figuren:empty{min-height:802px}}
 /* Handy: drei nebeneinander, damit der Spieler darunter schnell erreicht ist; wer genau wo arbeitet, steht hinten */
 @media (max-width:640px){
-  .pc-runde{margin-bottom:22px}
-  .bb .pc-runde-text{margin-bottom:16px;font-size:14px}
+  .pc-oben{padding:6px 0 24px}
+  .bb .pc-intro{margin:16px 4px 22px;font-size:15.5px;line-height:1.52}
   .pc-figuren{gap:8px}.pc-figuren:empty{min-height:466px}
   .pc-karte{flex-basis:calc((100% - 16px)/3);height:150px}
   .pc-vorn,.pc-hinten{border-radius:17px}
@@ -306,4 +291,4 @@ button{font:inherit;color:inherit}
   .pc-vorn .pc-wenden{top:0;bottom:auto;width:29px;height:29px;padding:0 0 3px 3px;border-radius:0 0 0 15px}.pc-vorn .pc-wenden svg{width:14px;height:14px}
   .pc-vorn .pc-wenden::after{top:0;bottom:auto}
 }
-@media (prefers-reduced-motion:reduce){.pc-dreh,.pc-karte,.pc-sonne,.pc-kreis,.pc-wenden,.pc-wenden svg{transition:none!important}.winkt .pc-karte .pc-dreh{animation:none!important}.pc-karte:not(.offen):hover .pc-dreh{transform:none}}
+@media (prefers-reduced-motion:reduce){.pc-dreh,.pc-karte,.pc-sonne,.pc-kreis,.pc-wenden,.pc-wenden svg{transition:none!important}.winkt .pc-karte .pc-dreh{animation:none!important}.pc-karte:not(.offen):hover .pc-dreh{rotate:y 0deg;translate:0 0}}

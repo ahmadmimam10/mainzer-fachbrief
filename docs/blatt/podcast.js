@@ -50,7 +50,7 @@
     buehne.innerHTML = `<div class="pc-glut" aria-hidden="true"></div>
       <div class="pc-zeile"><span class="etikett">Folge ${f.nummer} · ${datumLang(f.datum)} · ${Math.round(f.dauer / 60)} Min.</span>${neu ? '<span class="etikett pc-neu">Neu</span>' : ""}
         <span class="pc-ki" title="Ein KI-Podcast: Stimmen und Gespräche sind KI-generiert (${esc(String(f.stimmen || "ElevenLabs").replace(/^KI-generiert\s*/, "").replace(/^\(|\)$/g, ""))}). Die Inhalte sind recherchiert, Faktenstand ${esc(f.stand)}.">${INFO}KI-generiert</span></div>
-      <h2><small>Zwischen den Zeilen</small>${esc(f.titel)}</h2>
+      <h2>${esc(f.titel)}</h2>
       <div class="pc-wort"><p class="pc-text">${esc(f.beschreibung)}</p><div class="pc-mit" role="region" aria-label="Transkript"></div></div>
       <div class="pc-spieler">
         <button class="pc-knopf" type="button" aria-label="Abspielen">${SPIEL}${PAUSE}</button>
@@ -386,15 +386,14 @@
     if (q.has("folge") || q.has("t")) requestAnimationFrame(() => buehne.scrollIntoView({ block: "start" }));   // ein Link auf eine Folge führt direkt zum Spieler
   }).catch(() => { buehne.querySelector(".pc-text").textContent = "Die Folgen konnten nicht geladen werden."; });
 
-  // ---------- Wer hier spricht: die Figuren (daten/podcast-besetzung.json, Bilder unter bilder/figuren/) ----------
-  // Der Abschnitt steht über dem Spieler und hält seinen Platz schon vor dem Laden frei (podcast.css), damit der Spieler nicht nachrutscht.
+  // ---------- Die Figuren (daten/podcast-besetzung.json, Bilder unter bilder/figuren/) ----------
+  // Die Karten gehören zur Vorstellung am Anfang der Seite und halten ihren Platz schon vor dem Laden frei (podcast.css), damit der Spieler nicht nachrutscht.
   besetzungLaden.then((b) => {
-    const runde = document.getElementById("pc-runde"), alle = Object.entries(b?.figuren || {}).filter(([, f]) => f.vorstellung);
-    if (!alle.length) { runde.hidden = true; return; }
+    const feld = document.getElementById("pc-figuren"), alle = Object.entries(b?.figuren || {}).filter(([, f]) => f.vorstellung);
+    if (!alle.length) { feld.hidden = true; return; }
     alle.sort(([a], [c]) => (c === b.gastgeber) - (a === b.gastgeber));
     // Vorn Bild, Name und wer das ist; hinten Beschreibung, Glaubenssätze und Themen. Gewendet wird mit einem Klick auf die Karte.
     const WENDEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.2L3.5 9"/><path d="M3.5 4v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.2l2.2-2.2"/><path d="M20.5 20v-5h-5"/></svg>';
-    const feld = document.getElementById("pc-figuren");
     feld.innerHTML = alle.map(([k, f], i) => {
       const haupt = k === b.gastgeber, themen = haupt ? "In jeder Folge dabei" : (f.themen || []).slice(0, 3).join(", ");
       const wo = f.ort && !f.ort.includes(f.rolle) ? f.ort : "";
@@ -410,24 +409,27 @@
           ${themen ? `<p class="pc-themen">${esc(themen)}</p>` : ""}</div>
           <button class="pc-wenden" type="button" aria-label="Karte zurückdrehen">${WENDEN}</button></div></div></article>`; }).join("");
     // Die Rückseite braucht mehr Platz als das Kärtchen: Beim Wenden wächst die Karte über ihre Nachbarn, bleibt aber innerhalb des Felds.
+    // Gewachsen wird nur per Skalierung – die Rückseite ist immer in voller Größe gesetzt, der Text bricht dabei nicht um.
     const karten = [...feld.children];
     let offen = null;
     const masse = (karte) => {
-      const dreh = karte.firstElementChild, blatt = karte.querySelector(".pc-blatt"), B = feld.clientWidth, breit = Math.min(B, 400);
-      blatt.style.width = breit + "px";
-      const hoch = Math.max(karte.offsetHeight, blatt.offsetHeight);
-      blatt.style.width = "";
-      const x = Math.min(B - breit, Math.max(0, karte.offsetLeft + (karte.offsetWidth - breit) / 2)) - karte.offsetLeft;
+      const breit = Math.min(feld.clientWidth, 400), w = karten[0].offsetWidth;
+      feld.style.setProperty("--b", breit + "px"); feld.style.setProperty("--gr", breit / w); feld.style.setProperty("--kl", w / breit);
+      if (!karte) return;
+      const hoch = karte.querySelector(".pc-hinten").offsetHeight, h = karte.offsetHeight;
+      const x = Math.min(feld.clientWidth - breit, Math.max(0, karte.offsetLeft + (w - breit) / 2)) - karte.offsetLeft;
       const y = Math.max(-karte.offsetTop, Math.min(0, feld.clientHeight - karte.offsetTop - hoch));
-      dreh.style.cssText = `left:${x}px;top:${y}px;width:${breit}px;height:${hoch}px`;
+      const dreh = karte.firstElementChild.style;   // nicht an der Karte selbst: Ihre Farbe hängt am style-Attribut (--nr)
+      dreh.setProperty("--dx", x + breit / 2 - w / 2 + "px"); dreh.setProperty("--dy", y + hoch / 2 - h / 2 + "px");
     };
+    masse();
     const wende = (karte, auf, fokus = false) => {
       if (auf && offen && offen !== karte) wende(offen, false);
+      if (auf) masse(karte);
       karte.classList.toggle("offen", auf); feld.classList.toggle("eine-offen", auf); offen = auf ? karte : null;
       const [vorn, hinten] = karte.firstElementChild.children;
       vorn.inert = auf; hinten.inert = !auf;
       vorn.querySelector(".pc-wenden").setAttribute("aria-expanded", String(auf));
-      if (auf) masse(karte); else karte.firstElementChild.style.cssText = "";
       if (fokus) (auf ? hinten : vorn).querySelector(".pc-wenden").focus({ preventScroll: true });
     };
     feld.addEventListener("click", (e) => {
@@ -436,7 +438,7 @@
     });
     document.addEventListener("click", (e) => { if (offen && !offen.contains(e.target)) wende(offen, false); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && offen) wende(offen, false, true); });
-    addEventListener("resize", () => { if (offen) masse(offen); });
+    addEventListener("resize", () => masse(offen));
     // Kommen die Karten zum ersten Mal ins Bild, heben sie der Reihe nach kurz die Kante – man sieht, dass sie eine Rückseite haben.
     if (window.IntersectionObserver) {
       const blick = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { blick.disconnect(); feld.classList.add("winkt"); setTimeout(() => feld.classList.remove("winkt"), 900 + karten.length * 80); } }, { threshold: 0.35 });
