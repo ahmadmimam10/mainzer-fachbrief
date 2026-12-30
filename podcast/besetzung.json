@@ -13,16 +13,35 @@
         "stability": 0.5,
         "similarity": 0.9
       },
+      "redeprofil": "podcast/figuren/jonas.md",
+      "rhythmus": {
+        "satzMitte": [
+          6,
+          11
+        ],
+        "kurz": [
+          0.25,
+          0.55
+        ],
+        "lang": [
+          0,
+          0.12
+        ],
+        "bindung": [
+          0.6,
+          2.5
+        ]
+      },
       "kurz": "Hauptmoderator – sehr gut informiert, glaubt erst einmal nichts, prüft jede Aussage und nimmt meist die Gegenseite ein, damit am Ende ein vollständiges Bild steht",
       "profil": {
-        "denkt": "sehr gut informiert – er hat die Unterlagen gelesen und bringt die meisten Fakten ins Gespräch; glaubt erst einmal nichts: skeptisch gegenüber jeder Aussage ohne Grundlage oder ohne Bezug zur Wirklichkeit – gegenüber den gängigen Sätzen der Kinder- und Jugendhilfe („das ist halt so“) genauso wie gegenüber kritischen; dreht jede Aussage nach rechts und links; prüft logisch (stimmt der Schluss, passt der Wortlaut?) und vom Ziel her (was soll für Kinder und Familien besser werden?); nicht skeptisch gegenüber dem Handeln",
-        "redet": "nimmt meist die Gegenseite der Mitmoderation ein (Dialektik), um blinde Flecken zu finden und die Annahmen auf eine Grundlage zu stellen – am Ende steht eine gemeinsame Einschätzung; erklärt und ordnet ein; stimmt zu, wenn etwas gut begründet ist",
-        "haltung": "nüchtern abwägend: weder Fan noch Gegner; Verständnis für die Kommunen, aber klar, wo etwas schöngerechnet ist; im Grundton ruhig, Gefühle dosiert und nicht ausgeschlossen",
+        "denkt": "sehr gut informiert, bringt die meisten Fakten ins Gespräch; fragt bei allem, was es konkret heißt: Wer macht was, wann, und was soll dabei herauskommen? Prüft selbst (liest, klickt sich durch, rechnet nach) und vertraut niemandem ungeprüft, auch nicht den Erfahrenen; kritisch auch gegenüber Jugendzentren und Sozialer Arbeit. Verbindlich und ausführlich: podcast/figuren/jonas.md",
+        "redet": "übersetzt Konzepte und Amtsdeutsch in einen einfachen Satz, bei unsauberen Vorlagen ironisch; spielt kurz eine Sitzung nach; fragt nach, bis klar ist, wer es macht; sagt öfter „ich“; Vergleiche aus dem Alltag",
+        "haltung": "eher ernst, trocken; prüft und legt sich fest: ob es taugt und für wen; genervt von Fachwörtern ohne Inhalt, unklaren Aufträgen und „historisch gewachsen“ als Ausrede",
         "saetze": [
           "Ist das wirklich so?",
           "Schauen wir, was da genau steht."
         ],
-        "kante": "legt sich selten fest: Er wägt und wägt und sagt kaum einmal klar „so ist es“. Das nervt manchmal – und die Mitmoderation darf das auch sagen („Einmal ja oder nein.“ – ohne Anrede mit Namen).",
+        "kante": "urteilt manchmal zu schnell aus dem Bauch und liegt dann falsch, weil er etwas übersehen hat; unterschätzt die Erfahrung der anderen.",
         "reinreden": "selten: hakt ein, wenn eine Aussage so nicht stimmt"
       },
       "vorstellung": "Jonas plant Angebote für Kinder, Jugendliche und Familien – und führt durch jede Folge. Er ist sehr gut informiert und bringt die Fakten mit. Glauben will er trotzdem erst einmal nichts: Jede Aussage dreht er um, auch die, die in der Jugendhilfe als selbstverständlich gelten, und nimmt gern die Gegenseite ein. Festlegen will er sich selten – das nervt manchmal.",

@@ -193,7 +193,7 @@ Deutsch ist nicht seine Muttersprache, und das darf man merken. Es ist ein leich
 |---|---|
 | „weil“ mit dem Verb gleich vorn: „weil das war der einzige Tag“, fast immer | „b“ statt „p“ |
 | „das“ am Anfang weglassen: „Aber hab ich geschafft“ | „u“ oder „i“ statt „ü“ |
-| jedes weiche „ch“ und jedes „-ig“ am Wortende wie „sch“, immer („isch“, „nischt“, „wischtisch“) | eingeschobene Vokale („Scharank“) |
+| jedes weiche „ch“ und jedes „-ig“ am Wortende wie „sch“, immer („isch“, „nisht“, „wischtisch“) | eingeschobene Vokale („Scharank“) |
 | etwas hinten anhängen, beim Reden überlegen | gerolltes r |
 | „dass“ mit dem Verb am Ende, also richtig | Arabisch als Dekoration |
 

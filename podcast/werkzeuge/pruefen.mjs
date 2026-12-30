@@ -40,7 +40,7 @@ if (!args.includes('--ohne-stt')) {
     if (!r.ok) { console.error(`Teil ${nr2(t.nr)}: Spracherkennung ${r.status} ${(await r.text()).slice(0, 200)}`); continue; }
     const j = await r.json();
     await writeFile(join(AUDIO, `teil-${nr2(t.nr)}.stt.json`), JSON.stringify(j));
-    const akzent = t.zeilen.some((z) => FIGUREN[z.sprecher]?.akzent), wort = (w) => (akzent ? gleich(w) : w);   // „nischt“ ist bei Ahmed Absicht
+    const akzent = t.zeilen.some((z) => FIGUREN[z.sprecher]?.akzent), wort = (w) => (akzent ? gleich(w) : w);   // „nisht“ ist bei Ahmed Absicht
     const soll = norm(t.zeilen.map((z) => z.text).join(' ')).map(wort);
     const ist = norm(j.words.filter((w) => w.type === 'word').map((w) => w.text).join(' ')).map(wort);
     const d = Array.from({ length: soll.length + 1 }, (_, i) => [i]);
@@ -53,7 +53,10 @@ if (!args.includes('--ohne-stt')) {
       else { diff.push(`+${ist[k - 1]}`); k--; }
     }
     const ereignisse = j.words.filter((w) => w.type === 'audio_event').map((w) => w.text).join(' ');
-    const tags = ist.filter((w) => TAGWORT.test(w));
+    // Durch die Lautschrift („isch“) rutscht ein Stimmklon manchmal ins Berlinische: „wat“, „dat“ → Teil neu aufnehmen
+    const dialekt = akzent ? ist.filter((w) => /^(wat|dat|dit|det|ick|icke|ooch|nüscht)$/.test(w) && !soll.includes(w)) : [];
+    if (dialekt.length) console.log(`   ⚠ klingt nach fremdem Dialekt: ${dialekt.join(', ')}`);
+    const tags = [...ist.filter((w) => TAGWORT.test(w)), ...dialekt];
     pruefung.teile[t.nr] = { fehlerrate: +(100 * d[soll.length][ist.length] / soll.length).toFixed(1), tags, geprueft: new Date().toISOString() };
     console.log(`Teil ${nr2(t.nr)}: Fehlerrate ${(100 * d[soll.length][ist.length] / soll.length).toFixed(1)} % · ${new Set(j.words.filter((w) => w.type === 'word').map((w) => w.speaker_id)).size} Sprecher · Geräusche: ${ereignisse || '–'}${tags.length ? ` · ⚠ vorgelesene Tags: ${tags.join(', ')}` : ''}`);
     console.log(`   Abweichungen: ${diff.reverse().join(' · ') || 'keine'}`);
