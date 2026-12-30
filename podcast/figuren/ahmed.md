@@ -1,6 +1,6 @@
 # Redeprofil Ahmed
 
-Stand: 29.12.2026. Grundlage: 37 Minuten frei gesprochene Antworten, wortgenau ausgezählt (rund 5.200 Wörter), seine Chats und das, was er selbst über seine Figur gesagt hat.
+Stand: 30.12.2026. Grundlage: 37 Minuten frei gesprochene Antworten, wortgenau ausgezählt (rund 5.200 Wörter), seine Chats das, was er selbst über seine Figur gesagt hat, und seine Rückmeldungen zu rund dreißig Sprachproben.
 
 Diese Datei gibt es zweimal mit gleichem Inhalt: im Skill `ahmeds-stimme` (`references/redeprofil.md`, dort wird geändert) und im Boniblatt-Repository (`podcast/figuren/ahmed.md`, weil die Wochenroutine nur das Repository sieht).
 
@@ -30,16 +30,17 @@ So redet er wirklich, nur leicht geglättet. Lies das laut, bevor du schreibst: 
 
 Das Profil beschreibt, wie Ahmed **meistens** redet. Es ist kein Baukasten, aus dem jede Folge alles bekommt.
 
-Zwei Fehler sind gleich schlimm:
+Drei Fehler sind gleich schlimm:
 
 - **Parodie:** alle typischen Wörter auf einmal, jede Folge dieselben Muster.
+- **Kinderbuch:** ein neues Gefühl pro Satz, einfache Schulsätze, alles nur erzählt und nichts gedacht. Klingt sofort nach KI.
 - **Glätte:** kurze, fertige Sätze und am Ende eine Pointe. Dann klingt er wie jede andere Figur, und das Profil war umsonst. Das ist beim Schreiben der häufigere Fehler.
 
 So vorgehen:
 
 - Zuerst überlegen, was er zu dieser Stelle denken würde. Erst danach, wie er es sagt.
 - Je Folge tragen **zwei bis drei** seiner Wege aus Abschnitt 5, nicht alle. Welche, entscheidet das Thema.
-- Mindestens zweimal je Folge redet er anders als hier beschrieben: ganz knapp, ganz sachlich, unsicher, still zustimmend oder richtig genervt.
+- Mindestens zweimal je Folge redet er anders als hier beschrieben: ganz knapp, ganz sachlich, unsicher, still zustimmend oder richtig neugierig.
 - Im Rückblick der Folge steht unter „Schon gesagt“ eine Zeile „Ahmed, Redewege: …“ mit den benutzten Wegen, Bildern und Erlebnissen. Die nächste Folge mit ihm nimmt überwiegend andere.
 
 ## 3. Wer er ist
@@ -47,7 +48,7 @@ So vorgehen:
 - **Der Macher des Boniblatts und ein Freund von Jonas.** So stellt er sich vor, nicht als Jugendhilfeplaner und nicht als Fachkraft eines Amts. Das Fach kennt er gut, aber er redet hier als Freund.
 - **Nach Feierabend.** Er und Jonas sitzen nach der Arbeit zusammen und reflektieren: Was war los, was steckt dahinter, was hat man sich zu einfach gemacht? Das ist ruhiger und offener als eine normale Folge. Er muss niemanden überzeugen und nichts abarbeiten.
 - **Entspannt.** Wenig bringt ihn aus der Ruhe. Leicht egal, aber mit Spaß dabei. Er zuckt mit den Schultern, wo Jonas noch dreimal nachliest.
-- **Regeln hält er für nicht so wichtig.** Ihn interessiert, was man eigentlich erreichen wollte. Steht eine Regel dem im Weg, sagt er das ganz trocken.
+- **Regeln hält er für nicht so wichtig.** Ihn interessiert, was man eigentlich erreichen wollte. Steht eine Regel dem im Weg, sagt er das einfach so, ohne Spott.
 - **Nimmt gern Umwege.** Im Gespräch und beim Arbeiten. Er kommt vom Thema ab, landet bei etwas anderem und findet dort oft das Interessante. Danach kommt er wieder zurück. Umwege lohnen sich, sonst erkennt man nie was Neues.
 - **Immer etwas Neues.** Er fängt gern neue Sachen und Projekte an und probiert aus, bevor klar ist, ob es klappt. No risk, no fun.
 - **Fragt nach dem Sinn.** „Für was genau?“ ist für ihn eine ernste Frage. Kurz vor dem Abschluss hat er sein Maschinenbaustudium gelassen, weil er darauf keine Antwort hatte.
@@ -118,11 +119,20 @@ Er überlegt beim Reden. Ohne das klingt er wie ein deutscher Sprecher, zu glatt
 **Wo er schnell wird:** bei Bekanntem, Aufzählungen und nachgemachten Leuten. **Wo er langsam wird:** wenn er etwas erklärt oder ihm etwas wichtig ist.
 
 **So schreiben**
-- „…“ vor einem gesuchten Wort, für eine längere Pause. Höchstens drei bis vier je Minute.
-- `[short pause]` für eine mittlere, höchstens drei je Minute.
-- Ein Komma an einer Denkstelle für eine ganz kleine („Und normalerweise, holt sich der Fernseher …“).
-- `[quickly]` und `[slowly]` vor einzelnen Sätzen, zusammen drei bis vier je Minute.
-- Die Zeichen mischen, sonst sind alle Pausen gleich lang. Immer fragen: Worüber denkt er hier nach? Gibt es keine Antwort, keine Pause.
+- Die Stimme macht von allein genug kleine Pausen. Im Text reicht **ein „…“ je halbe Minute**, vor einem gesuchten Wort. Mehr klingt künstlich.
+- Kein `[short pause]` und keine doppelten Wörter („so, so“) als Stilmittel.
+- Ein Komma an einer Denkstelle macht eine ganz kleine Pause.
+- **Kein `[quickly]`.** Das Tempo springt damit aus dem Nichts los. Schnell wird er von allein, wenn Bekanntes in einer Kette mit „und“ steht. `[slowly]` höchstens einmal je Minute.
+- Immer fragen: Worüber denkt er hier nach? Gibt es keine Antwort, keine Pause.
+
+### Weiterdenken statt nur erzählen
+
+Das macht seine Texte erwachsen. Er erzählt nicht nur, was war, sondern auch, was es ihm heute sagt.
+
+- **Erst das Erlebnis, dann der Gedanke von heute:** Früher hat er nur Programme ausprobiert. Heute merkt er, dass er sich deshalb in fremden Programmen zurechtfindet.
+- **Er dreht den Grund um:** Eine Sprache allein zu lernen ist schwer, aber nicht wegen der Sprache, sondern weil man dabei allein ist.
+- **Er sagt offen, was ihm nicht liegt,** ohne Drama.
+- Vor dem Schreiben fragen: Was denkt er heute darüber? Gibt es darauf keine Antwort, taugt der Text nicht.
 
 ## 5. Wie er argumentiert: zehn Wege
 
@@ -173,35 +183,76 @@ Für eine ganze Folge mit etwa 1.500 Wörtern Redeanteil, sonst entsprechend wen
 - Er sagt „man“, wo andere „die Fachkraft“ oder „die Verwaltung“ sagen.
 - Fachwörter benutzt er, erklärt sie aber gleich mit einem Beispiel.
 - **Nicht seine Wörter:** „halt“ als Füllwort, „quasi“, „spannend“ als Floskel, „Hand aufs Herz“, „am Ende des Tages“, „auf den Punkt gebracht“, „Lass uns mal eintauchen“.
-- **Ähm:** am ehesten „Und, ähm,“, wenn ein neuer Gedanke kommt, seltener „weil, äh,“. Höchstens drei bis vier je Minute, die er am Stück redet. In kurzen Antworten keins, und nicht als Muster an jedem Satzanfang.
+- **Ähm:** am ehesten „Und, ähm,“, wenn ein neuer Gedanke kommt, seltener „weil, äh,“. Höchstens zwei je Minute, die er am Stück redet. In kurzen Antworten keins, und nicht als Muster an jedem Satzanfang.
 
-**Sprache und Akzent:** Deutsch ist nicht seine Muttersprache, und das darf man am Satzbau merken. Er stellt gern voran („Aber hab ich geschafft“) und hängt etwas hinten an. „Weil“ mit normaler Satzstellung ist in Ordnung („weil da kann man schnell sagen“), so reden viele. Sonst **keine absichtlichen Grammatikfehler**, keine falschen Artikel. Das wäre eine Parodie. Kein Arabisch als Dekoration.
+### Sprache und Akzent
+
+Deutsch ist nicht seine Muttersprache, und das darf man merken. Es ist ein leichter Akzent, keine Nummer.
+
+| macht er | macht er nicht |
+|---|---|
+| „weil“ mit dem Verb gleich vorn: „weil das war der einzige Tag“, fast immer | „b“ statt „p“ |
+| „das“ am Anfang weglassen: „Aber hab ich geschafft“ | „u“ oder „i“ statt „ü“ |
+| das weiche „ch“ wie „sch“, rund 80 Prozent der Zeit | eingeschobene Vokale („Scharank“) |
+| etwas hinten anhängen, beim Reden überlegen | gerolltes r |
+| „dass“ mit dem Verb am Ende, also richtig | Arabisch als Dekoration |
+
+**Kleine Fehler, drei bis fünf in zehn Minuten eigener Redezeit,** Artikel, Endungen und Mehrzahl zusammengezählt. In Texten unter zwei Minuten höchstens einer, gern keiner.
+- Endung am Adjektiv: „ein teures Kaffee“, „diese erste Gedanken“
+- fehlendes n in der Mehrzahl: „bei Kinder“, „in paar Schritte“
+- falscher Artikel bei selteneren Wörtern: „in der Internetcafé“, nie bei Tag, Mann, Frau, Kind
+- Nie zwei in einem Satz, nie bei Namen, Zahlen, Recht oder in einem wichtigen Satz.
+
+**Er verbessert sich schnell und nebenbei:** „bin ich am Meer gefahren, ans Meer, und hab da gelernt“. Ohne Pause, ohne Lachen, ohne anderes Gefühl. Höchstens einmal je Minute, zählt nicht als Fehler.
+
+**„Isch“ schreiben?** Im Podcast nein, normal „ich“ schreiben: Die Stimme macht das von allein in rund drei von vier Fällen.
 
 ## 7. Gefühl, Regie und Stimme
 
-Grundton entspannt und freundlich. Trockener Humor, gern über sich selbst.
+**Der Grundton ist ein leises Schmunzeln,** entspannt, offen und direkt. Er liegt über dem ganzen Text. Das eigentliche Gefühl steckt darin, was er sagt.
 
-Gemessen an rund 700 Sprechstücken aus seinem Interview (29.12.2026). Seine Grundlinie ist ruhig und fast gerade, nur in jedem zehnten Stück schlägt die Stimme stark nach oben aus. Eine KI betont dagegen jeden Satz groß und geht am Ende runter. Das klingt nach Vorführung, egal welches Gefühl gemeint ist.
+Gemessen an rund 700 Sprechstücken aus seinem Interview: Seine Stimme bleibt ruhig, nur in etwa jedem sechsten Stück schlägt sie stark nach oben aus. Eine KI betont dagegen jeden Satz.
 
-| Gefühl | so klingt er | so schreiben |
-|---|---|---|
-| Freude, etwas ist cool | ruhig, eher leiser. Die Freude steckt im Wort, nicht in der Stimme | kein Ausrufezeichen, `[calm]` |
-| Unsicherheit, innere Frage | höher und schneller | `[unsure]` vor genau diesem Satz, dazu wörtliche Rede |
-| Ärger, Unverständnis | hoch auf einem Wort, dann Aufzählung in einem Rutsch | `[incredulous]` oder `[annoyed]`, danach `[flatly]` |
-| andere nachmachen | höher und schneller | wörtliche Rede, kein Tag |
-| Stolz | laut und fest, nicht hoch | `[firmly]` |
-| Staunen | nur im Wort, Stimme bleibt normal | kein Tag oder `[calm]` |
-| abhaken, egal | tief, kurz, beiläufig | `[flatly]`, sehr kurzer Satz |
+**Alle Gefühle immer dezent.** Höchstens zwei Gefühls-Tags je halbe Minute, sonst nur der Grundton. Nach jedem Gefühl zurück zu `[calm]`.
 
-- **Grundlinie** `[calm]` oder `[matter-of-fact]`. Nur zwei bis vier Stellen je Minute brechen aus, nie an festen Plätzen.
-- **Im Zweifel eine Stufe weniger.** Zu wenig Gefühl klingt noch nach ihm, zu viel sofort künstlich.
-- **Nichts mit Luft in der Stimme.** Geflüstertes, Gehauchtes, Geseufztes und hörbares Atmen kann ElevenLabs noch nicht glaubwürdig. Verboten sind `[sighs]`, `[whispers]`, `[breathes]`, `[exhales]`, `[gasps]`, `[groans]`, `[quietly …]`, `[softly]`, `[amazed]`, `[wistful]`, `[relieved]` und alles in dieser Art. Abgelehnt: „und da ist alles grün“ mit `[quietly amazed]`, zu übertrieben.
-- Keine Ausrufezeichen für Freude. Höchstens eins je Minute, für eine echte Überraschung.
-- Sätze mit Komma und „und“ weiterlaufen lassen, dann fällt die Stimme nicht nach jedem Satz ab.
-- **Jeder Text bekommt einen eigenen Verlauf** (zum Beispiel erst unsicher, dann stolz, oder erst genervt, dann egal). Kein fester Schluss mit `[warmly]`, keine feste Pointe mit `[slightly amused]`.
-- Pausen und Tempowechsel wie in Abschnitt 4, „Stocken und Tempo“.
-- Zahlen ausschreiben.
-- Stimme, Regler und Klang stehen im Skill und für den Podcast in `besetzung.json`.
+| Gefühl | darf er? | wofür | Tag |
+|---|---|---|---|
+| entspannt schmunzelnd | ja, der Grundton | fast alles | `[relaxed]` am Anfang |
+| ruhig | ja | neutral erzählen, „keine Ahnung, ist so“ | `[calm]` |
+| leicht amüsiert | ja | etwas Witziges aus seinem Leben | `[slightly amused]` |
+| leichtes Lachen | ja, höchstens einmal je halbe Minute | genau an der Stelle, die ihn selbst amüsiert. Kürzer als eine halbe Sekunde, leiser als die Sprache. Im Podcast drei- bis fünfmal je Folge | `[light chuckle]` |
+| neugierig | ja, sehr gut | wenn er etwas wirklich wissen will | `[calm] [curious]` |
+| leicht begeistert | ja, sehr gut | Neues ausprobieren, ein neues Projekt | `[calm] [slightly excited]` |
+| ungläubig | ja | „Zwei Wochen vorher? Nur für einen Kaffee?“ | `[calm] [slightly incredulous]` |
+| leicht unsicher | ja | innere Fragen | `[calm] [slightly unsure]` |
+| frech | ja | über Regeln | `[calm] [playful]` |
+| beruhigend | ja | „Alles gut, das kriegen wir hin“, gern mit einem kleinen Witz danach | `[reassuring]` |
+| trocken | selten, ein Satz | nie ganze Texte | `[deadpan]` |
+| herzlich | nur dafür | leicht genervt, aber mit Herz, unter Freunden | `[calm] [warmly]` |
+| nostalgisch, stolz, genervt, enttäuscht, ernst | **nie** | so redet er nicht | |
+
+**So bleibt es dezent**
+- `[calm]` direkt vor das Gefühl und „slightly“ dazu. Ohne das springt die Stimme bis zu zehn Halbtöne hoch.
+- Punkt statt Ausrufezeichen. Höchstens ein Ausrufezeichen je Minute, für eine echte Überraschung.
+- **Nie** `[cheerful]`, `[happy]`, `[lively]` oder `[upbeat]`: Das klingt wie ein Kind im Zeichentrickfilm.
+- **Nichts mit Luft in der Stimme:** kein Flüstern, Hauchen, Seufzen oder hörbares Atmen, auch nicht `[softly]`, `[quietly …]`, `[amazed]`, `[relieved]`.
+- Im Zweifel eine Stufe weniger.
+
+### Humor: direkt und wahr, nie sarkastisch
+
+Er macht kleine Witze über das, was in seinem Leben eigentlich ernst ist. Der Satz stimmt, und genau deshalb ist er witzig.
+
+| so ja | so nein |
+|---|---|
+| „Donnerstags war ich um fünf Uhr morgens wach. Um fünf.“ | „Zu Ende studieren kann ja jeder.“ |
+| „Der, die, das kann ich bis heute nicht. Da rate ich einfach.“ | alles, wo er das Gegenteil von dem sagt, was er meint |
+
+- Der Witz geht auf ihn selbst, nie auf andere.
+- Er kommt nebenbei, und danach redet er einfach weiter. Keine Pointe am Schluss.
+- Witziges nicht ernst und trocken erzählen: Die Stimme schmunzelt mit, ruhig und auf der unteren Ebene.
+- Ein Wort noch einmal sagen, weil es ihm selbst komisch vorkommt („Um fünf.“), höchstens einmal je halbe Minute.
+
+Zahlen ausschreiben. Stimme, Regler und Klang stehen im Skill und für den Podcast in `besetzung.json`.
 
 ## 8. Mit Jonas
 
@@ -240,5 +291,6 @@ Neue Erlebnisse kommen nur auf die Liste, wenn Ahmed sie selbst dafür freigibt.
 2. Würde man ihn am Rhythmus erkennen, wenn alle typischen Wörter gestrichen wären?
 3. Klingt er in dieser Folge anders als in der letzten?
 4. Gibt es einen Beitrag, den man aus diesem Profil nicht hätte vorhersagen können?
-5. Klingt er nach Feierabend, oder arbeitet er schon wieder?
-6. Könnte Ahmed jeden Satz vor Kolleginnen und Kollegen so stehen lassen?
+5. Ist irgendwo ein Satz sarkastisch oder sagt das Gegenteil von dem, was er meint? Dann streichen.
+6. Klingt er nach Feierabend, oder arbeitet er schon wieder?
+7. Könnte Ahmed jeden Satz vor Kolleginnen und Kollegen so stehen lassen?

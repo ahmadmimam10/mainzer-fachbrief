@@ -121,6 +121,7 @@ if (skript) {
     if (![GASTGEBER, meta.gast].includes(m[2])) { fehler.push(`${wo}: „${m[2]}“ spricht hier nicht mit – in dieser Folge nur ${GASTGEBER} und der Gast ${meta.gast || '(folge.json → gast)'}.`); return; }
     if (!m[1]) sprecher.add(m[2]);
     if (FIGUREN[m[2]]?.regler && /\[[^\]]*(sigh|groan|exhale|inhale|breath|gasp|whisper|quiet|soft|hush|amaze|wistful|relie)[^\]]*\]/i.test(m[3])) fehler.push(`${wo}: bei ${FIGUREN[m[2]].name} nichts Geseufztes, Geflüstertes oder Gehauchtes – Regieanweisung entfernen (${FIGUREN[m[2]].redeprofil || 'Redeprofil'}).`);
+    if (FIGUREN[m[2]]?.regler && /\[[^\]]*(nostalg|fond|proud|annoy|disappoint|serious|cheerful|happy|lively|upbeat|quickly|sarcas)[^\]]*\]/i.test(m[3])) fehler.push(`${wo}: Dieses Gefühl passt nicht zu ${FIGUREN[m[2]].name} – erlaubte Regieanweisungen stehen im Redeprofil, Abschnitt 7 (${FIGUREN[m[2]].redeprofil || 'Redeprofil'}).`);
     const gesprochen = m[3].replace(/\[[^\]]*\]/g, ' ');
     if (/[§%€]/.test(gesprochen)) fehler.push(`${wo}: Zeichen § % € ausschreiben („Paragraf“, „Prozent“, „Euro“).`);
     if (/\b(Abs|Nr|bzw|ca|ggf|usw|vgl|inkl|evtl)\.|\b[zZ]\.\s?[bB]\.|\bd\.\s?h\./.test(gesprochen)) fehler.push(`${wo}: Abkürzung ausschreiben (Absatz, Nummer, beziehungsweise, zum Beispiel …).`);
