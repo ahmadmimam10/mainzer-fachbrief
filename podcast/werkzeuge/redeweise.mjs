@@ -5,6 +5,7 @@
 import { readFile, stat } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { zeileLesen } from './gespraech.mjs';
 
 const WERKSTATT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ziel = process.argv[2];
@@ -14,8 +15,8 @@ const figuren = JSON.parse(await readFile(join(WERKSTATT, 'besetzung.json'), 'ut
 const woerter = (s) => (s.match(/[\p{L}\p{N}]+(['’-][\p{L}\p{N}]+)*/gu) || []).length;
 const beitraege = {};
 for (const z of (await readFile(datei, 'utf8')).split(/\r?\n/)) {
-  const m = z.match(/^\+?([A-ZÄÖÜ]+):\s*(.*)$/);
-  if (m) (beitraege[m[1]] ||= []).push(m[2].replace(/\[[^\]]*\]/g, ' ').trim());
+  const m = z.startsWith('#') ? null : zeileLesen(z);
+  if (m && /^[A-ZÄÖÜ]+$/.test(m.sprecher)) (beitraege[m.sprecher] ||= []).push(m.text.replace(/\[[^\]]*\]/g, ' ').trim());
 }
 const prozent = (x) => `${Math.round(x * 100)} %`;
 for (const [k, texte] of Object.entries(beitraege)) {

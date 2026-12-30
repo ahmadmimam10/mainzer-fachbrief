@@ -14,6 +14,7 @@ import { readFile, writeFile, access, unlink } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { KLANG_VERZUG, klangKette } from './klang.mjs';
 
 const WERKSTATT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const FOLGE = resolve(process.argv[2] || '.');
@@ -66,12 +67,9 @@ const tempoRegel = (t) => (sprecher) => {
   return 1;
 };
 
-// Klang je Stimme (podcast/besetzung.json → figuren → "klang": { "kurve": { Hz: dB } }): eine feste Klangfarbe, sonst nichts. Filter, die sich im
-// Verlauf bewegen (Gate, Kompressor, Nachhall-Abzug), klangen abgehackt oder wie unter Wasser (Rückmeldung vom 29.12.2026).
-// firequalizer verschiebt um KLANG_VERZUG Sekunden, das wird wieder abgeschnitten.
-const KLANG_VERZUG = 0.03;
+// Klang je Stimme (podcast/besetzung.json → figuren → "klang"): klang.mjs. Einzeln aufgenommene Teile (teil-NN.json → „gemischt“) haben Tempo, Klang und
+// Lautheit schon von gespraech.mjs; hier kommen nur noch Musik, Einwürfe und die Endmischung dazu.
 const KLANG_LUFT = -4;          // Folgen mit so einer Figur laufen für alle Stimmen 4 dB leiser in die Endmischung: Der Summen-Kompressor greift weniger, die Stimme bleibt lebendig
-const klangKette = (kurve) => `highpass=f=60,firequalizer=gain_entry='${Object.entries(kurve).map(([f, g]) => `entry(${f},${g})`).join(';')}':delay=${KLANG_VERZUG}:accuracy=5`;
 // Filter für ein Stück der Länge d: Klangfarbe, dann zurück auf die alte Lautheit; Länge bleibt gleich
 const klangStueck = (k, d) => `aresample=44100,aformat=sample_fmts=fltp:channel_layouts=mono,apad=pad_dur=0.1,${klangKette(k.kurve)},atrim=start=${KLANG_VERZUG}:duration=${d.toFixed(4)},asetpts=PTS-STARTPTS,volume=${k.pegel.toFixed(2)}dB`;
 // Lautheit einer Figur in einem Teil vor und nach der Korrektur messen → Ausgleich, damit sie so laut bleibt wie aufgenommen
@@ -108,8 +106,8 @@ function sprechzeiten(info) {
 
 // Teil im Tempo der jeweiligen Stimme: Schnitt an jedem Sprecherwechsel (Mitte der Pause), jedes Stück mit atempo
 // (Tonhöhe bleibt), winzige Blenden gegen Knackser. Liefert die neue Datei und zt(): alte → neue Zeit im Teil.
-function tempoTeil(t, info, mp3, tempo, d, klang = {}) {
-  const z = sprechzeiten(info);
+function tempoTeil(t, info, mp3, tempoFolge, d, klang = {}) {
+  const z = sprechzeiten(info), tempo = info.gemischt ? () => 1 : tempoFolge;
   const stuecke = [];
   let start = 0, sprecher = z.length ? t.zeilen[z[0].i]?.sprecher : null;
   for (let k = 1; k < z.length; k++) {
@@ -121,7 +119,8 @@ function tempoTeil(t, info, mp3, tempo, d, klang = {}) {
     sprecher = s;
   }
   stuecke.push({ von: start, bis: d, tempo: tempo(sprecher), sprecher });
-  for (const [k, w] of Object.entries(klang)) {
+  if (info.gemischt) for (const [k, w] of Object.entries(klang)) w.pegel ||= { kurve: w.kurve, pegel: info.lautstaerke?.[k] ?? 0 };     // nur noch für Einwürfe dieser Figur
+  else for (const [k, w] of Object.entries(klang)) {
     const eigene = stuecke.filter((s) => s.sprecher === k);
     const p = eigene.length ? klangPegel(mp3, eigene, w.kurve) || w.pegel : null;
     if (p) { w.pegel = p; for (const s of eigene) s.klang = p; }
@@ -130,6 +129,11 @@ function tempoTeil(t, info, mp3, tempo, d, klang = {}) {
   for (const s of stuecke) { s.neu = pos; pos += (s.bis - s.von) / s.tempo; }
   const zeilenTempo = z.map((x) => ({ ...x, sprecher: t.zeilen[x.i]?.sprecher, tempo: tempo(t.zeilen[x.i]?.sprecher) }));
   const luft = Object.keys(klang).length ? `,aresample=44100,aformat=sample_fmts=fltp:channel_layouts=mono,volume=${KLANG_LUFT}dB` : '';
+  if (info.gemischt && luft) {
+    const ziel = join(AUDIO, `_teil-${nr2(t.nr)}-tempo.wav`);
+    ff(['-i', mp3, '-af', luft.slice(1), '-ar', '44100', '-c:a', 'pcm_f32le', ziel]);
+    return { datei: ziel, zt: (sek) => sek, zeilen: zeilenTempo, temp: true, stuecke: 1 };
+  }
   if (!luft && stuecke.every((s) => s.tempo === 1)) return { datei: mp3, zt: (sek) => sek, zeilen: zeilenTempo, temp: false };
   const ziel = join(AUDIO, `_teil-${nr2(t.nr)}-tempo.wav`);
   const f = [`[0:a]asplit=${stuecke.length}${stuecke.map((_, j) => `[s${j}]`).join('')}`];
@@ -180,7 +184,7 @@ async function main() {
       if (a > von && b < bis && b - a > PAUSE_MAX) schnitte.push({ a: a + PAUSE_BLEIBT / 2, b: b - PAUSE_BLEIBT / 2 });
     }
     const laengeTeil = (bis - von) - schnitte.reduce((s, c) => s + (c.b - c.a), 0);
-    teile.push({ ...t, mp3, temp: tt.temp, zt: tt.zt, segmente: info.segmente, alignment: info.alignment, von, bis, schnitte, laenge: laengeTeil, lufs: lufs(mp3) });
+    teile.push({ ...t, mp3, temp: tt.temp, zt: tt.zt, lautstaerke: info.lautstaerke, pauseDavor: info.gemischt && t.abschnitte[0].forts ? info.pausen?.[0] : null, randVor: sp ? tt.zt(sp.start) - von : 0, randNach: sp ? bis - tt.zt(sp.ende) : 0, segmente: info.segmente, alignment: info.alignment, von, bis, schnitte, laenge: laengeTeil, lufs: lufs(mp3) });
   }
   const sprachLufs = 10 * Math.log10(teile.reduce((s, t) => s + t.laenge * 10 ** (t.lufs / 10), 0) / teile.reduce((s, t) => s + t.laenge, 0));
 
@@ -210,7 +214,7 @@ async function main() {
       const start = k === 0 ? 0 : cursor + mi.regel.vor;
       musikSpur.push({ name: m, start, teil: t.nr, ...mi });
       t.offset = start + mi.dauer - mi.regel.ueber;
-    } else t.offset = cursor + (k === 0 ? 0 : (t.abschnitte[0].forts ? LUECKE : LUECKE_ABSCHNITT));
+    } else t.offset = cursor + (k === 0 ? 0 : (t.pauseDavor !== null && t.pauseDavor !== undefined ? Math.max(0, t.pauseDavor - t.randVor - teile[k - 1].randNach) : t.abschnitte[0].forts ? LUECKE : LUECKE_ABSCHNITT));
     cursor = t.offset + t.laenge;
   });
   if (plan.musikEnde) { const mi = musik[plan.musikEnde]; const start = cursor + mi.regel.vor; musikSpur.push({ name: plan.musikEnde, start, ...mi }); cursor = start + mi.dauer; }
@@ -249,7 +253,7 @@ async function main() {
       }
       if (best) lokal = best.t;
     }
-    einwuerfe.push({ ...w, mp3, von, bis, tempo: wt, bei: imFinal(t, t.zt(lokal)) });
+    einwuerfe.push({ ...w, mp3, von, bis, tempo: wt, pegel: t.lautstaerke?.[w.sprecher] || 0, bei: imFinal(t, t.zt(lokal)) });
   }
 
   // --- Kapitel und Quellen
@@ -287,7 +291,7 @@ async function main() {
   const misch = ['[sprache]'];
   einwuerfe.forEach((w, j) => {
     const wk = klang[w.sprecher]?.pegel;
-    f.push(`[${ein.length}:a]atrim=start=${w.von.toFixed(3)}:end=${w.bis.toFixed(3)},asetpts=PTS-STARTPTS${wk ? `,${klangStueck(wk, w.bis - w.von)}` : ''}${Object.keys(klang).length ? `,volume=${KLANG_LUFT}dB` : ''}${w.tempo !== 1 ? `,atempo=${w.tempo}` : ''},aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo,volume=${EINWURF_DB}dB,adelay=${Math.round(w.bei * 1000)}:all=1[e${j}]`);
+    f.push(`[${ein.length}:a]atrim=start=${w.von.toFixed(3)}:end=${w.bis.toFixed(3)},asetpts=PTS-STARTPTS${wk ? `,${klangStueck(wk, w.bis - w.von)}` : w.pegel ? `,volume=${w.pegel}dB` : ''}${Object.keys(klang).length ? `,volume=${KLANG_LUFT}dB` : ''}${w.tempo !== 1 ? `,atempo=${w.tempo}` : ''},aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo,volume=${EINWURF_DB}dB,adelay=${Math.round(w.bei * 1000)}:all=1[e${j}]`);
     ein.push(w.mp3); misch.push(`[e${j}]`);
   });
   musikSpur.forEach((m, j) => {

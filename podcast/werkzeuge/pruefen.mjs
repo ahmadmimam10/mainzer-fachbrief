@@ -76,10 +76,12 @@ function f0(s, von, bis) {
 }
 const median = (a) => { const b = [...a].sort((x, y) => x - y); return b[Math.floor(b.length / 2)]; };
 const werte = {};
+let abweichungMax = 1.5;     // Halbtöne zwischen den Teilen; einzeln aufgenommene Stimmen dürfen etwas mehr wechseln, dort hat ein Teil oft nur wenige Sätze
 let woerter = 0, dauer = 0;
 for (const t of plan.teile) {
   const j = JSON.parse(await readFile(join(AUDIO, `teil-${nr2(t.nr)}.json`), 'utf8'));
   const s = pcm(join(AUDIO, `teil-${nr2(t.nr)}.mp3`));
+  if (j.gemischt) abweichungMax = 2.5;
   const proSprecher = {};
   for (const g of j.segmente) {
     const sp = t.zeilen[g.dialogue_input_index].sprecher;
@@ -94,7 +96,7 @@ console.log(`\nSprechtempo: ${(woerter / dauer * 60).toFixed(0)} Wörter/min · 
 const stimmeAuffaellig = new Set();
 for (const [sp, liste] of Object.entries(werte)) {
   const m = median(liste.map((x) => x.f0)), mdb = liste.reduce((a, x) => a + x.db, 0) / liste.length;
-  const auffaellig = liste.filter((x) => Math.abs(12 * Math.log2(x.f0 / m)) > 1.5 || Math.abs(x.db - mdb) > 3);
+  const auffaellig = liste.filter((x) => Math.abs(12 * Math.log2(x.f0 / m)) > abweichungMax || Math.abs(x.db - mdb) > 3);
   auffaellig.forEach((x) => stimmeAuffaellig.add(Number(x.teil)));
   console.log(`${sp}: Tonhöhe ${m.toFixed(0)} Hz, Spannweite ${Math.min(...liste.map((x) => 12 * Math.log2(x.f0 / m))).toFixed(1)}…+${Math.max(...liste.map((x) => 12 * Math.log2(x.f0 / m))).toFixed(1)} Halbtöne${auffaellig.length ? ` · ⚠ auffällig: Teil ${auffaellig.map((x) => x.teil).join(', ')}` : ' · gleichmäßig'}`);
 }

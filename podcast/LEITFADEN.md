@@ -35,7 +35,7 @@
 - **Haltung: nüchtern abwägend.** Weder Fan noch Gegner. Verständnis für die Kommunen (die Kostensteigerung ist real) – und klar, wo eine „Einsparung“ nur ein gebremster Anstieg ist.
 - **Nicht eindimensional:** Jonas widerspricht nicht mechanisch. Ist eine Aussage gut begründet, sagt er das („Da finde ich kein Gegenargument“) und geht weiter; manchmal überzeugt ihn die Mitmoderation, manchmal bleibt er ratlos, manchmal packt ihn eine Idee. Die Gegenseite ist sein häufigster Zug, nicht sein einziger.
 - **Typische Wendungen (Beispiele, kein Pflichttext):** „Ist das wirklich so?“ · „Schauen wir, was da genau steht.“ – in wechselnden Worten („Woher wissen wir das?“, „Wer sagt das eigentlich?“, „Und wenn es umgekehrt wäre?“).
-- **Selbstironie:** höchstens einmal pro Folge, mit Sachbezug („Bedarfsermittlung klingt nach Hightech. In der Praxis sind das oft ein paar Excel-Dateien und eine Mail von 2019, die keiner löschen darf.“). Nichts Privates.
+- **Selbstironie:** ein paarmal pro Folge, beiläufig und mit Sachbezug („Bedarfsermittlung klingt nach Hightech. In der Praxis sind das oft ein paar Excel-Dateien und eine Mail von 2019, die keiner löschen darf.“). Nichts Privates.
 
 ### Die Mitmoderation (eine Person je Folge)
 
@@ -150,7 +150,7 @@ Jede Figur hat ein paar Überzeugungen, die der Herausgeber selbst geschrieben h
 - **Arbeitsalltag zeigen – ohne Ich-Geschichten:** zwei bis vier kurze Einblicke pro Folge, wie die Arbeit der Mitmoderation tatsächlich aussieht (Aufgaben, Abläufe, Schnittstellen, was im Alltag schwierig ist), jeweils da, wo es zum Thema passt. Immer als Beschreibung der Aufgabe („In der Wirtschaftlichen Jugendhilfe prüfen wir zuerst, wer zuständig ist …“, „Zur Schulsozialarbeit kommen oft Jugendliche, die …“), **nie** als erfundenes Erlebnis („Gestern hatte ich …“). Abläufe und Rechtsgrundlagen müssen stimmen; nichts Mainz-Spezifisches ohne Beleg. **Solche Beispiele bekommen möglichst eine Fundstelle** – ein Konzept, eine Studie, ein Erfahrungsbericht, in dem genau das beschrieben ist (Abschnitt 6, „Beispiele aus dem Arbeitsalltag“). Das gilt für Jonas genauso.
 - **Echte Gespräche:** Die Mitmoderation widerspricht auch Jonas; mindestens zwei sachliche Meinungsverschiedenheiten pro Folge. Keine persönlichen Sticheleien.
 - **Fachdienste** (Pflegekinderdienst, Lotsinnen und Lotsen) dürfen als allgemeine Beobachtung vorkommen („Viel Spaß dem Pflegekinderdienst …“), nie als Geschichte über bestimmte Personen.
-- **Seitenhiebe** auf andere Fachbereiche (Kämmerei, Controlling, Schulverwaltung): höchstens ein- bis zweimal pro Folge, beiläufig und sachlich begründet.
+- **Seitenhiebe** auf die Verwaltung (andere Abteilungen, Kämmerei, Controlling, Schulverwaltung, Amtsleitung): seltener als Witze über die eigene Arbeit, nie über Familien, Erzieherinnen und Erzieher oder Kita-Leitungen, beiläufig und sachlich begründet.
 - **Mehrere Seiten verständlich machen:** zu jedem großen Punkt mindestens zwei Positionen mit Quelle (Bundesregierung und Begründung, Länder und Bundesrat, Kommunen, Fach- und Wohlfahrtsverbände, Praxis), danach eine eigene, abgewogene Einschätzung.
 - **Mainzer Färbung** ganz selten; **Hörende** ab und zu direkt ansprechen; **Politik:** Parteien und Namen nennen, wenn belegbar.
 
@@ -189,13 +189,36 @@ Statt einer Person aus der Besetzung kann der Herausgeber beim Thema einen **eig
 
 **Tempo und Pausen – so bleiben** (Rückmeldung zu Fassung 3: „perfekt, so soll es sein“; gemessen über die reine Sprechzeit)
 - Fassung 1: ≈ 149 Wörter/min – zu schnell. Fassung 2: ≈ 138 – zu langsam.
-- **Mira ≈ 146, Jonas ≈ 143 Wörter/min:** Stabilität 0,4, Tempo Mira ×1,02, Jonas ×1,0 (`folge.json` → `tempo`). `abmischen.mjs` meldet das erreichte Tempo („Sprechtempo: MIRA … Wörter/min“).
-- **Gäste:** Ziel ebenfalls ≈ 143–146 Wörter/min. Ihr Tempo steht in `podcast/besetzung.json` (Start ×1,0); nach der ersten Folge mit einem Gast an der Meldung von `abmischen.mjs` ausrichten und dort nachtragen.
-- Pausen: ≈ 0,5 s zwischen Teilen, ≈ 1 s an Kapiteln, lange Stille wird auf 1 s gekürzt, `[pause]` an Gedankenwechseln. Nicht ändern.
+- **Mira ≈ 146, Jonas ≈ 143 Wörter/min:** Stabilität 0,4, Tempo Mira ×1,02, Jonas ×1,0 (`folge.json` → `tempo`). `abmischen.mjs` meldet das erreichte Tempo („Sprechtempo: MIRA … Wörter/min“). Seit der Einzelaufnahme (30.12.2026) zählt dabei nur noch die reine Stimme ohne Pausen: 165 bis 175 je Person sind normal, mit Pausen bleiben es insgesamt etwa 145 bis 160.
+- **Gäste:** Ziel ebenso wie bei Jonas. Ihr Tempo steht in `podcast/besetzung.json` (Start ×1,0); nach der ersten Folge mit einem Gast an der Meldung von `abmischen.mjs` ausrichten und dort nachtragen.
+- Pausen: ≈ 1 s an Kapiteln, lange Stille wird auf 1 s gekürzt, `[pause]` an Gedankenwechseln. Die Pausen zwischen den beiden regelt seit dem 30.12.2026 der nächste Absatz.
 
-**Gesprächsrhythmus**
-- Im Schnitt **20–30 Wörter je Beitrag** (`--probe` zeigt „Ø … je Beitrag“). Längere Erklärungen sind erlaubt; die andere Person bleibt mit leisen Einwürfen präsent (`+JONAS: [quietly] Mhm.`), etwa 2–5 pro Folge – nur Zuhör-Laute, keine Kommentare.
-- Dass einer den Satz des anderen beendet: höchstens einmal.
+### Gespräch – zwei Menschen, kein Pingpong (gemeinsam mit dem Herausgeber festgelegt, 30.12.2026)
+
+Zwei Leute vom Fach reden miteinander. Sie wissen, was sie sagen, aber sie sind keine Maschinen: Sie hören zu, überlegen kurz, reden sich auch mal ins Wort. Alle Zahlen sind **Richtwerte für eine ganze Folge und kein Schema je Szene.** Klingt jede Folge gleich, ist die Regel falsch angewendet.
+
+1. **Beiträge sind ungleich lang:** mal ein Wort, mal 60 Wörter. Im Schnitt bleibt es bei 20–30 (`--probe`). Nicht jeder Satz bekommt eine Antwort, und nicht immer antwortet der andere.
+2. **Wer antwortet, hat erst zugehört.** Nach einer Frage etwa eine halbe Sekunde Pause, sonst mindestens eine Viertelsekunde. Direkt ans Satzende gehängte Antworten klingen wie ein Automat. Das macht `gespraech.mjs` von selbst, mit kleinen Unterschieden; eine Zahl hinter dem Namen (`JONAS 0.8:`) nur dort, wo es darauf ankommt.
+3. **Kurz nachdenken,** etwa ein- bis zweimal je Minute: ein „…“ vor dem Wort, das jemand sucht, oder eine längere Pause (0,8 bis 1,2) vor der Antwort auf eine Frage, über die man wirklich nachdenken muss. Nie vorgeführt, kein „Lass mich kurz überlegen“.
+4. **Hineinreden,** etwa einmal in zwei Minuten, **ruhig:** Man merkt, dass die Person zugehört hat („Ja, aber …“, „Ja, nee, …“, „Genau, und …“, wechselnd, nicht immer mit Ja). Kurz, höchstens 14 Wörter, Überlappung klein (`AHMED -0.1:`). Nur, wenn schon klar ist, worauf der andere hinauswill. **Nie bei Fakten, Zahlen, Recht und Quellen,** und kurze Aussagen lässt man ausreden.
+5. **Aufgebracht hineinreden** (`MIRA -0.3!:`) nur, wenn jemand persönlich betroffen ist. Bei normalen Sachfragen klingt das aggressiv. In vielen Folgen kommt es gar nicht vor.
+6. **Leise Reaktionen** (`+JONAS: [calm] Mhm.`) etwa einmal in zwei Minuten, vor allem unter langen Beiträgen. Nur Zuhör-Laute, keine Kommentare.
+7. **Schmunzeln und Selbstironie,** direkt und wahr. Am meisten über die eigene Arbeit („Klingt gleich teurer.“), danach auch über die Verwaltung: andere Abteilungen, andere Planungen, die Amtsleitung, immer allgemein. **Nie** über Bürgerinnen und Bürger, Familien, Erzieherinnen und Erzieher oder Kita-Leitungen.
+8. **Beide sind vom Fach** und erklären einander nichts, was der andere weiß. Was die Hörenden brauchen, kommt über ein Beispiel ins Gespräch.
+9. **Zugeben, Streiten, Einigsein** ist alles erlaubt, nichts davon als fester Ablauf (Abschnitt 2, „Kein Geständnis-Muster“). Ein Streit darf offen bleiben, jemand darf mitmachen, ohne zu sagen, dass er überzeugt ist.
+10. **Ruhiger wird es durch die Pausen,** nicht durch langsameres Sprechen.
+
+So sieht das im Skript aus (abgenommene Szene):
+
+```
+JONAS: [calm] Doch, gezählt ist das schon richtig. Nur macht die eine Kita seit Herbst eine Gruppe nicht auf, weil das Personal fehlt, und dann stehen die Plätze zwar in der Liste, aber // am Ende ist da keiner.
+AHMED -0.1: Ja, aber da ist keiner, der aufschließt.
+JONAS: [calm] Ja.
+AHMED: [relaxed] Und, ähm, manchmal ruft auch einfach jemand in einer Kita an und fragt, ob ab morgen was frei ist, und die sagen nein, und dann heißt es, in der ganzen Stadt gibt es keinen einzigen Platz. [light chuckle] Nach einem Anruf.
+JONAS 0.7: [thoughtful] Hm. Wer am Montag wieder arbeiten muss, telefoniert aber auch nicht erst zwei Wochen herum.
+```
+
+`einreichen.mjs` zählt mit und sagt Bescheid, wenn es nach Pingpong klingt; `gespraech.mjs` mischt die einzeln aufgenommenen Stimmen.
 
 **Humor – sparsam**
 - **Etwa halb so viel wie in Fassung 3:** höchstens 8–10 leichte Momente pro Folge, fast alle als trockene, kritische Bemerkung aus der Sache („Mitplanen ja, mitzahlen nein.“, „Uneingeschränkt. Mit Vorrangprüfung.“, „Wer bestellt, bezahlt. Nur eben nicht bei uns.“). Keine Pointen-Ketten, kein Lachen über eigene Witze.
@@ -279,7 +302,7 @@ Statt einer Person aus der Besetzung kann der Herausgeber beim Thema einen **eig
   - **Mira:** `[engaged]` `[serious]` `[pragmatic]` `[concerned]` `[warmly]` `[softly]`, sparsam `[dryly]`, selten `[frustrated]` oder `[lightly amused]`.
   - **Jonas (ruhig):** `[calm]` `[thoughtful]` `[serious]` `[matter-of-fact]` `[warmly]`, selten `[slightly amused]`.
   - **Ahmed:** Grundton `[relaxed]`, dazu nur die Gefühle aus der Tabelle in seinem Redeprofil (Abschnitt 7), alle dezent. Dort dürfen auch `[calm] [slightly excited]` und `[calm] [slightly incredulous]` stehen, die Liste „Nicht mehr“ gilt dafür nicht. `einreichen.mjs` lehnt Gefühle ab, die nicht zu ihm passen. Seinen Akzent nie ins Skript schreiben: „ich“ und „nicht“ bleiben normal, `erzeugen.mjs` macht beim Sprechen „isch“ und „nischt“ daraus („akzent“ in `besetzung.json`).
-  - **Beide:** `[pause]`, für Einwürfe `[quietly]`.
+  - **Beide:** `[pause]`, für Einwürfe `[calm]` oder `[quietly]` (Ahmed nur `[calm]`).
   - **Nicht mehr** (zu aufgedreht oder zu verspielt): `[excited]` `[enthusiastic]` `[annoyed]` `[incredulous]` `[laughing]` `[laughs]` `[half-laughing]` `[grinning]` `[teasing]` `[mock-offended]` `[under her breath]`.
 - **Kein SSML** (`<break>`) – Eleven v4 ignoriert es.
 - Die Spracherkennung prüft, dass kein Tag vorgelesen wird (bisher nie passiert).
@@ -334,9 +357,13 @@ Wenn eine Figur beschreibt, was in ihrem Bereich typischerweise vorkommt („Zum
 #> musik thema                 Titelmelodie – steht vor dem ersten Kapitel
 ## 1 · Kaltstart               Kapitel = Sprungmarke auf der Seite und in der MP3
 MIRA: [engaged] Text …         gesprochene Zeile (nur JONAS und die Mitmoderation der Folge – oder GAST)
+JONAS 0.8: Text …              Pause davor in Sekunden (−0,6 bis 2); ohne Zahl passt sie sich von selbst an
+MIRA -0.1: Ja, aber …          ruhig in das Satzende davor hineinreden, höchstens 14 Wörter
+MIRA -0.3!: Moment!            aufgebracht hineinreden, nur bei persönlicher Betroffenheit
+JONAS: … Text, aber // Rest    bei // unterbrochen: Der Rest wird mitgesprochen, damit der Ton stimmt, und dann abgeschnitten
 #@ Aussage | Fundstelle | Link Quelle zur vorigen Zeile (mehrere erlaubt, Link mit https://)
 #@ Aus der Praxis: … | … | …   Fundstelle zu einem Beispiel aus dem Arbeitsalltag (Abschnitt 6)
-+JONAS: [quietly] Mhm.         Einwurf: wird extra erzeugt und leise unter die vorige Zeile gelegt
++JONAS: [calm] Mhm.            Einwurf: wird extra erzeugt und leise unter die vorige Zeile gelegt
 # Kommentar                    wird ignoriert
 #> musik outro                 Abspann – letzte Zeile
 ```
@@ -384,7 +411,7 @@ Voraussetzungen: `ELEVENLABS_API_KEY` als Windows-Benutzervariable, ffmpeg (wing
 
 | # | Schritt | Befehl |
 |---|---|---|
-| 1 | Probe (kostenlos) | `node podcast/werkzeuge/erzeugen.mjs podcast/folgen/02-thema --probe` – Ø 20–30 Wörter je Beitrag, 2.900–3.600 Wörter |
+| 1 | Probe (kostenlos) | `node podcast/werkzeuge/erzeugen.mjs podcast/folgen/02-thema --probe` – Ø 20–30 Wörter je Beitrag (ungleich lang), 2.900–3.600 Wörter |
 | 2 | Prüfen wie die Routine | `node podcast/werkzeuge/einreichen.mjs podcast/folgen/02-thema --probe` |
 | 3 | Alles in einem Zug | `node podcast/werkzeuge/produzieren.mjs podcast/folgen/02-thema` |
 | 3a | … oder einzeln | `erzeugen.mjs` (`--test` = nur Teil 1, `--nur 4 --seed 900` = Teil 4 neu) → `pruefen.mjs` → `abmischen.mjs` → `veroeffentlichen.mjs` |
@@ -393,7 +420,9 @@ Voraussetzungen: `ELEVENLABS_API_KEY` als Windows-Benutzervariable, ffmpeg (wing
 
 **Musik:** `podcast/musik/` – thema (≈ 9 s) und outro (≈ 12 s) aus Eleven Music, für alle Folgen dieselbe (Wiedererkennung). Seit 27.11.2026 Richtung „Gitarre“: entspannter Neo-Soul-Beat (92 Schläge pro Minute, satte Snare, runder Bass) mit einer einfachen, merkbaren Melodie auf der E-Gitarre, beantwortet von einer gedämpften Trompete – vom Herausgeber aus vier Richtungen gewählt. Sein Maßstab: moderner Beat, cool, morgens, entspannt bis inspirierend, mit einer Melodie, die man sich merkt; der „Redaktions-Beat“ davor war „okay, aber schon hundertmal gehört“, die erste Musik „Wartezimmermusik“. Neu erzeugen: `node podcast/werkzeuge/musik.mjs --neu NAME`, Stil in `musik/musik.json`. Vor einem Wechsel mehrere Richtungen zur Wahl erzeugen und anhören lassen.
 
-**Einstellungen** (seit Fassung 3): Eleven v4, Stabilität 0,4, Deutsch; höchstens 1.900 Zeichen je Anfrage; Tempo je Stimme aus `folge.json`; Pausen 0,2 s + Ränder zwischen Teilen, 0,75 s an Kapiteln; Stille über 1,4 s → 1,0 s; Einwürfe −7 dB; −16 LUFS; Web-MP3 112 kbit/s Stereo. **Musik und Sprache überlappen:** Die Sprache setzt 1,5 s vor dem Ende der Titelmelodie ein, die dabei ausblendet (leichte Überlappung); der Abspann beginnt 3 s vor dem letzten Wort und blendet über 4 s ein (etwas längere Überlappung) – `MUSIK_REGEL` in `abmischen.mjs`.
+**Einzeln aufgenommen (seit 30.12.2026):** `erzeugen.mjs` nimmt in jedem Teil jede Person für sich auf (`audio/stimme-NN-name.mp3`), `gespraech.mjs` setzt daraus das Gespräch zusammen: gleiche Lautheit, Klang und Tempo je Stimme, Pausen, Hineinreden (acht Fassungen, gewählt wird der passende Einstieg), leiser Raumton in den Pausen. In einer gemeinsamen Anfrage bestimmt ElevenLabs die Pausen, und Stimmen klangen aufgeregter. Wer nur Pausen im Skript ändert, mischt ohne neue Kosten neu. `--gemeinsam` nimmt wie bis Folge 4 beide zusammen auf.
+
+**Einstellungen** (seit Fassung 3): Eleven v4, Stabilität 0,4 (Jonas 0,5 und Ahmed 0,35, siehe „regler“ in `besetzung.json`), Deutsch; höchstens 1.900 Zeichen je Teil; Tempo je Stimme aus `folge.json`; 0,75 s an Kapiteln; Stille über 1,4 s → 1,0 s; Einwürfe −7 dB; −16 LUFS; Web-MP3 112 kbit/s Stereo. **Musik und Sprache überlappen:** Die Sprache setzt 1,5 s vor dem Ende der Titelmelodie ein, die dabei ausblendet (leichte Überlappung); der Abspann beginnt 3 s vor dem letzten Wort und blendet über 4 s ein (etwas längere Überlappung) – `MUSIK_REGEL` in `abmischen.mjs`.
 
 ---
 
@@ -444,7 +473,7 @@ Abo **Creator**, ≈ 130.000 Credits im Monat (Kontingent wird am 24. neu aufgel
 2. Titelmelodie vorn, Abspann hinten, **keine** Übergangsmusik.
 3. Kaltstart kommt aus dem Thema und ist **kein Witz** (kritische Frage, Widerspruch, Zahl mit Haken); Jonas begrüßt (der Boniturm darf vorkommen, muss aber nicht), die Mitmoderation stellt sich selbst kurz vor (kein „Gast“, kein „Stadthaus“); kein Witz und kein Erkennungszeichen in der Begrüßung, kein Necken.
 4. **Schwerpunkt** aus den Anweisungen zum Thema herausgelesen (Abschnitt 4, „Schwerpunkt“: Information, Analyse oder beides) und im Kopf des Skripts vermerkt. Bei Schwerpunkt Analyse: wenige gut belegte Fakten, dafür drei bis vier tiefe Stellen, die zusammen etwa die Hälfte des Hauptteils füllen, und am Ende eine begründete Einschätzung. Sonst: Mischung ≈ zwei Drittel Information, ein Drittel Meinung, Kritik, Ambivalenz – **die Information trägt, die Ambivalenz begleitet** (Abschnitt 4, „Information und Ambivalenz im Gleichgewicht“): Informationskern benannt und mindestens die Hälfte des Hauptteils; verlangt das Thema Beispiele, sind fünf bis sieben konkret erzählt (wer, was, seit wann, mit welchem Ergebnis); nicht jedes Kapitel endet im Dilemma; zu jedem großen Punkt mindestens zwei Positionen mit Quelle; mindestens zwei echte, sachliche Meinungsverschiedenheiten. **Ein- bis zweimal geht es in die Tiefe** (Abschnitt 4): eine Regel bis in die Praxis verfolgt – wer weist was nach, wie schnell, was passiert dazwischen –, Ungeregeltes als offen benannt, eigene Lesart gekennzeichnet.
-5. Höchstens 8–10 leichte Momente, fast alle als trockene Kritik aus der Sache; keine persönlichen Sticheleien; **keine Anrede mit Namen** (Namen nur bei der Selbstvorstellung); Planungs-Selbstironie höchstens 1×; Seitenhiebe 1–2×; Lachen per Tag höchstens 3–5×.
+5. Höchstens 8–10 leichte Momente, fast alle als trockene Kritik aus der Sache; keine persönlichen Sticheleien; **keine Anrede mit Namen** (Namen nur bei der Selbstvorstellung); Selbstironie über die eigene Arbeit ein paarmal, Seitenhiebe auf die Verwaltung seltener, nie auf Familien oder Kitas; Lachen per Tag höchstens 3–5×.
 6. **Keine Ich-Geschichten und nichts Privates** (einzige Ausnahme: höchstens ein freigegebenes Erlebnis von Ahmed, siehe sein Redeprofil) – Praxis als Beobachtung („Zum Sozialen Dienst kommen manchmal …“). Jonas mit ruhigen Tags (Abschnitt 5).
 7. Jede Faktenaussage mit `#@`-Quelle; Wortlaut, Daten, Zahlen, Bedingungen an der Primärquelle geprüft; eigene Lesarten gekennzeichnet.
 8. Keine Abkürzungen, keine Zeichen (§ % €), Paragrafennummern nur für die wichtigsten Stellen.
@@ -454,6 +483,7 @@ Abo **Creator**, ≈ 130.000 Credits im Monat (Kontingent wird am 24. neu aufgel
 12. **Figuren erkennbar, aber nicht eindimensional** (Abschnitt 2, Steckbriefe, „Redeprofile“, „Rahmen, kein Käfig“ und „Kein Geständnis-Muster“): Haltungen werden nicht erklärt, und das Gespräch läuft nicht immer auf ein Eingeständnis hinaus. Hat eine Person ein Redeprofil, sind dessen Prüffragen beantwortet und die benutzten Redewege im Rückblick notiert. Der Steckbrief ist der Grundton; jede der beiden Personen hat mindestens ein, zwei Momente gegen ihren Grundton (anderes Gefühl, andere Denkweise, Meinung geändert); niemand reagiert dreimal hintereinander gleich; typische Sätze höchstens vereinzelt und nie als Pflicht. Jonas prüft jede unbegründete Aussage – kritische wie gängige – und nimmt meist die Gegenseite der Mitmoderation ein, stimmt aber zu, wenn etwas trägt; am Ende steht eine gemeinsame Einschätzung oder ein offen benannter Rest. Kanten (Abschnitt 2) nur, wo der Inhalt sie hervorlockt: höchstens einmal deutlich je Figur, nicht in jeder Folge, nie nach Schema; sachlich Falsches bleibt nicht stehen.
 13. **Gedächtnis** (Abschnitt 4): alle Rückblicke gelesen; Rückbezüge nur, wo sie dem Inhalt dienen (keiner ist auch in Ordnung, höchstens drei); Zeitangabe und Inhalt stimmen, mit `#@ Rückbezug`-Quelle; nichts aus „Schon gesagt“ wiederholt; `rueckblick.md` für die neue Folge geschrieben.
 14. **Gegenwart** (Abschnitt 4): höchstens ein- bis zweimal ein Halbsatz zur Woche, belegt, nichts Privates, kein Wetter – oder gar nichts.
+15. **Gespräch** (Abschnitt 4, „Gespräch“): ungleich lange Beiträge, Denkpausen, ruhiges Hineinreden, leise Reaktionen, nichts davon nach Schema; laut gelesen klingt es nach zwei Leuten, die sich zuhören.
 
 ---
 
@@ -521,3 +551,4 @@ Abo **Creator**, ≈ 130.000 Credits im Monat (Kontingent wird am 24. neu aufgel
 | 29.12.2026: Ahmed kommt als Figur dazu: Macher der Webseite und Freund von Jonas, reflektiert mit ihm nach Feierabend, entspannt, Regeln nicht so wichtig, gern Umwege und Neues; jede Figur soll ein Redeprofil bekommen (wie sie redet und argumentiert), als Leitlinie und nicht als starres Muster, das jede Folge gleich macht | `podcast/figuren/ahmed.md`, `besetzung.json` („redeprofil“, „nurAufWunsch“), Abschnitt 2 „Redeprofile“, Checkliste Punkt 6 und 12, Auftrag der Wochenroutine (Punkt 2 c und e), Podcast-Seite „Wer hier spricht“ |
 | 30.12.2026: Ahmed klang im Text zu einfach und in den Gefühlen zu groß. Er erzählt entspannt, offen und direkt, denkt dabei weiter, macht kleine wahre Witze über sich selbst und nie sarkastische, dazu ein leichter Akzent mit wenigen kleinen Fehlern | `podcast/figuren/ahmed.md` (Abschnitte 4, 6 und 7), Abschnitt 5 „Audio-Tags“, `einreichen.mjs`, `pruefen.mjs` |
 | 30.12.2026: Die Gespräche laufen zu oft darauf hinaus, dass am Ende jemand seinen Fehler zugibt; zu eindimensional, bitte komplexer. Zugeben bleibt erlaubt, nur nicht als festes Muster; zu einem Beispiel gehören mehrere berechtigte Sichtweisen | Abschnitt 2 „Kein Geständnis-Muster“, „Rahmen, kein Käfig“, „Kanten“, Checkliste Punkt 12, `podcast/figuren/ahmed.md` Abschnitt 8 |
+| 30.12.2026: Gespräche zu sehr Pingpong; mehr Denken, kurze Pausen, ruhiges Hineinreden, Schmunzeln über die eigene Arbeit und die Verwaltung. Nach mehreren Hörproben („klingt jetzt perfekt“) für alle Folgen festgelegt | Abschnitt 4 „Gespräch“, Abschnitt 7 (Skriptformat), Abschnitt 8 „Einzeln aufgenommen“, `gespraech.mjs`, `einreichen.mjs`, Auftrag der Wochenroutine |

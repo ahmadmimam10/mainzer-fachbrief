@@ -4,6 +4,7 @@
 //   node podcast/werkzeuge/einreichen.mjs podcast/folgen/02-thema            prüfen, dann Commit und Push
 //   node podcast/werkzeuge/einreichen.mjs podcast/folgen/02-thema --probe    nur prüfen
 // Exit 2 = Prüffehler (Dateien korrigieren und denselben Befehl wiederholen) · Exit 3 = Hochladen gescheitert
+import { PAUSE_ERLAUBT, reinreden, zeileLesen } from './gespraech.mjs';
 import { readFile, readdir, access } from 'node:fs/promises';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { basename, dirname, join, relative, resolve } from 'node:path';
@@ -107,21 +108,26 @@ if (skript) {
   if (zeilen.some((z) => /^#>\s*musik\s+(uebergang|intro)\b/.test(z.trim()))) fehler.push('Keine Übergangs- oder Intro-Musik (Wunsch des Nutzers): nur „thema“ am Anfang und „outro“ am Ende.');
   let quellen = 0, praxis = 0;
   const sprecher = new Set();
+  const haupt = [];     // Beiträge ohne Einwürfe, für die Prüfung des Gesprächs
+  let einwuerfe = 0;
   zeilen.forEach((roh, i) => {
     const z = roh.trim(), wo = `skript.txt, Zeile ${i + 1}`;
     if (z.startsWith('#@')) {
-      quellen++;
+      quellen++; if (haupt.length) haupt[haupt.length - 1].quelle = true;
       const teile = z.slice(2).split('|').map((s) => s.trim());
       if (/^Aus der Praxis:/i.test(teile[0] || '')) praxis++;
       if (teile.length < 3 || !teile[0] || !teile[1] || !/^https:\/\/\S+$/.test(teile[2])) fehler.push(`${wo}: Quelle braucht „#@ Aussage | Fundstelle | https://…“.`);
       return;
     }
-    const m = z.match(/^(\+)?([A-Za-zÄÖÜäöüß]+):\s*(.*)$/);
-    if (!m || z.startsWith('#')) return;
+    const b = z.startsWith('#') ? null : zeileLesen(z);
+    if (!b) return;
+    const m = [z, b.einwurf ? '+' : '', b.sprecher, [b.text, b.rest].filter(Boolean).join(' ')];
     if (![GASTGEBER, meta.gast].includes(m[2])) { fehler.push(`${wo}: „${m[2]}“ spricht hier nicht mit – in dieser Folge nur ${GASTGEBER} und der Gast ${meta.gast || '(folge.json → gast)'}.`); return; }
-    if (!m[1]) sprecher.add(m[2]);
-    if (FIGUREN[m[2]]?.regler && /\[[^\]]*(sigh|groan|exhale|inhale|breath|gasp|whisper|quiet|soft|hush|amaze|wistful|relie)[^\]]*\]/i.test(m[3])) fehler.push(`${wo}: bei ${FIGUREN[m[2]].name} nichts Geseufztes, Geflüstertes oder Gehauchtes – Regieanweisung entfernen (${FIGUREN[m[2]].redeprofil || 'Redeprofil'}).`);
-    if (FIGUREN[m[2]]?.regler && /\[[^\]]*(nostalg|fond|proud|annoy|disappoint|serious|cheerful|happy|lively|upbeat|quickly|sarcas)[^\]]*\]/i.test(m[3])) fehler.push(`${wo}: Dieses Gefühl passt nicht zu ${FIGUREN[m[2]].name} – erlaubte Regieanweisungen stehen im Redeprofil, Abschnitt 7 (${FIGUREN[m[2]].redeprofil || 'Redeprofil'}).`);
+    if (!m[1]) { sprecher.add(m[2]); haupt.push({ ...b, wo }); } else einwuerfe++;
+    if (b.pause !== null && (b.pause < PAUSE_ERLAUBT[0] || b.pause > PAUSE_ERLAUBT[1])) fehler.push(`${wo}: Pause ${b.pause} – erlaubt sind ${PAUSE_ERLAUBT[0]} bis ${PAUSE_ERLAUBT[1]} Sekunden (LEITFADEN Abschnitt 4 „Gespräch“).`);
+    if (b.einwurf && (b.pause !== null || b.rest)) fehler.push(`${wo}: Ein Einwurf („+NAME:“) bekommt keine Pause und kein „//“.`);
+    if (FIGUREN[m[2]]?.tagsNurErlaubte && /\[[^\]]*(sigh|groan|exhale|inhale|breath|gasp|whisper|quiet|soft|hush|amaze|wistful|relie)[^\]]*\]/i.test(m[3])) fehler.push(`${wo}: bei ${FIGUREN[m[2]].name} nichts Geseufztes, Geflüstertes oder Gehauchtes – Regieanweisung entfernen (${FIGUREN[m[2]].redeprofil || 'Redeprofil'}).`);
+    if (FIGUREN[m[2]]?.tagsNurErlaubte && /\[[^\]]*(nostalg|fond|proud|annoy|disappoint|serious|cheerful|happy|lively|upbeat|quickly|sarcas)[^\]]*\]/i.test(m[3])) fehler.push(`${wo}: Dieses Gefühl passt nicht zu ${FIGUREN[m[2]].name} – erlaubte Regieanweisungen stehen im Redeprofil, Abschnitt 7 (${FIGUREN[m[2]].redeprofil || 'Redeprofil'}).`);
     const gesprochen = m[3].replace(/\[[^\]]*\]/g, ' ');
     if (/[§%€]/.test(gesprochen)) fehler.push(`${wo}: Zeichen § % € ausschreiben („Paragraf“, „Prozent“, „Euro“).`);
     if (/\b(Abs|Nr|bzw|ca|ggf|usw|vgl|inkl|evtl)\.|\b[zZ]\.\s?[bB]\.|\bd\.\s?h\./.test(gesprochen)) fehler.push(`${wo}: Abkürzung ausschreiben (Absatz, Nummer, beziehungsweise, zum Beispiel …).`);
@@ -133,6 +139,22 @@ if (skript) {
     }
     if (/\[[^\]]*[äöüÄÖÜß][^\]]*\]/.test(m[3])) fehler.push(`${wo}: Regieanweisungen in [ ] auf Englisch schreiben (z. B. [laughs], [thoughtful]).`);
   });
+  // ---------- Gespräch: Pausen, Hineinreden, Rhythmus (LEITFADEN Abschnitt 4 „Gespräch“) ----------
+  const worte = (t) => (t.replace(/\[[^\]]*\]/g, ' ').match(/[\p{L}\p{N}]+/gu) || []).length;
+  haupt.forEach((b, i) => {
+    const vor = haupt[i - 1], nach = haupt[i + 1];
+    if (b.rest && (!nach || nach.sprecher === b.sprecher)) fehler.push(`${b.wo}: Nach „//“ muss die andere Person übernehmen.`);
+    if (!reinreden(b)) return;
+    if (!vor || vor.sprecher === b.sprecher) fehler.push(`${b.wo}: Hineinreden (Pause unter null) geht nur in den Satz der anderen Person.`);
+    if (worte(b.text) > 14) fehler.push(`${b.wo}: Hineinreden kurz halten (höchstens 14 Wörter) – den Rest in eine eigene Zeile derselben Person schreiben.`);
+    if (vor?.quelle) hinweise.push(`${b.wo}: Hier wird in eine Aussage mit Quelle hineingeredet – Fakten, Zahlen und Recht besser ausreden lassen.`);
+  });
+  if (haupt.length) {
+    const w = haupt.map((b) => worte(b.text)), alle = w.reduce((a, b) => a + b, 0), rein = haupt.filter(reinreden).length, heftig = haupt.filter((b) => b.heftig).length, minuten = alle / 160;
+    hinweise.push(`Gespräch: ${w.filter((n) => n <= 6).length} sehr kurze Beiträge (bis 6 Wörter), ${w.filter((n) => n >= 60).length} lange (ab 60), ${rein}-mal Hineinreden${heftig ? ` (davon ${heftig} aufgebracht)` : ''}, ${haupt.filter((b) => b.pause !== null && b.pause >= 0.8).length} Denkpausen, ${einwuerfe} leise Reaktionen. Richtwert für ${Math.round(minuten)} Minuten: ${Math.round(minuten / 3)} bis ${Math.round(minuten / 1.5)}-mal Hineinreden, ungleich verteilt – kein Schema.`);
+    let gleich = 1, laengste = 1; for (let i = 1; i < w.length; i++) { gleich = w[i] > 6 && w[i - 1] > 6 && Math.abs(w[i] - w[i - 1]) <= Math.max(4, w[i - 1] * 0.25) ? gleich + 1 : 1; laengste = Math.max(laengste, gleich); }
+    if (laengste >= 5) hinweise.push(`${laengste} Beiträge hintereinander sind fast gleich lang – das klingt nach Pingpong.`);
+  }
   if (quellen < QUELLEN_MIN) fehler.push(`Nur ${quellen} Quellenangaben – jede Faktenaussage braucht eine „#@“-Zeile (mindestens ${QUELLEN_MIN}).`);
   // Kein Fehler, nur eine Erinnerung: Beispiele aus dem Arbeitsalltag sollen möglichst eine Fundstelle haben.
   hinweise.push(praxis

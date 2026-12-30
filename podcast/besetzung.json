@@ -9,6 +9,10 @@
       "stimme": "z1EhmmPwF0ENGYE8dBE6",
       "stimmeName": "Christian Plasa – Soft and Mild",
       "tempo": 1,
+      "regler": {
+        "stability": 0.5,
+        "similarity": 0.9
+      },
       "kurz": "Hauptmoderator – sehr gut informiert, glaubt erst einmal nichts, prüft jede Aussage und nimmt meist die Gegenseite ein, damit am Ende ein vollständiges Bild steht",
       "profil": {
         "denkt": "sehr gut informiert – er hat die Unterlagen gelesen und bringt die meisten Fakten ins Gespräch; glaubt erst einmal nichts: skeptisch gegenüber jeder Aussage ohne Grundlage oder ohne Bezug zur Wirklichkeit – gegenüber den gängigen Sätzen der Kinder- und Jugendhilfe („das ist halt so“) genauso wie gegenüber kritischen; dreht jede Aussage nach rechts und links; prüft logisch (stimmt der Schluss, passt der Wortlaut?) und vom Ziel her (was soll für Kinder und Familien besser werden?); nicht skeptisch gegenüber dem Handeln",
@@ -68,6 +72,7 @@
         }
       },
       "akzent": "sch",
+      "tagsNurErlaubte": true,
       "nurAufWunsch": true,
       "redeprofil": "podcast/figuren/ahmed.md",
       "rhythmus": {
