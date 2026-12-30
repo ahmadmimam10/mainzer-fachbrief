@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // veroeffentlichen.mjs – bringt eine fertig abgemischte Folge auf die Boniblatt-Seite:
-//  • MP3 nach docs/podcast/ im Repository
+//  • MP3 nach docs/podcast/ im Repository, daneben der Sprechtext zum Mitlesen (gleicher Name, .json – aus audio/text.json von abmischen.mjs)
 //  • Folge in docs/daten/podcast.json eintragen (gleiche id wird ersetzt)
 //  • docs/daten/podcast.js neu schreiben: neueste Folge → am Erscheinungstag Werbeflieger „Neue Podcast-Folge ist raus!“,
 //    an diesem und am nächsten Tag glänzender Podcast-Knopf mit „Neu“ auf der Startseite (ohne „KI“ – der Hinweis steht auf der Podcast-Seite)
 // Aufruf: node werkzeuge/veroeffentlichen.mjs folgen/01-strukturreform [--repo ..]   (Vorgabe: das Repository um podcast/)
 // Wöchentlich erledigt das die Action „Podcast produzieren“ (produzieren.mjs) samt Commit und Seitenveröffentlichung.
 // Von Hand danach im Repository: git add docs/podcast docs/daten/podcast.* && git commit && git push
-import { readFile, writeFile, copyFile, mkdir, access } from 'node:fs/promises';
+import { readFile, writeFile, copyFile, mkdir, access, rm } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -24,6 +24,9 @@ const TAGE_FLIEGER = 0;   // Werbeflieger im Startbild: nur am Tag des Erscheine
 const web = JSON.parse(await readFile(join(FOLGE, 'audio', 'web.json'), 'utf8'));
 await mkdir(join(DOCS, 'podcast'), { recursive: true });
 await copyFile(join(FOLGE, 'audio', web.datei), join(DOCS, 'podcast', web.datei));
+// Sprechtext: gehört genau zu dieser Aufnahme. Fehlt er, verschwindet auch ein älterer – sonst liefe ein falscher Text mit.
+const textZiel = join(DOCS, 'podcast', web.datei.replace(/\.mp3$/, '.json'));
+await copyFile(join(FOLGE, 'audio', 'text.json'), textZiel).catch(() => rm(textZiel, { force: true }));
 
 const jsonPfad = join(DOCS, 'daten', 'podcast.json');
 const bestand = await access(jsonPfad).then(() => readFile(jsonPfad, 'utf8').then(JSON.parse), () => ({ folgen: [] }));

@@ -37,7 +37,7 @@
     "AHMED": {
       "name": "Ahmed",
       "rolle": "Macher des Boniblatts",
-      "ort": "nach Feierabend",
+      "ort": "Freund von Jonas",
       "stimme": "s5OVCuROAADWK6zqdwpA",
       "stimmeName": "Ahmed – German (eigener Klon)",
       "tempo": 1,
@@ -111,11 +111,12 @@
         "kante": "nimmt Regeln manchmal zu locker, vergisst, wen sie schützen, und hat das nächste Projekt im Kopf, bevor das letzte fertig ist. Jonas darf ihn daran erinnern.",
         "reinreden": "selten: ergänzt trocken oder hat eine Idee, bleibt dabei entspannt"
       },
-      "vorstellung": "Ahmed hat das Boniblatt gemacht. Hier ist er als Freund von Jonas dabei: Nach Feierabend sitzen die beiden zusammen und denken noch mal über alles nach. Ahmed ist entspannt, nimmt gern Umwege und fängt am liebsten etwas Neues an. Regeln hält er für nicht so wichtig. Für Jonas, der alles dreimal prüft, ist das manchmal anstrengend.",
+      "vorstellung": "Ahmed hat das Boniblatt gemacht und ist ein Freund von Jonas. Nach Feierabend sitzen die beiden zusammen und denken über alles noch mal nach. Ahmed nimmt gern Umwege und will am Ende vor allem wissen: Für was genau? Dass die Zahlen mal wieder nicht stimmen, wundert ihn nicht. Dann kann man ja gleich was Neues ausprobieren. Regeln nimmt er manchmal zu locker, und das nächste Projekt hat er schon im Kopf, bevor das letzte fertig ist.",
       "satz": "Für was genau?",
       "glaubenssaetze": [
         "No risk, no fun.",
-        "Umwege lohnen sich. Sonst erkennt man nie was Neues."
+        "Umwege lohnen sich. Sonst erkennt man nie was Neues.",
+        "Die Zahlen stimmen nie. Die Realität ist sowieso anders."
       ],
       "farbe": 4
     },

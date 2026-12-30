@@ -8,16 +8,21 @@
 //  • Einwürfe („Mhm“) leise unter die richtige Zeile, möglichst direkt nach einem Satzende
 //  • zu lange Stille kürzen, sanft verdichten, Lautheit −16 LUFS, Kapitelmarken, Metadaten
 //  • Daten für die Webseite: Kapitel, Quellen mit Zeitmarken, Wellenform (audio/web.json) + Shownotes
+//  • Sprechtext zum Mitlesen (audio/text.json): Wort für Wort, was an ElevenLabs ging – mit Regieanweisungen und Lautschrift –,
+//    jedes Wort mit seiner Zeit in der fertigen Folge
 // Aufruf: node werkzeuge/abmischen.mjs folgen/01-strukturreform     (braucht ffmpeg/ffprobe)
+//         … --nur-text   schreibt nur audio/text.json neu, ohne zu mischen (Teile müssen vorliegen)
 
 import { readFile, writeFile, access, unlink } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { sprechtext } from './akzent.mjs';
 import { KLANG_VERZUG, klangKette } from './klang.mjs';
 
 const WERKSTATT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const FOLGE = resolve(process.argv[2] || '.');
+const FOLGE = resolve(process.argv.slice(2).find((a) => !a.startsWith('--')) || '.');
+const NUR_TEXT = process.argv.includes('--nur-text');
 const AUDIO = join(FOLGE, 'audio');
 const MUSIK = join(WERKSTATT, 'musik');
 
@@ -37,6 +42,8 @@ const MUSIK_REGEL = {
   uebergang: { vor: 0.5, ueber: 0.2, rel: -1, ein: 0.12, aus: 0.5 },
   outro: { vor: -3.0, ueber: 0, rel: 0, ein: 4.0, aus: 1.6 },
 };
+
+const WORT = /\[[^\]]*\]|[^\s[]+/g;   // ein Wort des Sprechtexts; Regieanweisungen bleiben am Stück (gleiche Regel in docs/blatt/podcast.js)
 
 const nr2 = (n) => String(n).padStart(2, '0');
 const gesprochen = (t) => t.replace(/\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
@@ -273,6 +280,38 @@ async function main() {
     const s = sp ? imFinal(t, t.zt(sp.start)) : t.offset;
     for (const q of z.quellen) quellen.push({ t: +s.toFixed(1), sprecher: z.sprecher, ...q });
   });
+
+  // --- Sprechtext zum Mitlesen: je Beitrag der Text genau so, wie er an ElevenLabs ging, und zu jedem Wort (eine Regieanweisung in
+  // [ ] zählt als ein Wort) seine Zeit in der fertigen Folge. Einwürfe hängen am Beitrag, unter dem sie liegen: [vor Wort Nr., Sprecher, Text, Zeit].
+  const beitraege = [];
+  for (const t of teile) t.zeilen.forEach((z, i) => {
+    const sp = spanne(t.segmente, i);
+    if (!sp) return;
+    // Die Zeichen der Zeitmarken sind der gesendete Text; fehlen sie, gilt der Skripttext in Lautschrift, gleichmäßig über den Beitrag verteilt.
+    const C = t.alignment?.characters, A = t.alignment?.character_start_times_seconds, passt = !!(C && A && sp.ce <= C.length && sp.ce > sp.cs);
+    const text = passt ? C.slice(sp.cs, sp.ce).join('') : sprechtext(z.text, figuren[z.sprecher]);
+    const zeichen = [...text].length;
+    let bisher = 0;
+    const zeiten = [...text.matchAll(WORT)].map((m) => {
+      const c = [...text.slice(0, m.index)].length;
+      const lokal = passt ? A[sp.cs + c] : sp.start + ((sp.ende - sp.start) * c) / Math.max(1, zeichen);
+      return (bisher = Math.max(bisher, +imFinal(t, t.zt(lokal)).toFixed(2)));
+    });
+    if (!passt) console.log(`Sprechtext Teil ${nr2(t.nr)}, Beitrag ${i + 1}: keine genauen Zeiten, geschätzt.`);
+    const e = einwuerfe.filter((w) => w.teil === t.nr && w.index === i).sort((a, b) => a.bei - b.bei).map((w) => {
+      const n = zeiten.findIndex((x) => x > w.bei);
+      return [n < 0 ? zeiten.length : n, w.sprecher, sprechtext(w.text, figuren[w.sprecher]), +w.bei.toFixed(2)];
+    });
+    beitraege.push({ s: z.sprecher, x: text, t: zeiten, ...(e.length ? { e } : {}) });
+  });
+  const namen = Object.fromEntries([...new Set(beitraege.flatMap((b) => [b.s, ...(b.e || []).map((w) => w[1])]))]
+    .map((k) => [k, k === 'GAST' && meta.gastFigur?.name ? String(meta.gastFigur.name) : figuren[k]?.name || k]));
+  await writeFile(join(AUDIO, 'text.json'), JSON.stringify({ namen, beitraege }));
+  if (NUR_TEXT) {
+    for (const t of teile) if (t.temp) await unlink(t.mp3).catch(() => {});
+    console.log(`Sprechtext: ${beitraege.length} Beiträge, ${beitraege.reduce((s, b) => s + b.t.length, 0)} Wörter, ${einwuerfe.length} Einwürfe · Länge ${zeit(gesamt)}`);
+    return;
+  }
 
   // --- Filtergraph
   const ein = [];

@@ -1,4 +1,5 @@
-/* Podcast-Seite „Zwischen den Zeilen“: Folgen aus daten/podcast.json, Spieler mit Tonspur, Kapiteln, Tempo und Quellen-Fenster.
+/* Podcast-Seite „Zwischen den Zeilen“: Folgen aus daten/podcast.json, Spieler mit Tonspur, Kapiteln, Tempo, mitlaufendem Sprechtext
+   (podcast/folge-….json) und Quellen-Fenster; darüber die Figuren als Drehkarten, darunter die Folgen zum Blättern.
    ?folge=<id> wählt eine Folge, ?t=<Sekunden> springt an eine Stelle. */
 (() => {
   const wurzel = document.getElementById("pc");
@@ -50,7 +51,7 @@
       <div class="pc-zeile"><span class="etikett">Folge ${f.nummer} · ${datumLang(f.datum)} · ${Math.round(f.dauer / 60)} Min.</span>${neu ? '<span class="etikett pc-neu">Neu</span>' : ""}
         <span class="pc-ki" title="Ein KI-Podcast: Stimmen und Gespräche sind KI-generiert (${esc(String(f.stimmen || "ElevenLabs").replace(/^KI-generiert\s*/, "").replace(/^\(|\)$/g, ""))}). Die Inhalte sind recherchiert, Faktenstand ${esc(f.stand)}.">${INFO}KI-generiert</span></div>
       <h2><small>Zwischen den Zeilen</small>${esc(f.titel)}</h2>
-      <p class="pc-text">${esc(f.beschreibung)}</p>
+      <div class="pc-wort"><p class="pc-text">${esc(f.beschreibung)}</p><div class="pc-mit" role="region" aria-label="Transkript"></div></div>
       <div class="pc-spieler">
         <button class="pc-knopf" type="button" aria-label="Abspielen">${SPIEL}${PAUSE}</button>
         <div class="pc-spur" role="slider" tabindex="0" aria-label="Stelle in der Folge" aria-valuemin="0" aria-valuemax="${f.dauer}" aria-valuenow="0" aria-valuetext="00:00">
@@ -66,8 +67,10 @@
     el = {
       knopf: buehne.querySelector(".pc-knopf"), glut: buehne.querySelector(".pc-glut"), spur: buehne.querySelector(".pc-spur"), vorn: buehne.querySelector(".pc-balken.vorn"),
       zeit: buehne.querySelector(".pc-zeit"), kap: buehne.querySelector(".pc-kapitel-jetzt"), zeiger: buehne.querySelector(".pc-zeiger"),
-      kapKnoepfe: [...buehne.querySelectorAll(".pc-kapitel button")],
+      kapKnoepfe: [...buehne.querySelectorAll(".pc-kapitel button")], mit: buehne.querySelector(".pc-mit"),
     };
+    delete buehne.dataset.mit;
+    textLaden(f);
     audio.pause();
     audio.src = "podcast/" + f.datei + (f.fassung > 1 ? "?v=" + f.fassung : "");   // neue Fassung = neue Adresse, kein alter Cache
     audio.defaultPlaybackRate = audio.playbackRate = tempo;
@@ -107,20 +110,91 @@
     }
     return t === erster ? "erscheint nächsten Montag." : `erscheint am ${new Date(t + "T12:00:00Z").toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" })}.`;
   }
-  function zeigeListe() {
-    const mit =(f) => { const n = [besetzung?.figuren?.[besetzung.gastgeber]?.name, f.gast?.name].filter(Boolean); return n.length ? ` mit ${n.join(" und ")}` : ""; };
-    liste.innerHTML = folgen.map((f, i) => `<article class="k da pc-folge" style="--i:${Math.min(i, 8)}" data-id="${esc(f.id)}" tabindex="0" role="button" aria-label="Folge ${f.nummer} abspielen: ${esc(f.titel)}${esc(mit(f))}">
+  // Vier Folgen je Seite, geblättert wird mit den Pfeilen oder den Seitenzahlen. Ab der zweiten Seite öffnet „Alle … Folgen“ rechts oben die
+  // Gesamtliste mit einer schmalen Zeile je Folge.
+  const JE_SEITE = 4;
+  let seite = 0;
+  const mitWem = (f) => { const n = [besetzung?.figuren?.[besetzung.gastgeber]?.name, f.gast?.name].filter(Boolean); return n.length ? ` mit ${n.join(" und ")}` : ""; };
+  const waehle = (id) => { const f = folgen.find((x) => x.id === id); if (f && f !== aktiv) zeigeFolge(f, true); else if (f) spielen(); buehne.scrollIntoView({ behavior: "smooth", block: "start" }); };
+  const PFEIL = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  function zeigeListe(richtung = 0) {
+    const seiten = Math.ceil(folgen.length / JE_SEITE);
+    seite = Math.max(0, Math.min(seiten - 1, seite));
+    const zeilen = folgen.slice(seite * JE_SEITE, (seite + 1) * JE_SEITE).map((f, i) => `<article class="k da pc-folge${f === aktiv ? " laeuft" : ""}" style="--i:${i}" data-id="${esc(f.id)}" tabindex="0" role="button" aria-label="Folge ${f.nummer} abspielen: ${esc(f.titel)}${esc(mitWem(f))}">
         ${koepfe(f)}
         <span class="pc-nr"><span>${istNeu(f) ? "<b>Neu</b> · " : ""}Folge ${f.nummer}</span><i> · </i><span>${datumKurz(f.datum)} · ${Math.round(f.dauer / 60)} Min.</span></span>
         <h4>${esc(f.titel)}</h4><p>${esc(f.beschreibung)}</p>
-        <span class="pc-los" aria-hidden="true">${SPIEL}</span></article>`).join("")
-      + `<div class="k da pc-folge pc-bald" aria-hidden="true"><strong>Die nächste Folge</strong><p>${esc(naechsteFolge())}</p></div>`;
-    document.getElementById("pc-anzahl").textContent = folgen.length === 1 ? "1 Folge" : `${folgen.length} Folgen`;
-    liste.querySelectorAll(".pc-folge[data-id]").forEach((k) => {
-      const los = () => { const f = folgen.find((x) => x.id === k.dataset.id); if (f && f !== aktiv) zeigeFolge(f, true); else if (f) spielen(); buehne.scrollIntoView({ behavior: "smooth", block: "start" }); };
-      k.addEventListener("click", los);
-      k.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); los(); } });
-    });
+        <span class="pc-los" aria-hidden="true">${SPIEL}</span></article>`).join("");
+    const blaettern = seiten < 2 ? "" : `<nav class="pc-blaettern" aria-label="Folgen blättern">
+        <button type="button" data-s="${seite - 1}" aria-label="Neuere Folgen"${seite ? "" : " disabled"}>${PFEIL("m15 6-6 6 6 6")}</button>
+        ${Array.from({ length: seiten }, (_, i) => `<button type="button" data-s="${i}" aria-label="Seite ${i + 1}"${i === seite ? ' aria-current="page"' : ""}>${i + 1}</button>`).join("")}
+        <button type="button" data-s="${seite + 1}" aria-label="Ältere Folgen"${seite < seiten - 1 ? "" : " disabled"}>${PFEIL("m9 6 6 6-6 6")}</button></nav>`;
+    // Die letzte Seite ist oft kürzer: Die Höhe der vollen Seite bleibt stehen, damit die Pfeile beim Blättern nicht wegrutschen.
+    const alt = liste.querySelector(".pc-seite"), hoch = alt && richtung ? alt.offsetHeight : 0;
+    liste.innerHTML = `<div class="pc-seite${richtung ? (richtung > 0 ? " vor" : " zurueck") : ""}"${hoch ? ` style="min-height:${hoch}px"` : ""}>${zeilen}</div>
+      <div class="pc-bald"><p><strong>Die nächste Folge</strong> ${esc(naechsteFolge())}</p>${blaettern}</div>`;
+    document.getElementById("pc-anzahl").innerHTML = seiten > 1 ? `<button type="button" class="pc-alle-knopf">Alle ${folgen.length} Folgen</button>` : folgen.length === 1 ? "1 Folge" : `${folgen.length} Folgen`;
+  }
+  liste.addEventListener("click", (e) => {
+    const b = e.target.closest(".pc-blaettern button");
+    if (b) { const ziel = +b.dataset.s, r = Math.sign(ziel - seite); if (!r) return; seite = ziel; zeigeListe(r); (liste.querySelector(`.pc-blaettern button[aria-label="${b.getAttribute("aria-label")}"]:not(:disabled)`) || liste.querySelector('[aria-current="page"]')).focus({ preventScroll: true }); return; }
+    const k = e.target.closest(".pc-folge[data-id]"); if (k) waehle(k.dataset.id);
+  });
+  liste.addEventListener("keydown", (e) => { const k = e.target.closest(".pc-folge[data-id]"); if (k && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); waehle(k.dataset.id); } });
+  const alleFenster = document.getElementById("pc-alle");
+  document.getElementById("pc-anzahl").addEventListener("click", (e) => {
+    if (!e.target.closest(".pc-alle-knopf")) return;
+    document.getElementById("pc-alleliste").innerHTML = folgen.map((f) => `<button type="button" data-id="${esc(f.id)}"${f === aktiv ? ' class="laeuft"' : ""}><b>${f.nummer}</b><span>${esc(f.titel)}</span><i>${datumKurz(f.datum)}</i><i>${Math.round(f.dauer / 60)} Min.</i></button>`).join("");
+    alleFenster.showModal();
+  });
+  alleFenster.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-id]");
+    if (e.target === alleFenster || e.target.closest(".pc-zu") || b) alleFenster.close();
+    if (b) { seite = Math.floor(folgen.findIndex((f) => f.id === b.dataset.id) / JE_SEITE); waehle(b.dataset.id); zeigeListe(); }
+  });
+
+  // ---------- Sprechtext: läuft beim Abspielen anstelle der Beschreibung mit ----------
+  // Zu jeder Folge liegt neben der MP3 der Text, der an ElevenLabs ging – mit Regieanweisungen in [ ] und Lautschrift –, jedes Wort mit seiner Zeit
+  // (geschrieben von podcast/werkzeuge/abmischen.mjs): beitraege [{ s: Sprecher, x: Text, t: [Zeit je Wort], e: [[vor Wort Nr., Sprecher, Einwurf, Zeit]] }].
+  // Eine Regieanweisung in [ ] zählt als ein Wort (gleiche Regel wie WORT in abmischen.mjs). Fehlt die Datei, bleibt die Beschreibung stehen.
+  const RUHIG = matchMedia("(prefers-reduced-motion:reduce)");
+  let text = null;   // { woerter: [Element], zeiten: [Sekunden], jetzt: Nr. des laufenden Worts, zeile: Mitte der laufenden Zeile }
+  function textLaden(f) {
+    text = null;
+    fetch("podcast/" + f.datei.replace(/\.mp3$/, ".json") + (f.fassung > 1 ? "?v=" + f.fassung : "")).then((r) => (r.ok ? r.json() : null)).then((d) => {
+      if (!d || f !== aktiv || !d.beitraege?.length) return;
+      const name = (k) => esc(d.namen?.[k] || k), zeiten = [];
+      const wort = (w, z, art = "") => { zeiten.push(Math.max(z, zeiten.at(-1) || 0)); return `<span class="pc-w${art}${w[0] === "[" ? " regie" : ""}">${esc(w)}</span>`; };
+      el.mit.innerHTML = d.beitraege.map((b) => {
+        let nr = 0;
+        const einwuerfe = (bis) => (b.e || []).filter((e) => e[0] === bis).map((e) => wort(`${d.namen?.[e[1]] || e[1]}: ${e[2]}`, e[3], " einwurf") + " ").join("");
+        const satz = b.x.replace(/\s+|\[[^\]]*\]|[^\s[]+/g, (w) => { if (/^\s/.test(w)) return " "; const vor = einwuerfe(nr); return vor + wort(w, b.t[nr++] ?? 0); });
+        const g = besetzung?.figuren?.[b.s];
+        return `<div class="pc-z" style="--nr:${+g?.farbe || 0}"><div class="pc-zk">${g?.bild ? `<img src="${esc(g.bild)}" alt="" width="384" height="384" decoding="async">` : `<em>${name(b.s).charAt(0)}</em>`}<b>${name(b.s)}</b><time>${fmt(b.t[0])}</time></div><p>${satz} ${einwuerfe(nr)}</p></div>`;
+      }).join("");
+      text = { woerter: [...el.mit.querySelectorAll(".pc-w")], zeiten, jetzt: -1, zeile: null };
+      if (!audio.paused) textZeigen();
+    }).catch(() => {});
+  }
+  function textZeigen() { if (text && buehne.dataset.mit === undefined) { buehne.dataset.mit = ""; mitlaufen(audio.currentTime, true); } }
+  function mitlaufen(t = audio.currentTime, sofort = false) {
+    if (!text || buehne.dataset.mit === undefined) return;
+    let a = 0, b = text.zeiten.length;   // letztes Wort, das schon begonnen hat
+    while (a < b) { const m = (a + b) >> 1; if (text.zeiten[m] <= t + 0.04) a = m + 1; else b = m; }
+    const n = a - 1;
+    if (n === text.jetzt && !sofort) return;
+    text.woerter[text.jetzt]?.classList.remove("jetzt");
+    text.woerter[n]?.classList.add("jetzt");
+    text.jetzt = n;
+    // Die laufende Zeile steht in der Mitte und ist voll zu sehen, nach oben und unten blendet der Text aus (Maske in podcast.css).
+    // Am Anfang beginnt er oben ohne Ausblendung und rollt erst, wenn die laufende Zeile die Mitte erreicht.
+    const w = text.woerter[Math.max(0, n)], H = el.mit.clientHeight, mitte = w.offsetTop + w.offsetHeight / 2;
+    if (Math.abs(mitte - text.zeile) < 6 && !sofort) return;
+    text.zeile = mitte;
+    const ziel = Math.max(0, mitte - H / 2), weit = Math.abs(ziel - el.mit.scrollTop) > H * 2;
+    el.mit.style.setProperty("--y", (mitte - ziel).toFixed(1) + "px");
+    el.mit.style.setProperty("--oben", ziel > 0 ? 0 : 1);
+    el.mit.scrollTo({ top: ziel, behavior: sofort || weit || RUHIG.matches ? "auto" : "smooth" });
   }
 
   // ---------- Abspielen ----------
@@ -146,6 +220,7 @@
         w = Math.min(1, Math.sqrt(s / daten.length) * 4);
       } else { const z = audio.currentTime; w = 0.2 + 0.11 * Math.sin(z * 2.3) + 0.07 * Math.sin(z * 5.9 + 1); }
       setzePegel(w.toFixed(3));
+      mitlaufen();
     }
     rafId = audio.paused || document.hidden ? 0 : requestAnimationFrame(pegel);
   }
@@ -176,6 +251,7 @@
       el.kapKnoepfe.forEach((b, i) => b.classList.toggle("jetzt", i === k));
     }
     if (fenster.open) quellenStand(t);
+    mitlaufen(t);
   }
   // Läuft die Folge, während das Quellen-Fenster offen ist, hebt es die Quelle hervor, über die gerade gesprochen wird, und holt sie
   // ins Bild. Wer selbst in der Liste blättert, wird dabei ein paar Sekunden lang nicht gestört.
@@ -227,9 +303,9 @@
   }
   audio.addEventListener("timeupdate", () => { if (!document.hidden) stand(); });   // im Hintergrund nichts zeichnen – spart Akku
   audio.addEventListener("seeked", () => stand());
-  audio.addEventListener("playing", () => { buehne.dataset.zustand = "spielt"; el.knopf?.setAttribute("aria-label", "Pause"); if (!rafId && !document.hidden) rafId = requestAnimationFrame(pegel); lage(); });
+  audio.addEventListener("playing", () => { buehne.dataset.zustand = "spielt"; textZeigen(); el.knopf?.setAttribute("aria-label", "Pause"); if (!rafId && !document.hidden) rafId = requestAnimationFrame(pegel); lage(); });
   audio.addEventListener("pause", () => { buehne.dataset.zustand = "pause"; el.knopf?.setAttribute("aria-label", "Weiter abspielen"); setzePegel(0); lage(); });
-  audio.addEventListener("ended", () => { buehne.dataset.zustand = "aus"; lage(); });
+  audio.addEventListener("ended", () => { buehne.dataset.zustand = "aus"; delete buehne.dataset.mit; lage(); });
   ["loadedmetadata", "ratechange", "seeked"].forEach((n) => audio.addEventListener(n, lage));
   // Zurück im Vordergrund: Anzeige nachziehen, Pegel wieder anwerfen; am Rechner eine unterbrochene Web-Audio-Schicht wecken.
   document.addEventListener("visibilitychange", () => {
@@ -238,7 +314,7 @@
     if (ctx && ctx.state !== "running" && !audio.paused) ctx.resume().catch(() => {});
     if (!audio.paused && !rafId) rafId = requestAnimationFrame(pegel);
   });
-  audio.addEventListener("error", () => { if (aktiv) buehne.querySelector(".pc-text").textContent = "Die Folge konnte nicht geladen werden. Bitte später noch einmal versuchen."; });
+  audio.addEventListener("error", () => { delete buehne.dataset.mit; if (aktiv) buehne.querySelector(".pc-text").textContent = "Die Folge konnte nicht geladen werden. Bitte später noch einmal versuchen."; });
   if ("mediaSession" in navigator) {
     const ms = navigator.mediaSession;
     ms.setActionHandler("play", spielen); ms.setActionHandler("pause", () => audio.pause());
@@ -267,6 +343,7 @@
   addEventListener("resize", () => { clearTimeout(warteResize); warteResize = setTimeout(() => {
     if (!aktiv || !el.spur) return;
     buehne.querySelector(".pc-balken.hinten").innerHTML = el.vorn.innerHTML = balken(aktiv.welle);
+    mitlaufen(audio.currentTime, true);
   }, 200); });
 
   // ---------- Quellen ----------
@@ -302,27 +379,68 @@
     const weg = new Set((lage && lage.versteckt) || []);
     folgen = (d.folgen || []).filter((f) => !weg.has(f.id)).sort((a, b) => b.datum.localeCompare(a.datum) || b.nummer - a.nummer);
     if (!folgen.length) { buehne.querySelector(".pc-text").textContent = "Die erste Folge erscheint bald."; return; }
-    zeigeListe();
     const wahl = folgen.find((f) => f.id === q.get("folge")) || folgen[0];
+    seite = Math.floor(folgen.indexOf(wahl) / JE_SEITE);
     zeigeFolge(wahl, false, +q.get("t") || 0);
+    zeigeListe();
+    if (q.has("folge") || q.has("t")) requestAnimationFrame(() => buehne.scrollIntoView({ block: "start" }));   // ein Link auf eine Folge führt direkt zum Spieler
   }).catch(() => { buehne.querySelector(".pc-text").textContent = "Die Folgen konnten nicht geladen werden."; });
 
   // ---------- Wer hier spricht: die Figuren (daten/podcast-besetzung.json, Bilder unter bilder/figuren/) ----------
+  // Der Abschnitt steht über dem Spieler und hält seinen Platz schon vor dem Laden frei (podcast.css), damit der Spieler nicht nachrutscht.
   besetzungLaden.then((b) => {
-    if (!b) return;
-    const alle = Object.entries(b.figuren || {}).filter(([, f]) => f.vorstellung);
-    if (!alle.length) return;
+    const runde = document.getElementById("pc-runde"), alle = Object.entries(b?.figuren || {}).filter(([, f]) => f.vorstellung);
+    if (!alle.length) { runde.hidden = true; return; }
     alle.sort(([a], [c]) => (c === b.gastgeber) - (a === b.gastgeber));
-    document.getElementById("pc-figuren").innerHTML = alle.map(([k, f], i) => {
+    // Vorn Bild, Name und wer das ist; hinten Beschreibung, Glaubenssätze und Themen. Gewendet wird mit einem Klick auf die Karte.
+    const WENDEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.2L3.5 9"/><path d="M3.5 4v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.2l2.2-2.2"/><path d="M20.5 20v-5h-5"/></svg>';
+    const feld = document.getElementById("pc-figuren");
+    feld.innerHTML = alle.map(([k, f], i) => {
       const haupt = k === b.gastgeber, themen = haupt ? "In jeder Folge dabei" : (f.themen || []).slice(0, 3).join(", ");
-      return `<article class="pc-figur" style="--nr:${f.farbe ?? i % 5}">
-        <div class="pc-bildfeld" aria-hidden="true"><i class="pc-sonne"></i><i class="pc-kreis"></i>
-          <div class="pc-kopfbild">${f.bild ? `<img src="${esc(f.bild)}" alt="" width="384" height="384" loading="lazy" decoding="async">` : `<span>${esc(f.name.charAt(0))}</span>`}</div></div>
-        <div class="pc-wer"><h4>${esc(f.name)}</h4>
-          <p class="pc-rolle">${esc(f.rolle)}${haupt ? ", Hauptmoderation" : ""}</p>
+      const wo = f.ort && !f.ort.includes(f.rolle) ? f.ort : "";
+      const bild = `<div class="pc-kopfbild">${f.bild ? `<img src="${esc(f.bild)}" alt="" width="384" height="384" loading="lazy" decoding="async">` : `<span>${esc(f.name.charAt(0))}</span>`}</div>`;
+      return `<article class="pc-karte" style="--nr:${f.farbe ?? i % 5};--i:${i}"><div class="pc-dreh">
+        <div class="pc-vorn"><div class="pc-bildfeld" aria-hidden="true"><i class="pc-sonne"></i><i class="pc-kreis"></i>${bild}</div>
+          <h4>${esc(f.name)}</h4><p class="pc-rolle">${esc(f.rolle)}</p>${haupt ? '<p class="pc-wo">Hauptmoderation</p>' : wo ? `<p class="pc-wo">${esc(wo)}</p>` : ""}
+          <button class="pc-wenden" type="button" aria-expanded="false" aria-label="Mehr über ${esc(f.name)}">${WENDEN}</button></div>
+        <div class="pc-hinten" inert><div class="pc-blatt">
+          <div class="pc-hkopf" aria-hidden="true">${bild}<div><strong>${esc(f.name)}</strong><span>${esc(f.rolle)}</span></div></div>
           <p class="pc-ueber">${esc(f.vorstellung)}</p>
           ${(f.glaubenssaetze || []).length ? `<div class="pc-glaube"><p class="pc-glaube-titel">Glaubenssätze</p><ul>${f.glaubenssaetze.map((s) => `<li>„${esc(s)}“</li>`).join("")}</ul></div>` : ""}
-          ${themen ? `<p class="pc-themen">${esc(themen)}</p>` : ""}</div></article>`; }).join("");
-    document.getElementById("pc-runde").hidden = false;
+          ${themen ? `<p class="pc-themen">${esc(themen)}</p>` : ""}</div>
+          <button class="pc-wenden" type="button" aria-label="Karte zurückdrehen">${WENDEN}</button></div></div></article>`; }).join("");
+    // Die Rückseite braucht mehr Platz als das Kärtchen: Beim Wenden wächst die Karte über ihre Nachbarn, bleibt aber innerhalb des Felds.
+    const karten = [...feld.children];
+    let offen = null;
+    const masse = (karte) => {
+      const dreh = karte.firstElementChild, blatt = karte.querySelector(".pc-blatt"), B = feld.clientWidth, breit = Math.min(B, 400);
+      blatt.style.width = breit + "px";
+      const hoch = Math.max(karte.offsetHeight, blatt.offsetHeight);
+      blatt.style.width = "";
+      const x = Math.min(B - breit, Math.max(0, karte.offsetLeft + (karte.offsetWidth - breit) / 2)) - karte.offsetLeft;
+      const y = Math.max(-karte.offsetTop, Math.min(0, feld.clientHeight - karte.offsetTop - hoch));
+      dreh.style.cssText = `left:${x}px;top:${y}px;width:${breit}px;height:${hoch}px`;
+    };
+    const wende = (karte, auf, fokus = false) => {
+      if (auf && offen && offen !== karte) wende(offen, false);
+      karte.classList.toggle("offen", auf); feld.classList.toggle("eine-offen", auf); offen = auf ? karte : null;
+      const [vorn, hinten] = karte.firstElementChild.children;
+      vorn.inert = auf; hinten.inert = !auf;
+      vorn.querySelector(".pc-wenden").setAttribute("aria-expanded", String(auf));
+      if (auf) masse(karte); else karte.firstElementChild.style.cssText = "";
+      if (fokus) (auf ? hinten : vorn).querySelector(".pc-wenden").focus({ preventScroll: true });
+    };
+    feld.addEventListener("click", (e) => {
+      const karte = e.target.closest(".pc-karte");
+      if (karte && (karte !== offen || getSelection().isCollapsed)) wende(karte, karte !== offen, true);   // Text auf der Rückseite lässt sich markieren
+    });
+    document.addEventListener("click", (e) => { if (offen && !offen.contains(e.target)) wende(offen, false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && offen) wende(offen, false, true); });
+    addEventListener("resize", () => { if (offen) masse(offen); });
+    // Kommen die Karten zum ersten Mal ins Bild, heben sie der Reihe nach kurz die Kante – man sieht, dass sie eine Rückseite haben.
+    if (window.IntersectionObserver) {
+      const blick = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { blick.disconnect(); feld.classList.add("winkt"); setTimeout(() => feld.classList.remove("winkt"), 900 + karten.length * 80); } }, { threshold: 0.35 });
+      blick.observe(feld);
+    }
   }).catch(() => {});
 })();

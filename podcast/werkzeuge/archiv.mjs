@@ -5,7 +5,7 @@
 //    ist (Name und Größe stimmen), steht danach in daten/podcast-archiv.json.
 // 2. Aufräumen: Belegt die veröffentlichte Seite (Ordner docs/) mehr als 80 % des Platzes (GitHub Pages: 1 GB), verschwinden die
 //    ältesten Folgen von der Seite – eine nach der anderen, bis es wieder passt. Gelöscht wird nur, was im Archiv liegt; die
-//    jüngsten BEHALTEN Folgen bleiben immer. Die Folge fällt dabei aus docs/daten/podcast.json und ihr MP3 aus docs/podcast/.
+//    jüngsten BEHALTEN Folgen bleiben immer. Die Folge fällt dabei aus docs/daten/podcast.json, ihr MP3 und ihr Sprechtext aus docs/podcast/.
 //
 // Braucht für das Archiv das Programm rclone und das Secret GDRIVE_TOKEN (Einrichtung: podcast/LEITFADEN.md, Abschnitt 8);
 // optional GDRIVE_ORDNER (Ordnername in Drive, Vorgabe „Boniblatt-Podcast“). Ohne Token wird nichts hochgeladen – und dann auch
@@ -76,7 +76,7 @@ if (belegt > grenze) {
     if ((archiv.folgen[f.datei] || {}).bytes !== g) { console.log(`Bleibt: Folge ${f.nummer} (${f.datei}) liegt noch nicht im Archiv.`); continue; }
     weg.push(f); belegt -= g;
     console.log(`${TROCKEN ? 'Würde entfernen' : 'Entfernt'}: Folge ${f.nummer} „${f.titel}“ (${mb(g)}) – liegt im Archiv.`);
-    if (!TROCKEN) await unlink(pfad);
+    if (!TROCKEN) { await unlink(pfad); await unlink(pfad.replace(/\.mp3$/, '.json')).catch(() => {}); }   // samt Sprechtext
   }
   if (weg.length && !TROCKEN) {
     const ids = new Set(weg.map((f) => f.id));
