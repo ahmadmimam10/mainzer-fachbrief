@@ -5,7 +5,7 @@
   const wurzel = document.getElementById("pc");
   const buehne = document.getElementById("pc-buehne");
   const liste = document.getElementById("pc-liste");
-  const fenster = document.getElementById("pc-fenster");
+  const fenster = document.getElementById("pc-fenster"), skript = document.getElementById("pc-skript");
   const q = new URLSearchParams(location.search);
   const monat = new Date().getMonth() + 1;
   wurzel.dataset.zeit = monat >= 3 && monat <= 5 ? "fruehling" : monat >= 6 && monat <= 8 ? "sommer" : monat >= 9 && monat <= 11 ? "herbst" : "winter";
@@ -26,6 +26,8 @@
   const PAUSE = '<svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg>';
   const INFO = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>';
   const BUCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/><path d="M9 8h7M9 11.5h5"/></svg>';
+
+  const BLATT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8.5L19 7.5V21H6Z"/><path d="M14 3v5h5M9 12.5h7M9 16.5h7"/></svg>';
 
   const audio = new Audio();
   audio.preload = "metadata";
@@ -61,7 +63,8 @@
         </div>
         <div class="pc-leiste"><span class="pc-zeit">00:00 / ${fmt(f.dauer)}</span><span class="pc-kapitel-jetzt">${esc(f.kapitel[0]?.titel || "")}</span>
           <div class="pc-tempo" role="group" aria-label="Abspieltempo">${TEMPI.map((t) => `<button type="button" data-t="${t}" aria-pressed="${t === tempo}">${String(t).replace(".", ",")}×</button>`).join("")}</div>
-          <button class="pc-quellen-knopf" type="button">${BUCH}Quellen (${f.quellen.length})</button></div>
+          <button class="pc-quellen-knopf pc-skript-knopf" type="button" hidden>${BLATT}Skript</button>
+          <button class="pc-quellen-knopf pc-q-knopf" type="button">${BUCH}Quellen (${f.quellen.length})</button></div>
       </div>
       <nav class="pc-kapitel" aria-label="Kapitel">${f.kapitel.map((k, i) => `<button type="button" data-i="${i}"><b>${fmt(k.t)}</b><span>${esc(k.titel)}</span></button>`).join("")}</nav>`;
     el = {
@@ -159,20 +162,24 @@
   // Eine Regieanweisung in [ ] zählt als ein Wort (gleiche Regel wie WORT in abmischen.mjs). Fehlt die Datei, bleibt die Beschreibung stehen.
   const RUHIG = matchMedia("(prefers-reduced-motion:reduce)");
   let text = null;   // { woerter: [Element], zeiten: [Sekunden], jetzt: Nr. des laufenden Worts, zeile: Mitte der laufenden Zeile }
+  // Text eines Beitrags mit den Einwürfen an ihrer Stelle; wort(Text, Zeit, Art) macht aus jedem Wort das HTML
+  function satzBauen(d, b, wort) {
+    let nr = 0;
+    const einwuerfe = (bis) => (b.e || []).filter((e) => e[0] === bis).map((e) => wort(`${d.namen?.[e[1]] || e[1]}: ${e[2]}`, e[3], " einwurf") + " ").join("");
+    return b.x.replace(/\s+|\[[^\]]*\]|[^\s[]+/g, (w) => { if (/^\s/.test(w)) return " "; const vor = einwuerfe(nr); return vor + wort(w, b.t[nr++] ?? 0, ""); }) + " " + einwuerfe(nr);
+  }
   function textLaden(f) {
     text = null;
     fetch("podcast/" + f.datei.replace(/\.mp3$/, ".json") + (f.fassung > 1 ? "?v=" + f.fassung : "")).then((r) => (r.ok ? r.json() : null)).then((d) => {
       if (!d || f !== aktiv || !d.beitraege?.length) return;
       const name = (k) => esc(d.namen?.[k] || k), zeiten = [];
-      const wort = (w, z, art = "") => { zeiten.push(Math.max(z, zeiten.at(-1) || 0)); return `<span class="pc-w${art}${w[0] === "[" ? " regie" : ""}">${esc(w)}</span>`; };
+      const wort = (w, z, art) => { zeiten.push(Math.max(z, zeiten.at(-1) || 0)); return `<span class="pc-w${art}${w[0] === "[" ? " regie" : ""}">${esc(w)}</span>`; };
       el.mit.innerHTML = d.beitraege.map((b) => {
-        let nr = 0;
-        const einwuerfe = (bis) => (b.e || []).filter((e) => e[0] === bis).map((e) => wort(`${d.namen?.[e[1]] || e[1]}: ${e[2]}`, e[3], " einwurf") + " ").join("");
-        const satz = b.x.replace(/\s+|\[[^\]]*\]|[^\s[]+/g, (w) => { if (/^\s/.test(w)) return " "; const vor = einwuerfe(nr); return vor + wort(w, b.t[nr++] ?? 0); });
         const g = besetzung?.figuren?.[b.s];
-        return `<div class="pc-z" style="--nr:${+g?.farbe || 0}"><div class="pc-zk">${g?.bild ? `<img src="${esc(g.bild)}" alt="" width="384" height="384" decoding="async">` : `<em>${name(b.s).charAt(0)}</em>`}<b>${name(b.s)}</b><time>${fmt(b.t[0])}</time></div><p>${satz} ${einwuerfe(nr)}</p></div>`;
+        return `<div class="pc-z" style="--nr:${+g?.farbe || 0}"><div class="pc-zk">${g?.bild ? `<img src="${esc(g.bild)}" alt="" width="384" height="384" decoding="async">` : `<em>${name(b.s).charAt(0)}</em>`}<b>${name(b.s)}</b><time>${fmt(b.t[0])}</time></div><p>${satzBauen(d, b, wort)}</p></div>`;
       }).join("");
-      text = { woerter: [...el.mit.querySelectorAll(".pc-w")], zeiten, jetzt: -1, zeile: null };
+      text = { woerter: [...el.mit.querySelectorAll(".pc-w")], zeiten, jetzt: -1, zeile: null, daten: d };
+      buehne.querySelector(".pc-skript-knopf").hidden = false;
       if (!audio.paused) textZeigen();
     }).catch(() => {});
   }
@@ -252,6 +259,7 @@
     }
     if (fenster.open) quellenStand(t);
     mitlaufen(t);
+    if (skript.open) skriptStand(t);
   }
   // Läuft die Folge, während das Quellen-Fenster offen ist, hebt es die Quelle hervor, über die gerade gesprochen wird, und holt sie
   // ins Bild. Wer selbst in der Liste blättert, wird dabei ein paar Sekunden lang nicht gestört.
@@ -299,7 +307,8 @@
       buehne.querySelectorAll(".pc-tempo button").forEach((x) => x.setAttribute("aria-pressed", String(+x.dataset.t === tempo)));
     }));
     el.kapKnoepfe.forEach((b) => b.addEventListener("click", () => { springe(aktiv.kapitel[+b.dataset.i].t); spielen(); }));
-    buehne.querySelector(".pc-quellen-knopf").addEventListener("click", zeigeQuellen);
+    buehne.querySelector(".pc-q-knopf").addEventListener("click", zeigeQuellen);
+    buehne.querySelector(".pc-skript-knopf").addEventListener("click", zeigeSkript);
   }
   audio.addEventListener("timeupdate", () => { if (!document.hidden) stand(); });   // im Hintergrund nichts zeichnen – spart Akku
   audio.addEventListener("seeked", () => stand());
@@ -336,7 +345,7 @@
     }
   }
   addEventListener("keydown", (e) => {
-    if (e.target !== document.body || fenster.open || !aktiv) return;
+    if (e.target !== document.body || fenster.open || skript.open || !aktiv) return;
     if (e.key === " " || e.key === "k") { e.preventDefault(); audio.paused ? spielen() : audio.pause(); }
   });
   let warteResize = 0;
@@ -370,6 +379,39 @@
   }
   fenster.querySelector(".pc-zu").addEventListener("click", () => fenster.close());
   fenster.addEventListener("click", (e) => { if (e.target === fenster) fenster.close(); });
+
+  // ---------- Skript: der ganze Text der Folge, nach Kapiteln. Läuft die Folge, ist der Beitrag markiert, der gerade gesprochen wird, und rückt
+  // von selbst ins Bild – außer man blättert gerade selbst. ----------
+  let sJetzt = -1, sBlaettern = 0;
+  function zeigeSkript() {
+    if (!text) return;
+    const d = text.daten, f = aktiv, sl = document.getElementById("pc-sliste");
+    const wort = (w, z, art) => (art ? `<em>(${esc(w)})</em>` : w[0] === "[" ? `<i>${esc(w)}</i>` : esc(w));
+    let kap = -1;
+    sl.innerHTML = d.beitraege.map((b) => {
+      let k = 0; f.kapitel.forEach((x, i) => { if (b.t[0] >= x.t - 0.3) k = i; });
+      const titel = k !== kap ? `<h4>${esc(f.kapitel[k]?.titel || "")}</h4>` : ""; kap = k;
+      const g = besetzung?.figuren?.[b.s], name = esc(d.namen?.[b.s] || b.s);
+      return `${titel}<div class="pc-s"><button type="button" data-t="${b.t[0]}" aria-label="Ab ${fmt(b.t[0])} anhören">${fmt(b.t[0])}</button><b>${g?.bild ? `<img src="${esc(g.bild)}" alt="" width="384" height="384" decoding="async">` : ""}${name}</b><p>${satzBauen(d, b, wort)}</p></div>`;
+    }).join("");
+    document.getElementById("pc-skript-titel").textContent = `Skript zu Folge ${f.nummer}`;
+    skript.showModal();
+    sl.scrollTop = 0; sJetzt = -1; sBlaettern = 0;
+    skriptStand(audio.currentTime, true);
+  }
+  function skriptStand(t, sofort = false) {
+    let n = -1; if (t > 0.5 || !audio.paused) text?.daten.beitraege.forEach((b, i) => { if (b.t[0] <= t + 0.05) n = i; });
+    if (n === sJetzt) return;
+    const sl = document.getElementById("pc-sliste"), alle = sl.querySelectorAll(".pc-s");
+    alle[sJetzt]?.classList.remove("jetzt"); alle[n]?.classList.add("jetzt"); sJetzt = n;
+    if (alle[n] && (sofort || Date.now() - sBlaettern > 6000)) sl.scrollTo({ top: Math.max(0, alle[n].offsetTop - sl.offsetTop - sl.clientHeight * 0.25), behavior: sofort || RUHIG.matches ? "auto" : "smooth" });
+  }
+  ["wheel", "touchmove", "keydown"].forEach((n) => document.getElementById("pc-sliste").addEventListener(n, () => { sBlaettern = Date.now(); }, { passive: true }));
+  skript.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-t]");
+    if (b) { sBlaettern = 0; springe(+b.dataset.t - 0.1); spielen(); }
+    else if (e.target === skript || e.target.closest(".pc-zu")) skript.close();
+  });
 
   // ---------- Laden ----------
   // Folgen, die in der Verwaltung ausgeblendet wurden (blatt/lage.js), tauchen hier nicht auf – auch nicht über einen alten Link.
