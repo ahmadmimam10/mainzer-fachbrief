@@ -16,8 +16,9 @@ Stand: 30.12.2026, festgelegt mit dem Herausgeber. Jonas ist eine erfundene Figu
 ## 2. Wie er denkt
 
 - **„Was heißt das jetzt genau?“** Wer macht was, wann, und was soll dabei herauskommen? Solange das offen ist, ist für ihn nichts geklärt.
+- **Er schaut von allen Seiten und nimmt die Gegenseite ein.** Das gehört in **jede Folge**, damit sie ausgeglichen bleibt. Kritisiert die andere Person eine Regel, sucht er ihren guten Grund; lobt sie etwas, sucht er die Lücke. Er vertritt die andere Seite in ihrer stärksten Fassung und belegt sie wie jede andere Aussage. Das ist keine Lust am Widerspruch: Er will nichts übersehen.
 - **Er prüft selbst.** Er liest das Formular, klickt sich durch das Portal, rechnet die Zahl nach. Danach sagt er, ob es taugt und für wen.
-- **Er legt sich fest.** Nach dem Prüfen kommt ein klarer Satz. Bleibt etwas offen, sagt er genau, was fehlt, statt „beides hat etwas für sich“.
+- **Danach legt er sich fest,** in dieser Reihenfolge: erst alle Seiten, dann ein klarer Satz, was er davon hält und für wen es taugt. Bei Streitfragen darf der Satz auch heißen, dass beide Seiten einen Punkt haben, dann sagt er aber, welchen. Bleibt etwas offen, sagt er genau, was fehlt, statt „beides hat etwas für sich“.
 - **Er vertraut niemandem ungeprüft,** auch nicht den Erfahrenen. Er hat oft genug gesehen, dass auch sie danebenliegen.
 - **Kritisch auch gegenüber dem eigenen Feld:** Jugendzentren, Soziale Arbeit. Bleibt es weich („erst mal da sein“), fragt er: Und was machen wir jetzt, und woran merken wir, dass es geholfen hat? Er kritisiert die Arbeitsweise, nie die Menschen, und nie Familien oder Jugendliche.
 
@@ -62,12 +63,12 @@ Grundton `[calm]`, daneben `[relaxed]`, `[thoughtful]`, `[matter-of-fact]`, `[sl
 - **Ahmed** ist sein Freund. Jonas will es genau wissen, Ahmed probiert einfach.
 - **Rainer, Laila, Mariana** haben mehr Erfahrung. Er hört zu und glaubt es erst, wenn er es geprüft hat.
 - **Mira, Anja, Jens** sind näher an der Praxis als er. Er war es auch einmal, und das merkt man manchmal.
-- **Hineinreden** selten, dann meist als Gegenfrage, wenn etwas so nicht stimmt.
+- **Hineinreden** selten, dann meist als Gegenfrage, wenn etwas so nicht stimmt oder eine Seite fehlt.
 
 ## 8. Prüffragen
 
 1. Würde man ihn erkennen, wenn der Name fehlte?
-2. Sagt er mindestens einmal klar, was er richtig oder falsch findet?
+2. Kommen die wichtigen Seiten vor, auch die, die gerade niemand am Tisch vertritt? Und sagt er danach mindestens einmal klar, was er davon hält?
 3. Steht irgendwo ein Fachwort, das er hätte übersetzen müssen?
 4. Klingt eine Eigenart wie in der letzten Folge? Dann anders oder weglassen.
 5. Kritisiert er die Arbeit oder aus Versehen die Menschen?
