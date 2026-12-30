@@ -1,0 +1,53 @@
+{
+ "abgerufen": "2026-12-30T22:37:55.811Z",
+ "kandidaten": [
+  {
+   "id": "c330a0cd91",
+   "url": "https://www.allgemeine-zeitung.de/lokales/rheinland-pfalz/unfall-mit-acht-verletzten-in-bitburg-7506957",
+   "quelle": "az",
+   "titel": "Unfall mit acht Verletzten in Bitburg",
+   "teaser": "Zwei Autos kollidieren am Abend. Acht Personen werden verletzt, zwei von ihnen schwer.",
+   "datum": "2026-12-30"
+  },
+  {
+   "id": "f258a92fdd",
+   "url": "https://www.merkurist.de/mainz/kolumne/ohne-maut-ins-neue-jahr-art-29933",
+   "quelle": "merkurist",
+   "titel": "Ohne Maut ins neue Jahr",
+   "teaser": "Alles hat unzählige Ursachen. Die eine saubere Erklärung für dein Jahr war also nie zu haben.",
+   "datum": "2026-12-30"
+  },
+  {
+   "id": "20c18bf49a",
+   "url": "https://mastodon.social/@mainz_de/117876816266529634",
+   "quelle": "mainz-mastodon",
+   "titel": "Vielen Dank fürs Mitraten! Versteckt hatten wir: Fastnachtssitzung, Wein, Krebbel, Schobbe, Neujahrsumzug, Sternsinger, Konfetti, Brezel …",
+   "teaser": "Vielen Dank fürs Mitraten! Versteckt hatten wir: Fastnachtssitzung, Wein, Krebbel, Schobbe, Neujahrsumzug, Sternsinger, Konfetti, Brezel und Spundekäs.",
+   "datum": "2026-12-30"
+  },
+  {
+   "id": "54029d6c3d",
+   "url": "https://www.swr.de/swraktuell/rheinland-pfalz/rente-neuerung-2027-was-muss-ich-beim-altersvorsorgedepot-beachten-100.html",
+   "quelle": "swr",
+   "titel": "Altersvorsorgedepot - für wen sinnvoll und wie schnell muss man handeln?",
+   "teaser": "Ab 2027 gibt es eine Neuerung, die die Rente betrifft. Ab Januar fördert der Staat Wertpapier-Sparpläne. Für wen ist das Altersvorsorgedepot sinnvoll und wo kriegt man das her?",
+   "datum": "2026-12-30"
+  },
+  {
+   "id": "75d0663041",
+   "url": "https://www.tagesschau.de/wirtschaft/finanzen/boerse-jahresrueckblick-2026-100.html",
+   "quelle": "swr",
+   "titel": "KI-Aktien - vom Kurstreiber zum Sorgenkind",
+   "teaser": "2026 war ein wechselhaftes Jahr an der Börse. Rekordhochs trafen auf geopolitische Schocks, Inflations- und Zinsängste. Die KI-Branche erlebte ein Wechselbad der Gefühle. Von Till…",
+   "datum": "2026-12-30"
+  },
+  {
+   "id": "e30dc5fb0b",
+   "url": "https://www.tagesschau.de/inland/bundesverfassungsgericht-asylverfahren-flughafen-100.html",
+   "quelle": "swr",
+   "titel": "Karlsruhe sieht Rechte zweier Asylbewerberinnen verletzt",
+   "teaser": "Das Bundesverfassungsgericht hat den Klagen von zwei Frauen stattgegeben, deren Asylanträge in Grenzverfahren am Frankfurter Flughafen abgelehnt worden waren. Es sah das Grundrech…",
+   "datum": "2026-12-30"
+  }
+ ]
+}
