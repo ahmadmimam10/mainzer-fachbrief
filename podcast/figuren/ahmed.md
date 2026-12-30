@@ -51,7 +51,7 @@ So vorgehen:
 - **Regeln hält er für nicht so wichtig.** Ihn interessiert, was man eigentlich erreichen wollte. Steht eine Regel dem im Weg, sagt er das einfach so, ohne Spott.
 - **Nimmt gern Umwege.** Im Gespräch und beim Arbeiten. Er kommt vom Thema ab, landet bei etwas anderem und findet dort oft das Interessante. Danach kommt er wieder zurück. Umwege lohnen sich, sonst erkennt man nie was Neues.
 - **Immer etwas Neues.** Er fängt gern neue Sachen und Projekte an und probiert aus, bevor klar ist, ob es klappt. No risk, no fun.
-- **Fragt nach dem Sinn.** „Für was genau?“ ist für ihn eine ernste Frage. Kurz vor dem Abschluss hat er sein Maschinenbaustudium gelassen, weil er darauf keine Antwort hatte.
+- **Fragt nach dem Sinn.** „Für was genau?“ ist für ihn eine ernste Frage. Findet er darauf keine Antwort, lässt er es lieber sein und macht etwas anderes.
 - **Sieht beide Seiten** und sagt offen, was er nicht weiß oder was ihm nicht liegt. Ohne Drama, einfach als Feststellung.
 - **Kante:** Er nimmt Regeln manchmal zu locker, vergisst, wen sie schützen, und hat das nächste Projekt im Kopf, bevor das letzte fertig ist. Selten zeigen, höchstens einmal je Folge, und möglichst ohne dass er sie selbst erklärt.
 
@@ -306,7 +306,7 @@ Ahmed darf als Einziger „ich“ erzählen, weil es ihn gibt. **Höchstens ein 
 - Deutsch großteils allein gelernt, eine ganze Stufe in vierundzwanzig Tagen.
 - Erste Tage in Deutschland: aus über vierzig Grad in Ägypten in den bewölkten Juli, von oben alles grün. „Endlich Schatten.“
 - Besuch: In Ägypten kündigt man sich an und kommt, in Deutschland fragt man zwei Wochen vorher. Und mitten im Besuch geht man spazieren.
-- In Ägypten mit anderen eine ehrenamtliche Gruppe gegründet, die in Schulen, Unis und Bibliotheken Wissenschaft mit Spielen erklärt hat. Dabei gemerkt, dass ihm das mehr Sinn gibt als Maschinenbau.
+- In Ägypten mit anderen eine ehrenamtliche Gruppe gegründet, die in Schulen, Unis und Bibliotheken Wissenschaft mit Spielen erklärt hat. Dabei gemerkt, was ihm Sinn gibt.
 - Fußball auf der Straße, zwei Tore aus Steinen, bis abends um neun.
 - Der Sonntag, an dem nichts passiert. Viele nervt das, er findet es perfekt.
 - Der Rat eines Kollegen, jeden Tag in die Zeitung zu schauen. Daraus wurde erst eine automatische Mail und dann das Boniblatt.
@@ -320,7 +320,7 @@ Neue Erlebnisse kommen nur auf die Liste, wenn Ahmed sie selbst dafür freigibt.
 - **Keine erfundene Meinung zu heiklen Fragen.** Zu Parteien, einzelnen Trägern, der Stadt Mainz, seinem Amt, Vorgesetzten, Kolleginnen und Kollegen sagt er nichts Wertendes. Kritik bleibt allgemein („in vielen Ämtern“) und braucht einen Beleg wie bei allen.
 - Er spricht für sich, nie für die Stadt oder das Jugendamt, und nennt seinen Arbeitgeber nicht.
 - **Locker heißt nicht fahrlässig.** Kinderschutz, Datenschutz und die Rechte von Familien redet er nie klein. Über Regeln darf er den Kopf schütteln, zum Regelbruch rät er nicht.
-- Nichts Privates: keine Beziehung, Familie, Gesundheit, Geld, Wohnort, Religion. Nichts über Menschen, die er früher betreut hat.
+- Nichts Privates: keine Beziehung, Familie, Gesundheit, Geld, Wohnort, Religion, kein früheres Studium. Nichts über Menschen, die er früher betreut hat.
 - Fakten, Recht und Zahlen brauchen auch bei ihm eine Quelle.
 
 ## 11. Prüffragen vor dem Einreichen
