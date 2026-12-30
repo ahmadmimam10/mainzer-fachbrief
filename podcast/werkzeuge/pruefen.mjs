@@ -10,6 +10,7 @@
 import { readFile, writeFile, access } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { join, resolve } from 'node:path';
+import { gleich } from './akzent.mjs';
 
 const args = process.argv.slice(2);
 const FOLGE = resolve(args.find((a) => !a.startsWith('--') && !/^\d/.test(a)) || '.');
@@ -17,6 +18,7 @@ const AUDIO = join(FOLGE, 'audio');
 const KEY = process.env.ELEVENLABS_API_KEY;
 const nur = args.includes('--nur') ? args[args.indexOf('--nur') + 1].split(',').map(Number) : null;
 const plan = JSON.parse(await readFile(join(AUDIO, 'plan.json'), 'utf8'));
+const FIGUREN = JSON.parse(await readFile(new URL('../besetzung.json', import.meta.url), 'utf8').catch(() => '{}')).figuren || {};
 const nr2 = (n) => String(n).padStart(2, '0');
 const gibt = (p) => access(p).then(() => true, () => false);
 const norm = (s) => s.toLowerCase().replace(/\[[^\]]*\]/g, ' ').replace(/[„“”"’'.,:;!?…()–—-]/g, ' ').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
@@ -38,8 +40,9 @@ if (!args.includes('--ohne-stt')) {
     if (!r.ok) { console.error(`Teil ${nr2(t.nr)}: Spracherkennung ${r.status} ${(await r.text()).slice(0, 200)}`); continue; }
     const j = await r.json();
     await writeFile(join(AUDIO, `teil-${nr2(t.nr)}.stt.json`), JSON.stringify(j));
-    const soll = norm(t.zeilen.map((z) => z.text).join(' '));
-    const ist = norm(j.words.filter((w) => w.type === 'word').map((w) => w.text).join(' '));
+    const akzent = t.zeilen.some((z) => FIGUREN[z.sprecher]?.akzent), wort = (w) => (akzent ? gleich(w) : w);   // „nischt“ ist bei Ahmed Absicht
+    const soll = norm(t.zeilen.map((z) => z.text).join(' ')).map(wort);
+    const ist = norm(j.words.filter((w) => w.type === 'word').map((w) => w.text).join(' ')).map(wort);
     const d = Array.from({ length: soll.length + 1 }, (_, i) => [i]);
     for (let k = 1; k <= ist.length; k++) d[0][k] = k;
     for (let i = 1; i <= soll.length; i++) for (let k = 1; k <= ist.length; k++) d[i][k] = Math.min(d[i - 1][k] + 1, d[i][k - 1] + 1, d[i - 1][k - 1] + (soll[i - 1] === ist[k - 1] ? 0 : 1));

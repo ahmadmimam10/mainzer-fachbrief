@@ -193,7 +193,7 @@ Deutsch ist nicht seine Muttersprache, und das darf man merken. Es ist ein leich
 |---|---|
 | „weil“ mit dem Verb gleich vorn: „weil das war der einzige Tag“, fast immer | „b“ statt „p“ |
 | „das“ am Anfang weglassen: „Aber hab ich geschafft“ | „u“ oder „i“ statt „ü“ |
-| das weiche „ch“ wie „sch“, rund 80 Prozent der Zeit | eingeschobene Vokale („Scharank“) |
+| jedes weiche „ch“ und jedes „-ig“ am Wortende wie „sch“, immer („isch“, „nischt“, „wischtisch“) | eingeschobene Vokale („Scharank“) |
 | etwas hinten anhängen, beim Reden überlegen | gerolltes r |
 | „dass“ mit dem Verb am Ende, also richtig | Arabisch als Dekoration |
 
@@ -205,7 +205,7 @@ Deutsch ist nicht seine Muttersprache, und das darf man merken. Es ist ein leich
 
 **Er verbessert sich schnell und nebenbei:** „bin ich am Meer gefahren, ans Meer, und hab da gelernt“. Ohne Pause, ohne Lachen, ohne anderes Gefühl. Höchstens einmal je Minute, zählt nicht als Fehler.
 
-**„Isch“ schreiben?** Im Podcast nein, normal „ich“ schreiben: Die Stimme macht das von allein in rund drei von vier Fällen.
+**„Isch“ nie selbst schreiben.** Der Text bleibt normal geschrieben („ich“, „nicht“, „wichtig“). Die Werkzeuge machen beim Sprechen von allein „sch“ daraus.
 
 ## 7. Gefühl, Regie und Stimme
 

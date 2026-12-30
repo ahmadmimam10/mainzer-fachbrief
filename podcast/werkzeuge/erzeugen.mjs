@@ -15,6 +15,7 @@ import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { sprechtext } from './akzent.mjs';
 
 const WERKSTATT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -35,6 +36,7 @@ const E = {
 // Eigene Stimm-Einstellungen einer Figur (besetzung.json → „regler“, zum Beispiel für einen Stimmklon). Die Dialog-Schnittstelle kennt nur
 // eine Einstellung je Anfrage: Spricht so eine Figur mit, gelten ihre Werte für die ganze Folge.
 let REGLER = null;
+let FIGUREN = {};   // besetzung.json → „figuren“, für den Akzent (akzent.mjs)
 
 // ---------- Skript lesen ----------
 // NAME: Text | +NAME: Einwurf | ## Abschnitt | #> musik NAME | #@ Aussage | Quelle | Link | # Kommentar
@@ -203,6 +205,7 @@ async function main() {
   // Gäste aus der Besetzung (podcast/besetzung.json); Einträge in stimmen.json haben Vorrang
   if (await gibt(join(WERKSTATT, 'besetzung.json'))) {
     const besetzung = JSON.parse(await readFile(join(WERKSTATT, 'besetzung.json'), 'utf8'));
+    FIGUREN = besetzung.figuren || {};
     for (const [k, f] of Object.entries(besetzung.figuren || {})) if (!stimmen[k] && f.stimme) stimmen[k] = f.stimme;
     for (const s of sprecher) if ((besetzung.figuren || {})[s]?.regler) REGLER = { ...REGLER, ...besetzung.figuren[s].regler };
     if (REGLER && !hat('--format')) E.format = 'mp3_44100_192';   // eigene Regler = Stimmklon mit Klangkorrektur: angehobene Höhen brauchen die bessere Tonqualität
@@ -229,7 +232,7 @@ async function main() {
 
   for (const t of teile) {
     if (auswahl && !auswahl.includes(t.nr)) continue;
-    const inputs = t.zeilen.map((z) => ({ text: z.text, voice_id: stimmen[z.sprecher] }));
+    const inputs = t.zeilen.map((z) => ({ text: sprechtext(z.text, FIGUREN[z.sprecher]), voice_id: stimmen[z.sprecher] }));
     const sig = signatur(inputs);
     if (!erzwingen(t.nr) && (await gibt(teilDatei(t.nr)))) {
       if (bericht.teile[t.nr]?.sig === sig) { console.log(`Teil ${nr2(t.nr)} liegt schon vor – übersprungen.`); continue; }
@@ -249,7 +252,7 @@ async function main() {
 
   if (!hat('--test') && !nur && !hat('--ohne-einwuerfe')) {
     for (const w of extras) {
-      const inputs = [{ text: w.text, voice_id: stimmen[w.sprecher] }];
+      const inputs = [{ text: sprechtext(w.text, FIGUREN[w.sprecher]), voice_id: stimmen[w.sprecher] }];
       const sig = signatur(inputs);
       if ((await gibt(einwurfDatei(w))) && bericht.einwuerfe[w.nr]?.sig === sig) continue;
       process.stdout.write(`Einwurf ${nr2(w.nr)} (${w.sprecher}: ${gesprochen(w.text)}) … `);

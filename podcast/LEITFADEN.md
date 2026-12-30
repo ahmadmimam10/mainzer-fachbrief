@@ -267,7 +267,7 @@ Statt einer Person aus der Besetzung kann der Herausgeber beim Thema einen **eig
 - **Audio-Tags auf Englisch** in eckigen Klammern, am Zeilenanfang oder vor einem Satz. Seit Fassung 4:
   - **Mira:** `[engaged]` `[serious]` `[pragmatic]` `[concerned]` `[warmly]` `[softly]`, sparsam `[dryly]`, selten `[frustrated]` oder `[lightly amused]`.
   - **Jonas (ruhig):** `[calm]` `[thoughtful]` `[serious]` `[matter-of-fact]` `[warmly]`, selten `[slightly amused]`.
-  - **Ahmed:** Grundton `[relaxed]`, dazu nur die Gefühle aus der Tabelle in seinem Redeprofil (Abschnitt 7), alle dezent. Dort dürfen auch `[calm] [slightly excited]` und `[calm] [slightly incredulous]` stehen, die Liste „Nicht mehr“ gilt dafür nicht. `einreichen.mjs` lehnt Gefühle ab, die nicht zu ihm passen.
+  - **Ahmed:** Grundton `[relaxed]`, dazu nur die Gefühle aus der Tabelle in seinem Redeprofil (Abschnitt 7), alle dezent. Dort dürfen auch `[calm] [slightly excited]` und `[calm] [slightly incredulous]` stehen, die Liste „Nicht mehr“ gilt dafür nicht. `einreichen.mjs` lehnt Gefühle ab, die nicht zu ihm passen. Seinen Akzent nie ins Skript schreiben: „ich“ und „nicht“ bleiben normal, `erzeugen.mjs` macht beim Sprechen „isch“ und „nischt“ daraus („akzent“ in `besetzung.json`).
   - **Beide:** `[pause]`, für Einwürfe `[quietly]`.
   - **Nicht mehr** (zu aufgedreht oder zu verspielt): `[excited]` `[enthusiastic]` `[annoyed]` `[incredulous]` `[laughing]` `[laughs]` `[half-laughing]` `[grinning]` `[teasing]` `[mock-offended]` `[under her breath]`.
 - **Kein SSML** (`<break>`) – Eleven v4 ignoriert es.
