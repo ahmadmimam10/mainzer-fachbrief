@@ -1,6 +1,36 @@
 {
  "berichte": [
   {
+   "datum": "2026-12-30",
+   "erstellt": "2026-12-30T04:06:45.178Z",
+   "weg": "morgenlauf",
+   "ampel": "achtung",
+   "kurz": "Lief, mit einem Hinweis: Abruf.",
+   "punkte": [
+    {
+     "t": "Abruf",
+     "a": "achtung",
+     "x": "Stand von 02:39 Uhr (2,5 Stunden vor der Ausgabe), kam über GitHubs Zeitplan. 81 von 83 Quellen in Ordnung, gestört: bagljae, aerztezeitung. 65 Kandidaten gesichtet. Volle Abrufe in den 24 Stunden davor: 8."
+    },
+    {
+     "t": "Ausgabe",
+     "a": "gut",
+     "x": "Erschienen um 05:06 Uhr. Jugendhilfeplanung 3 (davon 3 Hintergrund) · Frühe Hilfen 3 (davon 2 Hintergrund) · Quartiermanagement 3 (davon 1 Hintergrund) · Drogenhilfe 3 (davon 3 Hintergrund)."
+    },
+    {
+     "t": "Was geht?",
+     "a": "gut",
+     "x": "8 Einträge, davon 3 Tipps. Fußball: FC Barcelona, Real Madrid."
+    },
+    {
+     "t": "Verbrauch",
+     "a": "gut",
+     "x": "Morgenausgabe: etwa 7 % des 5-Stunden-Kontingents im 20-€-Tarif (Schätzung; 185 Tsd. Tokens neu gelesen, 28 Tsd. geschrieben, 5,4 Minuten)."
+    }
+   ],
+   "redaktion": "Sehr dünne Nachrichtenlage zwischen den Jahren: Die Jugendhilfeplanung und die Drogenhilfe bestehen ganz aus Hintergrund. Mehrere Seiten waren nicht erreichbar oder nicht freigegeben, darunter BBSR, Aidshilfe, Ärzteblatt, Bundesregierung und Bundesärztekammer. Das Stück zu psychisch belasteten Eltern beruht auf einem älteren Faktenblatt und ist so gekennzeichnet. Den Mordprozess um einen Drogenkurier habe ich als Einzelfall weggelassen. Für Spanien und Ägypten fand sich kein Spiel im Zeitraum."
+  },
+  {
    "datum": "2026-12-29",
    "erstellt": "2026-12-29T04:03:30.649Z",
    "weg": "morgenlauf",

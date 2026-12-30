@@ -1,0 +1,330 @@
+{
+ "datum": "2026-12-30",
+ "bericht": "Sehr dünne Nachrichtenlage zwischen den Jahren: Die Jugendhilfeplanung und die Drogenhilfe bestehen ganz aus Hintergrund. Mehrere Seiten waren nicht erreichbar oder nicht freigegeben, darunter BBSR, Aidshilfe, Ärzteblatt, Bundesregierung und Bundesärztekammer. Das Stück zu psychisch belasteten Eltern beruht auf einem älteren Faktenblatt und ist so gekennzeichnet. Den Mordprozess um einen Drogenkurier habe ich als Einzelfall weggelassen. Für Spanien und Ägypten fand sich kein Spiel im Zeitraum.",
+ "flieger": "Jahresendspurt: Belege gesucht",
+ "termine": [
+  {
+   "art": "fussball",
+   "tag": "2027-01-02",
+   "wann": "21 Uhr",
+   "titel": "Espanyol – FC Barcelona",
+   "ort": "La Liga",
+   "url": "https://www.laliga.com/en-GB/clubs/fc-barcelona/next-matches"
+  },
+  {
+   "art": "fussball",
+   "tag": "2027-01-03",
+   "wann": "16:15 Uhr",
+   "titel": "Real Madrid – Getafe",
+   "ort": "La Liga",
+   "url": "https://www.laliga.com/en-GB/clubs/real-madrid/next-matches"
+  },
+  {
+   "art": "serie",
+   "tag": "2027-01-01",
+   "wann": "",
+   "titel": "The Twin",
+   "ort": "Netflix · Thriller-Miniserie",
+   "url": "https://www.moviepilot.de/news/the-twin-netflix-thriller-4-tage-countdown-1166150"
+  },
+  {
+   "art": "neu",
+   "tag": "2026-12-30",
+   "wann": "",
+   "titel": "Marani 8000: georgische Küche",
+   "ort": "Mainz, Weintorstraße",
+   "url": "https://www.merkurist.de/mainz/gastronomie/neues-georgisches-restaurant-in-der-mainzer-altstadt-art-29871"
+  },
+  {
+   "art": "neu",
+   "tag": "2026-12-30",
+   "wann": "",
+   "titel": "Neues Streetfood-Lokal mit Smashburgern",
+   "ort": "Mainz, Gutenberg-Center",
+   "url": "https://www.merkurist.de/mainz/gastronomie/neues-streetfood-lokal-eroeffnet-im-mainzer-gutenberg-center-art-29878"
+  },
+  {
+   "art": "entdecken",
+   "tag": "2026-12-30",
+   "wann": "",
+   "titel": "Chagall-Fenster in St. Stephan",
+   "ort": "Mainz, St. Stephan",
+   "url": "https://www.mainz.de/en/angebote-entdecken/zu-gast-in-mainz/sehenswertes/st.stephan"
+  },
+  {
+   "art": "spieltipp",
+   "tag": "2026-12-30",
+   "wann": "",
+   "titel": "Return of the Obra Dinn",
+   "ort": "PC · Indie-Detektivrätsel",
+   "url": "https://store.steampowered.com/app/653530/Return_of_the_Obra_Dinn/"
+  },
+  {
+   "art": "filmtipp",
+   "tag": "2026-12-30",
+   "wann": "",
+   "titel": "Dark",
+   "ort": "Netflix · Mystery-Thriller",
+   "url": "https://www.justwatch.com/de/Serie/dark"
+  }
+ ],
+ "ressorts": {
+  "jugendhilfeplanung": {
+   "meldungen": [
+    {
+     "id": "ha54656f07",
+     "hintergrund": true,
+     "stufe": "aufmacher",
+     "thema": "Selbstvertretung",
+     "titel": "Deutscher Verein: Selbstvertretungen junger Menschen nach Paragraf 4a fördern",
+     "kurz": "Die Empfehlungen vom Oktober richten sich an öffentliche und freie Träger, Kommunalpolitik und Fachkräfte; laut Praxisberichten ist die Regelung bislang wenig in der Praxis angekommen.",
+     "icon": "jugendhilfeplanung",
+     "rubrik": "fach",
+     "quelle": "Deutscher Verein für öffentliche und private Fürsorge",
+     "url": "https://jugendhilfeportal.de/artikel/selbstorganisierte-zusammenschluesse-zur-selbstvertretung-insbesondere-von-jungen-menschen-foerdern",
+     "datum": "2026-10-08",
+     "originaltitel": "Deutscher Verein: Selbstvertretungen junger Menschen nach Paragraf 4a fördern"
+    },
+    {
+     "id": "h53f799187",
+     "hintergrund": true,
+     "stufe": "wichtig",
+     "thema": "Schulabsentismus",
+     "titel": "Fehlzeiten als Warnsignal: Schule, Jugendhilfe und Gesundheit sollen klar zusammenarbeiten",
+     "kurz": "Die Erziehungswissenschaftlerin Christine Sälzer rät in einem Interview vom Oktober zu systematischer Erfassung, Vertrauenspersonen und verbindlichen Zuständigkeiten.",
+     "icon": "schule",
+     "rubrik": "fach",
+     "quelle": "Informationsdienst Wissenschaft",
+     "url": "https://jugendhilfeportal.de/artikel/warum-kinder-und-jugendliche-in-der-schule-fehlen-und-wie-sie-wieder-anschluss-finden",
+     "datum": "2026-10-28",
+     "originaltitel": "Fehlzeiten als Warnsignal: Schule, Jugendhilfe und Gesundheit sollen klar zusammenarbeiten"
+    },
+    {
+     "id": "h74af26b77",
+     "hintergrund": true,
+     "stufe": "wichtig",
+     "thema": "Ganztagsanspruch",
+     "titel": "Ganztag an Grundschulen: Anspruch wächst bis 2029 auf alle vier Klassenstufen",
+     "kurz": "Seit August 2026 gilt der Rechtsanspruch für die erste Klasse; laut einer Berechnung der TU Dortmund braucht es bis 2029/30 bundesweit rund 600.000 zusätzliche Plätze.",
+     "icon": "schule",
+     "rubrik": "fach",
+     "quelle": "Deutscher Bildungsserver",
+     "url": "https://www.bildungsserver.de/Rechtsanspruch-Ganztagsbetreuung-4932-de.html",
+     "datum": "2026-07-30",
+     "originaltitel": "Ganztag an Grundschulen: Anspruch wächst bis 2029 auf alle vier Klassenstufen"
+    }
+   ],
+   "hoerfassung": "Guten Morgen, hier ist das Mainzer Boniblatt für die Jugendhilfeplanung am Mittwoch, 30. Dezember.\n\nAus den Quellen kam heute keine passende neue Meldung. Deshalb hören Sie drei Hintergrundstücke zu Beteiligung, Schule und Ganztag.\n\nZuerst Empfehlungen des Deutschen Vereins vom Oktober. Er rät, selbstorganisierte Selbstvertretungen junger Menschen nach Paragraf 4a Sozialgesetzbuch Acht zu fördern. Angesprochen sind öffentliche und freie Träger, Kommunalpolitik, Wissenschaft und Fachkräfte. Umfragen und Praxisberichte zeigen: Die Regelung ist bislang wenig in der Praxis angekommen.\n\nZweitens ein Interview vom Oktober zum Schulabsentismus. Die Erziehungswissenschaftlerin Christine Sälzer rät, Fehlzeiten systematisch zu erfassen und als Warnsignal ernst zu nehmen. Wichtig sei eine erwachsene Vertrauensperson in der Schule. Schule, Jugendhilfe, Gesundheitswesen und psychosoziale Dienste sollen klare Zuständigkeiten und Abläufe haben. Reine Strafen greifen aus ihrer Sicht zu kurz.\n\nDrittens der Ganztag. Seit August 2026 haben Kinder der ersten Klasse einen Rechtsanspruch auf ganztägige Förderung. Jedes Jahr kommt eine Klassenstufe hinzu, bis 2029 alle vier erfasst sind. Eine Berechnung der TU Dortmund beziffert den zusätzlichen Bedarf bis zum Schuljahr 2029/30 auf rund 600.000 Plätze.\n\nAlle Quellen finden Sie auf der Seite. Bis morgen."
+  },
+  "fruehe-hilfen": {
+   "meldungen": [
+    {
+     "id": "864276e4f9",
+     "stufe": "aufmacher",
+     "thema": "Schwangerenberatung",
+     "titel": "Bundestag: Grüne fragen nach der Lage der Schwangerschaftsberatungsstellen",
+     "kurz": "Mit einer Kleinen Anfrage thematisiert die Fraktion Bündnis 90/Die Grünen die Situation der Schwangerschaftsberatungsstellen in Deutschland.",
+     "icon": "fruehe-hilfen",
+     "rubrik": "bund",
+     "quelle": "bundestag",
+     "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247416",
+     "datum": "2026-12-29",
+     "originaltitel": "Situation der Schwangerschaftsberatungsstellen"
+    },
+    {
+     "id": "hccd1d2caa",
+     "hintergrund": true,
+     "stufe": "wichtig",
+     "thema": "Belastete Eltern",
+     "titel": "NZFH-Faktenblatt: Psychische Belastungen von Eltern in der Planung stärker berücksichtigen",
+     "kurz": "Laut dem älteren Faktenblatt (2017, Studie KiD 0-3) zeigen 4,4 Prozent der Eltern kleiner Kinder starke und 15,7 Prozent schwächere Hinweise auf depressive oder ängstliche Symptome.",
+     "icon": "fruehe-hilfen",
+     "rubrik": "fach",
+     "quelle": "Nationales Zentrum Frühe Hilfen",
+     "url": "https://www.fruehehilfen.de/fileadmin/user_upload/fruehehilfen.de/pdf/faktenblaetter/Faktenblatt-5-NZFH-Praevalenzforschung-Psychische-Belastungen-Eltern-mit-Kleinkindern.pdf",
+     "datum": "2017-03-09",
+     "originaltitel": "NZFH-Faktenblatt: Psychische Belastungen von Eltern in der Planung stärker berücksichtigen"
+    },
+    {
+     "id": "hae3cca0a4",
+     "hintergrund": true,
+     "stufe": "wichtig",
+     "thema": "Netzwerkqualität",
+     "titel": "Praxisprojekt 2026 bis 2027: Kommunen entwickeln ihre Netzwerke Frühe Hilfen weiter",
+     "kurz": "Das NZFH begleitet ausgewählte Kommunen in Clustern beim Netzwerkhandeln und einem Wahlthema: Partizipation, politische Verankerung oder Wirkungsorientierung.",
+     "icon": "fruehe-hilfen",
+     "rubrik": "fach",
+     "quelle": "Nationales Zentrum Frühe Hilfen",
+     "url": "https://www.fruehehilfen.de/fileadmin/user_upload/fruehehilfen.de/pdf/QE-kommunal-Begleitendes_Informationsschreiben_final.pdf",
+     "datum": "2025",
+     "originaltitel": "Praxisprojekt 2026 bis 2027: Kommunen entwickeln ihre Netzwerke Frühe Hilfen weiter"
+    }
+   ],
+   "hoerfassung": "Guten Morgen, hier ist das Mainzer Boniblatt für die Frühen Hilfen am Mittwoch, 30. Dezember.\n\nIm Bundestag fragt die Fraktion Bündnis 90/Die Grünen nach der Situation der Schwangerschaftsberatungsstellen in Deutschland. Sie hat dazu eine Kleine Anfrage gestellt.\n\nMehr neue Meldungen gab es heute nicht. Deshalb folgen zwei Hintergrundstücke.\n\nDas erste ist ein älteres Faktenblatt des Nationalen Zentrums Frühe Hilfen aus dem Jahr 2017. Grundlage ist die Studie Kinder in Deutschland mit Familien mit Kindern unter drei Jahren. Starke Hinweise auf depressive oder ängstliche Symptome zeigten 4,4 Prozent der Eltern. Schwächere Hinweise fanden sich bei 15,7 Prozent. Das Zentrum folgert: Die Planung Früher Hilfen muss psychische Belastungen von Eltern stärker berücksichtigen.\n\nDas zweite ist ein Praxisprojekt für die Jahre 2026 und 2027. Ausgewählte Kommunen arbeiten in Gruppen an ihren Netzwerken Frühe Hilfen. Jede prüft ihr Netzwerkhandeln und bearbeitet ein Wahlthema. Zur Wahl stehen die Beteiligung, die politische Verankerung und die Ausrichtung an der Wirkung. Die Bewerbungsfrist ist bereits im November 2025 abgelaufen.\n\nAlle Quellen finden Sie auf der Seite. Bis morgen."
+  },
+  "quartiersmanagement": {
+   "meldungen": [
+    {
+     "id": "8295fdc00d",
+     "stufe": "aufmacher",
+     "thema": "Gutenberg-Museum",
+     "titel": "Gutenberg-Museum: FDP und Freie Wähler kritisieren Vorgehen und fordern Fakten",
+     "kurz": "Nach Äußerungen des Mainzer Finanzdezernenten zum Gutenberg-Museum üben beide scharfe Kritik am bisherigen Vorgehen und stellen Forderungen auf.",
+     "icon": "gremien",
+     "rubrik": "mainz",
+     "quelle": "az",
+     "url": "https://www.allgemeine-zeitung.de/lokales/mainz/stadt-mainz/gutenberg-museum-parteien-ueben-kritik-und-fordern-fakten-7499193",
+     "datum": "2026-12-29",
+     "originaltitel": "Gutenberg-Museum: Parteien üben Kritik und fordern Fakten"
+    },
+    {
+     "id": "2e48d06a43",
+     "stufe": "wichtig",
+     "thema": "Ollohof",
+     "titel": "Café statt Garagen: Neue Pläne für den Mainzer Ollohof",
+     "kurz": "Wo einst Autos standen, soll ein Café entstehen; für den Ollohof gibt es außerdem weitere Pläne, unter anderem für studentischen Wohnraum.",
+     "icon": "sozialraum",
+     "rubrik": "mainz",
+     "quelle": "az",
+     "url": "https://www.allgemeine-zeitung.de/lokales/mainz/stadt-mainz/cafe-statt-garagen-das-ist-fuer-den-ollohof-geplant-7463492",
+     "datum": "2026-12-29",
+     "originaltitel": "Café statt Garagen: Das ist für den Ollohof geplant"
+    },
+    {
+     "id": "hede78143f",
+     "hintergrund": true,
+     "stufe": "wichtig",
+     "thema": "Gemeinwesenarbeit",
+     "titel": "GWA Werkstatt 2026: Qualitätsstandards, Finanzierung und Sozialraumplanung im Fokus",
+     "kurz": "Die Dokumentation der Fachtagung vom Sommer führt in Themenräumen weiter, was Fachkräfte zu Standards, Strukturen, Finanzierung, Sozialraumplanung und Demokratie erarbeitet haben.",
+     "icon": "quartier",
+     "rubrik": "fach",
+     "quelle": "BAG Soziale Stadtentwicklung und Gemeinwesenarbeit",
+     "url": "https://www.bagsozialestadtentwicklung.de/gwa-werkstatt-2026-dokumentation-und-ausblick",
+     "datum": "2026",
+     "originaltitel": "GWA Werkstatt 2026: Qualitätsstandards, Finanzierung und Sozialraumplanung im Fokus"
+    }
+   ],
+   "hoerfassung": "Guten Morgen, hier ist das Mainzer Boniblatt für das Quartiermanagement am Mittwoch, 30. Dezember.\n\nBeim Gutenberg-Museum gibt es Streit. Nach Äußerungen des Mainzer Finanzdezernenten kritisieren FDP und Freie Wähler das bisherige Vorgehen scharf. Sie fordern Fakten.\n\nFür den Mainzer Ollohof gibt es neue Pläne. Wo früher Autos standen, soll bald Kaffee getrunken werden. Vorgesehen ist außerdem unter anderem Wohnraum für Studierende.\n\nZum Schluss ein Hintergrundstück, weil es nur zwei neue Meldungen gab. Im Sommer 2026 trafen sich Fachkräfte und Engagierte aus ganz Deutschland zur Werkstatt Gemeinwesenarbeit. Die Dokumentation steht online und wird laufend ergänzt. Die Ergebnisse werden in Themenräumen weitergeführt. Dort geht es um Qualitätsstandards, Strukturen und Finanzierung, Sozialraumplanung, Demokratie und eine Kampagne. Die Plattform ist nur für registrierte Nutzerinnen und Nutzer zugänglich. Die nächste Werkstatt ist in zwei Jahren in Sachsen geplant.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Bis morgen."
+  },
+  "drogenhilfe": {
+   "meldungen": [
+    {
+     "id": "hbaba4b719",
+     "hintergrund": true,
+     "stufe": "aufmacher",
+     "thema": "Wohnungslosigkeit",
+     "titel": "Wohnungslosenbericht vom Dezember: 520.664 Menschen ohne Wohnung",
+     "kurz": "Zum Stichtag 31. Januar 2026 waren 452.910 Menschen untergebracht und 27.981 auf der Straße oder in Behelfsunterkünften; mehr als ein Viertel der Wohnungslosen ist minderjährig.",
+     "bedeutung": "Wegen der Überschneidung der Zielgruppen dürfte aufsuchende Arbeit für Menschen ohne Unterkunft wichtig bleiben; eine Abstimmung mit der Wohnungslosenhilfe wäre zu prüfen.",
+     "icon": "drogenhilfe",
+     "rubrik": "fach",
+     "quelle": "Deutscher Bundestag",
+     "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1246686",
+     "datum": "2026-12-21",
+     "originaltitel": "Wohnungslosenbericht vom Dezember: 520.664 Menschen ohne Wohnung"
+    },
+    {
+     "id": "hd25fbee75",
+     "hintergrund": true,
+     "stufe": "wichtig",
+     "thema": "Lachgas-Verbot",
+     "titel": "Gesetz von 2025: Lachgas-Verbot für Minderjährige und Regeln für K.-o.-Tropfen-Stoffe",
+     "kurz": "Der Bundestag beschloss im November 2025 ein Abgabe-, Erwerbs- und Besitzverbot für Minderjährige; kleine Lachgaskartuschen bleiben für Erwachsene auf zehn je Kauf begrenzt erhältlich.",
+     "bedeutung": "Prävention und Jugendberatung könnten das Verbot als Anlass nutzen, über Risiken aufzuklären und nachzufragen, ob Jugendliche auf andere Wege oder Stoffe ausweichen.",
+     "icon": "drogenhilfe",
+     "rubrik": "fach",
+     "quelle": "Bundesgesundheitsministerium",
+     "url": "https://www.bundesgesundheitsministerium.de/presse/pressemitteilungen/bundestag-verabschiedet-verbot-von-lachgas-und-ko-tropfen-pm-14-11-2025",
+     "datum": "2025-11-14",
+     "originaltitel": "Gesetz von 2025: Lachgas-Verbot für Minderjährige und Regeln für K.-o.-Tropfen-Stoffe"
+    },
+    {
+     "id": "ha48a06770",
+     "hintergrund": true,
+     "stufe": "wichtig",
+     "thema": "Drug-Checking",
+     "titel": "REITOX-Bericht 2025: Drug-Checking kommt in den Ländern nur schrittweise voran",
+     "kurz": "Mit Stand Juli 2025 gab es Projekte in Berlin, Thüringen und Mecklenburg-Vorpommern; Hamburg und Bremen hatten zudem Verordnungen für Modellvorhaben erlassen.",
+     "bedeutung": "Für die kommunale Drogenhilfe wäre zu prüfen, welche Regeln im eigenen Land gelten und ob Substanzanalysen mit Beratung künftig als Angebot in Frage kommen.",
+     "icon": "drogenhilfe",
+     "rubrik": "fach",
+     "quelle": "Deutsche Beobachtungsstelle für Drogen und Drogensucht",
+     "url": "https://www.dhs.de/fileadmin/user_upload/pdf/Unsere_Arbeit/REITOX_BERICHT_2025_DE_WB_01_Drogenpolitik.pdf",
+     "datum": "2025",
+     "originaltitel": "REITOX-Bericht 2025: Drug-Checking kommt in den Ländern nur schrittweise voran"
+    }
+   ],
+   "hoerfassung": "Guten Morgen, hier ist das Mainzer Boniblatt für die Drogenhilfe am Mittwoch, 30. Dezember.\n\nAus den Quellen kam heute keine passende neue Meldung. Deshalb drei Hintergrundstücke.\n\nDer Wohnungslosenbericht vom Dezember zählt zum Stichtag 31. Januar 2026 insgesamt 520.664 wohnungslose Menschen. Davon lebten 27.981 auf der Straße oder in Behelfsunterkünften. Mehr als ein Viertel ist minderjährig. Weil sich die Zielgruppen überschneiden, dürfte aufsuchende Arbeit wichtig bleiben. Eine Abstimmung mit der Wohnungslosenhilfe wäre zu prüfen.\n\nZweitens ein Gesetz aus dem November 2025. Der Bundestag beschloss für Minderjährige ein Verbot, Lachgas zu erwerben, zu besitzen oder abgegeben zu bekommen. Auch für Stoffe, die als K.-o.-Tropfen missbraucht werden, gelten neue Verbote. Das Inkrafttreten wurde für April 2026 erwartet. Für die Jugendberatung könnte das ein Anlass sein, über Risiken zu sprechen und auf Ausweichverhalten zu achten.\n\nDrittens das Drug-Checking, also die Analyse von Substanzen. Ein nationaler Bericht von 2025 nennt mit Stand Juli 2025 Projekte in Berlin, Thüringen und Mecklenburg-Vorpommern. Hamburg und Bremen hatten außerdem Verordnungen erlassen. Das könnte bedeuten: Vor Ort lohnt ein Blick, welche Regeln im eigenen Land gelten.\n\nAlle Quellen finden Sie auf der Seite. Bis morgen."
+  }
+ },
+ "gesichtet": [
+  "6720302e91",
+  "3c26d14c6f",
+  "41f3bcb669",
+  "45d1fccbe8",
+  "bb3bf3cf43",
+  "f2c5e44c34",
+  "84c55788db",
+  "2e48d06a43",
+  "76840a6835",
+  "c18460f734",
+  "b71a20d6cf",
+  "8295fdc00d",
+  "a58ed4b5eb",
+  "934b39d19b",
+  "ce714f3528",
+  "e11e340b23",
+  "7cd7c5cd28",
+  "62667b4db4",
+  "ad9a5494f6",
+  "ab99fbf49e",
+  "b5b96681d6",
+  "99e4a82912",
+  "cff78c6632",
+  "75555b4192",
+  "8fb48a9d36",
+  "9eb7a19ace",
+  "558b8b0570",
+  "95eebab748",
+  "e444b756f2",
+  "90489f14ae",
+  "ac0ec957a1",
+  "e744874301",
+  "e786f39286",
+  "e797617498",
+  "3ed2298154",
+  "e5a32ad1af",
+  "1d1890a1a5",
+  "b9a6d1c566",
+  "f15e51c81d",
+  "788addfcd7",
+  "e4f15ba794",
+  "897d91a3b1",
+  "79327d2b4d",
+  "bdac80aa13",
+  "12476cf286",
+  "c5d9bc58ff",
+  "3c707c8e95",
+  "c3465c9252",
+  "e40b867afe",
+  "864276e4f9",
+  "2480b14c18",
+  "9d696cf2c5",
+  "e84c5c7d03",
+  "896d9ce05e",
+  "e82e8275ba",
+  "348c72059e",
+  "75b63d7c0e",
+  "2675d1bad0",
+  "8f0155a459",
+  "d0c8fdfeff",
+  "678c9e5aa7",
+  "a40e8519fb",
+  "fb1e70db5c",
+  "90e6e49ac3",
+  "034b633b9f"
+ ],
+ "erstellt": "2026-12-30T04:06:45.178Z",
+ "aktualisiert": "2026-12-30T04:06:45.178Z"
+}
