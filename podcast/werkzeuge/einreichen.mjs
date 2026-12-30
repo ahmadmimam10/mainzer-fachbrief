@@ -150,8 +150,16 @@ if (skript) {
     if (vor?.quelle) hinweise.push(`${b.wo}: Hier wird in eine Aussage mit Quelle hineingeredet – Fakten, Zahlen und Recht besser ausreden lassen.`);
   });
   if (haupt.length) {
-    const w = haupt.map((b) => worte(b.text)), alle = w.reduce((a, b) => a + b, 0), rein = haupt.filter(reinreden).length, heftig = haupt.filter((b) => b.heftig).length, minuten = alle / 160;
-    hinweise.push(`Gespräch: ${w.filter((n) => n <= 6).length} sehr kurze Beiträge (bis 6 Wörter), ${w.filter((n) => n >= 60).length} lange (ab 60), ${rein}-mal Hineinreden${heftig ? ` (davon ${heftig} aufgebracht)` : ''}, ${haupt.filter((b) => b.pause !== null && b.pause >= 0.8).length} Denkpausen, ${einwuerfe} leise Reaktionen. Richtwert für ${Math.round(minuten)} Minuten: ${Math.round(minuten / 3)} bis ${Math.round(minuten / 1.5)}-mal Hineinreden, ungleich verteilt – kein Schema.`);
+    const w = haupt.map((b) => worte(b.text)), rein = haupt.filter(reinreden).length, heftig = haupt.filter((b) => b.heftig).length;
+    hinweise.push(`Gespräch: ${w.filter((n) => n <= 6).length} sehr kurze Beiträge (bis 6 Wörter), ${w.filter((n) => n >= 60).length} lange (ab 60), ${rein}-mal Hineinreden${heftig ? ` (davon ${heftig} aufgebracht)` : ''}, ${haupt.filter((b) => b.pause !== null && b.pause >= 0.8).length} Denkpausen, ${einwuerfe} leise Reaktionen.`);
+    const stellen = haupt.map((b, i) => (reinreden(b) ? i : -1)).filter((i) => i >= 0);
+    for (const i of stellen) {
+      const b = haupt[i], nie = /^gar nicht/.test(FIGUREN[b.sprecher]?.profil?.reinreden || '');
+      hinweise.push(`${b.wo}: ${FIGUREN[b.sprecher]?.name || b.sprecher} redet hinein („${b.text.replace(/\[[^\]]*\]/g, ' ').trim().slice(0, 50)}“) – Widerspruch, Ergänzung oder eine Idee? Sonst ausreden lassen.${nie ? ' Diese Figur redet normalerweise nie hinein.' : ''}`);
+    }
+    // Takt: Abstände in Wörtern fast gleich → klingt mechanisch
+    const ab = stellen.slice(1).map((i, k) => w.slice(stellen[k], i).reduce((a, n) => a + n, 0)), mittel = ab.reduce((a, n) => a + n, 0) / (ab.length || 1);
+    if (ab.length >= 3 && Math.sqrt(ab.reduce((a, n) => a + (n - mittel) ** 2, 0) / ab.length) < mittel * 0.35) hinweise.push('Das Hineinreden kommt in fast gleichen Abständen – das klingt mechanisch.');
     let gleich = 1, laengste = 1; for (let i = 1; i < w.length; i++) { gleich = w[i] > 6 && w[i - 1] > 6 && Math.abs(w[i] - w[i - 1]) <= Math.max(4, w[i - 1] * 0.25) ? gleich + 1 : 1; laengste = Math.max(laengste, gleich); }
     if (laengste >= 5) hinweise.push(`${laengste} Beiträge hintereinander sind fast gleich lang – das klingt nach Pingpong.`);
   }

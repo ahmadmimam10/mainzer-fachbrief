@@ -200,9 +200,29 @@ Zwei Leute vom Fach reden miteinander. Sie wissen, was sie sagen, aber sie sind 
 1. **Beiträge sind ungleich lang:** mal ein Wort, mal 60 Wörter. Im Schnitt bleibt es bei 20–30 (`--probe`). Nicht jeder Satz bekommt eine Antwort, und nicht immer antwortet der andere.
 2. **Wer antwortet, hat erst zugehört.** Nach einer Frage etwa eine halbe Sekunde Pause, sonst mindestens eine Viertelsekunde. Direkt ans Satzende gehängte Antworten klingen wie ein Automat. Das macht `gespraech.mjs` von selbst, mit kleinen Unterschieden; eine Zahl hinter dem Namen (`JONAS 0.8:`) nur dort, wo es darauf ankommt.
 3. **Kurz nachdenken,** etwa ein- bis zweimal je Minute: ein „…“ vor dem Wort, das jemand sucht, oder eine längere Pause (0,8 bis 1,2) vor der Antwort auf eine Frage, über die man wirklich nachdenken muss. Nie vorgeführt, kein „Lass mich kurz überlegen“.
-4. **Hineinreden,** etwa einmal in zwei Minuten, **ruhig:** Man merkt, dass die Person zugehört hat („Ja, aber …“, „Ja, nee, …“, „Genau, und …“, wechselnd, nicht immer mit Ja). Kurz, höchstens 14 Wörter, Überlappung klein (`AHMED -0.1:`). Nur, wenn schon klar ist, worauf der andere hinauswill. **Nie bei Fakten, Zahlen, Recht und Quellen,** und kurze Aussagen lässt man ausreden.
-5. **Aufgebracht hineinreden** (`MIRA -0.3!:`) nur, wenn jemand persönlich betroffen ist. Bei normalen Sachfragen klingt das aggressiv. In vielen Folgen kommt es gar nicht vor.
-6. **Leise Reaktionen** (`+JONAS: [calm] Mhm.`) etwa einmal in zwei Minuten, vor allem unter langen Beiträgen. Nur Zuhör-Laute, keine Kommentare.
+4. **Hineinreden nur mit Grund.** Kein Takt und keine Anzahl: In vielen Folgen passiert es selten, in manchen gar nicht. Es gibt drei Anlässe:
+   - **Widersprechen:** Jemand sieht es anders und will das nicht so stehen lassen. Das kann auch eine Kleinigkeit sein.
+   - **Ergänzen:** Jemand bringt etwas dazu, das im Satz des anderen wirklich fehlt, einen weiteren Aspekt oder einen Haken. Bloßes Zustimmen reicht nicht.
+   - **Eine Idee haben:** Jemand ist vom Typ her schnell begeistert und kann nicht warten. Auch das **dezent**: ein etwas wacherer Ton, nie aufgedreht.
+
+   Prüffrage: Geht etwas verloren, wenn die Person den Satz abwartet? Wenn nein, wartet sie. **Wie:** ruhig, höchstens 14 Wörter, kleine Überlappung (`MIRA -0.1:`), mit einem Anschluss, der zeigt, dass sie zugehört hat („Ja, aber …“, „Nee, das …“, „Und dann …“, wechselnd). Nie in Fakten, Zahlen, Recht und Quellen hinein, und kurze Aussagen lässt man ausreden.
+
+   **Wer dazu neigt, hängt am Charakter** (in `besetzung.json` unter „profil.reinreden“). Wer viel und schnell redet oder stur ist, tut es eher, wer ruhig und entspannt redet, kaum. Das ist eine Neigung und keine Pflicht:
+
+   | Figur | Neigung | wenn, dann so |
+   |---|---|---|
+   | Mariana | am ehesten | schlagfertig, zieht schon den Schluss, bevor der andere fertig ist |
+   | Mira | eher | widerspricht knapp, wenn etwas an der Praxis im Sozialen Dienst vorbeigeht |
+   | Anja | eher | widerspricht oder ergänzt mit einem Bild aus dem Kita-Alltag |
+   | Jens | manchmal | hat eine Idee oder fragt dazwischen, neugierig, nicht laut |
+   | Laila | selten | ergänzt etwas aus der Planungspraxis |
+   | Ahmed | selten | ergänzt trocken oder hat eine Idee, bleibt dabei entspannt |
+   | Jonas | selten | hakt ein, wenn eine Aussage so nicht stimmt |
+   | Elif | selten | trennt zwei Dinge, die gerade vermischt werden |
+   | Rainer | gar nicht | lässt ausreden; redet ihm jemand hinein, erklärt er ruhig weiter |
+   | Eigener Gast | nach Beschreibung | wie bei der Figur, der er am ähnlichsten ist |
+5. **Aufgebracht hineinreden** (`MIRA -0.3!:`) nur, wenn jemand persönlich betroffen ist. Bei normalen Sachfragen klingt das aggressiv. In den meisten Folgen kommt es nicht vor.
+6. **Leise Reaktionen** (`+JONAS: [calm] Mhm.`) ab und zu, vor allem unter langen Beiträgen. Nur Zuhör-Laute, keine Kommentare.
 7. **Schmunzeln und Selbstironie,** direkt und wahr. Am meisten über die eigene Arbeit („Klingt gleich teurer.“), danach auch über die Verwaltung: andere Abteilungen, andere Planungen, die Amtsleitung, immer allgemein. **Nie** über Bürgerinnen und Bürger, Familien, Erzieherinnen und Erzieher oder Kita-Leitungen.
 8. **Beide sind vom Fach** und erklären einander nichts, was der andere weiß. Was die Hörenden brauchen, kommt über ein Beispiel ins Gespräch.
 9. **Zugeben, Streiten, Einigsein** ist alles erlaubt, nichts davon als fester Ablauf (Abschnitt 2, „Kein Geständnis-Muster“). Ein Streit darf offen bleiben, jemand darf mitmachen, ohne zu sagen, dass er überzeugt ist.
@@ -218,7 +238,7 @@ AHMED: [relaxed] Und, ähm, manchmal ruft auch einfach jemand in einer Kita an u
 JONAS 0.7: [thoughtful] Hm. Wer am Montag wieder arbeiten muss, telefoniert aber auch nicht erst zwei Wochen herum.
 ```
 
-`einreichen.mjs` zählt mit und sagt Bescheid, wenn es nach Pingpong klingt; `gespraech.mjs` mischt die einzeln aufgenommenen Stimmen.
+`einreichen.mjs` zeigt jede Stelle mit Hineinreden noch einmal zum Überprüfen und sagt Bescheid, wenn es nach Pingpong oder nach Takt klingt; `gespraech.mjs` mischt die einzeln aufgenommenen Stimmen.
 
 **Humor – sparsam**
 - **Etwa halb so viel wie in Fassung 3:** höchstens 8–10 leichte Momente pro Folge, fast alle als trockene, kritische Bemerkung aus der Sache („Mitplanen ja, mitzahlen nein.“, „Uneingeschränkt. Mit Vorrangprüfung.“, „Wer bestellt, bezahlt. Nur eben nicht bei uns.“). Keine Pointen-Ketten, kein Lachen über eigene Witze.
@@ -483,7 +503,7 @@ Abo **Creator**, ≈ 130.000 Credits im Monat (Kontingent wird am 24. neu aufgel
 12. **Figuren erkennbar, aber nicht eindimensional** (Abschnitt 2, Steckbriefe, „Redeprofile“, „Rahmen, kein Käfig“ und „Kein Geständnis-Muster“): Haltungen werden nicht erklärt, und das Gespräch läuft nicht immer auf ein Eingeständnis hinaus. Hat eine Person ein Redeprofil, sind dessen Prüffragen beantwortet und die benutzten Redewege im Rückblick notiert. Der Steckbrief ist der Grundton; jede der beiden Personen hat mindestens ein, zwei Momente gegen ihren Grundton (anderes Gefühl, andere Denkweise, Meinung geändert); niemand reagiert dreimal hintereinander gleich; typische Sätze höchstens vereinzelt und nie als Pflicht. Jonas prüft jede unbegründete Aussage – kritische wie gängige – und nimmt meist die Gegenseite der Mitmoderation ein, stimmt aber zu, wenn etwas trägt; am Ende steht eine gemeinsame Einschätzung oder ein offen benannter Rest. Kanten (Abschnitt 2) nur, wo der Inhalt sie hervorlockt: höchstens einmal deutlich je Figur, nicht in jeder Folge, nie nach Schema; sachlich Falsches bleibt nicht stehen.
 13. **Gedächtnis** (Abschnitt 4): alle Rückblicke gelesen; Rückbezüge nur, wo sie dem Inhalt dienen (keiner ist auch in Ordnung, höchstens drei); Zeitangabe und Inhalt stimmen, mit `#@ Rückbezug`-Quelle; nichts aus „Schon gesagt“ wiederholt; `rueckblick.md` für die neue Folge geschrieben.
 14. **Gegenwart** (Abschnitt 4): höchstens ein- bis zweimal ein Halbsatz zur Woche, belegt, nichts Privates, kein Wetter – oder gar nichts.
-15. **Gespräch** (Abschnitt 4, „Gespräch“): ungleich lange Beiträge, Denkpausen, ruhiges Hineinreden, leise Reaktionen, nichts davon nach Schema; laut gelesen klingt es nach zwei Leuten, die sich zuhören.
+15. **Gespräch** (Abschnitt 4, „Gespräch“): ungleich lange Beiträge, Denkpausen, leise Reaktionen, Hineinreden nur mit Grund und passend zum Charakter, nichts davon nach Schema; laut gelesen klingt es nach zwei Leuten, die sich zuhören.
 
 ---
 
@@ -552,3 +572,4 @@ Abo **Creator**, ≈ 130.000 Credits im Monat (Kontingent wird am 24. neu aufgel
 | 30.12.2026: Ahmed klang im Text zu einfach und in den Gefühlen zu groß. Er erzählt entspannt, offen und direkt, denkt dabei weiter, macht kleine wahre Witze über sich selbst und nie sarkastische, dazu ein leichter Akzent mit wenigen kleinen Fehlern | `podcast/figuren/ahmed.md` (Abschnitte 4, 6 und 7), Abschnitt 5 „Audio-Tags“, `einreichen.mjs`, `pruefen.mjs` |
 | 30.12.2026: Die Gespräche laufen zu oft darauf hinaus, dass am Ende jemand seinen Fehler zugibt; zu eindimensional, bitte komplexer. Zugeben bleibt erlaubt, nur nicht als festes Muster; zu einem Beispiel gehören mehrere berechtigte Sichtweisen | Abschnitt 2 „Kein Geständnis-Muster“, „Rahmen, kein Käfig“, „Kanten“, Checkliste Punkt 12, `podcast/figuren/ahmed.md` Abschnitt 8 |
 | 30.12.2026: Gespräche zu sehr Pingpong; mehr Denken, kurze Pausen, ruhiges Hineinreden, Schmunzeln über die eigene Arbeit und die Verwaltung. Nach mehreren Hörproben („klingt jetzt perfekt“) für alle Folgen festgelegt | Abschnitt 4 „Gespräch“, Abschnitt 7 (Skriptformat), Abschnitt 8 „Einzeln aufgenommen“, `gespraech.mjs`, `einreichen.mjs`, Auftrag der Wochenroutine |
+| 30.12.2026: Hineinreden nur, wenn es Sinn ergibt (widersprechen, ergänzen, begeistert von einer Idee), nicht im Takt und passend zum Charakter; immer dezent | Abschnitt 4 „Gespräch“ Punkt 4, `besetzung.json` („profil.reinreden“), `einreichen.mjs` ohne Richtwert, Auftrag der Wochenroutine |

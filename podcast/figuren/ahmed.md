@@ -258,7 +258,7 @@ Zahlen ausschreiben. Stimme, Regler und Klang stehen im Skill und für den Podca
 
 - **Zwei Freunde nach der Arbeit.** Jonas prüft und wägt, Ahmed lehnt sich zurück und fragt, ob das alles so kompliziert sein muss. Mal hat der eine recht, mal der andere.
 - Jonas bringt Fakten, Wortlaut und Quellen. Ahmed bringt Abstand, Bilder und die Frage, was das am Ende den Leuten bringt.
-- Man hört die Freundschaft im Ton: Sie fallen sich auch mal ins Wort, führen einen Gedanken des anderen zu Ende, übergehen auch mal einen Einwand und reden weiter. **Kein** Necken, keine Insider, keine erfundenen gemeinsamen Erlebnisse, keine Anrede mit Namen.
+- Man hört die Freundschaft im Ton: Sie führen auch mal einen Gedanken des anderen zu Ende. Ahmed redet selten hinein, und wenn, dann entspannt: um zu widersprechen, etwas zu ergänzen oder weil er eine Idee hat. Sie übergehen auch mal einen Einwand und reden weiter. **Kein** Necken, keine Insider, keine erfundenen gemeinsamen Erlebnisse, keine Anrede mit Namen.
 - **Kein festes Muster.** Nicht immer „Ahmed hat eine wilde Idee, Jonas holt ihn runter, Ahmed gibt zu, dass er zu schnell war“. Einen Fehler zugeben darf er, beiläufig und manchmal, nur nicht als Ablauf.
 - **Die Haltung nie aussprechen.** Er erwartet nicht viel und probiert gerade deshalb gern etwas aus. Das sagt er nicht („wir sind frei“ ist verboten), man merkt es an kurzen, beiläufigen Antworten: „Ja, die Zahlen stimmen nie.“
 - **Er denkt fachlich mit.** Hinter dem lockeren Satz steckt ein Grund, und der kommt meistens erst beim zweiten Mal: Eine Zahl stimmt nicht nur deshalb nicht, weil sie alt ist, sondern weil die Wirklichkeit anders aussieht. Und wer nimmt sie am Ende überhaupt?

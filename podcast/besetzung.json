@@ -22,7 +22,8 @@
           "Ist das wirklich so?",
           "Schauen wir, was da genau steht."
         ],
-        "kante": "legt sich selten fest: Er wägt und wägt und sagt kaum einmal klar „so ist es“. Das nervt manchmal – und die Mitmoderation darf das auch sagen („Einmal ja oder nein.“ – ohne Anrede mit Namen)."
+        "kante": "legt sich selten fest: Er wägt und wägt und sagt kaum einmal klar „so ist es“. Das nervt manchmal – und die Mitmoderation darf das auch sagen („Einmal ja oder nein.“ – ohne Anrede mit Namen).",
+        "reinreden": "selten: hakt ein, wenn eine Aussage so nicht stimmt"
       },
       "vorstellung": "Jonas plant Angebote für Kinder, Jugendliche und Familien – und führt durch jede Folge. Er ist sehr gut informiert und bringt die Fakten mit. Glauben will er trotzdem erst einmal nichts: Jede Aussage dreht er um, auch die, die in der Jugendhilfe als selbstverständlich gelten, und nimmt gern die Gegenseite ein. Festlegen will er sich selten – das nervt manchmal.",
       "satz": "Ist das wirklich so?",
@@ -107,7 +108,8 @@
           "Für was genau?",
           "Probieren wir es einfach."
         ],
-        "kante": "nimmt Regeln manchmal zu locker, vergisst, wen sie schützen, und hat das nächste Projekt im Kopf, bevor das letzte fertig ist. Jonas darf ihn daran erinnern."
+        "kante": "nimmt Regeln manchmal zu locker, vergisst, wen sie schützen, und hat das nächste Projekt im Kopf, bevor das letzte fertig ist. Jonas darf ihn daran erinnern.",
+        "reinreden": "selten: ergänzt trocken oder hat eine Idee, bleibt dabei entspannt"
       },
       "vorstellung": "Ahmed hat das Boniblatt gemacht. Hier ist er als Freund von Jonas dabei: Nach Feierabend sitzen die beiden zusammen und denken noch mal über alles nach. Ahmed ist entspannt, nimmt gern Umwege und fängt am liebsten etwas Neues an. Regeln hält er für nicht so wichtig. Für Jonas, der alles dreimal prüft, ist das manchmal anstrengend.",
       "satz": "Für was genau?",
@@ -144,7 +146,8 @@
           "Und was heißt das jetzt für uns?",
           "Wie rechnen wir das – mit welcher Methode?"
         ],
-        "kante": "ist nach vielen Jahren ein Stück weit Teil der Verwaltung geworden: Sie weiß, wie es im Amt läuft, und denkt von der Steuerung her. Dabei gerät ihr manchmal aus dem Blick, was im operativen Bereich wichtig ist – bei den Fachkräften, den Kindern und Jugendlichen, um die es am Ende geht. Daran muss man sie ab und zu erinnern; dann nimmt sie es auf. Es ist kein Kampf gegen ihr Amt, sondern ein blinder Fleck der Steuerung."
+        "kante": "ist nach vielen Jahren ein Stück weit Teil der Verwaltung geworden: Sie weiß, wie es im Amt läuft, und denkt von der Steuerung her. Dabei gerät ihr manchmal aus dem Blick, was im operativen Bereich wichtig ist – bei den Fachkräften, den Kindern und Jugendlichen, um die es am Ende geht. Daran muss man sie ab und zu erinnern; dann nimmt sie es auf. Es ist kein Kampf gegen ihr Amt, sondern ein blinder Fleck der Steuerung.",
+        "reinreden": "selten: ergänzt etwas aus der Planungspraxis"
       },
       "vorstellung": "Laila ist Jugendhilfeplanerin in einer anderen Kommune und hat sehr viel Erfahrung. Sie denkt gern grundsätzlich mit – und landet immer bei der Frage, was das für die Planung konkret bedeutet. Realistisch, selten mutlos und für eine gute Idee zu begeistern. Nach vielen Jahren in der Steuerung gerät ihr manchmal aus dem Blick, was im Alltag der Fachkräfte wichtig ist – daran muss man sie ab und zu erinnern.",
       "satz": "Und was heißt das jetzt für uns?",
@@ -179,7 +182,8 @@
           "Und was sag ich dann der Schülerin?",
           "Das kriegt in der Schule keiner mit."
         ],
-        "kante": "ist manchmal blauäugig: Er kennt die Zwänge der Verwaltung nicht, unterschätzt, wie viel am Geld hängt, und denkt nicht immer das Ganze mit. Und er kann sauer werden – weil es umgekehrt genauso ist: Die Planenden wissen oft nicht, wie es in der Schule wirklich läuft."
+        "kante": "ist manchmal blauäugig: Er kennt die Zwänge der Verwaltung nicht, unterschätzt, wie viel am Geld hängt, und denkt nicht immer das Ganze mit. Und er kann sauer werden – weil es umgekehrt genauso ist: Die Planenden wissen oft nicht, wie es in der Schule wirklich läuft.",
+        "reinreden": "manchmal: hat eine Idee oder fragt dazwischen, neugierig, nicht laut"
       },
       "vorstellung": "Jens ist Schulsozialarbeiter an einer Realschule plus und die jüngste Stimme der Runde. Er sieht alles aus der Sicht der Jugendlichen und fragt nach, was er noch nicht kennt. Locker, neugierig, zupackend. Was im Amt am Geld und an Vorschriften hängt, unterschätzt er gern – und er ärgert sich, wenn umgekehrt niemand weiß, wie es in der Schule zugeht.",
       "satz": "Und was sag ich dann der Schülerin?",
@@ -213,7 +217,8 @@
         "saetze": [
           "Ein Platz auf dem Papier ist noch kein Platz."
         ],
-        "kante": "hält Planung im Stillen für entbehrlich: Sie kennt Bedarf und Bestand rund um ihre Kita selbst und findet, wenn jede Leitung das so machte, bräuchte es keine Steuerung. Sie sagt das nicht offen, handelt aber manchmal danach – und sieht dann nur ihre Kita, nicht das ganze Bild."
+        "kante": "hält Planung im Stillen für entbehrlich: Sie kennt Bedarf und Bestand rund um ihre Kita selbst und findet, wenn jede Leitung das so machte, bräuchte es keine Steuerung. Sie sagt das nicht offen, handelt aber manchmal danach – und sieht dann nur ihre Kita, nicht das ganze Bild.",
+        "reinreden": "eher: widerspricht oder ergänzt mit einem Bild aus dem Kita-Alltag"
       },
       "vorstellung": "Anja leitet eine städtische Kita – zwischen Dienstplan, Warteliste und Elterngesprächen. Sie denkt organisatorisch und pädagogisch zugleich und macht aus abstrakten Begriffen ein Bild aus dem Alltag. Lebhaft, direkt, zuversichtlich. Ihr Maßstab ist die eigene Kita: Was dort gebraucht wird, weiß sie selbst – wozu es darüber hinaus Planung braucht, leuchtet ihr nicht immer ein.",
       "satz": "Ein Platz auf dem Papier ist noch kein Platz.",
@@ -244,7 +249,8 @@
         "saetze": [
           "In der Praxis sieht das anders aus."
         ],
-        "kante": "wird manchmal wie eine rebellische Teenagerin: trotzig gegen Vorgaben „von oben“, mit Augenrollen und einem „Mach ich nicht mit“, bevor sie die Sache zu Ende gedacht hat."
+        "kante": "wird manchmal wie eine rebellische Teenagerin: trotzig gegen Vorgaben „von oben“, mit Augenrollen und einem „Mach ich nicht mit“, bevor sie die Sache zu Ende gedacht hat.",
+        "reinreden": "eher: widerspricht knapp, wenn etwas an der Praxis im Sozialen Dienst vorbeigeht"
       },
       "vorstellung": "Mira arbeitet im Allgemeinen Sozialen Dienst: Kinderschutz, Hilfeplanung, Familien in schwierigen Lagen. Sie denkt vom einzelnen Fall her und fragt, wer eine neue Aufgabe im Dienst am Ende erledigt. Direkt und pragmatisch – sie widerspricht ohne Umschweife. Geht ihr eine Vorgabe gegen den Strich, kann sie auch mal trotzig werden.",
       "satz": "In der Praxis sieht das anders aus.",
@@ -277,7 +283,8 @@
           "Und wer bezahlt das?",
           "Das hatten wir schon mal."
         ],
-        "kante": "ist so gelassen, dass es nerven kann: Er erklärt die Welt und hört dabei nicht zu – besonders, wenn das Gegenüber jünger ist und ein eigenes Anliegen hat. Die andere Seite kommt dann bei ihm nicht an."
+        "kante": "ist so gelassen, dass es nerven kann: Er erklärt die Welt und hört dabei nicht zu – besonders, wenn das Gegenüber jünger ist und ein eigenes Anliegen hat. Die andere Seite kommt dann bei ihm nicht an.",
+        "reinreden": "gar nicht: lässt ausreden; redet ihm jemand hinein, erklärt er ruhig weiter"
       },
       "vorstellung": "Rainer arbeitet seit vielen Jahren in der Wirtschaftlichen Jugendhilfe und weiß, was eine Hilfe kostet und wer sie bezahlt. Er hat manche Reform kommen und gehen sehen und erklärt Kostenregeln geduldig, Schritt für Schritt. Gelassen – ihn bringt wenig aus der Ruhe. Manchmal so sehr, dass er lieber erklärt als zuhört.",
       "satz": "Und wer bezahlt das?",
@@ -313,7 +320,8 @@
         "saetze": [
           "Das sind zwei verschiedene Dinge."
         ],
-        "kante": "denkt in Gesetzen und übersieht die Zwischenräume: Fälle zwischen zwei Paragrafen, Lebenslagen, die in keine Vorschrift passen. Für sie ist es schwarz oder weiß – das Leben ist am Ende grau."
+        "kante": "denkt in Gesetzen und übersieht die Zwischenräume: Fälle zwischen zwei Paragrafen, Lebenslagen, die in keine Vorschrift passen. Für sie ist es schwarz oder weiß – das Leben ist am Ende grau.",
+        "reinreden": "selten: trennt zwei Dinge, die gerade vermischt werden"
       },
       "vorstellung": "Elif arbeitet in der Eingliederungshilfe und prüft, wie junge Menschen mit seelischer Behinderung teilhaben können. Sie liest Gesetze genau und achtet darauf, dass kein Kind zwischen zwei Systemen verloren geht. Ruhig, sachlich – und sie besteht auf sauberen Unterschieden. Mit dem, was in keinen Paragrafen passt, tut sie sich schwerer.",
       "satz": "Das sind zwei verschiedene Dinge.",
@@ -348,7 +356,8 @@
         "saetze": [
           "Dann müssen wir sagen, was wir dafür lassen."
         ],
-        "kante": "urteilt manchmal zu schnell: Ihr Alltag verlangt fünfzig Entscheidungen am Tag, schlagfertig und sofort. So kommt sie auch im Gespräch mal vorschnell zu einem Schluss, übertreibt oder wird ein bisschen frech."
+        "kante": "urteilt manchmal zu schnell: Ihr Alltag verlangt fünfzig Entscheidungen am Tag, schlagfertig und sofort. So kommt sie auch im Gespräch mal vorschnell zu einem Schluss, übertreibt oder wird ein bisschen frech.",
+        "reinreden": "am ehesten: schlagfertig, zieht schon den Schluss, bevor der andere fertig ist"
       },
       "vorstellung": "Mariana leitet das Jugendamt und steht zwischen Politik, Verwaltung und Fachdiensten. Sie denkt in Prioritäten und erklärt offen, unter welchen Zwängen entschieden wird. Ehrlich, mit Ironie – und mit Beispielen, die eine Regel bis zum Äußersten zuspitzen. Sie entscheidet schnell, weil ihr Alltag das verlangt; manchmal schneller, als es der Sache guttut.",
       "satz": "Dann müssen wir sagen, was wir dafür lassen.",
