@@ -1,15 +1,5 @@
 [
  {
-  "zeit": "2026-12-12T06:09:42.270Z",
-  "anlass": "zeitgeber",
-  "ergebnis": "ok",
-  "exitcode": 0,
-  "zusammenfassung": "11 neue Kandidaten (5 verworfen), 1 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 82 ok, 1 auffällig, 0 gestört.",
-  "auffaellig": [
-   "11 neue Kandidaten (5 verworfen), 1 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 82 ok, 1 auffällig, 0 gestört."
-  ]
- },
- {
   "zeit": "2026-12-12T10:09:08.955Z",
   "anlass": "zeitgeber",
   "ergebnis": "ok",
@@ -1902,6 +1892,19 @@
    "✗ aerztezeitung            0 gefunden,   0 neu  ⚠ www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "    → gestoert: Abruf seit 26 Läufen fehlerhaft: www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "5 neue Kandidaten (0 verworfen), 4 Sitzungstermine, 5 Quellen mit Fehlern. Zustand: 79 ok, 2 auffällig, 2 gestört."
+  ]
+ },
+ {
+  "zeit": "2026-12-31T11:23:25.896Z",
+  "anlass": "hand",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "6 neue Kandidaten (0 verworfen), 4 Sitzungstermine, 2 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört.",
+  "auffaellig": [
+   "✗ bundesrat                0 gefunden,   0 neu  ⚠ www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "✗ aerztezeitung            0 gefunden,   0 neu  ⚠ www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "    → gestoert: Abruf seit 27 Läufen fehlerhaft: www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "6 neue Kandidaten (0 verworfen), 4 Sitzungstermine, 2 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört."
   ]
  }
 ]
