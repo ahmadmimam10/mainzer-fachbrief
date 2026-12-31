@@ -12,6 +12,12 @@ main = "worker.js"
 compatibility_date = "2026-11-01"
 workers_dev = true
 
+# Standort: in Frankfurt statt dort, wo die Anfrage herkommt. Der Umweg (/hol) lief sonst nahe bei GitHubs Rechnern, meist in den USA,
+# und Server, die Zugriffe aus dem Ausland abweisen, blieben auch darüber unerreichbar (BAG Landesjugendämter, Dezember 2026).
+# Prüfen: Die Antwort trägt den Kopf „cf-placement: remote-FRA“ (oder „local-FRA“, wenn die Anfrage schon aus Frankfurt kommt).
+[placement]
+region = "aws:eu-central-1"
+
 # Ersatz-Zeitgeber für den Quellenabruf: alle 30 Minuten nachsehen, ob GitHubs Zeitplan den Abruf gestartet hat (Zeiten in UTC).
 # Bewusst neben GitHubs eigenen Minuten (:47 voller Abruf, :17 Zwischenabruf).
 [triggers]

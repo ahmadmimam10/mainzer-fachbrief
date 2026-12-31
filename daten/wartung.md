@@ -8,6 +8,11 @@ Neueste Einträge oben, eine Zeile je Quelle und Eingriff:
 - 2026-12-28 · aerztezeitung · aktiv → false · pausiert: seit über 90 Stunden Verbindungs-Timeout (auch über den Umweg), offline nicht reparierbar; im Januar erneut prüfen
 - 2026-12-04 · ratsinfo · nicht geändert · Probe offline: Seite lädt, zeigt im Dezember nur Klimaschutzbeirat und Vergabeausschuss (kein gesuchtes Gremium); keine Strukturstörung, Leser unverändert
 
+## 2026-12-31 · Umweg aus Frankfurt
+
+- bagljae: Umweg (Cloudflare-Dienst) läuft jetzt fest in Frankfurt (`[placement]` in cloudflare/bestenliste/wrangler.toml) statt nahe bei GitHub · nach 26 Fehlläufen beim ersten vollen Abruf wieder da (38 Treffer, neuester Beitrag 09.12., nichts versäumt). Direkt von GitHub aus weiter nicht erreichbar; der Umweg braucht manchmal rund 20 s (Grenze 25 s).
+- aerztezeitung: Server antwortet weiter nirgends, auch nicht aus Frankfurt; Versuch bleibt offen.
+
 ## 2026-12-28 · Nacharbeit zu den Notizen
 
 - dv: `dvLesen` begrenzt Veranstaltungen und übrige Einträge getrennt (je 40, übrige nach Datum) · vorher 80 Treffer, nur Veranstaltungen, nachher 120 · einmalig mit `--alter=20` nachgeholt: 7 Einträge seit 09.12.
