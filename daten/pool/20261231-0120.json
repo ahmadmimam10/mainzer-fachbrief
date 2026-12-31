@@ -1,0 +1,45 @@
+{
+ "abgerufen": "2026-12-31T01:20:30.507Z",
+ "kandidaten": [
+  {
+   "id": "6b8b8ad208",
+   "url": "https://www.tagesschau.de/inland/innenpolitik/neujahrsansprache-merz-100.html",
+   "quelle": "swr",
+   "titel": "\"Mit Selbstbewusstsein auch die Erfolge sehen\"",
+   "teaser": "In seiner Neujahrsansprache ruft Kanzler Merz zu Zuversicht und Zusammenhalt auf. Spaltung dürfe das Land nicht prägen. Nach viel Kritik an der Koalition kündigt er Entschlossenhe…",
+   "datum": "2026-12-31"
+  },
+  {
+   "id": "36dc9a7ce0",
+   "url": "https://www.tagesschau.de/ausland/europa/ukraine-waffenruhe-156.html",
+   "quelle": "swr",
+   "titel": "Neue Waffenruhe in der Ukraine tritt in Kraft",
+   "teaser": "Zum Jahreswechsel sollen erneut für 48 Stunden die Waffen schweigen. Gleichzeitig tauschen die Ukraine und Russland weitere Kriegsgefangene aus. Kurz vor Inkrafttreten der Feuerpa…",
+   "datum": "2026-12-30"
+  },
+  {
+   "id": "9a66ba678a",
+   "url": "https://www.tagesschau.de/inland/innenpolitik/letten-sabotageverdacht-bundesanwaltschaft-100.html",
+   "quelle": "swr",
+   "titel": "Brandanschlag im Auftrag Russlands geplant?",
+   "teaser": "Nach der Enthüllung von Plänen für einen Brandanschlag in Baden-Württemberg hat die Bundesanwaltschaft die Ermittlungen an sich gezogen. Sie vermutet Russland dahinter. Die Bundes…",
+   "datum": "2026-12-30"
+  },
+  {
+   "id": "63c6b04fda",
+   "url": "https://www.spiegel.de/politik/deutschland/friedrich-merz-fordert-in-neujahrsansprache-geduld-kompromissbereitschaft-und-ausdauer-a-d30f5917-8bf3-4462-84f2-04f03fccf362",
+   "quelle": "spiegel",
+   "titel": "Friedrich Merz fordert in Neujahrsansprache »Geduld, Kompromissbereitschaft und Ausdauer",
+   "teaser": "Kanzler Merz bittet in seiner Neujahrsansprache um Verständnis für das schrittweise Angehen von Reformen. »Seien wir geduldig, wenn die Demokratie Zeit braucht«, heißt es laut vorab verbreitetem Redetext.",
+   "datum": "2026-12-31"
+  },
+  {
+   "id": "4ef4970f75",
+   "url": "https://www.deutschlandfunk.de/ecuador-verhaengt-im-kampf-gegen-drogenkriminalitaet-naechtliche-ausgangssperren-102.html",
+   "quelle": "dlf",
+   "titel": "Sechs Provinzen - Ecuador verhängt im Kampf gegen Drogenkriminalität nächtliche Ausgangssperren",
+   "teaser": "In Ecuador werden zur Bekämpfung der Drogenkriminalität in Teilen des Landes nächtliche Ausgangssperren verhängt.",
+   "datum": "2026-12-31"
+  }
+ ]
+}

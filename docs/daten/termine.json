@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-30T22:37:55.811Z",
+ "stand": "2026-12-31T01:20:30.507Z",
  "termine": [
   {
    "url": "https://bi.mainz.de/si0046.php?__cjahr=2027&__cmonat=1",
@@ -25,6 +25,15 @@
    "datum": "2027-01-19",
    "zeit": "16:30",
    "ort": "Sitzungszimmer 113, Stadthaus, Kreyßig-Flügel, Kaiserstr. 3-5, 55116 Mainz",
+   "adr": "https://bi.mainz.de/si0046.php?__cjahr=2027&__cmonat=1",
+   "quelle": "ratsinfo"
+  },
+  {
+   "url": "https://bi.mainz.de/si0046.php?__cjahr=2027&__cmonat=1",
+   "titel": "Ortsbeirat Mainz-Mombach",
+   "datum": "2027-01-28",
+   "zeit": "19:00",
+   "ort": "Haus Haifa (Mombacher Zimmer), Zeystr. 5, 55120 Mainz",
    "adr": "https://bi.mainz.de/si0046.php?__cjahr=2027&__cmonat=1",
    "quelle": "ratsinfo"
   }
