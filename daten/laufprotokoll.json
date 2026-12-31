@@ -1,16 +1,5 @@
 [
  {
-  "zeit": "2026-12-12T17:24:15.067Z",
-  "anlass": "zeitplan",
-  "ergebnis": "ok",
-  "exitcode": 0,
-  "zusammenfassung": "8 neue Kandidaten (2 verworfen), 1 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört.",
-  "auffaellig": [
-   "    → gestoert: 2 von 3 neuen Links nicht erreichbar (Zeitüberschreitung (10 s)), 4. Lauf in Folge",
-   "8 neue Kandidaten (2 verworfen), 1 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört."
-  ]
- },
- {
   "zeit": "2026-12-12T21:09:23.355Z",
   "anlass": "zeitgeber",
   "ergebnis": "ok",
@@ -1909,6 +1898,21 @@
    "✗ aerztezeitung            0 gefunden,   0 neu  ⚠ www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "    → gestoert: Abruf seit 29 Läufen fehlerhaft: www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "15 neue Kandidaten (0 verworfen), 4 Sitzungstermine, 2 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört."
+  ]
+ },
+ {
+  "zeit": "2026-12-31T22:43:51.038Z",
+  "anlass": "zeitgeber",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "4 neue Kandidaten (0 verworfen), 4 Sitzungstermine, 4 Quellen mit Fehlern. Zustand: 80 ok, 2 auffällig, 1 gestört.",
+  "auffaellig": [
+   "✗ dji                      0 gefunden,   0 neu  ⚠ www.dji.de: HTTP 415",
+   "✗ lss-rlp                  0 gefunden,   0 neu  ⚠ www.liga-rlp.de: HTTP 415",
+   "✗ aerztezeitung            0 gefunden,   0 neu  ⚠ www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "    → gestoert: Abruf seit 30 Läufen fehlerhaft: www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "✗ aidshilfe                0 gefunden,   0 neu  ⚠ www.aidshilfe.de: Zeitüberschreitung | www.aidshilfe.de: Zeitüberschreitung",
+   "4 neue Kandidaten (0 verworfen), 4 Sitzungstermine, 4 Quellen mit Fehlern. Zustand: 80 ok, 2 auffällig, 1 gestört."
   ]
  }
 ]

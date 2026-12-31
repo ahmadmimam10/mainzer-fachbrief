@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-31T19:02:30.245Z",
+ "stand": "2026-12-31T22:38:01.480Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 162,
+   "treffer": 161,
    "zustand": "ok",
-   "hinweis": "unauffällig – 162 Treffer"
+   "hinweis": "unauffällig – 161 Treffer"
   },
   {
    "id": "merkurist",
@@ -59,7 +59,7 @@
    "ok": true,
    "treffer": 9,
    "zustand": "ok",
-   "hinweis": "unauffällig – 9 Treffer"
+   "hinweis": "unauffällig – 9 Treffer (über den Umweg geholt)"
   },
   {
    "id": "mainz-mastodon",
@@ -77,9 +77,9 @@
    "kurz": "SWR Aktuell",
    "ebene": "land",
    "ok": true,
-   "treffer": 44,
+   "treffer": 45,
    "zustand": "ok",
-   "hinweis": "unauffällig – 39 Treffer"
+   "hinweis": "unauffällig – 40 Treffer"
   },
   {
    "id": "landtag",
@@ -199,7 +199,7 @@
    "ok": true,
    "treffer": 30,
    "zustand": "ok",
-   "hinweis": "unauffällig – 30 Treffer (über den Umweg geholt)"
+   "hinweis": "unauffällig – 30 Treffer"
   },
   {
    "id": "spiegel",
@@ -227,9 +227,9 @@
    "kurz": "Missbrauchsbeauftragte",
    "ebene": "bund",
    "ok": true,
-   "treffer": 13,
+   "treffer": 14,
    "zustand": "ok",
-   "hinweis": "unauffällig – 13 Treffer"
+   "hinweis": "unauffällig – 14 Treffer"
   },
   {
    "id": "bmwsb",
@@ -286,10 +286,10 @@
    "name": "Deutsches Jugendinstitut",
    "kurz": "DJI",
    "ebene": "fach",
-   "ok": true,
-   "treffer": 30,
-   "zustand": "ok",
-   "hinweis": "unauffällig – 30 Treffer"
+   "ok": false,
+   "treffer": 0,
+   "zustand": "auffaellig",
+   "hinweis": "Abruffehler (1. Lauf in Folge): www.dji.de: HTTP 415"
   },
   {
    "id": "difu",
@@ -369,7 +369,7 @@
    "ok": true,
    "treffer": 120,
    "zustand": "ok",
-   "hinweis": "unauffällig – 120 Treffer (über den Umweg geholt)"
+   "hinweis": "unauffällig – 120 Treffer"
   },
   {
    "id": "dbjr",
@@ -606,10 +606,10 @@
    "name": "Landesstelle für Suchtfragen Rheinland-Pfalz (LIGA) – Aktuelles",
    "kurz": "Landesstelle Sucht RLP",
    "ebene": "land",
-   "ok": true,
-   "treffer": 10,
-   "zustand": "ok",
-   "hinweis": "unauffällig – 10 Treffer"
+   "ok": false,
+   "treffer": 0,
+   "zustand": "auffaellig",
+   "hinweis": "Abruffehler (1. Lauf in Folge): www.liga-rlp.de: HTTP 415"
   },
   {
    "id": "landkreistag-rlp",
@@ -686,10 +686,10 @@
    "name": "Bundesgesetzblatt (recht.bund.de)",
    "kurz": "Bundesgesetzblatt",
    "ebene": "bund",
-   "ok": false,
-   "treffer": 0,
+   "ok": true,
+   "treffer": 500,
    "zustand": "ok",
-   "hinweis": "letzter Abruf nicht erreichbar (www.recht.bund.de: Zeitüberschreitung) – wird beim nächsten Lauf nachgeholt"
+   "hinweis": "unauffällig – 500 Treffer"
   },
   {
    "id": "tagesschau",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 379,
+   "treffer": 378,
    "zustand": "ok",
-   "hinweis": "unauffällig – 379 Treffer"
+   "hinweis": "unauffällig – 378 Treffer"
   },
   {
    "id": "aerztezeitung",
@@ -719,7 +719,7 @@
    "ok": false,
    "treffer": 0,
    "zustand": "gestoert",
-   "hinweis": "Abruf seit 29 Läufen fehlerhaft: www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
+   "hinweis": "Abruf seit 30 Läufen fehlerhaft: www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
   },
   {
    "id": "dbdd",
@@ -806,10 +806,10 @@
    "name": "Deutsche Aidshilfe – Meldungen und Pressemitteilungen",
    "kurz": "Deutsche Aidshilfe",
    "ebene": "fach",
-   "ok": true,
-   "treffer": 9,
+   "ok": false,
+   "treffer": 0,
    "zustand": "ok",
-   "hinweis": "unauffällig – 9 Treffer"
+   "hinweis": "letzter Abruf nicht erreichbar (www.aidshilfe.de: Zeitüberschreitung) – wird beim nächsten Lauf nachgeholt"
   },
   {
    "id": "caritas",
@@ -819,7 +819,7 @@
    "ok": true,
    "treffer": 10,
    "zustand": "ok",
-   "hinweis": "unauffällig – 10 Treffer"
+   "hinweis": "unauffällig – 10 Treffer (über den Umweg geholt)"
   },
   {
    "id": "diakonie",
