@@ -1,6 +1,36 @@
 {
  "berichte": [
   {
+   "datum": "2026-12-31",
+   "erstellt": "2026-12-31T04:05:27.192Z",
+   "weg": "morgenlauf",
+   "ampel": "achtung",
+   "kurz": "Lief, mit einem Hinweis: Abruf.",
+   "punkte": [
+    {
+     "t": "Abruf",
+     "a": "achtung",
+     "x": "Stand von 02:20 Uhr (2,7 Stunden vor der Ausgabe), kam über GitHubs Zeitplan. 81 von 83 Quellen in Ordnung, gestört: bagljae, aerztezeitung. 98 Kandidaten gesichtet. Volle Abrufe in den 24 Stunden davor: 8."
+    },
+    {
+     "t": "Ausgabe",
+     "a": "gut",
+     "x": "Erschienen um 05:05 Uhr. Jugendhilfeplanung 3 (davon 3 Hintergrund) · Frühe Hilfen 3 (davon 3 Hintergrund) · Quartiermanagement 5 · Drogenhilfe 3 (davon 2 Hintergrund)."
+    },
+    {
+     "t": "Was geht?",
+     "a": "gut",
+     "x": "7 Einträge, davon 2 Tipps. Fußball: FC Barcelona, Real Madrid."
+    },
+    {
+     "t": "Verbrauch",
+     "a": "gut",
+     "x": "Morgenausgabe: etwa 7 % des 5-Stunden-Kontingents im 20-€-Tarif (Schätzung; 200 Tsd. Tokens neu gelesen, 27 Tsd. geschrieben, 4,1 Minuten)."
+    }
+   ],
+   "redaktion": "Zum Jahreswechsel kaum Fachmeldungen: Jugendhilfeplanung und Frühe Hilfen bestehen ganz aus Hintergrund, zwei Stücke dort stützen sich auf ältere Papiere und sind so datiert. Viele Seiten waren in dieser Umgebung gesperrt, etwa Ärzteblatt, Europäische Drogenagentur, AWO und Kinderschutzhotline. Spanien und Ägypten haben nach meinem Stand im Zeitraum kein Länderspiel; eigens nachgeschlagen habe ich das nicht. Ärzte Zeitung und BAG Landesjugendämter sind weiter gestört und bleiben noch eingeschaltet."
+  },
+  {
    "datum": "2026-12-30",
    "erstellt": "2026-12-30T04:06:45.178Z",
    "weg": "morgenlauf",
