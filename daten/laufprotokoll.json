@@ -1,15 +1,5 @@
 [
  {
-  "zeit": "2026-12-11T20:38:48.847Z",
-  "anlass": "zeitgeber",
-  "ergebnis": "ok",
-  "exitcode": 0,
-  "zusammenfassung": "14 neue Kandidaten (2 verworfen), 1 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört.",
-  "auffaellig": [
-   "14 neue Kandidaten (2 verworfen), 1 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört."
-  ]
- },
- {
   "zeit": "2026-12-11T22:28:23.672Z",
   "anlass": "zeitplan",
   "ergebnis": "ok",
@@ -1885,6 +1875,22 @@
    "✗ aerztezeitung            0 gefunden,   0 neu  ⚠ www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "    → gestoert: Abruf seit 23 Läufen fehlerhaft: www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "5 neue Kandidaten (0 verworfen), 4 Sitzungstermine, 4 Quellen mit Fehlern. Zustand: 81 ok, 0 auffällig, 2 gestört."
+  ]
+ },
+ {
+  "zeit": "2026-12-31T05:13:22.363Z",
+  "anlass": "zeitgeber",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "8 neue Kandidaten (0 verworfen), 4 Sitzungstermine, 4 Quellen mit Fehlern. Zustand: 81 ok, 0 auffällig, 2 gestört.",
+  "auffaellig": [
+   "✗ bundesrat                0 gefunden,   0 neu  ⚠ www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "✗ staedtebaufoerderung     0 gefunden,   0 neu  ⚠ www.staedtebaufoerderung.info: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "✗ bagljae                  0 gefunden,   0 neu  ⚠ www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)",
+   "    → gestoert: Abruf seit 24 Läufen fehlerhaft: www.bag-landesjugendaemter.de: fetch failed (ETIMEDOUT)",
+   "✗ aerztezeitung            0 gefunden,   0 neu  ⚠ www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "    → gestoert: Abruf seit 24 Läufen fehlerhaft: www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "8 neue Kandidaten (0 verworfen), 4 Sitzungstermine, 4 Quellen mit Fehlern. Zustand: 81 ok, 0 auffällig, 2 gestört."
   ]
  }
 ]
