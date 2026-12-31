@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-31T15:07:52.576Z",
+ "stand": "2026-12-31T19:02:30.245Z",
  "quellen": [
   {
    "id": "ratsinfo",
@@ -27,9 +27,9 @@
    "kurz": "Allgemeine Zeitung",
    "ebene": "mainz",
    "ok": true,
-   "treffer": 160,
+   "treffer": 162,
    "zustand": "ok",
-   "hinweis": "unauffällig – 160 Treffer"
+   "hinweis": "unauffällig – 162 Treffer"
   },
   {
    "id": "merkurist",
@@ -77,9 +77,9 @@
    "kurz": "SWR Aktuell",
    "ebene": "land",
    "ok": true,
-   "treffer": 46,
+   "treffer": 44,
    "zustand": "ok",
-   "hinweis": "unauffällig – 41 Treffer"
+   "hinweis": "unauffällig – 39 Treffer"
   },
   {
    "id": "landtag",
@@ -196,10 +196,10 @@
    "name": "BundesratKompakt",
    "kurz": "Bundesrat",
    "ebene": "bund",
-   "ok": false,
-   "treffer": 0,
+   "ok": true,
+   "treffer": 30,
    "zustand": "ok",
-   "hinweis": "letzter Abruf nicht erreichbar (www.bundesrat.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)) – wird beim nächsten Lauf nachgeholt"
+   "hinweis": "unauffällig – 30 Treffer (über den Umweg geholt)"
   },
   {
    "id": "spiegel",
@@ -227,9 +227,9 @@
    "kurz": "Missbrauchsbeauftragte",
    "ebene": "bund",
    "ok": true,
-   "treffer": 20,
+   "treffer": 13,
    "zustand": "ok",
-   "hinweis": "unauffällig – 20 Treffer"
+   "hinweis": "unauffällig – 13 Treffer"
   },
   {
    "id": "bmwsb",
@@ -369,7 +369,7 @@
    "ok": true,
    "treffer": 120,
    "zustand": "ok",
-   "hinweis": "unauffällig – 120 Treffer"
+   "hinweis": "unauffällig – 120 Treffer (über den Umweg geholt)"
   },
   {
    "id": "dbjr",
@@ -427,9 +427,9 @@
    "kurz": "sozial.de",
    "ebene": "fach",
    "ok": true,
-   "treffer": 21,
+   "treffer": 20,
    "zustand": "ok",
-   "hinweis": "unauffällig – 21 Treffer"
+   "hinweis": "unauffällig – 20 Treffer"
   },
   {
    "id": "jadigital",
@@ -686,10 +686,10 @@
    "name": "Bundesgesetzblatt (recht.bund.de)",
    "kurz": "Bundesgesetzblatt",
    "ebene": "bund",
-   "ok": true,
-   "treffer": 500,
+   "ok": false,
+   "treffer": 0,
    "zustand": "ok",
-   "hinweis": "unauffällig – 500 Treffer"
+   "hinweis": "letzter Abruf nicht erreichbar (www.recht.bund.de: Zeitüberschreitung) – wird beim nächsten Lauf nachgeholt"
   },
   {
    "id": "tagesschau",
@@ -707,9 +707,9 @@
    "kurz": "Deutschlandfunk",
    "ebene": "bund",
    "ok": true,
-   "treffer": 382,
+   "treffer": 379,
    "zustand": "ok",
-   "hinweis": "unauffällig – 382 Treffer"
+   "hinweis": "unauffällig – 379 Treffer"
   },
   {
    "id": "aerztezeitung",
@@ -719,7 +719,7 @@
    "ok": false,
    "treffer": 0,
    "zustand": "gestoert",
-   "hinweis": "Abruf seit 28 Läufen fehlerhaft: www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
+   "hinweis": "Abruf seit 29 Läufen fehlerhaft: www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
   },
   {
    "id": "dbdd",
