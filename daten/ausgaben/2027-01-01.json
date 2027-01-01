@@ -1,0 +1,321 @@
+{
+ "datum": "2027-01-01",
+ "flieger": "Neues Jahr, alte Wiedervorlage",
+ "bericht": "Am Neujahrstag kaum Fachmeldungen; vier erste Hintergrundstücke waren Dopplungen und wurden ersetzt: Die Drogenhilfe besteht ganz aus Hintergrund, die anderen Ressorts fast. Die Quartiersstudie stammt von 2021 und ist so datiert, die Meldung zur Inklusion hat kein Erscheinungsdatum. Einige Seiten waren in dieser Umgebung gesperrt, darunter Bremen, Berlin und die Uni Bremen. Die spanische Supercopa liegt erst im Februar. Für Spanien und Ägypten habe ich nicht eigens nachgeschlagen; ein Länderspiel ist mir für diese Woche nicht bekannt. Die Ärzte Zeitung ist seit dem 28. Dezember nicht erreichbar und bleibt vorerst eingeschaltet.",
+ "termine": [
+  {
+   "art": "fussball",
+   "tag": "2027-01-02",
+   "wann": "21 Uhr",
+   "titel": "Espanyol – FC Barcelona",
+   "ort": "La Liga",
+   "url": "https://www.laliga.com/en-GB/clubs/fc-barcelona/next-matches"
+  },
+  {
+   "art": "fussball",
+   "tag": "2027-01-03",
+   "wann": "16:15 Uhr",
+   "titel": "Real Madrid – Getafe",
+   "ort": "La Liga",
+   "url": "https://www.laliga.com/en-GB/clubs/real-madrid/next-matches"
+  },
+  {
+   "art": "serie",
+   "tag": "2027-01-01",
+   "wann": "",
+   "titel": "The Twin",
+   "ort": "Netflix · Thriller-Miniserie",
+   "url": "https://www.moviepilot.de/news/the-twin-netflix-thriller-4-tage-countdown-1166150"
+  },
+  {
+   "art": "kino",
+   "tag": "2027-01-06",
+   "wann": "",
+   "titel": "Everest: The Other Side",
+   "ort": "Kinostart · Dokumentation",
+   "url": "https://www.filmstarts.de/filme-vorschau/de/week-2026-12-31/"
+  },
+  {
+   "art": "technik",
+   "tag": "2027-01-06",
+   "wann": "",
+   "titel": "CES: große Technikmesse startet",
+   "ort": "Las Vegas · bis 9. Januar",
+   "url": "https://engadget.com/2348055/what-to-expect-at-ces-2027"
+  },
+  {
+   "art": "restaurant",
+   "tag": "2027-01-01",
+   "wann": "",
+   "titel": "Motek: levantinische Küche",
+   "ort": "Frankfurt, Ostend",
+   "url": "https://www.meininger.de/gastronomie/locations/levantinische-schaetze-motek-frankfurt"
+  },
+  {
+   "art": "techtipp",
+   "tag": "2027-01-01",
+   "wann": "",
+   "titel": "LocalSend: Dateien ohne Cloud senden",
+   "ort": "Kostenlose Open-Source-App",
+   "url": "https://localsend.org/de"
+  }
+ ],
+ "ressorts": {
+  "jugendhilfeplanung": {
+   "meldungen": [
+    {
+     "id": "e065ab527d",
+     "stufe": "aufmacher",
+     "thema": "Inklusion",
+     "titel": "Gemischte Klassen fördern erfolgreiche Inklusion",
+     "kurz": "Kinder ohne Förderbedarf profitieren laut sozial.de, wenn die sozioökonomische Gesamtzusammensetzung der Klasse stimmt.",
+     "icon": "schule",
+     "rubrik": "fach",
+     "quelle": "sozial-de",
+     "url": "https://www.sozial.de/soziooekonomische-vielfalt-im-klassenzimmer-foerdert-erfolgreiche-inklusion.html",
+     "datum": "2026-12-31",
+     "originaltitel": "Sozioökonomische Vielfalt im Klassenzimmer fördert erfolgreiche Inklusion"
+    },
+    {
+     "id": "h228e8d7b8",
+     "hintergrund": true,
+     "stufe": "wichtig",
+     "thema": "Bildungsausgaben",
+     "titel": "Bildungsausgaben 2025: 207 Milliarden Euro, real nur 0,8 Prozent mehr",
+     "kurz": "Für die Gemeinden ist die Kindertagesbetreuung mit 26 von 53 Milliarden Euro der größte Posten ihrer Bildungsausgaben.",
+     "icon": "haushalt",
+     "rubrik": "fach",
+     "quelle": "Statistisches Bundesamt",
+     "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_430_21711.html",
+     "datum": "2026-12-10",
+     "originaltitel": "Bildungsausgaben 2025: 207 Milliarden Euro, real nur 0,8 Prozent mehr"
+    },
+    {
+     "id": "h21b44939c",
+     "hintergrund": true,
+     "stufe": "wichtig",
+     "thema": "Unterhaltsvorschuss",
+     "titel": "AGJ-Zwischenruf vom Juli: Kürzung beim Unterhaltsvorschuss träfe die Jugendhilfe",
+     "kurz": "Die AGJ lehnt den Vorschlag ab, nur noch bis zum 16. statt 18. Geburtstag zu zahlen, und erwartet mehr Druck auf die Kinder- und Jugendhilfe.",
+     "icon": "familie",
+     "rubrik": "fach",
+     "quelle": "Arbeitsgemeinschaft für Kinder- und Jugendhilfe",
+     "url": "https://www.agj.de/positionen/artikel/zwischenruf-kuerzungen-beim-unterhaltsvorschuss-jugend-und-bildungspolitik-durch-die-hintertuer-mehr-druck-auf-die-kinder-und-jugendhilfe-1.html",
+     "datum": "2026-07-28",
+     "originaltitel": "AGJ-Zwischenruf vom Juli: Kürzung beim Unterhaltsvorschuss träfe die Jugendhilfe"
+    }
+   ],
+   "hoerfassung": "Guten Morgen und ein gutes neues Jahr, hier ist das Mainzer Boniblatt für die Jugendhilfeplanung am Freitag, 1. Januar.\n\nAus den Quellen kam eine passende Meldung. Gemischte Klassen fördern erfolgreiche Inklusion, berichtet das Portal sozial.de. Kinder ohne Förderbedarf profitieren demnach, wenn die sozioökonomische Zusammensetzung der ganzen Klasse stimmt.\n\nDazu zwei Hintergrundstücke. Das Statistische Bundesamt hat am 10. Dezember die öffentlichen Bildungsausgaben für 2025 veröffentlicht. Sie lagen bei rund 207 Milliarden Euro, 5 Prozent mehr als im Vorjahr. Bereinigt um die Preise waren es aber nur 0,8 Prozent mehr. Die Gemeinden gaben 53 Milliarden Euro aus, davon 26 Milliarden für die Kindertagesbetreuung. Damit sind die Kitas ihr größter Posten bei der Bildung.\n\nDas zweite Stück ist ein Zwischenruf der Arbeitsgemeinschaft für Kinder- und Jugendhilfe vom Juli. Nach einem Vorschlag der Bundesjugendministerin soll der Unterhaltsvorschuss nur noch bis zum 16. statt bis zum 18. Geburtstag gezahlt werden. Die Arbeitsgemeinschaft lehnt das ab. Sie erwartet, dass Armut weitere Hilfebedarfe auslöst und die Kinder- und Jugendhilfe stärker gefordert wird. Betroffen wären laut Geschäftsstatistik 2025 rund 110.000 Jugendliche.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Ein schönes Wochenende, bis Montag."
+  },
+  "fruehe-hilfen": {
+   "meldungen": [
+    {
+     "id": "h3f667132f",
+     "hintergrund": true,
+     "stufe": "aufmacher",
+     "thema": "Missbrauchszahlen",
+     "titel": "Zahlen vom Juli 2026: 17.126 Fälle sexuellen Kindesmissbrauchs im Jahr 2025",
+     "kurz": "Die Übersicht der Bundesbeauftragten stützt sich auf die Polizeistatistik und betont, dass das Dunkelfeld weitaus größer ist.",
+     "icon": "kinderschutz",
+     "rubrik": "fach",
+     "quelle": "Unabhängige Bundesbeauftragte gegen sexuellen Missbrauch",
+     "url": "https://beauftragte-missbrauch.de/fileadmin/Content/pdf/Zahlen_und_Fakten/260709_Zahlen_und_Fakten_Sexualisierte_Gewalt_gg._Kinder_und_Jugendliche.pdf",
+     "datum": "2026-07",
+     "originaltitel": "Zahlen vom Juli 2026: 17.126 Fälle sexuellen Kindesmissbrauchs im Jahr 2025"
+    },
+    {
+     "id": "hdd9060e3c",
+     "hintergrund": true,
+     "stufe": "wichtig",
+     "thema": "Belastete Familien",
+     "titel": "Monitoring 2024: Geburtskliniken erleben deutlich mehr belastete Familien",
+     "kurz": "In 76 Prozent der Kliniken hat der Anteil psychosozial belasteter Familien laut Befragten zugenommen, etwa durch Sprachbarrieren und psychische Erkrankungen.",
+     "icon": "fruehe-hilfen",
+     "rubrik": "fach",
+     "quelle": "Nationales Zentrum Frühe Hilfen",
+     "url": "https://www.fruehehilfen.de/fileadmin/user_upload/fruehehilfen.de/pdf/faktenblaetter/Faktenblatt-NZFH-ZuFa-Monitoring-Geburtsklinik-2024-Wahrnehmung-familialer-Belastungen-bf.pdf",
+     "datum": "2025",
+     "originaltitel": "Monitoring 2024: Geburtskliniken erleben deutlich mehr belastete Familien"
+    },
+    {
+     "id": "hee36e9097",
+     "hintergrund": true,
+     "stufe": "wichtig",
+     "thema": "Aufsuchende Begleitung",
+     "titel": "Studie von 2025: Fachkräfte der aufsuchenden Begleitung sind gut vernetzt",
+     "kurz": "Laut Befragung von 81 Fachkräften aus 19 Kommunen bleiben vor allem Bedarfe bei psychischer Gesundheit der Eltern und Partnerschaftskonflikten teils unbearbeitet.",
+     "icon": "fruehe-hilfen",
+     "rubrik": "fach",
+     "quelle": "Nationales Zentrum Frühe Hilfen",
+     "url": "https://www.fruehehilfen.de/fileadmin/user_upload/fruehehilfen.de/pdf/faktenblaetter/Faktenblatt-1-NZFH-FiFH-Studie-Fachkraefte-in-der-Laengerfristigen-aufsuchenden-Betreuung-und-Begleitung-bf.pdf",
+     "datum": "2025",
+     "originaltitel": "Studie von 2025: Fachkräfte der aufsuchenden Begleitung sind gut vernetzt"
+    }
+   ],
+   "hoerfassung": "Guten Morgen, das Mainzer Boniblatt für Frühe Hilfen, Kinderschutz und Familienbildung am Freitag, 1. Januar. Eine neue Meldung kam heute nicht herein, deshalb hören Sie drei Hintergrundstücke.\n\nDie Unabhängige Bundesbeauftragte gegen sexuellen Missbrauch hat im Juli 2026 Zahlen und Fakten zusammengestellt. Die Polizeistatistik verzeichnet für 2025 insgesamt 17.126 Fälle sexuellen Kindesmissbrauchs. Dazu kommen 1.239 Fälle bei Jugendlichen. Das Dunkelfeld ist nach dieser Übersicht weitaus größer. Schätzungen zufolge sind in jeder Schulklasse ein bis zwei Kinder betroffen oder betroffen gewesen.\n\nDas Nationale Zentrum Frühe Hilfen hat 2024 Geburtskliniken befragt. In 76 Prozent der Kliniken gibt das Personal an, dass der Anteil psychosozial belasteter Familien zugenommen hat. Verständigungsschwierigkeiten wegen fehlender Deutschkenntnisse stiegen seit 2017 von 17 auf 25 Prozent. Anzeichen für psychische Erkrankungen der Eltern stiegen von 8 auf 11 Prozent.\n\nSchließlich eine Studie zur längerfristigen aufsuchenden Begleitung, veröffentlicht 2025. 81 Fachkräfte aus 19 Kommunen gaben Auskunft. Sie arbeiten eng mit Gesundheitswesen und Jugendhilfe zusammen. Offen bleiben teils Bedarfe bei der psychischen Gesundheit der Eltern und bei Konflikten in der Partnerschaft. Die Befragten stammen vor allem aus Großstädten.\n\nAlle Quellen finden Sie auf der Seite. Bis Montag."
+  },
+  "quartiersmanagement": {
+   "meldungen": [
+    {
+     "id": "38da011d5c",
+     "stufe": "aufmacher",
+     "thema": "Mombacher Straße",
+     "titel": "Sperrung der Mombacher Straße ab 11. Januar: Kritik an den Schildern",
+     "kurz": "Die Straße wird für den Durchgangsverkehr gesperrt; der Inhaber der Alten Lokhalle befürchtet, dass die Hinweisschilder Gäste verunsichern.",
+     "icon": "quartier",
+     "rubrik": "mainz",
+     "quelle": "merkurist",
+     "url": "https://www.merkurist.de/mainz/politikundwirtschaft/kritik-an-schildern-zur-sperrung-der-mombacher-strasse-art-29935",
+     "datum": "2026-12-31",
+     "originaltitel": "Kritik an Schildern zur Sperrung der Mombacher Straße"
+    },
+    {
+     "id": "he18968d34",
+     "hintergrund": true,
+     "stufe": "wichtig",
+     "thema": "Dauerquartiere",
+     "titel": "Studie von 2021: Manche Quartiere brauchen auch nach der Förderung Unterstützung",
+     "kurz": "Am Beispiel von Darmstadt, Essen und Bremen hält die BBSR-Studie eine Verstetigung auf kleiner Flamme in solchen Gebieten für unzureichend.",
+     "icon": "quartier",
+     "rubrik": "fach",
+     "quelle": "Bundesinstitut für Bau-, Stadt- und Raumforschung",
+     "url": "https://www.staedtebaufoerderung.info/SharedDocs/downloads/DE/Programme/SozialerZusammenhalt/Quartiere_Soziale_Stadt_Unterstuetzungsbedarfe.pdf?__blob=publicationFile&v=2",
+     "datum": "2021-04",
+     "originaltitel": "Studie von 2021: Manche Quartiere brauchen auch nach der Förderung Unterstützung"
+    },
+    {
+     "id": "93d844186a",
+     "stufe": "kurz",
+     "thema": "Kulturzentrum",
+     "titel": "Kulturbäckerei nach 30 Jahren eröffnet – neues Kulturzentrum trotz Krise",
+     "icon": "sozialraum",
+     "rubrik": "mainz",
+     "quelle": "az",
+     "url": "https://www.allgemeine-zeitung.de/lokales/mainz/stadt-mainz/kultur-trotz-krise-kulturbaeckerei-eroeffnete-gegen-den-trend-7460380",
+     "datum": "2026-12-31",
+     "originaltitel": "Kultur trotz Krise: Kulturbäckerei eröffnete gegen den Trend"
+    }
+   ],
+   "hoerfassung": "Guten Morgen und alles Gute für 2027, hier ist das Mainzer Boniblatt für das Quartiermanagement am Freitag, 1. Januar.\n\nZuerst nach Mombach. Ab dem 11. Januar ist die Mombacher Straße für den Durchgangsverkehr gesperrt. Die Alte Lokhalle bleibt erreichbar. Ihr Inhaber Axel Weber kritisiert allerdings, dass die Hinweisschilder Gäste verunsichern könnten.\n\nDann ein Hintergrundstück, eine Studie vom April 2021 im Auftrag des Bundesinstituts für Bau-, Stadt- und Raumforschung. Sie betrachtet Programmgebiete in Darmstadt, Essen und Bremen. In diesen Quartieren hat sich die soziale Zusammensetzung trotz Förderung nicht verändert. Sie bleiben wichtig für bezahlbares Wohnen und haben dauerhaft höheren Unterstützungsbedarf. Eine Verstetigung auf kleiner Flamme reicht dort nach Einschätzung der Studie nicht aus. Nötig seien dauerhaft integrierte Ansätze, die bauliche und soziale Arbeit verbinden.\n\nKurz notiert: In Mainz hat nach 30 Jahren Vorlauf die Kulturbäckerei eröffnet. Das neue Kulturzentrum entstand mitten in der Krise.\n\nAlle Meldungen und Quellen finden Sie auf der Seite. Ein schönes Wochenende, bis Montag."
+  },
+  "drogenhilfe": {
+   "meldungen": [
+    {
+     "id": "h9a956b604",
+     "hintergrund": true,
+     "stufe": "aufmacher",
+     "thema": "Kinder suchtkranker Eltern",
+     "titel": "NACOA: Hilfen für Kinder aus suchtbelasteten Familien dauerhaft finanzieren",
+     "kurz": "Nach der Mitteilung vom Dezember wachsen in Deutschland etwa 3 Millionen Kinder und Jugendliche in solchen Familien auf; befristete Förderung erschwert Angebote.",
+     "bedeutung": "Träger könnten prüfen, welche Angebote für diese Kinder nur befristet finanziert sind, und die Zusammenarbeit von Suchthilfe, Jugendhilfe, Schulen und Kitas stärken.",
+     "icon": "drogenhilfe",
+     "rubrik": "fach",
+     "quelle": "Konturen",
+     "url": "https://konturen.de/es-braucht-mehr-aufmerksamkeit/",
+     "datum": "2026-12-29",
+     "originaltitel": "NACOA: Hilfen für Kinder aus suchtbelasteten Familien dauerhaft finanzieren"
+    },
+    {
+     "id": "h16a6bd22d",
+     "hintergrund": true,
+     "stufe": "wichtig",
+     "thema": "Hepatitis C",
+     "titel": "Fachbeitrag vom Mai: Hepatitis-C-Tests und Behandlung näher an Drogenhilfe",
+     "kurz": "Das Ziel für 2030 wird Deutschland laut den Autoren wohl verfehlen; unter Menschen, die Drogen injizieren, liegt die aktive Infektion bei etwa 30 Prozent.",
+     "bedeutung": "Kontaktläden und Beratungsstellen könnten aufsuchende Testangebote und eine begleitete Vermittlung in die Behandlung prüfen, zusammen mit Substitutionspraxen.",
+     "icon": "drogenhilfe",
+     "rubrik": "fach",
+     "quelle": "Konturen",
+     "url": "https://konturen.de/strategien-der-hepatitis-c-elimination/",
+     "datum": "2026-05-05",
+     "originaltitel": "Fachbeitrag vom Mai: Hepatitis-C-Tests und Behandlung näher an Drogenhilfe"
+    },
+    {
+     "id": "hc764323a0",
+     "hintergrund": true,
+     "stufe": "wichtig",
+     "thema": "Gaming und Pornografie",
+     "titel": "Fachbeitrag vom Februar: Problematisches Gaming bei Jugendlichen früh erkennen",
+     "kurz": "Der Autor empfiehlt, früh auf ADHS-Symptome, belastende Kindheitserfahrungen und problematische Online-Nutzung zu achten.",
+     "bedeutung": "Jugendsuchtberatung könnte prüfen, ob Mediennutzung in Erstgesprächen mit erfragt wird und wie Familien und Fachdienste einbezogen werden.",
+     "icon": "drogenhilfe",
+     "rubrik": "fach",
+     "quelle": "Konturen",
+     "url": "https://konturen.de/wenn-gaming-und-online-pornografie-problematisch-werden/",
+     "datum": "2026-02-17",
+     "originaltitel": "Fachbeitrag vom Februar: Problematisches Gaming bei Jugendlichen früh erkennen"
+    }
+   ],
+   "hoerfassung": "Guten Morgen, das Mainzer Boniblatt für die Drogenhilfe am Freitag, 1. Januar. Aus den Quellen kam heute keine neue Meldung, deshalb drei Hintergrundstücke.\n\nZuerst Kinder aus suchtbelasteten Familien. In Deutschland wachsen etwa 3 Millionen Kinder und Jugendliche so auf. Der Verein NACOA fordert, ihre Unterstützung dauerhaft zu finanzieren, weil befristete Projekte langfristige Angebote erschweren. Für die Drogenhilfe vor Ort könnte das heißen: prüfen, welche Angebote befristet sind, und die Zusammenarbeit mit Jugendhilfe, Schulen und Kitas stärken.\n\nZweitens ein Fachbeitrag vom Mai zu Hepatitis C. Deutschland wird das Ziel, das Virus bis 2030 weitgehend zurückzudrängen, nach Einschätzung der Autoren wohl verfehlen. Unter Menschen, die Drogen injizieren, liegt die aktive Infektion bei etwa 30 Prozent. Die Autoren raten, dort zu testen, wo diese Menschen sich aufhalten. Das könnte heißen: aufsuchende Tests und eine begleitete Vermittlung in die Behandlung prüfen.\n\nDrittens ein Fachbeitrag vom Februar zu problematischem Gaming und Online-Pornografie bei jungen Menschen. Der Autor empfiehlt, früh auf ADHS-Symptome, belastende Kindheitserfahrungen und problematische Online-Nutzung zu achten. Für die Jugendsuchtberatung wäre zu prüfen, ob sie Mediennutzung schon im Erstgespräch erfragt.\n\nAlle Quellen finden Sie auf der Seite. Ein gutes neues Jahr und bis Montag."
+  }
+ },
+ "gesichtet": [
+  "68f4dafb85",
+  "49e2247489",
+  "185dd3f7d8",
+  "38a003615e",
+  "0c93b72240",
+  "9210997785",
+  "3a98820d92",
+  "642523f2c7",
+  "c11e050b3b",
+  "ee637bacc6",
+  "c4b3328af1",
+  "5b027798c7",
+  "93d844186a",
+  "5ea54eed14",
+  "6144467bee",
+  "007c1173c8",
+  "f09e6d2d67",
+  "7c2ec8e65a",
+  "ea155c4d2a",
+  "e6b13d1f99",
+  "2ca9f61c15",
+  "41ae955586",
+  "4895e778eb",
+  "e63b6778dc",
+  "56e8c46031",
+  "c0fb8c286c",
+  "1210e06b16",
+  "38da011d5c",
+  "ec62d70e1c",
+  "fbf51a7792",
+  "5fd5c12ff1",
+  "d5093e755c",
+  "d18ceb6142",
+  "80b14ae04f",
+  "90637150aa",
+  "7a8c07f9f7",
+  "8456f75c2d",
+  "a3ba5963d4",
+  "44921f3338",
+  "27d5751813",
+  "d3ef541b66",
+  "bb658d7103",
+  "7c27c58253",
+  "d232ea31fc",
+  "9b4ed2dc97",
+  "8da6056db6",
+  "9362f2c8bb",
+  "a0d355b631",
+  "67de0c15e9",
+  "f9819a00c8",
+  "e7bef04d98",
+  "e1417df9ea",
+  "a497ada3db",
+  "e356527000",
+  "bdf32b6da1",
+  "02d791197c",
+  "562c01a452",
+  "86df826356",
+  "cb33b59899",
+  "5d650b9d35",
+  "7783a7f3b9",
+  "48662b8b52",
+  "d561387f59",
+  "fef78010a4",
+  "e065ab527d"
+ ],
+ "erstellt": "2027-01-01T04:05:57.495Z",
+ "aktualisiert": "2027-01-01T04:05:57.495Z"
+}

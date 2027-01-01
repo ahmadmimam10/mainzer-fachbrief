@@ -1,6 +1,36 @@
 {
  "berichte": [
   {
+   "datum": "2027-01-01",
+   "erstellt": "2027-01-01T04:05:57.495Z",
+   "weg": "morgenlauf",
+   "ampel": "achtung",
+   "kurz": "Lief, mit einem Hinweis: Abruf.",
+   "punkte": [
+    {
+     "t": "Abruf",
+     "a": "achtung",
+     "x": "Stand von 02:41 Uhr (2,4 Stunden vor der Ausgabe), kam über GitHubs Zeitplan. 82 von 83 Quellen in Ordnung, gestört: aerztezeitung. 65 Kandidaten gesichtet. Volle Abrufe in den 24 Stunden davor: 8."
+    },
+    {
+     "t": "Ausgabe",
+     "a": "gut",
+     "x": "Erschienen um 05:05 Uhr. Jugendhilfeplanung 3 (davon 2 Hintergrund) · Frühe Hilfen 3 (davon 3 Hintergrund) · Quartiermanagement 3 (davon 1 Hintergrund) · Drogenhilfe 3 (davon 3 Hintergrund)."
+    },
+    {
+     "t": "Was geht?",
+     "a": "gut",
+     "x": "7 Einträge, davon 2 Tipps. Fußball: FC Barcelona, Real Madrid."
+    },
+    {
+     "t": "Verbrauch",
+     "a": "gut",
+     "x": "Morgenausgabe: etwa 7 % des 5-Stunden-Kontingents im 20-€-Tarif (Schätzung; 203 Tsd. Tokens neu gelesen, 28 Tsd. geschrieben, 4,6 Minuten)."
+    }
+   ],
+   "redaktion": "Am Neujahrstag kaum Fachmeldungen; vier erste Hintergrundstücke waren Dopplungen und wurden ersetzt: Die Drogenhilfe besteht ganz aus Hintergrund, die anderen Ressorts fast. Die Quartiersstudie stammt von 2021 und ist so datiert, die Meldung zur Inklusion hat kein Erscheinungsdatum. Einige Seiten waren in dieser Umgebung gesperrt, darunter Bremen, Berlin und die Uni Bremen. Die spanische Supercopa liegt erst im Februar. Für Spanien und Ägypten habe ich nicht eigens nachgeschlagen; ein Länderspiel ist mir für diese Woche nicht bekannt. Die Ärzte Zeitung ist seit dem 28. Dezember nicht erreichbar und bleibt vorerst eingeschaltet."
+  },
+  {
    "datum": "2026-12-31",
    "erstellt": "2026-12-31T04:05:27.192Z",
    "weg": "morgenlauf",
