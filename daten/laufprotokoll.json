@@ -1,15 +1,5 @@
 [
  {
-  "zeit": "2026-12-13T14:38:51.452Z",
-  "anlass": "zeitgeber",
-  "ergebnis": "ok",
-  "exitcode": 0,
-  "zusammenfassung": "17 neue Kandidaten (2 verworfen), 1 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört.",
-  "auffaellig": [
-   "17 neue Kandidaten (2 verworfen), 1 Sitzungstermine, 0 Quellen mit Fehlern. Zustand: 83 ok, 0 auffällig, 0 gestört."
-  ]
- },
- {
   "zeit": "2026-12-13T18:39:35.487Z",
   "anlass": "zeitgeber",
   "ergebnis": "ok",
@@ -1919,6 +1909,18 @@
    "✗ aerztezeitung            0 gefunden,   0 neu  ⚠ www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "    → gestoert: Abruf seit 35 Läufen fehlerhaft: www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "9 neue Kandidaten (0 verworfen), 4 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört."
+  ]
+ },
+ {
+  "zeit": "2027-01-01T18:11:17.868Z",
+  "anlass": "zeitgeber",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "17 neue Kandidaten (0 verworfen), 4 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört.",
+  "auffaellig": [
+   "✗ aerztezeitung            0 gefunden,   0 neu  ⚠ www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "    → gestoert: Abruf seit 36 Läufen fehlerhaft: www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "17 neue Kandidaten (0 verworfen), 4 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört."
   ]
  }
 ]
