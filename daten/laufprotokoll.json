@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-13T10:38:49.688Z",
-  "anlass": "zeitgeber",
-  "ergebnis": "ok",
-  "exitcode": 0,
-  "zusammenfassung": "6 neue Kandidaten (0 verworfen), 1 Sitzungstermine, 2 Quellen mit Fehlern. Zustand: 81 ok, 2 auffällig, 0 gestört.",
-  "auffaellig": [
-   "✗ dji                      0 gefunden,   0 neu  ⚠ www.dji.de: HTTP 415",
-   "✗ lss-rlp                  0 gefunden,   0 neu  ⚠ www.liga-rlp.de: HTTP 415",
-   "6 neue Kandidaten (0 verworfen), 1 Sitzungstermine, 2 Quellen mit Fehlern. Zustand: 81 ok, 2 auffällig, 0 gestört."
-  ]
- },
- {
   "zeit": "2026-12-13T14:38:51.452Z",
   "anlass": "zeitgeber",
   "ergebnis": "ok",
@@ -1919,6 +1907,18 @@
    "✗ aerztezeitung            0 gefunden,   0 neu  ⚠ www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "    → gestoert: Abruf seit 34 Läufen fehlerhaft: www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "1 neue Kandidaten (0 verworfen), 4 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört."
+  ]
+ },
+ {
+  "zeit": "2027-01-01T14:11:05.475Z",
+  "anlass": "zeitgeber",
+  "ergebnis": "ok",
+  "exitcode": 0,
+  "zusammenfassung": "9 neue Kandidaten (0 verworfen), 4 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört.",
+  "auffaellig": [
+   "✗ aerztezeitung            0 gefunden,   0 neu  ⚠ www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT) | www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "    → gestoert: Abruf seit 35 Läufen fehlerhaft: www.aerztezeitung.de: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "9 neue Kandidaten (0 verworfen), 4 Sitzungstermine, 1 Quellen mit Fehlern. Zustand: 82 ok, 0 auffällig, 1 gestört."
   ]
  }
 ]
