@@ -6,6 +6,7 @@
  * Format und Regeln: QUALITAET.md, Abschnitt „Notizen“.
  */
 import { readJson } from "./lib.mjs";
+import { MIN_STIMMEN } from "./stimmen.mjs";
 const BEREICHE = ["quelle", "abruf", "webseite", "ausgabe", "gremien", "system"], AUFWAND = ["klein", "mittel", "groß"], TAG = /^\d{4}-\d{2}-\d{2}$/, LINK = /https?:\/\//i;
 const d = await readJson("daten/qm-notizen.json", null), f = [];
 if (!d || typeof d !== "object") { console.error("daten/qm-notizen.json fehlt oder ist kein gültiges JSON."); process.exit(2); }
@@ -38,9 +39,12 @@ else {
     if (!STATUS.includes(x.status)) f.push(wo + ": status muss einer von " + STATUS.join(", ") + " sein");
     text(x.lage, 20, 900, wo + ".lage");
     if (x.status !== "offen") text(x.umsetzung, 8, 600, wo + ".umsetzung");
-    if (!Array.isArray(x.aenderungen) || x.aenderungen.length > 3) f.push(wo + ": aenderungen als Liste mit höchstens drei Einträgen");
+    const st = x.stimmen && typeof x.stimmen === "object" ? x.stimmen : {}, FACH = ["jugendhilfeplanung", "fruehe-hilfen", "quartiersmanagement", "drogenhilfe"];
+    for (const [r, s] of Object.entries(st)) if (!FACH.includes(r) || !s || ![s.hoch, s.runter, s.meldungen].every(Number.isInteger)) f.push(`${wo}.stimmen: je Fachbereich (${FACH.join(", ")}) ein Objekt mit hoch, runter, meldungen`);
+    if (!Array.isArray(x.aenderungen) || FACH.some(r => x.aenderungen.filter(a => a && a.ressort === r).length > 2)) f.push(wo + ": aenderungen als Liste mit höchstens zwei Einträgen je Fachbereich");
     else x.aenderungen.forEach((a, k) => { const w2 = `${wo}.aenderungen[${k}]`;
-      if (!a || !["Auswahlregeln", "Gewichtung"].includes(a.abschnitt)) f.push(w2 + ": abschnitt muss Auswahlregeln oder Gewichtung sein");
+      if (!a || !FACH.includes(a.ressort)) f.push(w2 + ": ressort muss genau einer der Fachbereiche sein (" + FACH.join(", ") + ") – jede Änderung gilt nur für einen");
+      else if (((st[a.ressort] || {}).hoch || 0) + ((st[a.ressort] || {}).runter || 0) < MIN_STIMMEN) f.push(`${w2}: für ${a.ressort} liegen weniger als ${MIN_STIMMEN} Stimmen vor – keine Änderung vorschlagen`);
       text(a && a.nachher, 10, 600, w2 + ".nachher"); text(a && a.warum, 10, 400, w2 + ".warum"); if (a && a.vorher && a.vorher.length > 600) f.push(w2 + ".vorher: höchstens 600 Zeichen"); });
   });
 }

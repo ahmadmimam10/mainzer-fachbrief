@@ -4,12 +4,12 @@
  *
  * Zwei Arten von Stimmen liegen beim Dienst (cloudflare/bestenliste/worker.js):
  *   - die Häkchen aus dem Vergleich Claude ↔ DeepSeek (Verwaltung, „Was gehört in die Zeitung?“) – je Ausgabe,
- *   - die Leserstimmen „relevant ja/nein“ von der Startseite – je Monat und Meldung zwei Zahlen.
+ *   - die Leserstimmen „relevant ja/nein“ von der Startseite – je Monat, Meldung und Fachbereich zwei Zahlen.
  *
  *   node werkzeuge/stimmen.mjs holen                 holt beides ins Repository: daten/abgleich-stimmen.json, daten/leser-daumen.json,
  *                                                    dazu deine Antworten auf Vorschläge des Qualitätsmanagers: daten/qm-antworten.json
  *   node werkzeuge/stimmen.mjs abgleich [--runde=N]  wertet den Abgleich aus (je Runde, siehe ABGLEICH.md); mit --json maschinenlesbar
- *   node werkzeuge/stimmen.mjs leser [--monat=JJJJ-MM]  Leserstimmen eines Monats mit Titeln (für die Monatsauswertung, QUALITAET.md)
+ *   node werkzeuge/stimmen.mjs leser [--monat=JJJJ-MM]  Leserstimmen eines Monats mit Titeln, jeder Fachbereich für sich (für die Monatsauswertung, QUALITAET.md)
  *
  * Scheitert nie (Exit 0): Ist der Dienst nicht erreichbar, bleibt der letzte Stand liegen.
  */
@@ -30,9 +30,17 @@ async function meldungen() {
   const dir = path.join(ROOT, "daten/ausgaben"), map = new Map();
   for (const d of (await readdir(dir).catch(() => [])).filter(d => /^\d{4}-\d{2}-\d{2}\.json$/.test(d)).sort()) {
     const a = await readJson("daten/ausgaben/" + d, {});
-    for (const [r, v] of Object.entries(a.ressorts || {})) for (const m of (Array.isArray(v) ? v : v && v.meldungen) || []) if (m && m.id) map.set(m.id, { titel: m.titel, ressort: r, ausgabe: a.datum, stufe: m.stufe, quelle: m.quelle });
+    for (const [r, v] of Object.entries(a.ressorts || {})) for (const m of (Array.isArray(v) ? v : v && v.meldungen) || []) if (m && m.id) map.set(m.id, { titel: m.titel, ressort: r, ausgabe: a.datum, stufe: m.stufe, quelle: m.quelle, fach: { ...(map.get(m.id) || {}).fach, [r]: m.stufe } });
   }
   return map;
+}
+
+// Eine Leserstimme zählt nur für den Fachbereich, in dem sie abgegeben wurde. Ältere Stimmen (bis Anfang Januar 2027) nennen ihn nicht: Stand
+// die Meldung nur in einem Fachbereich, ist er klar; stand sie in mehreren, bleibt die Stimme ohne Fachbereich und zählt für keinen.
+export const MIN_STIMMEN = 15;            // darunter wird für einen Fachbereich nichts vorgeschlagen (werkzeuge/qm-notiz.mjs prüft das mit)
+function zuordnen(z, m) {
+  const fach = (m && m.fach) || {}, alle = Object.keys(fach), ressort = z.ressort ? (fach[z.ressort] ? z.ressort : "") : alle.length === 1 ? alle[0] : "";
+  return { id: z.id, hoch: z.hoch, runter: z.runter, ...(m ? { titel: m.titel, ...(ressort ? { ressort } : { ressorts: alle }), ausgabe: m.ausgabe, ...(ressort ? { stufe: fach[ressort] } : {}), quelle: m.quelle } : {}) };
 }
 
 /* ---------- holen ---------- */
@@ -50,10 +58,10 @@ async function holen() {
     console.log(`daten/abgleich-stimmen.json: ${Object.keys(tage).length} Ausgaben mit Häkchen.`);
   } else console.log("Häkchen unverändert.");
   const titel = await meldungen(), monate = {};
-  for (const z of d.daumen || []) (monate[z.monat] ||= []).push({ id: z.id, hoch: z.hoch, runter: z.runter, ...(titel.get(z.id) || {}) });
+  for (const z of d.daumen || []) (monate[z.monat] ||= []).push(zuordnen(z, titel.get(z.id)));
   const alt2 = await readJson("daten/leser-daumen.json", {});
   if (JSON.stringify(alt2.monate || {}) !== JSON.stringify(monate)) {
-    await writeJson("daten/leser-daumen.json", { info: "Leserstimmen „relevant ja/nein“ von der Startseite: je Monat und Meldung die Zahl der Daumen hoch und runter (anonym). Geholt von werkzeuge/stimmen.mjs; Auswertung: node werkzeuge/stimmen.mjs leser", stand: d.stand, monate });
+    await writeJson("daten/leser-daumen.json", { info: "Leserstimmen „relevant ja/nein“ von der Startseite: je Monat, Meldung und Fachbereich die Zahl der Daumen hoch und runter (anonym). ressort = der Fachbereich, für den die Stimmen zählen; ressorts = ältere Stimmen zu einer Meldung, die in mehreren stand – sie zählen für keinen. Geholt von werkzeuge/stimmen.mjs; Auswertung: node werkzeuge/stimmen.mjs leser", stand: d.stand, monate });
     console.log(`daten/leser-daumen.json: ${Object.values(monate).reduce((n, l) => n + l.length, 0)} Meldungen mit Stimmen.`);
   } else console.log("Leserstimmen unverändert.");
   const antworten = Object.fromEntries(Object.entries(d.antworten || {}).sort(([a], [b]) => a.localeCompare(b)));
@@ -161,17 +169,25 @@ async function abgleich() {
 async function leser() {
   const d = await readJson("daten/leser-daumen.json", {}), monate = d.monate || {};
   const monat = wert("monat") || Object.keys(monate).sort().pop();
-  const l = (monate[monat] || []).slice();
-  if (ALS_JSON) return console.log(JSON.stringify({ monat, meldungen: l }, null, 1));
+  const l = (monate[monat] || []).filter(x => x.hoch || x.runter), summe = (m, k) => m.reduce((n, x) => n + x[k], 0);
+  const fach = Object.fromEntries(Object.keys(RESSORT).map(r => { const m = l.filter(x => x.ressort === r), hoch = summe(m, "hoch"), runter = summe(m, "runter");
+    return [r, { stimmen: { hoch, runter, meldungen: m.length }, reicht: hoch + runter >= MIN_STIMMEN, meldungen: m }]; }));
+  const ohne = l.filter(x => !RESSORT[x.ressort]);
+  if (ALS_JSON) return console.log(JSON.stringify({ monat, mindestens: MIN_STIMMEN, fachbereiche: fach, ohneFachbereich: ohne }, null, 1));
   if (!l.length) return console.log(`Keine Leserstimmen für ${monat || "diesen Monat"}.`);
-  const hoch = l.reduce((n, x) => n + x.hoch, 0), runter = l.reduce((n, x) => n + x.runter, 0);
-  console.log(`Leserstimmen ${monat}: ${l.length} Meldungen, ${hoch}× relevant, ${runter}× nicht relevant.`);
-  const zeile = x => `  ${String(x.hoch).padStart(3)}↑ ${String(x.runter).padStart(3)}↓  ${x.ausgabe || "?"} · ${RESSORT[x.ressort] || x.ressort || "?"} · ${x.stufe || "?"}: ${x.titel || x.id}`;
-  console.log("\nEher nicht relevant (mehr runter als hoch):\n" + (l.filter(x => x.runter > x.hoch).sort((a, b) => (b.runter - b.hoch) - (a.runter - a.hoch)).slice(0, 25).map(zeile).join("\n") || "  –"));
-  console.log("\nBesonders relevant:\n" + (l.filter(x => x.hoch > x.runter).sort((a, b) => (b.hoch - b.runter) - (a.hoch - a.runter)).slice(0, 15).map(zeile).join("\n") || "  –"));
+  console.log(`Leserstimmen ${monat} – jeder Fachbereich für sich. Nie zusammenzählen: Was hier unter einem Fachbereich steht, gilt nur für ihn.`);
+  const zeile = x => `  ${String(x.hoch).padStart(3)}↑ ${String(x.runter).padStart(3)}↓  ${x.ausgabe || "?"} · ${x.stufe || "?"} · ${x.quelle || "?"}: ${x.titel || x.id}`;
+  for (const [r, f] of Object.entries(fach)) {
+    const { hoch, runter, meldungen: n } = f.stimmen;
+    console.log(`\n## ${RESSORT[r]} (${r}): ${hoch + runter} Stimmen zu ${n} Meldungen, ${hoch}× relevant, ${runter}× nicht relevant${f.reicht ? "" : ` – zu wenige (mindestens ${MIN_STIMMEN}), keine Änderung vorschlagen`}`);
+    if (!n) continue;
+    console.log("Eher nicht relevant (mehr runter als hoch):\n" + (f.meldungen.filter(x => x.runter > x.hoch).sort((a, b) => (b.runter - b.hoch) - (a.runter - a.hoch)).slice(0, 25).map(zeile).join("\n") || "  –"));
+    console.log("Besonders relevant:\n" + (f.meldungen.filter(x => x.hoch > x.runter).sort((a, b) => (b.hoch - b.runter) - (a.hoch - a.runter)).slice(0, 15).map(zeile).join("\n") || "  –"));
+  }
+  if (ohne.length) console.log(`\nOhne Fachbereich: ${summe(ohne, "hoch") + summe(ohne, "runter")} Stimmen zu ${ohne.length} Meldungen, die in mehreren Fachbereichen standen. Nicht auswerten – es ist nicht bekannt, wo abgestimmt wurde.`);
 }
 
-try {
+if (/stimmen\.mjs$/i.test(process.argv[1] || "")) try {
   if (befehl === "holen") await holen();
   else if (befehl === "leser") await leser();
   else await abgleich();

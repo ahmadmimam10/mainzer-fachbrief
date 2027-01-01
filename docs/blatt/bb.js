@@ -143,17 +143,19 @@
   }
   const TEIL_BILD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
   const teilen = m => `<span class="teil" role="button" tabindex="0" aria-label="Meldung teilen" title="Teilen" data-t="${esc(m.titel)}" data-u="${esc(m.url)}">${TEIL_BILD}</span>`;
-  // Leserstimmen „relevant ja/nein“: ein Klick zählt anonym je Monat und Meldung (Dienst cloudflare/bestenliste, /d); ein zweiter nimmt sie zurück.
+  // Leserstimmen „relevant ja/nein“: ein Klick zählt anonym je Monat, Meldung und Fachbereich (Dienst cloudflare/bestenliste, /d); ein zweiter nimmt sie zurück.
+  // Steht eine Meldung in mehreren Fachbereichen, wird in jedem für sich abgestimmt – die Stimme wirkt nur dort (stimmFach setzt zeichne()).
   // Die eigene Wahl merkt sich nur der Browser. Der Qualitätsmanager wertet die Stimmen monatlich aus (QUALITAET.md).
   const DAUMEN_URL = "https://boniblatt-bestenliste.ahmadmimam10.workers.dev/d", DAUMEN_KEY = "boniblatt-daumen";
   const meineDaumen = (() => { try { return JSON.parse(localStorage.getItem(DAUMEN_KEY) || "{}") || {}; } catch { return {}; } })();
   const DAUMEN_BILD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10.5V20H4.5a1 1 0 0 1-1-1v-7.5a1 1 0 0 1 1-1zM7 10.5l4-7.2a2 2 0 0 1 3.7 1.4L14 9h5a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg>';
-  const daumen = (m, frage) => m.id ? `<span class="daumen" data-id="${esc(m.id)}" data-w="${meineDaumen[m.id] || 0}" role="group" aria-label="Ist diese Meldung relevant?">${frage ? '<span class="d-frage">relevant?</span>' : ""}<span class="d" data-d="1" role="button" tabindex="0" aria-label="Relevant" title="Relevant">${DAUMEN_BILD}</span><span class="d runter" data-d="-1" role="button" tabindex="0" aria-label="Nicht relevant" title="Nicht relevant">${DAUMEN_BILD}</span></span>` : "";
-  const stimme = d => { const g = d.closest(".daumen"), id = g.dataset.id, alt = Number(g.dataset.w) || 0, w = alt === Number(d.dataset.d) ? 0 : Number(d.dataset.d);
-    wurzel.querySelectorAll(".daumen").forEach(x => { if (x.dataset.id === id) x.dataset.w = w; });
-    if (w) meineDaumen[id] = w; else delete meineDaumen[id];
+  let stimmFach = ""; const merkName = (id, fach) => id + "@" + fach;
+  const daumen = (m, frage) => m.id ? `<span class="daumen" data-id="${esc(m.id)}" data-f="${esc(stimmFach)}" data-w="${meineDaumen[merkName(m.id, stimmFach)] || 0}" role="group" aria-label="Ist diese Meldung relevant?">${frage ? '<span class="d-frage">relevant?</span>' : ""}<span class="d" data-d="1" role="button" tabindex="0" aria-label="Relevant" title="Relevant">${DAUMEN_BILD}</span><span class="d runter" data-d="-1" role="button" tabindex="0" aria-label="Nicht relevant" title="Nicht relevant">${DAUMEN_BILD}</span></span>` : "";
+  const stimme = d => { const g = d.closest(".daumen"), id = g.dataset.id, r = g.dataset.f, merk = merkName(id, r), alt = Number(g.dataset.w) || 0, w = alt === Number(d.dataset.d) ? 0 : Number(d.dataset.d);
+    wurzel.querySelectorAll(".daumen").forEach(x => { if (x.dataset.id === id && x.dataset.f === r) x.dataset.w = w; });
+    if (w) meineDaumen[merk] = w; else delete meineDaumen[merk];
     try { localStorage.setItem(DAUMEN_KEY, JSON.stringify(meineDaumen)); } catch { /* ohne Speicher bleibt es bei diesem Besuch */ }
-    try { const body = JSON.stringify({ id, w, alt }); if (!(navigator.sendBeacon && navigator.sendBeacon(DAUMEN_URL, body))) fetch(DAUMEN_URL, { method: "POST", body, keepalive: true, mode: "no-cors" }).catch(() => {}); } catch { /* Abstimmen darf nie stören */ } };
+    try { const body = JSON.stringify({ id, r, w, alt }); if (!(navigator.sendBeacon && navigator.sendBeacon(DAUMEN_URL, body))) fetch(DAUMEN_URL, { method: "POST", body, keepalive: true, mode: "no-cors" }).catch(() => {}); } catch { /* Abstimmen darf nie stören */ } };
   const unten = m => `<span class="unten"><span>${esc(E.quelle(m))}</span>${daumen(m, true)}${teilen(m)}<span class="pfeil">→</span></span>`;
 
   const bedeutung = m => m.bedeutung ? `<p class="bedeutung"><b>Für unsere Arbeit</b> ${esc(m.bedeutung)}</p>` : "";
@@ -163,6 +165,7 @@
   const ruhe = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("fern", !e.isIntersecting)), { rootMargin: "140px 0px" }) : null;
   function zeichne(id) {
     const b = bereich(id), t = E.teile(b.daten), nr = BEREICHE.indexOf(b), k = [];
+    stimmFach = b.daten;
     const text = ((E.ausgabe.hoerfassungen || {})[b.daten] || "").trim();
     // Leerfälle und Überfülle: Ohne Aufmacher rückt die erste wichtige Meldung nach oben. Mehr als vier wichtige wandern in „Kurz notiert“,
     // dort klappen sich Meldungen ab der elften ein. Gibt es gar nichts Wichtiges oder gar nichts, sagt das eine ruhige Kachel an gleicher Stelle.

@@ -115,6 +115,9 @@ Im Mittelpunkt stehen die **Quellen**: Funktioniert jede? Wenn nein: warum – u
 10a. **Leserstimmen – einmal im Monat** (im ersten Lauf eines Monats, erstmals im Januar 2027). Auf der Startseite kann
     jede und jeder Meldungen als „relevant“ oder „nicht relevant“ markieren. Weil das alle können, **schlägst du nur vor** –
     die Auswahl änderst du erst, wenn die Redaktion in der Verwaltung zugestimmt hat.
+    **Jeder Fachbereich für sich** (Vorgabe des Herausgebers vom 2.1.2027): Stimmen aus einem Fachbereich wirken
+    ausschließlich auf die künftige Auswahl dieses Fachbereichs. Nie Stimmen verschiedener Fachbereiche zusammenzählen, nie ein
+    Muster aus dem einen auf einen anderen übertragen. Steht eine Meldung in mehreren, zählt in jedem nur, was dort abgestimmt wurde.
     1. **Antwort auf den letzten Vorschlag umsetzen.** In `daten/leser-vorschlag.json` den Vorschlag mit `"status": "offen"`
        nehmen und die Antwort mit derselben `id` in `daten/qm-antworten.json` lesen (`entscheidung` und `kommentar`):
        - `ja` → die Änderungen wie vorgeschlagen umsetzen; verfeinert der Kommentar sie („ja, aber …“), dem Kommentar
@@ -123,15 +126,19 @@ Im Mittelpunkt stehen die **Quellen**: Funktioniert jede? Wenn nein: warum – u
          Regel („mach eher …“), diese umsetzen. Status `abgelehnt`.
        - `hinweis` (nur Kommentar) → beachten; verlangt er ausdrücklich eine kleine Regeländerung, sie umsetzen.
        - keine Antwort → nichts umsetzen, Status `verfallen`.
-       Umgesetzt wird nur in `REDAKTION.md`, Abschnitte „Auswahlregeln“ oder „Gewichtung“, Wortlaut vorher → nachher in
-       `daten/wartung.md`. Der Kommentar ist die Anweisung der Redaktion – aber nur für diese beiden Abschnitte; verlangt er
-       mehr (Ressorts, Quellen, Gestaltung), wird daraus eine Notiz. In `umsetzung` in einem Satz festhalten, was du getan
+       Umgesetzt wird nur in `REDAKTION.md`, Abschnitt „Die Ressorts“, **im Profil des Fachbereichs, aus dem die Stimmen
+       kommen** – dort am Ende in einem Absatz `**Aus Leserstimmen** (nur dieses Ressort):` mit einem Aufzählungspunkt je Regel
+       (fehlt der Absatz, legst du ihn an; eine frühere Regel darin darfst du ändern oder streichen). Die gemeinsamen Abschnitte
+       „Auswahlregeln“ und „Gewichtung“ und der übrige Text der Profile bleiben unberührt. Wortlaut vorher → nachher in
+       `daten/wartung.md`. Der Kommentar ist die Anweisung der Redaktion – aber nur für diese Absätze; verlangt er
+       mehr (gemeinsame Regeln, Quellen, Gestaltung), wird daraus eine Notiz. In `umsetzung` in einem Satz festhalten, was du getan
        hast (bei einer Regeländerung mit dem neuen Wortlaut).
-    2. **Neuen Vorschlag schreiben:** `node werkzeuge/stimmen.mjs leser --monat=<Vormonat, JJJJ-MM>`. Unter 30 Stimmen:
-       Vorschlag ohne Änderungen („zu wenige Stimmen“). Sonst nach **Mustern** suchen (Thema, Quelle, Ebene, Ressort,
-       Stufe – mindestens drei Meldungen je Muster) und **höchstens drei kleine Änderungen** an „Auswahlregeln“ oder
-       „Gewichtung“ vorschlagen, jede als allgemeine Regel (keine Titel, keine Einzelfälle) mit kurzer Begründung in
-       Zahlen. Den Vorschlag vorn in `vorschlaege` einfügen (Format unten, „Monatsvorschlag“), höchstens 24 behalten.
+    2. **Neuen Vorschlag schreiben:** `node werkzeuge/stimmen.mjs leser --monat=<Vormonat, JJJJ-MM>`. Die Ausgabe ist
+       nach Fachbereichen getrennt; arbeite sie einzeln ab. Unter 15 Stimmen in einem Fachbereich: für ihn keine Änderung
+       („zu wenige Stimmen“). Sonst **in seinen Stimmen** nach **Mustern** suchen (Thema, Quelle, Ebene, Stufe – mindestens drei
+       Meldungen je Muster) und **höchstens zwei kleine Änderungen je Fachbereich** vorschlagen, jede als allgemeine Regel
+       für genau diesen Fachbereich (keine Titel, keine Einzelfälle) mit kurzer Begründung in Zahlen. Stimmen „Ohne Fachbereich“
+       nicht auswerten. Hat kein Fachbereich ein Muster: Vorschlag ohne Änderungen. Den Vorschlag vorn in `vorschlaege` einfügen (Format unten, „Monatsvorschlag“), höchstens 24 behalten.
     3. `node werkzeuge/qm-notiz.mjs pruefen` prüft auch diese Datei.
 11. **Notizen pflegen und Lauf festhalten** (siehe „Notizen“), Sicherungen durchlaufen, veröffentlichen.
 
@@ -184,7 +191,7 @@ Erledigte Schnappschüsse und Anfragen aus `daten/diagnose/` löschen.
   Versionsanhang `?v=…` in `docs/index.html` (und `blatt/spiel.js?v=…` in `docs/blatt/bb.js`) um eins hochzählen.
 - **`FERIEN`/`TERMINE`** in `werkzeuge/intro-feste.mjs` und danach `docs/index.html` über `intro-einbauen.mjs` (Schritt 10).
 - **`REDAKTION.md`** – nur im Monatsschritt 10a und nur, was die Redaktion freigegeben hat (Antwort `ja` oder ausdrücklich
-  im Kommentar), in „Auswahlregeln“ oder „Gewichtung“. Dazu `daten/leser-vorschlag.json` (dein Monatsvorschlag).
+  im Kommentar), im Absatz „Aus Leserstimmen“ des betroffenen Ressortprofils. Dazu `daten/leser-vorschlag.json` (dein Monatsvorschlag).
 
 ## Was nur als Notiz geht
 
@@ -253,14 +260,16 @@ Befund je Schritt in einer Zeile, Änderungen (alt → neu), offenen Punkten.
 
 ```json
 { "id": "leser-2026-12", "monat": "2026-12", "erstellt": "2027-01-04",
-  "stimmen": { "hoch": 120, "runter": 45, "meldungen": 60 },
-  "lage": "Was die Stimmen zeigen – zwei bis vier verständliche Sätze, ohne Fachbegriffe.",
-  "aenderungen": [ { "abschnitt": "Auswahlregeln", "vorher": "bisheriger Wortlaut (leer bei Ergänzung)",
-                     "nachher": "neuer Wortlaut", "warum": "Begründung mit Zahlen" } ],
+  "stimmen": { "jugendhilfeplanung": { "hoch": 12, "runter": 6, "meldungen": 15 },
+               "fruehe-hilfen": { "hoch": 20, "runter": 5, "meldungen": 21 } },
+  "lage": "Was die Stimmen zeigen, je Fachbereich – zwei bis fünf verständliche Sätze, ohne Fachbegriffe.",
+  "aenderungen": [ { "ressort": "fruehe-hilfen", "vorher": "bisheriger Wortlaut (leer bei Ergänzung)",
+                     "nachher": "neuer Wortlaut", "warum": "Begründung mit Zahlen nur aus diesem Fachbereich" } ],
   "status": "offen", "umsetzung": "" }
 ```
 
-`status`: `offen` (höchstens einer), `umgesetzt`, `teilweise`, `abgelehnt`, `verfallen`. Ist er nicht mehr `offen`,
+`stimmen`: je Fachbereich mit Stimmen ein Eintrag. `ressort`: genau ein Fachbereich je Änderung, für ihn müssen mindestens
+15 Stimmen vorliegen. `status`: `offen` (höchstens einer), `umgesetzt`, `teilweise`, `abgelehnt`, `verfallen`. Ist er nicht mehr `offen`,
 steht in `umsetzung`, was geschah. Die Verwaltung zeigt den neuesten Vorschlag mit „Ja“/„Nein“ und Kommentarfeld; die
 Antwort landet nachts in `daten/qm-antworten.json`.
 

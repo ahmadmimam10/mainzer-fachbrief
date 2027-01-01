@@ -1,6 +1,6 @@
 {
- "info": "Leserstimmen „relevant ja/nein“ von der Startseite: je Monat und Meldung die Zahl der Daumen hoch und runter (anonym). Geholt von werkzeuge/stimmen.mjs; Auswertung: node werkzeuge/stimmen.mjs leser",
- "stand": "2026-12-22T17:57:09.816Z",
+ "info": "Leserstimmen „relevant ja/nein“ von der Startseite: je Monat, Meldung und Fachbereich die Zahl der Daumen hoch und runter (anonym). ressort = der Fachbereich, für den die Stimmen zählen; ressorts = ältere Stimmen zu einer Meldung, die in mehreren stand – sie zählen für keinen. Geholt von werkzeuge/stimmen.mjs; Auswertung: node werkzeuge/stimmen.mjs leser",
+ "stand": "2027-01-01T23:19:52.172Z",
  "monate": {
   "2026-11": [
    {
@@ -8,9 +8,11 @@
     "hoch": 1,
     "runter": 0,
     "titel": "31,7 Millionen Euro für Mainzer Schulen aus dem Startchancen-Programm",
-    "ressort": "quartiersmanagement",
+    "ressorts": [
+     "jugendhilfeplanung",
+     "quartiersmanagement"
+    ],
     "ausgabe": "2026-11-20",
-    "stufe": "kurz",
     "quelle": "stadt-mainz"
    },
    {
@@ -28,9 +30,11 @@
     "hoch": 1,
     "runter": 0,
     "titel": "Mainzer Haushalt: Krach in der Koalition und mit OB Haase",
-    "ressort": "quartiersmanagement",
+    "ressorts": [
+     "jugendhilfeplanung",
+     "quartiersmanagement"
+    ],
     "ausgabe": "2026-11-23",
-    "stufe": "aufmacher",
     "quelle": "az"
    },
    {
@@ -38,9 +42,11 @@
     "hoch": 1,
     "runter": 0,
     "titel": "Bündnis aus Rheinland-Pfalz erhält den Deutschen Kita-Preis",
-    "ressort": "fruehe-hilfen",
+    "ressorts": [
+     "jugendhilfeplanung",
+     "fruehe-hilfen"
+    ],
     "ausgabe": "2026-11-27",
-    "stufe": "wichtig",
     "quelle": "az"
    },
    {
@@ -98,9 +104,11 @@
     "hoch": 1,
     "runter": 0,
     "titel": "Jugendhilfeausschuss: „GlobalKids“ übernehmen Trägerschaft der Krippe „Pusteblume“",
-    "ressort": "fruehe-hilfen",
+    "ressorts": [
+     "jugendhilfeplanung",
+     "fruehe-hilfen"
+    ],
     "ausgabe": "2026-11-23",
-    "stufe": "wichtig",
     "quelle": "az"
    },
    {
@@ -158,9 +166,11 @@
     "hoch": 1,
     "runter": 0,
     "titel": "Kabinett beschließt Reform des Unterhaltsvorschusses",
-    "ressort": "fruehe-hilfen",
+    "ressorts": [
+     "jugendhilfeplanung",
+     "fruehe-hilfen"
+    ],
     "ausgabe": "2026-11-20",
-    "stufe": "kurz",
     "quelle": "bmbfsfj"
    },
    {
@@ -248,9 +258,11 @@
     "hoch": 1,
     "runter": 0,
     "titel": "Kreuznacher Diakonie: Studie deckt 242 Fälle sexualisierter Gewalt in Heimen auf",
-    "ressort": "fruehe-hilfen",
+    "ressorts": [
+     "jugendhilfeplanung",
+     "fruehe-hilfen"
+    ],
     "ausgabe": "2026-11-20",
-    "stufe": "wichtig",
     "quelle": "swr"
    },
    {
@@ -340,9 +352,12 @@
     "hoch": 1,
     "runter": 0,
     "titel": "Landeshaushalt: Regierung plant neue Kredite und Griff in die Rücklagen",
-    "ressort": "drogenhilfe",
+    "ressorts": [
+     "jugendhilfeplanung",
+     "quartiersmanagement",
+     "drogenhilfe"
+    ],
     "ausgabe": "2026-12-16",
-    "stufe": "kurz",
     "quelle": "az"
    },
    {
@@ -350,9 +365,11 @@
     "hoch": 1,
     "runter": 0,
     "titel": "Caritas und Diakonie: Die Not nimmt weiter zu",
-    "ressort": "fruehe-hilfen",
+    "ressorts": [
+     "jugendhilfeplanung",
+     "fruehe-hilfen"
+    ],
     "ausgabe": "2026-12-15",
-    "stufe": "wichtig",
     "quelle": "sozial-de"
    },
    {
@@ -380,9 +397,11 @@
     "hoch": 1,
     "runter": 0,
     "titel": "Bundesregierung hält an Altersgrenze für Social Media fest",
-    "ressort": "fruehe-hilfen",
+    "ressorts": [
+     "jugendhilfeplanung",
+     "fruehe-hilfen"
+    ],
     "ausgabe": "2026-12-11",
-    "stufe": "wichtig",
     "quelle": "bundestag"
    },
    {
@@ -450,9 +469,11 @@
     "hoch": 1,
     "runter": 0,
     "titel": "Eltern sein und Abhängigkeitserkrankung: Herausforderungen im Alltag mit Kindern",
-    "ressort": "drogenhilfe",
+    "ressorts": [
+     "fruehe-hilfen",
+     "drogenhilfe"
+    ],
     "ausgabe": "2026-12-15",
-    "stufe": "wichtig",
     "quelle": "konturen"
    },
    {
@@ -510,9 +531,11 @@
     "hoch": 1,
     "runter": 0,
     "titel": "Reform von Elterngeld und Mutterschutz: Bundesregierung legt Gesetzentwurf vor",
-    "ressort": "fruehe-hilfen",
+    "ressorts": [
+     "jugendhilfeplanung",
+     "fruehe-hilfen"
+    ],
     "ausgabe": "2026-12-15",
-    "stufe": "wichtig",
     "quelle": "bundestag"
    },
    {
@@ -560,9 +583,11 @@
     "hoch": 2,
     "runter": 0,
     "titel": "Mainz will soziale Angebote in den Stadtteilen besser vernetzen",
-    "ressort": "quartiersmanagement",
+    "ressorts": [
+     "jugendhilfeplanung",
+     "quartiersmanagement"
+    ],
     "ausgabe": "2026-12-18",
-    "stufe": "aufmacher",
     "quelle": "az"
    },
    {
@@ -570,9 +595,11 @@
     "hoch": 2,
     "runter": 0,
     "titel": "Land steigert im Doppelhaushalt 2027/2028 die Bildungsausgaben deutlich",
-    "ressort": "fruehe-hilfen",
+    "ressorts": [
+     "jugendhilfeplanung",
+     "fruehe-hilfen"
+    ],
     "ausgabe": "2026-12-18",
-    "stufe": "wichtig",
     "quelle": "bm-rlp"
    },
    {
@@ -620,9 +647,11 @@
     "hoch": 1,
     "runter": 0,
     "titel": "Stadt Mainz legt Schutzkonzept gegen Gewalt in Kitas vor",
-    "ressort": "fruehe-hilfen",
+    "ressorts": [
+     "jugendhilfeplanung",
+     "fruehe-hilfen"
+    ],
     "ausgabe": "2026-12-08",
-    "stufe": "aufmacher",
     "quelle": "az"
    },
    {
@@ -630,9 +659,11 @@
     "hoch": 3,
     "runter": 0,
     "titel": "Sinkende Kinderzahlen: Chance für bessere Kitas und mehr Personal",
-    "ressort": "fruehe-hilfen",
+    "ressorts": [
+     "jugendhilfeplanung",
+     "fruehe-hilfen"
+    ],
     "ausgabe": "2026-12-18",
-    "stufe": "aufmacher",
     "quelle": "jugendhilfeportal"
    },
    {
@@ -640,9 +671,11 @@
     "hoch": 2,
     "runter": 0,
     "titel": "Pflegeeltern bei der Elterngeldreform erneut nicht anspruchsberechtigt",
-    "ressort": "fruehe-hilfen",
+    "ressorts": [
+     "jugendhilfeplanung",
+     "fruehe-hilfen"
+    ],
     "ausgabe": "2026-12-01",
-    "stufe": "kurz",
     "quelle": "igfh"
    },
    {
@@ -650,9 +683,11 @@
     "hoch": 1,
     "runter": 0,
     "titel": "Alleinerziehende lehnen Einkommensgrenze beim Unterhaltsvorschuss ab",
-    "ressort": "fruehe-hilfen",
+    "ressorts": [
+     "jugendhilfeplanung",
+     "fruehe-hilfen"
+    ],
     "ausgabe": "2026-12-10",
-    "stufe": "wichtig",
     "quelle": "jugendhilfeportal"
    },
    {
@@ -680,9 +715,11 @@
     "hoch": 3,
     "runter": 0,
     "titel": "Kinderschutzorganisationen warnen vor gesetzlichem Vorrang von Regelangeboten vor individuellen Hilfen",
-    "ressort": "fruehe-hilfen",
+    "ressorts": [
+     "jugendhilfeplanung",
+     "fruehe-hilfen"
+    ],
     "ausgabe": "2026-12-14",
-    "stufe": "wichtig",
     "quelle": "jugendhilfeportal"
    },
    {
@@ -730,9 +767,12 @@
     "hoch": 1,
     "runter": 0,
     "titel": "Neue Kita an der Alten Waggonfabrik in Mombach: 85 Plätze entstehen",
-    "ressort": "quartiersmanagement",
+    "ressorts": [
+     "jugendhilfeplanung",
+     "fruehe-hilfen",
+     "quartiersmanagement"
+    ],
     "ausgabe": "2026-12-21",
-    "stufe": "wichtig",
     "quelle": "merkurist"
    },
    {
@@ -760,9 +800,11 @@
     "hoch": 1,
     "runter": 0,
     "titel": "EU verhängt 1,91 Milliarden Euro Strafe gegen TikTok wegen Suchtgefahr",
-    "ressort": "drogenhilfe",
+    "ressorts": [
+     "fruehe-hilfen",
+     "drogenhilfe"
+    ],
     "ausgabe": "2026-12-18",
-    "stufe": "wichtig",
     "quelle": "dlf"
    },
    {
@@ -790,9 +832,11 @@
     "hoch": 1,
     "runter": 0,
     "titel": "Kleine Anfrage der AfD zum Unterhaltsvorschuss in den Jahren 2020 bis 2026",
-    "ressort": "fruehe-hilfen",
+    "ressorts": [
+     "jugendhilfeplanung",
+     "fruehe-hilfen"
+    ],
     "ausgabe": "2026-12-15",
-    "stufe": "kurz",
     "quelle": "bundestag"
    },
    {

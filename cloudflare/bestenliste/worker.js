@@ -23,7 +23,7 @@
 //     bei einem einzelnen Tag (von = bis) dazu „stunden“: Aufrufe und Klicks je Stunde, sofern es für den Tag schon Stundenzähler gibt
 //   GET /admin/merk → { aus: [Kennungen] } · POST /admin/merk { id, aus: true|false } – welche Notizen des Qualitätsmanagers ausgeblendet sind
 //   GET /admin/wahl → { tage: { JJJJ-MM-TT: {…} } } · POST /admin/wahl { tag, stimmen: [...] } – Häkchen im Vergleich Claude ↔ DeepSeek
-//   GET /admin/daumen → { monate: { JJJJ-MM: [{ id, hoch, runter }] } } – Leserstimmen „relevant ja/nein“
+//   GET /admin/daumen → { monate: { JJJJ-MM: [{ id, ressort, hoch, runter }] } } – Leserstimmen „relevant ja/nein“
 //   GET /admin/antwort → { antworten: { id: {…} } } · POST /admin/antwort { id, entscheidung: "ja" | "nein" | "hinweis", kommentar }
 //     – deine Antwort auf einen Vorschlag des Qualitätsmanagers (daten/leser-vorschlag.json); er liest sie im nächsten Monatslauf
 //   GET /admin/podcast → { themen: [{ id, thema, anweisungen, gast?, eigenerGast?, gastStimme?, minuten?, erstellt, geaendert }], aussetzen: [Montage], grenzen: { thema, anweisungen, eigenerGast }, dienst: 3 }
@@ -40,8 +40,9 @@
 // Umweg für den Quellenabruf: GET /hol?u=<Adresse einer Quelle> – siehe UMWEG weiter unten.
 // Ersatz-Zeitgeber für den Quellenabruf: läuft alle 30 Minuten von selbst, GET /zeitgeber zeigt seinen letzten Blick – siehe weiter unten.
 //
-// Leserstimmen (docs/blatt/daumen.js): POST /d → { id: Meldung, w: 1 | -1 | 0, alt: 1 | -1 | 0 } – zählt je Monat und Meldung hoch
-//   bzw. um (alt → w). Gespeichert werden nur Monat, Meldung und die beiden Zahlen – keine Adresse, keine Kennung.
+// Leserstimmen (docs/blatt/daumen.js): POST /d → { id: Meldung, r: Fachbereich, w: 1 | -1 | 0, alt: 1 | -1 | 0 } – zählt je Monat, Meldung und
+//   Fachbereich hoch bzw. um (alt → w). Gespeichert werden nur Monat, Meldung, Fachbereich und die beiden Zahlen – keine Adresse, keine Kennung.
+//   In der Tabelle steht beides in der Spalte id („Meldung@Fachbereich“); Stimmen bis Anfang Januar 2027 haben nur die Meldung.
 //
 // Ausfuhr für GitHub (.github/workflows/stimmen.yml): GET /ausfuhr → { stand, wahl, daumen, antworten, podcast, podcastAussetzen } – nur lesen. Bewusst ohne
 //   Schlüssel: Dieselben Daten liegen danach ohnehin im öffentlichen Repository (daten/abgleich-stimmen.json, daten/leser-daumen.json,
@@ -190,9 +191,10 @@ async function daumen(anfrage, env, herkunft, text) {
   if (!d || typeof d !== "object" || !MELDUNG.test(String(d.id)) || zuViel(anfrage.headers.get("CF-Connecting-IP") || "?")) return;
   const w = Number(d.w), alt = Number(d.alt);
   if (![1, -1, 0].includes(w) || ![1, -1, 0].includes(alt) || w === alt) return;
+  const id = RESSORTS.includes(d.r) ? `${d.id}@${d.r}` : d.id;
   const monat = herkunft.startsWith("http://") ? "test" : heute().slice(0, 7), sql = [];
-  if (alt) sql.push(env.DB.prepare(`UPDATE daumen SET ${alt > 0 ? "hoch = MAX(0, hoch - 1)" : "runter = MAX(0, runter - 1)"} WHERE monat = ?1 AND id = ?2`).bind(monat, d.id));
-  if (w) sql.push(env.DB.prepare(`INSERT INTO daumen (monat, id, hoch, runter) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(monat, id) DO UPDATE SET ${w > 0 ? "hoch = hoch + 1" : "runter = runter + 1"}`).bind(monat, d.id, w > 0 ? 1 : 0, w < 0 ? 1 : 0));
+  if (alt) sql.push(env.DB.prepare(`UPDATE daumen SET ${alt > 0 ? "hoch = MAX(0, hoch - 1)" : "runter = MAX(0, runter - 1)"} WHERE monat = ?1 AND id = ?2`).bind(monat, id));
+  if (w) sql.push(env.DB.prepare(`INSERT INTO daumen (monat, id, hoch, runter) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(monat, id) DO UPDATE SET ${w > 0 ? "hoch = hoch + 1" : "runter = runter + 1"}`).bind(monat, id, w > 0 ? 1 : 0, w < 0 ? 1 : 0));
   if (sql.length) await env.DB.batch(sql);
 }
 
@@ -232,7 +234,7 @@ async function podcastLesen(env) {
 }
 async function daumenLesen(env, ab) {
   const r = await env.DB.prepare("SELECT monat, id, hoch, runter FROM daumen WHERE monat != 'test' AND monat >= ?1 ORDER BY monat, id").bind(ab).all();
-  return r.results || [];
+  return (r.results || []).map(z => { const [id, ressort] = String(z.id).split("@"); return { monat: z.monat, id, ...(ressort ? { ressort } : {}), hoch: z.hoch, runter: z.runter }; });
 }
 function wahlPruefen(d) {
   if (!d || typeof d !== "object" || !TAG.test(String(d.tag)) || !Array.isArray(d.stimmen) || d.stimmen.length > 300) return null;
@@ -361,7 +363,7 @@ async function verwaltung(anfrage, env, url, kopf) {
   }
   if (url.pathname === "/admin/daumen") {
     const ab = new Date(Date.now() - 62 * 864e5).toISOString().slice(0, 7), monate = {};
-    for (const z of await daumenLesen(env, ab)) (monate[z.monat] ||= []).push({ id: z.id, hoch: z.hoch, runter: z.runter });
+    for (const z of await daumenLesen(env, ab)) (monate[z.monat] ||= []).push({ id: z.id, ...(z.ressort ? { ressort: z.ressort } : {}), hoch: z.hoch, runter: z.runter });
     return antwort({ monate }, 200, kopf);
   }
   if (url.pathname !== "/admin/statistik") return antwort({ fehler: "Unbekannt." }, 404, kopf);

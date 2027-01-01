@@ -104,6 +104,10 @@ wirkt, zeigt der Zustand erst nach dem nächsten Abruf (GitHub Actions, alle dre
 
 ## Die Ressorts
 
+Jedes Profil gilt nur für sein Ressort. Endet ein Profil mit dem Absatz **„Aus Leserstimmen“**, stehen dort Regeln, die aus den
+Stimmen der Leser:innen **dieses** Fachbereichs entstanden und vom Herausgeber freigegeben sind. Sie gelten nur hier und ändern
+nichts an der Auswahl der anderen Ressorts – auch nicht, wenn dieselbe Meldung für mehrere infrage kommt.
+
 ### 1. Jugendhilfeplanung (`jugendhilfeplanung`)
 Leser:in ist Jugendhilfeplaner:in der Stadt Mainz. Fachlicher Fokus: Jugendhilfeplanung, Kinder- und
 Jugendhilfe sowie Leistungen und Aufgaben nach dem SGB VIII – strategisch, planerisch, verwaltungsbezogen.

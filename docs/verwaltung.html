@@ -305,6 +305,7 @@ button.leicht[aria-pressed=true]{background:var(--tinte);color:var(--hell);box-s
 .haken li::after{content:"";position:absolute;left:5.2px;top:calc(.14em + 5.4px);width:8px;height:4.5px;border:solid #2f6341;border-width:0 0 1.8px 1.8px;rotate:-45deg}
 .stimmen{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 30px;margin-top:14px}
 .stimmen h4{margin:0;font-size:13px;font-weight:650;color:var(--leise)}
+.fachst{margin-top:20px;padding-top:16px;border-top:1px solid rgba(31,28,24,.1)}.fachst .fachname{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin:0;font-size:16px;font-weight:650}.fachst .fachname span{font-size:13.5px;font-weight:450;color:var(--leise)}
 .stimmen ol{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:14.5px;line-height:1.35}
 .stimmen li{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:10px;align-items:baseline}
 .stimmen li b{font-weight:650;font-variant-numeric:tabular-nums;color:var(--leise);font-size:13px;white-space:nowrap}
@@ -564,7 +565,7 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
 
 <section id="leser">
   <h2>Leserstimmen</h2>
-  <p class="unter">Auf der Startseite kann jede und jeder eine Meldung als „relevant“ oder „nicht relevant“ markieren. Einmal im Monat wertet der Qualitätsmanager das aus und schlägt hier vor, was er an der Auswahl ändern würde. Geändert wird nur, was du freigibst.</p>
+  <p class="unter">Auf der Startseite kann jede und jeder eine Meldung als „relevant“ oder „nicht relevant“ markieren. Die Stimme zählt nur für den Fachbereich, in dem sie abgegeben wurde. Einmal im Monat wertet der Qualitätsmanager das aus und schlägt hier je Fachbereich vor, was er an der Auswahl ändern würde. Geändert wird nur, was du freigibst.</p>
   <div id="l-inhalt"><div class="karte"><p class="leer">Lädt …</p></div></div>
 </section>
 
@@ -814,25 +815,29 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
   const STATUS_V = { offen: "wartet auf deine Antwort", umgesetzt: "umgesetzt", teilweise: "teilweise umgesetzt", abgelehnt: "nicht umgesetzt", verfallen: "ohne Antwort verfallen" };
   const monatText = m => new Date(m + "-15T12:00:00").toLocaleDateString("de-DE", { month: "long", year: "numeric" });
   function leserMalen() {
-    const { vor, daumen, titel } = LESER, monate = (daumen && daumen.monate) || {}, jetzt = HEUTE.slice(0, 7);
-    const monat = (monate[jetzt] || []).length ? jetzt : Object.keys(monate).sort().pop() || jetzt, l = monate[monat] || [];
+    const { vor, daumen, info } = LESER, monate = (daumen && daumen.monate) || {}, jetzt = HEUTE.slice(0, 7);
+    const monat = (monate[jetzt] || []).length ? jetzt : Object.keys(monate).sort().pop() || jetzt, l = (monate[monat] || []).filter(x => x.hoch || x.runter);
     const hoch = l.reduce((n, x) => n + x.hoch, 0), runter = l.reduce((n, x) => n + x.runter, 0);
-    const zeile = x => `<li><b>${x.hoch}↑ ${x.runter}↓</b><span>${esc(titel.get(x.id) || "Meldung " + x.id)}</span></li>`;
-    const schlecht = l.filter(x => x.runter > x.hoch).sort((a, b) => (b.runter - b.hoch) - (a.runter - a.hoch)).slice(0, 6), gut = l.filter(x => x.hoch > x.runter).sort((a, b) => (b.hoch - b.runter) - (a.hoch - a.runter)).slice(0, 6);
-    const stimmenKarte = `<div class="karte breit"><h3>${esc(monatText(monat))}</h3>${l.length ? `<p style="margin:0;font-size:15px">${hoch + runter} Stimmen zu ${l.length} Meldungen · ${hoch}× relevant · ${runter}× nicht relevant</p>
-      <div class="stimmen"><div><h4>Eher nicht relevant</h4><ol>${schlecht.map(zeile).join("") || '<li><b></b><span class="leer">–</span></li>'}</ol></div><div><h4>Besonders relevant</h4><ol>${gut.map(zeile).join("") || '<li><b></b><span class="leer">–</span></li>'}</ol></div></div>`
+    const zeile = x => `<li><b>${x.hoch}↑ ${x.runter}↓</b><span>${esc((info.get(x.id) || {}).titel || "Meldung " + x.id)}</span></li>`;
+    // Jede Stimme gehört zu dem Fachbereich, in dem sie abgegeben wurde. Ältere (bis Anfang Januar 2027) nennen ihn nicht: Stand die Meldung nur in einem, ist er klar; sonst zählen sie nirgends.
+    const fachVon = x => { if (x.ressort) return x.ressort; const f = (info.get(x.id) || {}).fach; return f && f.size === 1 ? [...f][0] : ""; };
+    const liste = (kopf, m) => `<div><h4>${kopf}</h4><ol>${m.slice(0, 4).map(zeile).join("") || '<li><b></b><span class="leer">–</span></li>'}</ol></div>`;
+    const fachKarte = ([r, name]) => { const m = l.filter(x => fachVon(x) === r), h = m.reduce((n, x) => n + x.hoch, 0), u = m.reduce((n, x) => n + x.runter, 0);
+      return `<div class="fachst"><h4 class="fachname">${name}<span>${m.length ? `${h + u} ${h + u === 1 ? "Stimme" : "Stimmen"} · ${h}× relevant · ${u}× nicht` : "noch keine Stimmen"}</span></h4>${m.length ? `<div class="stimmen">${liste("Eher nicht relevant", m.filter(x => x.runter > x.hoch).sort((a, b) => (b.runter - b.hoch) - (a.runter - a.hoch)))}${liste("Besonders relevant", m.filter(x => x.hoch > x.runter).sort((a, b) => (b.hoch - b.runter) - (a.hoch - a.runter)))}</div>` : ""}</div>`; };
+    const ohne = l.filter(x => !RESSORT[fachVon(x)]).reduce((n, x) => n + x.hoch + x.runter, 0);
+    const stimmenKarte = `<div class="karte breit"><h3>${esc(monatText(monat))}</h3>${l.length ? `<p style="margin:0;font-size:15px">${hoch + runter} Stimmen zu ${l.length} Meldungen · ${hoch}× relevant · ${runter}× nicht relevant</p>${Object.entries(RESSORT).map(fachKarte).join("")}${ohne ? `<p class="klein" style="margin-top:16px">${ohne === 1 ? "1 ältere Stimme gilt einer Meldung, die in mehreren Fachbereichen stand, und zählt" : `${ohne} ältere Stimmen gelten Meldungen, die in mehreren Fachbereichen standen, und zählen`} für keinen.</p>` : ""}`
       : `<p class="leer">Noch keine Stimmen in diesem Monat.</p>`}</div>`;
     const alle = (vor && vor.vorschlaege) || [], v = alle[0], a = v && ANTWORTEN[v.id];
     let vorschlag;
     if (!v) vorschlag = `<div class="karte breit"><h3>Vorschlag des Qualitätsmanagers</h3><p class="leer">Noch kein Vorschlag. Ab Januar 2027 wertet er jeden Monat die Stimmen des Vormonats aus und schlägt hier vor, was er an der Auswahl ändern würde. Du sagst Ja oder Nein und kannst einen Kommentar schreiben; im nächsten Monat setzt er um, was du freigegeben hast.</p></div>`;
     else {
-      const aend = (v.aenderungen || []).map((x, i) => `<div class="aend"><p><b>${i + 1}. ${esc(x.abschnitt)}</b></p>${x.vorher ? `<p class="alt">${esc(x.vorher)}</p>` : ""}<p>${esc(x.nachher)}</p><p class="klein">Warum: ${esc(x.warum)}</p></div>`).join("");
+      const aend = (v.aenderungen || []).map((x, i) => `<div class="aend"><p><b>${i + 1}. ${esc(RESSORT[x.ressort] || x.ressort)}</b></p>${x.vorher ? `<p class="alt">${esc(x.vorher)}</p>` : ""}<p>${esc(x.nachher)}</p><p class="klein">Warum: ${esc(x.warum)}</p></div>`).join("");
       const form = v.status !== "offen" ? `<p style="margin:0;font-size:14.5px"><b>Umsetzung:</b> ${esc(v.umsetzung || "–")}</p>` : `<form class="antwort" data-id="${esc(v.id)}">
         ${(v.aenderungen || []).length ? `<div class="entscheid" role="group" aria-label="Deine Entscheidung"><button type="button" class="leicht" data-e="ja" aria-pressed="${a && a.entscheidung === "ja"}">Ja, so umsetzen</button><button type="button" class="leicht" data-e="nein" aria-pressed="${a && a.entscheidung === "nein"}">Nein</button></div>` : ""}
-        <textarea name="kommentar" placeholder="${(v.aenderungen || []).length ? "Kommentar (freiwillig) – z. B. „Ja, aber nur Punkt 1“ oder „Nein, mach eher …“" : "Hinweis an den Qualitätsmanager (freiwillig)"}">${esc((a && a.kommentar) || "")}</textarea>
+        <textarea name="kommentar" placeholder="${(v.aenderungen || []).length ? "Kommentar (freiwillig) – z. B. „Ja, aber nur Frühe Hilfen“ oder „Nein, mach eher …“" : "Hinweis an den Qualitätsmanager (freiwillig)"}">${esc((a && a.kommentar) || "")}</textarea>
         <div class="fuss"><button type="submit">Antwort senden</button><span class="stand${a ? " ok" : ""}">${a ? "Gesendet am " + esc(uhrUndTag(a.am)) + " – du kannst sie bis zur nächsten Auswertung ändern" : "Noch keine Antwort"}</span></div>
         <p class="klein">Der Kommentar wird im Repository gespeichert und ist dort öffentlich lesbar. Der Qualitätsmanager liest deine Antwort bei seiner nächsten Monatsauswertung.</p></form>`;
-      vorschlag = `<div class="karte breit notiz vorschlag"><p style="margin:0"><span class="marke">Auswertung ${esc(monatText(v.monat))}</span>${v.stimmen ? `<span class="marke">${(v.stimmen.hoch || 0) + (v.stimmen.runter || 0)} Stimmen</span>` : ""}<span class="marke">${esc(STATUS_V[v.status] || v.status)}</span></p>
+      vorschlag = `<div class="karte breit notiz vorschlag"><p style="margin:0"><span class="marke">Auswertung ${esc(monatText(v.monat))}</span>${Object.entries(v.stimmen || {}).filter(([r]) => RESSORT[r]).map(([r, s]) => `<span class="marke">${esc(RESSORT[r])}: ${(s.hoch || 0) + (s.runter || 0)} Stimmen</span>`).join("")}<span class="marke">${esc(STATUS_V[v.status] || v.status)}</span></p>
         <h3>Vorschlag des Qualitätsmanagers</h3><p style="margin:0;font-size:15px;max-width:72ch">${esc(v.lage)}</p>${aend || `<p class="leer" style="margin:0">Kein Änderungsvorschlag in diesem Monat.</p>`}${form}</div>`;
     }
     const frueher = alle.slice(1, 13);
@@ -856,10 +861,13 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
     } catch (x) { stand.className = "stand"; stand.style.color = "var(--rot)"; stand.textContent = x.message || "Senden hat nicht geklappt."; knopf.disabled = false; }
   });
   async function leserZeigen() {
-    const [vor, daumen, ausg] = await Promise.all([json(ROH + "daten/leser-vorschlag.json").catch(() => null), fetch(`${DIENST}/admin/daumen`, mitPw()).then(r => r.ok ? r.json() : null).catch(() => null), json("daten/ausgaben.json").catch(() => null),
+    const [vor, daumen, ausg, geholt] = await Promise.all([json(ROH + "daten/leser-vorschlag.json").catch(() => null), fetch(`${DIENST}/admin/daumen`, mitPw()).then(r => r.ok ? r.json() : null).catch(() => null), json("daten/ausgaben.json").catch(() => null), json(ROH + "daten/leser-daumen.json").catch(() => null),
       fetch(`${DIENST}/admin/antwort`, mitPw()).then(r => r.ok ? r.json() : null).then(d => { ANTWORTEN = (d && d.antworten) || {}; }).catch(() => {})]);
-    const titel = new Map(); for (const x of (ausg && ausg.ausgaben) || []) for (const l of Object.values(x.ressorts || {})) for (const m of (Array.isArray(l) ? l : (l && l.meldungen) || [])) if (m && m.id) titel.set(m.id, m.titel);
-    LESER = { vor, daumen, titel }; leserMalen();
+    // Titel und Fachbereiche je Meldung: aus den nachts geholten Stimmen (reicht weit zurück) und den jüngsten Ausgaben
+    const info = new Map(), merke = (id, titel, r) => { const e = info.get(id) || { titel: "", fach: new Set() }; if (titel) e.titel = titel; if (r) e.fach.add(r); info.set(id, e); };
+    for (const m of Object.values((geholt && geholt.monate) || {}).flat()) for (const r of m.ressorts || [m.ressort]) merke(m.id, m.titel, r);
+    for (const x of (ausg && ausg.ausgaben) || []) for (const [r, l] of Object.entries(x.ressorts || {})) for (const m of (Array.isArray(l) ? l : (l && l.meldungen) || [])) if (m && m.id) merke(m.id, m.titel, r);
+    LESER = { vor, daumen, info }; leserMalen();
   }
 
   async function qmZeigen() { [qmDaten] = await Promise.all([json(ROH + "daten/qm-notizen.json").catch(() => null), merk().catch(() => {})]); qmMalen(); }
