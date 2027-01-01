@@ -1,40 +1,40 @@
 {
- "stand": "2026-12-31T22:38:01.480Z",
+ "stand": "2027-01-01T01:41:24.615Z",
  "termine": [
   {
-   "url": "https://bi.mainz.de/si0046.php?__cjahr=2027&__cmonat=1",
+   "url": "https://bi.mainz.de/si0046.php",
    "titel": "Ortsbeirat Mainz-Neustadt",
    "datum": "2027-01-13",
    "zeit": "18:00",
    "ort": "Quartiersräume in der Goethe-Schule, Scheffelstr. 2, (Eingang Leibnizstraße) 55118 Mainz",
-   "adr": "https://bi.mainz.de/si0046.php?__cjahr=2027&__cmonat=1",
+   "adr": "https://bi.mainz.de/si0046.php",
    "quelle": "ratsinfo"
   },
   {
-   "url": "https://bi.mainz.de/si0046.php?__cjahr=2027&__cmonat=1",
+   "url": "https://bi.mainz.de/si0046.php",
    "titel": "Ortsbeirat Mainz-Lerchenberg",
    "datum": "2027-01-14",
    "zeit": "19:00",
    "ort": "Bürgerhaus Mainz-Lerchenberg, Saal Bachmann&Makeba, Hebbelstraße 2, 55127 Mainz",
-   "adr": "https://bi.mainz.de/si0046.php?__cjahr=2027&__cmonat=1",
+   "adr": "https://bi.mainz.de/si0046.php",
    "quelle": "ratsinfo"
   },
   {
-   "url": "https://bi.mainz.de/si0046.php?__cjahr=2027&__cmonat=1",
+   "url": "https://bi.mainz.de/si0046.php",
    "titel": "Jugendhilfeausschuss",
    "datum": "2027-01-19",
    "zeit": "16:30",
    "ort": "Sitzungszimmer 113, Stadthaus, Kreyßig-Flügel, Kaiserstr. 3-5, 55116 Mainz",
-   "adr": "https://bi.mainz.de/si0046.php?__cjahr=2027&__cmonat=1",
+   "adr": "https://bi.mainz.de/si0046.php",
    "quelle": "ratsinfo"
   },
   {
-   "url": "https://bi.mainz.de/si0046.php?__cjahr=2027&__cmonat=1",
+   "url": "https://bi.mainz.de/si0046.php",
    "titel": "Ortsbeirat Mainz-Mombach",
    "datum": "2027-01-28",
    "zeit": "19:00",
    "ort": "Haus Haifa (Mombacher Zimmer), Zeystr. 5, 55120 Mainz",
-   "adr": "https://bi.mainz.de/si0046.php?__cjahr=2027&__cmonat=1",
+   "adr": "https://bi.mainz.de/si0046.php",
    "quelle": "ratsinfo"
   }
  ]
