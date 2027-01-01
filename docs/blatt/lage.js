@@ -4,7 +4,7 @@
    • Ausgeblendete Podcast-Folgen: erscheinen nicht in der Liste; für die neueste gibt es dann auch keine Werbung (Flieger, „Neu“).
    • rueck: Der Dienst nimmt Rückmeldungen an – erst dann zeigt die Startseite den Knopf dafür.
    • podcastPause: in der Verwaltung ausgesetzte Podcast-Montage ab heute – die Podcast-Seite nennt damit den Tag der nächsten Folge.
-   • Bleibt die Ausgabe aus (daten/letzte.json nennt die jüngste): Gezählt werden die Werktage ohne Ausgabe. Am ersten und zweiten steht ein
+   • Bleibt die Ausgabe aus (daten/letzte.json nennt die jüngste): Gezählt werden die Werktage ohne Ausgabe (Feiertage nicht, blatt/feiertage.js). Am ersten und zweiten steht ein
      Hinweis unter dem Datum (blatt/bb.js fragt window.BONIBLATT_FEHLT). Ab dem dritten pausiert die Seite von selbst – und öffnet von
      selbst wieder, sobald eine neue Ausgabe da ist. Auf dieser Pause stehen Verweise zu Podcast und Archiv. Zum Ansehen: ?fehlt=1, ?fehlt=2, ?fehlt=3.
    Antwortet der Dienst nicht, gilt der zuletzt bekannte Stand (im Browser gemerkt), sonst: keine Pause, nichts ausgeblendet.
@@ -18,11 +18,11 @@
   const q = new URLSearchParams(location.search);
   let durch = q.has("durch"); try { if (durch) sessionStorage.setItem("boniblatt-durch", "1"); durch = sessionStorage.getItem("boniblatt-durch") === "1"; } catch (e) { /* bleibt bei der Adresse */ }
 
-  // ---- Bleibt die Ausgabe aus? Werktage (Mo–Fr) nach der letzten Ausgabe; der heutige zählt erst ab 6:30 Uhr UTC (7:30 Uhr Winter-,
+  // ---- Bleibt die Ausgabe aus? Werktage (Mo–Fr ohne Feiertage) nach der letzten Ausgabe; der heutige zählt erst ab 6:30 Uhr UTC (7:30 Uhr Winter-,
   // 8:30 Uhr Sommerzeit) – dann sind Morgenlauf und Nachlauf durch. tage: fehlende Werktage · heute: die heutige fehlt · folgt: die
   // heutige ist noch nicht fällig.
   const tagBerlin = t => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(t);
-  const werktag = d => ![0, 6].includes(new Date(d + "T12:00:00Z").getUTCDay());
+  const werktag = d => window.BONIBLATT_TAGE ? window.BONIBLATT_TAGE.erscheint(d) : ![0, 6].includes(new Date(d + "T12:00:00Z").getUTCDay());
   function fehlt(letzte, jetzt = new Date()) {
     const probe = parseInt(q.get("fehlt"), 10);
     if (probe >= 0) return { tage: probe, heute: probe > 0, folgt: probe === 0 };

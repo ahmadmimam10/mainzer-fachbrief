@@ -10,12 +10,18 @@ geht und woher es stammt**. Lieber eine strenge, treffsichere Auswahl als eine l
 
 ## Erscheinungsweise
 
-- Das Boniblatt erscheint **werktags (Montag bis Freitag)**. Samstags und sonntags gibt es keine Ausgabe.
-- Die **Montagsausgabe** umfasst alle offenen Kandidaten seit der Freitagsausgabe (Freitag, Samstag, Sonntag).
+- Das Boniblatt erscheint **werktags (Montag bis Freitag)**. Samstags, sonntags und an **gesetzlichen Feiertagen in
+  Rheinland-Pfalz** gibt es keine Ausgabe (Vorgabe des Herausgebers vom 2.1.2027: Feiertag ist wie Wochenende). Ob heute eine
+  erscheint, sagt `node werkzeuge/redaktion.mjs erscheint`; an freien Tagen verweigert das Werkzeug die Arbeit. Heiligabend,
+  Silvester und Rosenmontag sind keine gesetzlichen Feiertage – an ihnen erscheint eine Ausgabe.
+- Die **Montagsausgabe** umfasst alle offenen Kandidaten seit der Freitagsausgabe (Freitag, Samstag, Sonntag), die Ausgabe
+  **nach einem Feiertag** ebenso alles seit der vorigen Ausgabe – nach Ostern also von Gründonnerstag bis Ostermontag.
+  Vorige und nächste Ausgabe stehen oben in `arbeit/kandidaten.md` („Erscheinungstage“).
   Die Höchstgrenzen bleiben gleich (12 je Ressort, ein Aufmacher, höchstens 3 wichtig) – die Auswahl wird also
   strenger, nicht länger.
 - Die Hörfassungen erwähnen montags kurz, dass die Ausgabe auch die Meldungen vom Wochenende enthält; freitags
-  verabschieden sie sich ins Wochenende („bis Montag“).
+  verabschieden sie sich ins Wochenende („bis Montag“). Rund um Feiertage gilt dasselbe mit dem Tag der nächsten Ausgabe: am
+  Gründonnerstag „bis Dienstag“, am Dienstag nach Ostern der Hinweis, dass die Meldungen der Feiertage dabei sind.
 
 ---
 
@@ -447,7 +453,7 @@ Das frühere Feld `hoerfassung` auf oberster Ebene (ein Text für alle Ressorts)
   4. ein bis drei Punkte aus „Kurz notiert“,
   5. ein Schluss von höchstens zwei kurzen Sätzen („Alle Meldungen und Quellen finden Sie auf der Seite. Bis morgen.“).
   Montags kurz erwähnen, dass die Ausgabe auch das Wochenende umfasst; freitags ins Wochenende verabschieden
-  („bis Montag“).
+  („bis Montag“). Vor und nach Feiertagen ebenso, mit dem Tag der nächsten Ausgabe aus `arbeit/kandidaten.md`.
 - **Stil: kompakt und zur Sache.** Lebendig formuliert, aber ohne Füllsätze – jeder Satz trägt eine Information.
   Spielerisch heißt hier: anschauliche Verben, gute Übergänge, mal eine pointierte Zuspitzung einer Zahl; keine Gags.
   Die Hörfassung läuft jeden Werktag – wiederkehrende Sprüche nerven schnell.

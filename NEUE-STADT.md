@@ -69,6 +69,7 @@ Die Werkzeuge legen fehlende Dateien beim ersten Lauf selbst wieder an. Danach `
 - `FERIEN`: Schulferien des Bundeslands; `TERMINE`: örtliche Feste mit wechselndem Datum.
 - Örtliche Anlässe in `liste` ersetzen (Mainz: Fastnacht, Johannisnacht, Weinmarkt, Elfter Elfter).
 - Prüfen mit `node werkzeuge/termine-pruefen.mjs` (zeigt den Jahresplan).
+- Dieselben Feiertage in `docs/blatt/feiertage.js` (nur die gesetzlichen): An ihnen erscheint keine Ausgabe.
 
 **e) Routinen anlegen** – Texte und Einstellungen stehen in `routinen/morgenausgabe.md` und
 `routinen/qualitaetssicherung.md`. Name, Repository und Webadresse ersetzen; Zeitplan in UTC; keine Konnektoren.

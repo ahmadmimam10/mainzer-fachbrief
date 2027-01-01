@@ -7,8 +7,11 @@
  *                                              und die Webseiten-Daten bauen
  *   node werkzeuge/redaktion.mjs veroeffentlichen  wie abschliessen, danach Commit und Push – nur wenn die Prüfung bestanden ist
  *   node werkzeuge/redaktion.mjs bauen         nur die Webseiten-Daten aus allen Ausgaben neu bauen
+ *   node werkzeuge/redaktion.mjs erscheint     „ja“ oder „nein – <Grund>“: Kommt heute eine Ausgabe? (Regel: docs/blatt/feiertage.js)
  *
  * Optional: --datum=YYYY-MM-DD (Standard: heutiges Datum in Europe/Berlin)
+ * Am Wochenende und an Feiertagen in Rheinland-Pfalz verweigern vorbereiten, abschliessen und veroeffentlichen die Arbeit.
+ * --trotzdem hebt das auf – nur, wenn der Herausgeber selbst eine Ausgabe an einem solchen Tag will.
  *
  * Als Modul (seit 3.12.2026): werkzeuge/schatten.mjs nimmt von hier dieselbe Kandidatenliste, dieselben Lage-Angaben
  * („Was geht?“, Hintergrund) und dieselbe Prüfung – DeepSeek wird an genau den Regeln gemessen wie Claude.
@@ -21,6 +24,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { ROOT, berlinDay, dayOffset, readJson, writeJson, cut, artikelNummer } from "./lib.mjs";
 import { FERIEN, TERMINE, festeFuer } from "./intro-feste.mjs";
+import "../docs/blatt/feiertage.js";
 
 const [befehl = "", ...rest] = process.argv.slice(2);
 const DATUM = (rest.find(a => a.startsWith("--datum=")) || "").slice(8) || berlinDay();
@@ -51,7 +55,7 @@ const RUBRIKEN = ["mainz", "land", "bund", "fach"];
 // Themen-Icons je Meldung (Feld „icon“) – Dateien unter docs/bilder/icons/hell|dunkel/<id>.svg, Bedeutung in REDAKTION.md
 const ICONS = ["jugendhilfeplanung", "fruehe-hilfen", "kinderschutz", "familie", "kita", "schule", "quartier", "drogenhilfe",
   "sozialraum", "gremien", "haushalt", "zahl-des-tages", "quellen", "termine"];
-const OFFEN_TAGE = 4;          // Kandidaten bleiben so viele Tage „offen“
+const OFFEN_TAGE = 4;          // Kandidaten bleiben so viele Tage „offen“ – nach langen freien Strecken (Ostern) länger, siehe offenSeit()
 const SEITE_TAGE = 14;         // so viele Ausgaben lädt die Startseite
 const ARCHIV_TAGE = 400;       // so weit reicht die Archivsuche
 const NOTIZ_TAGE = 21;         // Gremien-Notizen vergangener Sitzungen so lange auf der Seite
@@ -213,6 +217,21 @@ export function hintergrundLage(ausgaben, DATUM) {
   return md;
 }
 
+/* ---------- Erscheinungstage: Mo–Fr ohne Feiertage in Rheinland-Pfalz (docs/blatt/feiertage.js) ---------- */
+const TAGE = globalThis.BONIBLATT_TAGE;
+const tagLang = tag => new Date(tag + "T12:00:00Z").toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+const keinTag = tag => TAGE.erscheint(tag) ? "" : TAGE.feiertag(tag) || tagLang(tag).split(",")[0];
+/** Ab diesem Tag gelten Kandidaten als offen: mindestens OFFEN_TAGE, sonst bis einen Tag vor die vorige Ausgabe. Was nach ihr
+ *  hereinkam, geht so auch über Ostern nicht verloren (Donnerstag bis Dienstag sind fünf Tage). */
+export const offenSeit = tag => [dayOffset(tag, -OFFEN_TAGE), dayOffset(TAGE.voriger(tag), -1)].sort()[0];
+/** Vorige und nächste Ausgabe samt Feiertagen dazwischen – für Auswahl und Hörfassung */
+export function erscheinungsLage(tag, ausgaben = []) {
+  const feiertage = (a, b) => { const l = []; for (let t = dayOffset(a, 1); t < b; t = dayOffset(t, 1)) if (TAGE.feiertag(t)) l.push(TAGE.feiertag(t)); return l.length ? ` (dazwischen: ${l.join(", ")})` : ""; };
+  // Erschien doch einmal eine an einem freien Tag (bis Neujahr 2027 kam das Blatt auch an Feiertagen), zählt diese als die vorige.
+  const v = ausgaben.map(a => a.datum).filter(d => d < tag).concat(TAGE.voriger(tag)).sort().pop(), n = TAGE.naechster(tag);
+  return `\n## Erscheinungstage (Regeln: REDAKTION.md, Abschnitt „Erscheinungsweise“)\n- Vorige Ausgabe: ${tagLang(v)}${feiertage(v, tag)}\n- Nächste Ausgabe: ${tagLang(n)}${feiertage(tag, n)}\n`;
+}
+
 async function vorbereiten() {
   const quellen = Object.fromEntries((await readJson("quellen.json")).map(q => [q.id, q]));
   const pool = await poolLesen();
@@ -224,13 +243,14 @@ async function vorbereiten() {
     .flatMap(m => [m.id, artikelNummer(quellen[m.quelle], m.url)]))).filter(Boolean));
   const schonErschienen = k => erschienen.has(k.id) || erschienen.has(artikelNummer(quellen[k.quelle], k.url) || "-");
   const bestehend = ausgaben.find(a => a.datum === DATUM);
-  const grenze = dayOffset(DATUM, -OFFEN_TAGE);
+  const grenze = offenSeit(DATUM);
   const offen = kandidatenSortieren([...pool.values()].filter(k => !gesichtet.has(k.id) && !schonErschienen(k) && k.gefunden >= grenze && k.gefunden <= DATUM && (!k.datum || k.datum >= grenze || k.nachzuegler)), quellen);
   await writeJson("arbeit/kandidaten.json", { datum: DATUM, kandidaten: offen });
 
   let md = `# Kandidaten für die Ausgabe vom ${DATUM}\n\n${offen.length} noch nicht gesichtete Meldungen. Format: [id] Titel (Datum) — Kurzbeschreibung der Quelle\n`
     + `\nDrogenhilfe: die ganze Liste auch mit ihrem Blick lesen – alle Quellen zählen, nicht nur die Suchtfachquellen. Dazu gehören ausdrücklich Sucht bei Kindern und Jugendlichen und Suchtberatung, in Maßen auch, was indirekt passt: Drogenkriminalität, Glücksspiel, Wohnungslosigkeit, Kommunalfinanzen (REDAKTION.md, Ressort Drogenhilfe).\n`;
   const fl = await fliegerLage(ausgaben), namen = { sonne: "sonnig", bewoelkt: "bewölkt", regen: "Regen", schnee: "Schnee", fruehling: "Frühling", sommer: "Sommer", herbst: "Herbst", winter: "Winter" };
+  md += erscheinungsLage(DATUM, ausgaben);
   md += wasGehtLage(ausgaben, DATUM);
   md += `\n## Werbeflieger – Lage für heute (Regeln: REDAKTION.md, Abschnitt „Werbeflieger“)\n`
     + `- Heute: ${fl.wochentag}, ${namen[fl.zeit]}, Wetter in Mainz: ${namen[fl.wetter] || "unbekannt"}\n`
@@ -577,10 +597,15 @@ export { RESSORTS, ICONS, STUFEN, HEUTE_ARTEN, TIPP_ARTEN, ERGEBNISSE, MIN_BEITR
 
 // Befehle nur, wenn diese Datei selbst aufgerufen wird – nicht beim Import (werkzeuge/schatten.mjs)
 if (/redaktion\.mjs$/i.test(process.argv[1] || "")) {
-  const befehle = { vorbereiten, abschliessen, veroeffentlichen, bauen };
+  const frei = keinTag(DATUM), erscheint = async () => console.log(frei ? `nein – ${frei}` : "ja");
+  const befehle = { vorbereiten, abschliessen, veroeffentlichen, bauen, erscheint };
   if (!befehle[befehl]) {
-    console.error("Aufruf: node werkzeuge/redaktion.mjs vorbereiten|abschliessen|veroeffentlichen|bauen [--datum=YYYY-MM-DD]");
+    console.error("Aufruf: node werkzeuge/redaktion.mjs vorbereiten|abschliessen|veroeffentlichen|bauen|erscheint [--datum=YYYY-MM-DD]");
     process.exit(1);
+  }
+  if (frei && !["bauen", "erscheint"].includes(befehl) && !rest.includes("--trotzdem")) {
+    console.log(`Kein Erscheinungstag (${DATUM}: ${frei}). Es gibt heute keine Ausgabe – nichts anlegen, den Lauf beenden.`);
+    process.exit(3);
   }
   befehle[befehl]().catch(error => { console.error(error); process.exit(1); });
 }

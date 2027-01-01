@@ -472,6 +472,7 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
 }
 </style>
 <script src="blatt/rahmen.js?v=3"></script>
+<script src="blatt/feiertage.js?v=1"></script>
 </head>
 <body class="zu">
 <header class="kopf"><div class="kopf-zeile">
@@ -601,7 +602,7 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
     <div class="weg">
       <div><b>Quelle veröffentlicht</b><span>Stadt, Ministerium, Zeitung oder Fachverband stellt etwas online.</span></div>
       <div><b>GitHub sammelt ein</b><span>Alle drei Stunden werden alle Quellen abgefragt. Was neu ist, kommt auf den Stapel.</span></div>
-      <div><b>Claude wählt aus</b><span>Werktags um 5 Uhr: lesen, den Fachbereichen zuordnen, gewichten, schreiben.</span></div>
+      <div><b>Claude wählt aus</b><span>Werktags um 5 Uhr, außer an Feiertagen: lesen, den Fachbereichen zuordnen, gewichten, schreiben.</span></div>
       <div><b>Die Seite erscheint</b><span>Die Hörfassungen werden vertont, die Seite neu veröffentlicht.</span></div>
       <div><b>Der Qualitätsmanager wacht</b><span>Montags: Liefern alle Quellen noch? Reparieren oder Notiz schreiben.</span></div>
     </div>
@@ -629,7 +630,7 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
   </div></details>
 
   <details class="erkl"><summary>Auswählen: Wonach Claude entscheidet</summary><div>
-    <p>Werktags um 5:07 Uhr startet Claude (Sonnet) in der Cloud von Anthropic, liest die Redaktionsregeln und alle neuen Meldungen seit der letzten Ausgabe – montags alles seit Freitag. Für jede entscheidet er: Gehört sie in einen der vier Fachbereiche? In welchen? Wie wichtig ist sie?</p>
+    <p>Werktags um 5:07 Uhr, außer an Feiertagen in Rheinland-Pfalz, startet Claude (Sonnet) in der Cloud von Anthropic, liest die Redaktionsregeln und alle neuen Meldungen seit der letzten Ausgabe – montags also alles seit Freitag, nach einem Feiertag alles seit dem letzten Arbeitstag. Für jede entscheidet er: Gehört sie in einen der vier Fachbereiche? In welchen? Wie wichtig ist sie?</p>
     <div class="drei">
       <div><b>Jugendhilfeplanung</b><span><i>Rein</i>Steuerung und Planung der Kinder- und Jugendhilfe, große Maßnahmen und Konzepte, Zahlen und Studien, Gesetze, Haushalt und Förderung, Kita, Hilfen zur Erziehung, Fachkräfte.</span><span><i>Raus</i>Einzelfälle, Erziehungstipps, Parteienstreit, Politik ohne Bezug zur Jugendhilfe.</span></div>
       <div><b>Frühe Hilfen und Kinderschutz</b><span><i>Rein</i>Familien mit Kindern von 0 bis 3, Netzwerke, Familienhebammen, Schutzkonzepte, Kindeswohl, Familienbildung – besonders aus Mainz und Rheinland-Pfalz.</span><span><i>Raus</i>Allgemeine Jugendhilfe ohne diesen Fokus, Einzelfälle ohne strukturelle Bedeutung.</span></div>
@@ -1020,8 +1021,8 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
   /* ---------- Tagesbericht: wie Abruf und Ausgabe gelaufen sind ---------- */
   async function berichtZeigen() {
     const [d, audio] = await Promise.all([json(ROH + "daten/tagesbericht.json").catch(() => null), json("daten/audio.json").catch(() => null)]);
-    const liste = ((d && d.berichte) || []).slice(0, 11), jetzt = new Date(), wt = jetzt.getDay(), min = jetzt.getHours() * 60 + jetzt.getMinutes();
-    const werktag = wt >= 1 && wt <= 5, heute = liste.find(b => b.datum === HEUTE);
+    const liste = ((d && d.berichte) || []).slice(0, 11), jetzt = new Date(), min = jetzt.getHours() * 60 + jetzt.getMinutes();
+    const werktag = window.BONIBLATT_TAGE.erscheint(HEUTE), heute = liste.find(b => b.datum === HEUTE);
     // Kommt gar keine Ausgabe, gibt es auch keinen Bericht – das meldet die Seite selbst (Morgenlauf gegen 5 Uhr, Nachlauf 6 Uhr)
     const fehlt = werktag && !heute ? (min >= 6 * 60 + 40 ? "stoerung" : min >= 5 * 60 + 45 ? "achtung" : "") : "";
     // Hörfassungen von heute: Liegt je Ressort eine Aufnahme auf der Seite? (entsteht erst nach dem Veröffentlichen)
@@ -1273,7 +1274,8 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
     const uhr = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Berlin", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false });
     const berlin = ms => { const p = Object.fromEntries(uhr.formatToParts(new Date(ms)).map(x => [x.type, x.value])); return { tag: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday), stunde: (+p.hour % 24) + +p.minute / 60 }; };
     // Letzter Zeitpunkt, zu dem der Lauf fertig sein sollte: Wochentage (0 = Sonntag) und Uhrzeit in Mainz; in Viertelstunden zurückgesucht.
-    const soll = (tage, stunde) => { const jetzt = Date.now(); for (let i = 0; i < 8 * 96; i++) { const t = jetzt - i * 9e5, b = berlin(t); if (tage.includes(b.tag) && Math.abs(b.stunde - stunde) < 0.13) return t; } return null; };
+    // nur: zusätzliche Bedingung an den Tag (JJJJ-MM-TT) – die Morgenausgabe fällt an Feiertagen aus.
+    const soll = (tage, stunde, nur) => { const jetzt = Date.now(); for (let i = 0; i < 8 * 96; i++) { const t = jetzt - i * 9e5, b = berlin(t); if (tage.includes(b.tag) && Math.abs(b.stunde - stunde) < 0.13 && (!nur || nur(new Date(t).toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" })))) return t; } return null; };
     // Ersatz-Zeitgeber (Cloudflare): sein letzter Blick; 404 = der Dienst läuft noch auf dem Stand vor dem Zeitgeber
     const zeitgeber = fetch(DIENST + "/zeitgeber").then(r => r.ok ? r.json() : r.status === 404 ? { alt: true } : null).catch(() => null);
     const [ausgabe, skript, aufnahme, qm, abruf, seite, stimmen, zg] = await Promise.all([stand("daten/ausgaben"), stand("podcast/folgen"), lauf("podcast.yml"), stand("daten/qm-notizen.json"), lauf("sammeln.yml"), lauf("seite.yml"), lauf("stimmen.yml"), zeitgeber]);
@@ -1281,7 +1283,7 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
     const pSoll = soll([1], 4), pTag = pSoll && new Date(pSoll).toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" }), pAus = !!pTag && AUSSETZEN.includes(pTag);
     const pHinweis = pAus ? ` · ${kurzTag(pTag)} ausgesetzt` : "";
     const WT = [1, 2, 3, 4, 5], zeilen = [
-      ["Morgenausgabe", "Claude · werktags bis 6.30 Uhr", ausgabe, soll(WT, 6.5), 3],
+      ["Morgenausgabe", "Claude · werktags bis 6.30 Uhr", ausgabe, soll(WT, 6.5, window.BONIBLATT_TAGE.erscheint), 3],
       // Der Podcast läuft seit 1.12.2026 schon sonntags ab 22 Uhr (Aufnahme direkt danach): Der Lauf zählt, wenn er nach Sonntag 20 Uhr kam
       ["Podcast: Skript", "Claude · sonntags 22 Uhr, spätestens montags 4 Uhr" + pHinweis, skript, pAus ? null : pSoll, 8],
       ["Podcast: Aufnahme und Veröffentlichung", "GitHub · direkt nach dem Skript, spätestens montags 5 Uhr" + pHinweis, aufnahme, pAus ? null : soll([1], 5), 9],

@@ -1,6 +1,6 @@
 # Routine „Mainzer Boniblatt – Morgenausgabe“
 
-Claude-Cloud-Routine (claude.ai/code/routines). Einstellungen: Zeitplan `0 4 * * 1-5` (UTC, werktags 5 Uhr Winter-, 6 Uhr Sommerzeit), Modell
+Claude-Cloud-Routine (claude.ai/code/routines). Einstellungen: Zeitplan `0 4 * * 1-5` (UTC, werktags 5 Uhr Winter-, 6 Uhr Sommerzeit; an Feiertagen beendet sich der Lauf selbst), Modell
 `claude-sonnet-5-6`, Repository `ahmadmimam10/mainzer-fachbrief`, Werkzeuge Bash, Read, Write, Edit, Glob, Grep, WebSearch, WebFetch,
 **keine Konnektoren**. Kennung `trig_017KWJgZxMYCsDqgwp1c5hEC`. Bringt dieser Lauf keine Ausgabe, holt der Nachlauf sie nach (`routinen/nachlauf.md`) –
 der Nachlauf liest den Auftrag aus dieser Datei, sie muss also immer dem Stand in der Cloud entsprechen. Für eine andere Stadt Name, Repository und Webadresse im Text ersetzen (siehe NEUE-STADT.md).
@@ -12,7 +12,7 @@ Du bist die Morgenredaktion des „Mainzer Boniblatts“ (öffentliche Webseite:
 
 Auftrag: Erstelle bzw. ergänze die heutige Ausgabe und veröffentliche sie.
 
-Erscheinungsweise: nur werktags, Montag bis Freitag. Ist heute (Europe/Berlin) Samstag oder Sonntag, beende den Lauf sofort ohne Änderungen. Die Montagsausgabe umfasst alles seit der Freitagsausgabe, also Meldungen von Freitag, Samstag und Sonntag: Wähle aus dem ganzen Zeitraum die wichtigsten aus; die Höchstgrenzen gelten unverändert.
+Erscheinungsweise: nur werktags, Montag bis Freitag, und nicht an gesetzlichen Feiertagen in Rheinland-Pfalz. Führe als Allererstes `node werkzeuge/redaktion.mjs erscheint` aus: Lautet die Antwort „nein – …“ (Wochenende oder Feiertag), beende den Lauf sofort ohne Änderungen. Die Ausgabe umfasst alles seit der vorigen Ausgabe – montags also Meldungen von Freitag, Samstag und Sonntag, nach einem Feiertag auch die vom Feiertag: Wähle aus dem ganzen Zeitraum die wichtigsten aus; die Höchstgrenzen gelten unverändert.
 
 1. Lies REDAKTION.md vollständig – sie ist verbindlich (Ablauf, Quellenpflege, Ressorts, Auswahl, Gewichtung, Themen-Icons, Hintergrund, Hörfassungen je Ressort, Werbeflieger, „Was geht?“, Gremien-Notizen, Format).
 2. Arbeite genau diese Schritte ab:

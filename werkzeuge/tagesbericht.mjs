@@ -18,6 +18,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { ROOT, berlinDay, dayOffset, readJson, writeJson } from "./lib.mjs";
 import { rechenwert, anteil, BUDGET_ANTEIL } from "./verbrauch.mjs";
+import "../docs/blatt/feiertage.js";
 
 const BEHALTEN = 40;                       // so viele Berichte bleiben in der Datei
 const RESSORTS = { jugendhilfeplanung: "Jugendhilfeplanung", "fruehe-hilfen": "Frühe Hilfen", quartiersmanagement: "Quartiermanagement", drogenhilfe: "Drogenhilfe" };
@@ -138,7 +139,7 @@ async function woche() {
   console.log(`Betrieb der letzten sieben Tage (Stand ${heute}):\n`);
   let fehlend = 0, umwege = 0, stoerungen = 0, ersatz = 0, geplant = 0;
   for (let i = 6; i >= 0; i--) {
-    const tag = dayOffset(heute, -i), wt = new Date(tag + "T12:00:00Z").getUTCDay(), werktag = wt >= 1 && wt <= 5;
+    const tag = dayOffset(heute, -i), wt = new Date(tag + "T12:00:00Z").getUTCDay(), { erscheint, feiertag } = globalThis.BONIBLATT_TAGE;
     const amTag = (Array.isArray(protokoll) ? protokoll : []).filter(l => String(l.zeit).slice(0, 10) === tag), b = berichte.find(x => x.datum === tag);
     // Wer hat die Abrufe gestartet? (Feld „anlass“ im Laufprotokoll, seit dem 1.12.2026) – daran zeigt sich, ob GitHubs Zeitplan trägt
     const wer = [["zeitplan", "Zeitplan"], ["zeitgeber", "Ersatz-Zeitgeber"], ["anstoss", "Morgenroutine"], ["hand", "von Hand"]].map(([k, n]) => [n, amTag.filter(l => l.anlass === k).length]).filter(([, n]) => n);
@@ -148,7 +149,7 @@ async function woche() {
     const v = verbrauch.filter(l => l.datum === tag && !l.fehlt), morgens = v.filter(l => l.art !== "podcast").reduce((n, l) => n + anteil(l), 0), abends = v.filter(l => l.art === "podcast").reduce((n, l) => n + anteil(l), 0), summe = Math.max(morgens, abends);
     const ausgabe = await readJson(`daten/ausgaben/${tag}.json`, null);
     let zeile = `${tag} ${["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][wt]}  `;
-    if (!werktag) zeile += "kein Erscheinungstag";
+    if (!erscheint(tag) && !ausgabe) zeile += `kein Erscheinungstag${feiertag(tag) ? ` (${feiertag(tag)})` : ""}`;
     else if (!ausgabe) { zeile += "✗ KEINE AUSGABE"; if (tag < heute || new Date().getUTCHours() >= 6) fehlend++; }
     else if (!b) zeile += "Ausgabe da, aber kein Tagesbericht (vor Einführung oder von Hand)";
     else { zeile += `${b.ampel === "gut" ? "✓" : b.ampel === "achtung" ? "!" : "✗"} ${b.ampel}${b.weg !== "morgenlauf" ? ` (${b.weg})` : ""} – ${b.kurz}`; if (b.ampel === "stoerung") stoerungen++; if (b.weg === "nachlauf" || b.punkte.some(p => p.t === "Abruf" && /Notlösung/.test(p.x))) umwege++; }

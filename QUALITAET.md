@@ -71,8 +71,8 @@ Im Mittelpunkt stehen die **Quellen**: Funktioniert jede? Wenn nein: warum – u
    Meldungen immer als neu); ihre Messreihen beginnen an diesem Tag, vor dem 11.1.2027 daraus nichts ableiten. Empfehlungen auf Plausibilität prüfen und mit `--anwenden` eintragen
    (↑ hochstufen, ↓ zurückstufen). Höchstens **vier** Adressen im stündlichen Abruf; wären es mehr, die mit den meisten
    Läufen ohne Überlappung nehmen, den Rest notieren. Öfter als stündlich rufen wir nicht ab.
-7. **Ausgaben** der letzten 5 Werktage in `daten/ausgaben/`: Gibt es für jeden Werktag (Mo–Fr) eine? (Samstag und Sonntag
-   bewusst nicht.) Haben alle Meldungen `url`, `quelle`, `titel`? Doppelte über mehrere Tage? Auffällige Titel
+7. **Ausgaben** der letzten 5 Werktage in `daten/ausgaben/`: Gibt es für jeden Werktag (Mo–Fr) eine? (Samstag, Sonntag
+   und gesetzliche Feiertage in Rheinland-Pfalz bewusst nicht – `node werkzeuge/redaktion.mjs erscheint --datum=JJJJ-MM-TT`.) Haben alle Meldungen `url`, `quelle`, `titel`? Doppelte über mehrere Tage? Auffällige Titel
    (Großbuchstaben, Datumsreste, Müll)? `node werkzeuge/redaktion.mjs bauen` muss fehlerfrei laufen. Fehlt eine Ausgabe:
    nicht selbst schreiben – Notiz mit dem Tag und dem, was das Laufprotokoll dazu sagt.
    **Betrieb** (seit dem 1.12.2026, Vorgabe des Herausgebers: „bombenfeste Prüfung … und falls nicht, dass ich das erkenne“):

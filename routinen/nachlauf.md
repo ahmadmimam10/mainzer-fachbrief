@@ -9,7 +9,7 @@ abgebrochen, an einer Prüfung hängen geblieben. Steht die Ausgabe schon, endet
 nichts. Entsteht die Ausgabe erst hier, vermerkt der Tagesbericht das („Nachlauf“, Ampel gelb).
 
 Gegen einen Ausfall des ganzen Abos (Kontingent aufgebraucht) hilft auch der Nachlauf nicht. Das zeigt die Verwaltung:
-Steht werktags nach 6:40 Uhr kein Tagesbericht für heute da, meldet der Abschnitt „Tagesbericht“ es rot.
+Steht werktags (außer an Feiertagen) nach 6:40 Uhr kein Tagesbericht für heute da, meldet der Abschnitt „Tagesbericht“ es rot.
 
 ## Auftrag (wörtlich)
 
@@ -18,7 +18,7 @@ Du bist der Nachlauf der Morgenredaktion des „Mainzer Boniblatts“ (öffentli
 
 Deine Aufgabe: sicherstellen, dass es heute eine Ausgabe gibt.
 
-1. Ist heute (Europe/Berlin) Samstag oder Sonntag, beende den Lauf sofort ohne Änderungen.
+1. `node werkzeuge/redaktion.mjs erscheint` ausführen. Lautet die Antwort „nein – …“ (Wochenende oder gesetzlicher Feiertag in Rheinland-Pfalz), beende den Lauf sofort ohne Änderungen: Heute gibt es keine Ausgabe.
 2. `git pull --rebase origin main`, dann prüfen, ob die Datei daten/ausgaben/<heutiges Datum in Europe/Berlin, JJJJ-MM-TT>.json existiert.
 3. Existiert sie: Die Morgenausgabe ist erschienen. Beende den Lauf sofort mit dem einen Satz „Ausgabe von heute ist da – kein Nachlauf nötig.“ Lies keine weiteren Dateien, ändere nichts, suche nichts.
 4. Existiert sie nicht: Der Morgenlauf ist ausgefallen. Lies routinen/morgenausgabe.md und führe den dort unter „Auftrag (wörtlich)“ stehenden Auftrag vollständig und genau so aus, mit zwei Abweichungen: Schritt g lautet `node werkzeuge/redaktion.mjs veroeffentlichen --nachlauf` (als einzelner Befehl), und das Feld `bericht` beginnt mit dem Satz „Diese Ausgabe entstand im Nachlauf, weil der Morgenlauf keine gebracht hatte.“
