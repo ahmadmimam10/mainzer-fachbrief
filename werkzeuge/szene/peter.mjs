@@ -3,8 +3,8 @@
 // Zwiebel, schlanke Laterne, kleine Zwiebel, goldene Kugel, Kreuz und Hahn; dazwischen die Fassade mit Giebel, Figur und Blendbogen.
 import { maler, re, poly, bogen, kreis, ton, mix } from "./pinsel.mjs";
 
-export default v => {
-  const m = maler(v, "rechts", "peter"), { T } = m, F = T.rosa, S = T.rosa.sonne, D = T.schiefer, sn = T.schnee;     // F = Front, S = besonnte Seite
+export default (v, licht = "rechts") => {
+  const m = maler(v, licht, "peter"), { T } = m, F = T.rosa, S = T.rosa.sonne, D = T.schiefer, sn = T.schnee;     // F = Front, S = besonnte Seite
   const BODEN = 57.6, A = 465.1, AB = 11.9, M = A + AB / 2;                              // Mitte linker Turm, Abstand der Türme, Mitte der Fassade
   const G2 = 45.2, G1 = 50.8, SO = 56.7;                                                 // Gesims unter dem Glockengeschoss, Gurtgesims, Sockel
 

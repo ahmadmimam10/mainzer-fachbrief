@@ -138,7 +138,7 @@ const DINGE = {
   beet: [64, 166, 239, 364, 470, 500.6, 522.6, 731.5, 782.6, 795.2, 834, 870, 925, 1043, 1106, 1171, 1243],
   poller: [60, 140, 218, 300, 344, 400, 455, 487, 592, 699, 758, 812, 860, 920, 980, 1070, 1145, 1230], stele: [442, 1028],
 };
-const ringe = [36, 98, 172, 244, 318, 376, 418, 449, 500, 577, 690, 729, 778, 831, 885, 945, 1018, 1090, 1160, 1214];
+const RINGE = [36, 98, 172, 244, 318, 376, 418, 449, 500, 577, 690, 729, 778, 831, 885, 945, 1018, 1090, 1160, 1214];
 
 /** Treppe zum Wasser in der Kaimauer, Breite b, Oberkante auf y 58,4 */
 const treppe = (m, b) => { const { T } = m, k = T.kai, n = 5, h = (60 - KAI) / n; m.f(k.schatten, re(-b / 2, KAI, b, 60 - KAI));
@@ -159,7 +159,9 @@ const ring = m => { const { T } = m; m.f(T.eisen.grund, re(-.14, 59, .28, .16)).
 const pegel = m => { const { T } = m; m.f(T.putz.glanz, re(-.2, 58.5, .4, 1.5)).f(T.leuchtrot.schatten, Array.from({ length: 5 }, (_, i) => re(i % 2 ? -.2 : 0, 58.56 + i * .28, .2, .14)), re(-.02, 58.5, .04, 1.5)).f(T.kai.schatten, re(-.28, 58.5, .08, 1.5)); };
 const kilometer = m => { const { T } = m; m.f(T.eisen.schatten, re(-.06, -1.2, .12, 1.25)).f(T.eisen.grund, re(-.84, -2.2, 1.68, 1.04)).f(T.putz.glanz, re(-.78, -2.14, 1.56, .92)).s(T.eisen.tief, .09, "M-.36 -1.45V-1.95L-.62 -1.6H-.28M.1 -1.7H-.1V-1.95H.1V-1.45H-.1M.32 -1.95H.54V-1.45H.32V-1.95M.32 -1.7H.54"); if (m.schnee) m.schneekante([[-.84, .84, -2.2]], .2); };
 
-export default v => {
+/** was am Ufer der Gesamtansicht steht; die Tagesansichten (sichten.mjs) bringen ihre eigene Bepflanzung mit: { baeume, dinge, ringe, treppen, pegel, kilometer } */
+const GESAMT = { baeume: BESTAND, dinge: DINGE, ringe: RINGE, treppen: [120, 474, 785, 1100], pegel: [596.6, 1040], kilometer: [480.4] };
+export default (v, { baeume, dinge, ringe = [], treppen = [], pegel: latten = [], kilometer: tafeln = [] } = GESAMT) => {
   const m = maler(v, "rechts", "ufer"), { T } = m, schnee = m.schnee, W = schnee ? T.schnee : T.wiese, k = T.kai, z = zufall(77), B = 1280;
   const setz = (id, x, g = 1, y = FUSS) => m.setze(id, [[x, y]], { mass: g, spiegel: x > MITTE });
   const reihe = (zeichne, orte, y = FUSS) => { const id = m.vorlage(zeichne); for (const x of orte) setz(id, x, 1, y); };
@@ -167,38 +169,38 @@ export default v => {
   // ---- Wiese mit weicher Oberkante ----
   const kante = (y, t, s) => { const q = zufall(s), p = [[0, y]]; for (let x = 8; x < B - 6; x += 9 + q() * 12) p.push([x, y + (q() - .5) * t]); p.push([B, y]); return `M0 ${y}${weich(p)}V58.3H0Z`; };
   m.f(mix(W.grund, W.schatten, schnee ? .8 : .6), kante(57.05, .4, 3)).f(W.grund, kante(57.3, .36, 9));
-  reihe(n => hecke(n, 4.6, 5), DINGE.hecke, 57.7);
+  reihe(n => hecke(n, 4.6, 5), (dinge.hecke || []), 57.7);
   // ---- Weg über der Mauer, lange Baumschatten von der Sonne weg, Halme ----
   m.f(schnee ? mix(W.grund, W.schatten, .55) : mix(k.licht, T.ocker.licht, .5), re(0, 58.06, B, .4));
   if (schnee) { const spur = []; for (const [a, b] of [[486, 530], [572, 612], [668, 700], [744, 800], [60, 130], [240, 300], [826, 880], [1010, 1090]]) for (let x = a, i = 0; x < b; x += .62, i++) spur.push(`M${x} ${58.12 + (i % 2) * .09}h.26`); m.s(W.tief, .07, spur); }
-  m.f(schnee ? W.schatten : mix(W.grund, W.schatten, .75), BESTAND.map(([art, x, g = 1]) => { const s = x > MITTE ? 1 : -1, b = { linde: 5, kirsche: 4.6, pappel: 4.4 }[art] || 7; return linse(x - s * .7, x + s * b * 1.15 * g, FUSS - .06, .32); }));
+  m.f(schnee ? W.schatten : mix(W.grund, W.schatten, .75), baeume.map(([art, x, g = 1]) => { const s = x > MITTE ? 1 : -1, b = { linde: 5, kirsche: 4.6, pappel: 4.4 }[art] || 7; return linse(x - s * .7, x + s * b * 1.15 * g, FUSS - .06, .32); }));
   const bahn = (l, zeichne) => m.setze(m.vorlage(zeichne), Array.from({ length: B / l }, (_, i) => [i * l]));       // wiederholt sich erst nach l Einheiten
   if (!schnee) bahn(128, n => { const halme = [[], []], tupf = [[], []]; for (let x = 1.5; x < 127; x += 2.2 + z() * 4.2) { const y = 57.45 + z() * .55; halme[z() < .5 ? 0 : 1].push(`M${x} ${y}l${(z() - .5) * .3} -.45M${x + .22} ${y}l${.06 + z() * .2} -.36`); }
     n.s(W.schatten, .09, halme[0]).s(W.licht, .09, halme[1]); if (v === "fruehling" || v === "sommer") { for (let x = 3; x < 126; x += (v === "sommer" ? 7 : 3) + z() * 8) tupf[z() < .6 ? 0 : 1].push(kreis(x, 57.5 + z() * .4, .1)); n.f("#fffaf0", tupf[0]).f(v === "sommer" ? "#fffaf0" : "#f3d489", tupf[1]); } });
 
   // ---- Bäume und Büsche ----
-  const baum = {}; for (const [art, x, g = 1] of BESTAND) setz(baum[art] = baum[art] || m.vorlage(n => pflanze(n, art)), x, g);
-  const b1 = m.vorlage(n => n.busch(0, 0, 3.2)), b2 = m.vorlage(n => n.busch(0, 0, 2.3, { saat: 15 })); DINGE.busch.forEach((x, i) => setz(i % 5 % 2 ? b2 : b1, x));
+  const baum = {}; for (const [art, x, g = 1] of baeume) setz(baum[art] = baum[art] || m.vorlage(n => pflanze(n, art)), x, g);
+  const b1 = m.vorlage(n => n.busch(0, 0, 3.2)), b2 = m.vorlage(n => n.busch(0, 0, 2.3, { saat: 15 })); (dinge.busch || []).forEach((x, i) => setz(i % 5 % 2 ? b2 : b1, x));
 
   // ---- Blütenblätter unter den Kirschen, Herbstlaub unter allen Bäumen ----
-  const streu = (arten, farben, n) => { const id = m.vorlage(b => farben.forEach(c => b.f(c, Array.from({ length: n }, () => blaettchen((z() + z() - 1) * 4.2 - .4, -.22 + z() * .66, .16 + z() * .07, z() * 3))))); for (const [art, x, g = 1] of BESTAND) if (arten.includes(art)) setz(id, x, g); };
+  const streu = (arten, farben, n) => { const id = m.vorlage(b => farben.forEach(c => b.f(c, Array.from({ length: n }, () => blaettchen((z() + z() - 1) * 4.2 - .4, -.22 + z() * .66, .16 + z() * .07, z() * 3))))); for (const [art, x, g = 1] of baeume) if (arten.includes(art)) setz(id, x, g); };
   if (v === "fruehling") streu([K], [T.bluete.licht, T.bluete.grund], 7);
   if (v === "herbst") { streu([P1, L, S], [T.linde.grund, T.linde.licht, T.platane.schatten], 7); streu([P2, P3, K], [T.ahorn.grund, T.platane.grund, T.linde.grund], 7); }
 
   // ---- Beete und Dinge am Weg ----
-  reihe(n => beet(n, v, 4.4, 6), DINGE.beet, 57.92); reihe(stele, DINGE.stele); reihe(laterne, DINGE.laterne); reihe(bank, DINGE.bank);
+  reihe(n => beet(n, v, 4.4, 6), (dinge.beet || []), 57.92); reihe(stele, (dinge.stele || [])); reihe(laterne, (dinge.laterne || [])); reihe(bank, (dinge.bank || []));
 
   // ---- Kaimauer ----
   bahn(128, n => mauer(n, 128));
   const r = m.vorlage(ring); m.setze(r, ringe.map(x => [x]));
   if (schnee) bahn(128, n => n.schneekante([[-.2, 47, KAI], [46.6, 90, KAI], [89.6, 128.3, KAI]], .26));
-  const tr = m.vorlage(n => treppe(n, 5)); for (const x of [120, 474, 785, 1100]) setz(tr, x, 1, 0);
-  const pg = m.vorlage(pegel); m.setze(pg, [[596.6], [1040]]); m.setze(m.vorlage(kilometer), [[480.4, FUSS + .1]]);
-  reihe(poller, DINGE.poller, KAI + .08);
+  const tr = m.vorlage(n => treppe(n, 5)); for (const x of treppen) setz(tr, x, 1, 0);
+  const pg = m.vorlage(pegel); m.setze(pg, latten.map(x => [x])); m.setze(m.vorlage(kilometer), tafeln.map(x => [x, FUSS + .1]));
+  reihe(poller, (dinge.poller || []), KAI + .08);
   return m.svg();
 };
 
 const KRONEN = { fruehling: ["#b3cf94", "#c6d898", "#f3c9ca"], sommer: ["#98ba8b", "#adc588", "#9dbd90"], herbst: ["#dbb17a", "#e3c176", "#daa473"], winter: ["#beb09e", "#beb09e", "#beb09e"], schnee: ["#d5d2cf", "#d5d2cf", "#d5d2cf"] };
 /** grobe Flächen für die Spiegelung im Rhein, je Variante: Kronen (Farbe, Eckpunkte) */
-export const spiegelung = v => BESTAND.map(([art, x, g = 1]) => { const [b, u, o, i] = { platane1: [4.2, 4.8, 8.6, 0], platane2: [3.7, 4.6, 8.8, 0], platane3: [3, 4.4, 8, 0], linde: [2.6, 3.5, 8.2, 1], kirsche: [2.8, 2.9, 5.8, 2], pappel: [1, 1.5, 9.8, 0] }[art], y = h => +(FUSS - h * g).toFixed(1), q = d => +(x + d * b * g).toFixed(1); return [KRONEN[v][i], [[q(-1), y((u + o) / 2)], [q(-.5), y(o)], [q(.5), y(o)], [q(1), y((u + o) / 2)], [q(.6), y(u)], [q(-.6), y(u)]]]; });
+export const spiegelung = (v, baeume = BESTAND) => baeume.map(([art, x, g = 1]) => { const [b, u, o, i] = { platane1: [4.2, 4.8, 8.6, 0], platane2: [3.7, 4.6, 8.8, 0], platane3: [3, 4.4, 8, 0], linde: [2.6, 3.5, 8.2, 1], kirsche: [2.8, 2.9, 5.8, 2], pappel: [1, 1.5, 9.8, 0] }[art], y = h => +(FUSS - h * g).toFixed(1), q = d => +(x + d * b * g).toFixed(1); return [KRONEN[v][i], [[q(-1), y((u + o) / 2)], [q(-.5), y(o)], [q(.5), y(o)], [q(1), y((u + o) / 2)], [q(.6), y(u)], [q(-.6), y(u)]]]; });
 export const spiegel = spiegelung("sommer");

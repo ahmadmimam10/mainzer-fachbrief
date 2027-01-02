@@ -223,6 +223,8 @@ function profilstueck(profil, von, bis) {
 // =====================================================================================================================
 // 4. Das Malblatt
 // =====================================================================================================================
+/** ein Gebäude einzeln, für die Tagesansichten (sichten.mjs): einzeln("hl-g", "rechts", zeichne) → (Variante, Sonnenseite) => SVG. Ohne Angabe gilt die Seite, für die es gezeichnet ist */
+export const einzeln = (kuerzel, licht, zeichne) => (v, seite = licht) => { const m = maler(v, seite, kuerzel); zeichne(m, m.T); return m.svg(); };
 export function maler(variante = "sommer", lichtseite = "rechts", kuerzel = "x") {
   if (!STIMMUNG.hasOwnProperty(variante)) throw new Error(`unbekannte Variante „${variante}“`);
   if (lichtseite !== "rechts" && lichtseite !== "links") throw new Error(`Lichtseite „${lichtseite}“: nur „rechts“ oder „links“`);

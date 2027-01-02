@@ -7,8 +7,8 @@ const M = 550, RAD = Math.PI / 180;
 /** Stelle auf einem runden Körper: Winkel w (0 = zum Betrachter), auf derselben gewölbten Linie wie die Gesimse. → [x, y, Verkürzung] */
 const auf = (x, R, w, y) => [x + R * Math.sin(w * RAD), y - R * Math.cos(w * RAD) * (60 - y) * .0024, Math.cos(w * RAD)];
 
-export default v => {
-  const m = maler(v, "rechts", "christuskirche"), { T } = m, F = T.creme, S = T.creme.sonne, K = T.kupfer, W = { ...F, grund: ton(F, -.1) };      // W = Seitenteile, eine Spur zurück
+export default (v, licht = "rechts") => {
+  const m = maler(v, licht, "christuskirche"), { T } = m, F = T.creme, S = T.creme.sonne, K = T.kupfer, W = { ...F, grund: ton(F, -.1) };      // W = Seitenteile, eine Spur zurück
   const ACHSEN = [-60, -30, 0, 30, 60], PFEILER = [-75, -45, -15, 15, 45, 75];           // Fenster, Augen und Gauben bzw. Pfeiler und Rippen übereinander
 
   /** feine Linien auf einem Drehkörper, die dem Profil folgen: Rippen, Blechnähte */

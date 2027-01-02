@@ -1,13 +1,14 @@
 // Leise Bewegung in der Stadt. Liegt als kleine Zeichnung über dem ruhenden Bild der Lage „stadt“ (intro-einbauen.mjs).
+// data-haus nennt das Gebäude, an dem ein Teil hängt: In den Tagesansichten wandert es mit ihm mit oder fehlt (ORTE in sichten.mjs).
 // Bewegt wird nur mit transform und opacity, je Element eine Bewegung – das macht die Grafikkarte allein. Sparsam bleiben: höchstens rund ein Dutzend Teile.
 import { MASTEN } from "./holzturm.mjs";
 import { HAHN } from "./quintin.mjs";
 const f = n => +n.toFixed(2);
 
 // 1. Die vergoldeten Kreuze und Hähne blitzen nacheinander in der Morgensonne auf (nur bei Sonne)
-const GOLD = [[550, 25.3], [702.5, 27.1], [465.1, 24.5], [477, 24.5], [810.5, 19.6]];          // Christuskirche, St. Quintin, St. Peter (zwei Türme), St. Stephan
+const GOLD = [["christus", 550, 25.3], ["quintin", 702.5, 27.1], ["peter", 465.1, 24.5], ["peter", 477, 24.5], ["stephan", 810.5, 19.6]];          // St. Peter hat zwei Türme
 const stern = (x, y, r) => { const k = r * .08; return `M${f(x)} ${f(y - r)}Q${f(x + k)} ${f(y - k)} ${f(x + r)} ${f(y)}Q${f(x + k)} ${f(y + k)} ${f(x)} ${f(y + r)}Q${f(x - k)} ${f(y + k)} ${f(x - r)} ${f(y)}Q${f(x - k)} ${f(y - k)} ${f(x)} ${f(y - r)}Z`; };
-const funkeln = GOLD.map(([x, y], i) => `<path class="l-funkel" style="--v:${f(3.6 + i * 2.7)}s" d="${stern(x, y, 1.5)}"/>`).join("");
+const funkeln = GOLD.map(([haus, x, y], i) => `<g data-haus="${haus}"><path class="l-funkel" style="--v:${f(3.6 + i * 2.7)}s" d="${stern(x, y, 1.5)}"/></g>`).join("");
 
 // 2. Drei Stadtflaggen vor dem Rathaus: Rot mit den beiden weißen Rädern, schräg durch ein Kreuz verbunden, quer im Wind. (Lange rote Hängebanner
 //    wären falsch: Die wecken an einem Amtsgebäude eine andere Erinnerung.) Der Mast ist die linke Kante.
@@ -17,7 +18,7 @@ const TUCH = `<path fill="#d25a54" d="M0 0C.5-.3 1-.26 1.55.02S2.65.3 3.15-.04L3
 const fahnen = MASTEN.map((x, i) => `<g transform="translate(${f(x + .08)} 43.95)"><g class="l-fahne" style="--v:${f(-i * 1.1)}s">${TUCH}</g></g>`).join("");
 
 // 3. Der kleine Hahn auf St. Quintin steht still; das Fundstück „Wetterhahn“ blendet ihn aus (.l-hahn) und setzt sich an seine Stelle
-export const LEBEN = `<svg class="i-leben" viewBox="0 0 1280 60"><g class="l-hahn">${HAHN()}</g>${fahnen}${funkeln}</svg>`;
+export const LEBEN = `<svg class="i-leben" viewBox="0 0 1280 60"><g data-haus="quintin"><g class="l-hahn">${HAHN()}</g></g><g data-haus="rathaus">${fahnen}</g>${funkeln}</svg>`;
 export const LEBEN_CSS = `
 .l-funkel{fill:#fff8dc;transform-box:fill-box;transform-origin:50% 50%;opacity:0;animation:l-funkel 13.5s ease-in-out var(--v) infinite}
 .intro:not([data-wetter="sonne"]) .l-funkel{display:none}

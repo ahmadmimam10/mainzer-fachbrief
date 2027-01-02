@@ -1,20 +1,21 @@
 // St. Stephan (hinten, x 786–822), Altstadtzeile (x 800–836) und Zitadelle mit Drususstein (x 838–866). Sonne steht links.
 // Woran man St. Stephan erkennt: achteckiger Turm in hellem Rosé mit roten Kanten, große Glockenhaube aus Schiefer, rote offene Laterne;
 // davor das Hallenschiff mit der Reihe steiler Zeltdächer, der Querhausgiebel, der Chor mit hohen Fenstern – alle in Chagall-Blau.
-import { maler, re, poly, bogen, spitzbogen, kreis, balken, mix, ton, zufall } from "./pinsel.mjs";
+import { maler, re, poly, bogen, spitzbogen, kreis, balken, mix, ton, zufall, einzeln } from "./pinsel.mjs";
 
 const BODEN = 57.6, TOENE = ["glanz", "licht", "grund", "schatten", "tief"];
 /** zwei Stoffe mischen, mit Sonnen- und Schattenseite */
 const misch = (a, b, t) => { const s = (p, q) => Object.fromEntries(TOENE.map(n => [n, mix(p[n], q[n], t)])); return { ...s(a, b), sonne: s(a.sonne, b.sonne || b), ab: s(a.ab, b.ab || b) }; };
 
 // =====================================================================================================================
-export const hinten = v => {
-  const m = maler(v, "links", "stephan-h"), { T } = m, P = misch(T.putz, T.rose, .7), R = T.rot, D = T.schiefer;
+/** allein = ohne die Bäume des Stephansbergs, die in der Gesamtansicht rechts davon hinter der Altstadt stehen */
+export const hinten = (v, seite = "links", allein = false) => {
+  const m = maler(v, seite, "stephan-h"), { T } = m, P = misch(T.putz, T.rose, .7), R = T.rot, D = T.schiefer;
   const FIRST = 37, TRAUFE = 43, FUSS = BODEN;
 
   // ---- Bäume auf dem Stephansberg, hinter der Altstadtzeile ----
-  const baum = m.vorlage(n => n.baum(0, 0, { h: 6.4, b: 5.2, art: T.linde, saat: 6 }));
-  m.setze(baum, [[826.2, 50.8]], { mass: 1.15 }).setze(baum, [[831.9, 51.8]], { spiegel: true });
+  if (!allein) { const baum = m.vorlage(n => n.baum(0, 0, { h: 6.4, b: 5.2, art: T.linde, saat: 6 }));
+    m.setze(baum, [[826.2, 50.8]], { mass: 1.15 }).setze(baum, [[831.9, 51.8]], { spiegel: true }); }
 
   // ---- Chagall-Fenster: rotes Gewände, zartes Blau in treibenden Schwaden mit einzelnen warmen Tupfen, zwei Lanzetten und ein Rund ----
   const chagall = (liste, { h, stein = R, wand = P, g = .24 }) => { const G = T.blau, zart = mix(G.grund, G.himmel, .5), hell = [], mittel = [], tief = [], warm = [], stab = [], rund = [];
@@ -189,6 +190,9 @@ function zitadelle(m, T) {
 }
 
 /** grobe Flächen für die Spiegelung im Rhein: Farbe und Eckpunkte */
+/** einzeln (sichten.mjs) */
+export const teile = { stephan: (v, seite) => hinten(v, seite, true), altstadt: einzeln("st-a", "links", altstadt), zitadelle: einzeln("st-z", "links", zitadelle) };
+
 export const spiegel = [
   ["#f0d9cd", [[786, 43], [822, 43], [822, 57.6], [786, 57.6]]], ["#a7aab6", [[785.7, 43], [789.8, 37], [819.4, 37], [822.3, 43]]],
   ["#eccfc2", [[806.4, 31], [814.6, 31], [814.6, 38], [806.4, 38]]], ["#a7aab6", [[806, 31], [807, 27.2], [809.6, 24.8], [811.4, 24.8], [814, 27.2], [815, 31]]],

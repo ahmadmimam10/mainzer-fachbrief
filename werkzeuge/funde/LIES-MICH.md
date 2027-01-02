@@ -7,7 +7,7 @@ Jeden Werktag taucht im Startbild ein kleines Fundstück auf. Die Zeichnungen st
 |---|---|
 | `n` | Name, nur a–z, 0–9, Bindestrich; eindeutig, nicht ändern (Kalender, Adressen `?fund=…`) |
 | `ort` | `himmel`, `vorn`, `ferne`, `huegel`, `fern`, `stadt`, `turm`, `ufer`, `wasser`, `titel`, `unter`, `buehne`, `logo`; `fest` und `boni` schalten ein Motiv aus `intro-feste.mjs` bzw. `intro-boni.mjs` ein (`dazu`) |
-| `platz` | fester Platz oder Liste davon; `ufer-*` und `wasser-*` = irgendein freier Platz |
+| `platz` | fester Platz oder Liste davon; `ufer-*` und `wasser-*` = irgendein freier Platz. Plätze auf Dächern (`dach-…`) gehören zu einem Gebäude (`HAUS` in `../ansichten.mjs`): Das Stück wandert in den Tagesansichten mit ihm mit. |
 | `zeit`, `wetter`, `tage`, `am` | Jahreszeiten (f s h w), Wetter (s Sonne, b bewölkt, r Regen, n Schnee), Wochentage, bestimmte Daten |
 | `stufe` | 1 gewöhnlich, 2 besonders, 3 selten |
 | `bild`, `css` | SVG und eigene Regeln |

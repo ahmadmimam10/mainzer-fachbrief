@@ -21,7 +21,7 @@ import wasser from "./wasser.mjs";
 // Schloss, rechts ab St. Stephan. Zwei Bilder, damit das Handy den Rand gar nicht erst lädt (rund 50 KB weniger).
 const RAND = [stephan, rand, links, peter, schloss, altstadt, rechts], MITTE = [christuskirche, haeuserLinks, quintin, haeuserRechts, holzturm];
 // Bodendunst: einmal über die ganze Breite, über allen Häusern, unter Ufer und Bäumen
-const dunst = v => { const c = v === "schnee" ? "#eef1f5" : "#fdf1e4"; return `<defs><linearGradient id="st-dunst" x1="0" y1="46" x2="0" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${c}" stop-opacity="0"/><stop offset="1" stop-color="${c}" stop-opacity=".34"/></linearGradient></defs><rect y="46" width="1280" height="14" fill="url(#st-dunst)"/>`; };
+export const dunst = v => { const c = v === "schnee" ? "#eef1f5" : "#fdf1e4"; return `<defs><linearGradient id="st-dunst" x1="0" y1="46" x2="0" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${c}" stop-opacity="0"/><stop offset="1" stop-color="${c}" stop-opacity=".34"/></linearGradient></defs><rect y="46" width="1280" height="14" fill="url(#st-dunst)"/>`; };
 const malen = (teile, v) => teile.map(teil => teil(v)).join("");
 const stadtrand = v => malen(RAND, v), stadt = v => malen(MITTE, v) + dunst(v);
 export default { ferne, huegel, fern, tuerme, stadtrand, stadt, ufer, wasser };

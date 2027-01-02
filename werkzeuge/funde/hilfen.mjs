@@ -306,9 +306,9 @@ export const MIT = { herzen: ["herzfenster"] };
 // @keyframes dort bitte fu-<name>-… nennen.
 export const CSS_ALLE = `
 .fu{animation:i-ein .9s ease 1.1s both}.fu-w{display:contents}
-.fu-h{position:absolute;left:var(--l);top:var(--t);width:calc(var(--L) * var(--g) * 1.18);translate:calc(var(--ie,0) * var(--fx,0vw)) calc(var(--ie,0) * -10vh);opacity:calc(1 - var(--ip,0) * 1.8)}
+.fu-h{position:absolute;left:var(--l);top:max(var(--t),calc(8px - var(--lo,999px)));width:calc(var(--L) * var(--g) * 1.18);translate:calc(var(--ie,0) * var(--fx,0vw)) calc(var(--ie,0) * -10vh);opacity:calc(1 - var(--ip,0) * 1.8)}
 .fu-hk{left:clamp(calc(50% - 50vw + 4px),var(--l),calc(50% + 50vw - var(--L) * var(--g) * 1.18 - 4px))}
-@media (min-aspect-ratio:1/1){.fu-h{left:var(--lb,var(--l));top:var(--tb,var(--t))}}
+@media (min-aspect-ratio:1/1){.fu-h{left:var(--lb,var(--l));top:max(var(--tb,var(--t)),calc(8px - var(--lo,999px)))}}
 .fu-h>svg{display:block;width:100%;height:auto;overflow:visible;animation:i-ein 1.2s ease 1.2s both}
 .fu-h svg{display:block;width:100%;height:auto;overflow:visible}
 .fu-zieh{animation:fu-zieh var(--d,60s) linear var(--v,0s) infinite}.fu-zieh>svg,.fu-weg>svg{animation:i-ein 1.2s ease 1.2s both}

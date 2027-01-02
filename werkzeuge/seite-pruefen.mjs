@@ -88,12 +88,15 @@ try {
   const LAGEN = ["ferne", "huegel", "fern", "tuerme", "stadtrand", "stadt", "ufer", "wasser"], VARIANTEN = ["fruehling", "sommer", "herbst", "winter", "schnee"], SZENE_GRENZE = 900;   // kB je Jahreszeit, alle Lagen zusammen, ungepackt
   for (const v of VARIANTEN) { let s = 0; for (const l of LAGEN) { const g = await groesse(`bilder/szene/${l}-${v}.svg`); if (!g) befunde.push(`docs/bilder/szene/${l}-${v}.svg fehlt – node werkzeuge/szene-bauen.mjs`); s += g || 0; }
     if (s > SZENE_GRENZE * 1024) befunde.push(`Die Szenenbilder für „${v}“ wiegen zusammen ${kb(s)} – Grenze ${SZENE_GRENZE} kB`); }
+  // Tagesansichten (szene/sichten.mjs): Die Seite nennt sie in ORTE; zu jeder gehören Stadt und Spiegelbild, dazu ein Ufer für den PC und eines fürs Handy
+  const ansichten = Object.keys(JSON.parse((/const ORTE = (\{.*?\}), WIE = /.exec(await readFile(path.join(DOCS, "index.html"), "utf8").catch(() => "")) || [0, "{}"])[1])); if (!ansichten.length) befunde.push("docs/index.html nennt keine Tagesansichten – node werkzeuge/intro-einbauen.mjs");
+  for (const b of ["ufer-p", "ufer-h", ...ansichten.flatMap(a => ["stadt-" + a, "wasser-" + a])]) for (const v of VARIANTEN) { const g = await groesse(`bilder/szene/${b}-${v}.svg`); if (!g) befunde.push(`docs/bilder/szene/${b}-${v}.svg fehlt – node werkzeuge/szene-bauen.mjs tage`); else if (g > 190 * 1024) befunde.push(`docs/bilder/szene/${b}-${v}.svg wiegt ${kb(g)} – Grenze 190 kB`); }
   let funde = {}, kaputt = 0; const lies = async (rel, umgebung) => { try { const u = { ...umgebung }; u.window = u; vm.runInNewContext(await readFile(path.join(DOCS, rel), "utf8"), u, { timeout: 4000 }); return u; } catch (e) { befunde.push(`docs/${rel} ist nicht lesbar: ${e.message}`); kaputt++; return {}; } };
   const plan = (await lies("intro-funde.js", { document: { getElementById: () => null } })).BONI_FUNDSTUECKE; if (!plan && !kaputt) befunde.push("docs/intro-funde.js enthält keine Fundstücke"); let feste = 0; for (const d of await readdir(path.join(DOCS, "feste")).catch(() => [])) if (d.endsWith(".js")) await lies("feste/" + d, { BONI_FEST: n => { if (n + ".js" === d) feste++; } });
   if (!feste) befunde.push("docs/feste/ enthält keinen Festschmuck – node werkzeuge/intro-einbauen.mjs");
   for (const d of await readdir(path.join(DOCS, "funde")).catch(() => [])) if (d.endsWith(".js")) await lies("funde/" + d, { BONI_FUND: n => { if (!d.startsWith("monat-")) funde[n] = 1; } });
   for (const x of (plan && plan.F) || []) if (!["fest", "boni"].includes(x.o) && !funde[x.n]) befunde.push(`Fundstück „${x.n}“ hat keine Zeichnung in docs/funde/ – node werkzeuge/intro-funde.mjs`);
-  gut.push(`Startbild: ${LAGEN.length * VARIANTEN.length} Szenenbilder, ${Object.keys(funde).length} Zeichnungen der Fundstücke, ${feste} Festmotive geprüft`);
+  gut.push(`Startbild: ${LAGEN.length * VARIANTEN.length} Szenenbilder, ${ansichten.length} Tagesansichten, ${Object.keys(funde).length} Zeichnungen der Fundstücke, ${feste} Festmotive geprüft`);
 }
 
 // 6. Veröffentlichte Seite

@@ -21,6 +21,8 @@ import { WOLKEN as WOLKENFORM, VOGEL } from "./szene/himmel.mjs";
 import { WELLEN, SCHIFF, WASSERDINGE } from "./szene/wasser.mjs";
 import { LEBEN, LEBEN_CSS } from "./szene/leben.mjs";
 import { KACHELN } from "./szene/niederschlag.mjs";
+import { ORTE, WIE, HANDY_TUERME } from "./szene/sichten.mjs";
+import { ansichtenTabelle, ansichtWaehlen } from "./ansichten.mjs";
 import { LAUBFARBEN } from "./funde/dinge.mjs";
 
 const DOCS = "docs", ZIEL = "docs";
@@ -159,8 +161,8 @@ const css = `/* INTRO-START – „Morgen über Mainz“ (nur hell; bei jedem Au
 .i-boden{top:calc(60.55% - 1px);background:linear-gradient(var(--wa1,#d9e6ed) 0,var(--wa2,#e7eef0) 8vh,#f6f4ef 24vh);translate:0 calc(var(--ie,0) * -27vh);will-change:transform}
 .i-boden::after{background:linear-gradient(#c2cddb 0,#d2dae3 12vh,#e2e6ea 44vh)}
 /* Bild und Wellen im selben Maßstab wie die Stadt (--nah), damit das Spiegelbild unter den Häusern liegt; was auf dem Wasser schwimmt (i-leben), hat eigene Plätze */
-.i-boden>img,.i-boden>svg{position:absolute;left:50%;top:0;width:calc(var(--L) * 10 * var(--nah,1));margin-left:calc(var(--L) * -5 * var(--nah,1));height:auto;aspect-ratio:1280/50;overflow:visible;z-index:1}
-.i-boden>svg.i-leben{width:calc(var(--L) * 10);margin-left:calc(var(--L) * -5)}
+.i-boden>img,.i-boden>svg{--m:var(--nah,1);position:absolute;left:50%;top:0;width:calc(var(--L) * 10 * var(--m));margin-left:calc(var(--L) * -5 * var(--m));height:auto;aspect-ratio:1280/50;overflow:visible;z-index:1}
+.i-boden>svg{--m:var(--wm,var(--nah,1))}.i-boden>svg.i-leben{--m:var(--wf,1)}
 .w-welle{fill:var(--wl,#b3cad8);opacity:.75;animation:i-wasser 9s ease-in-out infinite alternate}
 .w-welle.w-hell{fill:#fff;opacity:.8;animation-duration:12s;animation-direction:alternate-reverse}
 .w-glitz{fill:#fffdf4;animation:i-glitz 2.9s ease-in-out infinite alternate}.w-g2{animation-delay:-2.9s}.intro:not([data-wetter="sonne"]) .w-glitz{display:none}
@@ -211,6 +213,21 @@ html.intro-vorn .bb-nieder i,html.intro-vorn .w-tropfen,html.intro-vorn .w-flock
 /* Die Lagen steigen langsamer als das Blatt (ferne etwas weniger als nahe): Das Blatt holt die Stadt erst kurz vor dem Ziel ein und deckt sie von unten zu */
 .i-huegel{--hub:-22vh}.i-huegel2{--hub:-23.5vh}.i-fern{--hub:-25vh}.i-stadt{--hub:-26vh}.i-ufer{--hub:-27vh}
 .intro{--nah:1.1}@media (min-width:700px){.intro{--nah:1.3}}@media (min-width:1000px){.intro{--nah:1.52}}
+/* Tagesansichten (data-sicht, werkzeuge/szene/sichten.mjs): weniger Gebäude, dafür näher heran. --nah = Stadt, Ufer und Spiegelbild, --wm = Wellen und Schiff, --wf = was
+   auf dem Wasser schwimmt, --uf = Fundstücke und Festschmuck am Ufer im Verhältnis zur Stadt. In schmaleren und niedrigen Fenstern etwas kleiner, damit beide
+   Wahrzeichen ganz im Bild sind und die Türme nicht oben anstoßen. */
+.intro[data-sicht^="p"]{--nah:2;--wm:1.8;--wf:1.35}
+@media (max-width:1699px),(max-height:829px){.intro[data-sicht^="p"]{--nah:1.85;--wm:1.7;--wf:1.25}}
+@media (max-width:1499px),(max-height:769px){.intro[data-sicht^="p"]{--nah:1.7;--wm:1.6;--wf:1.15}}
+@media (max-height:711px){.intro[data-sicht^="p"]{--nah:1.52;--wm:1.52;--wf:1}}
+@media (min-width:2200px) and (min-height:1100px){.intro[data-sicht^="p"]{--nah:2.5;--wm:2.2;--wf:1.7}}
+.intro[data-sicht^="h"]{--nah:1.55;--uf:.774;--wm:1.2;--wf:1.05}
+@media (min-width:700px){.intro[data-sicht^="h"]{--nah:1.9;--uf:.79;--wm:1.6;--wf:1.1}}
+@media (min-width:700px) and (max-height:900px){.intro[data-sicht^="h"]{--nah:1.6;--uf:.94;--wm:1.5}}
+@media (min-width:640px) and (max-height:600px){.intro[data-sicht^="h"]{--nah:1.3;--uf:1;--wm:1.3;--wf:1}}
+.intro[data-sicht] .i-ufer svg.i-leben{transform:scale(var(--uf,1));transform-origin:50% 100%}
+.intro[data-sicht^="h"] .i-stadt :is(img[data-szene="tuerme"],.bt){transform:translateX(${+(HANDY_TUERME / 12.8).toFixed(4)}%)}
+.intro[data-sicht="hf"] :is(.i-huegel,.i-huegel2) .i-lage{left:-7.5%}
 .i-lage{position:relative;aspect-ratio:1280/60;transform-origin:50% 100%;animation:i-zoom 2.5s var(--fahrt) both,i-steig .95s cubic-bezier(.2,.9,.25,1.04) var(--ab,0s) both}
 .i-lage>*{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
 /* Ein Bild ohne Adresse (am Handy der Stadtrand) bekäme sonst einen dünnen grauen Rahmen */
@@ -369,10 +386,6 @@ const html = `<!-- INTRO-START -->
   if (!["sonne", "bewoelkt", "regen", "schnee"].includes(wetter)) wetter = "sonne";
   if (wetter === "schnee" && zeit !== "winter") wetter = "bewoelkt";   // Schnee-Bild gibt es nur im Winter; „regen“ steht für viel Regen
   intro.dataset.zeit = zeit; intro.dataset.wetter = wetter; intro.dataset.tag = heute;
-  // Die ruhenden Lagen als fertige Bilder in der Fassung des Tages (werkzeuge/szene-bauen.mjs). Der Stadtrand (links bis zum Schloss, rechts ab St. Stephan)
-  // liegt bis 640 Bildpunkte Breite außerhalb des Bilds: Am Handy wird er nicht geladen, nach dem Drehen ins Querformat schon.
-  const ladeSzene = () => { for (const b of intro.querySelectorAll("img[data-szene]:not([src])")) if (innerWidth > 640 || b.dataset.szene !== "stadtrand") b.src = "bilder/szene/" + b.dataset.szene + "-" + (wetter === "schnee" ? wetter : zeit) + ".svg?v=${SZENE_V}"; };
-  ladeSzene(); addEventListener("resize", ladeSzene);
   // Für alles, was über einer Lage liegt (Festschmuck, Fundstücke): eine eigene Zeichnung je Lage, die erst entsteht, wenn sie gebraucht wird
   const LAGE = { ferne: ".i-huegel", huegel: ".i-huegel2", fern: ".i-fern", stadt: ".i-stadt", ufer: ".i-ufer", wasser: ".i-boden" };
   const leben = window.BONI_LEBEN = wo => {
@@ -393,6 +406,21 @@ const html = `<!-- INTRO-START -->
     q.get("fest").split(",").forEach(n => { const a = fest.alle.find(x => x[0] === n); (a ? a[1] : n === "aus" ? [] : [n]).forEach(e => elemente.push(e)); });
   }
   intro.dataset.fest = elemente.join(" ");
+  // Ansicht des Tages (werkzeuge/szene/sichten.mjs): Werktags stehen wenige Wahrzeichen da, dafür größer – am PC fünf Ansichten im Wechsel, am Handy zehn. Die Reihenfolge rückt
+  // jede Woche um einen Tag weiter, sonst sähe man montags immer dieselbe. Am Wochenende kommt die Gesamtansicht. Braucht das Fundstück oder der Festschmuck ein bestimmtes
+  // Gebäude oder freien Platz, ist die passende Ansicht dran. ?sicht=1 … 5 (am Handy bis 10) zeigt eine bestimmte, ?sicht=0 die Gesamtansicht.
+  const ORTE = ${JSON.stringify(ORTE)}, WIE = ${JSON.stringify(WIE)}, ANSICHT = ${JSON.stringify(ansichtenTabelle())};
+  const sicht = (${ansichtWaehlen.toString()})(heute, elemente, innerWidth >= 1200, q.get("sicht"), q.get("fund"), ANSICHT);
+  if (sicht) intro.dataset.sicht = sicht;
+  // Die ruhenden Lagen als fertige Bilder in der Fassung des Tages (werkzeuge/szene-bauen.mjs). „stadtrand“ gibt es nur in der Gesamtansicht (links bis zum Schloss, rechts ab
+  // St. Stephan); er liegt bis 640 Bildpunkte Breite außerhalb des Bilds: Am Handy wird er nicht geladen, nach dem Drehen ins Querformat schon.
+  const ladeSzene = () => { for (const b of intro.querySelectorAll("img[data-szene]:not([src])")) { const l = b.dataset.szene; if (l === "stadtrand" && (sicht || innerWidth <= 640)) continue;
+    b.src = "bilder/szene/" + l + (!sicht ? "" : l === "ufer" ? "-" + sicht[0] : l === "stadt" || l === "wasser" ? "-" + (WIE[sicht] || sicht) : "") + "-" + (wetter === "schnee" ? wetter : zeit) + ".svg?v=${SZENE_V}"; } };
+  ladeSzene(); addEventListener("resize", ladeSzene);
+  // Was an einem Gebäude hängt (Fahnen, Wetterhahn, Fundstücke auf dem Dach), wandert mit ihm an seinen Platz in der Ansicht des Tages; fehlt das Gebäude, fehlt es auch
+  const setzeOrte = window.BONI_ORT = () => { const o = ORTE[WIE[sicht] || sicht]; if (!o) return;
+    for (const g of intro.querySelectorAll(".i-stadt [data-haus]:not([data-da])")) { const q = o[g.dataset.haus]; if (!q) { g.remove(); continue; } g.dataset.da = ""; if (q[0] || q[1] || q[2] !== 1) g.setAttribute("transform", "translate(" + q[0] + " " + q[1] + ") scale(" + q[2] + ")"); } };
+  setzeOrte();
   // Festschmuck steht je Motiv in einer eigenen Datei (feste/<name>.js) und wird nur geladen, wenn er heute zu sehen ist – auch einige
   // Fundstücke (Heißluftballon, Schwäne …) kommen von dort. Ohne Angaben gerufen, holt BONI_FEST nach, was in data-fest steht.
   const still = q.has("zeit") || q.has("p"), nachladen = adresse => { if (still) document.write('<script src="' + adresse + '"><' + "/script>"); else { const x = document.createElement("script"); x.src = adresse; document.head.appendChild(x); } };
@@ -402,6 +430,7 @@ const html = `<!-- INTRO-START -->
     const stil = document.createElement("style"); stil.textContent = css; document.head.appendChild(stil);
     for (const [wo, html] of teile) { const vor = { himmel: ".i-huegel", vorn: ".i-boden", buehne: ".i-nieder" }[wo];
       if (vor) intro.querySelector(vor).insertAdjacentHTML("beforebegin", html); else leben(wo).insertAdjacentHTML("beforeend", html); }
+    setzeOrte();
   };
   if (elemente.length) window.BONI_FEST();
   // Bonifaziustürme: Auf dem Balkon stehen je Aufruf die Raucher oder die Kaffeerunde (werkzeuge/intro-boni.mjs); ?boni=raucher, ?boni=kaffee
@@ -418,7 +447,7 @@ const html = `<!-- INTRO-START -->
     const fertig = Promise.all([document.fonts && document.fonts.ready, new Promise(r => document.readyState === "complete" ? r() : addEventListener("load", r, { once: true }))]);
     Promise.race([fertig, new Promise(r => setTimeout(r, 2500))]).then(() => requestAnimationFrame(() => requestAnimationFrame(() => intro.classList.remove("wartet")))); }
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-  const buehne = intro.querySelector(".intro-buehne"), logo = intro.querySelector(".i-logo"), platzEl = intro.querySelector(".i-platz"), traeger = intro.querySelector(".i-traeger"), titel = intro.querySelector(".i-titel"), sonneHinten = intro.querySelector(".i-welt .i-sonne");
+  const buehne = intro.querySelector(".intro-buehne"), logo = intro.querySelector(".i-logo"), platzEl = intro.querySelector(".i-platz"), welt = intro.querySelector(".i-welt"), traeger = intro.querySelector(".i-traeger"), titel = intro.querySelector(".i-titel"), sonneHinten = intro.querySelector(".i-welt .i-sonne");
   let bild, geo = null, fertig = false, ruhe = 0, offen = false, fahrt = 0;
   // „intro-vorn“: Die Ausgabe liegt noch unter dem Bildrand – ihre Dauerbewegungen ruhen (Regel oben), bis sie ins Bild kommt.
   const wurzelEl = document.documentElement; let vorn = true; wurzelEl.classList.add("intro-vorn");
@@ -447,6 +476,8 @@ const html = `<!-- INTRO-START -->
     const a = logo.getBoundingClientRect(), b = buehne.getBoundingClientRect(), z = bild.getBoundingClientRect(), i = intro.getBoundingClientRect();
     geo = { aw: a.width, al: a.left - b.left, at: a.top - b.top, ax: a.left - b.left + a.width / 2, ay: a.top - b.top + a.height / 2,
       zx: z.left + z.height / 2 - b.left, zy: z.top + z.height / 2 + scrollY, zh: z.height, strecke: strecke() };
+    // --lo: So viel Himmel ist über dem Logo. Was dort fliegt, bleibt damit auch auf niedrigen Bildschirmen (Handy mit Browserleisten) unter dem oberen Rand
+    welt.style.setProperty("--lo", geo.at.toFixed(1) + "px");
     platzEl.style.setProperty("--lt", geo.at.toFixed(1) + "px"); platzEl.style.setProperty("--ll", geo.al.toFixed(1) + "px");
     // Der Träger ist genau so hoch, dass ihn das Ende des Intros in dem Moment nach oben mitnimmt, in dem der Platz in der
     // Kopfzeile das Logo erreicht – ab da läuft das Logo mit der Seite mit, das macht der Browser selbst.

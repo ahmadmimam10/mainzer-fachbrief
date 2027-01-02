@@ -2,7 +2,7 @@
 // Eisenturm nach den Fotos: weiß, rote Eckquader, kleine rot gerahmte Fenster in zwei Achsen, ein Gesims, steiles Walmdach mit zwei Knäufen und
 // rot-weiß gewinkeltem Lukenladen, links und rechts angelehnte Flügel mit steilen Dächern, rote Konsolen über dem breiten Tor.
 // Südbrücke, wie sie heute steht: gerade K-Fachwerkträger (keine Bögen), davor auf der Mainzer Seite die beiden runden Zinnentürme aus rotem Sandstein.
-import { maler, re, poly, bogen, kreis, mix, ton } from "./pinsel.mjs";
+import { maler, re, poly, bogen, kreis, mix, ton, einzeln } from "./pinsel.mjs";
 
 const B = 57.6;
 
@@ -114,6 +114,9 @@ function turm(m, x, r, y, fern) {
 }
 
 export default v => { const m = maler(v, "links", "rechts"); bruecke(m); haeuser(m); eisenturm(m); return m.svg(); };
+
+/** einzeln (sichten.mjs) */
+export const teile = { eisenturm: einzeln("re-e", "links", eisenturm), altstadthaeuser: einzeln("re-h", "links", haeuser), suedbruecke: einzeln("re-b", "links", bruecke) };
 
 /** grobe Flächen für die Spiegelung im Rhein: Farbe und Eckpunkte */
 export const spiegel = [["#f4e8d9", [[868, 51.3], [870.2, 51.3], [870.2, 38.5], [877.2, 38.5], [877.2, 51.3], [880, 51.3], [880, 57.6], [868, 57.6]]], ["#a7aab6", [[870, 38.5], [873.2, 34.7], [875.5, 34.7], [877.4, 38.5]]], ["#dae0cd", [[880.8, 50.3], [883.7, 46], [886.6, 50.3], [886.6, 57.6], [880.8, 57.6]]], ["#f0d9b6", [[886.7, 48], [893.9, 48], [893.9, 57.6], [886.7, 57.6]]], ["#f0d1c5", [[894.1, 49], [904.8, 49], [904.8, 57.6], [894.1, 57.6]]], ["#dea591", [[905.4, 41.9], [909.8, 41.9], [909.8, 44.4], [913, 44.4], [913, 57.6], [905.4, 57.6]]], ["#bfc8c6", [[912, 48], [987, 48], [987, 52.3], [912, 52.3]]]];

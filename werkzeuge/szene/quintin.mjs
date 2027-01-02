@@ -5,8 +5,8 @@
 // Feste Punkte: Schallöffnung Mitte 702,5 / 41,5 (dort schwingen Glocken) · Hahn oben auf 702,5 / 27.
 import { maler, re, poly, spitzbogen, kreis, mix, ton } from "./pinsel.mjs";
 
-export default v => {
-  const m = maler(v, "links", "quintin"), { T } = m, F = T.leuchtrot, S = F.sonne, D = T.schiefer;
+export default (v, licht = "links") => {
+  const m = maler(v, licht, "quintin"), { T } = m, F = T.leuchtrot, S = F.sonne, D = T.schiefer;
   const BODEN = 57.6, x = 702.5, L = 699.1, K = 699.65, R = 705.9, G = 50.3;             // Turm: Rückkante, vordere Ecke, rechte Kante; G = Gurt und Traufe
   const A = 690, E = 691.5;                                                               // Schiff: linke Kante, vordere Ecke
   const bau = mix(F.grund, F.schatten, .22), fuge = mix(F.grund, F.schatten, .55);

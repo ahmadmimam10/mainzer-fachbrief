@@ -3,7 +3,7 @@
 // Vorbild für das Walmdachhaus ist das Haus am Fuß von St. Quintin: weißer Putz, rote Stichbogengauben, grüne Läden dicht an dicht, rotes
 // Gurtband, darunter Bögen auf roten Pfeilern. Das Giebelhaus trägt Fachwerk über einem Erdgeschoss aus Sandstein, wie am Kirschgarten.
 // Ab x 584 nur noch niedrige, ruhige Häuser; zwischen 604 und 676 verdeckt sie das Logo.
-import { maler, re, poly, kreis, zufall, mix } from "./pinsel.mjs";
+import { maler, re, poly, kreis, zufall, mix, einzeln } from "./pinsel.mjs";
 
 const B = 57.6;
 // Blumenkästen unter Fenstern: [[Mitte, Oberkante, Breite], …]; im Sommer Geranien, im Frühling Gelb, im Herbst Heide, im Winter Tannengrün
@@ -75,6 +75,9 @@ export default v => {
   r.setze(r.vorlage(zeileRechts), [[-20], [0]]);
   return r.svg() + l.svg();
 };
+
+/** jedes Haus einzeln (sichten.mjs) */
+export const teile = { giebelhaus: einzeln("hl-g", "rechts", giebelhaus), walmhaus: einzeln("hl-w", "rechts", walmhaus), zeileLinks: einzeln("hl-l", "rechts", zeileLinks), zeileRechts: einzeln("hl-r", "links", zeileRechts) };
 
 /** grobe Flächen für die Spiegelung im Rhein: Farbe und Eckpunkte */
 export const spiegel = [["#efdcbf", [[564, 52], [568.5, 49.2], [573, 52], [573, 54.5], [564, 54.5]]], ["#e3b3a2", [[564.2, 54.5], [572.8, 54.5], [572.8, 57.6], [564.2, 57.6]]], ["#aeb1bc", [[573, 50], [575, 47], [581.5, 47], [584, 50]]],

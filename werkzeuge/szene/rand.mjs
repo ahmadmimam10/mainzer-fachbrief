@@ -6,7 +6,7 @@ import { maler, re, poly, balken, mix } from "./pinsel.mjs";
 const B = 57.6;
 
 function typen(m) {
-  const { T } = m, R = T.rot, P = T.putz, t = {}, neu = (n, b, wand, z) => { t[n] = { id: m.vorlage(z), b, wand }; };
+  const { T } = m, R = T.rot, P = T.putz, t = {}, neu = (n, b, wand, z) => { let id; t[n] = { get id() { return id = id || m.vorlage(z); }, b, wand }; };      // Vorlagen entstehen erst, wenn sie gebraucht werden
   // Gründerzeit: drei Geschosse, Gesimse und Eckquader in Rotsandstein, Mansarddach mit Gauben
   neu("gruender", 11, [[0, 48.6, 11, B - 48.6]], n => {
     n.schornstein(8.2, 44.6, .8, 1.6).dach([[-.2, 48.6], [.7, 45.8], [10.3, 45.8], [11.2, 48.6]], { saat: 3 }).gaube([[2, 48.3], [4.35, 48.3], [6.65, 48.3], [9, 48.3]], { g: .9, art: "mansard" });
@@ -59,13 +59,16 @@ function weinberg(v) {
   return m.svg();
 }
 
+/** eine Reihe Häuser von x0 an nach rechts; spiegel = Licht von links. Gibt die rechte Kante zurück */
+const reihe = (m, t, liste, x0, spiegel) => { const { T } = m; let x = x0; for (const [n, luecke, stoff, g = 1] of liste) { const { id, b, wand } = t[n], l = x + luecke, dy = B * (1 - g), X = d => spiegel ? l + b * g - d * g : l + d * g, Y = y => y * g + dy;
+  if (stoff) for (const w of wand) m.f(T[stoff].grund, Array.isArray(w[0]) ? poly(...w.map(([a, y]) => [X(a), Y(y)])) : re(X(w[0]), Y(w[1]), (spiegel ? -1 : 1) * w[2] * g, w[3] * g));
+  m.setze(id, [[spiegel ? l + b * g : l, dy]], { spiegel, mass: g }); x = Math.round((l + b * g) * 10) / 10; } return x; };
+/** kleine Häusergruppe für die Tagesansichten (sichten.mjs): liste wie oben, x0 = linke Kante. seite = wo die Sonne steht */
+export const zeile = (v, liste, x0, seite = "rechts", kuerzel = "rz") => { const m = maler(v, "rechts", kuerzel); reihe(m, typen(m), liste, x0, seite === "links"); return m.svg(); };
+
 const rand = {};
-export default v => { const m = maler(v, "rechts", "rand"), { T } = m, t = typen(m);
-  // eine Reihe von x0 nach innen; richtung 1 = links vom Dom, -1 = rechts gespiegelt
-  const reihe = (liste, x0, spiegel) => { let x = x0; for (const [n, luecke, stoff, g = 1] of liste) { const { id, b, wand } = t[n], l = x + luecke, dy = B * (1 - g), X = d => spiegel ? l + b * g - d * g : l + d * g, Y = y => y * g + dy;
-      if (stoff) for (const w of wand) m.f(T[stoff].grund, Array.isArray(w[0]) ? poly(...w.map(([a, y]) => [X(a), Y(y)])) : re(X(w[0]), Y(w[1]), (spiegel ? -1 : 1) * w[2] * g, w[3] * g));
-      m.setze(id, [[spiegel ? l + b * g : l, dy]], { spiegel, mass: g }); x = Math.round((l + b * g) * 10) / 10; } return x; };
-  const a = reihe(LINKS, -1, false); const c = reihe(RECHTS, 990.5, true);
+export default v => { const m = maler(v, "rechts", "rand"), t = typen(m); for (const n in t) t[n].id;      // alle Vorlagen in fester Reihenfolge anlegen
+  const a = reihe(m, t, LINKS, -1, false), c = reihe(m, t, RECHTS, 990.5, true);
   if (a > 302 || c > 1192) throw new Error(`Häuserzeile zu lang: ${a} / ${c}`); rand.ende = [a, c];
   return m.svg() + weinberg(v); };
 

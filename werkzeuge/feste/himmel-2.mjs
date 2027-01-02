@@ -395,7 +395,7 @@ export default {
   stern: { wo: "himmel", css: STERN_CSS, teile: [himmel("stern", 84, -60, .36, "26vw", STERN, "0 0 52 26")] },
   schlitten: { wo: "himmel", css: SCHLITTEN_CSS + ZUSAMMEN_CSS, teile: [`<div class="f f-h f-schlitten" style="--t:-58%;--tb:-29%;--g:.62;--fx:0vw"><svg viewBox="0 0 70 24">${SCHLITTEN}</svg></div>`] },
   fledermaeuse: { wo: "himmel", css: FLEDER_CSS, teile: FLEDERN },
-  nikolaus: { wo: "stadt", css: MUETZE_CSS, teile: [`<g class="f f-nikolaus">${MUETZE}</g>`] },
+  nikolaus: { wo: "stadt", css: MUETZE_CSS, teile: [`<g data-haus="christus"><g class="f f-nikolaus">${MUETZE}</g></g>`] },
   "wimpel-fastnacht": kette("wimpel-fastnacht", { farben: ["#c84452", "#fbf7ee", "#4f76ae", "#ebbf57"], motiv: { 1: ELF, 9: ELF }, schwer: Object.fromEntries([0, 2, 4, 6, 8, 10, 12, 14].map(i => [i, SCHELLE])) }),
   "wimpel-bunt": kette("wimpel-bunt", { breite: 800, farben: [...FARBTOPF.slice(8), ...FARBTOPF], motiv: { 9: SONNE, 1: KOPFFUESSLER, 3: TUPFEN, 5: HERZ, 11: HANDDRUCK, 13: STREIFEN, 21: HERZ, 24: SONNE, 26: HANDDRUCK, 29: TUPFEN, 30: BLUME }, statt: { 20: ABGERISSEN } }),
   "wimpel-gelbweiss": (k => ({ ...k, css: k.css + SPATZ_CSS }))(kette("wimpel-gelbweiss", { breite: 800, kuehl: true, farben: ["#ecc35c", "#fbf8ee"], form: BANNER, wahl: i => i % 8 === 3 ? 3 : [0, 0, 1, 0, 2, 1, 0, 2, 0, 1, 0, 0, 1, 2, 0, 1][(i * 5 + (i >> 3)) % 16], motiv: { 3: KELCH, 11: KELCH, 19: KELCH, 27: KELCH }, extra: SPATZ })),

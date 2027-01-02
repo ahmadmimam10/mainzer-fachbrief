@@ -4,7 +4,7 @@
 //   728–740  Walmdachhaus, First flach x 730,6–737,4 auf y 47 (dort laufen Katze und Krähen: kein Schornstein, nichts über dem First)
 //   740–748  schmales Fachwerkhaus, Spitze 744 / 44
 //   748–758  niedriges Haus mit Bögen, Oberkante y 53 – wie das Haus mit den grünen Läden, das an St. Quintin lehnt
-import { maler, re, poly, bogen, kreis, mix, ton } from "./pinsel.mjs";
+import { maler, re, poly, bogen, kreis, mix, ton, einzeln } from "./pinsel.mjs";
 const B = 57.6;
 
 export default v => {
@@ -91,5 +91,8 @@ function bogenhaus(m, T) {
   m.gesims(l, r, 54.4, R, { h: .24, vor: .05, unter: .18, wand: W, schneit: false });
   m.wurf(poly([l, 54.6], [l + .9, 55.3], [l + .9, B], [l, B]), .14);
 }
+
+/** jedes Haus einzeln (sichten.mjs) */
+export const teile = { giebelhaus: einzeln("hr-g", "links", giebelhaus), zwischenbau: einzeln("hr-z", "links", zwischenbau), walmhaus: einzeln("hr-w", "links", walmhaus), fachwerkhaus: einzeln("hr-f", "links", fachwerkhaus) };
 
 export const spiegel = [["#f0e2d3", [[706, 47], [713.5, 42], [721, 47], [721, 57.6], [706, 57.6]]], ["#ecd5b2", [[721, 52], [728, 52], [728, 57.6], [721, 57.6]]], ["#a7aab6", [[728, 50], [730.6, 47], [737.4, 47], [740, 50]]], ["#eecfc3", [[728, 50], [740, 50], [740, 57.6], [728, 57.6]]], ["#dcc1b2", [[740, 48], [744, 44], [748, 48], [748, 57.6], [740, 57.6]]], ["#e9d8c8", [[748, 53], [758, 54.3], [758, 57.6], [748, 57.6]]]];

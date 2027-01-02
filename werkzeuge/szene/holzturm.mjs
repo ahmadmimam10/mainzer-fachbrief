@@ -3,7 +3,7 @@
 // Fenster, dann vier Reihen kleiner Spitzbogenfenster, zwei dünne rote Gurte. Ecktürmchen auf roten Kragsteinen, sehr steiles Walmdach mit
 // kurzem First und zwei Knäufen. Das vierte Türmchen steht wie auf den Fotos hinter dem Dach. Traufe y 37, Spitze y 27.
 // Rathaus (Arne Jacobsen): gefaltete Natursteinfront, Pfeiler und tief liegende dunkle Fensterfelder im Wechsel, geschlossener Mittelblock, Oberkante y 49,5.
-import { maler, re, poly, spitzbogen, kreis, weich, mix, ton } from "./pinsel.mjs";
+import { maler, re, poly, spitzbogen, kreis, weich, mix, ton, einzeln } from "./pinsel.mjs";
 
 const BODEN = 57.6;
 
@@ -105,6 +105,9 @@ function rathaus(m) {
 /** Fahnenmasten vor dem Rathaus (x); die Fahnen hängen ab y 44 */
 export const MASTEN = [773.1, 776.65, 780.2];
 export default v => { const m = maler(v, "links", "holzturm"); rathaus(m); turm(m); return m.svg(); };
+
+/** beide einzeln (sichten.mjs) */
+export const teile = { holzturm: einzeln("ho-t", "links", turm), rathaus: einzeln("ho-r", "links", rathaus) };
 
 /** grobe Flächen für die Spiegelung im Rhein: Farbe und Eckpunkte */
 export const spiegel = [

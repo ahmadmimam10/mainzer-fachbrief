@@ -39,17 +39,18 @@ const stueck = (a, b, y, d, neig, bauch) => { const l = G(b - a), h = d * 20 * .
   if (l < 64 || l > 330) return `M${G(a)} ${G(y)}q${paar([r(l * (.36 + bauch * .28)), r(-h * 1.2), l, n])} ${paar([r(-l * (.38 + bauch * .28)), r(h * 1.25), -l, -n])}`;
   return `M${G(a)} ${G(y)}c${paar([r(l * (.16 + bauch * .2)), r(-h * (1 - bauch * .5)), r(l * (.72 + bauch * .14)), r(-h * (.5 + bauch * .5)) + n, l, n])}c${paar([r(-l * (.14 + bauch * .18)), r(h * (1 - bauch * .4)), r(-l * .76), r(h * (.6 + bauch * .4)) - n, -l, -n])}`; };
 
-export default v => {
+/** stadt = Flächen, die sich spiegeln (hinten zuerst), baeume = Bestand am Ufer, ruhe = Bereich vor der aufgeschlagenen Zeitung, der frei bleibt */
+export default (v, { stadt = STADT, baeume: bestand, ruhe = RUHE } = {}) => {
   const T = farben(v), schnee = v === "schnee", kalt = schnee || v === "winter", z = zufall(498), lagen = {};
   const mal = (farbe, deck, d) => { if (!d) return; const k = farbe + "|" + deck; (lagen[k] = lagen[k] || []).push(d); };
   const leg = () => { const s = Object.entries(lagen).map(([k, d]) => { delete lagen[k]; const [c, o] = k.split("|"); return `<path fill="${c}" fill-opacity="${o.replace(/^0/, "")}" d="${d.join("")}"/>`; }).join(""); return `<g transform="scale(.05)">${s}</g>`; };
-  const ruhig = x => x > RUHE[0] - 2 && x < RUHE[1] - 5;
+  const ruhig = x => x > ruhe[0] - 2 && x < ruhe[1] - 5;
   const daecher = { "#a7aab6": 1, "#aeb1bc": 1, "#c0c2ca": 1 };
   // im Wasser sind die Farben etwas satter und kühler als am Haus, sonst stünden sie als graue Schlieren da
   const nass = c => { if (schnee) return mix(daecher[c] ? "#eef2f6" : c, "#c3cedb", daecher[c] ? .15 : .34); return mix(c, v === "winter" ? "#b9c4d2" : "#b5b6c8", v === "winter" ? .24 : .12); };
   // Kronen etwas breiter und tiefer als am Ufer, damit vom Baum im Wasser mehr bleibt als ein Strich
-  const gruen = baeume(v).map(([c, p]) => { const m = (p[0][0] + p[3][0]) / 2, u = p[4][1]; return [c, p.map(([x, y]) => [m + (x - m) * 1.12, y === u ? Math.min(56.9, y + 2.4) : y])]; });
-  const flaechen = [...STADT, ...gruen, [schnee ? "#eef2f6" : T.wiese.schatten, [[0, 56.9], [B, 56.9], [B, 58.5], [0, 58.5]]]];
+  const gruen = baeume(v, bestand).map(([c, p]) => { const m = (p[0][0] + p[3][0]) / 2, u = p[4][1]; return [c, p.map(([x, y]) => [m + (x - m) * 1.12, y === u ? Math.min(56.9, y + 2.4) : y])]; });
+  const flaechen = [...stadt, ...gruen, [schnee ? "#eef2f6" : T.wiese.schatten, [[0, 56.9], [B, 56.9], [B, 58.5], [0, 58.5]]]];
 
   // ---- Spiegelbild der Stadt ----
   for (let y = 1.05, j = 0; y < 19.4; j++) {
@@ -79,11 +80,11 @@ export default v => {
 
   // ---- Lichtkanten zwischen den Spiegelungen: der Himmel schaut durch ----
   const himmel = schnee ? "#f4f8fb" : "#f6f9fa";
-  for (let i = 0; i < 150; i++) { const y = 1.3 + z() * z() * 21, x = 300 + z() * 680, l = (1.8 + z() * 5) * (1 + y * .05); if (x + l > RUHE[0] - 3 && x < RUHE[1] + 1) continue; mal(himmel, y < 8 ? .6 : .42, stueck(x, x + l, y, .13 + y * .013, (z() - .5) * .16, z())); }
+  for (let i = 0; i < 150; i++) { const y = 1.3 + z() * z() * 21, x = 300 + z() * 680, l = (1.8 + z() * 5) * (1 + y * .05); if (x + l > ruhe[0] - 3 && x < ruhe[1] + 1) continue; mal(himmel, y < 8 ? .6 : .42, stueck(x, x + l, y, .13 + y * .013, (z() - .5) * .16, z())); }
 
   // ---- Sonnenglitzer zur Bildmitte hin ----
   const sonne = schnee ? "#fffdf8" : kalt ? "#fff3e2" : "#fff2dc", glut = schnee ? "#f8efe6" : kalt ? "#fde3cc" : "#ffe0bd";
-  for (let i = 0; i < 84; i++) { const s = i % 2 ? 1 : -1, y = 1.7 + Math.pow(z(), 1.3) * 25, weit = -Math.log(1 - z() * .97) * (13 + y * .5), l = (.5 + z() * z() * 2.4) * (1 + y * .035), x = (s > 0 ? RUHE[1] + 1.5 : RUHE[0] - 1.5) + s * (weit + l / 2); mal(i % 3 ? sonne : glut, i % 3 ? .92 : .8, stueck(x - l / 2, x + l / 2, y, .1 + l * .05 + y * .005, (z() - .5) * .08, .5)); }
+  for (let i = 0; i < 84; i++) { const s = i % 2 ? 1 : -1, y = 1.7 + Math.pow(z(), 1.3) * 25, weit = -Math.log(1 - z() * .97) * (13 + y * .5), l = (.5 + z() * z() * 2.4) * (1 + y * .035), x = (s > 0 ? ruhe[1] + 1.5 : ruhe[0] - 1.5) + s * (weit + l / 2); mal(i % 3 ? sonne : glut, i % 3 ? .92 : .8, stueck(x - l / 2, x + l / 2, y, .1 + l * .05 + y * .005, (z() - .5) * .08, .5)); }
   return bild + mauer.svg() + leg();
 };
 

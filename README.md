@@ -156,6 +156,12 @@ zu tun ist, steht in `werkzeuge/szene/OFFEN.md`.
 wird ausschließlich mit `transform` und `opacity` (das übernimmt die Grafikkarte; in SVG gilt das nur für `transform: …`, nicht für die
 Einzelbefehle `translate`, `rotate`, `scale`, und nur mit einer solchen Bewegung je Element). Was heute nicht zu sehen ist, wird nicht geladen.
 
+**Werktags wechselt die Ansicht.** Die ganze Stadt auf einmal ist klein und voll. Von Montag bis Freitag stehen deshalb nur wenige Wahrzeichen da, größer und mit Luft
+dazwischen: am PC fünf Ansichten (links und rechts vom Logo je ein Wahrzeichen), am Handy zehn (eines links, rechts die Bonifaziustürme). Die Reihenfolge rückt jede Woche um
+einen Tag weiter. Braucht das Fundstück oder der Festschmuck ein bestimmtes Gebäude, kommt die passende Ansicht. Am Wochenende steht die ganze Stadt da. Was wo steht:
+`werkzeuge/szene/sichten.mjs`; welche Ansicht wann kommt: `werkzeuge/ansichten.mjs` (`node werkzeuge/ansichten.mjs 2027-03` zeigt einen Monat). Ansehen: `?sicht=1` … `5`
+(am Handy bis `10`), `?sicht=0` die ganze Stadt.
+
 Reihenfolge nach Änderungen: `szene-bauen.mjs` (Stadt) → `intro-funde.mjs` (Fundstücke) → `intro-einbauen.mjs` (Seite).
 
 ### Fundstücke des Tages

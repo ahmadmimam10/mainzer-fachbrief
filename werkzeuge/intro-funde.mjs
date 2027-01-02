@@ -18,6 +18,7 @@ import { LAUBFARBEN } from "./funde/dinge.mjs";
 import { MODULE } from "./funde/module.mjs";
 import { FEST_BILDER, FEST_CSS } from "./intro-feste.mjs";
 import { szeneFassung } from "./szene-bauen.mjs";
+import { HAUS } from "./ansichten.mjs";
 import { BONI_BILDER, TUERME_BILD, TUERME_BILD_B, TUERME_RAHMEN } from "./intro-boni.mjs";
 
 const ORTE = ["himmel", "vorn", "ferne", "huegel", "fern", "stadt", "turm", "ufer", "wasser", "buehne", "titel", "unter", "logo", "fest", "boni"];
@@ -145,7 +146,7 @@ function planRechnen(jahr, liste) {
 // ---- Läuft im Browser ----
 // F: alle Stücke (nur Angaben zur Auswahl, im Entwurfsbau samt Zeichnung m und Regeln c). Die Zeichnung des Tages lädt das Skript nach: docs/funde/<name>.js
 // ruft BONI_FUND(name, zeichnung, regeln). V ist die Fassung für die Adressen.
-function fundeZeigen(F, CSS, BELEGT, MIT, FLUGZEUG, PLAN, V) {
+function fundeZeigen(F, CSS, BELEGT, MIT, FLUGZEUG, PLAN, V, HAUS) {
   window.BONI_FUNDSTUECKE = { F, CSS, PLAN, V };                         // für den Fundstück-Kalender (auch ohne Intro)
   let setzen = null, fehlen = 0;
   window.BONI_FUND = (n, m, c) => { const x = F.find(y => y.n === n); if (!x || x.m !== undefined) return; x.m = m; x.c = c; if (setzen && !--fehlen) setzen(); };
@@ -209,9 +210,9 @@ function fundeZeigen(F, CSS, BELEGT, MIT, FLUGZEUG, PLAN, V) {
   // außerhalb des Fensters. Was dort steht oder hin- und hergeht, rückt dann gerade so weit zur Mitte, dass es ganz zu
   // sehen ist – am Ufer höchstens bis an den Dom des Logos. Durchfahrende Stücke (fu-fahrt) brauchen das nicht.
   const ruecker = [];
-  const ruecken = () => { const nah = parseFloat(getComputedStyle(intro).getPropertyValue("--nah")) || 1;
+  const ruecken = () => { const stil = getComputedStyle(intro), uf = parseFloat(stil.getPropertyValue("--uf")) || 1, nah = (parseFloat(stil.getPropertyValue("--nah")) || 1) * uf;      // --uf: Ufer-Stücke im Verhältnis zur Stadt
     ruecker.forEach(r => { const svg = r.g.ownerSVGElement, breite = parseFloat(getComputedStyle(svg).width) || 0; if (!breite) return;
-      const k = breite / 1280, halb = innerWidth / 2 / k, rand = r.ufer ? 4.5 : 5;
+      const k = breite / 1280 * (r.ufer ? uf : 1), halb = innerWidth / 2 / k, rand = r.ufer ? 4.5 : 5;
       let a = r.von, b = r.bis; if (a === undefined) { let q; try { q = r.innen.getBBox(); } catch (e) { return; } if (!q.width) return; a = r.cx + (q.x - r.cx) * r.k; b = r.cx + (q.x + q.width - r.cx) * r.k; }
       if (r.g.hasAttribute("transform")) { const t = a; a = 1280 - b; b = 1280 - t; }                 // gespiegelt
       const links = (a + b) / 2 < 640, frei = r.ufer ? (links ? [640 - halb + rand, 638 - 31 / nah] : [642 + 35 / nah, 640 + halb - rand]) : [640 - halb + rand, 640 + halb - rand];
@@ -225,7 +226,10 @@ function fundeZeigen(F, CSS, BELEGT, MIT, FLUGZEUG, PLAN, V) {
       const hh = /fu-hinher"[^>]*--a:([-0-9.]+)px;--b:([-0-9.]+)px/.exec(x.m), strecke = hh && [+hh[1], +hh[2]].sort((a, b) => a - b);
       const cx = k ? x.dx || (strecke ? (strecke[0] + strecke[1]) / 2 : MITTE[pl(x)[0]] || 640) : 0;
       if (k) { const cy = x.o === "ufer" ? 58.4 : 0; g.innerHTML = '<g transform="translate(' + (cx * (1 - k)).toFixed(2) + " " + (cy * (1 - k)).toFixed(2) + ") scale(" + k + ')">' + innen + "</g>"; } else g.innerHTML = innen;
-      if (x.gespiegelt) g.setAttribute("transform", "translate(1280 0) scale(-1 1)"); window.BONI_LEBEN(x.o).appendChild(g);
+      if (x.gespiegelt) g.setAttribute("transform", "translate(1280 0) scale(-1 1)");
+      // Auf einem Dach: hängt an seinem Gebäude und wandert in den Tagesansichten mit ihm mit (BONI_ORT im Intro)
+      const haus = x.o === "stadt" && HAUS[pl(x)[0]], halter = haus ? document.createElementNS(NS, "g") : g; if (haus) { halter.setAttribute("data-haus", haus); halter.appendChild(g); }
+      window.BONI_LEBEN(x.o).appendChild(halter); if (haus && window.BONI_ORT) window.BONI_ORT();
       if (k && !/fu-fahrt/.test(x.m)) { const r = { g, innen: g.querySelector(".fu-rueck"), ufer: x.o === "ufer", k, cx };
         if (strecke) { let q = { x: -8, width: 16 }; try { q = g.querySelector(".fu-hinher").getBBox(); } catch (e) { /* noch nicht gezeichnet */ } const w = Math.max(Math.abs(q.x), Math.abs(q.x + q.width)), ab = x.dx || 0;      // mit Platz (dx) zählt die Strecke ab dem Platz
           r.von = cx + (ab + strecke[0] - w - cx) * k; r.bis = cx + (ab + strecke[1] + w - cx) * k; }
@@ -311,7 +315,7 @@ addEventListener("load", () => { for (const a of document.getAnimations()) { a.p
   const fassung = createHash("sha1").update(daten.map(stueck).join("")).digest("hex").slice(0, 8);
   // Entwurf (--nur=…): alles in einer Datei; sonst nur die Angaben zur Auswahl, die Zeichnungen stehen einzeln in docs/funde/
   const angaben = nur ? daten : daten.map(({ m, c, ...x }) => x);
-  const js = `/* Mainzer Boniblatt – Fundstücke des Tages. Erzeugt von werkzeuge/intro-funde.mjs, nicht von Hand ändern. */\n(${fundeZeigen.toString()})(${JSON.stringify(angaben)},${JSON.stringify(CSS_ALLE.trim())},${JSON.stringify(BELEGT)},${JSON.stringify(MIT)},${JSON.stringify(FLUGZEUG)},${JSON.stringify(plan)},${JSON.stringify(fassung)});\n`;
+  const js = `/* Mainzer Boniblatt – Fundstücke des Tages. Erzeugt von werkzeuge/intro-funde.mjs, nicht von Hand ändern. */\n(${fundeZeigen.toString()})(${JSON.stringify(angaben)},${JSON.stringify(CSS_ALLE.trim())},${JSON.stringify(BELEGT)},${JSON.stringify(MIT)},${JSON.stringify(FLUGZEUG)},${JSON.stringify(plan)},${JSON.stringify(fassung)},${JSON.stringify(HAUS)});\n`;
   schreibe(nur ? `docs/_funde-${nur}.js` : "docs/intro-funde.js", js);
   console.log(`${nur ? `docs/_funde-${nur}.js` : "docs/intro-funde.js"}: ${daten.length} Fundstücke, ${js.length} Zeichen`);
   if (!nur) {

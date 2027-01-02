@@ -17,8 +17,8 @@ export const packe = t => t.replace(/[%#<>]/g, c => "%" + c.charCodeAt(0).toStri
 export const GRUND_CSS = `/* Besondere Tage und Überraschungen: unsichtbar, bis der Name in data-fest steht */
 .f{display:none}
 
-.f-h{position:absolute;left:var(--l);top:var(--t);width:calc(var(--L) * var(--g));translate:calc(var(--ie,0) * var(--fx,0vw)) calc(var(--ie,0) * -10vh);opacity:calc(1 - var(--ip,0) * 1.8)}
-@media (min-aspect-ratio:1/1){.f-h{left:var(--lb,var(--l));top:var(--tb,var(--t))}}
+.f-h{position:absolute;left:var(--l);top:max(var(--t),calc(8px - var(--lo,999px)));width:calc(var(--L) * var(--g));translate:calc(var(--ie,0) * var(--fx,0vw)) calc(var(--ie,0) * -10vh);opacity:calc(1 - var(--ip,0) * 1.8)}
+@media (min-aspect-ratio:1/1){.f-h{left:var(--lb,var(--l));top:max(var(--tb,var(--t)),calc(8px - var(--lo,999px)))}}
 .f-h>svg{width:100%;height:auto;overflow:visible}
 /* ohne Gewicht, damit die eigene Bewegung eines Motivs (Papierflieger, Fledermäuse, Schlitten) immer gilt, auch wenn ein anderes Motiv diese Grundregel später noch einmal mitbringt */
 :where(.f-h)>svg{animation:i-ein 1.2s ease 1.6s both}

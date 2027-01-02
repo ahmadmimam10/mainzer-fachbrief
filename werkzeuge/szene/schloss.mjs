@@ -5,8 +5,8 @@
 // zwei Balkone übereinander, Regenfallrohre, zwei Reihen kleiner Gauben.
 import { maler, re, poly, ton } from "./pinsel.mjs";
 
-export default v => {
-  const m = maler(v, "rechts", "schloss"), { T } = m, F = T.rot, S = T.rot.sonne;        // F = Front, S = besonnte Schmalseite
+export default (v, licht = "rechts") => {
+  const m = maler(v, licht, "schloss"), { T } = m, F = T.rot, S = T.rot.sonne;        // F = Front, S = besonnte Schmalseite
   const L = 487.3, E = 520, R = 528.5, BODEN = 57.6;                                     // linke Kante, vordere Ecke, rechte Kante
   const G2 = 49.5, G1 = 53.2, SO = 56.5, reihen = [47.4, 51.1, 54.7], h = 1.6;          // Gurtgesimse, Sockelgesims, Fensterreihen
   const achse = i => 491.8 + i * 3, feld = i => 490.3 + i * 3;
