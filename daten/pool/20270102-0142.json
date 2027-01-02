@@ -1,0 +1,37 @@
+{
+ "abgerufen": "2027-01-02T01:42:27.262Z",
+ "kandidaten": [
+  {
+   "id": "63c177863f",
+   "url": "https://www.allgemeine-zeitung.de/lokales/rheinland-pfalz/schneefall-fuehrt-zu-unfaellen-hochwassergefahr-an-fluessen-7509618",
+   "quelle": "az",
+   "titel": "Schneefall führt zu Unfällen - Hochwassergefahr an Flüssen",
+   "teaser": "Schnee und umgestürzte Bäume behindern den Verkehr im Westerwald. Zugleich warnen die Behörden an mehreren Flüssen vor Hochwasser.",
+   "datum": "2027-01-01"
+  },
+  {
+   "id": "6e9d07f620",
+   "url": "https://www.swr.de/swraktuell/rheinland-pfalz/wetter-warnung-schnee-glaette-regen-100.html",
+   "quelle": "swr",
+   "titel": "Das Wetter in RLP: Schnee in Eifel und Hunsrück",
+   "teaser": "Ein Sturmtief bringt Schnee nach Rheinland-Pfalz. Der DWD warnt vor Glätte. Heftige Unwetterwarnungen wie im Süden Deutschlands gibt es aber nicht.",
+   "datum": "2027-01-02"
+  },
+  {
+   "id": "5d36d4803a",
+   "url": "https://www.tagesschau.de/ausland/asien/usa-iran-angriffe-128.html",
+   "quelle": "swr",
+   "titel": "USA und Israel greifen Iran an",
+   "teaser": "Die USA und Israel haben Ziele in Iran mit Drohnen und Raketen angegriffen. Aus mehreren Großstädten wurden Explosionen gemeldet. Iran reagierte mit Raketen auf Israel.",
+   "datum": "2027-01-02"
+  },
+  {
+   "id": "53f92a01c2",
+   "url": "https://www.tagesschau.de/newsticker/liveblog-iran-106.html",
+   "quelle": "swr",
+   "titel": "++ Israel meldet Raketen aus Iran ++",
+   "teaser": "Das israelische Militär meldet Raketen, die aus Iran in Richtung Israel abgefeuert wurden. US-Medien berichten, dass bei den Angriffen auf Iran der oberste Führer Modschtaba Chame…",
+   "datum": "2027-01-02"
+  }
+ ]
+}
