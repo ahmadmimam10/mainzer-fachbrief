@@ -17,7 +17,7 @@ Jeden Werktag taucht im Startbild ein kleines Fundstück auf. Die Zeichnungen st
 `hilfen.mjs` Figuren (`figur`, `kopfbild`, `hand`, `schuhbild`, `beinbild`), Grundformen, Plätze · `teile.mjs` Gang, Himmel, Wasser · `tiere.mjs` · `fahrzeuge.mjs` · `dinge.mjs` Requisiten.
 
 ## Handschrift
-- Zuerst die Silhouette: In wirklicher Größe (am PC rund 4 Bildpunkte je Einheit, am Handy 2) muss man sofort sehen, was es ist.
+- Zuerst die Silhouette: In wirklicher Größe (am PC rund 4 Bildpunkte je Einheit, in den Tagesansichten gut 5, am Handy 2) muss man sofort sehen, was es ist.
 - Flächen statt Umrisslinien, je Material drei bis vier Tonstufen einer Farbfamilie, gedämpft und hell, höchstens ein kräftiger Ton je Stück.
 - Das wirkliche Ding genau bauen: Proportionen, Anatomie, Bauteile. Eine kleine Geschichte oder ein Detail, das man erst beim zweiten Hinsehen bemerkt.
 - Licht von der Bildmitte (Sonne hinter dem Dom): links stehende Stücke von rechts beleuchtet, rechts stehende von links; bei freien Plätzen von oben.

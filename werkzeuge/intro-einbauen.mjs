@@ -219,12 +219,16 @@ html.intro-vorn .bb-nieder i,html.intro-vorn .w-tropfen,html.intro-vorn .w-flock
 .intro[data-sicht^="p"]{--nah:2;--wm:1.8;--wf:1.35}
 @media (max-width:1699px),(max-height:829px){.intro[data-sicht^="p"]{--nah:1.85;--wm:1.7;--wf:1.25}}
 @media (max-width:1499px),(max-height:769px){.intro[data-sicht^="p"]{--nah:1.7;--wm:1.6;--wf:1.15}}
-@media (max-height:711px){.intro[data-sicht^="p"]{--nah:1.52;--wm:1.52;--wf:1}}
+@media (max-width:1329px),(max-height:711px){.intro[data-sicht^="p"]{--nah:1.52;--wm:1.52;--wf:1}}
+@media (max-width:1149px){.intro[data-sicht^="p"]{--nah:1.35;--wm:1.4}}
 @media (min-width:2200px) and (min-height:1100px){.intro[data-sicht^="p"]{--nah:2.5;--wm:2.2;--wf:1.7}}
 .intro[data-sicht^="h"]{--nah:1.55;--uf:.774;--wm:1.2;--wf:1.05}
 @media (min-width:700px){.intro[data-sicht^="h"]{--nah:1.9;--uf:.79;--wm:1.6;--wf:1.1}}
 @media (min-width:700px) and (max-height:900px){.intro[data-sicht^="h"]{--nah:1.6;--uf:.94;--wm:1.5}}
 @media (min-width:640px) and (max-height:600px){.intro[data-sicht^="h"]{--nah:1.3;--uf:1;--wm:1.3;--wf:1}}
+/* Die Bonifaziustürme ragen hier höher auf: Was rechts am Himmel steht, rückt am PC ein Stück weiter nach rechts, sonst verschwände es dahinter */
+@media (min-aspect-ratio:1/1){.intro[data-sicht^="p"] .fu-hk{left:min(var(--lb) + clamp(0%,(var(--lb) - 120%) * 99,58%),50% + 50vw - var(--L) * var(--g) * 1.18 - 8px)}
+.intro[data-sicht^="p"] .f-h:not(.f-regenbogen){left:min(var(--lb) + clamp(0%,(var(--lb) - 120%) * 99,58%),50% + 50vw - var(--L) * var(--g) - 8px)}}
 .intro[data-sicht] .i-ufer svg.i-leben{transform:scale(var(--uf,1));transform-origin:50% 100%}
 .intro[data-sicht^="h"] .i-stadt :is(img[data-szene="tuerme"],.bt){transform:translateX(${+(HANDY_TUERME / 12.8).toFixed(4)}%)}
 .intro[data-sicht="hf"] :is(.i-huegel,.i-huegel2) .i-lage{left:-7.5%}
@@ -407,20 +411,24 @@ const html = `<!-- INTRO-START -->
   }
   intro.dataset.fest = elemente.join(" ");
   // Ansicht des Tages (werkzeuge/szene/sichten.mjs): Werktags stehen wenige Wahrzeichen da, dafür größer – am PC fünf Ansichten im Wechsel, am Handy zehn. Die Reihenfolge rückt
-  // jede Woche um einen Tag weiter, sonst sähe man montags immer dieselbe. Am Wochenende kommt die Gesamtansicht. Braucht das Fundstück oder der Festschmuck ein bestimmtes
+  // jede Woche um einen Tag weiter, sonst sähe man montags immer dieselbe. Am Wochenende und an Feiertagen (blatt/feiertage.js) kommt die Gesamtansicht. Braucht das Fundstück oder der Festschmuck ein bestimmtes
   // Gebäude oder freien Platz, ist die passende Ansicht dran. ?sicht=1 … 5 (am Handy bis 10) zeigt eine bestimmte, ?sicht=0 die Gesamtansicht.
   const ORTE = ${JSON.stringify(ORTE)}, WIE = ${JSON.stringify(WIE)}, ANSICHT = ${JSON.stringify(ansichtenTabelle())};
-  const sicht = (${ansichtWaehlen.toString()})(heute, elemente, innerWidth >= 1200, q.get("sicht"), q.get("fund"), ANSICHT);
-  if (sicht) intro.dataset.sicht = sicht;
+  const ansichtWaehlen = ${ansichtWaehlen.toString()}, frei = !!window.BONIBLATT_TAGE && !window.BONIBLATT_TAGE.erscheint(heute);
+  // PC-Ansicht in allen Querformaten ab 1000 Bildpunkten Breite, sonst die fürs Handy
+  let sicht; const waehle = () => ansichtWaehlen(heute, elemente, innerWidth >= 1000 && innerWidth > innerHeight * 1.15, q.get("sicht"), q.get("fund"), ANSICHT, frei);
   // Die ruhenden Lagen als fertige Bilder in der Fassung des Tages (werkzeuge/szene-bauen.mjs). „stadtrand“ gibt es nur in der Gesamtansicht (links bis zum Schloss, rechts ab
   // St. Stephan); er liegt bis 640 Bildpunkte Breite außerhalb des Bilds: Am Handy wird er nicht geladen, nach dem Drehen ins Querformat schon.
-  const ladeSzene = () => { for (const b of intro.querySelectorAll("img[data-szene]:not([src])")) { const l = b.dataset.szene; if (l === "stadtrand" && (sicht || innerWidth <= 640)) continue;
-    b.src = "bilder/szene/" + l + (!sicht ? "" : l === "ufer" ? "-" + sicht[0] : l === "stadt" || l === "wasser" ? "-" + (WIE[sicht] || sicht) : "") + "-" + (wetter === "schnee" ? wetter : zeit) + ".svg?v=${SZENE_V}"; } };
-  ladeSzene(); addEventListener("resize", ladeSzene);
-  // Was an einem Gebäude hängt (Fahnen, Wetterhahn, Fundstücke auf dem Dach), wandert mit ihm an seinen Platz in der Ansicht des Tages; fehlt das Gebäude, fehlt es auch
-  const setzeOrte = window.BONI_ORT = () => { const o = ORTE[WIE[sicht] || sicht]; if (!o) return;
-    for (const g of intro.querySelectorAll(".i-stadt [data-haus]:not([data-da])")) { const q = o[g.dataset.haus]; if (!q) { g.remove(); continue; } g.dataset.da = ""; if (q[0] || q[1] || q[2] !== 1) g.setAttribute("transform", "translate(" + q[0] + " " + q[1] + ") scale(" + q[2] + ")"); } };
-  setzeOrte();
+  const ladeSzene = () => { for (const b of intro.querySelectorAll("img[data-szene]")) { const l = b.dataset.szene; if (l === "stadtrand" && (sicht || innerWidth <= 640)) { if (sicht) b.removeAttribute("src"); continue; }
+    const a = "bilder/szene/" + l + (!sicht ? "" : l === "ufer" ? "-" + sicht[0] : l === "stadt" || l === "wasser" ? "-" + (WIE[sicht] || sicht) : "") + "-" + (wetter === "schnee" ? wetter : zeit) + ".svg?v=${SZENE_V}"; if (b.getAttribute("src") !== a) b.src = a; } };
+  // Was an einem Gebäude hängt (Fahnen, Wetterhahn, Fundstücke auf dem Dach), wandert mit ihm an seinen Platz in der Ansicht des Tages; fehlt das Gebäude, ist es ausgeblendet
+  const orte = () => ORTE[WIE[sicht] || sicht], setzeOrte = window.BONI_ORT = () => { const o = orte();
+    for (const g of intro.querySelectorAll(".i-stadt [data-haus]")) { const p = o ? o[g.dataset.haus] : [0, 0, 1]; g.style.display = p ? "" : "none"; if (p) g.setAttribute("transform", "translate(" + p[0] + " " + p[1] + ") scale(" + p[2] + ")"); } };
+  // Hat ein Stück heute Platz? (fragt intro-funde.js, wenn es ohne Jahresplan selbst auswählt): Das Gebäude muss dastehen; am Handy verdecken die Türme Hügel und ferne Stadt
+  window.BONI_PLATZ = (ort, haus) => { const o = orte(); return !o || (ort === "stadt" ? !!o[haus] : sicht[0] === "p" || !["ferne", "huegel", "fern"].includes(ort) || sicht === "hf"); };
+  // Beim Drehen eines Tablets und beim Vergrößern eines kleinen Fensters passt die andere Aufstellung besser: dann wird gewechselt
+  const stelle = () => { const neu = waehle(); if (neu !== sicht) { sicht = neu; if (sicht) intro.dataset.sicht = sicht; else delete intro.dataset.sicht; setzeOrte(); } ladeSzene(); };
+  stelle(); addEventListener("resize", stelle);
   // Festschmuck steht je Motiv in einer eigenen Datei (feste/<name>.js) und wird nur geladen, wenn er heute zu sehen ist – auch einige
   // Fundstücke (Heißluftballon, Schwäne …) kommen von dort. Ohne Angaben gerufen, holt BONI_FEST nach, was in data-fest steht.
   const still = q.has("zeit") || q.has("p"), nachladen = adresse => { if (still) document.write('<script src="' + adresse + '"><' + "/script>"); else { const x = document.createElement("script"); x.src = adresse; document.head.appendChild(x); } };

@@ -1,8 +1,8 @@
 // Tagesansichten: Werktags zeigt das Startbild nicht die ganze Stadt, sondern wenige Wahrzeichen, dafür größer und mit Luft dazwischen. Jeden Tag
-// stehen andere da; am Wochenende kommt die Gesamtansicht (index.mjs). Welche Ansicht wann dran ist, entscheidet intro-einbauen.mjs.
+// stehen andere da; am Wochenende und an Feiertagen kommt die Gesamtansicht (index.mjs). Welche Ansicht wann dran ist, entscheidet intro-einbauen.mjs.
 //
 // Maße: Einheiten des Stadtbands ab der Bildmitte (0 = Mitte des Logos). [Stück, linke Kante, Maßstab, Höhe] – Fuß immer auf y 57,6.
-//   p1–p5   PC (ab 1200 Bildpunkten Breite): links und rechts vom Logo je ein Wahrzeichen. Sichtbar sind rund ±136 (1440 × 900) bis ±181 (Full-HD).
+//   p1–p5   PC (Querformat ab 1000 Bildpunkten Breite): links und rechts vom Logo je ein Wahrzeichen. Sichtbar sind rund ±140 (kleine Fenster) bis ±181 (Full-HD).
 //   h1–h10  Handy und Hochformat: links ein Wahrzeichen, rechts die Bonifaziustürme. Sichtbar sind rund ±73, auf Tablets und schmalen Fenstern bis ±125.
 //   hh      Handy, wenn das Fundstück auf einem der kleinen Häuser neben dem Logo sitzt: dann sind sie das Wahrzeichen.
 //   hs      Handy ohne Wahrzeichen: für hohen Festschmuck am Ufer (Riesenrad, Maibaum …), den Baukran und – mit verschobenen Hügeln (hf) – alles auf dem Hügel.
@@ -86,6 +86,8 @@ const pflanzung = u => ({ baeume: u.baeume.map(([a, x, g = 1]) => [a, r2(x + M),
 export const sichtStadt = (n, v) => male(SICHTEN[n].vorn, v);
 /** Ufer: eines für alle Ansichten am PC, eines fürs Handy */
 export const sichtUfer = (art, v) => uferBild(v, pflanzung(art === "p" ? PC_UFER : H_UFER));
-export const sichtWasser = (n, v) => { const S = SICHTEN[n]; return wasserBild(v, { stadt: [...TUERME.map(([c, p]) => [c, p.map(([x, y]) => [x + S.tuerme, y])]), ...flaechen(S.vorn)], baeume: pflanzung(S.ufer).baeume, ruhe: ab(S.ruhe) }); };
+/** grobe Umrisse einer Ansicht [Farbe, Eckpunkte], hinten zuerst: fürs Spiegelbild und um zu prüfen, was ein Himmelsstück verdeckt */
+export const umrisse = n => { const S = SICHTEN[n]; return [...TUERME.map(([c, p]) => [c, p.map(([x, y]) => [x + S.tuerme, y])]), ...flaechen(S.vorn)]; };
+export const sichtWasser = (n, v) => { const S = SICHTEN[n]; return wasserBild(v, { stadt: umrisse(n), baeume: pflanzung(S.ufer).baeume, ruhe: ab(S.ruhe) }); };
 /** wohin die Gruppen wandern: { p1: { christus: [dx, dy, Maßstab], … }, … }; was in einer Ansicht fehlt, steht nicht darin */
 export const ORTE = Object.fromEntries(Object.entries(SICHTEN).map(([n, S]) => [n, Object.fromEntries(Object.entries(GRUPPEN).flatMap(([gr, st]) => { const e = S.vorn.find(q => q[0] === st); if (!e) return []; const { g, dx, dy } = lage(e); return [[gr, [dx, dy, g]]]; }))]));

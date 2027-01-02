@@ -112,6 +112,8 @@ Im Mittelpunkt stehen die **Quellen**: Funktioniert jede? Wenn nein: warum – u
     - Danach `node werkzeuge/intro-einbauen.mjs` und `node werkzeuge/termine-pruefen.mjs` erneut; den Plan auf
       Plausibilität prüfen (Ostern Mi–Mo, Weihnachten ab den letzten zwei Arbeitstagen vor Heiligabend). Die Regeln
       selbst (wann ein Motiv erscheint) nicht ändern.
+    - Der **Jahresplan der Fundstücke** (`werkzeuge/funde/jahresplan-JJJJ.json`) gilt je Kalenderjahr und wird nicht von dir umgestellt. Fehlt er im Dezember
+      noch für das nächste Jahr, als Entscheidung notieren (`werkzeuge/szene/OFFEN.md`, Punkt 5). Ohne Plan wählt das Startbild weiter jeden Tag ein Stück aus.
 10a. **Leserstimmen – einmal im Monat** (im ersten Lauf eines Monats, erstmals im Januar 2027). Auf der Startseite kann
     jede und jeder Meldungen als „relevant“ oder „nicht relevant“ markieren. Weil das alle können, **schlägst du nur vor** –
     die Auswahl änderst du erst, wenn die Redaktion in der Verwaltung zugestimmt hat.

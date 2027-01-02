@@ -1,5 +1,5 @@
 // Fundstücke auf den Dächern der Stadt, in der fernen Stadt und auf den Hügeln. Koordinaten wie im Stadtband
-// (1280 × 60, Horizont y = 60). Auf dem Handy ist nur x 535…745 im Bild – alles hier steht so, dass es auch dort zu sehen ist:
+// (1280 × 60, Horizont y = 60). Auf dem Handy ist in der Gesamtansicht nur x 535…745 im Bild; an Werktagen rückt dort der Hügel für diese Stücke nach links (Ansicht hf in ../ansichten.mjs) – alles hier steht so, dass es auch dort zu sehen ist:
 //   links   Kuppel der Christuskirche (Mitte x 550, Laterne .95 breit bis y 28,7, Kreuz y 24,5…27,5)
 //           Walmdach 573…584 (oben flach 575…581,5 bei y 47, Schornstein 579,25…580,15 bis y 45,6) – dahinter freier Himmel
 //   Ferner Hügel: Zwischen Logo und Turm von St. Quintin (x 676…698) liegt sein Hang frei – Kamm bei y ≈ 40…36, sichtbar bis etwa

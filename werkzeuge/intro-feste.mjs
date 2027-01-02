@@ -18,6 +18,8 @@ import tauben from "./feste/tauben.mjs";
 //     danach  – Was in den Urlaub fällt (Neujahr): an den ersten Arbeitstagen danach.
 // – Die Elemente sind kleine SVG-Zeichnungen an vier Stellen der Szene: Himmel, Stadt, Ufer, Wasser (plus Wimpelkette).
 //   Jedes Element ist unsichtbar, bis sein Name in data-fest am Intro steht.
+// – Sitzt ein Motiv auf einem Gebäude, braucht es <g data-haus="christus"> um sich (wandert in den Tagesansichten mit) und einen Eintrag in FEST (ansichten.mjs),
+//   damit an dem Tag die passende Ansicht kommt; ebenso breite Motive am Ufer, die am Handy den Platz des Wahrzeichens brauchen.
 //
 // JÄHRLICHE PFLEGE (macht die Qualitätssicherung, siehe QUALITAET.md): FERIEN und TERMINE für das Folgejahr ergänzen;
 // `node werkzeuge/termine-pruefen.mjs` meldet, was fehlt. Alles andere (Ostern, Fastnacht, Advent …) wird berechnet.

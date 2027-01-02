@@ -156,7 +156,7 @@ svg.k-band{position:absolute;inset:0;width:100%;height:100%}
   if (KAL.H) HINTER.ferne = HINTER.sonst + `<path fill="#dfe4dc" d="${KAL.H}"/>`;                                   // Stücke am fernen Hügel: sein Umriss
   const hinter = x => (HINTER[x.h ? x.o + "-" + x.h : x.o] || HINTER[x.o] || HINTER.sonst) + (x.g || "");
   const BAND = ["ufer", "wasser", "stadt", "turm", "fern", "ferne", "huegel", "logo"], TITEL = "MainzerBoniblatt";
-  // Großansicht: Was ins Band der Szene gehört, steht vor der echten Kulisse – dieselben Bilder wie im Startbild, in der Jahreszeit seines Tages.
+  // Großansicht: Was ins Band der Szene gehört, steht vor der echten Kulisse – den Bildern der ganzen Stadt, in der Jahreszeit seines Tages.
   // Lagen hinter und vor dem Stück; wo die Kulisse genau liegt (Platz, Größe), setzt passen(), sobald der Kasten des Stücks bekannt ist.
   const TIEFE = { ferne: 1, huegel: 2, fern: 3, turm: 4, stadt: 5, ufer: 6, wasser: 6 }, PLATZ = { ufer: [562, 717, 537, 743], wasser: [736, 548] };
   const zeitVon = (x, tag) => { const m = +tag.slice(5, 7); return m > 2 && m < 6 ? "fruehling" : m > 5 && m < 9 ? "sommer" : m > 8 && m < 12 ? "herbst" : (x.w || "")[0] === "n" ? "schnee" : "winter"; };

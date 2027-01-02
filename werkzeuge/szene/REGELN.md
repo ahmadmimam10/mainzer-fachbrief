@@ -38,7 +38,7 @@ Alle fünf Varianten stecken schon darin: nie eigene Hexwerte erfinden, sondern 
 
 Auf weißem Putz sind Gewände, Gesimse und Eckquader rot – das ist Mainz.
 
-## 4. Maße (1 Einheit = 4 Bildpunkte am PC)
+## 4. Maße (1 Einheit = 4 Bildpunkte am PC, in den Tagesansichten gut 5)
 - Gebäudefuß y 57,6. Feste Punkte aus dem Lageplan genau treffen; in der Schneefassung darf Schnee bis .3 darüber liegen.
 - Eigenständig lesbar ab .3. Feineres (.07 bis .15) nur als Serie: Sprossen, Schieferlagen, Zahnschnitt, Gitter.
 - Geschoss: Palast 3,7 · Bürgerhaus 2,6 bis 3,4. Fenster: Palast 1,4 und .9 breit, 1,6 hoch · Bürgerhaus .9 × 1,5 · kleines Giebelfenster .8 × .95. Unter .5 Breite verschwindet ein Fenster.
@@ -60,6 +60,9 @@ Gleiche Farben fasst das Blatt von selbst zu einem Pfad zusammen, Laufrichtungen
 
 **Formen:** `re(x,y,b,h)` `poly([x,y],…)` `bogen` `stichbogen` `spitzbogen` `kreis(x,y,r,ry)` `abschnitt(x1,x2,y,h)` `balken(x1,y1,x2,y2,w)` `linse` `welle` `weich(punkte)` `ast` `laub` `umlauf`.
 **Blatt:** `m.f(farbe, …)` Fläche · `m.s(farbe, breite, pfad, ".3 .2")` Strich mit Muster, nur für feine Serien · `m.vorlage(b => …)` und `m.setze(id, [[dx, dy], …], { mass })` für alles, was mehr als zweimal gleich vorkommt · `m.grob(b => …)` für Laub.
+
+Steht das Gebäude auch in einer Tagesansicht (`sichten.mjs`), muss es einzeln zu haben sein und mit Licht von beiden Seiten: entweder als `export default (v, licht = "links") => …` oder,
+wenn mehrere in einer Datei stehen, als `export const teile = { holzturm: einzeln("ho-t", "links", turm), … }`.
 
 ## 6. Fenster
 Aufbau (macht `m.fenster`): Schlagschatten, Gewände, Glas, schräge Himmelsspiegelung zur Sonne hin ansteigend und von Fenster zu Fenster anders hoch, Leibungsschatten, gedämpfte Sprossen, Sohlbank.
@@ -116,7 +119,7 @@ Steile Turmdächer: `m.dach(…, { schneeanteil: .4 })`. Schnee ist nie eine wei
 
 ## 11. Grün zwischen Häusern
 `m.baum(x, 57.7, { h: 6, b: 4.4, art: T.linde, saat: 3 })` · `m.busch(x, 57.7, 2.6)`. Andere `saat` = anderer Baum, ab drei gleichen `vorlage`/`setze`. Im Winter von selbst kahl.
-Sparsam in Lücken, nie vor Eingängen oder Erkern. Die Platanen der Promenade stehen in `ufer.mjs`.
+Sparsam in Lücken, nie vor Eingängen oder Erkern. Die Platanen der Promenade stehen in `ufer.mjs`, für die Tagesansichten in `sichten.mjs`.
 
 ## 12. Größe
 | | höchstens |
@@ -130,8 +133,8 @@ Sparsam in Lücken, nie vor Eingängen oder Erkern. Die Platanen der Promenade s
 Mit Schnee darf es ein Drittel mehr sein. Die Größe je Lage nennt `szene-bauen.mjs`. Was spart: gleiche Geschosse über `geschosse`, Wiederholtes über `vorlage`, runde Maße, kleine Bäume (h unter 6,5). Halbdurchsichtige Flächen vermeiden.
 
 ## 13. Vor dem Abgeben
-1. `node werkzeuge/szene-bauen.mjs stadt stadtrand`, dann `docs/bilder/szene/stadt-sommer.svg` (x 536–799) bzw. `stadtrand-sommer.svg` im Browser stark vergrößern: sitzen alle Kanten, schwebt nichts, ragt nichts über?
+1. `node werkzeuge/szene-bauen.mjs` (baut auch die Tagesansichten mit), dann `docs/bilder/szene/stadt-sommer.svg` (x 536–799) bzw. `stadtrand-sommer.svg` im Browser stark vergrößern: sitzen alle Kanten, schwebt nichts, ragt nichts über?
 2. Alle fünf Varianten ansehen, auch `-schnee` und `-winter`.
-3. Nach `node werkzeuge/intro-einbauen.mjs` in der Seite mit Logo (`index.html?intro&wetter=sommer-sonne&zeit=9&fund=aus&fest=aus`): bleibt der Dom der Held, stoßen Umrisse unschön aneinander?
+3. Nach `node werkzeuge/intro-einbauen.mjs` in der Seite mit Logo (`index.html?intro&wetter=sommer-sonne&zeit=9&fund=aus&fest=aus&sicht=0` für die ganze Stadt, `&sicht=1` … `5` für die Tagesansichten, in denen das Gebäude steht): bleibt der Dom der Held, stoßen Umrisse unschön aneinander?
 4. Neben dem Foto: Würde eine Mainzerin das Gebäude in zwei Sekunden erkennen?
 5. `export const spiegel = [[farbe, [[x, y], …]], …]` mit 2 bis 8 groben, blassen Flächen nicht vergessen.

@@ -49,7 +49,7 @@ Bonifaziustürme (../intro-boni.mjs), Wellen, Ausflugsschiff (x 707–733), Rege
 Fett gesetzte Punkte sind verbindlich: Dort sitzen Fundstücke (Dachkatze, Schornsteinfeger, Storchennest, Krähen, Glocken, Wetterhahn, Dachterrasse …).
 
 ## Tagesansichten (Montag bis Freitag)
-Dieser Plan gilt für die ganze Stadt, die am Wochenende zu sehen ist. Werktags stellt `sichten.mjs` einzelne Gebäude neu auf: am PC `p1`–`p5`, am Handy `h1`–`h10` (dazu `hh`, `hs`, `hf`
+Dieser Plan gilt für die ganze Stadt, die am Wochenende und an Feiertagen zu sehen ist. Werktags stellt `sichten.mjs` einzelne Gebäude neu auf: am PC `p1`–`p5`, am Handy `h1`–`h10` (dazu `hh`, `hs`, `hf`
 für besondere Fundstücke). Jede Datei gibt ihre Gebäude dafür einzeln heraus (`teile`, zweiter Wert = Seite der Sonne), denn St. Stephan oder der Holzturm stehen am Handy links vom Dom.
 An ihrem Platz bleiben am PC die kleinen Häuser links vom Logo (x 564–604), die Bonifaziustürme und die Häuser davor (x 706–740); am Handy rücken die Türme 27 Einheiten nach links.
 Der Maßstab kommt aus der Seite (`--nah` in `../intro-einbauen.mjs`), die Bepflanzung des Ufers steht in `sichten.mjs` und lässt die Bühne der Fundstücke frei (528–546, 550–574, 707–726, 732–753).
@@ -67,5 +67,5 @@ export const spiegel = [["#e3b3a2", [[x, y], …]], …];   // 2–8 grobe Fläc
 Jahreszeiten ändern Gebäude kaum: Nur „schnee“ legt Schnee auf Dächer, Gesimse, Mauern (gut gezeichnet, mit weicher Unterkante, nicht einfach weiß gefüllt).
 Kennungen (id) mit dem Dateinamen beginnen lassen. Kein filter, mask, pattern, text, image, style, script.
 
-Nach Änderungen: `node werkzeuge/szene-bauen.mjs` → `node werkzeuge/intro-funde.mjs` → `node werkzeuge/intro-einbauen.mjs`. Ansehen: `index.html?intro&wetter=sommer-sonne&zeit=9&fund=aus&fest=aus`
+Nach Änderungen: `node werkzeuge/szene-bauen.mjs` → `node werkzeuge/intro-funde.mjs` → `node werkzeuge/intro-einbauen.mjs`. Ansehen: `index.html?intro&wetter=sommer-sonne&zeit=9&fund=aus&fest=aus&sicht=0`
 (ebenso `winter-schnee`, `herbst-regen` …; `fund=angler` oder `fest=advent` zeigen ein Stück oder einen Anlass).

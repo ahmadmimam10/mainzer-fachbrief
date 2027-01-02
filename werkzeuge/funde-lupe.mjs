@@ -73,7 +73,7 @@ await mkdir(ZIEL, { recursive: true });
 const seite = await tab(B, H), streifen = [];
 for (const x of wahl) {
   const z = (x.zeit || "fshw"), w = (x.wetter || "sb"), lage = arg("wetter") || `${JAHR[z.includes("s") ? "s" : z[0]]}-${WETTER[w[0]]}`;
-  await seite.geh(`${ORT}/index.html?intro&fest=aus&boni=kaffee&fund=${x.n}&wetter=${lage}&zeit=0`);
+  await seite.geh(`${ORT}/index.html?intro&fest=aus&boni=kaffee&fund=${x.n}&wetter=${lage}&sicht=0&zeit=0`);
   await seite.js(`(document.fonts && document.fonts.ready || Promise.resolve()).then(() => new Promise(r => setTimeout(r, 250)))`);
   const sel = auswahl(x), bilder = [], rahmen = [];
   // Das Logo steht vor der Promenade – für die Bildfolge wird es ausgeblendet (mit --logo bleibt es), im Szenenbild ist es immer da

@@ -158,7 +158,7 @@ Einzelbefehle `translate`, `rotate`, `scale`, und nur mit einer solchen Bewegung
 
 **Werktags wechselt die Ansicht.** Die ganze Stadt auf einmal ist klein und voll. Von Montag bis Freitag stehen deshalb nur wenige Wahrzeichen da, größer und mit Luft
 dazwischen: am PC fünf Ansichten (links und rechts vom Logo je ein Wahrzeichen), am Handy zehn (eines links, rechts die Bonifaziustürme). Die Reihenfolge rückt jede Woche um
-einen Tag weiter. Braucht das Fundstück oder der Festschmuck ein bestimmtes Gebäude, kommt die passende Ansicht. Am Wochenende steht die ganze Stadt da. Was wo steht:
+einen Tag weiter. Braucht das Fundstück oder der Festschmuck ein bestimmtes Gebäude, kommt die passende Ansicht. Am Wochenende und an Feiertagen steht die ganze Stadt da. Was wo steht:
 `werkzeuge/szene/sichten.mjs`; welche Ansicht wann kommt: `werkzeuge/ansichten.mjs` (`node werkzeuge/ansichten.mjs 2027-03` zeigt einen Monat). Ansehen: `?sicht=1` … `5`
 (am Handy bis `10`), `?sicht=0` die ganze Stadt.
 
@@ -166,12 +166,11 @@ Reihenfolge nach Änderungen: `szene-bauen.mjs` (Stadt) → `intro-funde.mjs` (F
 
 ### Fundstücke des Tages
 
-Damit es jeden Tag etwas zu entdecken gibt, erscheinen in der Szene täglich zwei bis vier kleine Fundstücke – für alle
-dieselben, jeden Tag andere: Leute und Tiere am Ufer, Boote auf dem Rhein, etwas am Himmel, auf den Dächern, an den
-Türmen oder auf dem Zeitungsblatt selbst (261 Stück, `node werkzeuge/intro-funde.mjs --liste`). Die Auswahl richtet
-sich nach Jahreszeit, Wetter und Wochentag; jedes Stück hat seinen Platz, damit sich nichts überdeckt, und an Festtagen
-bleibt der Platz den Festmotiven. Gewöhnliche Stücke kommen etwa alle sechs Wochen an die Reihe, besondere alle zwölf,
-seltene zweimal im Jahr; einige nur an einem bestimmten Tag (1. April, Freitag der 13., Walpurgisnacht, Halloween).
+Damit es jeden Tag etwas zu entdecken gibt, erscheint in der Szene an jedem Werktag ein kleines Fundstück – für alle
+dasselbe, jeden Tag ein anderes: Leute und Tiere am Ufer, Boote auf dem Rhein, etwas am Himmel, auf den Dächern, an den
+Türmen oder auf dem Zeitungsblatt selbst (261 Stück, `node werkzeuge/intro-funde.mjs --liste`). Welches wann kommt, steht
+im Jahresplan (`werkzeuge/funde/jahresplan-2027.json`): jedes genau einmal, passend zur Jahreszeit, einige nur an einem
+bestimmten Tag (1. April, Freitag der 13., Walpurgisnacht, Halloween). Am Wochenende bleibt das vom Freitag stehen.
 
 - **Werbeflieger:** In etwa jeder dritten Ausgabe zieht ein kleines Flugzeug ein Banner mit einem Spruch des Tages über
   den Himmel. Ob er fliegt und was draufsteht, entscheidet die Morgenredaktion (Feld `flieger` der Ausgabe, Regeln in

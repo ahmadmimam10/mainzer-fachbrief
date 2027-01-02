@@ -21,7 +21,7 @@
   // Jedes Fundstück hat in jedem Durchgang (30, 60 oder 120 Arbeitstage – gewöhnlich, besonders, selten) genau einen Tag,
   // an dem es dran ist; Stücke mit festem Datum (am) nur dann.
   const PERIODE = [0, 30, 60, 120];
-  const passt = x => x.z.includes(Z) && x.w.includes(W) && x.t.includes(wt) && !x.p.some(pl => belegt.has(pl));
+  const passt = x => (!window.BONI_PLATZ || window.BONI_PLATZ(x.o, HAUS[x.p[0]])) && x.z.includes(Z) && x.w.includes(W) && x.t.includes(wt) && !x.p.some(pl => belegt.has(pl));
   const anDer = (x, a) => hash(x.n + ":" + Math.floor(a / PERIODE[x.s])) % PERIODE[x.s] === a % PERIODE[x.s];        // ist am Arbeitstag a an der Reihe
   const dran = x => x.a ? x.a.includes(md) || (fr13 && x.a.includes("fr13")) : anDer(x, at) && !anDer(x, at - 1);
   let wahl = [];

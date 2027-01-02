@@ -1,6 +1,6 @@
 # Startbild: was noch offen ist (Stand 2.1.2027)
 
-Stadt, Rhein, Himmel, Festschmuck und alle 261 Fundstücke sind neu gezeichnet und eingebaut. Werktags wechseln die Ansichten (`sichten.mjs`), am Wochenende steht die ganze Stadt da.
+Stadt, Rhein, Himmel, Festschmuck und alle 261 Fundstücke sind neu gezeichnet und eingebaut. Werktags wechseln die Ansichten (`sichten.mjs`), am Wochenende und an Feiertagen steht die ganze Stadt da.
 Alle Werktage 2027 sind am PC und am Handy durchgemessen, alle Festtage angesehen. Was bleibt, sind Kleinigkeiten:
 
 1. **Nur in Chrome geprüft.** Auf einem iPhone (Safari) und in Firefox einmal ansehen. Bewegungen wurden als Standbilder zu mehreren Zeitpunkten geprüft, nicht im Ablauf.

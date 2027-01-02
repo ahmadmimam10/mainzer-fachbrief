@@ -20,16 +20,19 @@ export function ansichtenTabelle() {
 }
 
 // ---- Läuft im Browser ----
-/** heute = "2027-03-08", fest = Festmotive des Tages, breit = PC, wahl = ?sicht=…, fund = ?fund=… → "p1" … "p5", "h1" … "h10", "hh", "hs", "hf" oder "" (Gesamtansicht) */
-export function ansichtWaehlen(heute, fest, breit, wahl, fund, A) {
+/** heute = "2027-03-08", fest = Festmotive des Tages, breit = PC, wahl = ?sicht=…, fund = ?fund=…, frei = heute ist Wochenende oder Feiertag
+    → "p1" … "p5", "h1" … "h10", "hh", "hs", "hf" oder "" (Gesamtansicht) */
+export function ansichtWaehlen(heute, fest, breit, wahl, fund, A, frei) {
   if (wahl !== null) return /^[0-9]+$/.test(wahl) ? (+wahl ? (breit ? "p" + ((wahl - 1) % 5 + 1) : "h" + ((wahl - 1) % 10 + 1)) : "") : /^(p[1-5]|h([1-9]|10|[hsf]))$/.test(wahl) ? wahl : "";
   const p = heute.split("-"), t = Math.round(Date.UTC(+p[0], p[1] - 1, +p[2]) / 864e5) + 3, wt = t % 7, woche = Math.floor(t / 7);      // wt: 0 = Montag … 6 = Sonntag
-  if (wt > 4) return "";
+  if (frei || wt > 4) return "";
   const w = (fund ? fund.split(/[,@]/).map(n => A.fund[n]).find(Boolean) : A.tage[heute]) || fest.map(n => A.fest[n]).filter(Boolean).sort()[0], eigene = w && A.wunsch[w][breit ? 0 : 1];
   const nr = (wt + woche) % 5 + 1; return eigene || (breit ? "p" + nr : "h" + (nr + woche % 2 * 5));
 }
 
 if (/ansichten\.mjs$/i.test(process.argv[1] || "")) {
+  await import("../docs/blatt/feiertage.js"); const frei = tag => !globalThis.BONIBLATT_TAGE.erscheint(tag), { festeFuer, FERIEN, TERMINE } = await import("./intro-feste.mjs");
+  const ZEIT = ["winter", "winter", "fruehling", "fruehling", "fruehling", "sommer", "sommer", "sommer", "herbst", "herbst", "herbst", "winter"];
   const monat = process.argv[2] || "2027-01", A = ansichtenTabelle(), [j, m] = monat.split("-").map(Number);
-  for (let d = 1; d <= new Date(j, m, 0).getDate(); d++) { const tag = `${monat}-${String(d).padStart(2, "0")}`; console.log(tag, ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][new Date(j, m - 1, d).getDay()], "PC", ansichtWaehlen(tag, [], true, null, null, A) || "alles", "· Handy", ansichtWaehlen(tag, [], false, null, null, A) || "alles", A.tage[tag] ? `(${A.tage[tag]})` : ""); }
+  for (let d = 1; d <= new Date(j, m, 0).getDate(); d++) { const tag = `${monat}-${String(d).padStart(2, "0")}`, fest = festeFuer(new Date(j, m - 1, d), ZEIT[m - 1], "sonne", 0, FERIEN, TERMINE).elemente; console.log(tag, ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][new Date(j, m - 1, d).getDay()], "PC", ansichtWaehlen(tag, fest, true, null, null, A, frei(tag)) || "alles", "· Handy", ansichtWaehlen(tag, fest, false, null, null, A, frei(tag)) || "alles", A.tage[tag] ? `(${A.tage[tag]})` : ""); }
 }
