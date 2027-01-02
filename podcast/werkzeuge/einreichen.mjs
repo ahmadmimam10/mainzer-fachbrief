@@ -110,6 +110,10 @@ if (skript) {
   const sprecher = new Set();
   const haupt = [];     // Beiträge ohne Einwürfe, für die Prüfung des Gesprächs
   let einwuerfe = 0;
+  // Nichts Geseufztes, kaum Nachdenkliches (LEITFADEN Abschnitt 5, Rückmeldung vom 2.1.2027); Jonas kündigt einen Seitenwechsel nicht an (Redeprofil Abschnitt 2)
+  const SEUFZER = /\[[^\]]*(sigh|exhal|inhal|breath|groan|gasp|whisper)[^\]]*\]/i, NACHDENKLICH = /\[[^\]]*(thoughtful|pensive|reflective|contemplat|ponder|hesita|concerned|softly|wistful|melanchol|weary|resigned)[^\]]*\]/i, NACHDENKLICH_MAX = 2;
+  const SEITENWECHSEL = /\bGegenseite\b|\bGegenzahl\b|\bjetzt die Bremse\b|\b(nehme|vertrete|spiele|kommt)\b[^.!?]{0,25}\bandere Seite\b/i;
+  const nachdenklich = [], hm = [], wechsel = [];
   zeilen.forEach((roh, i) => {
     const z = roh.trim(), wo = `skript.txt, Zeile ${i + 1}`;
     if (z.startsWith('#@')) {
@@ -129,6 +133,10 @@ if (skript) {
     if (FIGUREN[m[2]]?.tagsNurErlaubte && /\[[^\]]*(sigh|groan|exhale|inhale|breath|gasp|whisper|quiet|soft|hush|amaze|wistful|relie)[^\]]*\]/i.test(m[3])) fehler.push(`${wo}: bei ${FIGUREN[m[2]].name} nichts Geseufztes, Geflüstertes oder Gehauchtes – Regieanweisung entfernen (${FIGUREN[m[2]].redeprofil || 'Redeprofil'}).`);
     if (FIGUREN[m[2]]?.tagsNurErlaubte && /\[[^\]]*(nostalg|fond|proud|annoy|disappoint|serious|cheerful|happy|lively|upbeat|quickly|sarcas)[^\]]*\]/i.test(m[3])) fehler.push(`${wo}: Dieses Gefühl passt nicht zu ${FIGUREN[m[2]].name} – erlaubte Regieanweisungen stehen im Redeprofil, Abschnitt 7 (${FIGUREN[m[2]].redeprofil || 'Redeprofil'}).`);
     const gesprochen = m[3].replace(/\[[^\]]*\]/g, ' ');
+    if (SEUFZER.test(m[3])) fehler.push(`${wo}: kein Seufzen, Ausatmen oder Flüstern – Regieanweisung entfernen (LEITFADEN Abschnitt 5).`);
+    if (NACHDENKLICH.test(m[3])) nachdenklich.push(i + 1);
+    if (!m[1] && /^\s*Hm\b/i.test(gesprochen)) hm.push(i + 1);
+    if (m[2] === GASTGEBER && SEITENWECHSEL.test(gesprochen)) wechsel.push(i + 1);
     if (/[§%€]/.test(gesprochen)) fehler.push(`${wo}: Zeichen § % € ausschreiben („Paragraf“, „Prozent“, „Euro“).`);
     if (/\b(Abs|Nr|bzw|ca|ggf|usw|vgl|inkl|evtl)\.|\b[zZ]\.\s?[bB]\.|\bd\.\s?h\./.test(gesprochen)) fehler.push(`${wo}: Abkürzung ausschreiben (Absatz, Nummer, beziehungsweise, zum Beispiel …).`);
     for (const k of gesprochen.match(/\b[A-ZÄÖÜ]{2,}[a-zäöü]?\b/g) || []) if (!KUERZEL_OK.has(k)) fehler.push(`${wo}: Kürzel „${k}“ ausschreiben – ElevenLabs spricht es sonst falsch.`);
@@ -137,8 +145,11 @@ if (skript) {
       const r = regex(n), anrede = new RegExp(String.raw`(^|[.!?…:]\s+)${r}\s*[,.!?…]|,\s*${r}\s*[.!?…,]|\b(Hey|Ach|Also|Na|Komm|Moment|Stopp|Danke),?\s+${r}\b`);
       if (anrede.test(gesprochen.replace(/\s+/g, ' ').trim())) fehler.push(`${wo}: keine Anrede mit Namen („${n}, …“) – die Frage oder den Einwand ohne Namen formulieren (LEITFADEN Abschnitt 4).`);
     }
-    if (/\[[^\]]*[äöüÄÖÜß][^\]]*\]/.test(m[3])) fehler.push(`${wo}: Regieanweisungen in [ ] auf Englisch schreiben (z. B. [laughs], [thoughtful]).`);
+    if (/\[[^\]]*[äöüÄÖÜß][^\]]*\]/.test(m[3])) fehler.push(`${wo}: Regieanweisungen in [ ] auf Englisch schreiben (z. B. [calm], [warmly]).`);
   });
+  if (nachdenklich.length > NACHDENKLICH_MAX) fehler.push(`skript.txt: ${nachdenklich.length}-mal ein nachdenklicher oder gehauchter Ton (Zeilen ${nachdenklich.join(', ')}) – höchstens ${NACHDENKLICH_MAX} je Folge, besser keiner: [calm] oder gar keine Regieanweisung (LEITFADEN Abschnitt 5).`);
+  if (hm.length > 2) hinweise.push(`${hm.length} Beiträge fangen mit „Hm“ an (Zeilen ${hm.join(', ')}) – höchstens zwei je Folge.`);
+  if (wechsel.length) hinweise.push(`Zeile ${wechsel.join(', ')}: Jonas kündigt an, dass er die Seite wechselt – einfach sagen, was dagegenspricht, und erst, wenn die Idee zu Ende gedacht ist (Redeprofil Abschnitt 2).`);
   // ---------- Gespräch: Pausen, Hineinreden, Rhythmus (LEITFADEN Abschnitt 4 „Gespräch“) ----------
   const worte = (t) => (t.replace(/\[[^\]]*\]/g, ' ').match(/[\p{L}\p{N}]+/gu) || []).length;
   haupt.forEach((b, i) => {

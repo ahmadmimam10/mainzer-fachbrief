@@ -56,7 +56,10 @@ if (!args.includes('--ohne-stt')) {
     // Durch die Lautschrift („isch“) rutscht ein Stimmklon manchmal ins Berlinische: „wat“, „dat“ → Teil neu aufnehmen
     const dialekt = akzent ? ist.filter((w) => /^(wat|dat|dit|det|ick|icke|ooch|nüscht)$/.test(w) && !soll.includes(w)) : [];
     if (dialekt.length) console.log(`   ⚠ klingt nach fremdem Dialekt: ${dialekt.join(', ')}`);
-    const tags = [...ist.filter((w) => TAGWORT.test(w)), ...dialekt];
+    // Hörbares Seufzen gefällt nicht (LEITFADEN Abschnitt 5) → Teil neu aufnehmen
+    const seufzer = /sigh|seufz|exhal|ausatm|groan|stöhn/i.test(ereignisse) ? ['seufzen'] : [];
+    if (seufzer.length) console.log('   ⚠ hörbares Seufzen');
+    const tags = [...ist.filter((w) => TAGWORT.test(w)), ...dialekt, ...seufzer];
     pruefung.teile[t.nr] = { fehlerrate: +(100 * d[soll.length][ist.length] / soll.length).toFixed(1), tags, geprueft: new Date().toISOString() };
     console.log(`Teil ${nr2(t.nr)}: Fehlerrate ${(100 * d[soll.length][ist.length] / soll.length).toFixed(1)} % · ${new Set(j.words.filter((w) => w.type === 'word').map((w) => w.speaker_id)).size} Sprecher · Geräusche: ${ereignisse || '–'}${tags.length ? ` · ⚠ vorgelesene Tags: ${tags.join(', ')}` : ''}`);
     console.log(`   Abweichungen: ${diff.reverse().join(' · ') || 'keine'}`);
