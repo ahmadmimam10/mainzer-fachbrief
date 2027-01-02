@@ -47,7 +47,6 @@ export const GRUND_CSS = `/* Besondere Tage und Überraschungen: unsichtbar, bis
 .f-flatter2{transform-box:fill-box;transform-origin:50% 40%;animation:f-flatter2 .24s ease-in-out infinite alternate}
 .f-fledermaeuse>svg{animation:i-ein 1s ease 1.6s both,f-zickzack 7s ease-in-out infinite alternate}
 .intro[data-fest~="fledermaeuse"] .i-vogel{display:none}
-.intro[data-fest~="tauben"] .i-vogel path{fill:#fdfdfd;stroke:#8f9aa3;stroke-width:.7}
 .f-birne{animation:f-blink2 1.6s ease-in-out infinite alternate}
 .f-bommel{transform-box:fill-box;transform-origin:0 100%;animation:f-wind 2.6s ease-in-out infinite alternate}
 .f-baender{transform-box:fill-box;transform-origin:50% 0;animation:f-wind 2.8s ease-in-out infinite alternate}

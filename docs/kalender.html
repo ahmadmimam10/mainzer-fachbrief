@@ -128,13 +128,6 @@ footer{max-width:1320px;margin:0 auto;padding:0 clamp(12px,3vw,34px) 46px;font-s
 <script src="intro-funde.js"></script>
 <script src="kalender-bilder.js"></script>
 <script>
-/* Die Zeichnungen stehen gebündelt je Monat in funde/monat-01.js …: Geladen werden nur die Monate, von denen schon etwas aufgedeckt ist. */
-(() => {
-  const B = window.BONI_FUNDSTUECKE || {}, t = new URLSearchParams(location.search).get("heute"), heute = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(t || "") ? t : new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date());
-  for (const m of [...new Set(Object.keys(B.PLAN || {}).filter(d => d <= heute).map(d => d.slice(5, 7)))].sort()) document.write('<script src="funde/monat-' + m + ".js?v=" + B.V + '"><' + "/script>");
-})();
-</script>
-<script>
 (() => {
   const B = window.BONI_FUNDSTUECKE || {}, F = B.F || [], PLAN = B.PLAN || {}, KAL = window.BONI_KALENDER || {}, KB = KAL.B || {}, q = new URLSearchParams(location.search);
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -143,8 +136,12 @@ footer{max-width:1320px;margin:0 auto;padding:0 clamp(12px,3vw,34px) 46px;font-s
   // Kalenderbilder (kalender-bilder.js): Feste und Turm-Szenen bekommen hier ein eigenes Bild, manche Stücke einen anderen Zeitpunkt (z, in Sekunden),
   // an dem das Vorschaubild stehen bleibt und die Großansicht beginnt, einen eigenen Hintergrund (g) oder Turm B ohne Lichter (h).
   // Titelstücke: Regeln für den Titel des Startbilds gelten hier für den kleinen Titel.
-  const stueck = Object.fromEntries(F.map(x => { const k = KB[x.n] || {}, c = x.o === "titel" ? (x.c || "").replace(/\.intro \.i-titel/g, ".fu-" + x.n + " .k-titel") : x.c;
-    return [x.n, { ...x, o: k.o || x.o, m: k.m || x.m || "", c: [c, k.c].filter(Boolean).join("\n"), ms: (k.z ?? 5) * 1000, h: k.h, g: k.g }]; }));
+  const roh = new Map(F.map(x => [x.n, x])), stueck = n => { const x = roh.get(n); if (!x) return null; const k = KB[n] || {}, c = x.o === "titel" ? (x.c || "").replace(/\.intro \.i-titel/g, ".fu-" + x.n + " .k-titel") : x.c;
+    return { ...x, o: k.o || x.o, m: k.m || x.m || "", c: [c, k.c].filter(Boolean).join("\n"), ms: (k.z ?? 5) * 1000, h: k.h, g: k.g }; };
+  // Die Zeichnungen stehen gebündelt je Monat in funde/monat-01.js …: Ein Monat wird erst geladen und gezeichnet, wenn er in die Nähe des Fensters kommt.
+  // So bleibt die Seite auch am Jahresende schnell, wenn 261 Zeichnungen aufgedeckt sind.
+  const monate = {}, ladeMonat = mm => monate[mm] || (monate[mm] = new Promise((ok, nein) => { const s = document.createElement("script"); s.src = "funde/monat-" + mm + ".js?v=" + B.V; s.onload = ok; s.onerror = () => { delete monate[mm]; nein(new Error("Monat " + mm)); }; document.head.appendChild(s); }).then(() => {
+    const stil = document.createElement("style"); stil.textContent = offen.filter(t => t.slice(5, 7) === mm).map(t => (stueck(PLAN[t]) || {}).c || "").join("\n"); document.head.appendChild(stil); }));
   const mittag = d => new Date(d + "T12:00:00"), zwei = n => String(n).padStart(2, "0");
   // Anzeigename aus dem Kennwort (ae → ä, oe → ö, ue → ü); wo das nicht stimmt (ß, Bindestrich, echtes „ue“), steht er ausgeschrieben
   const NAME = { heissluftballon: "Heißluftballon", floss: "Floß", litfass: "Litfaßsäule", "lebende-statue": "Lebende Statue", "moewe-brezel": "Möwe mit Brezel", taichi: "Tai-Chi",
@@ -248,7 +245,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 clamp(12px,3vw,34px) 46px;font-s
       const x = T[0] + T[2] / 2 - (kr.left - br.left) - f * ((s.u.l + s.u.r) / 2 - kr.left), y = T[1] + T[3] / 2 - (kr.top - br.top) - f * ((s.u.t + s.u.b) / 2 - kr.top);
       s.el.style.transformOrigin = "0 0"; s.el.style.transform = `translate(${x.toFixed(2)}px,${y.toFixed(2)}px) scale(${f.toFixed(4)})`; });
     buehne.textContent = ""; };
-  const SCHRIFT = '760 16px "Source Serif 4"';
+  const SCHRIFT = '760 16px "Source Serif 4"', gb = document.getElementById("g-bild");
 
   // Stand
   document.getElementById("jahrzahl").textContent = JAHR; document.title = "Fundstück-Kalender " + JAHR + " – Mainzer Boniblatt";
@@ -260,25 +257,29 @@ footer{max-width:1320px;margin:0 auto;padding:0 clamp(12px,3vw,34px) 46px;font-s
     : offen.length >= tage.length ? `Das Album ${JAHR} ist voll.` : `Heute ist der ${mittag(heute).toLocaleDateString("de-DE", { day: "numeric", month: "long" })}. Am Wochenende bleibt das Fundstück vom Freitag stehen.`;
 
   // Monate
-  const stil = document.createElement("style"); stil.textContent = (B.CSS || "") + offen.map(t => (stueck[PLAN[t]] || {}).c || "").join("\n"); document.head.appendChild(stil);
+  const stil = document.createElement("style"); stil.textContent = B.CSS || ""; document.head.appendChild(stil);
   const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
   const jahr = document.getElementById("jahr"); let lauf = 0;
   jahr.innerHTML = MONATE.map((name, m) => { const zeit = m >= 2 && m <= 4 ? "fruehling" : m >= 5 && m <= 7 ? "sommer" : m >= 8 && m <= 10 ? "herbst" : "winter", letzter = new Date(JAHR, m + 1, 0).getDate(), leer = (new Date(JAHR, m, 1).getDay() + 6) % 7;
     let da = 0, alle = 0, zellen = "<i>Mo</i><i>Di</i><i>Mi</i><i>Do</i><i>Fr</i><i>Sa</i><i>So</i>" + "<span></span>".repeat(leer);
-    for (let d = 1; d <= letzter; d++) { const tag = `${JAHR}-${zwei(m + 1)}-${zwei(d)}`, x = stueck[PLAN[tag]];
+    for (let d = 1; d <= letzter; d++) { const tag = `${JAHR}-${zwei(m + 1)}-${zwei(d)}`, x = stueck(PLAN[tag]);
       if (!PLAN[tag]) { zellen += `<span class="t we">${d}</span>`; continue; } alle++;
       if (tag > heute || !x) { zellen += `<span class="t zu">${d}</span>`; continue; } da++;
-      zellen += `<button type="button" class="t auf${tag === heute ? " heute" : ""}" data-tag="${tag}" style="--dr:${((lauf * 37) % 9 - 4) * .9}deg;--i:${da}" aria-label="${d}. ${name}: ${esc(fundName(x.n))}"><span class="t-bild" data-o="${x.o}" data-ms="${x.ms}">${bild(x, tag)}</span><b>${d}</b>${x.s > 1 ? `<u>${"★".repeat(x.s - 1)}</u>` : ""}</button>`; lauf++; }
+      zellen += `<button type="button" class="t auf${tag === heute ? " heute" : ""}" data-tag="${tag}" style="--dr:${((lauf * 37) % 9 - 4) * .9}deg;--i:${da}" aria-label="${d}. ${name}: ${esc(fundName(x.n))}"><span class="t-bild" data-o="${x.o}" data-ms="${x.ms}"></span><b>${d}</b>${x.s > 1 ? `<u>${"★".repeat(x.s - 1)}</u>` : ""}</button>`; lauf++; }
     return `<article class="k-monat" data-zeit="${zeit}" style="--kipp:${m % 2 ? 1.2 : -1.2}deg"><span class="k-nr">${zwei(m + 1)}</span><header><h2>${name}</h2><small>${da} / ${alle}</small></header><div class="k-tage">${zellen}</div></article>`; }).join("");
-  jahr.querySelectorAll(".t-bild").forEach(b => halt(b, +b.dataset.ms)); passen(jahr); heften(jahr); einpassen(freiIn(jahr));
-  const titelNeu = wurzel => { heften(wurzel); einpassen(freiIn(wurzel).filter(el => el.querySelector(".k-titel")), wurzel === jahr ? [0] : PROBEN); };
-  if (jahr.querySelector(".k-titel") && document.fonts) document.fonts.load(SCHRIFT).then(() => titelNeu(jahr), () => {});    // Titelschrift geladen: neu heften und einpassen
+  // Einen Monat füllen: Zeichnungen holen, einsetzen, am gewählten Zeitpunkt anhalten, einpassen
+  const fuelle = el => { const tage = [...el.querySelectorAll(".t.auf")]; if (!tage.length) return; ladeMonat(tage[0].dataset.tag.slice(5, 7)).then(() => {
+    for (const b of tage) { const z = b.querySelector(".t-bild"); z.innerHTML = bild(stueck(PLAN[b.dataset.tag]), b.dataset.tag); halt(z, +z.dataset.ms); } passen(el); heften(el); einpassen(freiIn(el));
+    if (el.querySelector(".k-titel") && document.fonts) document.fonts.load(SCHRIFT).then(() => titelNeu(el), () => {}); }, () => {}); };      // Titelschrift geladen: neu heften und einpassen
+  const titelNeu = wurzel => { heften(wurzel); einpassen(freiIn(wurzel).filter(el => el.querySelector(".k-titel")), wurzel === gb ? PROBEN : [0]); };
+  const nahe = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { nahe.unobserve(e.target); fuelle(e.target); } }), { rootMargin: "900px 0px 900px 0px" });
+  jahr.querySelectorAll(".k-monat").forEach(el => nahe.observe(el));
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("da"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
   jahr.querySelectorAll(".k-monat").forEach(el => io.observe(el));
 
   // Großansicht
-  const gross = document.getElementById("gross"), gb = document.getElementById("g-bild");
-  const zeige = i => { akt = i; const tag = offen[i], x = stueck[PLAN[tag]]; if (!x) return;
+  const gross = document.getElementById("gross");
+  const zeige = async i => { akt = i; const tag = offen[i]; try { await ladeMonat(tag.slice(5, 7)); } catch (e) { return; } const x = stueck(PLAN[tag]); if (!x || akt !== i) return;
     gb.innerHTML = bild(x, tag, true); gb.dataset.o = x.o; gb.getAnimations({ subtree: true }).forEach(a => { a.currentTime = x.ms; }); passen(gross, x.ms, PROBEN_BAND); heften(gb); einpassen(freiIn(gb), PROBEN);
     if (x.o === "titel" && document.fonts) document.fonts.load(SCHRIFT).then(() => { if (gross.open && akt === i) titelNeu(gb); }, () => {});
     document.getElementById("g-tag").textContent = mittag(tag).toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
