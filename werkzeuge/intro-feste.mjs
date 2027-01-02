@@ -3,6 +3,7 @@ import himmel1 from "./feste/himmel-1.mjs";
 import himmel2 from "./feste/himmel-2.mjs";
 import ufer1 from "./feste/ufer-1.mjs";
 import ufer2 from "./feste/ufer-2.mjs";
+import wasser from "./feste/wasser.mjs";
 // Besondere Tage im Intro. intro-einbauen.mjs schreibt daraus docs/intro-feste.js; das Startbild lädt die Datei nur, wenn es etwas davon zeigt. Die täglichen Fundstücke stehen in intro-funde.mjs;
 // einige davon (Schwäne, Frachtschiff, Heißluftballon …) benutzen Zeichnungen aus dieser Datei.
 // – festeFuer() läuft im Browser (wird als Text in die Seite geschrieben) und bestimmt aus Datum, Jahreszeit und Wetter,
@@ -107,7 +108,7 @@ export function festeFuer(d, zeit, wetter, wuerfel, ferien, termine) {
 
 // ---------------------------------------------------------------------------------------------------------------
 // Die Zeichnungen stehen in werkzeuge/feste/ (ein Modul je Gruppe), hier werden sie nur zusammengesetzt.
-export const MOTIVE = { ...himmel1, ...himmel2, ...ufer1, ...ufer2 };
+export const MOTIVE = { ...himmel1, ...himmel2, ...ufer1, ...ufer2, ...wasser };
 for (const [n, m] of Object.entries(MOTIVE)) for (const t of m.teile) if (m.wo !== "buehne" && !/class="([^"]+)"/.exec(t)[1].split(/\s+/).includes("f-" + n)) throw new Error("feste/: Motiv „" + n + "“ trägt nicht die Klasse f-" + n);
 const MIT_BILD = Object.keys(MOTIVE).filter(n => MOTIVE[n].wo !== "buehne");
 export const FEST_CSS = GRUND_CSS.replace("\n.f{display:none}\n", () => "\n.f{display:none}\n" + MIT_BILD.map(n => `.intro[data-fest~="${n}"] .f-${n}`).join(",") + "{display:block}") + Object.values(MOTIVE).map(m => m.css ? "\n" + m.css : "").join("");
