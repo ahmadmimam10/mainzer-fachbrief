@@ -1,0 +1,16 @@
+{
+  "nummer": 5,
+  "id": "2027-01-04-ki-verwaltung",
+  "titel": "Der Kaffee ist noch heiß, die Umfrage schon fertig",
+  "beschreibung": "Umfragen, Berichte, Dashboards, Bescheide: Vieles davon kann bald eine Maschine. Jonas und Ahmed überlegen nach Feierabend, was dann übrig bleibt, wer noch merkt, dass ein Fall besonders ist – und was passiert, wenn ein Chatbot widerspricht und ein anderer antwortet.",
+  "datum": "2027-01-04",
+  "stand": "02.01.2027",
+  "stimmen": "KI-generiert (ElevenLabs Eleven v4)",
+  "datei": "folge-05-ki-verwaltung.mp3",
+  "gast": "AHMED",
+  "tempo": {
+    "JONAS": 1,
+    "AHMED": 1
+  },
+  "themaId": "t0fd17d77282c"
+}
