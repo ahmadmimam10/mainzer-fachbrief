@@ -223,6 +223,8 @@ html.intro-vorn .bb-nieder i,html.intro-vorn .w-tropfen,html.intro-vorn .w-flock
 @media (max-width:1149px){.intro[data-sicht^="p"]{--nah:1.35;--wm:1.4}}
 @media (min-width:2200px) and (min-height:1100px){.intro[data-sicht^="p"]{--nah:2.5;--wm:2.2;--wf:1.7}}
 .intro[data-sicht^="h"]{--nah:1.55;--uf:.774;--wm:1.2;--wf:1.05}
+@media (max-width:374px){.intro[data-sicht^="h"]{--nah:1.47;--uf:.82}}
+@media (max-width:339px){.intro[data-sicht^="h"]{--nah:1.3;--uf:.92}}
 @media (min-width:700px){.intro[data-sicht^="h"]{--nah:1.9;--uf:.79;--wm:1.6;--wf:1.1}}
 @media (min-width:700px) and (max-height:900px){.intro[data-sicht^="h"]{--nah:1.6;--uf:.94;--wm:1.5}}
 @media (min-width:640px) and (max-height:600px){.intro[data-sicht^="h"]{--nah:1.3;--uf:1;--wm:1.3;--wf:1}}

@@ -26,7 +26,8 @@ export function ansichtWaehlen(heute, fest, breit, wahl, fund, A, frei) {
   if (wahl !== null) return /^[0-9]+$/.test(wahl) ? (+wahl ? (breit ? "p" + ((wahl - 1) % 5 + 1) : "h" + ((wahl - 1) % 10 + 1)) : "") : /^(p[1-5]|h([1-9]|10|[hsf]))$/.test(wahl) ? wahl : "";
   const p = heute.split("-"), t = Math.round(Date.UTC(+p[0], p[1] - 1, +p[2]) / 864e5) + 3, wt = t % 7, woche = Math.floor(t / 7);      // wt: 0 = Montag … 6 = Sonntag
   if (frei || wt > 4) return "";
-  const w = (fund ? fund.split(/[,@]/).map(n => A.fund[n]).find(Boolean) : A.tage[heute]) || fest.map(n => A.fest[n]).filter(Boolean).sort()[0], eigene = w && A.wunsch[w][breit ? 0 : 1];
+  const aus = (tafel, n) => Object.prototype.hasOwnProperty.call(tafel, n) ? tafel[n] : "";
+  const w = (fund ? fund.split(/[,@]/).map(n => aus(A.fund, n)).find(Boolean) : aus(A.tage, heute)) || fest.map(n => aus(A.fest, n)).filter(Boolean).sort()[0], eigene = w && A.wunsch[w][breit ? 0 : 1];
   const nr = (wt + woche) % 5 + 1; return eigene || (breit ? "p" + nr : "h" + (nr + woche % 2 * 5));
 }
 
