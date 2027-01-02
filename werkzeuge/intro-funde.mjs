@@ -16,6 +16,7 @@ import { CSS_ALLE, BELEGT, MIT, zufall, f, huegelFern } from "./funde/hilfen.mjs
 import { FLUGZEUG } from "./funde/teile.mjs";
 import { MODULE } from "./funde/module.mjs";
 import { FEST_BILDER, FEST_CSS } from "./intro-feste.mjs";
+import { szeneFassung } from "./szene-bauen.mjs";
 import { BONI_BILDER, TUERME_BILD, TUERME_BILD_B, TUERME_RAHMEN } from "./intro-boni.mjs";
 
 const ORTE = ["himmel", "vorn", "ferne", "huegel", "fern", "stadt", "turm", "ufer", "wasser", "buehne", "titel", "unter", "logo", "fest", "boni"];
@@ -322,9 +323,9 @@ addEventListener("load", () => { for (const a of document.getAnimations()) { a.p
     console.log(`docs/funde/: ${gr.length} Zeichnungen, im Mittel ${(gr.reduce((a, x) => a + x[1], 0) / gr.length / 1024).toFixed(1)} KB, größte ${gr.slice(0, 3).map(x => x[0] + " " + (x[1] / 1024).toFixed(1)).join(", ")}`);
   }
   if (!nur) {                                                      // nur zum vollständigen Bau: Bilder für den Fundstück-Kalender
-    // H: der ferne Hügel (x 600…780) als Umriss – Hintergrund der Stücke dort (Schafe, Hirsch, Windräder …)
+    // H: der ferne Hügel (x 600…780) als Umriss – Hintergrund der Stücke dort (Schafe, Hirsch, Windräder …); S: Fassung der Szenenbilder (Kulisse der Großansicht)
     const H = "M600 61" + Array.from({ length: 91 }, (_, i) => `L${600 + i * 2} ${f(huegelFern(600 + i * 2))}`).join("") + "L780 61Z";
-    const kal = `/* Mainzer Boniblatt – Bilder für den Fundstück-Kalender (docs/kalender.html). Erzeugt von werkzeuge/intro-funde.mjs, nicht von Hand ändern. */\nwindow.BONI_KALENDER = ${JSON.stringify({ B: KALENDER, T: TUERME_RAHMEN, H })};\n`;
+    const kal = `/* Mainzer Boniblatt – Bilder für den Fundstück-Kalender (docs/kalender.html). Erzeugt von werkzeuge/intro-funde.mjs, nicht von Hand ändern. */\nwindow.BONI_KALENDER = ${JSON.stringify({ B: KALENDER, T: TUERME_RAHMEN, H, S: szeneFassung() })};\n`;
     for (const [datei, inhalt] of [["docs/kalender-bilder.js", kal], ["docs/bilder/kalender-tuerme.svg", TUERME_BILD], ["docs/bilder/kalender-tuerme-b.svg", TUERME_BILD_B]]) { writeFileSync(datei + ".neu", inhalt); renameSync(datei + ".neu", datei); }
     console.log(`docs/kalender-bilder.js: ${Object.keys(KALENDER).length} Stücke mit eigenem Kalenderbild oder -zeitpunkt, ${kal.length} Zeichen`);
   }

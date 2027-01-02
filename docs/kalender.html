@@ -81,7 +81,7 @@ svg.k-band{position:absolute;inset:0;width:100%;height:100%}
 .k-buehne{position:fixed;left:-9999px;top:0;pointer-events:none}
 .k-schmuck{position:absolute;inset:0;display:grid;place-items:center;font-size:20px}
 .fu-fahrt,.fu-hinher,.fu-weg{animation:none!important;translate:0 0!important;rotate:0deg!important;scale:1!important;opacity:1!important}
-.fu-hinher{translate:var(--a,0px) 0!important}.t-bild .fu-weg>svg{translate:none!important}
+.fu-hinher{translate:var(--a,0px) 0!important}.t-bild .fu-weg>svg{translate:none!important;transform:none!important}
 /* Großansicht */
 .k-gross{width:min(720px,94vw);padding:0;border:0;border-radius:30px;background:#fffdf8;color:var(--tinte);overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
 .k-gross::backdrop{background:rgba(24,20,16,.55);backdrop-filter:blur(4px)}
@@ -160,13 +160,22 @@ footer{max-width:1320px;margin:0 auto;padding:0 clamp(12px,3vw,34px) 46px;font-s
   if (KAL.H) HINTER.ferne = HINTER.sonst + `<path fill="#dfe4dc" d="${KAL.H}"/>`;                                   // Stücke am fernen Hügel: sein Umriss
   const hinter = x => (HINTER[x.h ? x.o + "-" + x.h : x.o] || HINTER[x.o] || HINTER.sonst) + (x.g || "");
   const BAND = ["ufer", "wasser", "stadt", "turm", "fern", "ferne", "huegel", "logo"], TITEL = "MainzerBoniblatt";
+  // Großansicht: Was ins Band der Szene gehört, steht vor der echten Kulisse – dieselben Bilder wie im Startbild, in der Jahreszeit seines Tages.
+  // Lagen hinter und vor dem Stück; wo die Kulisse genau liegt (Platz, Größe), setzt passen(), sobald der Kasten des Stücks bekannt ist.
+  const TIEFE = { ferne: 1, huegel: 2, fern: 3, turm: 4, stadt: 5, ufer: 6, wasser: 6 }, PLATZ = { ufer: [562, 717, 537, 743], wasser: [736, 548] };
+  const kulisse = (x, tag) => { const m = +tag.slice(5, 7), z = x.w === "n" ? "schnee" : m > 2 && m < 6 ? "fruehling" : m > 5 && m < 9 ? "sommer" : m > 8 && m < 12 ? "herbst" : "winter", kalt = z === "schnee";
+    const lage = (n, h) => `<image href="bilder/szene/${n}-${z}.svg?v=${KAL.S}" width="1280" height="${h || 60}"/>`, turm = `<image href="bilder/kalender-tuerme${x.h === "b" ? "-b" : ""}.svg" x="${KAL.T[0]}" y="${KAL.T[1]}" width="${KAL.T[2]}" height="${KAL.T[3]}"/>`;
+    const l = [lage("ferne"), lage("huegel"), lage("fern"), x.o === "turm" ? turm : lage("tuerme"), lage("stadt"), lage("ufer")], t = TIEFE[x.o], verlauf = (id, y1, y2, f) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${y1}" y2="${y2}">${f.map((c, i) => `<stop offset="${i / (f.length - 1)}" stop-color="${c}"/>`).join("")}</linearGradient>`;
+    return [`<defs>${verlauf("k-hg", 60, -45, kalt ? ["#e3e6ea", "#d6dde5", "#c5cfdb"] : ["#fbe6d8", "#f8ece0", "#ebf1f2", "#dcebf4"])}${verlauf("k-wg", 60, 100, kalt ? ["#c3d0db", "#dde4e9"] : ["#c6dfef", "#dfecf3"])}</defs><g class="k-szene"><rect x="-300" y="-200" width="1900" height="262" fill="url(#k-hg)"/>${l.slice(0, t).join("")}<rect x="-300" y="60" width="1900" height="200" fill="url(#k-wg)"/><g transform="translate(0 60)">${lage("wasser", 50)}</g></g>`,
+      t < 6 ? `<g class="k-szene">${l.slice(t).join("")}</g>` : ""]; };
   // Titelstück: das Wort mit seinem Buchstaben (dazu = Nummer, 0 = M … 15 = letztes t; am letzten t gehört der Punkt dazu). Eingepasst wird im
   // Vorschaubild auf diesen Buchstaben, in der Großansicht auch auf seine Nachbarn (k-nb); die übrigen (k-rand) stehen im Vorschaubild unsichtbar
   // an ihrem Platz, in der Großansicht laufen sie über den Rand hinaus.
   const titel = x => { const nr = Math.min(15, Math.max(0, +x.x || 0)), [a, e] = nr < 7 ? [0, 7] : [7, 16], art = d => d === 0 ? "k-an" : Math.abs(d) === 1 ? "k-nb" : "k-rand"; let w = "";
     for (let i = a; i < e; i++) w += `<i class="${art(i - nr)}">${TITEL[i]}</i>`;
     return `<span class="k-titel">${w}${e === 16 ? `<b class="${art(nr === 15 ? 0 : 16 - nr)}">.</b>` : ""}<span class="fu-t">${x.m}</span></span>`; };
-  const bild = (x, tag) => BAND.includes(x.o) ? `<svg class="k-band">${hinter(x)}<g class="k-stueck"><g class="fu-${x.n}">${x.m}</g></g></svg>`
+  const bild = (x, tag, gross) => gross && KAL.S && TIEFE[x.o] ? ((k = kulisse(x, tag)) => `<svg class="k-band" data-o="${x.o}">${k[0]}<g class="k-stueck"><g class="fu-${x.n}">${x.m}</g></g>${k[1]}</svg>`)()
+    : BAND.includes(x.o) ? `<svg class="k-band">${hinter(x)}<g class="k-stueck"><g class="fu-${x.n}">${x.m}</g></g></svg>`
     : x.m ? `<div class="k-frei${x.o === "titel" ? " k-ti" : ""}" data-ms="${x.ms}"><div class="k-stueck fu-${x.n}">${x.o === "titel" ? titel(x) : x.m.replace("{{TAG}}", tag.split("-").reverse().join("."))}</div></div>` : `<span class="k-schmuck">✦</span>`;
   // Ausschnitt eines Bandes: der Kasten um das Stück, ohne was die Klasse k-ohne trägt (Leinen, Fäden, Nachbarn …) und ohne was ein
   // clip-path abschneidet (was gerade unter Wasser ist)
@@ -193,8 +202,12 @@ footer{max-width:1320px;margin:0 auto;padding:0 clamp(12px,3vw,34px) 46px;font-s
     for (const t of proben || [0]) { if (proben) an.forEach(a => { a.currentTime = ms + t; }); let k; try { k = kasten(g); } catch (e) { continue; } if (!k.width && !k.height) continue;
       b = !b ? k : { x: Math.min(b.x, k.x), y: Math.min(b.y, k.y), width: Math.max(b.x + b.width, k.x + k.width) - Math.min(b.x, k.x), height: Math.max(b.y + b.height, k.y + k.height) - Math.min(b.y, k.y) }; }
     if (proben) an.forEach(a => { a.currentTime = ms; }); if (!b) continue;
-    const r = 1.4; let w = Math.max(b.width + 2 * r, 9), h = Math.max(b.height + 2 * r, 6), v = s.closest(".g-bild") ? 1.5 : 1;
+    // Kulisse an das Stück legen: Was frei um x = 0 gezeichnet ist, bekommt einen Platz; am Ufer und auf dem Wasser sind die Stücke 1,3-mal so groß wie die Szene
+    const szene = s.querySelectorAll(".k-szene"), o = s.dataset.o, nah = o === "ufer" || o === "wasser", mx = b.x + b.width / 2, xs = PLATZ[o] && mx < 300 ? PLATZ[o][Math.max(0, akt) % PLATZ[o].length] : mx, xp = xs === mx ? mx : 0, q = nah ? 1 / 1.3 : 1;
+    szene.forEach(g => g.setAttribute("transform", `translate(${(xp - xs * q).toFixed(3)} ${((o === "ufer" ? 58.4 : 0) - (o === "ufer" ? 58.4 : o === "wasser" ? 60 : 0) * q).toFixed(3)}) scale(${q.toFixed(5)})`));
+    const r = szene.length ? Math.max(2, Math.min(5, .14 * Math.max(b.width, b.height))) : 1.4; let w = Math.max(b.width + 2 * r, 9), h = Math.max(b.height + 2 * r, 6), v = s.closest(".g-bild") ? 1.5 : 1;
     if (w / h > v) h = w / v; else w = h * v; s.setAttribute("viewBox", [b.x + b.width / 2 - w / 2, b.y + b.height / 2 - h / 2, w, h].join(" ")); } };
+  let akt = -1;                                                          // Nummer des Stücks in der Großansicht
   const halt = (el, ms) => el.getAnimations({ subtree: true }).forEach(a => { a.pause(); a.currentTime = ms; });
   // Titelstücke an ihren Buchstaben heften (wie im Startbild: Maße in em der Titelschrift)
   const heften = wurzel => wurzel.querySelectorAll(".k-titel").forEach(t => { const an = t.querySelector("i.k-an"), d = t.querySelector(".fu-t"), fs = parseFloat(getComputedStyle(t).fontSize); if (!an || !d || !fs) return;
@@ -261,9 +274,9 @@ footer{max-width:1320px;margin:0 auto;padding:0 clamp(12px,3vw,34px) 46px;font-s
   jahr.querySelectorAll(".k-monat").forEach(el => io.observe(el));
 
   // Großansicht
-  const gross = document.getElementById("gross"), gb = document.getElementById("g-bild"); let akt = -1;
+  const gross = document.getElementById("gross"), gb = document.getElementById("g-bild");
   const zeige = i => { akt = i; const tag = offen[i], x = stueck[PLAN[tag]]; if (!x) return;
-    gb.innerHTML = bild(x, tag); gb.dataset.o = x.o; gb.getAnimations({ subtree: true }).forEach(a => { a.currentTime = x.ms; }); passen(gross, x.ms, PROBEN_BAND); heften(gb); einpassen(freiIn(gb), PROBEN);
+    gb.innerHTML = bild(x, tag, true); gb.dataset.o = x.o; gb.getAnimations({ subtree: true }).forEach(a => { a.currentTime = x.ms; }); passen(gross, x.ms, PROBEN_BAND); heften(gb); einpassen(freiIn(gb), PROBEN);
     if (x.o === "titel" && document.fonts) document.fonts.load(SCHRIFT).then(() => { if (gross.open && akt === i) titelNeu(gb); }, () => {});
     document.getElementById("g-tag").textContent = mittag(tag).toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     document.getElementById("g-name").textContent = fundName(x.n);
