@@ -206,7 +206,10 @@ footer{max-width:1320px;margin:0 auto;padding:0 clamp(12px,3vw,34px) 46px;font-s
     const szene = s.querySelectorAll(".k-szene"), o = s.dataset.o, nah = o === "ufer" || o === "wasser", mx = b.x + b.width / 2, xs = PLATZ[o] && mx < 300 ? PLATZ[o][Math.max(0, akt) % PLATZ[o].length] : mx, xp = xs === mx ? mx : 0, q = nah ? 1 / 1.3 : 1;
     szene.forEach(g => g.setAttribute("transform", `translate(${(xp - xs * q).toFixed(3)} ${((o === "ufer" ? 58.4 : 0) - (o === "ufer" ? 58.4 : o === "wasser" ? 60 : 0) * q).toFixed(3)}) scale(${q.toFixed(5)})`));
     const r = szene.length ? Math.max(2, Math.min(5, .14 * Math.max(b.width, b.height))) : 1.4; let w = Math.max(b.width + 2 * r, 9), h = Math.max(b.height + 2 * r, 6), v = s.closest(".g-bild") ? 1.5 : 1;
-    if (w / h > v) h = w / v; else w = h * v; s.setAttribute("viewBox", [b.x + b.width / 2 - w / 2, b.y + b.height / 2 - h / 2, w, h].join(" ")); } };
+    let oben = b.y + b.height / 2 - h / 2;
+    // Auf dem Rhein gehört das Ufer mit ins Bild: nach oben Luft lassen, soweit das Stück dabei nicht zu klein wird
+    if (szene.length && o === "wasser") { const ziel = Math.min(oben, Math.max(-6.5, b.y - .95 * Math.max(b.height, b.width / 1.6))); h += oben - ziel; oben = ziel; }
+    if (w / h > v) { oben -= (w / v - h) * (szene.length && o === "wasser" ? .6 : .5); h = w / v; } else w = h * v; s.setAttribute("viewBox", [b.x + b.width / 2 - w / 2, oben, w, h].join(" ")); } };
   let akt = -1;                                                          // Nummer des Stücks in der Großansicht
   const halt = (el, ms) => el.getAnimations({ subtree: true }).forEach(a => { a.pause(); a.currentTime = ms; });
   // Titelstücke an ihren Buchstaben heften (wie im Startbild: Maße in em der Titelschrift)
