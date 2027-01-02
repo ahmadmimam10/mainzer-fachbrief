@@ -309,7 +309,7 @@ const html = `<!-- INTRO-START -->
       ${band("i-huegel", bild("ferne"))}
       ${band("i-huegel2", bild("huegel"))}
       ${band("i-fern", bild("fern"))}
-      ${band("i-stadt", bild("tuerme") + BONI_SVG + bild("stadt") + LEBEN)}
+      ${band("i-stadt", bild("tuerme") + BONI_SVG + bild("stadtrand") + bild("stadt") + LEBEN)}
       ${band("i-ufer", bild("ufer"))}
       <div class="i-dunst"></div>
       <div class="i-boden">${bild("wasser")}<svg viewBox="0 0 1280 50"><path class="w-welle" d="${WELLEN.blau}"/><path class="w-welle w-hell" d="${WELLEN.weiss}"/>${GLITZER}${SCHIFF}</svg></div>
@@ -360,8 +360,10 @@ const html = `<!-- INTRO-START -->
   if (!["sonne", "bewoelkt", "regen", "schnee"].includes(wetter)) wetter = "sonne";
   if (wetter === "schnee" && zeit !== "winter") wetter = "bewoelkt";   // Schnee-Bild gibt es nur im Winter; „regen“ steht für viel Regen
   intro.dataset.zeit = zeit; intro.dataset.wetter = wetter; intro.dataset.tag = heute;
-  // Die ruhenden Lagen als fertige Bilder in der Fassung des Tages (werkzeuge/szene-bauen.mjs)
-  for (const b of intro.querySelectorAll("img[data-szene]")) b.src = "bilder/szene/" + b.dataset.szene + "-" + (wetter === "schnee" ? wetter : zeit) + ".svg?v=${SZENE_V}";
+  // Die ruhenden Lagen als fertige Bilder in der Fassung des Tages (werkzeuge/szene-bauen.mjs). Der Stadtrand (links bis zum Schloss, rechts ab St. Stephan)
+  // liegt bis 640 Bildpunkte Breite außerhalb des Bilds: Am Handy wird er nicht geladen, nach dem Drehen ins Querformat schon.
+  const ladeSzene = () => { for (const b of intro.querySelectorAll("img[data-szene]:not([src])")) if (innerWidth > 640 || b.dataset.szene !== "stadtrand") b.src = "bilder/szene/" + b.dataset.szene + "-" + (wetter === "schnee" ? wetter : zeit) + ".svg?v=${SZENE_V}"; };
+  ladeSzene(); addEventListener("resize", ladeSzene);
   // Für alles, was über einer Lage liegt (Festschmuck, Fundstücke): eine eigene Zeichnung je Lage, die erst entsteht, wenn sie gebraucht wird
   const LAGE = { ferne: ".i-huegel", huegel: ".i-huegel2", fern: ".i-fern", stadt: ".i-stadt", ufer: ".i-ufer", wasser: ".i-boden" };
   const leben = window.BONI_LEBEN = wo => {

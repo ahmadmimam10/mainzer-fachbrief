@@ -13,7 +13,7 @@ import { createHash } from "node:crypto";
 
 export const VARIANTEN = ["fruehling", "sommer", "herbst", "winter", "schnee"];
 export const ORDNER = "docs/bilder/szene";
-const LAGEN = { ferne: 60, huegel: 60, fern: 60, tuerme: 60, stadt: 60, ufer: 60, wasser: 50 };
+const LAGEN = { ferne: 60, huegel: 60, fern: 60, tuerme: 60, stadtrand: 60, stadt: 60, ufer: 60, wasser: 50 };
 /** Prüfsumme über alle Bilder: hängt als ?v=… an den Adressen, damit nach einer Änderung niemand ein altes Bild aus dem Zwischenspeicher bekommt */
 export const szeneFassung = () => { const h = createHash("sha1"); for (const d of readdirSync(ORDNER).sort()) h.update(d).update(readFileSync(`${ORDNER}/${d}`)); return h.digest("hex").slice(0, 8); };
 

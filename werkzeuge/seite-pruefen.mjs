@@ -85,7 +85,7 @@ try {
 
 // 5. Startbild: ruhende Bilder je Lage und Jahreszeit, Fundstücke, Festschmuck (gebaut von szene-bauen.mjs, intro-funde.mjs, intro-einbauen.mjs)
 {
-  const LAGEN = ["ferne", "huegel", "fern", "tuerme", "stadt", "ufer", "wasser"], VARIANTEN = ["fruehling", "sommer", "herbst", "winter", "schnee"], SZENE_GRENZE = 900;   // kB je Jahreszeit, alle Lagen zusammen, ungepackt
+  const LAGEN = ["ferne", "huegel", "fern", "tuerme", "stadtrand", "stadt", "ufer", "wasser"], VARIANTEN = ["fruehling", "sommer", "herbst", "winter", "schnee"], SZENE_GRENZE = 900;   // kB je Jahreszeit, alle Lagen zusammen, ungepackt
   for (const v of VARIANTEN) { let s = 0; for (const l of LAGEN) { const g = await groesse(`bilder/szene/${l}-${v}.svg`); if (!g) befunde.push(`docs/bilder/szene/${l}-${v}.svg fehlt – node werkzeuge/szene-bauen.mjs`); s += g || 0; }
     if (s > SZENE_GRENZE * 1024) befunde.push(`Die Szenenbilder für „${v}“ wiegen zusammen ${kb(s)} – Grenze ${SZENE_GRENZE} kB`); }
   let funde = {}, kaputt = 0; const lies = async (rel, umgebung) => { try { const u = { ...umgebung }; u.window = u; vm.runInNewContext(await readFile(path.join(DOCS, rel), "utf8"), u, { timeout: 4000 }); return u; } catch (e) { befunde.push(`docs/${rel} ist nicht lesbar: ${e.message}`); kaputt++; return {}; } };
