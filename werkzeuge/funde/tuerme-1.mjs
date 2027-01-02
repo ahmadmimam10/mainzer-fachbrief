@@ -1,7 +1,7 @@
 // Fundstücke an den Bonifaziustürmen. Sie liegen im Stadtband hinter den Häusern (wie die Türme selbst); die Maße
 // kommen aus intro-boni.mjs: A = hoher Turm links (x 707…720,8, Dach y 8,6), BT = Turm rechts (x 724,2…736,1, Dach y 14,4).
 // zelle(turm, geschoss, spalte) liefert ein Fenster (Geschoss 1 = unten, Spalte 0 = links).
-import { A, BT, zelle, MAST, rechteck } from "../intro-boni.mjs";
+import { A, BT, zelle, MAST, rechteck, FLIEGER_KALENDER } from "../intro-boni.mjs";
 import { f, am, dreh, pfad, misch, imSchatten, figur, kopfbild, HAUT, beinbild, schuhbild, hand, kreis, L, F, E } from "./hilfen.mjs";
 import { storch, kraehe } from "./tiere.mjs";
 
@@ -272,7 +272,7 @@ ${arm.css}
 export default [
   // Diese beiden Szenen sind schon in der Seite gezeichnet (intro-boni.mjs)
   { n: "fensterputzer", ort: "boni", platz: "turm-b-fenster", dazu: ["putzer"] },
-  { n: "turmflieger", ort: "boni", platz: "turm-a-wand", wetter: "sbr", dazu: ["flieger"] },
+  { n: "turmflieger", ort: "boni", platz: "turm-a-wand", wetter: "sbr", dazu: ["flieger"], kalender: FLIEGER_KALENDER },
   // Fenster leuchten als Herz (immer am Valentinstag, sonst ab und zu)
   { n: "herzfenster", ort: "turm", platz: "turm-b-fenster", wetter: "sbrn", stufe: 2,
     bild: HERZ,

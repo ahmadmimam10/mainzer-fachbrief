@@ -379,10 +379,13 @@ const regel =(sel, neu = sel) => { const i = BONI_CSS.lastIndexOf(sel + "{"); if
 const bewegung = (...namen) => namen.map(n => { const m = new RegExp(`@keyframes ${n}\\{(?:[^{}]*\\{[^{}]*\\})*[^{}]*\\}`).exec(BONI_CSS); if (!m) throw new Error(`intro-boni.mjs: Keyframes „${n}“ fehlen`); return m[0]; }).join("\n");
 export const BONI_BILDER = {
   putzer: { o: "turm", m: PUTZER, c: [regel(".bt-gondel"), regel(".bt-geht"), ".bt-wisch{transform-box:view-box}" + regel(".bt-wisch"), regel(".bt-matt"), regel(".bt-bahn"), regel(".bt-blank"), bewegung("bt-gondel", "bt-geht", "bt-wisch", "bt-matt", "bt-bahn", "bt-blank")].join("\n"), z: 3 },
-  // Der Flieger kurz nach dem Wurf, zusammen mit dem Fenster, aus dem er kommt
-  flieger: { o: "turm", m: FLIEGER_KAL, z: 2.3, c: `.bt-fliegerk{animation:bt-fliegerk 10s linear infinite}@keyframes bt-fliegerk{${[[0, 718.3, 17.5, -30, .34], [3, 718.9, 16.9, -30, .44], [10, 720.4, 15.9, -22, .55], [18, 721.7, 15.35, -10, .58], [28, 722.7, 15.3, 4, .58], [38, 723.6, 15.5, 0, .58], [48, 724.9, 15, -16, .58], [60, 727.4, 13.7, -20, .58], [72, 730.5, 12.8, -12, .58]].map(([p, x, y, w, s]) => `${p}%{opacity:${p ? 1 : 0};transform:translate(${x}px,${y}px) rotate(${w}deg) scale(${s})}`).join("")}73%,100%{opacity:0;transform:translate(718.3px,17.5px) rotate(-30deg) scale(.34)}}
-.bt-wurfk{transform-box:view-box;animation:bt-wurfk 10s ease-out infinite}@keyframes bt-wurfk{0%{transform:rotate(-58deg)}3%,30%{transform:rotate(0deg)}40%,82%{transform:rotate(34deg)}96%{transform:rotate(-64deg)}100%{transform:rotate(-58deg)}}` },
+  // Der Papierflieger aus dem 20. OG; im Kalender steht er näher am Geschehen (FLIEGER_KALENDER)
+  flieger: { o: "turm", m: FLIEGER, c: [regel(".bt-flieger"), regel(".bt-wurf"), bewegung("bt-flieger", "bt-wurf")].join("\n"), z: 3 },
 };
+
+// Der Papierflieger im Kalender: nah an den Fenstern, aus denen er kommt, drei aus dem Büro halten Wertungstafeln hoch
+export const FLIEGER_KALENDER = { bild: FLIEGER_KAL, zeit: 2.3, css: `.bt-fliegerk{animation:bt-fliegerk 10s linear infinite}@keyframes bt-fliegerk{${[[0, 718.3, 17.5, -30, .34], [3, 718.9, 16.9, -30, .44], [10, 720.4, 15.9, -22, .55], [18, 721.7, 15.35, -10, .58], [28, 722.7, 15.3, 4, .58], [38, 723.6, 15.5, 0, .58], [48, 724.9, 15, -16, .58], [60, 727.4, 13.7, -20, .58], [72, 730.5, 12.8, -12, .58]].map(([p, x, y, w, s]) => `${p}%{opacity:${p ? 1 : 0};transform:translate(${x}px,${y}px) rotate(${w}deg) scale(${s})}`).join("")}73%,100%{opacity:0;transform:translate(718.3px,17.5px) rotate(-30deg) scale(.34)}}
+.bt-wurfk{transform-box:view-box;animation:bt-wurfk 10s ease-out infinite}@keyframes bt-wurfk{0%{transform:rotate(-58deg)}3%,30%{transform:rotate(0deg)}40%,82%{transform:rotate(34deg)}96%{transform:rotate(-64deg)}100%{transform:rotate(-58deg)}}` };
 
 // Läuft im Browser: Auf dem Balkon stehen je Aufruf die Raucher oder die Kaffeerunde (?boni=raucher / ?boni=kaffee,
 // ?boni=aus = niemand). Weitere Szenen an den Türmen (putzer, flieger) kommen über die Fundstücke des Tages dazu.
