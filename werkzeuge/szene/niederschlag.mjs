@@ -13,13 +13,10 @@ const regen = (w, h, n, seed, lang, dicke) => {
   }
   return kachel(w, h, t);
 };
-// Schnee: weiche Flocken – weißer Kern, zarter Hof, ein Hauch Kontur (sonst verschwinden sie vor hellem Papier)
-const schnee = (w, h, n, seed, gr, kontur = .5) => {
-  const r = zufall(seed); let t = "";
-  for (let i = 0; i < n; i++) {
-    const g = gr * (.5 + r()), x = f(6 + r() * (w - 12)), y = f(6 + r() * (h - 12));
-    t += `<circle cx='${x}' cy='${y}' r='${f(g * 1.9)}' fill='#fff' opacity='.28'/><circle cx='${x}' cy='${y}' r='${f(g)}' fill='#fff' stroke='#9db0c2' stroke-width='${kontur}' opacity='${(.85 + r() * .15).toFixed(2)}'/>`;
-  }
+// Schnee: weiche Flocken mit hellem Kern und zartem bläulichem Saum – so sind sie vor dem Himmel hell und vor dem hellen Papier noch zu sehen, ohne Umriss
+const schnee = (w, h, n, seed, gr) => {
+  const r = zufall(seed); let t = "<defs><radialGradient id='s'><stop offset='.3' stop-color='#fff'/><stop offset='.56' stop-color='#f3f7fb'/><stop offset='.72' stop-color='#c9d6e3' stop-opacity='.62'/><stop offset='1' stop-color='#bccbdb' stop-opacity='0'/></radialGradient></defs>";
+  for (let i = 0; i < n; i++) t += `<circle cx='${f(8 + r() * (w - 16))}' cy='${f(8 + r() * (h - 16))}' r='${f(gr * (.5 + r()) * 1.55)}' fill='url(#s)' opacity='${(.78 + r() * .22).toFixed(2)}'/>`;
   return kachel(w, h, t);
 };
 // Blätter: jede Art als rechte und linke Hälfte (eine im Licht, eine im Schatten), dazu Adern und Stiel. Stielansatz bei 0/0, Spitze oben.
@@ -43,7 +40,8 @@ const streuen = (w, h, n, seed, mass, zeichne) => {
 const aus = (r, l) => l[Math.floor(r() * l.length)];
 export const KACHELN = {
   regen1: regen(170, 680, 9, 2, 22, 1), regen2: regen(130, 520, 8, 9, 15, .75), regen3: regen(100, 400, 8, 14, 10, .55),
-  schnee1: schnee(240, 480, 12, 4, 2.7), schnee2: schnee(170, 340, 14, 6, 1.7), schnee3: schnee(120, 240, 22, 8, .95, .3),
-  laub1: streuen(280, 560, 4, 12, 1.75, (r, i) => blatt(["platane", "linde", "platane", "kirsche"][i], aus(r, LAUB))), laub2: streuen(210, 420, 2, 17, 1.25, (r, i) => blatt(["linde", "platane"][i], aus(r, LAUB))),
-  bluete: streuen(260, 520, 8, 23, 1.6, r => bluetenblatt(aus(r, BLUETEN))),
+  schnee1: schnee(240, 480, 12, 4, 2.7), schnee2: schnee(170, 340, 14, 6, 1.7), schnee3: schnee(120, 240, 22, 8, 1),
+  // große Kacheln, damit sich das Muster nicht sichtbar wiederholt; die Maße stehen auch in den Regeln von intro-einbauen.mjs (--kx, --ky)
+  laub1: streuen(420, 840, 9, 12, 1.7, (r, i) => blatt(["platane", "linde", "kirsche"][i % 3], LAUB[(i * 2 + 1) % 5])), laub2: streuen(350, 700, 5, 17, 1.25, (r, i) => blatt(["linde", "platane", "kirsche"][i % 3], LAUB[i * 3 % 5])),
+  bluete: streuen(380, 760, 17, 23, 1.6, r => bluetenblatt(aus(r, BLUETEN))),
 };

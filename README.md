@@ -149,7 +149,8 @@ oder drei Kolleginnen mit Kaffee. Zum Ausprobieren: `?intro`, `?wetter=winter-sc
 **Die Stadt** ist von Hand gezeichnet (als Programm, ohne Bilddateien): vom Zollhafen über Theodor-Heuss-Brücke, Staatstheater, St. Peter,
 Kurfürstliches Schloss und Christuskirche bis St. Quintin, Bonifaziustürme, Holzturm, Rathaus, St. Stephan, Zitadelle und Südbrücke. Je
 Wahrzeichen eine Datei in `werkzeuge/szene/`, Standorte in `LAGEPLAN.md`, Handschrift und Pinselkasten in `REGELN.md` (beide dort).
-Jede Jahreszeit und Schnee haben eigene Bilder; `node werkzeuge/szene-bauen.mjs` schreibt sie nach `docs/bilder/szene/`.
+Jede Jahreszeit und Schnee haben eigene Bilder; `node werkzeuge/szene-bauen.mjs` schreibt sie nach `docs/bilder/szene/`. Was noch
+zu tun ist, steht in `werkzeuge/szene/OFFEN.md`.
 
 **Damit die Seite schnell bleibt**, gilt: Was ruht, ist ein fertiges Bild. Nur was sich bewegt, liegt als kleine Zeichnung darüber, und bewegt
 wird ausschließlich mit `transform` und `opacity` (das übernimmt die Grafikkarte; in SVG gilt das nur für `transform: …`, nicht für die

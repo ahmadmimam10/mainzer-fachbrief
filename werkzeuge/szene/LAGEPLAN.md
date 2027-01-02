@@ -19,30 +19,35 @@ auf dem Handy x 536…744. Der schwarze Dom des Logos verdeckt etwa x 598…682.
 | 573–584 | Haus mit Walmdach: Traufe y 50, **First flach x 575–581,5 auf y 47, Schornstein x 579,25–580,15 bis y 45,6** | | haeuser-links.mjs |
 | 584–690 | niedrige Häuser hinter dem Logo (nur in Lücken zu sehen), First nicht über y 52 | | haeuser-links.mjs |
 | 690–699 | Kirchenschiff von St. Quintin, First y 46 | | quintin.mjs |
-| 699–706 | **Turm von St. Quintin** (leuchtend rot, geschweifte Haube, Laterne): Schallöffnung mit Mitte **y 41,5**, **Spitze mit Wetterhahn 702,5 / 27** | | quintin.mjs |
-| 706–721 | Giebelhaus: Traufe y 47, **Spitze 713,5 / 42** (Fachwerk- oder Renaissancegiebel, gerade Dachkanten) | | haeuser-rechts.mjs |
+| 699–706 | **Turm von St. Quintin** (leuchtend rot, geschweifte Haube, Laterne): Schallöffnung mit Mitte **y 41,5**, **Spitze mit Wetterhahn 702,5 / 27** (der Hahn steht in leben.mjs) | | quintin.mjs |
+| 706–721 | Giebelhaus: Traufe y 47, **Spitze 713,5 / 42** (weißer Putz und Rotsandstein, Giebel mit Voluten, Erker über dem Portal) | | haeuser-rechts.mjs |
 | 721–728 | niedriger Zwischenbau mit Flachdach, Oberkante **genau y 52** | | haeuser-rechts.mjs |
 | 728–740 | Haus mit Walmdach: Traufe y 50, **First flach x 730,6–737,4 auf y 47** | | haeuser-rechts.mjs |
-| 740–748 | schmales Giebelhaus, Traufe y 48, Spitze 744 / 44 | | haeuser-rechts.mjs |
+| 740–748 | schmales Fachwerkhaus, Traufe y 48, Spitze 744 / 44 | | haeuser-rechts.mjs |
 | 748–758 | niedriges Haus mit Bögen, Oberkante y 53 | | haeuser-rechts.mjs |
 | 760–769 | **Holzturm**: weiß mit roten Eckquadern, vier Ecktürmchen, steiles Dach, Traufe y 37, Spitze y 27 | | holzturm.mjs |
-| 771–799 | **Rathaus** (Arne Jacobsen): flacher Bau mit Natursteinraster, Oberkante y 49,5, davor drei Fahnen der Stadt | | holzturm.mjs |
-| 786–822 | **St. Stephan** auf dem Stephansberg, steht HINTER Rathaus und Altstadt: Schiff mit steilem Schieferdach First y 37, achteckiger Turm x 806–815 mit Haube und Laterne, Spitze y 18,5; Fenster in Chagall-Blau | hintere Reihe | stephan.mjs |
+| 771–799 | **Rathaus** (Arne Jacobsen): flacher Bau mit Natursteinraster, Oberkante y 49,5, davor drei Masten (die Stadtflaggen wehen in leben.mjs) | | holzturm.mjs |
+| 786–822 | **St. Stephan** auf dem Stephansberg, steht HINTER Rathaus und Altstadt: Schiff mit einer Reihe steiler Zeltdächer, First y 37, achteckiger Turm x 806–815 mit Haube und Laterne, Spitze y 18,5; Fenster in Chagall-Blau | hintere Reihe | stephan.mjs |
 | 800–836 | Altstadtzeile: fünf, sechs schmale Giebelhäuser, Firste y 45…49 | | stephan.mjs |
 | 838–866 | **Zitadelle** mit Bastionsmauer, Kommandantenbau und dem römischen **Drususstein** auf grüner Kuppe, Oberkante bis y 43 | | stephan.mjs |
-| 868–878 | **Eisenturm**: weiß mit roten Quadern, steiles Dach, Spitze y 34 | | rechts.mjs |
-| 879–905 | Altstadthäuser | y 46…52 | rechts.mjs |
-| 905–990 | **Südbrücke**: Eisenbahnbrücke mit Fachwerkbögen und Türmchen, kleiner Zug; läuft rechts aus der Stadt hinaus | | rechts.mjs |
+| 868–880 | **Eisenturm**: weiß mit roten Quadern, steiles Dach bis y 34, links und rechts angelehnte Flügel, breites Tor | | rechts.mjs |
+| 880–905 | vier Altstadthäuser | 46…49 | rechts.mjs |
+| 905–990 | **Südbrücke**: drei gerade Fachwerkträger (keine Bögen), Zinnentürme nur links auf der Mainzer Seite (y 42,6), kleiner Zug; läuft rechts aus der Stadt hinaus | | rechts.mjs |
 | 990–1280 | Häuserzeilen, kleine Kirche, Weinberge | 46…54 | rand.mjs |
 
 Dahinter, als eigenes Bild (Lage „tuerme“): die **Bonifaziustürme** x 707–737 (Turm A x 707–720,8, Dach y 8,6; Turm B x 724,2–736,7, Dach y 14,4). Die Häuser davor
 verdecken ihren Fuß. Noch weiter hinten: ferne Stadt (Lage „fern“, blass), naher Hügel („huegel“), ferner Hügel („ferne“).
-Davor: Ufer mit Bäumen und Kaimauer (Lage „ufer“, Kaimauer-Oberkante y 58,4), darunter der Rhein (Lage „wasser“, eigenes Band 1280 × 50, y = 0 ist die Uferlinie).
+Davor: Ufer mit Bäumen und Kaimauer (Lage „ufer“, Kaimauer-Oberkante y 58,4; vor der Altstadtzeile nur zwei Platanen, damit die Giebel zu sehen sind), darunter der
+Rhein (Lage „wasser“, eigenes Band 1280 × 50, y = 0 ist die Uferlinie; unterhalb von y 27 geht er in das Papier der Seite über).
+
+Was sich bewegt, steht nicht in den Bildern, sondern als kleine Zeichnung darüber: Flaggen, Wetterhahn und blitzende Kreuze (leben.mjs), Lichter und Balkonrunde der
+Bonifaziustürme (../intro-boni.mjs), Wellen, Ausflugsschiff (x 707–733), Regenringe, Eisschollen und Laub (wasser.mjs), Wolken und Vögel (himmel.mjs), Regen und Schnee
+(niederschlag.mjs).
 
 Fett gesetzte Punkte sind verbindlich: Dort sitzen Fundstücke (Dachkatze, Schornsteinfeger, Storchennest, Krähen, Glocken, Wetterhahn, Dachterrasse …).
 
 ## Bauweise
-Jede Datei liegt in `E:/Projekte Claude/Newsletter/mainzer-fachbrief-startbild/werkzeuge/szene/` und gibt das fertige SVG-Innere zurück:
+Jede Datei gibt das fertige SVG-Innere zurück, `index.mjs` setzt sie zusammen:
 
 ```js
 import { … } from "./pinsel.mjs";            // Formen, Farben, Fenster, Dächer, Schnee – Regeln in REGELN.md
@@ -53,7 +58,5 @@ export const spiegel = [["#e3b3a2", [[x, y], …]], …];   // 2–8 grobe Fläc
 Jahreszeiten ändern Gebäude kaum: Nur „schnee“ legt Schnee auf Dächer, Gesimse, Mauern (gut gezeichnet, mit weicher Unterkante, nicht einfach weiß gefüllt).
 Kennungen (id) mit dem Dateinamen beginnen lassen. Kein filter, mask, pattern, text, image, style, script.
 
-Ansehen (Ordner `S/werk`, S wie in BRIEF.md):
-- `node zeig.mjs teil schloss --aus=482,18,54,46 --ziel=<png> [--lage=sommer] [--mass=28]` nur diese Datei, groß und in wirklicher Größe
-- `node zeig.mjs szene --aus=462,8,180,64 --ziel=<png> [--lage=schnee] [--mass=8] [--logo]` die ganze Szene aus allen vorhandenen Dateien
-- mehrere Jahreszeiten auf einmal: `--lage=sommer,herbst,schnee`
+Nach Änderungen: `node werkzeuge/szene-bauen.mjs` → `node werkzeuge/intro-funde.mjs` → `node werkzeuge/intro-einbauen.mjs`. Ansehen: `index.html?intro&wetter=sommer-sonne&zeit=9&fund=aus&fest=aus`
+(ebenso `winter-schnee`, `herbst-regen` …; `fund=angler` oder `fest=advent` zeigen ein Stück oder einen Anlass).

@@ -2,125 +2,242 @@
 // Stücke mit Platz "wasser-*" werden um x = 0 gezeichnet (bis etwa 20 breit) und bekommen den linken oder rechten Platz.
 // Gemeinsame Bewegungen fürs Wasser stehen in hilfen.mjs: fu-treib (treiben), fu-glitz (Glitzerstreifen), fu-kiel (Kielwasser),
 // fu-ring (Ringe auf dem Wasser).
-import { f, am, dreh, fahrt, hinher, figur, TINTE, BUNT, HAUT, kreis, rechteck, L, F, E } from "./hilfen.mjs";
-import { steht, pendel, moewe, wipp, aufWasser, spiegel, schaukel, treib, ueberWasser, ring, kiel, tropfen, bogen } from "./teile.mjs";
+import { f, am, dreh, fahrt, hinher, kopfbild, armbild, beinbild, rumpfform, pfad, TINTE, HAUT, kreis, L, F, E } from "./hilfen.mjs";
+import { pendel, moewe, katze, schwan, aufWasser, spiegel, schaukel, treib, ueberWasser, ring, kiel, tropfen, bogen, welle, wasserlinie } from "./teile.mjs";
 
-const kopf = (x, y, haut, haar, r = .46) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${haut}"/><path fill="${haar}" d="M${f(x - r)} ${f(y - .05)}a${r} ${r} 0 0 1 ${f(2 * r)} 0Z"/>`;
+// ---- Werkzeug ----
+// K: weiche geschlossene Formen durch Punkte "x,y x,y …" (mehrere mit | getrennt); ein ! hinter dem Punkt macht eine Ecke
+const punkte = t => t.trim().split(/\s+/).map(p => { const [x, y, w] = p.replace("!", "").split(",").map(Number); return { x, y, w, e: p.endsWith("!") }; });
+const weich = P => { const n = P.length, q = P.map((p, i) => { const a = P[(i + n - 1) % n], b = P[(i + 1) % n]; if (p.e) return [0, 0];
+    const d1 = Math.hypot(p.x - a.x, p.y - a.y) || 1, d2 = Math.hypot(b.x - p.x, b.y - p.y) || 1, t = [(p.x - a.x) / d1 * d2 + (b.x - p.x) / d2 * d1, (p.y - a.y) / d1 * d2 + (b.y - p.y) / d2 * d1], l = Math.hypot(...t) || 1; return [t[0] / l, t[1] / l]; });
+  let d = `M${f(P[0].x)} ${f(P[0].y)}`;
+  for (let i = 0; i < n; i++) { const a = P[i], j = (i + 1) % n, b = P[j], l = Math.hypot(b.x - a.x, b.y - a.y) * .36; d += a.e && b.e ? `L${f(b.x)} ${f(b.y)}` : `C${f(a.x + q[i][0] * l)} ${f(a.y + q[i][1] * l)} ${f(b.x - q[j][0] * l)} ${f(b.y - q[j][1] * l)} ${f(b.x)} ${f(b.y)}`; }
+  return pfad(d); };
+const K = t => t.split("|").map(x => weich(punkte(x))).join("");
+// Schlauch entlang einer Mittellinie "x,y,breite …" (Hals, Fischleib); Breite 0 = Spitze
+const schlauch = t => { const P = punkte(t), n = P.length, l = [], r = []; P.forEach((p, i) => { const a = P[Math.max(0, i - 1)], b = P[Math.min(n - 1, i + 1)], d = Math.hypot(b.x - a.x, b.y - a.y) || 1, nx = -(b.y - a.y) / d * p.w / 2, ny = (b.x - a.x) / d * p.w / 2;
+    if (!p.w) { l.push({ x: p.x, y: p.y, e: true }); return; } l.push({ x: p.x + nx, y: p.y + ny }); r.unshift({ x: p.x - nx, y: p.y - ny }); }); return weich([...l, ...r]); };
+// Schrift aus wenigen Strichen (Grundlinie y, Höhe h) als Pfad zum Nachziehen
+const ABC = { A: "0 1 .32 0 .64 1|.13 .68 .51 .68", B: "0 .5 .36 .5 .5 .25 .36 0 0 0 0 1 .42 1 .58 .76 .42 .5", E: ".5 0 0 0 0 1 .5 1|0 .5 .42 .5", I: ".12 0 .12 1", L: "0 0 0 1 .48 1", N: "0 1 0 0 .58 1 .58 0", O: ".18 0 .42 0 .6 .25 .6 .75 .42 1 .18 1 0 .75 0 .25 .18 0", P: "0 1 0 0 .4 0 .56 .25 .4 .52 0 .52", T: "0 0 .6 0|.3 0 .3 1", Z: "0 0 .56 0 0 1 .58 1" };
+const schrift = (wort, x, y, h, luecke = .3) => [...wort].map(b => { const d = ABC[b].split("|").map(z => z.split(" ").map((n, i) => f(i % 2 ? y - h + n * h : x + n * h)).reduce((t, n, i) => t + (i ? i % 2 ? " " : "L" : "M") + n, "")).join(""); x += ({ I: .24, L: .48, E: .5 }[b] || .6) * h + luecke * h; return d; }).join("");
 
-const FISCHBOGEN = bogen(-1.9, 1.9, 2.7, 1, 60, 84);
+// ---- Papierschiff ---- Rumpf aus zwei Wänden mit Mittelfalz, darin das hochgefaltete Dreieck
+const KAEFER = F(K("-.34,0! -.34,-.16 -.12,-.34 .14,-.28 .22,0!"), "#c8102e") + F(K(".16,0! .14,-.22 .32,-.22 .4,-.06 .36,0!"), TINTE) + F(kreis(-.16, -.2, .05) + kreis(.03, -.13, .05) + kreis(-.2, -.06, .045), TINTE) + L("M.34 -.18L.48 -.32", TINTE, .035);
+const PAPIERSCHIFF = F("M-3.1 -1.52L-.4 -1.06L3.2 -1.72L1.6 -.5H-1.6Z", "#bfb9ae")
+  + F("M.15 -3.75L-1.6 -.86L.45 -.5Z", "#fdfcf9") + F("M.15 -3.75L.45 -.5L1.85 -1Z", "#d9d3c8") + F("M.15 -3.75L.45 -.5L.68 -.54Z", "#c6c0b4")
+  // Spalten und ein Bild auf dem Dreieck
+  + L("M-.36 -2.6L.1 -2.56M-.5 -2.36L.12 -2.3M-.66 -2.1L.16 -2.02M-.8 -1.85L-.4 -1.81M-.96 -1.6L-.38 -1.54M-1.1 -1.35L-.36 -1.27", "#aab0b3", .09) + F("M-.2 -1.76L.22 -1.7L.28 -1.12L-.18 -1.18Z", "#9fb3bd") + F("M-.19 -1.34L-.02 -1.52L.1 -1.4L.18 -1.48L.27 -1.3L.28 -1.12L-.18 -1.18Z", "#7f958f")
+  + L("M.62 -2.1L.98 -2.16M.66 -1.84L1.14 -1.94M.7 -1.58L1.3 -1.72M.74 -1.32L1.46 -1.5", "#aaa69f", .08)
+  // Bordwände, unten zieht das Papier Wasser
+  + F("M-3.1 -1.52L.45 -.74L.5 .5L-1.7 .4Z", "#f8f5ee") + F("M.45 -.74L3.2 -1.72L2 .3L.5 .5Z", "#dcd6cb") + F("M.45 -.74L3.2 -1.72L3.1 -1.55L.46 -.5Z", "#e9e4db")
+  + F("M-2.2 -.24Q-1.7 -.3 -1.2 -.1T-.1 -.1T.47 -.08L.5 .5L-1.7 .4Z", "#d3d3cf") + F("M.47 -.08Q.9 -.3 1.3 -.18T2.35 -.36L2 .3L.5 .5Z", "#bcbcb8")
+  + `<g transform="matrix(1 .17 0 1 0 0)">` + L(schrift("BONIBLATT", -2.34, -.34, .4, .18), "#37332f", .075) + L("M-2.3 -.16H.32", "#c8102e", .1) + `</g>` + L("M.8 -.5L2.4 -.98M.84 -.26L2.1 -.62", "#aaa69f", .08);
 
-const SCHWANENHALS = "M3.2 -1.3C5 -1.7 5.3 -3.4 4.5 -4.6C4 -5.4 4.2 -6.2 5 -6.3";
+// ---- Gummiente ---- schaut nach rechts, Wasserlinie y = 0
+const GUMMIENTE = (() => { const g = "#f2cb55", l = "#f8e196", s = "#dfae40", t = "#c69234";
+  const kopf = "1.5,-4.85 2.45,-4.45 2.85,-3.55 2.6,-2.7 2,-2.2 1,-2.15 .3,-2.7 .08,-3.6 .5,-4.45";
+  return F(K("-3.85,-3.05! -3.2,-2.5 -2.3,-2.12 -1.2,-2.2 0,-2.5 1.6,-2.5 2.8,-1.95 3.15,-1 2.85,-.1 2,.6 -1.6,.6 -2.8,-.1 -3.3,-1.1 -3.7,-2.2"), g)
+    // Licht auf Rücken und Schwanz, Schatten am Bauch und unter dem Kopf
+    + F(K("-3.85,-3.05! -3.2,-2.5 -2.3,-2.12 -1.2,-2.2 -.2,-2.45 -.9,-1.95 -2.2,-1.75 -3.2,-2.1"), l)
+    + F(K("-3.52,-1.7 -2.75,-.72 -1.4,-.36 .2,-.3 1.9,-.5 3.14,-1.2 2.85,-.1 2,.6 -1.6,.6 -2.8,-.1 -3.3,-1.1"), s) + F("M-2.72 0Q0 -.5 2.84 -.06V.6H-2.5Z", t)
+    + F(K("-.1,-2.5 .5,-2.2 1.4,-1.95 2.3,-2.1 2.75,-2 2.1,-1.5 1,-1.5 .2,-1.9"), s)
+    // Flügel, als Wulst geprägt
+    + F(K("-2.35,-1.5 -1.5,-1.88 -.5,-1.78 .3,-1.3 .42,-.85 -.1,-.62 -1,-.62 -1.7,-.8 -1.95,-1.15! -2.35,-1.2!"), s) + F(K("-2.35,-1.5 -1.5,-1.88 -.5,-1.78 .2,-1.38 -.1,-1.05 -.9,-.95 -1.6,-1.1 -2,-1.4"), l) + F(K("-2.2,-1.45 -1.4,-1.68 -.5,-1.6 .22,-1.2 .1,-.86 -.9,-.8 -1.55,-.96 -1.85,-1.28"), g)
+    + F(K(kopf), g) + F(K("2.84,-3.5! 2.6,-2.7 2,-2.2 1,-2.15 .3,-2.7 .12,-3.3! .7,-2.86 1.4,-2.66 2.2,-2.84"), s) + F(K("1.5,-4.84 2.1,-4.66 2.25,-4.4 1.4,-4.35 .7,-3.85 .4,-3.3 .2,-3.85 .6,-4.52"), l)
+    // Schnabel, Auge
+    + F(K("2.5,-3.02! 3.2,-2.98 3.95,-3.1! 3.8,-2.72 3.2,-2.48 2.55,-2.58!"), "#b9562a") + F(K("2.46,-3.55 3,-3.72 3.5,-3.78 4.3,-3.92! 4.25,-3.4 3.7,-3.06 3,-2.95 2.42,-3.02"), "#e2823f") + F(K("2.6,-3.52 3.2,-3.66 4.3,-3.92! 4.2,-3.68 3.4,-3.44 2.7,-3.36"), "#f0a568")
+    + E(1.98, -3.72, .3, .38, "#fdf6dc") + E(2.03, -3.7, .22, .29, TINTE) + E(2.1, -3.82, .07, .09, "#fff")
+    // zwei Pflaster über Kreuz
+    + [-38, 46].map((w, i) => `<g transform="translate(1.55 -1) rotate(${w})">` + F("M-.72 -.2H.72A.2 .2 0 0 1 .72 .2H-.72A.2 .2 0 0 1 -.72 -.2Z", i ? "#fbe9d6" : "#e6cdb2") + (i ? F("M-.27 -.2H.27V.2H-.27Z", "#eed3b8") + F(kreis(-.55, 0, .035) + kreis(-.7, .07, .035) + kreis(-.7, -.08, .035) + kreis(.55, 0, .035) + kreis(.7, .07, .035) + kreis(.7, -.08, .035), "#c9a684") : "") + `</g>`).join(""); })();
 
-// Entchen (schaut nach rechts, Wasserlinie y = 0)
-const ente = (fa, ba, mama) => F("M-.8 -.5L-1.55 -.95L-.9 -.2Z", fa) + F("M-.95 -.1Q-1.1 -.9 0 -.95Q.95 -.9 .95 -.1Z", fa) + E(-.05, -.42, .52, .24, ba)
-  + (mama ? F("M-.5 -.42h.5l-.1 .16h-.42Z", "#4f8fd0") + L("M-.6 -.72q.3 -.1 .6 0", "#6b4f36", .06) : "")
-  + `<circle cx=".8" cy="-1.02" r=".4" fill="${fa}"/>` + F("M1.12 -1.12L1.7 -.96L1.12 -.84Z", "#e8a23c") + (mama ? L("M.5 -1.1h.55", "#5a4330", .07) : "") + `<circle cx=".92" cy="-1.08" r=".06" fill="${TINTE}"/>`;
+// ---- Fischsprung ---- ein Lachs, im Sprung gekrümmt (Maul rechts, um 0/0)
+const LACHS = pendel(-1.3, .2, F(K("-1.2,.02 -1.7,-.12 -2.2,-.42! -2.02,.2 -2.35,.82! -1.7,.6 -1.15,.4"), "#62808f"), 13, .16)
+  + F(K("-.35,-.45! -.05,-.98! .5,-.55!|-.85,-.18! -.98,-.44 -.72,-.34!|-.5,.35! -.75,.8 -.2,.42!"), "#62808f")
+  + F(schlauch("-1.35,.2,.3 -.75,-.05,.68 0,-.16,.98 .75,-.06,.84 1.3,.2,.56 1.72,.46,.16"), "#a9bcc2") + F(K("-1.4,.06 -.8,-.38 0,-.65 .8,-.48 1.38,-.06 1.78,.4! 1.2,.06 .6,-.22 0,-.34 -.7,-.18"), "#6d8a98")
+  + F(K("-1.3,.3 -.7,.14 0,.06 .75,.14 1.3,.36 1.62,.54 1.1,.5 .6,.4 0,.33 -.65,.29"), "#f4f2ec") + F(K("-.9,.02 0,-.14 .8,-.06 .7,.06 0,.02 -.7,.12"), "#dcb0a6")
+  + F(kreis(-.5, -.34, .05) + kreis(-.1, -.44, .06) + kreis(.3, -.44, .05) + kreis(.06, -.28, .045) + kreis(.62, -.34, .05) + kreis(-.8, -.16, .045), "#47606d") + F(K(".92,-.3 1.04,.02 .86,.32 .8,.28 .92,0 .84,-.28"), "#6d8a98") + F(K(".66,.2! .42,.62 .1,.72! .3,.3!"), "#62808f")
+  + `<circle cx="1.24" cy=".06" r=".1" fill="#f4f2ec"/><circle cx="1.26" cy=".06" r=".06" fill="${TINTE}"/>` + L("M1.7 .5Q1.55 .48 1.42 .38", "#47606d", .05);
+const LIBELLE = `<g class="fu-fi-fl">` + F(schlauch(".12,-.08,.1 .34,-.62,.34 .5,-1.2,.3 .56,-1.5,.1") + schlauch("-.04,-.08,.1 -.34,-.6,.36 -.62,-1.1,.34 -.78,-1.36,.1"), "#f4f8f9") + F(schlauch(".16,-.1,.05 .42,-.62,.12 .6,-1.2,.14 .6,-1.45,.06") + schlauch("-.02,-.1,.05 -.28,-.6,.12 -.52,-1.1,.16 -.72,-1.32,.06"), "#a9c6d4") + `</g>` + F(schlauch("-1.5,.16,.1 -.9,.05,.13 -.3,-.02,.16 .05,-.04,.3 .3,-.02,.26"), "#3f7fa6") + F(kreis(.42, -.02, .17), "#2f4f63") + L("M-1.3 .06V.2M-1.05 .02V.16M-.8 -.02V.12M-.55 -.05V.1", "#2f4f63", .05);
+const KRONE = F("M-1.15 .08Q-1.35 -.5 -1.75 -.72Q-1.15 -.66 -.78 -.3Q-.72 -.95 -1 -1.5Q-.42 -1 -.3 -.38Q-.12 -1.1 .08 -2Q.28 -1.1 .34 -.38Q.55 -.95 1.05 -1.35Q.82 -.8 .8 -.28Q1.2 -.6 1.7 -.62Q1.3 -.4 1.15 .08Q0 .3 -1.15 .08Z", "#fff", `opacity=".92"`) + F(kreis(-1.5, -1.5, .13) + kreis(-.45, -1.9, .1) + kreis(.62, -2.1, .14) + kreis(1.55, -1.15, .11), "#fff");
+
+// ---- Flaschenpost ---- Rheingauer Schlegelflasche, liegend gezeichnet (Hals nach rechts)
+const POSTFLASCHE = F("M-2.6 -.5Q-2.6 -.78 -2.3 -.78H-.1C.9 -.76 1.3 -.42 1.95 -.32L2.85 -.28V.28L1.95 .32C1.3 .42 .9 .76 -.1 .78H-2.3Q-2.6 .78 -2.6 .5Z", "#8fc1a2") + F("M-2.6 -.5Q-2.6 -.78 -2.3 -.78Q-2.05 -.4 -2.05 0T-2.3 .78Q-2.6 .78 -2.6 .5Z", "#6fa588")
+  // eingerolltes Blatt mit Siegelband
+  + F("M-1.85 -.46L.35 -.5Q.52 0 .35 .5L-1.85 .46Q-1.68 0 -1.85 -.46Z", "#f8f1e0") + F("M-1.78 .14L.43 .12Q.42 .34 .35 .5L-1.85 .46Q-1.78 .3 -1.78 .14Z", "#ddd2ba") + E(.35, 0, .17, .5, "#cdbf9f") + E(.35, 0, .09, .28, "#f8f1e0") + F("M-.95 -.48H-.62Q-.5 0 -.62 .48H-.95Q-.83 0 -.95 -.48Z", "#c8102e")
+  // Glas davor: Schatten unten, Licht oben, Mündung und Korken
+  + F("M-2.3 .78H-.1C.9 .76 1.3 .42 1.95 .32L2.85 .28V.1L1.9 .14C1.2 .22 .8 .5 -.1 .52H-2.5Q-2.55 .78 -2.3 .78Z", "#5f967a", `opacity=".8"`) + F("M-2.2 -.66H-.1C.7 -.64 1.2 -.4 1.7 -.28Q1 -.38 .5 -.46T-2.2 -.52Z", "#eef8f0", `opacity=".9"`)
+  + F("M2.82 -.24H3.55Q3.66 0 3.55 .24H2.82Z", "#c2925f") + F("M2.82 .06H3.6L3.55 .24H2.82Z", "#9a6d42") + F("M2.5 -.4H2.9V.4H2.5Z", "#7fb394") + F("M2.5 .12H2.9V.4H2.5Z", "#5f967a");
+
+// ---- Polizeiboot ---- Wasserschutzpolizei: Mitte bei x = 0, Wasserlinie y = 0, Bug rechts
+const POLIZEIBOOT = (() => { const w = "#f7f5ef", ws = "#d6dade", b = "#3d6796", bs = "#2b4a72", g = "#dbe07a", glas = "#7d9cad", glasL = "#b9cfd8";
+  // beschlagnahmt: ein Flamingo zum Aufblasen
+  const flamingo = F(K("-5.25,-1.5 -5.1,-2.02 -4.2,-2.12 -3.3,-2 -3.1,-1.5"), "#e0939f") + F(K("-5,-1.75 -4.9,-2.02 -4.2,-2.12 -3.5,-2.04 -4.2,-1.95"), "#f3bcc3") + F(schlauch("-3.55,-1.7,.42 -3.28,-2.25,.36 -3.55,-2.8,.32 -3.66,-3.3,.34 -3.3,-3.62,.44 -3.02,-3.5,.4"), "#e0939f") + F(schlauch("-3.68,-2.6,.1 -3.8,-3.2,.12 -3.5,-3.66,.12 -3.2,-3.74,.06"), "#f3bcc3")
+    + F(K("-3,-3.66! -2.7,-3.46 -2.66,-3.12! -2.88,-3.2 -3.02,-3.3!"), "#fbf6ea") + F(K("-2.78,-3.4! -2.66,-3.12! -2.84,-3.18!"), TINTE) + F(kreis(-3.2, -3.58, .06), TINTE);
+  return `<g transform="translate(-.84 -.22) scale(.85)">${flamingo}</g>`
+    // Reling achtern, Flagge
+    + L("M-5.7 -1.2V-2.1H-2.9M-4.9 -1.2V-2.1M-4 -1.2V-2.1", "#aab2b8", .09) + L("M-5.75 -1.2L-6.05 -3.3", "#8d867b", .11) + dreh("fu-pz-fahne", -6, -3.1, F("M-6.03 -3.25Q-6.5 -3.42 -6.9 -3.2T-7.6 -3.25L-7.55 -3L-5.99 -2.97Z", "#4a4540") + F("M-6 -2.98Q-6.5 -3.15 -6.87 -2.95T-7.55 -3L-7.5 -2.75L-5.97 -2.7Z", "#c8453f") + F("M-5.97 -2.71Q-6.45 -2.88 -6.84 -2.68T-7.5 -2.75L-7.45 -2.5L-5.94 -2.43Z", "#e3b94e"))
+    // Mast mit Radar und Antennen
+    + F("M-1.5 -4.1L-1.15 -5.9H-.85L-.5 -4.1Z", ws) + L("M-1.25 -5.2H-.1M-1.02 -5.9V-7.1M-1.7 -4.2L-2.1 -6.2", "#8f99a1", .09) + dreh("fu-pz-radar", -.1, -5.4, F("M-.95 -5.55H.75Q.85 -5.4 .75 -5.28H-.95Q-1.05 -5.4 -.95 -5.55Z", "#fdfcf9") + F("M-.95 -5.4H.8L.75 -5.28H-.95Z", "#b9c2c9"))
+    // Aufbau mit schrägen Scheiben
+    + F("M-2.9 -1.1V-3.7Q-2.9 -4.1 -2.5 -4.15H2.15Q2.4 -4.15 2.55 -3.95L3.6 -2.2L4.1 -1.1Z", w) + F("M-2.9 -2.05H3.68L4.1 -1.1H-2.9Z", ws) + F("M-3.15 -4.1H2.5Q2.75 -4.1 2.7 -4.28L2.3 -4.36H-2.85Q-3.15 -4.32 -3.15 -4.1Z", "#fdfcf9") + F("M-3.15 -4.1H2.62L2.5 -3.94H-2.85Z", "#a9b2b9")
+    + F("M-2.45 -3.7H-1.25V-2.35H-2.45ZM-.95 -3.7H.45V-2.35H-.95ZM.8 -3.7H2.2L3.05 -2.35H.8Z", glas) + F("M-2.45 -3.7H-1.9L-2.45 -2.9ZM1.5 -3.7H2.2L2.5 -3.22L2.1 -2.35H.95Z", glasL)
+    + `<g transform="translate(1.35 -3.08) scale(.72)">` + F("M-.95 1.02C-.9 .6 -.6 .42 -.36 .4L.24 .46C.5 .5 .66 .7 .68 1.02Z", "#35496b") + kopfbild({ hals: true, kopf: "kappe", hut: "#35496b", haar: "#6b4a2e", haut: HAUT[0] }) + `</g>` + F("M.8 -2.42H3L3.1 -2.2H.8Z", w) + F("M2.35 -3.7H2.5L3.45 -2.1H3.2Z", "#fdfcf9")
+    // Blaulicht
+    + F("M.75 -4.34H1.95V-4.5H.75Z", "#8f99a1") + F("M.85 -4.5V-4.75Q.85 -5 1.1 -5H1.6Q1.85 -5 1.85 -4.75V-4.5Z", "#3f74c4") + `<g class="fu-pz-licht">` + F(kreis(1.35, -4.75, 1.3, 1.05) + kreis(1.35, -4.75, .8, .66), "#9dbdf3", `opacity=".22"`) + F("M.95 -4.5V-4.72Q.95 -4.9 1.12 -4.9H1.58Q1.75 -4.9 1.75 -4.72V-4.5Z", "#dceaff") + `</g>`
+    // Rumpf mit Sprung: Deckskante, Blau, Leuchtstreifen, Schatten
+    + F("M-6 -1.25C-3 -1.1 2 -1.05 4.2 -1.3Q5.8 -1.5 7.3 -1.95Q6.5 -.6 5.3 .45H-5.8Q-6.1 -.4 -6 -1.25Z", b) + F("M-6.02 -.12Q0 .08 5.95 -.18L5.3 .45H-5.8Q-5.98 .1 -6.02 -.12Z", bs) + F("M-6 -1.32C-3 -1.18 2 -1.12 4.2 -1.37Q5.8 -1.58 7.35 -2.05L7.2 -1.76Q5.8 -1.33 4.2 -1.14C2 -.9 -3 -.95 -6.03 -1.08Z", "#fdfcf9")
+    + F("M3.4 -1.07L4.5 -1.18L3.35 .3H2.1ZM5 -1.25L5.55 -1.35L4.3 .3H3.8Z", g) + F("M-6.05 -.42Q-4.5 -.34 -3.3 -.32V-.04Q-4.7 -.06 -6.03 -.14Z", g) + L(schrift("POLIZEI", -2.6, -.24, .58, .36), "#fdfcf9", .135)
+    // Reling am Bug, Fender, Rettungsring
+    + L("M3.9 -1.32V-2.2Q5.4 -2.35 6.9 -2.85L7.1 -2.02M4.95 -1.42V-2.3M6 -1.66V-2.54", "#aab2b8", .09) + L("M-5.3 -1.15V-.55M-3.9 -1.1V-.5", "#5b5650", .05) + F("M-5.48 -.6Q-5.3 -.72 -5.12 -.6V.1Q-5.3 .2 -5.48 .1ZM-4.08 -.55Q-3.9 -.67 -3.72 -.55V.14Q-3.9 .24 -4.08 .14Z", "#4a4540"); })();
+const GISCHT = F("M5.05 .3C5.5 -.1 6 -.62 6.7 -.5C7.2 -.4 7.5 0 8.1 .28C7.4 .22 7 .1 6.75 .3Q5.9 .55 5.05 .3Z", "#fff", `opacity=".95"`) + F("M5.9 .1Q6.5 -.2 6.9 .05Q6.5 .05 6.2 .28Z", "#c6dcea");
+// ---- Ruderachter ---- Alle acht sitzen mit dem Rücken zum Bug. Weil sie im genau gleichen Zug rudern, bewegt sich die ganze Mannschaft als EINE Zeichnung:
+// Scheren um die Sitzlinie legt alle Oberkörper zugleich vor und zurück, Scheren um die Dollen zieht alle Riemen durch.
+const ACHT = [0, 1, 2, 3, 4, 5, 6, 7], ACHTER = (() => { const X = i => -5.3 + i * 1.55, alle = (d, w = ACHT) => w.map(i => pfad(d, 1, X(i), 0)).join("");
+  const teint = [[0, 2, 5], [1, 4, 7], [3, 6]], haare = [[0, 3], [1, 5, 7], [2, 4, 6]], ht = ["#4a3a2e", "#c79a58", "#2f2a29"];
+  const gesicht = "M-.52-2.52C-.56-2.72-.42-2.92-.16-2.94C.14-2.96 .3-2.76 .3-2.5C.3-2.24 .16-2.1 .1-2.06V-1.8H-.24V-2.02C-.4-2-.5-2.06-.5-2.22L-.62-2.36Z", haar = "M-.52-2.72C-.58-2.96-.34-3.1-.06-3.08C.26-3.06 .4-2.84 .36-2.56C.34-2.4 .28-2.28 .2-2.22Q.18-2.34 .12-2.46C.06-2.6-.02-2.52-.06-2.46Q-.06-2.62-.14-2.7Q-.34-2.76-.52-2.72Z";
+  const koerper = F(alle("M-.34-1.94Q0-2.06 .26-1.92Q.5-1.76 .46-1.3Q.42-.9 .34-.5H-.38Q-.3-.9-.42-1.3Q-.5-1.76-.34-1.94Z"), "#cf4650") + F(alle("M.06-1.99Q.5-1.9 .46-1.3Q.42-.9 .34-.5H.02C.14-1 .2-1.5 .06-1.99Z"), "#a83341") + F(alle("M-.43-1.42Q0-1.26 .47-1.4L.46-1.2Q0-1.06-.41-1.22Z"), "#fbf6ee");
+  const koepfe = teint.map((w, i) => F(alle(gesicht, w), [HAUT[0], HAUT[1], HAUT[3]][i])).join("") + haare.map((w, i) => F(alle(haar, w), ht[i])).join("") + F(ACHT.map(i => kreis(X(i) + .06, -2.4, .09, .12)).join(""), "#c98f72") + F(ACHT.map(i => kreis(X(i) - .36, -2.5, .05)).join("") + alle("M-.54-2.2Q-.44-2.16-.34-2.22L-.36-2.18Q-.46-2.12-.54-2.2Z"), TINTE);
+  const arme = L(ACHT.map(i => `M${f(X(i) - 1)} -1.06L${f(X(i) - .84)} -.7`).join(""), "#efe6d6", .12) + F(alle("M-.2-1.9C.02-1.96 .18-1.8 .12-1.6Q-.3-1.1-.86-.92L-.94-1.08Q-.5-1.36-.3-1.66Z"), HAUT[0]) + F(alle("M-.3-1.9C0-2 .24-1.86 .14-1.58L-.06-1.34L-.36-1.56Z"), "#e0606a");
+  const riemen = L(ACHT.filter(i => i % 2 === 0).map(i => `M${f(X(i) - .64)} 0V1.3`).join(""), "#efe6d6", .11) + F(alle("M-.78 1.16L-.52 1.16L-.46 1.86L-.84 1.86Z", [0, 2, 4, 6]), "#c8102e");
+  const fern = F(alle("M-.86-1.04L-.2-1.12V-1.05L-.86-.97ZM-1.3-1.08L-.84-1.1V-.9L-1.3-.92Z", [1, 3, 5, 7]), "#c49aa0");
+  // Steuerfrau mit Kappe und Sprechgarnitur, Blick nach vorn
+  const steuer = `<g transform="translate(-7.9 .1)">` + F("M-.4-1.5Q-.1-1.72 .22-1.52Q.46-1.3 .42-.5H-.5Q-.56-1.2-.4-1.5Z", "#4f7396") + F("M-.4-1.5L-.16-1.62Q-.3-1.1-.2-.5H-.5Q-.56-1.2-.4-1.5Z", "#3b5977") + F("M.02-1.4L.3-1.24L.78-.84L.66-.7L.02-1Z", "#62879f") + `<g transform="translate(-.02 -2.02) scale(.66)">${F(K("-.5,-.3 -.95,-.2 -1.15,.4 -1.05,.95! -.8,.5 -.5,.2"), "#8a5a34")}${kopfbild({ kopf: "kappe", hut: "#fbf6ee", haar: "#8a5a34", hals: true })}</g>` + L("M.02 -1.96Q.14 -1.72 .38 -1.74", "#57524c", .04) + `</g>`;
+  // Galionsfigur: eine Ente fährt auf dem Vorschiff mit
+  const ente = F(K("7.5,-.95! 7.95,-.9 8.4,-1 8.75,-.8 8.6,-.42 7.9,-.4 7.62,-.6"), "#8a6a48") + F(K("7.95,-.82 8.3,-.84 8.4,-.62 7.95,-.55 7.66,-.78!"), "#6d5138") + F(K("8.42,-.86 8.42,-1.2 8.66,-1.38 8.9,-1.24 8.88,-1.04 8.76,-.92 8.76,-.7 8.5,-.62"), "#3f6b56") + F("M8.42 -.92L8.78 -.9L8.77 -.8L8.44 -.8Z", "#f6f0e4") + F("M8.86 -1.24L9.2 -1.1L8.86 -1.04Z", "#dcb04a") + F(kreis(8.72, -1.2, .04), TINTE);
+  const rumpf = F("M-9.5 -.42Q-8.6 -.62 -7.9 -.64H7.4Q8.8 -.6 10 -.24Q8.7 .14 7 .22H-7.4Q-8.8 .1 -9.5 -.42Z", "#fbf8f1") + F("M-9.3 -.3Q0 .02 9.7 -.3Q8.6 .14 7 .22H-7.4Q-8.7 .1 -9.3 -.3Z", "#ccd2d6") + F("M-9 -.38Q0 -.2 9.2 -.36L9 -.28Q0 -.08 -8.8 -.26Z", "#c8102e") + F(kreis(10, -.24, .15), "#fdfcf9") + F(ACHT.map(i => pfad("M-.98-.62H-.3L-.44-.82H-.84Z", 1, X(i), 0)).join(""), "#8f99a1");
+  return { koerper, koepfe, arme, riemen, fern, steuer, ente, rumpf, pfuetzen: F([0, 2, 4, 6].map(i => kreis(X(i) - 1.7, 1.2, .62, .17) + kreis(X(i) - 1.7, 1.18, .46, .09)).join(""), "#fff", `fill-rule="evenodd"`) }; })();
+// Ein Schlag dauert 2,2 s: bis 38 % Durchzug, dann Ausheben und gemächlich vorrollen. Die Werte passen Schulter, Hand und Kopf aufeinander ab.
+const RUDERZUG = (() => { const kf = (n, auslage, endzug, hoch = "") => `.fu-ra-${n}{animation:fu-ra-${n} 2.2s linear infinite}@keyframes fu-ra-${n}{0%,100%{transform:${auslage};animation-timing-function:cubic-bezier(.4,0,.5,1)}38%{transform:${endzug}}44%{transform:${hoch ? endzug.replace("1,1)", hoch) : endzug};animation-timing-function:ease-in-out}94%{transform:${hoch ? auslage.replace("1,1)", hoch) : auslage}}}`;
+  return [kf("leib", "translate(-.35px,0) skewX(20deg)", "translate(.35px,0) skewX(-16deg)"), kf("kopf", "translate(-1.1px,.12px)", "translate(.92px,.05px)"), kf("arm", "translate(-1.11px,0) skewX(-3.8deg)", "translate(1.2px,0) skewX(11.3deg)"),
+    kf("riemen", "skewX(36deg) scale(1,1)", "skewX(-34deg) scale(1,1)", "1,.74)"), kf("fern", "translate(.95px,0)", "translate(-.9px,0)"), kf("zug", "translate(-.14px,0)", "translate(.16px,0)"),
+    ".fu-ra-pf{animation:fu-ra-pf 2.2s linear infinite}@keyframes fu-ra-pf{0%,34%{transform:translate(0,0);opacity:0}40%{opacity:.85}100%{transform:translate(-5px,0);opacity:0}}"].join("\n"); })();
+// ---- Stehpaddlerin ---- steht barfuß auf dem Brett; Oberkörper, Arme und Paddel gehören zusammen und klappen aus der Hüfte (0, -2.05)
+const PADDLERIN = (() => { const haut = HAUT[0], mantel = "#e58a52", oben = [1.24, -4.92], unten = [1.42, -3.1];
+  const stange = L("M1.1 -5.02L1.5 -5.12M1.3 -5.05L2.06 .62", "#4f4a46", .13) + F(K("1.92,.1! 2.2,.06! 2.42,.5 2.5,1.3 2.34,1.56 2.1,1.56 1.9,1.3 1.86,.6"), "#f4efe4") + F(K("2.06,.08! 2.2,.06! 2.42,.5 2.5,1.3 2.34,1.56 2.24,1.5 2.3,.9"), "#cfd0cd");
+  const beine = beinbild({ x: -.3, y: -2.05, hose: haut, nackt: true, fern: true, schuh: "" }) + beinbild({ x: .28, y: -2.05, hose: haut, nackt: true, schuh: "" }) + F(K("-.62,-2.2! .62,-2.2! .6,-1.5 .55,-1.12! -.02,-1.1! -.1,-1.4 -.16,-1.12! -.64,-1.14! -.66,-1.6"), "#41597a") + F(K("-.62,-2.2! -.3,-2.2! -.3,-1.13! -.64,-1.14! -.66,-1.6"), "#2f4460");
+  const fern = armbild({ von: [-.2, -3.65], bis: oben, mantel, haut, kurzarm: true, fern: true }), nah = armbild({ von: [.34, -3.62], bis: unten, mantel, haut, kurzarm: true });
+  const leib = F("M-.28 -4.6L-.34 -3.86Q0 -3.5 .3 -3.9L.3 -4.3Z", "#cca88e") + F(rumpfform(), mantel) + F(K("-.3,-4.02! -.66,-3.8 -.68,-3.3 -.6,-2.7 -.7,-1.97! -.26,-1.91! -.3,-2.5 -.16,-3.1 -.3,-3.6"), "#c9733f") + F("M-.28 -4.03Q0 -3.66 .28 -3.98L.22 -4Q0 -3.78 -.24 -4.06Z", "#c9733f") + kopfbild({ x: .08, y: -4.66, kopf: "zopf", haar: "#7a4e30", haut, band: "#c8102e" });
+  return { beine, fern, nah, stange, leib }; })();
+const BRETT = F("M-5.2 -.42Q-3 -.66 .6 -.66Q3.6 -.64 5.3 -1.06Q4.5 -.1 2.9 .14H-3.9Q-4.9 .02 -5.2 -.42Z", "#f7f3ea") + F("M-5.16 -.36Q-3 -.3 .6 -.3Q3.8 -.32 5.1 -.86Q4.4 -.1 2.9 .14H-3.9Q-4.9 .02 -5.16 -.36Z", "#5d93a6") + F("M-5 -.16Q0 -.02 4.5 -.34Q3.9 .02 2.9 .14H-3.9Q-4.7 .06 -5 -.16Z", "#3f7186") + F("M-2.3 -.64Q-.8 -.68 .9 -.66L1 -.56H-2.2Z", "#b9b4aa");
+// ---- Schwanentretboot ---- aus glattem Kunststoff, mit Naht, aufgemaltem Auge und Bootsnummer
+const TRETSCHWAN = (() => { const w = "#fbfaf6", s = "#d9dee4", t = "#b9c2cd", naht = "#a9b3bf";
+  const leute = (x, y, g, o, farbe, dunkel, mehr = "") => `<g transform="translate(${x} ${y}) scale(${g})">` + F(K("-.72,2.4! -.74,1.3 -.5,.72 0,.56 .44,.74 .62,1.3 .6,2.4!"), farbe) + F(K("-.72,2.4! -.74,1.3 -.5,.72 -.24,.62 -.36,1.3 -.2,2.4!"), dunkel) + kopfbild({ hals: true, ...o }) + mehr + `</g>`;
+  return { hinten: F(K("-4.6,-1.5! -3.6,-2.6 -1.4,-2.9 1.4,-2.5 2.4,-1.3!"), t)
+      + leute(.55, -3.9, .92, { kopf: "kurz", haar: "#3a302a", haut: HAUT[1], bart: "kurz", brille: true }, "#7fa08c", "#64866f")
+      + leute(-.95, -3.72, .92, { kopf: "lang", haar: "#a5673c", haut: HAUT[0] }, "#d9a24e", "#b98238"),
+    hals: F(schlauch("3,-.8,2 4.1,-1.9,1.3 4.35,-3.2,.95 3.75,-4.6,.84 3.6,-5.7,.86 4.2,-6.55,1 4.7,-6.6,1"), w) + F(schlauch("2.9,-1.3,.6 3.72,-2.1,.34 3.96,-3.2,.26 3.36,-4.6,.2 3.24,-5.7,.16 3.7,-6.5,.1"), s) + F(K("3.9,-6.9 4.5,-7.3 5.25,-7.1 5.6,-6.55 5.3,-6.05 4.5,-5.95 3.95,-6.3"), w) + F(K("4.1,-6.2 4.8,-6.25 5.5,-6.35 5.3,-6.05 4.5,-5.95"), s)
+      + F(K("5.35,-6.85! 6,-6.5 6.95,-5.95! 6.6,-5.68 5.9,-5.85 5.3,-6.12!"), "#e08a45") + F(K("5.34,-6.3! 6.1,-6.1 6.95,-5.95! 6.6,-5.68 5.9,-5.85 5.3,-6.12!"), "#b9642c") + F(K("4.95,-6.75! 5.3,-7.02 5.56,-6.84 5.62,-6.5 5.44,-6.1 5.34,-6.5"), "#35323a")
+      + E(4.78, -6.7, .2, .25, "#35323a") + E(4.84, -6.78, .07, .08, "#fff") + L("M4.52 -7.02Q4.75 -7.12 4.98 -7.02", "#35323a", .06),
+    rumpf: F(K("-5.5,-3.3! -4.9,-3.05 -4.2,-3.3 -2.9,-3.35 -1.7,-2.9 -1.2,-2.15! 1.6,-2.15! 2.3,-2.3 3.2,-2.1 4.3,-1.7 4.75,-.9 4.4,0! 3.9,.4! -4.1,.4! -4.6,-.3 -4.9,-1.4 -5.2,-2.4"), w)
+      + F("M-4.86 -1.3Q-3.6 -.62 0 -.6T4.73 -1.1Q4.7 -.5 4.4 0L3.9 .4H-4.1L-4.62 -.4Z", s) + F("M-4.68 -.56Q0 -.24 4.6 -.56L4.4 0L3.9 .4H-4.1L-4.58 -.3Z", t)
+      // Flügel als Bordwand, in drei Federreihen gepresst
+      + F(K("-4.9,-2.4! -3.9,-2.95 -2.5,-2.9 -1.2,-2.3 .2,-2.05 1.5,-1.95 1.92,-1.5! 1.3,-.95 -.6,-.72 -2.6,-.78! -2.45,-1! -3.9,-1.2! -3.6,-1.45! -4.6,-1.75! -4.2,-1.95!"), s)
+      + F(K("-4.9,-2.5! -3.9,-3.08 -2.5,-3.02 -1.2,-2.42 .2,-2.17 1.5,-2.07 1.82,-1.66 1.2,-1.16 -.6,-.95 -2.4,-1! -2.2,-1.24! -3.7,-1.42! -3.4,-1.68! -4.5,-1.95! -4.1,-2.15!"), w) + L("M-3.5 -2.2Q-2 -2.05 -.6 -1.75M-2.9 -1.62Q-1.6 -1.55 .1 -1.35", naht, .07)
+      + L("M-4.75 -.62Q0 -.34 4.6 -.62", naht, .06) + F(kreis(2.9, -1.3, .52), "#c8102e") + L(kreis(2.9, -1.45, .12) + kreis(2.9, -1.14, .15), "#fdfcf9", .1) }; })();
+// ---- Biber ---- schwimmt nach rechts, den Ast im Maul; er schleift ihn neben sich her
+const BIBER = (() => { const g = "#8a6845", s = "#694b33", d = "#4b3526", l = "#ab8862", k = "#57483f", blatt = (x, y, w, q) => { const a = w * Math.PI / 180, c = Math.cos(a) * q, t = Math.sin(a) * q; return `M${f(x)} ${f(y)}Q${f(x + c * .45 - t * .42)} ${f(y + t * .45 + c * .42)} ${f(x + c)} ${f(y + t)}Q${f(x + c * .45 + t * .42)} ${f(y + t * .45 - c * .42)} ${f(x)} ${f(y)}Z`; };
+  const fahne = dreh("fu-bi-fahne", -5.05, -2.12, F("M-5.55 -2.2Q-5 -1.96 -4.5 -2.02Q-4.64 -1.5 -4.46 -.98Q-4.95 -.84 -5.55 -1.06Q-5.42 -1.6 -5.55 -2.2Z", "#d2293f") + F("M-5.14 -2.05L-4.98 -2.02Q-5.16 -1.5 -4.98 -.94L-5.2 -.97Q-5.3 -1.5 -5.14 -2.05Z", "#a81d33"));
+  return { schwanz: pendel(-2.5, -.1, F(K("-2.3,-.3! -2.9,-.42 -3.8,-.4 -4.5,-.16 -4.55,.1! -2.3,.2!"), k) + F(K("-2.9,-.34 -3.8,-.33 -4.3,-.14 -3.4,-.2"), "#7d6c61"), 3, 1.3),
+    leib: F(K("-2.9,.2! -2.55,-.55 -1.7,-1.22 -.5,-1.42 .6,-1.2 1.5,-.6 2,.2!"), g) + F(K("-2.9,.2! -2.6,-.35 -1.5,-.55 -.1,-.5 1.1,-.36 2,.2!"), s) + F(K("-2,-.9 -1.3,-1.22 -.5,-1.32 .4,-1.12 -.6,-1.12"), l) + L("M-1.7 -.86L-1.3 -.7M-.9 -.95L-.5 -.78M0 -.88L.4 -.68M-1.2 -.5L-.85 -.36M-.2 -.48L.15 -.34", d, .07),
+    kopf: F(kreis(1.3, -1.62, .26, .28), s) + F(K("1.04,-.3 .96,-1.05 1.32,-1.62 1.95,-1.72 2.55,-1.48 3.05,-1.05 3.1,-.6 2.7,-.24 1.9,0 1.3,.06"), g) + F(K("1,-.6 1.5,-.44 2.2,-.5 2.9,-.56 2.7,-.24 1.9,0 1.3,.06 1.02,-.2"), s) + F(K("1.45,-1.55 1.95,-1.66 2.5,-1.44 2.85,-1.16 2.2,-1.3"), l)
+      + F(kreis(1.42, -1.56, .25, .27), g) + F(kreis(1.45, -1.53, .14, .15), d) + F(K("2.35,-1 2.8,-1.1 3.1,-.9 3.1,-.6 2.75,-.5 2.4,-.62"), l) + F("M2.78 -.62H3.04L3 -.28H2.82Z", "#e39a3e") + F(K("2.82,-1.32 3.1,-1.24 3.2,-1 3.02,-.88 2.86,-1.02"), "#33281f") + F(kreis(2.22, -1.2, .12), "#2a211c") + F(kreis(2.26, -1.24, .04), "#fff") + L("M2.6 -.78L2.3 -.72M2.62 -.7L2.36 -.58", d, .035),
+    ende: F(K("3.05,-.56! 3.72,-.56 3.84,-.4 3.72,-.24 3.05,-.22!"), "#a77d50") + F(K("3.05,-.36! 3.8,-.36 3.72,-.24 3.05,-.22!"), "#7c5836") + E(3.74, -.4, .09, .15, "#e3c79a"),
+    ast: F(schlauch("2.6,-.4,.3 1,-.6,.27 -1,-.95,.24 -3,-1.45,.2 -4.6,-2,.15 -5.9,-2.5,0"), "#a77d50") + F(schlauch("2.6,-.3,.1 1,-.5,.1 -1,-.85,.08 -3,-1.37,.06 -4.6,-1.95,0"), "#7c5836") + L("M-2.4 -1.28Q-2.7 -1.7 -3.3 -2.1M-3.6 -1.52Q-3.9 -2.2 -4.4 -2.6", "#8d6740", .1)
+      + F(blatt(-2.7, -1.55, -70, .95) + blatt(-3.3, -2.1, -150, 1) + blatt(-3.2, -2, -95, .9) + blatt(-4.4, -2.6, -110, .95) + blatt(-4.35, -2.55, 190, .95) + blatt(-5.85, -2.48, 200, .95) + blatt(-3.9, -1.66, 140, .85), "#8fb169") + F(blatt(-2.95, -1.8, 215, .8) + blatt(-4.05, -2.3, -50, .8) + blatt(-5.8, -2.48, -105, .8) + blatt(-2.3, -1.06, 130, .7), "#6c9150"),
+    fahne }; })();
+
+// ---- Graureiher ---- steht auf Buhnensteinen, Blick nach rechts
+const REIHER = (() => { const g = "#a7b4c0", s = "#8492a1", l = "#c9d2d9", d = "#4d5865", hell = "#eceff0", sw = "#33363f", bein = "#8d8058";
+  const hals = (t, schatten, striche) => F(schlauch(t), hell) + F(schlauch(schatten), "#c3ccd3") + L(striche, sw, .1);
+  return { kopf: F("M.72 -.32L2.62 .12L.74 .16Z", "#e0a94a") + F("M.72 -.02L2.62 .12L.74 .16Z", "#b98232") + F(K("-.24,.12 -.1,-.3 .3,-.46 .68,-.34 .92,-.1 .7,.16 .2,.26"), hell) + F(K("-.1,.14 .3,.1 .84,.04 .7,.16 .2,.26 -.16,.26"), "#c3ccd3") + F(K(".62,-.3 .2,-.36 -.2,-.2 -.9,.02 -1.55,.44! -1,.24 -1.3,.56! -.6,.2 -.1,.02 .3,-.12"), sw) + F(kreis(.56, -.1, .11), "#f0c75a") + F(kreis(.58, -.1, .06), "#22242a"),
+    halsA: hals(".3,-3.4,.9 1.05,-3.9,1.05 1.72,-4.55,.7 1.9,-5.15,.5 1.5,-5.75,.42 1.38,-6.35,.4 1.62,-6.85,.44", "1.1,-4.2,.3 1.44,-4.7,.16 1.64,-5.15,.13 1.26,-5.75,.1 1.18,-6.35,.09 1.4,-6.8,.06", "M1.98 -4.5L2.06 -4.82M2.08 -5.08L2.02 -5.34M1.82 -5.58L1.68 -5.84M1.56 -6.06L1.54 -6.32"),
+    halsB: hals(".2,-3.5,.9 1.05,-3.82,1.05 1.9,-3.7,.66 2.7,-3.05,.48 3.2,-2.3,.42 3.5,-1.6,.42", "1.3,-3.5,.2 1.9,-3.4,.16 2.5,-2.85,.12 3,-2.2,.1 3.3,-1.6,.06", "M2.3 -3.62L2.56 -3.42M2.9 -3.08L3.1 -2.84M3.28 -2.5L3.42 -2.24"),
+    leib: F(K("-1.9,-3.1! -2.75,-2.1! -1.7,-2.28 -.7,-2.45 -.7,-3"), d) + F(K("-2.1,-2.75! -1.3,-3.55 -.3,-4.15 .7,-4.4 1.45,-4.15 1.6,-3.6 1.2,-2.95 .3,-2.55 -.6,-2.5 -1.4,-2.55"), g) + F(K("1.58,-3.5 1.2,-2.95 .3,-2.55 -.6,-2.5 -1.4,-2.55 -.4,-2.82 .7,-3.1"), l)
+      + F(K("1.05,-3.95 .5,-4.15 -.5,-3.9 -1.5,-3.2 -2.5,-2.25! -1.5,-2.62! -1.35,-2.42! -.5,-2.75! -.3,-2.6! .5,-3.05 1.05,-3.45"), s) + F(K(".95,-3.98 .4,-4.12 -.5,-3.84 -1.35,-3.22! -.6,-3.3! -.4,-3.12! .4,-3.3 .95,-3.6"), g) + F(K("-1.5,-3.05 -2.5,-2.25! -1.5,-2.62! -1.45,-2.35! -.75,-2.66 -1.1,-2.85"), d) + F(K("-1.75,-2.7 -1.2,-2.85 -1.1,-2.42 -1.65,-2.38"), d) + F(K("1.3,-4.28 1.72,-3.95 1.62,-3.4 1.25,-3.5 1.06,-3.9"), sw)
+      + F(K("1.35,-3.9 1.72,-3.8 1.85,-3.2 1.62,-2.5! 1.55,-2.95! 1.4,-2.4! 1.3,-3.1"), hell),
+    beine: L("M.62 -2.7L.72 -1.5L.6 -.4M.6 -.38L1 -.3M.6 -.38L.3 -.3", "#756a48", .15) + L("M.08 -2.65L.14 -1.45L0 -.35M0 -.32L.44 -.24M0 -.32L-.34 -.24", bein, .17) + F(kreis(.72, -1.5, .12, .16), "#756a48") + F(kreis(.14, -1.45, .13, .17), bein),
+    fisch: F(K(".1,-.02! .5,-.3 1.05,-.22 1.35,0 1.05,.22 .5,.24"), "#9fb4bf") + F(K(".1,-.02! .5,.02 1.35,0 1.05,.22 .5,.24"), "#e8ecea") + F("M.2 -.02L-.3 -.34L-.18 0L-.3 .3Z", "#748c99") + F(kreis(1.1, -.06, .05), TINTE),
+    steine: F(K("-4.6,.2! -4.3,-.5 -3.4,-.72 -2.5,-.5 -2.1,.2!|-1.75,.2! -1.5,-.2 -.6,-.36 .8,-.36 1.7,-.2 2,.2!|-2.6,.2! -2.3,-.22 -1.8,-.28 -1.4,.2!"), "#a8a097") + F(K("-4.3,-.48 -3.4,-.72 -2.55,-.52 -3.3,-.5|-1.48,-.2 -.6,-.36 .8,-.36 1.66,-.2 .2,-.2"), "#cfc8bd") + F(K("-4.6,.2! -4.45,-.1 -3.3,-.14 -2.2,-.06 -2.1,.2!|-1.75,.2! -1.6,.02 0,-.02 1.85,.02 2,.2!"), "#7f8a80"),
+    schild: L("M-3.45 -.5V-4.1", "#8f99a1", .2) + L("M-3.4 -.5V-4.1", "#b9c2c9", .07) + F(kreis(-3.45, -4.9, 1.12), "#c8102e") + F(kreis(-3.45, -4.9, .84), "#fdfcf9") + F(K("-4.1,-4.86! -3.7,-5.14 -3.2,-5.04 -2.9,-4.84 -3.2,-4.64 -3.7,-4.6"), "#3a3f48") + F("M-3.98 -4.86L-4.22 -5.14V-4.56Z", "#3a3f48") + F(kreis(-3.14, -4.9, .05), "#fdfcf9") + L("M-4.06 -5.5L-2.84 -4.3", "#c8102e", .2) }; })();
 
 export default [
-  // Schwäne, Frachtschiff und Segelboot gibt es schon als Zeichnung (intro-feste.mjs)
+  // Schwäne, Frachtschiff und Segelboot sind auch Festmotive: gezeichnet in feste/wasser.mjs
   { n: "schwaene", ort: "fest", platz: "wasser-l", wetter: "sbr", dazu: ["schwaene"] },
   { n: "frachtschiff", ort: "fest", platz: ["wasser-l", "wasser-weg"], wetter: "sbrn", dazu: ["frachtschiff"] },
   { n: "segelboot", ort: "fest", platz: "wasser-l", zeit: "fs", dazu: ["segelboot"] },
-  // Papierschiffchen, aus einer Zeitung gefaltet
+  // Papierschiffchen, aus dem Boniblatt gefaltet; ein Marienkäfer klettert in den Ausguck und wieder hinunter
   { n: "papierschiff", ort: "wasser", platz: "wasser-*", wetter: "sbr",
-    bild: aufWasser(treib(spiegel(2.4) + schaukel(
-        F("M-1.2 -.85L0 -3.15L1.2 -.85Z", "#fdfcf9", `stroke="#9aa6ad" stroke-width=".1" stroke-linejoin="round"`) + F("M0 -3.15L1.2 -.85H0Z", "#e9e5dc")
-        + L("M0 -3.15V-.85", "#9aa6ad", .07) + L("M-.6 -1.65h.4M-.75 -1.3h.55M.25 -1.95h.25M.25 -1.55h.5M.25 -1.2h.7", "#a9b3ba", .07)
-        + F("M-2.9 -1L-1.6 .15H1.6L2.9 -1L1.3 -.75H-1.3Z", "#fdfcf9", `stroke="#9aa6ad" stroke-width=".1" stroke-linejoin="round"`) + F("M0 -.75H1.3L2.9 -1L1.6 .15H0Z", "#e9e5dc") + L("M0 -.75V.15", "#9aa6ad", .06)
-        + F(rechteck(-2.05, -.64, .5, .36), "#c8102e") + L("M-1.35 -.44h1M-1.2 -.16h.9M.3 -.44h1.1M.3 -.16h.8", "#a9b3ba", .07), 2.4, 0, 3)
-      + L("M-1.9 .16h3.8", "#fff", .2, `opacity=".8"`), 6, 34), 8, 1.25) },
-  // Eine riesige Gummiente treibt vorbei – so groß, dass eine Möwe auf ihrem Kopf Platz nimmt
+    bild: aufWasser(treib(spiegel(2.5) + ueberWasser("papier", schaukel(PAPIERSCHIFF
+        + `<g transform="translate(-1.6 -.86) rotate(-58.8)"><g class="fu-pa-kaefer">` + KAEFER + `</g></g>`, 2.9, 0, 2.6)) + wasserlinie(-2.1, 2.3, .05), 6, 34), 8, 1.25),
+    css: `.fu-pa-kaefer{animation:fu-pa-kaefer 16s linear infinite}@keyframes fu-pa-kaefer{0%,4%{transform:translate(.5px,0) scale(1,1)}20%,24%{transform:translate(1.9px,0) scale(1,1)}36%,58%{transform:translate(3.1px,0) scale(1,1)}59%{transform:translate(3.1px,0) scale(-1,1)}94%{transform:translate(.5px,0) scale(-1,1)}96%,100%{transform:translate(.5px,0) scale(1,1)}}` },
+  // Eine riesige Gummiente treibt vorbei – so groß, dass eine Möwe auf ihrem Kopf Platz nimmt. Dicht ist sie erst wieder seit dem Flicken
   { n: "gummiente", ort: "wasser", platz: "wasser-*", stufe: 2,
-    bild: aufWasser(treib(spiegel(3.2) + ring(0, 3.7, "--d:4.4s") + schaukel(
-        F("M-2.2 -1.9Q-3.5 -2.4 -3.7 -3.3Q-2.5 -3.1 -1.5 -2.6Z", "#f4c542")
-        + E(0, -1.3, 2.7, 1.55, "#f7d04a") + F("M-2.7 -1.2Q-2.5 0 0 .25Q2.5 0 2.7 -1.2Q1.6 -.15 0 -.15Q-1.6 -.15 -2.7 -1.2Z", "#eec03e")
-        + F("M-1.7 -1.5Q-.9 -2.3 .5 -1.8Q1 -1 -.1 -.72Q-1.4 -.6 -1.7 -1.5Z", "#e9b93a")
-        + `<circle cx="1.5" cy="-3.2" r="1.32" fill="#f7d04a"/>` + E(1.05, -3.9, .5, .22, "#fff", `opacity=".45" transform="rotate(-24 1.05 -3.9)"`)
-        + F("M2.6 -3.6Q3.95 -3.65 4.05 -3.12Q3.3 -2.98 2.66 -3.02Z", "#f08a2c") + F("M2.66 -3.02Q3.4 -2.98 3.75 -2.82Q3.2 -2.55 2.6 -2.72Z", "#d9741f")
-        + `<circle cx="1.95" cy="-3.55" r=".2" fill="${TINTE}"/><circle cx="2" cy="-3.61" r=".07" fill="#fff"/>`
-        + `<g class="fu-huepf" style="--d:5.6s;--h:-.4px"><g transform="translate(1.15 -4.5) scale(.62)">${moewe(-1)}</g></g>`, 3.6)
-      + L("M-3.3 0h6.6", "#fff", .3, `opacity=".8"`), 5, 40), 9, 1.2) },
-  // Ein Fisch springt
+    bild: aufWasser(treib(spiegel(3.4) + ring(0, 3.9, "--d:4.4s") + ueberWasser("gummi", schaukel(GUMMIENTE
+        + `<g class="fu-huepf" style="--d:5.6s;--h:-.5px"><g transform="translate(1.3 -4.72) scale(.66)">${moewe(-1)}</g></g>`, 3.8, 0, 1.8)) + wasserlinie(-3.1, 3.2, .05), 5, 40), 9, 1.16) },
+  // Ein Lachs springt nach einer Libelle – und sie weicht jedes Mal aus
   { n: "fischsprung", ort: "wasser", platz: "wasser-*", wetter: "sbr",
-    bild: aufWasser(ring(-1.9, 1.6, "", "fu-fi-r") + ring(1.9, 1.6, "animation-delay:-4.3s", "fu-fi-r")
-      + [-1, 0, 1].map(i => `<circle class="fu-fi-t" style="--x:${f(.45 + i * .5)}px" cx="-1.9" cy="-.1" r=".13" fill="#fff"/><circle class="fu-fi-t" style="--x:${f(-.3 + i * .5)}px;animation-delay:-4.3s" cx="1.9" cy="-.1" r=".13" fill="#fff"/>`).join("")
-      + ueberWasser("fisch", `<g class="fu-fi">` + F("M-1 0L-1.9 -.66L-1.62 0L-1.9 .6Z", "#7f9aad") + F("M-1.15 0Q-.2 -.82 .85 -.3Q1.3 -.02 .85 .26Q-.2 .7 -1.15 0Z", "#9fb6c6") + F("M-1.15 0Q-.2 .7 .85 .26Q1.1 .12 1.18 0Z", "#dfe9ef")
-        + F("M-.25 -.5Q.15 -1 .5 -.42Z", "#7f9aad") + `<circle cx=".72" cy="-.1" r=".1" fill="${TINTE}"/>` + L("M.38 -.3Q.3 0 .4 .22", "#7f9aad", .06) + `</g>`), 8, 1.3),
-    css: `.fu-fi{animation:fu-fi 5.5s linear infinite}@keyframes fu-fi{${FISCHBOGEN}}
-.fu-fi-r{transform-box:fill-box;transform-origin:50% 50%;animation:fu-fi-r 5.5s ease-out infinite}@keyframes fu-fi-r{0%,60%{scale:.2;opacity:0}63%{opacity:.9}82%,100%{scale:1.5;opacity:0}}
-.fu-fi-t{animation:fu-fi-t 5.5s ease-out infinite}@keyframes fu-fi-t{0%,60%{translate:0 0;opacity:0}61%{opacity:1}66%{translate:var(--x) -1.1px;opacity:1}73%,100%{translate:calc(var(--x) * 1.6) .1px;opacity:0}}`,
-    kalender: { zeit: 3.9 } },                                                   // im Kalender: der Fisch mitten im Sprung
-  // Flaschenpost: Die Flasche steht schräg im Wasser und dümpelt
+    bild: aufWasser(E(0, .12, 1.5, .24, "#1f4666", `class="fu-fi-sch" opacity="0"`) + ring(-2.5, 1.9, "", "fu-fi-r") + ring(2.5, 1.9, "animation-delay:-6.5s", "fu-fi-r")
+      + ueberWasser("fisch", `<g class="fu-fi-bahn">${LACHS}</g><g transform="translate(-2.5 0)"><g class="fu-fi-k">${KRONE}</g></g><g transform="translate(2.5 0)"><g class="fu-fi-k" style="animation-delay:-6.5s">${KRONE}</g></g>`)
+      + `<g transform="translate(1.2 -3.55)"><g class="fu-fi-lib"><g class="fu-wipp" style="--d:.9s;--h:-.3px">${LIBELLE}</g></g></g>`, 8.6, 1.24),
+    css: `.fu-fi-bahn{animation:fu-fi-bahn 8s linear infinite}@keyframes fu-fi-bahn{${bogen(-2.5, 2.5, 3.3, 1.2, 24, 44)}}
+.fu-fi-sch{animation:fu-fi-sch 8s linear infinite}@keyframes fu-fi-sch{0%,14%{transform:translate(-5.5px,0);opacity:0}21%{opacity:.16}25%{transform:translate(-2.5px,0);opacity:.16}43%{transform:translate(2.5px,0) scale(.8,1);opacity:.16}54%,100%{transform:translate(5px,0);opacity:0}}
+.fu-fi-r{transform-box:fill-box;transform-origin:50% 50%;animation:fu-fi-r 8s ease-out infinite}@keyframes fu-fi-r{0%,24%{transform:scale(.2);opacity:0}26%{opacity:.95}42%,100%{transform:scale(1.5);opacity:0}}
+.fu-fi-k{animation:fu-fi-k 8s ease-out infinite}@keyframes fu-fi-k{0%,24%{transform:scale(.5,.1);opacity:0}25%{opacity:1}28.5%{transform:scale(1,1);opacity:1;animation-timing-function:ease-in}33%,100%{transform:scale(1.25,.15);opacity:0}}
+.fu-fi-fl{transform-box:fill-box;transform-origin:50% 100%;animation:fu-fi-fl .1s linear infinite alternate}@keyframes fu-fi-fl{from{transform:scale(1,1)}to{transform:scale(.8,.72)}}
+.fu-fi-lib{animation:fu-fi-lib 8s ease-in-out infinite}@keyframes fu-fi-lib{0%,12%{transform:translate(0,0) rotate(0deg)}22%,29%{transform:translate(-.4px,.1px) rotate(-3deg)}33.5%,46%{transform:translate(2.1px,-.4px) rotate(14deg)}64%,100%{transform:translate(0,0) rotate(0deg)}}`,
+    kalender: { zeit: 2.75 } },                                                  // im Kalender: der Lachs mitten im Sprung
+  // Flaschenpost: Die Flasche steht schräg im Wasser und dümpelt. Am Hals hängt ein Zettel: EILT
   { n: "flaschenpost", ort: "wasser", platz: "wasser-*", wetter: "sbr", stufe: 2,
-    bild: aufWasser(treib(spiegel(1.7, .7) + ring(0, 1.9, "--d:3.8s") + ueberWasser("flasche", `<g class="fu-wipp" style="--d:1.7s;--h:.24px">` + pendel(0, 0, `<g transform="rotate(-36) translate(0 .9)">`
-        + F("M-.58 -2.4Q-.58 -2.95 -.2 -3.15V-3.95H.2V-3.15Q.58 -2.95 .58 -2.4V.5Q.58 .8 .3 .8H-.3Q-.58 .8 -.58 .5Z", "#8fc7ad", `opacity=".9"`)
-        + F("M-.34 -2.25H.34V.3H-.34Z", "#f6efe1") + L("M-.34 -1.5H.34", "#c8102e", .14) + L("M-.34 -2.25H.34M-.34 .3H.34", "#d9cfb8", .06)
-        + F("M-.26 -4.4H.26V-3.85H-.26Z", "#a9764a") + L("M-.2 -3.95H.2", "#6fae93", .1) + L("M-.4 -2.5V.2", "#fff", .09, `opacity=".75"`) + `</g>`, 7, 2.3) + `</g>`)
-      + L("M-1 0h2.1", "#fff", .24, `opacity=".85"`), 6, 44), 8.5, 1.2) },
-  // Wasserschutzpolizei mit Blaulicht
+    bild: `<defs><g id="fu-fp-fl">${POSTFLASCHE}</g><clipPath id="fu-fp-tief"><rect x="-9" y="0" width="18" height="9"/></clipPath></defs>` + aufWasser(treib(spiegel(2.2, .8) + ring(0, 2.3, "--d:3.8s")
+      + `<g clip-path="url(#fu-fp-tief)" opacity=".28">` + dreh("fu-fp-wiegt", 0, 0, `<use href="#fu-fp-fl"/>`) + `</g>` + ueberWasser("flasche", dreh("fu-fp-wiegt", 0, 0, `<use href="#fu-fp-fl"/>`))
+      + dreh("fu-fp-mit", 0, 0, dreh("fu-pendel", 2.1, -1.5, L("M1.98 -1.98Q1.8 -1.6 2.1 -1.22Q2.38 -1.5 2.3 -1.8", "#7a6a58", .07) + F("M1.4 -1.06L1.62 -1.24H2.6L2.8 -1.06V-.3H1.4Z", "#fdf9ef") + F("M1.4 -.42H2.8V-.3H1.4Z", "#ddd5c5") + F(kreis(2.1, -1.13, .05), "#a8a195") + L(schrift("EILT", 1.58, -.53, .4, .2), "#c8102e", .1), `--w:5deg;--d:2.1s`))
+      + wasserlinie(-1.5, 1.1, .04), 6, 44), 8.5, 1.2),
+    css: `.fu-fp-wiegt{animation:fu-fp-wiegt 2.6s ease-in-out infinite alternate}@keyframes fu-fp-wiegt{from{transform:translate(-.1px,-.3px) rotate(-24deg)}to{transform:translate(-.1px,-.5px) rotate(-30deg)}}
+.fu-fp-mit{animation:fu-fp-mit 2.6s ease-in-out infinite alternate}@keyframes fu-fp-mit{from{transform:translate(.05px,.14px)}to{transform:translate(-.05px,-.12px)}}` },
+  // Wasserschutzpolizei mit Blaulicht; auf dem Achterdeck steht ein beschlagnahmter Flamingo
   { n: "polizeiboot", ort: "wasser", platz: "wasser-weg", wetter: "sbrn",
-    bild: fahrt(spiegel(5, 1) + kiel(-5.2, 7, .25) + `<path class="fu-blink" style="--d:.5s" fill="none" stroke="#fff" stroke-width=".26" stroke-linecap="round" d="M5.7 .15q1 -.25 1.7 .55"/>`
-      + tropfen(3, i => `--d:.9s;--v:${f(-i * .3)}s;--x:-1.6px;--h:-.9px;--o:.9`, 5.6, -.1, .16)
-      + schaukel(`<g transform="rotate(-2.5)">` + L("M-4.3 -1.25V-2.5", "#8f9aa1", .1) + pendel(-4.3, -2.5, F("M-4.3 -2.5L-5.5 -2.25L-4.3 -1.95Z", "#2c5aa8"), 7, .5)
-        + F("M-5 -1.25H3.9Q5.2 -1.15 6 -.35L4.7 .5H-4.7Z", "#fdfcf9", `stroke="#8f9aa1" stroke-width=".12" stroke-linejoin="round"`) + F("M-4.92 -.68H5.55L5.2 -.22H-4.84Z", "#2c5aa8")
-        + F("M-1.5 -.68h.7l-.4 .46h-.7ZM-.1 -.68h.7l-.4 .46h-.7ZM1.3 -.68h.7l-.4 .46h-.7Z", "#dfe64a")
-        + F("M-2.7 -2.85H1.1L2.3 -1.25H-3Z", "#f3f1ea", `stroke="#8f9aa1" stroke-width=".1" stroke-linejoin="round"`) + F("M-2.3 -2.5H-1V-1.65H-2.4ZM-.7 -2.5H.85L1.45 -1.65H-.7Z", "#6f93b0") + L("M-.5 -2.4L-.2 -1.75", "#fff", .08, `opacity=".6"`)
-        + F("M-2.9 -3H1.3v.2H-2.9Z", "#dcd8cf") + L("M-1.7 -3V-4.1M-2.1 -3.75h.8", "#8f9aa1", .1)
-        + F(rechteck(.05, -3.42, .62, .42), "#2f5fd0") + `<path class="fu-pz-licht" fill="#a9c8ff" d="${rechteck(.05, -3.42, .62, .42)}"/><circle class="fu-pz-licht" cx=".36" cy="-3.25" r=".85" fill="#6f9bff" fill-opacity=".32"/>`
-        + F(kreis(-3.7, -1.55, .3), "#f19a4a") + F(kreis(-3.7, -1.55, .13), "#fdfcf9") + `</g>`, 1.2), { von: 500, bis: 780, d: 21, v: -4, y: 10 }),
-    css: `.fu-pz-licht{animation:fu-pz-licht 1.1s steps(1,end) infinite}@keyframes fu-pz-licht{0%{opacity:1}9%{opacity:0}18%{opacity:1}27%,100%{opacity:0}}` },
+    bild: fahrt(am(0, 0, .86, spiegel(6.4, 1) + kiel(-5.9, 8, .1, 4) + ueberWasser("polizei", schaukel(`<g transform="translate(0 -.3) rotate(-1.6)">${POLIZEIBOOT}</g>`, 2.6, 0, .9, .18)) + wasserlinie(-6, 4.6, .06)
+      + `<g class="fu-wipp" style="--d:.7s;--h:-.14px">${GISCHT}</g>` + tropfen(3, i => `--d:1s;--v:${f(-i * .33)}s;--x:1.1px;--h:-.7px;--o:.9`, 7.3, -.3, .15)), { von: 500, bis: 780, d: 21, v: -4, y: 10 }),
+    css: `.fu-pz-licht{animation:fu-pz-licht 1.3s steps(1,end) infinite}@keyframes fu-pz-licht{0%{opacity:1}9%{opacity:0}18%{opacity:1}27%,100%{opacity:0}}
+.fu-pz-radar{animation:fu-pz-radar 1.6s ease-in-out infinite alternate}@keyframes fu-pz-radar{from{transform:scale(1,1)}to{transform:scale(.18,1)}}
+.fu-pz-fahne{animation:fu-pz-fahne .5s ease-in-out infinite alternate}@keyframes fu-pz-fahne{from{transform:rotate(-5deg) skewY(-4deg)}to{transform:rotate(4deg) skewY(5deg)}}` },
   // Der Ruderachter zieht durch: alle acht im selben Schlag – durchziehen, ausheben, vorrollen
   { n: "ruderachter", ort: "wasser", platz: "wasser-weg", zeit: "fsh",
-    bild: fahrt(spiegel(7.4, .8) + kiel(-9.2, 6, .2, 2)
-      + [0, 1, 2, 3, 4, 5, 6, 7].map(i => `<ellipse class="fu-ra-pf" cx="${f(-5.6 + i * 1.5)}" cy="1" rx=".5" ry=".15" fill="none" stroke="#fff" stroke-width=".13"/>`).join("")
-      + `<g class="fu-ra-zug">` + [0, 1, 2, 3, 4, 5, 6, 7].map(i => { const x = -5.4 + i * 1.5;
-          return dreh("fu-ra-mann", x, -.5, L(`M${x} -.5L${f(x - .3)} -1.7`, i % 2 ? "#fdfcf9" : "#c8102e", .62) + kopf(f(x - .36), -2.25, HAUT[i % 5], ["#4a3a2e", "#d2a95c", "#2a211c"][i % 3], .42))
-            + dreh("fu-ra-ruder", x + .3, -.75, L(`M${f(x + .3)} -.75L${f(x + 1)} .95`, "#8a5f38", .1) + F(`M${f(x + .86)} .8l.34 .56l.3 -.2l-.36 -.5Z`, "#c8102e")); }).join("")
-        + F("M-8.6 -.6H8L9.6 -.2L8 .2H-8.6L-9.4 -.2Z", "#fdfcf9", `stroke="#8f9aa1" stroke-width=".1"`) + L("M-8.4 -.2H8.6", "#c8102e", .12) + F(kreis(9.6, -.2, .13), "#fdfcf9")
-        + kopf(-7.6, -1.5, HAUT[0], "#4a3a2e", .38) + L("M-7.6 -.6v-.5", "#2c5aa8", .5) + `</g>`,
-      { von: 500, bis: 780, d: 25, v: -7, y: 10 }),
-    css: `.fu-ra-ruder{animation:fu-ra-ruder 1.9s linear infinite}@keyframes fu-ra-ruder{0%,100%{rotate:-10deg;scale:1 1;animation-timing-function:ease-in-out}40%{rotate:38deg;scale:1 1}48%{rotate:40deg;scale:1 .55;animation-timing-function:ease-in-out}93%{rotate:-12deg;scale:1 .55}}
-.fu-ra-mann{animation:fu-ra-mann 1.9s linear infinite}@keyframes fu-ra-mann{0%,100%{rotate:-9deg;animation-timing-function:ease-in-out}40%{rotate:30deg}48%{rotate:32deg;animation-timing-function:ease-in-out}93%{rotate:-9deg}}
-.fu-ra-zug{animation:fu-ra-zug 1.9s ease-in-out infinite}@keyframes fu-ra-zug{0%,100%{translate:-.12px 0}45%{translate:.14px 0}}
-.fu-ra-pf{animation:fu-ra-pf 1.9s linear infinite}@keyframes fu-ra-pf{0%,38%{translate:0 0;opacity:0}42%{opacity:.9}100%{translate:-11px 0;opacity:0}}` },
-  // Stehpaddlerin: zieht das Paddel durch und gleitet ein Stück
+    bild: fahrt(spiegel(7.6, .9) + kiel(-9.3, 7, .1, 3) + `<g class="fu-ra-pf">${ACHTER.pfuetzen}</g><g class="fu-ra-zug"><g class="fu-ra-fern">${ACHTER.fern}</g>${ACHTER.steuer}${ACHTER.ente}<g class="fu-ra-kopf">${ACHTER.koepfe}</g><g class="fu-ra-leib">${ACHTER.koerper}</g><g class="fu-ra-arm">${ACHTER.arme}</g>${ACHTER.rumpf}` + wasserlinie(-8, 8, .14)
+      + `<g transform="translate(0 -.72)"><g class="fu-ra-riemen">${ACHTER.riemen}</g></g>` + `</g>`, { von: 500, bis: 780, d: 25, v: -7, y: 10 }),
+    css: RUDERZUG },
+  // Stehpaddlerin: klappt aus der Hüfte, zieht das Paddel durch und gleitet ein Stück. Vorn am Bug sitzt die Katze und hält Ausschau
   { n: "stehpaddler", ort: "wasser", platz: "wasser-*", zeit: "fs",
-    bild: hinher(spiegel(3.3, .7) + L("M-3.8 .05h-1.5M-4 .5h-2.2", "#fff", .2, `opacity=".7"`) + `<ellipse class="fu-sp-ring" cx="1.6" cy=".95" rx=".9" ry=".24" fill="none" stroke="#fff" stroke-width=".13"/>`
-      + schaukel(am(0, -.45, 1.05, figur({ mantel: "#f19a4a", hose: "#2f3542", kopf: "zopf", haar: "#6b4a2e", armV: [.95, -3.1], armH: [.6, -4.1], schatten: false }))
-        + dreh("fu-sp-zug", .6, -4.7, L("M.42 -5.5L1.72 .7", "#8a5f38", .14) + F("M.3 -5.66h.3v.26h-.3Z", "#5f564c") + F("M1.5 .2Q1.75 .05 2.02 .3L2.16 1.35Q1.85 1.6 1.52 1.3Z", "#2c5aa8"))
-        + F("M-3.7 -.32Q-1 -.8 2.6 -.7Q3.7 -.62 4.2 -.42Q2.6 .16 0 .18Q-2.6 .16 -3.7 -.32Z", "#f6efe1", `stroke="#8f9aa1" stroke-width=".08"`) + L("M-2.7 -.36Q0 -.62 3 -.48", "#4f8fd0", .14) + L("M-2.9 -.12Q0 .06 3.2 -.24", "#e9506b", .07), 2.8),
-      { von: -7, bis: 7, d: 44, y: 9 }),
-    css: `.fu-sp-zug{animation:fu-sp-zug 2.8s linear infinite}@keyframes fu-sp-zug{0%,100%{rotate:-8deg;animation-timing-function:ease-in}48%{rotate:11deg;animation-timing-function:ease-in-out}}
-.fu-sp-ring{transform-box:fill-box;transform-origin:50% 50%;animation:fu-sp-ring 2.8s ease-out infinite}@keyframes fu-sp-ring{0%,34%{scale:.3;opacity:0;translate:0 0}40%{opacity:.85}86%,100%{scale:1.2;opacity:0;translate:-2.2px 0}}` },
-  // Tretboot in Schwanenform
+    bild: hinher(spiegel(4.4, .8) + kiel(-4.6, 4, .1, 2) + `<path class="fu-sp-ring" fill="#fff" fill-rule="evenodd" d="${kreis(.6, 1.3, 1, .27)}${kreis(.6, 1.27, .86, .18)}"/>`
+      + schaukel(BRETT + am(3.5, -.74, .66, katze({ farbe: "#a79f98", auge: "#d9b64a", sitzt: true })) + am(-1.3, -.56, 1, PADDLERIN.beine + dreh("fu-sp-leib", 0, -2.05, dreh("fu-sp-arm", 0, -3.6, PADDLERIN.fern) + PADDLERIN.leib + dreh("fu-sp-arm", 0, -3.6, PADDLERIN.stange + PADDLERIN.nah))), 3, 0, 1.1, .14) + wasserlinie(-4.2, 4, .08),
+      { von: -6.4, bis: 6.4, d: 46, y: 9 }),
+    css: `.fu-sp-leib{animation:fu-sp-leib 3s ease-in-out infinite}@keyframes fu-sp-leib{0%,8%{transform:rotate(9deg)}45%{transform:rotate(1deg)}100%{transform:rotate(9deg)}}
+.fu-sp-arm{animation:fu-sp-arm 3s ease-in-out infinite}@keyframes fu-sp-arm{0%{transform:rotate(-16deg)}8%{transform:rotate(-9deg)}45%{transform:rotate(17deg)}58%{transform:rotate(6deg)}88%,100%{transform:rotate(-16deg)}}
+.fu-sp-ring{transform-box:fill-box;transform-origin:50% 50%;animation:fu-sp-ring 3s ease-out infinite}@keyframes fu-sp-ring{0%,44%{transform:translate(0,0) scale(.3);opacity:0}50%{opacity:.85}96%,100%{transform:translate(-2.4px,0) scale(1.2);opacity:0}}` },
+  // Tretboot in Schwanenform – und hinterher schwimmt ein echter Schwan, der sich verliebt hat
   { n: "schwanentretboot", ort: "wasser", platz: "wasser-*", zeit: "fs", wetter: "s", stufe: 2,
-    bild: hinher(spiegel(4.5, .8) + tropfen(3, i => `--d:1.2s;--v:${f(-i * .4)}s;--x:-1.3px;--h:-1px;--o:.9`, -4.7, -.1, .2) + L("M-5 .2h-1.8M-5.2 .65h-2.6", "#fff", .2, `opacity=".7"`)
-      + schaukel(L(SCHWANENHALS, "#b9c7d2", 1.26) + `<circle cx="5.25" cy="-6.3" r=".74" fill="#fdfdfd" stroke="#b9c7d2" stroke-width=".1"/>` + L(SCHWANENHALS, "#fdfdfd", 1.06)
-        + F("M5.85 -6.62L7.1 -6.12L5.85 -5.86Z", "#e8862c") + F("M5.6 -6.74L6.1 -6.5L5.74 -6.18Z", TINTE) + `<circle cx="5.4" cy="-6.48" r=".1" fill="${TINTE}"/>`
-        + pendel(-1.25, -2.3, L("M-1.25 -2.3L-1.95 -3.4", HAUT[0], .22), 16, .45)
-        + kopf(-.9, -3, HAUT[0], "#d2a95c", .55) + L("M-.9 -2.4V-1.3", "#e9506b", .9) + kopf(1, -2.8, HAUT[1], "#2a211c", .55) + L("M1 -2.2V-1.3", "#4f8fd0", .9)
-        + F("M-4.2 -1.5H3.6Q4.7 -1.2 4.4 -.1H-4.4Q-4.8 -.8 -4.2 -1.5Z", "#fdfdfd", `stroke="#b9c7d2" stroke-width=".1"`) + F("M-4.3 -1.5Q-5.1 -3.9 -2.4 -3.6Q-.9 -3.4 -1.1 -1.5Z", "#fdfdfd", `stroke="#b9c7d2" stroke-width=".1"`)
-        + L("M-4 -2.2Q-3 -3 -1.6 -2.6M-3.8 -1.75Q-2.8 -2.3 -1.5 -2M-4.6 -3.1L-5.2 -3.5M-4.5 -2.6L-5.1 -2.8", "#c9d3db", .12) + L("M-4.3 -.75H4.3", "#e8862c", .1, `opacity=".7"`), 3.4),
-      { von: -6, bis: 6, d: 64, y: 10 }) },
-  // Ein Biber schleppt einen Ast
+    bild: hinher(`<g transform="translate(1.1 0)">` + spiegel(4.6, .9) + kiel(-4.1, 2, .2, 2)
+      + ueberWasser("tretschwan", schaukel(am(0, 0, .9, TRETSCHWAN.hinten + TRETSCHWAN.hals + TRETSCHWAN.rumpf), 3.4, 0, 1.3)) + wasserlinie(-4, 4, .05) + `</g>`
+      + `<g transform="translate(-6.2 .5)">` + spiegel(1.3, .6) + `<g class="fu-wipp" style="--d:1.5s;--h:.14px">` + am(0, 0, .56, schwan({ klHals: "fu-st-hals" })) + `</g>` + `</g>`,
+      { von: -5.4, bis: 5.4, d: 64, y: 10 }),
+    css: `.fu-st-hals{animation:fu-st-hals 7s ease-in-out infinite}@keyframes fu-st-hals{0%,30%,62%,100%{transform:rotate(0deg)}38%,42%{transform:rotate(15deg)}48%{transform:rotate(4deg)}54%{transform:rotate(14deg)}}` },
+  // Ein Biber schleppt einen Ast. Weil die Ladung hinten übersteht, hängt vorschriftsmäßig ein rotes Tuch daran
   { n: "biber", ort: "wasser", platz: "wasser-*", wetter: "sbr", stufe: 2,
-    bild: hinher(kiel(-3.6, 4, .12, 2) + L("M1.7 .12q.6 -.12 1 .22", "#fff", .14, `opacity=".8"`)
-      + `<g class="fu-wipp" style="--d:.9s;--h:.07px">` + E(-3, -.05, 1.05, .22, "#4f3828") + L("M-3.6 -.06h1.3", "#3d2b1f", .05)
-        + E(-.9, -.18, 1.55, .42, "#6b4a32") + E(.55, -.5, .82, .52, "#7a5a3c") + F("M1 -.8Q1.62 -.72 1.64 -.4Q1.5 -.1 1 -.12Z", "#8a6a48") + F(kreis(1.56, -.52, .13), TINTE)
-        + F(kreis(.05, -.95, .2), "#6b4a32") + F(kreis(.05, -.95, .09), "#4f3828") + F(kreis(.84, -.68, .08), TINTE)
-        + L("M1.25 -.32L4 -1.15", "#8a5f38", .2) + L("M2.6 -.74l.45 -.6", "#8a5f38", .1)
-        + pendel(3.4, -1, F("M3.9 -1.2q.55 -.65 1.1 -.2q-.45 .5 -1.1 .2ZM3 -1.36q.05 -.7 .7 -.72q.1 .5 -.7 .72ZM3.3 -.92q.5 .15 .6 .6q-.6 0 -.6 -.6Z", "#7fb65f"), 5, .8) + `</g>`
-      + L("M-2 0h3.4", "#fff", .2, `opacity=".8"`), { von: -7, bis: 7, d: 34, y: 8.5 }) },
-  // Graureiher im flachen Wasser: steht lange still – dann stößt er zu und hat einen Fisch
+    bild: hinher(am(1, 0, .98, spiegel(3.4, .7) + kiel(-3.2, 4, .15, 3) + ueberWasser("biber", `<g class="fu-wipp" style="--d:1.1s;--h:.13px">` + BIBER.schwanz + dreh("fu-bi-ast", 2.9, -.4, BIBER.ast + BIBER.fahne) + BIBER.leib + dreh("fu-bi-kopf", 1.2, -.3, BIBER.kopf + BIBER.ende) + `</g>`)
+      + wasserlinie(-2.6, 3.4, .05) + F("M2.5 .14Q3.3 -.16 4.1 .36Q3.4 .2 2.5 .3Z", "#fff", `opacity=".9"`)), { von: -7, bis: 7, d: 38, y: 8.5 }),
+    css: `.fu-bi-kopf{animation:fu-bi-kopf 6s ease-in-out infinite}@keyframes fu-bi-kopf{0%,52%,100%{transform:rotate(0deg)}60%{transform:rotate(-5deg)}66%{transform:rotate(-1deg)}73%,80%{transform:rotate(-6deg)}}
+.fu-bi-ast{animation:fu-bi-ast 1.9s ease-in-out infinite alternate}@keyframes fu-bi-ast{from{transform:rotate(-1deg)}to{transform:rotate(1.4deg)}}
+.fu-bi-fahne{animation:fu-bi-fahne 1.2s ease-in-out infinite alternate}@keyframes fu-bi-fahne{from{transform:rotate(-5deg) skewX(-5deg)}to{transform:rotate(7deg) skewX(4deg)}}` },
+  // Graureiher auf den Buhnensteinen, neben dem Schild „Angeln verboten“: steht lange still – dann stößt er zu und hat einen Fisch
   { n: "reiher", ort: "wasser", platz: "wasser-*", wetter: "sbr",
-    bild: aufWasser(ring(.2, 1.4, "--d:3.4s") + `<ellipse class="fu-rh-platsch" cx="3.6" cy="0" rx="1.1" ry=".28" fill="none" stroke="#fff" stroke-width=".14"/>`
-      + L("M0 0V-1.35L.12 -2.7M.5 0V-1.3L.42 -2.6", "#8a8f6a", .1)
-      + dreh("fu-rh-leib", .25, -2.7, E(.1, -3.5, 1.5, .8, "#aab6c0", `transform="rotate(-16 .1 -3.5)"`) + F("M-1.6 -3.15Q-.3 -4.3 1 -3.7Q.3 -2.9 -2.1 -2.5Z", "#7f8d99") + L("M-1.2 -3Q-.2 -3.5 .6 -3.4", "#6b7884", .07)
-        + dreh("fu-rh-hals", 1.1, -3.9, L("M1.1 -3.9C2.2 -4.3 1.1 -5.3 1.6 -6.2", "#c3ccd4", .34) + L("M1.3 -3.8q.2 .5 0 .9", "#dfe5ea", .14) + E(1.75, -6.45, .46, .32, "#e3e8ec") + F("M2.1 -6.62L4 -6.3L2.1 -6.15Z", "#e8b23c")
-          + L("M1.6 -6.68L.5 -6.35", TINTE, .12) + `<circle cx="1.9" cy="-6.5" r=".06" fill="${TINTE}"/>`
-          + `<g class="fu-rh-fisch">` + F("M3.5 -6.28q.5 -.32 .95 0q-.45 .32 -.95 0ZM3.55 -6.28l-.32 -.24v.48Z", "#9fb6c6") + `</g>`)), 2.6, 1.15),
-    css: `.fu-rh-leib{animation:fu-rh-leib 10s ease-in-out infinite}@keyframes fu-rh-leib{0%,60%,80%,100%{rotate:0deg}64%{rotate:-3deg}67%,71%{rotate:34deg}}
-.fu-rh-hals{animation:fu-rh-hals 10s ease-in-out infinite}@keyframes fu-rh-hals{0%,60%,94%,100%{rotate:0deg}30%{rotate:-4deg}64%{rotate:-14deg}67%,71%{rotate:66deg}79%{rotate:-6deg}84%,88%{rotate:-17deg}}
-.fu-rh-fisch{animation:fu-rh-fisch 10s steps(1,end) infinite}@keyframes fu-rh-fisch{0%,89%{opacity:0}70%{opacity:1}}
-.fu-rh-platsch{transform-box:fill-box;transform-origin:50% 50%;animation:fu-rh-platsch 10s ease-out infinite}@keyframes fu-rh-platsch{0%,67%{scale:.3;opacity:0}68%{opacity:.9}82%,100%{scale:1.3;opacity:0}}` },
+    bild: aufWasser(spiegel(3.2, .8) + `<path class="fu-rh-platsch" fill="#fff" fill-rule="evenodd" d="${kreis(3.75, .1, 1.2, .32)}${kreis(3.75, .07, 1.06, .24)}"/>` + REIHER.schild + REIHER.steine + wasserlinie(-4.5, 1.9, .1) + `<defs><g id="fu-rh-k">${REIHER.kopf}</g></defs>` + REIHER.beine
+      + ueberWasser("reiher", dreh("fu-rh-leib", .3, -2.7, `<g class="fu-rh-b" opacity="0">` + `` + REIHER.halsB + `<g transform="translate(3.55 -1.5) rotate(50)"><use href="#fu-rh-k"/></g>` + `</g>`
+        + `<g class="fu-rh-a">` + dreh("fu-rh-hals", 1.3, -4.2, dreh("fu-rh-nick", 1.6, -6.85, `<g transform="translate(1.72 -6.95)"><use href="#fu-rh-k"/><g class="fu-rh-fisch" opacity="0"><g transform="translate(1.95 .35) rotate(74) translate(-.65 0)">${REIHER.fisch}</g></g></g>`) + REIHER.halsA) + `</g>` + REIHER.leib)), 9.2, 1.06),
+    css: `.fu-rh-leib{animation:fu-rh-leib 11s ease-in-out infinite}@keyframes fu-rh-leib{0%,8%{transform:rotate(0deg)}30%,37.5%{transform:rotate(7deg)}39%,42%{transform:rotate(13deg)}47%,100%{transform:rotate(0deg)}}
+.fu-rh-hals{animation:fu-rh-hals 11s ease-in-out infinite}@keyframes fu-rh-hals{0%,10%{transform:rotate(0deg)}32%,42%{transform:rotate(12deg)}48%,56%{transform:rotate(-3deg)}62%,70%{transform:rotate(-9deg)}78%,100%{transform:rotate(0deg)}}
+.fu-rh-nick{animation:fu-rh-nick 11s ease-in-out infinite}@keyframes fu-rh-nick{0%,10%{transform:rotate(0deg)}32%,42%{transform:rotate(16deg)}48%,55%{transform:rotate(4deg)}60%,68%{transform:rotate(-34deg)}76%,84%{transform:rotate(0deg)}87%,91%{transform:rotate(9deg)}95%,100%{transform:rotate(0deg)}}
+.fu-rh-a{animation:fu-rh-a 11s steps(1,end) infinite}@keyframes fu-rh-a{0%{opacity:1}38.6%{opacity:0}42.5%,100%{opacity:1}}
+.fu-rh-b{animation:fu-rh-b 11s steps(1,end) infinite}@keyframes fu-rh-b{0%{opacity:0}38.6%{opacity:1}42.5%,100%{opacity:0}}
+.fu-rh-fisch{animation:fu-rh-fisch 11s steps(1,end) infinite}@keyframes fu-rh-fisch{0%{opacity:0}42.5%{opacity:1}64%,100%{opacity:0}}
+.fu-rh-platsch{transform-box:fill-box;transform-origin:50% 50%;animation:fu-rh-platsch 11s ease-out infinite}@keyframes fu-rh-platsch{0%,38.6%{transform:scale(.3);opacity:0}39.6%{opacity:.9}55%,100%{transform:scale(1.3);opacity:0}}` },
 ];

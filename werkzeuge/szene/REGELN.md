@@ -2,8 +2,6 @@
 
 Kurze, verbindliche Anleitung für alle, die hier Gebäude zeichnen. Was wo steht: `LAGEPLAN.md`. Formen, Farben, Bauteile: `pinsel.mjs`.
 Musterbau: `schloss.mjs` (erst lesen, dann anfangen).
-Während des Umbaus (S wie in BRIEF.md): `S/stil/pinsel-probe/muster.mjs` zeichnet Bürgerhaus, Fachwerkgiebel, Zwiebelturm, Kuppel, Ziegeldach und Bäume mit diesen Bausteinen, Bilder dazu
-`muster-sommer-rechts.png`, `muster-sommer-links.png`, `muster-schnee-rechts.png`, `muster-schnee-links.png`. Abschauen und anpassen ist erwünscht, unverändert übernehmen nicht.
 
 ## 1. Grundsatz
 - Reiseplakat aus Flächen: Jedes Bauteil besteht aus 3 bis 5 harten Tönen **desselben** Materials. Keine Umrisslinien, keine Verläufe, kein Glanz.
@@ -46,7 +44,7 @@ Auf weißem Putz sind Gewände, Gesimse und Eckquader rot – das ist Mainz.
 - Geschoss: Palast 3,7 · Bürgerhaus 2,6 bis 3,4. Fenster: Palast 1,4 und .9 breit, 1,6 hoch · Bürgerhaus .9 × 1,5 · kleines Giebelfenster .8 × .95. Unter .5 Breite verschwindet ein Fenster.
 - Gesims .3 bis .4 · Gewände .2 · Eckquader .95 / .6 breit, .72 hoch · Fachwerkholz .26 · Gaube .8 bis 1,1 · Turmgesims .25 bis .4.
 - Runde Zahlen (Zehntel) wählen: 491.8 statt 491.83 spart spürbar Text.
-- Ruhe zählt mehr als Menge: lieber vier gut sitzende Fenster als acht kleine. Nach jeder Runde die **wirkliche Größe** ansehen (unteres Bild am Zeichentisch): Sieht man zuerst Umriss, Dach, Fensterrhythmus? Flimmert etwas? Dann weglassen.
+- Ruhe zählt mehr als Menge: lieber vier gut sitzende Fenster als acht kleine. Nach jeder Runde die **wirkliche Größe** ansehen: Sieht man zuerst Umriss, Dach, Fensterrhythmus? Flimmert etwas? Dann weglassen.
 
 ## 5. Ablauf einer Datei
 ```js
@@ -129,11 +127,11 @@ Sparsam in Lücken, nie vor Eingängen oder Erkern. Die Platanen der Promenade s
 | einfaches Haus am Rand | 2,5 KB, gleiche als Vorlage |
 | Baum | 4 bis 6 KB, nur als Vorlage mehrfach |
 
-Mit Schnee darf es ein Drittel mehr sein. Der Zeichentisch zeigt die Größe an. Was spart: gleiche Geschosse über `geschosse`, Wiederholtes über `vorlage`, runde Maße, kleine Bäume (h unter 6,5). Halbdurchsichtige Flächen vermeiden.
+Mit Schnee darf es ein Drittel mehr sein. Die Größe je Lage nennt `szene-bauen.mjs`. Was spart: gleiche Geschosse über `geschosse`, Wiederholtes über `vorlage`, runde Maße, kleine Bäume (h unter 6,5). Halbdurchsichtige Flächen vermeiden.
 
 ## 13. Vor dem Abgeben
-1. `node zeig.mjs teil <name> --aus=… --mass=28` und einmal nah (`--mass=60`): sitzen alle Kanten, schwebt nichts, ragt nichts über?
-2. Alle fünf Varianten ansehen, **jede einzeln** aufrufen (`--lage=schnee`): In einem gemeinsamen Bild mehrerer Varianten zeigt der Zeichentisch überall den Himmel der ersten.
-3. In der Szene mit Logo (`node zeig.mjs szene --aus=462,8,180,64 --logo`): bleibt der Dom der Held, stoßen Umrisse unschön aneinander?
+1. `node werkzeuge/szene-bauen.mjs stadt`, dann `docs/bilder/szene/stadt-sommer.svg` im Browser stark vergrößern: sitzen alle Kanten, schwebt nichts, ragt nichts über?
+2. Alle fünf Varianten ansehen, auch `-schnee` und `-winter`.
+3. Nach `node werkzeuge/intro-einbauen.mjs` in der Seite mit Logo (`index.html?intro&wetter=sommer-sonne&zeit=9&fund=aus&fest=aus`): bleibt der Dom der Held, stoßen Umrisse unschön aneinander?
 4. Neben dem Foto: Würde eine Mainzerin das Gebäude in zwei Sekunden erkennen?
 5. `export const spiegel = [[farbe, [[x, y], …]], …]` mit 2 bis 8 groben, blassen Flächen nicht vergessen.

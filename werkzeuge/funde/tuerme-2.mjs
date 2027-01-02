@@ -1,84 +1,202 @@
 // Fundstücke an den Bonifaziustürmen. Sie liegen im Stadtband hinter den Häusern (wie die Türme selbst); die Maße
 // kommen aus intro-boni.mjs: A = hoher Turm links (x 707…720,8, Dach y 8,6), BT = Turm rechts (x 724,2…736,1, Dach y 14,4).
 // zelle(turm, geschoss, spalte) liefert ein Fenster (Geschoss 1 = unten, Spalte 0 = links).
-import { A, BT, zelle, MAST, rechteck } from "../intro-boni.mjs";
-import { f, am, dreh, figur, vogel, TINTE, BUNT, HAUT, kreis, L, F, E } from "./hilfen.mjs";
-import { steht, wipp } from "./teile.mjs";
+// Die Türme stehen rechts vom Dom: Licht von links. Menschen sind so groß wie die auf dem Balkon im 20. OG (Maßstab um .5).
+import { A, BT, zelle, rechteck } from "../intro-boni.mjs";
+import { f, am, dreh, figur, kopfbild, armbild, rumpfform, pfad, misch, imSchatten, TINTE, HAUT, kreis, L, F, E } from "./hilfen.mjs";
+import { becher, luftballon, note } from "./dinge.mjs";
 
-const ao = A.oben - .08, bo = BT.oben - .08;                                      // Dachkanten
+const bo = BT.oben - .08;                                                         // Dachkante von Turm B
 
-const FUNKEL = "M0 -1.6L.42 -.42L1.6 0L.42 .42L0 1.6L-.42 .42L-1.6 0L-.42 -.42Z";
+// ---- Fenster ----
+// Innere Einheiten einer Fensterszene: x = 0 Mitte des Fensters, y = 0 Fensterbank, Maßstab g
+const platz = (t, n, c, g = .5) => { const z = zelle(t, n, c); return { x: z.x + t.cw / 2, y: z.y + t.gh, b: t.cw / 2 / g, h: (t.gh - .13) / g, g }; };
+const glas = (t, n, c) => { const z = zelle(t, n, c), l = c ? z.x : t.x + .12; return rechteck(l, z.y + .13, z.x + t.cw - l, t.gh - .13); };
+// Erleuchtetes Büro: warme Rückwand, Decke im Schatten, ein Streifen Morgenlicht von links
+const buero = (b, h, wand = "#f2d8a4") => F(rechteck(-b, -h, b * 2, h), wand) + F(rechteck(-b, -h, b * 2, h * .17), imSchatten(wand, .16)) + F(`M${f(b * .25)} ${f(-h * .83)}H${f(b)}V0H${f(b * .7)}Z`, imSchatten(wand, .07));
+// Geöffneter Fensterflügel: Rahmen und Scheibe stehen nach außen, links oder rechts vom Fenster
+const fluegel = (x, h, s) => F(`M${f(x)} ${f(-h)}L${f(x + s * .62)} ${f(-h - .2)}V${f(.22)}L${f(x)} 0Z`, "#f1ebe2") + F(`M${f(x + s * .1)} ${f(-h + .1)}L${f(x + s * .52)} ${f(-h - .04)}V${f(.04)}L${f(x + s * .1)} ${f(-.12)}Z`, "#b9cad8") + F(`M${f(x + s * .1)} ${f(-h + .1)}L${f(x + s * .52)} ${f(-h - .04)}V${f(-h * .6)}L${f(x + s * .1)} ${f(-h * .35)}Z`, "#dbe6ec");
+// Nur was über der Fensterbank ist, bleibt sichtbar
+const ueber = (id, innen, b = 9) => `<clipPath id="fu-t2-${id}"><path d="${rechteck(-b, -20, b * 2, 20)}"/></clipPath><g clip-path="url(#fu-t2-${id})">${innen}</g>`;
 
-const fenster = (t, n, c) => { const z = zelle(t, n, c); return rechteck(z.x, z.y + .13, t.cw, t.gh - .13); };
-
+// Oberkörper am Fenster: Maße und Haltung wie figur(), Schulter y = -3.7, Hüfte y = -2. Licht immer von links.
+const SCHATTEN = { 1: "M.23-4C.44-3.95 .61-3.82 .66-3.5C.71-3.2 .63-3 .63-2.72C.63-2.45 .7-2.25 .7-1.97L.16-1.88C.3-2.5 .04-3.1 .23-4Z", "-1": "M-.25-4.05C-.5-3.98-.66-3.84-.69-3.5C-.71-3.2-.61-2.9-.61-2.62C-.61-2.36-.69-2.2-.7-1.96L-.26-1.9C-.3-2.3-.1-2.6-.18-3C-.25-3.35-.4-3.6-.25-4.05Z" };
+const leib = ({ s = 1, mantel, haut = HAUT[0], haar = "#4a3a2e", kopf, hut, bart, brille, armV, armH, klV, klH, klK, stilK, vorn = "", inHand = "", inHandH = "" }) => {
+  const arm = (von, bis, kl, fern, mit) => { if (!bis) return ""; const p = armbild({ s, von, bis, mantel, haut, fern, auge: fern ? 0 : [s * .45, -4.69] }) + mit; return kl ? dreh(kl, von[0], von[1], p) : p; };
+  const k = kopfbild({ s, x: s * .08, y: -4.66, haut, haar, kopf, hut, bart, brille, band: mantel, hals: true });
+  return arm([-s * .34, -3.7], armH, klH, true, inHandH) + F(rumpfform(s), mantel) + F(pfad(SCHATTEN[s], s), imSchatten(mantel, .17)) + vorn + (klK ? dreh(klK, s * .02, -3.95, k, stilK) : k) + arm([s * .3, -3.7], armV, klV, false, inHand); };
 const pendel = (x, y, innen, w, d, v = 0) => dreh("fu-pendel", x, y, innen, `--w:${w}deg;--d:${d}s;--v:${v}s`);
 
-// Bild aus Fenstern von Turm B: reihen = { Geschoss: [Spalten] }
-const muster = (reihen, farbe, kl = "") => `<path${kl ? ` class="${kl}"` : ""} fill="${farbe}" d="${Object.entries(reihen).map(([n, cs]) => cs.map(c => fenster(BT, +n, c)).join("")).join("")}"/>`;
+// ---- Turmfalke ---- Blick nach links, Füße bzw. Körpermitte bei (0, 0), sitzend 4,2 hoch
+const FK = { grau: "#8d97a8", hell: "#aeb7c4", rost: "#b87349", rostd: "#96583a", rostl: "#cf9166", creme: "#eedfc6", cremed: "#d6c09d", dunkel: "#4b4249", gelb: "#e6b23e" };
+const FALKENKOPF = (x, y, w = 0, g = 1) => `<g transform="translate(${x} ${y})${w ? ` rotate(${w})` : ""}${g < 1 ? ` scale(${g})` : ""}">` + F("M-.58 .1C-.64-.36-.34-.66 .04-.64C.46-.62 .7-.3 .66 .12C.64 .44 .5 .62 .3 .74L-.34 .7C-.5 .5-.56 .3-.58 .1Z", FK.grau) + F("M-.5-.28C-.34-.58 .16-.72 .44-.42C.2-.5-.2-.48-.5-.28Z", FK.hell)
+  + F("M-.56 .2C-.3 .1-.1 .2-.06 .74L-.34 .72C-.5 .5-.54 .36-.56 .2Z", FK.creme) + F("M-.34 .06C-.18 .06-.14 .3-.2 .58Q-.36 .4-.34 .06Z", FK.dunkel)
+  + F("M-.5-.18Q-.76-.14-.84 .06Q-.88 .24-.78 .32Q-.74 .16-.54 .16Z", "#5a6470") + F("M-.48-.16Q-.66-.14-.68 0L-.54 .12Z", FK.gelb) + F(kreis(-.24, -.06, .18), FK.gelb) + F(kreis(-.25, -.06, .13), "#2c2a2e") + F(kreis(-.29, -.11, .04), "#fff") + `</g>`;
+const SITZT = F("M.42-.9L1.02-.7L1.5 1.3L.92 1.42Z", FK.grau) + F("M.8 .84L1.38 .74L1.48 1.2L.9 1.34Z", FK.dunkel) + F("M.9 1.3L1.48 1.16L1.5 1.32L.92 1.44Z", "#f6f1e8")
+  + F("M-.78-3.4C-1.24-2.7-1.2-1.4-.56-.5L.3-.3C.9-1 1-2.2 .62-3C.4-3.4-.4-3.7-.78-3.4Z", FK.creme) + F("M.3-3.1C.5-2.2 .3-1.2-.3-.42L.3-.3C.9-1 1-2.2 .62-3Z", FK.cremed)
+  + F([[-.84, -2.5], [-.62, -2.1], [-.8, -1.7], [-.5, -1.5], [-.58, -2.75], [-.36, -2.3], [-.3, -1.1]].map(([x, y]) => `M${x} ${y}q.1 .12 0 .28q-.1-.14 0-.28Z`).join(""), "#8a6547")
+  + L("M-.46-.5L-.5-.06M.04-.4L.04-.06", FK.gelb, .2) + L("M-.84 .02L-.5-.06L-.28 .04M-.28 .02L.04-.06L.28 .04", FK.gelb, .15)
+  + F("M-.3-3.2C.3-3.5 .86-3 1-2.2C1.1-1.4 1.1-.9 1.3-.1C.8-.3 .2-.9-.06-1.7C-.26-2.3-.5-2.8-.3-3.2Z", FK.rost) + F("M-.3-3.2C.1-3.4 .5-3.24 .72-2.9C.3-3-.1-2.7-.1-2.1C-.28-2.5-.44-2.9-.3-3.2Z", FK.rostl) + F("M1-2.2C1.1-1.4 1.12-.8 1.34 .36Q.9 .1 .74-.5C.5-.7 .3-1 .2-1.3C.6-1.1 .9-1.5 1-2.2Z", FK.dunkel)
+  + F([[.2, -2.6], [.5, -2.3], [.14, -2.1], [.44, -1.75], [.7, -2], [.22, -1.55]].map(([x, y]) => `M${x - .09} ${y}l.1-.1l.1 .1l-.1 .14Z`).join(""), FK.dunkel);
+const RUETTELT = ((fl) => ({ fern: fl("M-.2-.4C-1-1.1-1.5-2.1-1.6-3.9C-.7-3.1 .2-1.9 .5-.5Z", FK.rostd) + fl("M-1.6-3.9C-.9-3.3-.3-2.6 .06-1.8L-.5-1.7C-1.1-2.3-1.5-3-1.6-3.9Z", FK.dunkel),
+  leib: F("M.7 .1L2.5 .5Q2.66 1.5 1.9 2.2L.34 .8Z", FK.hell) + F("M.9 .5L2.3 1.5M.8 .6L1.9 1.9", FK.grau) + F("M2.1 .42L2.5 .5Q2.66 1.5 1.9 2.2L1.6 1.92Q2.26 1.3 2.1 .42Z", FK.dunkel) + F("M2.42 .48L2.52 .5Q2.68 1.52 1.9 2.22L1.8 2.1Q2.52 1.44 2.42 .48Z", "#f6f1e8") + L("M.76 .42L2.2 1.02M.66 .56L1.96 1.56", FK.grau, .07)
+    + F("M-1.1-.86C-.5-1.1 .6-.5 1.1 .3C1.1 .7 .7 1 .3 .96C-.5 .8-1.2 .1-1.1-.86Z", FK.creme) + F("M1.1 .3C1.1 .7 .7 1 .3 .96C-.3 .84-.8 .5-1.02-.1C-.4 .5 .5 .64 1.1 .3Z", FK.cremed) + F([[-.6, -.2], [-.3, .1], [0, .3], [-.2, -.3], [.1, 0], [.4, .4]].map(([x, y]) => `M${x} ${y}q.2 0 .26 .12q-.2 .04-.26-.12Z`).join(""), "#8a6547") + L("M.1 .86L-.1 1.14M.4 .9L.24 1.2", FK.gelb, .15),
+  nah: F("M-.7-.5C-.8-1.6-.2-3 1.5-4.4C1.56-2.9 1.3-1.3 .7-.1Z", FK.creme) + F("M-.7-.5C-.8-1.6-.2-3 1.5-4.4Q.3-2.8 0-.4Z", FK.rostl) + F("M1.5-4.4C1.56-3.4 1.44-2.4 1.16-1.3L.9-1.9C.9-2.8 1.06-3.6 1.5-4.4Z", FK.dunkel) + L("M.2-1.3L1.1-1.06M.3-1.9L1.2-1.6M.46-2.5L1.3-2.2", "#a78b72", .1) }))(F);
 
-// Doppeldecker auf einer Kreisbahn um den Mast (von der Seite gesehen): vorn fliegt er nach links, hinten nach rechts
-const DOPPELDECKER = F("M-1 -.02Q-.2 -.42 .8 -.2L1.05 0L.8 .2Q-.2 .3 -1 .02Z", "#d6243a") + F("M-1 0L-1.4 -.55H-.95L-.7 -.1Z", "#d6243a") + F("M-.35 -.68H.75v.17H-.35ZM-.35 .22H.75v.17H-.35Z", "#f6efe1") + L("M-.1 -.52V.22M.5 -.52V.22", "#8a7d6e", .05)
-  + `<ellipse class="fu-flimmer2" cx="1.1" cy="0" rx=".06" ry=".42" fill="${TINTE}" opacity=".6"/>`;
-
-const kreisflug = kl => `<g class="${kl}"><g transform="translate(${f(MAST + .6)} ${f(ao - 6)}) scale(1 .42)">` + dreh("fu-dreh", 0, 0, `<g transform="translate(5.2 0)">` + dreh("fu-dreh", 0, 0, `<g transform="scale(1 2.38)"><g class="fu-ra-wende">${DOPPELDECKER}</g></g>`, "--d:7s;animation-direction:reverse") + `</g>`, "--d:7s") + `</g></g>`;
-
-const DUNKEL = n => `.intro[data-funde~="${n}"] .bt-b .bt-licht{display:none}`;   // die übrigen Lichter in Turm B aus, damit das Bild zu erkennen ist
-
-// Im Kalender-Vorschaubild steht oben links das Datum; bei Bildern aus Fenstern verdeckte es die oberste Reihe. Dort zwei Reihen Luft
-// darüber (unsichtbar, zählt beim Einpassen mit); in der Großansicht ohne Datum fällt sie weg.
-const luft = (n, bild) => ({ bild: bild + `<path class="fu-${n}-luft" fill="none" d="${fenster(BT, 20, 2)}"/>`, css: `.g-bild .fu-${n}-luft{display:none}` });
-
-const HERZ = muster({ 18: [1, 3], 17: [0, 1, 2, 3, 4], 16: [0, 1, 2, 3, 4], 15: [1, 2, 3], 14: [2] }, "#ff8fab", "fu-herzf");
-
-const SMILEY = muster({ 18: [1], 16: [0, 4], 15: [1, 2, 3] }, "#ffe27a") + muster({ 18: [3] }, "#ffe27a", "fu-zwinker");
+// ---- Kopierer, Schreibtisch … Zeichnungen stehen beim Stück ----
 
 export default [
-  // Ein Falke hat auf dem Turm sein Revier
+  // Ein Turmfalke rüttelt neben dem Dach, landet am Nistkasten und faltet die Flügel; drei Küken warten schon
   { n: "turmfalke", ort: "turm", platz: "turm-b-dach", wetter: "sbr",
-    bild: `<g class="fu-falke">` + am(BT.x + 8, bo - 1.05, .75, `<g class="fu-falke-sitz">${vogel({ s: -1, farbe: "#6b7480", bauch: "#e6dccb", schnabel: "#e8b23c" })}</g>`
-      + `<g class="fu-falke-flug"><g class="fu-falke-dreh">` + E(0, -.6, .9, .3, "#6b7480") + F("M-.8 -.6L-1.3 -.75L-.8 -.45ZM.8 -.6L1.5 -.5L.8 -.4Z", "#6b7480") + `<g class="fu-schlag" style="--d:.24s"><path fill="#8a939d" d="M-.5 -.6Q0 -2.2 1.2 -2.4Q.7 -1.3 .6 -.6Z"/></g></g></g>`) + `</g>`,
-    css: `.fu-falke{animation:fu-falke 14s ease-in-out infinite}@keyframes fu-falke{0%,50%,96%,100%{translate:0 0}58%{translate:-3px -4px}66%{translate:-9px -6.5px}74%{translate:-13px -3px}82%{translate:-8px .5px}90%{translate:-2.5px -2px}}
-.fu-falke-sitz{animation:fu-falke-s 14s steps(1,end) infinite}.fu-falke-flug{animation:fu-falke-f 14s steps(1,end) infinite}
-.fu-falke-dreh{animation:fu-falke-d 14s steps(1,end) infinite}@keyframes fu-falke-d{0%{scale:-1 1}74%,100%{scale:1 1}}
-@keyframes fu-falke-s{0%,50%{opacity:1}51%,95%{opacity:0}96%,100%{opacity:1}}@keyframes fu-falke-f{0%,50%{opacity:0}51%,95%{opacity:1}96%,100%{opacity:0}}` },
-  // Jemand winkt aus dem Fenster
+    bild: (() => { const kx = BT.x + 8.35, ky = bo - 1.05, kueken = (x, y, g, v) => `<g class="fu-t2f-kueken" style="animation-delay:${v}s">` + am(x, y, g, F("M-.5 .9C-.6 .1-.5-.5 0-.54C.5-.5 .6 .1 .5 .9Z", "#fbf7ef") + F("M.2-.5C.5-.4 .6 .1 .5 .9H.1Q.4 .2 .2-.5Z", "#dcd6d3") + F("M-.44-.2L-.92-.26L-.5 .04Z", "#8a8f98") + F("M-.48 0L-.84 .12L-.4 .14Z", "#e59a7c") + F(kreis(-.2, -.12, .09), "#2c2a2e")) + `</g>`;
+      return am(kx, ky, .5, F("M-1.9-2.5H1.9V0H-1.9Z", "#b98d5f") + F("M-1.55-2.1H1.2V-.72H-1.55Z", "#5f4838") + kueken(-.95, -1.05, .56, 0) + kueken(-.2, -1.1, .62, .25) + kueken(.58, -1.02, .54, .1)
+          + F("M-1.9-.75H1.5V0H-1.9Z", "#cba070") + F("M-1.9-.75H1.5V-.6H-1.9Z", "#e3c198") + F("M1.2-2.5H1.9V0H1.2Z", "#9a7148") + F("M-1.9-.38H1.2V-.32H-1.9Z", "#a97e52") + F("M-2.25-2.72L2.1-2.95V-2.6L-2.25-2.36Z", "#d8b184") + F("M-2.25-2.46L2.1-2.7V-2.55L-2.25-2.31Z", "#97704a"))
+        + am(kx + .5, ky - 1.42, .53, `<g class="fu-t2f-sitz">` + SITZT + dreh("fu-t2f-kopf", -.3, -3.2, FALKENKOPF(-.4, -3.7, 0, .88)) + `</g>`)
+        + am(kx + .5, ky - 1.42, .53, `<g class="fu-t2f-flug"><g class="fu-t2f-luft"><g transform="translate(0 -1.6)">` + dreh("fu-t2f-fern", .1, -.4, RUETTELT.fern) + RUETTELT.leib + FALKENKOPF(-1.3, -1.1, -14) + dreh("fu-t2f-nah", 0, -.3, RUETTELT.nah) + `</g></g></g>`); })(),
+    css: `.fu-t2f-flug{animation:fu-t2f-flug 17s ease-in-out infinite}@keyframes fu-t2f-flug{0%,13%{transform:translate(-9px,-4px)}17%,22%{transform:translate(-8.2px,-4.6px)}28%,100%{transform:translate(0,0)}}
+.fu-t2f-luft{animation:fu-t2f-an 17s steps(1,end) infinite}@keyframes fu-t2f-an{0%{opacity:1}28%,100%{opacity:0}}
+.fu-t2f-sitz{animation:fu-t2f-aus 17s steps(1,end) infinite}@keyframes fu-t2f-aus{0%{opacity:0}28%,100%{opacity:1}}
+.fu-t2f-nah{animation:fu-t2f-nah .13s ease-in-out infinite alternate}@keyframes fu-t2f-nah{from{transform:rotate(-9deg)}to{transform:rotate(24deg)}}
+.fu-t2f-fern{animation:fu-t2f-fern .13s ease-in-out infinite alternate}@keyframes fu-t2f-fern{from{transform:rotate(10deg)}to{transform:rotate(-22deg)}}
+.fu-t2f-kopf{animation:fu-t2f-kopf 17s ease-in-out infinite}@keyframes fu-t2f-kopf{0%,36%{transform:rotate(0deg)}38%,48%{transform:rotate(-20deg)}50%,62%{transform:rotate(4deg)}64%,74%{transform:rotate(-24deg)}77%,100%{transform:rotate(0deg)}}
+.fu-t2f-kueken{animation:fu-t2f-kueken 17s ease-in-out infinite}@keyframes fu-t2f-kueken{0%,24%{transform:translate(0,.32px)}27%{transform:translate(0,-.2px)}30%{transform:translate(0,.1px)}33%{transform:translate(0,-.22px)}36%{transform:translate(0,.08px)}39%{transform:translate(0,-.18px)}44%,60%{transform:translate(0,.1px)}63%{transform:translate(0,-.14px)}68%,100%{transform:translate(0,.32px)}}` },
+  // Jemand winkt mit dem 05er-Schal aus dem Fenster. Der Kaktus nebenan winkt auch
   { n: "winker", ort: "turm", platz: "turm-a-fenster", wetter: "sbrn",
-    bild: (() => { const z = zelle(A, 12, 4), x = z.x + A.cw / 2, y = z.y + A.gh; return F(fenster(A, 12, 4), "#ffe2a0") + F(`M${f(x - .36)} ${f(y)}V${f(y - .32)}Q${f(x)} ${f(y - .6)} ${f(x + .36)} ${f(y - .32)}V${f(y)}Z`, "#4f8fd0")
-      + `<circle cx="${f(x)}" cy="${f(y - .68)}" r=".24" fill="${HAUT[0]}"/>` + F(`M${f(x - .24)} ${f(y - .72)}a.24 .24 0 0 1 .48 0Z`, "#6b4a2e") + dreh("fu-wink", x + .3, y - .34, L(`M${f(x + .3)} ${f(y - .34)}L${f(x + .52)} ${f(y - .86)}`, "#4f8fd0", .12) + `<circle cx="${f(x + .54)}" cy="${f(y - .9)}" r=".08" fill="${HAUT[0]}"/>`); })(),
-    css: `.fu-wink{animation:fu-wink 4.4s ease-in-out infinite}@keyframes fu-wink{0%,48%,100%{rotate:-4deg}5%,19%,33%{rotate:-24deg}12%,26%,40%{rotate:24deg}}` },
-  // Freitag: In einem Büro läuft schon die Party
+    bild: (() => { const p = platz(A, 12, 3, .6), q = platz(A, 12, 4, .56), rot = "#c8102e", schal = d => F(d, "#fbf8f2");
+      const tuch = F("M0-.28C.5-.7 1.1-.8 1.8-.4C2.3-.12 2.8-.3 3.4-.72L3.8-.06C3.1 .46 2.3 .62 1.6 .28C1.1 0 .6 .06 .1 .4Z", rot) + schal("M.72-.69L1.08-.69L1.1 .05L.74 .07ZM2.3-.27L2.68-.33L2.82 .43L2.34 .5Z") + F("M.1 .4C.6 .06 1.1 0 1.6 .28C2.3 .62 3.1 .46 3.8-.06L3.7-.24C3.1 .2 2.3 .36 1.7 .08C1.1-.2 .6-.14 .06 .16Z", "#7d1226", `opacity=".22"`) + L("M3.44-.7L3.72-.86M3.56-.5L3.88-.62M3.68-.3L4-.38M3.78-.1L4.1-.14", rot, .09);
+      return am(p.x, p.y, p.g, buero(p.b, p.h) + F(rechteck(.5, -1.7, .75, .5), "#a9c0c6") + F(rechteck(.56, -1.64, .63, .38), "#e9eef0") + fluegel(-p.b, p.h, -1)
+          + ueber("wk", `<g transform="translate(-.05 2.4)">` + dreh("fu-t2w-lehn", 0, -2, leib({ s: -1, mantel: "#4f7fb0", haar: "#5d4030", kopf: "kurz", bart: "kurz", armV: [-1.15, -2.42], armH: [1.28, -5.05], klH: "fu-t2w-arm", inHandH: dreh("fu-t2w-tuch", 1.28, -5.05, `<g transform="translate(1.28 -5.15) scale(1.4)">${tuch}</g>`) })) + `</g>`))
+        + am(q.x, q.y, q.g, buero(q.b, q.h, "#ecd3a4") + am(0, 0, .92, `<g transform="scale(-1 1)">` + F("M-.5-.62H.5L.38 0H-.38Z", "#c67c55") + F("M.14-.62H.5L.38 0H.1Z", "#a6623f") + F("M-.56-.72H.56V-.52H-.56Z", "#d8936c")
+          + F("M-.3-.7V-1.9A.3 .3 0 0 1 .3-1.9V-.7Z", "#6f9a63") + F("M.06-.7V-2.17A.3 .3 0 0 1 .3-1.9V-.7Z", "#527a4c") + L("M-.24-1.2H-.62Q-.78-1.2-.78-1.36V-1.95", "#6f9a63", .32) + L("M.26-1H.56Q.72-1 .72-1.14V-1.4", "#527a4c", .3) + L("M-.15-.8V-1.95M0-.8V-2.05M-.8-1.5V-1.92", "#9dbf86", .05)
+          + F("M-.36-1.72H.36V-1.5H-.36Z", rot) + F("M-.36-1.72H-.16V-1.5H-.36ZM.02-1.72H.2V-1.5H.02Z", "#fbf8f2") + F("M.1-1.5H.34L.42-1.06H.2Z", rot) + F(kreis(0, -2.24, .1), "#e58aa0") + `</g>`)); })(),
+    css: `.fu-t2w-arm{animation:fu-t2w-arm 6.4s ease-in-out infinite}@keyframes fu-t2w-arm{0%,46%,100%{transform:rotate(-12deg)}6%,20%,34%{transform:rotate(-36deg)}13%,27%,40%{transform:rotate(4deg)}}
+.fu-t2w-tuch{animation:fu-t2w-tuch 6.4s ease-in-out .18s infinite}@keyframes fu-t2w-tuch{0%,46%,100%{transform:rotate(22deg)}6%,20%,34%{transform:rotate(40deg)}13%,27%,40%{transform:rotate(0deg)}}
+.fu-t2w-lehn{animation:fu-t2w-lehn 6.4s ease-in-out infinite}@keyframes fu-t2w-lehn{0%,46%,100%{transform:rotate(-3deg)}6%,40%{transform:rotate(-8deg)}}` },
+  // Freitag: In einem Büro läuft schon die Party, nebenan macht einer Überstunden – und wippt mit
   { n: "bueroparty", ort: "turm", platz: "turm-a-fenster", wetter: "sbrn", tage: "5", stufe: 2,
-    bild: (() => { const z = zelle(A, 17, 1); return `<path class="fu-disco" d="${fenster(A, 17, 1) + fenster(A, 17, 2)}"/>` + [0, 1, 2, 3].map(i => `<circle class="fu-wipp" style="--d:${f(.3 + i * .06)}s;--h:-.15px" cx="${f(z.x + .3 + i * .78)}" cy="${f(z.y + .66 - (i % 2) * .16)}" r=".22" fill="${BUNT[i]}"/>`).join("")
-      + [0, 1, 2].map(i => `<path class="fu-auf" style="--d:2.2s;--v:${-i * .7}s;--x:${f((i - 1) * .9)}px;--h:-2.4px;--o:1" fill="${TINTE}" d="M${f(z.x + 1.2 + i * .5)} ${f(z.y - .2)}a.14 .1 0 1 1 0 -.12v-.5l.3 -.07v.14l-.22 .06v.5Z"/>`).join(""); })(),
-    css: `.fu-disco{animation:fu-disco 1.6s steps(1,end) infinite}@keyframes fu-disco{0%{fill:#ff8fab}25%{fill:#8fd0ff}50%{fill:#ffe27a}75%{fill:#b79bff}}` },
-  // Büroumzug: Ein Schreibtisch hängt am Haken
+    bild: (() => { const z1 = zelle(A, 17, 1), z2 = zelle(A, 17, 2), y = z1.y + A.gh, d = glas(A, 17, 1) + glas(A, 17, 2), mx = (z1.x + z2.x + A.cw) / 2, D = "#57466a", D2 = "#6b5780";
+      const tanz = (x, g, innen, kl, v = 0) => `<g transform="translate(${f(x)} ${f(y)}) scale(${g})"><g class="${kl}" style="animation-delay:${v}s">${innen}</g></g>`;
+      const p = platz(A, 17, 0, .46);
+      return `<radialGradient id="fu-t2-pg"><stop offset="0" stop-color="#ffc98f" stop-opacity=".85"/><stop offset="1" stop-color="#ffd9a8" stop-opacity="0"/></radialGradient>` + E(mx, y - .5, 3.4, 2.1, "url(#fu-t2-pg)")
+        + F(d, "#ec8d9c") + `<path class="fu-t2p-l1" fill="#78b3dc" d="${d}"/><path class="fu-t2p-l2" fill="#f5c862" d="${d}"/>`
+        + `<clipPath id="fu-t2-party"><path d="${d}"/></clipPath><g clip-path="url(#fu-t2-party)">`
+        + `<g opacity=".55">` + dreh("fu-t2p-strahl", z1.x + 1, y - 1, F([[-.9, -.5], [-.1, .3], [.7, 1.1], [1.5, 2]].map(([a, b]) => `M${f(z1.x + 1)} ${f(y - .9)}L${f(z1.x + 1 + a)} ${f(y + .1)}H${f(z1.x + 1 + b - .1)}Z`).join(""), "#fff6dc")) + `</g>`
+        + tanz(z1.x + .32, .3, F("M-.62 1C-.7-.4-.5-1.2 0-1.3C.5-1.2 .7-.4 .62 1Z" + kreis(0, -1.85, .5), D) + L("M-.45-.9L-.9-1.7L-.6-2.6M.45-.9L.95-1.6L.7-2.5", D, .3) + F("M-.5-2.02H.5V-1.82H-.5ZM-.5-1.9L-.95-1.3L-.72-1.24L-.4-1.8Z", "#e0485a"), "fu-t2p-a")
+        + tanz(z1.x + 1.13, .28, F("M-.5 1C-.6-.3-.5-1 0-1.1C.5-1 .6-.3 .5 1ZM-.56-.5C-.8-1.2-.6-2.3 0-2.3C.6-2.3 .8-1.2 .6-.4C.4-.6 .3-1 .3-1.3H-.3C-.3-1-.4-.6-.56-.5Z", D2) + F(kreis(.04, -1.7, .42), "#83709a"), "fu-t2p-b", -.3)
+        + tanz(z2.x + .3, .28, F("M-.6 1C-.7-.3-.5-1.1 0-1.2C.5-1.1 .7-.3 .6 1Z" + kreis(.05, -1.75, .48), D2) + F("M-.45-1.95C-.3-2.5 .4-2.5 .55-2L1-1.94L.5-1.84Z", D) + L("M.45-.8L1.05-1.1L1.2-1.9", D2, .28) + F("M1-2.5H1.42L1.32-1.9H1.1Z", "#fbf3dc"), "fu-t2p-b", -.1)
+        + tanz(z2.x + 1.1, .3, F("M-.56 1C-.66-.4-.5-1.1 0-1.2C.5-1.1 .66-.4 .56 1Z" + kreis(0, -1.75, .46) + kreis(-.3, -2.3, .24), D) + L("M-.4-.85L-.9-1.5L-1-2.4M.4-.85L.9-1.5L.8-2.4", D, .28), "fu-t2p-a", -.45)
+        + L(`M${f(z1.x + .76)} ${f(y - 1)}V${f(y - .86)}`, TINTE, .03) + F(kreis(z1.x + .76, y - .75, .14), "#c9ced9") + F(kreis(z1.x + .72, y - .79, .06), "#fdfcf9") + `</g>`
+        + am(p.x, p.y, p.g, F(rechteck(-p.b - .72, -p.h, p.b * 2 + .72, p.h), "#c6d8df") + F(rechteck(-p.b - .72, -p.h, p.b * 2 + .72, .3), "#a5bac6") + ueber("pw", `<g transform="translate(-.72 3.1) scale(.92)">` + leib({ mantel: "#8795a6", haar: "#8d8078", kopf: "kurz", brille: true, klK: "fu-t2p-kopf", armV: [1.3, -2.95] }) + `</g>`) + F("M.34-1.34L1.26-1.44V-.5L.34-.56Z", "#4d5560") + F("M.34-1.34L.42-1.35V-.56H.34Z", "#e4f1f4") + F("M.72-.55H.9V0H.72ZM.5-.1H1.12V0H.5Z", "#4d5560"))
+        + [["paar", 0, .9], ["achtel", 1.3, 1], ["achtel", 2.6, .8]].map(([art, v, x], i) => `<g class="fu-t2p-note k-ohne" style="--x:${[.9, 2.2, -.5][i]}px;--v:${-v}s">${note({ x: mx + x - .8 + i * .3, y: y - 1.5, art, g: .84, farbe: ["#57466a", "#c8102e", "#57466a"][i] })}</g>`).join(""); })(),
+    css: `.fu-t2p-l1{animation:fu-t2p-l 4.8s ease-in-out infinite}.fu-t2p-l2{animation:fu-t2p-l 4.8s ease-in-out -2.4s infinite}@keyframes fu-t2p-l{0%,45%,100%{opacity:0}12%,33%{opacity:1}}
+.fu-t2p-strahl{animation:fu-t2p-strahl 2.4s ease-in-out infinite alternate}@keyframes fu-t2p-strahl{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+.fu-t2p-a{animation:fu-t2p-a .6s ease-in-out infinite alternate}@keyframes fu-t2p-a{from{transform:translate(-.14px,.12px) rotate(-7deg)}to{transform:translate(.14px,-.34px) rotate(7deg)}}
+.fu-t2p-b{animation:fu-t2p-b .6s ease-in-out infinite alternate}@keyframes fu-t2p-b{from{transform:translate(.1px,-.3px) rotate(6deg)}to{transform:translate(-.1px,.16px) rotate(-6deg)}}
+.fu-t2p-kopf{animation:fu-t2p-kopf .6s ease-in-out infinite alternate}@keyframes fu-t2p-kopf{from{transform:rotate(-4deg)}to{transform:rotate(9deg)}}
+.fu-t2p-note{animation:fu-t2p-note 3.9s ease-out var(--v) infinite}@keyframes fu-t2p-note{0%{transform:translate(0,.6px);opacity:0}14%{opacity:1}65%{opacity:.9}100%{transform:translate(var(--x),-5px);opacity:0}}` },
+  // Büroumzug: Der Arbeitsplatz hängt am Kran – samt Kollege, der einfach weiterarbeitet
   { n: "schreibtisch", ort: "turm", platz: "turm-b-wand", stufe: 2,
-    bild: (() => { const x = BT.x + 5.6, y = BT.oben; return L(`M${f(x - 1.2)} ${f(y + .1)}H${f(x + .3)}`, "#5f564c", .22) + `<g class="fu-tisch">` + dreh("fu-pendel", x, y, L(`M${x} ${f(y)}V${f(y + 9)}M${x} ${f(y + 9)}L${f(x - 1.1)} ${f(y + 10.2)}M${x} ${f(y + 9)}L${f(x + 1.1)} ${f(y + 10.2)}`, "#5f564c", .07)
-      + F(rechteck(x - 1.3, y + 10.2, 2.6, .22), "#a9764a") + L(`M${f(x - 1.1)} ${f(y + 10.4)}V${f(y + 11.5)}M${f(x + 1.1)} ${f(y + 10.4)}V${f(y + 11.5)}`, "#8a5f38", .14) + F(rechteck(x + .2, y + 10.42, .8, .5), "#8a5f38")
-      + F(rechteck(x - .9, y + 9.7, .5, .5), "#b0483c") + F(kreis(x - .65, y + 9.45, .3), "#6fa55f") + L(`M${f(x + .5)} ${f(y + 10.2)}v-.6l.4 -.2`, TINTE, .08) + F(`M${f(x + .75)} ${f(y + 9.3)}l.4 .1l-.3 .3Z`, "#f4c542"), "--w:2.5deg;--d:2.4s") + `</g>`; })(),
-    css: `.fu-tisch{animation:fu-tisch 26s ease-in-out infinite alternate}@keyframes fu-tisch{from{translate:0 0}to{translate:0 12px}}` },
-  // Eine kleine Wolke regnet nur auf Turm B
+    bild: (() => { const x = BT.x + 5.6, sp = bo - 2.9, ab = 6.2, g = .5, gelb = "#d9a649", gd = "#b17f2f", holz = "#b98656";
+      const last = F("M-3.5-.02H3.4V.22H-3.5Z", "#cfa474") + F("M-3.5 .22H3.4V.34H-3.5ZM-3.3 .34H-2.7V.62H-3.3ZM-.35 .34H.25V.62H-.35ZM2.6 .34H3.2V.62H2.6Z", "#96693f")
+        // Bürostuhl
+        + F("M-2.2-1.6H-2V-.4H-2.2Z", "#6d7079") + L("M-2.1-.42L-2.85-.16M-2.1-.42L-1.4-.16M-2.1-.42V-.16", "#565963", .16) + F(kreis(-2.85, -.13, .13) + kreis(-1.4, -.13, .13) + kreis(-2.1, -.13, .13), "#3f424b") + F("M-2.95-1.8H-1.2Q-1.1-1.56-1.3-1.5H-2.8Q-3-1.56-2.95-1.8Z", "#515967") + F("M-2.95-3.6Q-3.1-3.75-2.86-3.8Q-2.7-3.8-2.68-3.6L-2.6-1.7H-2.86Z", "#515967")
+        + `<g transform="translate(-2.05 0)">` + figur({ sitzen: true, schatten: false, mantel: "#3f5f8c", hose: "#4a4a55", haar: "#6b4a34", kopf: "kurz", brille: true, schuh: "#5a4436", armV: [1.72, -2.72], armH: [1.95, -2.7], klV: "fu-t2s-tipp" }) + `</g>`
+        // Tisch mit Rollcontainer, Bildschirm, Lampe, Gummibaum
+        + F("M-.4-2.5H2.7V-2.28H-.4Z", holz) + F("M-.4-2.5H2.7V-2.42H-.4Z", "#dbb183") + F("M-.28-2.28H-.08V0H-.28ZM2.42-2.28H2.6V0H2.42Z", "#8d6440") + F("M1.4-2.28H2.42V-.3H1.4Z", "#a6764a") + F("M1.5-2.16H2.3V-1.62H1.5ZM1.5-1.52H2.3V-.98H1.5ZM1.5-.88H2.3V-.4H1.5Z", "#c0905f") + F("M1.78-1.96H2.04V-1.88H1.78ZM1.78-1.32H2.04V-1.24H1.78ZM1.78-.68H2.04V-.6H1.78Z", "#7c5635")
+        + F("M.72-4.1L1-4.14V-2.84L.72-2.8Z", "#454b57") + F("M.66-4.09H.74V-2.8H.66Z", "#cfe3ea") + F("M.98-3.4L1.2-3.3V-2.6H1.4V-2.5H.7V-2.6H1.06V-3.3Z", "#5d636f") + F("M-.1-2.62H.5V-2.5H-.1Z", "#d9d5cd")
+        + F("M1.82-3.1H2.46L2.36-2.5H1.92Z", "#c8102e") + F("M2.2-3.1H2.46L2.36-2.5H2.16Z", "#950c22") + F("M2.1-3.1C1.7-3.5 1.5-4 1.66-4.3C2-4.1 2.16-3.6 2.14-3.1ZM2.1-3.1C2-3.9 2.1-4.5 2.34-4.8C2.56-4.3 2.4-3.6 2.18-3.1Z", "#6f9a63") + F("M2.14-3.1C2.3-3.6 2.66-4 3-4C2.96-3.6 2.6-3.2 2.18-3.05Z", "#507a4b")
+        // Gurte und Traverse
+        + F("M-3.45-6.5H-3.33V0H-3.45ZM3.22-6.5H3.34V0H3.22Z", "#8a8f99") + F("M-3.6-6.74H3.5V-6.4H-3.6Z", gelb) + F("M-3.6-6.5H3.5V-6.4H-3.6Z", gd) + L("M-3.3-6.7L-.05-8.3L3.2-6.7", "#7c7f88", .1) + F("M-.25-8.9H.15V-8.3Q.15-7.95-.05-7.95Q-.25-7.95-.25-8.3Z", "#c8102e") + F("M-.25-8.9H.15V-8.74H-.25Z", "#f6efe1");
+      return dreh("fu-t2s-pendel", x, sp, `<path class="fu-t2s-seil k-ohne" style="transform-box:view-box;transform-origin:${x}px ${sp}px" fill="#77777f" d="${rechteck(x - .045, sp, .09, ab)}"/><g class="fu-t2s-last">` + am(x + .02, sp + ab + 8.9 * g, g, last) + `<path class="fu-t2s-blatt" fill="#fdfcf9" d="M${f(x + .12)} ${f(sp + ab + 2.55)}l.5-.1l.14 .62l-.5 .12Z"/></g>`)
+        // Kran auf dem Dach, daneben der Einweiser
+        + `<g class="k-ohne">` + F(`M${f(x + 2.3)} ${f(bo + .02)}L${f(x + 2.5)} ${f(bo - 2.5)}H${f(x + 2.9)}L${f(x + 3.1)} ${f(bo + .02)}Z`, gelb) + F(`M${f(x + 2.72)} ${f(bo - 2.5)}H${f(x + 2.9)}L${f(x + 3.1)} ${f(bo + .02)}H${f(x + 2.76)}Z`, gd) + F(`M${f(x - .12)} ${f(sp - .2)}L${f(x + 4.3)} ${f(bo - 2.1)}V${f(bo - 1.78)}L${f(x - .12)} ${f(sp + .06)}Z`, gelb) + F(`M${f(x - .12)} ${f(sp - .04)}L${f(x + 4.3)} ${f(bo - 1.9)}V${f(bo - 1.78)}L${f(x - .12)} ${f(sp + .06)}Z`, gd) + F(rechteck(x + 3.9, bo - 2.3, .8, .86), "#8b8d97") + F(rechteck(x + 4.4, bo - 2.3, .3, .86), "#70727d") + F(kreis(x, sp - .04, .2), "#66686f") + F(kreis(x, sp - .04, .08), "#d8d5cd")
+        + am(x - 3.1, bo + .02, .43, figur({ s: 1, schatten: false, mantel: "#e2873c", hose: "#4b5570", kopf: "helm", hut: "#f3ede1", armV: [1.75, -4.3], klV: "fu-t2s-zeigt" })) + `</g>`; })(),
+    css: `.fu-t2s-last{animation:fu-t2s-last 26s ease-in-out infinite alternate}@keyframes fu-t2s-last{from{transform:translate(0,0)}to{transform:translate(0,12px)}}
+.fu-t2s-seil{animation:fu-t2s-seil 26s ease-in-out infinite alternate}@keyframes fu-t2s-seil{from{transform:scale(1,1)}to{transform:scale(1,${f(18.2 / 6.2)})}}
+.fu-t2s-pendel{animation:fu-t2s-pendel 3.4s ease-in-out infinite alternate}@keyframes fu-t2s-pendel{from{transform:rotate(-1.3deg)}to{transform:rotate(1.3deg)}}
+.fu-t2s-tipp{animation:fu-t2s-tipp .34s ease-in-out infinite alternate}@keyframes fu-t2s-tipp{from{transform:rotate(0deg)}to{transform:rotate(-5deg)}}
+.fu-t2s-zeigt{animation:fu-t2s-zeigt 2.2s ease-in-out infinite alternate}@keyframes fu-t2s-zeigt{from{transform:rotate(-8deg)}to{transform:rotate(34deg)}}
+.fu-t2s-blatt{transform-box:fill-box;transform-origin:50% 50%;animation:fu-t2s-blatt 11s linear infinite}@keyframes fu-t2s-blatt{0%,30%{transform:translate(0,0) rotate(0deg);opacity:0}32%{opacity:1}42%{transform:translate(1.8px,1.6px) rotate(40deg)}52%{transform:translate(1.1px,4px) rotate(-30deg)}62%{transform:translate(2.9px,6.6px) rotate(50deg)}72%{transform:translate(2.2px,9.4px) rotate(-20deg);opacity:1}80%,100%{transform:translate(3.6px,12px) rotate(40deg);opacity:0}}` },
+  // Eine kleine Wolke regnet nur auf ein einziges Büro. Die Nachbarin hält die Gießkanne unter den Schirm
   { n: "regenwolke", ort: "turm", platz: "turm-b-dach", wetter: "sb", stufe: 2,
-    bild: (() => { const x = BT.x + 5.4; return [0, 1, 2, 3, 4, 5].map(i => `<path class="fu-auf" style="--d:.8s;--v:${f(-i * .13)}s;--x:-.3px;--h:4.6px;--o:.9" fill="none" stroke="#7f9fb8" stroke-width=".1" stroke-linecap="round" d="M${f(x - 2.4 + i * .95)} 8v.6"/>`).join("")
-      + `<g class="fu-wipp" style="--d:2.4s;--h:-.3px">` + F(kreis(x - 2, 6.7, 1.3) + kreis(x - .6, 5.9, 1.7) + kreis(x + 1.2, 6.2, 1.5) + kreis(x + 2.4, 7, 1.1), "#b3bdc8") + F(rechteck(x - 2.4, 6.8, 5, 1.2), "#b3bdc8") + F(rechteck(x - 2.9, 7.55, 6.1, .46), "#8f9aa8", `opacity=".35"`) + F(kreis(x - .8, 5.5, .9), "#c9d1da") + `</g>`; })() },
-  // Geburtstag im Büro: Luftballons am Fenster
+    bild: (() => { const p = platz(BT, 21, 2, .5), q = platz(BT, 21, 3, .5), x = p.x, w = [[-2, 9.9, 1.25], [-.7, 8.9, 1.75], [1.1, 9.3, 1.5], [2.3, 10.2, 1.05]], kr = w.map(([a, b, r]) => kreis(x + a, b, r)).join(""), form = `<path d="${kr}"/><path d="M${f(x - 2.1)} 9.4H${f(x + 2.4)}V11.2Q${f(x + 1.2)} 11.42 ${f(x + .2)} 11.2Q${f(x - 1)} 11.4 ${f(x - 2.1)} 11.14Z"/>`;
+      const tropf = (n, v) => `<path class="fu-t2r-tropf" style="animation-delay:${v}s" fill="none" stroke="#7d9fbb" stroke-width=".11" stroke-linecap="round" d="${n.map(([a, b]) => `M${f(x + a)} ${f(11.1 + b)}l-.05 .55`).join("")}"/>`;
+      const schirm = F("M-2.7-5.9C-2.5-7.4-1.3-8.2 0-8.2C1.3-8.2 2.5-7.4 2.7-5.9Q2.2-6.3 1.75-5.9Q1.2-6.35 .6-5.9Q0-6.3-.6-5.9Q-1.2-6.35-1.75-5.9Q-2.2-6.3-2.7-5.9Z", "#c8102e") + F("M0-8.2C1.3-8.2 2.5-7.4 2.7-5.9Q2.2-6.3 1.75-5.9C1.6-7.1 1-7.9 0-8.2ZM0-8.2C.5-7.6 .64-6.8 .6-5.9Q0-6.3-.6-5.9C-.64-6.8-.5-7.6 0-8.2Z", "#a50d26") + F("M0-8.2C-1-7.9-1.9-7.2-2.2-6.15Q-2.5-6.12-2.7-5.9C-2.5-7.4-1.3-8.2 0-8.2Z", "#dc4a5c") + L("M0-8.2V-8.5", "#6b4a34", .12);
+      return tropf([[-1, 0], [.35, .5], [1.05, .1]], 0) + tropf([[-.45, .2], [.7, 0], [-1.15, .45]], -.3) + tropf([[0, .1], [-.75, .4], [.95, .5]], -.6)
+        + am(q.x, q.y, q.g, buero(q.b, q.h, "#ecd3a4") + ueber("rq", `<g transform="translate(.5 2.9)">` + leib({ s: -1, mantel: "#4f8f8b", haar: "#b98d50", kopf: "dutt", armV: [-1.5, -3.2] }) + `</g>`)
+          + F("M-1.5-.5L-.84-.44L-.86 .34L-1.56 .28Z", "#6fa06a") + F("M-1.1-.47L-.84-.44L-.86 .34L-1.14 .32Z", "#52814f") + F("M-1.52 .1L-2.1-.42L-2-.5L-1.5-.14Z", "#6fa06a") + F("M-2.2-.56L-1.94-.62L-1.9-.4L-2.1-.34Z", "#8cb985") + L("M-.86-.3Q-.4-.3-.5 0Q-.56 .26-.86 .2", "#52814f", .11) + E(-1.18, -.47, .34, .08, "#3f6a66"))
+        + am(x, p.y, p.g, buero(p.b, p.h, "#e8d2ab") + ueber("rw", `<g transform="translate(.5 2.5)">` + L("M-1.02-3V-8", "#7a5a40", .13) + `<g transform="translate(-1.02 .1)">${schirm}</g>` + leib({ s: -1, mantel: "#55688c", haar: "#3f332d", kopf: "glatze", bart: "kurz", brille: true, armH: [.85, -2.5], armV: [-1, -3.35], klK: "fu-t2r-kopf" }) + `</g>`))
+        + `<path class="fu-t2r-rand" fill="#7d9fbb" d="${[[-1.6, 0], [1.09, .05]].map(([a, b]) => `M${f(x + a)} ${f(p.y - 1.68 + b)}q.12 .2 0 .32q-.12-.12 0-.32Z`).join("")}"/>`
+        + `<clipPath id="fu-t2-wolke">${form}</clipPath><g class="fu-t2r-wolke"><g clip-path="url(#fu-t2-wolke)">` + F(rechteck(x - 4, 6.5, 8, 6), "#8b99ab") + [[-.18, -.42, "#9faebe"], [-.42, -.95, "#b4c0cd"], [-.75, -1.55, "#cad3dd"]].map(([a, b, c]) => `<path fill="${c}" transform="translate(${a} ${b})" d="${kr}${kreis(x + .25, 10.15, 1.25)}"/>`).join("") + `</g></g>`; })(),
+    css: `.fu-t2r-wolke{animation:fu-t2r-wolke 7s ease-in-out infinite alternate}@keyframes fu-t2r-wolke{from{transform:translate(-.3px,.1px)}to{transform:translate(.3px,-.15px)}}
+.fu-t2r-tropf{animation:fu-t2r-tropf .9s linear infinite}@keyframes fu-t2r-tropf{0%{transform:translate(0,-.4px);opacity:0}14%{opacity:.95}84%{opacity:.95}100%{transform:translate(-.3px,3.1px);opacity:0}}
+.fu-t2r-rand{animation:fu-t2r-rand 1.1s ease-in infinite}@keyframes fu-t2r-rand{0%{transform:translate(0,0);opacity:0}25%{transform:translate(0,.05px);opacity:1}90%{opacity:1}100%{transform:translate(0,1.3px);opacity:0}}
+.fu-t2r-kopf{animation:fu-t2r-kopf 8s ease-in-out infinite}@keyframes fu-t2r-kopf{0%,30%,100%{transform:rotate(0deg)}38%,62%{transform:rotate(16deg)}72%{transform:rotate(-5deg)}}` },
+  // Geburtstag im Büro: Luftballons, Girlande und ein Kuchen, dessen letzte Kerze immer wieder angeht
   { n: "geburtstag", ort: "turm", platz: "turm-a-fenster", wetter: "sbrn",
-    bild: (() => { const z = zelle(A, 9, 5), x = z.x + A.cw / 2, y = z.y + .2; return F(fenster(A, 9, 5), "#ffe2a0") + pendel(x, y, [[-.7, -1.5, 0], [.1, -1.9, 1], [.8, -1.4, 2], [-.2, -1.1, 4]].map(([dx, dy, c]) => L(`M${f(x)} ${f(y)}L${f(x + dx)} ${f(y + dy + .4)}`, "#857d70", .04) + E(x + dx, y + dy, .38, .46, BUNT[c])).join(""), 6, 1.6)
-      + [0, 1, 2, 3].map(i => F(`M${f(z.x + i * .36)} ${f(z.y + A.gh)}h.3l-.15 .34Z`, BUNT[(i * 2 + 1) % 6])).join(""); })() },
-  // Die Kaffee-Drohne beliefert den Balkon
+    bild: (() => { const p = platz(A, 9, 4, .5), q = platz(A, 9, 5, .5), x0 = p.x - A.cw / 2, x1 = q.x + A.cw / 2, yb = p.y + .1, F4 = ["#d8485a", "#e9bb4e", "#6d9fc9", "#7fb07a"];
+      const bogen = (a, b, t) => Array.from({ length: 5 }, (_, i) => { const u = (i + .5) / 5, X = a + (b - a) * u, Y = yb + 4 * t * u * (1 - u); return [X, Y]; }), wimpel = [...bogen(x0, p.x + A.cw / 2 + .08, .42), ...bogen(p.x + A.cw / 2 + .08, x1, .42)];
+      const kerze = (x, farbe, kl) => F(`M${x - .09}-1.42H${x + .09}V-.92H${x - .09}Z`, farbe) + `<path class="${kl}" fill="#f2a33c" d="M${x}-1.95C${x + .2}-1.72 ${x + .15}-1.5 ${x}-1.48C${x - .15}-1.5 ${x - .2}-1.72 ${x}-1.95Z"/>`;
+      return am(p.x, p.y, p.g, buero(p.b, p.h) + ueber("gp", `<g transform="translate(-.5 2.95)">` + leib({ s: 1, mantel: "#7d9a6a", haar: "#a8643c", kopf: "lang", armV: [1.15, -3.5], klV: "fu-t2g-klatsch" }) + `</g>`))
+        + am(q.x, q.y, q.g, buero(q.b, q.h) + ueber("gq", `<g transform="translate(.86 2.75)">` + dreh("fu-t2g-pust", .1, -2, leib({ s: -1, mantel: "#5f7fae", haar: "#4a3a2e", kopf: "kurz", brille: true, armV: [-.5, -2.7] }) + F("M-.5-5.35L.32-5.42L-.2-6.5Z", "#e9bb4e") + F("M-.14-5.38L.32-5.42L-.2-6.5Z", "#c4932f") + F(kreis(-.2, -6.5, .15), "#d8485a")) + `</g>`)
+          // Kuchen steht draußen auf dem Sims
+          + F("M-1.62-.08H-.02V.08H-1.62Z", "#f4efe6") + F("M-1.5-.92Q-.82-1.06-.14-.92V-.06H-1.5Z", "#a9683f") + F("M-.5-1V-.06H-.14V-.92Z", "#87502e") + F("M-1.5-.5H-.14V-.38H-1.5Z", "#f0d9b6") + F("M-1.54-.98Q-.82-1.14-.1-.98V-.72Q-.24-.52-.36-.72Q-.5-.5-.64-.72Q-.82-.48-1-.72Q-1.14-.52-1.28-.72Q-1.44-.5-1.54-.74Z", "#fbf3ea") + F("M-.5-1.06L-.1-.98V-.72Q-.24-.52-.36-.72Q-.44-.6-.5-.62Z", "#e2d4cf")
+          + kerze(-1.28, "#6d9fc9", "fu-t2g-fl") + kerze(-.82, "#d8485a", "fu-t2g-fl2") + kerze(-.36, "#7fb07a", "fu-t2g-fl") + `<path class="fu-t2g-rauch" fill="none" stroke="#a9a5ad" stroke-width=".07" stroke-linecap="round" d="M-1.28-1.5c.2-.24-.2-.44 0-.72M-.36-1.5c.2-.24-.2-.44 0-.72"/>`)
+        + L(`M${f(x0)} ${f(yb)}Q${f(p.x + .04)} ${f(yb + .84)} ${f(p.x + A.cw / 2 + .08)} ${f(yb)}Q${f(q.x - .04)} ${f(yb + .84)} ${f(x1)} ${f(yb)}`, "#8d847a", .04) + F4.map((c, k) => F(wimpel.map(([X, Y], i) => i % 4 === k ? `M${f(X - .13)} ${f(Y)}h.26l-.13 .36Z` : "").join(""), c)).join("")
+        + am(p.x + A.cw / 2 + .08, p.y - A.gh + .1, .46, luftballon({ farbe: "#6d9fc9", schnur: 2.2, dx: -1.15, v: -.6, s: -1 }) + luftballon({ farbe: "#e9bb4e", schnur: 2.5, dx: 1.1, v: -1.7, s: -1 }) + luftballon({ farbe: "#d8485a", schnur: 3.4, dx: -.1, v: -2.4, s: -1 })); })(),
+    css: `.fu-t2g-pust{animation:fu-t2g-pust 11s ease-in-out infinite}@keyframes fu-t2g-pust{0%,28%{transform:rotate(0deg)}33%{transform:rotate(7deg)}37%,42%{transform:rotate(-6deg)}48%,58%{transform:rotate(0deg)}62%{transform:rotate(5deg)}65%,69%{transform:rotate(-6deg)}76%,100%{transform:rotate(0deg)}}
+.fu-t2g-fl,.fu-t2g-fl2{animation:fu-t2g-fl 11s linear infinite}.fu-t2g-fl2{animation-name:fu-t2g-fl2}@keyframes fu-t2g-fl{0%{opacity:1}9%{opacity:.8}18%{opacity:1}27%{opacity:.85}38%{opacity:1}39.5%,90%{opacity:0}92%,100%{opacity:1}}
+@keyframes fu-t2g-fl2{0%{opacity:.9}12%{opacity:1}22%{opacity:.8}39%{opacity:1}40.5%,50%{opacity:0}51%,66%{opacity:1}67.5%,76%{opacity:0}77%,88%{opacity:1}94%{opacity:.8}100%{opacity:.9}}
+.fu-t2g-rauch{animation:fu-t2g-rauch 11s ease-out infinite}@keyframes fu-t2g-rauch{0%,39%{transform:translate(0,0);opacity:0}42%{opacity:.9}56%,100%{transform:translate(.2px,-1.1px);opacity:0}}
+.fu-t2g-klatsch{animation:fu-t2g-klatsch .42s ease-in-out infinite alternate}@keyframes fu-t2g-klatsch{from{transform:rotate(-5deg)}to{transform:rotate(7deg)}}` },
+  // Die Kaffee-Drohne beliefert das oberste Büro
   { n: "kaffeedrohne", ort: "turm", platz: "turm-a-wand", stufe: 2,
-    bild: `<g class="fu-kdrohne"><g transform="translate(700.3 17.4)"><g class="fu-wipp" style="--d:.7s;--h:-.14px">` + pendel(0, .15, L("M0 .15V1.1", "#857d70", .05) + `<g class="fu-kdrohne-becher">` + F("M-.2 1.1h.4l-.06 .5h-.28Z", "#fbf8f2") + F(rechteck(-.23, 1.04, .46, .08), "#5f564c") + `</g>`, 7, .9)
-      + L("M-.8 -.05H.8M-.4 .1L-.55 .34M.4 .1L.55 .34", "#3d3934", .1) + F(rechteck(-.34, -.16, .68, .3), "#4a5560") + `<ellipse class="fu-flimmer2" cx="-.8" cy="-.2" rx=".5" ry=".06" fill="${TINTE}" opacity=".7"/><ellipse class="fu-flimmer2" cx=".8" cy="-.2" rx=".5" ry=".06" fill="${TINTE}" opacity=".7"/>`
-      + `<circle class="fu-blink" style="--d:.4s" cx="0" cy="0" r=".08" fill="#8ccf7e"/></g></g></g>`,
-    css: `.fu-kdrohne{animation:fu-kdrohne 18s ease-in-out infinite}@keyframes fu-kdrohne{0%{translate:-12px -7px;opacity:0}6%{opacity:1}22%,62%{translate:0 0;opacity:1}68%{translate:-.6px -.8px}90%{opacity:1}100%{translate:-13px -9px;opacity:0}}
-.fu-kdrohne-becher{animation:fu-kdrohne-b 18s steps(1,end) infinite}@keyframes fu-kdrohne-b{0%{opacity:1}64%,100%{opacity:0}}` },
-  // Im Kopierraum blitzt es
+    bild: (() => { const z = zelle(A, 24, 0), g = .5, y = z.y + A.gh, x = A.x + 1.05, AR = { s: -1, mantel: "#c9793f", von: [-.3, -3.7] }, bech = b => becher({ x: 0, y: .3, s: -1, dampf: b });
+      const rotor = (a, b) => F(`M${a - .1} ${b}H${a + .1}V${b + .42}H${a - .1}Z`, "#6b737f") + `<ellipse cx="${a}" cy="${b}" rx="1.05" ry=".13" fill="#7b8490" opacity=".5"/><ellipse class="fu-flimmer2" cx="${a}" cy="${b}" rx="1.05" ry=".1" fill="#4b525d" opacity=".65"/>`;
+      return F(rechteck(A.x + .12, z.y + .13, z.x + A.cw - A.x - .12, A.gh - .13), "#f2d8a4") + F(rechteck(A.x + .12, z.y + .13, z.x + A.cw - A.x - .12, .2), "#d9bd8b")
+        + am(x, y, g, ueber("kd", `<g transform="translate(-.9 2.45)">` + dreh("fu-t2k-lehn", 0, -2, leib({ s: -1, mantel: "#c9793f", haar: "#5d4030", kopf: "zopf", armH: [-.2, -2.3] }) + dreh("fu-t2k-arm", -.3, -3.7, armbild({ ...AR, bis: [-1.85, -4] }) + `<g class="fu-t2k-hand"><g transform="rotate(24 -2 -4)">${am(-2.02, -4.1, 1.05, bech(false))}</g></g>`) + dreh("fu-t2k-trink", -.3, -3.7, armbild({ ...AR, bis: [-.98, -3.12] }) + am(-1.2, -3.28, 1.05, bech(false)))) + `</g>`))
+        + `<g class="fu-t2k-flug"><g transform="translate(705.9 6.3) scale(.63)"><g class="fu-wipp" style="--d:1.1s;--h:-.22px">` + dreh("fu-pendel", 0, .4, `<path class="k-ohne" fill="none" stroke="#77777f" stroke-width=".09" d="M0 .5V6.3"/><g transform="translate(0 2.1)">` + F("M-.42 4.72L0 4.1L.42 4.72L.3 4.72L0 4.3L-.3 4.72Z", "#77777f") + `<g class="fu-t2k-becher">${am(0, 5.25, 1, bech(true))}</g></g>`, "--w:4deg;--d:1.3s")
+        + L("M-1.9-.38L-.6 .05M1.9-.38L.6 .05", "#59616d", .2) + rotor(-1.9, -.72) + rotor(1.9, -.72) + L("M-.5 .5L-.9 1.2M.5 .5L.9 1.2M-1.15 1.2H-.6M.6 1.2H1.15", "#6b737f", .12)
+        + F("M-.95-.1Q-.9-.5 0-.52Q.9-.5 .95-.1Q.9 .52 0 .55Q-.9 .52-.95-.1Z", "#647c97") + F("M.95-.1Q.9 .52 0 .55Q-.8 .53-.93 .06Q0 .32 .95-.1Z", "#435469") + F("M-.84-.26Q-.6-.5 0-.52Q.3-.5 .5-.44Q-.3-.44-.84-.26Z", "#a3b5c7") + F(kreis(-.5, .3, .17), "#454b57") + F(kreis(-.55, .26, .06), "#cfe3ea") + `<circle class="fu-blink" style="--d:.7s" cx=".62" cy="-.22" r=".1" fill="#7fb07a"/></g></g></g>`; })(),
+    css: `.fu-t2k-flug{animation:fu-t2k-flug 18s ease-in-out infinite}@keyframes fu-t2k-flug{0%{transform:translate(-13px,-5px);opacity:0}5%{opacity:1}20%,40%{transform:translate(0,0)}44%{transform:translate(-.5px,-1.1px)}70%{opacity:1}76%,100%{transform:translate(-16px,-7px);opacity:0}}
+.fu-t2k-becher{animation:fu-t2k-becher 18s steps(1,end) infinite}@keyframes fu-t2k-becher{0%{opacity:1}40%,100%{opacity:0}}
+.fu-t2k-hand{animation:fu-t2k-hand 18s steps(1,end) infinite}@keyframes fu-t2k-hand{0%{opacity:0}40%,100%{opacity:1}}
+.fu-t2k-lehn{animation:fu-t2k-lehn 18s ease-in-out infinite}@keyframes fu-t2k-lehn{0%,12%,100%{transform:rotate(0deg)}22%,42%{transform:rotate(-26deg)}52%,92%{transform:rotate(3deg)}}
+.fu-t2k-arm{animation:fu-t2k-arm 18s ease-in-out infinite}@keyframes fu-t2k-arm{0%{transform:rotate(-46deg);opacity:1}12%{transform:rotate(-46deg)}22%,43%{transform:rotate(0deg)}48%{transform:rotate(-20deg);opacity:1}48.1%,99.9%{transform:rotate(-46deg);opacity:0}100%{transform:rotate(-46deg);opacity:1}}
+.fu-t2k-trink{animation:fu-t2k-trink 18s ease-in-out infinite}@keyframes fu-t2k-trink{0%,48%{transform:rotate(0deg);opacity:0}48.1%,56%{transform:rotate(0deg);opacity:1}61%,67%{transform:rotate(44deg)}72%,80%{transform:rotate(0deg)}84%,90%{transform:rotate(44deg)}95%{transform:rotate(0deg);opacity:1}99.9%,100%{transform:rotate(0deg);opacity:0}}` },
+  // Im Kopierraum blitzt es – und der Papiereinzug bläst alles aus dem Fenster
   { n: "kopierer", ort: "turm", platz: "turm-a-fenster", wetter: "sbrn",
-    bild: (() => { const z = zelle(A, 14, 2); return `<clipPath id="fu-cp-kopierer"><path d="${fenster(A, 14, 2)}"/></clipPath>` + F(fenster(A, 14, 2), "#e9f4ec", `opacity=".8"`) + `<g clip-path="url(#fu-cp-kopierer)"><path class="fu-kopier" fill="#fff" d="${rechteck(z.x - .3, z.y, .3, A.gh)}"/></g>`; })(),
-    css: `.fu-kopier{animation:fu-kopier 2.8s linear infinite}@keyframes fu-kopier{0%,10%{translate:0 0}45%{translate:1.8px 0}55%{translate:1.8px 0}90%,100%{translate:0 0}}` },
-  // Eine Katze sitzt im Fenster
+    bild: (() => { const p = platz(A, 14, 3, .5), q = platz(A, 14, 4, .5), b = p.b, blatt = (kl, v, w, innen = "") => `<g class="fu-t2c-${kl}${v < -1 ? " k-ohne" : ""}" style="animation-delay:${v}s"><g transform="translate(${f(p.x + .1)} ${f(p.y - .55)}) rotate(${w}) scale(.68)">` + dreh("fu-t2c-dreh", 0, 0, F("M-.62-.84Q0-.96 .62-.8Q.56 0 .66 .84Q0 .72-.6 .86Q-.54 0-.62-.84Z", "#fdfcf9") + F("M-.6 .86Q-.54 0-.62-.84L-.4-.87Q-.34 0-.38 .8Z", "#d3d9e2") + innen, `animation-delay:${v * .7}s`) + `</g></g>`, text = F("M-.25-.55H.42V-.45H-.25ZM-.25-.3H.44V-.22H-.25ZM-.24-.1H.42V-.02H-.24ZM-.24 .1H.44V.18H-.24ZM-.24 .3H.16V.38H-.24Z", "#a5a9b2");
+      const pfote = F("M-.1 .5C-.26 .3-.26 0-.2-.16L-.24-.5Q-.16-.6-.1-.5L-.04-.22L-.02-.62Q.06-.7 .12-.62L.12-.22L.22-.56Q.32-.6 .34-.5L.28-.1L.4-.24Q.52-.26 .5-.14C.4 .1 .36 .36 .26 .5Z", "#6b7280");
+      return am(p.x, p.y, p.g, buero(b, p.h, "#b4cabf") + `<path class="fu-t2c-schein" fill="#bff0d2" d="${rechteck(-b, -p.h, b * 2, p.h)}"/>`
+          + F("M-1.05-1.1H.95V0H-1.05Z", "#ece8e1") + F("M.5-1.1H.95V0H.5Z", "#cdcbcb") + F("M-.9-.72H.38V-.58H-.9ZM-.9-.4H.38V-.34H-.9ZM-.9-.2H.38V-.14H-.9Z", "#a9abb3") + F("M-1.1-1.24H1V-1.1H-1.1Z", "#7e8794") + F("M-1.05-1.34L.78-1.9L.86-1.78L-1-1.22Z", "#8f98a5") + F("M.98-1.02L1.4-1.24V-1.1L1-.86Z", "#c3c6cc") + F("M.4-1.32H.86V-1.24H.4Z", "#4d8f95")
+          + `<path class="fu-t2c-licht" fill="#8ff0b4" d="M-1-1.34H-.6V-1.16H-1Z"/>`)
+        + am(q.x, q.y, q.g, buero(q.b, q.h) + ueber("ko", `<g transform="translate(-.35 2.4)">` + dreh("fu-t2c-lehn", 0, -2, leib({ s: 1, mantel: "#c8624e", haar: "#7a4a30", kopf: "dutt", brille: true, armH: [1.1, -2.45], armV: [1.85, -4.15], klV: "fu-t2c-greif" })) + `</g>`))
+        + blatt("b1", 0, 12, text) + blatt("b2", -1.4, -20, pfote) + blatt("b1", -2.8, 30, text) + blatt("b2", -4.2, 8, text) + blatt("b1", -5.6, -14, pfote) + blatt("b2", -7, 25, text) + blatt("b1", -7.7, 50, text); })(),
+    css: `.fu-t2c-licht{animation:fu-t2c-licht 2.8s ease-in-out infinite}@keyframes fu-t2c-licht{0%,10%{transform:translate(0,0);opacity:0}14%{opacity:1}56%{transform:translate(1.5px,0);opacity:1}60%,100%{transform:translate(1.5px,0);opacity:0}}
+.fu-t2c-schein{animation:fu-t2c-schein 2.8s ease-in-out infinite}@keyframes fu-t2c-schein{0%,10%,62%,100%{opacity:0}20%,50%{opacity:.75}}
+.fu-t2c-b1,.fu-t2c-b2{opacity:0;animation:fu-t2c-b1 8.4s linear infinite}.fu-t2c-b2{animation-name:fu-t2c-b2}
+@keyframes fu-t2c-b1{0%{transform:translate(0,0);opacity:0}3%{opacity:1}15%{transform:translate(1.6px,-2.2px)}30%{transform:translate(4px,-2.9px)}46%{transform:translate(5.9px,-1.1px)}62%{transform:translate(7.2px,1.6px)}80%{transform:translate(9.8px,3.4px);opacity:1}94%,100%{transform:translate(11px,6.4px);opacity:0}}
+@keyframes fu-t2c-b2{0%{transform:translate(0,0);opacity:0}3%{opacity:1}15%{transform:translate(.7px,1.7px)}30%{transform:translate(2.8px,2.9px)}46%{transform:translate(5.2px,2px)}62%{transform:translate(6.4px,4.5px)}80%{transform:translate(4.8px,7.2px);opacity:1}94%,100%{transform:translate(6.2px,9.8px);opacity:0}}
+.fu-t2c-dreh{animation:fu-t2c-dreh 2.9s ease-in-out infinite alternate}@keyframes fu-t2c-dreh{0%{transform:rotate(-24deg) scale(1,1)}50%{transform:rotate(20deg) scale(.45,1)}100%{transform:rotate(60deg) scale(1,.7)}}
+.fu-t2c-lehn{animation:fu-t2c-lehn 4.2s ease-in-out infinite}@keyframes fu-t2c-lehn{0%,100%{transform:rotate(4deg)}30%,50%{transform:rotate(16deg)}}
+.fu-t2c-greif{animation:fu-t2c-greif 1.4s ease-in-out infinite alternate}@keyframes fu-t2c-greif{from{transform:rotate(-16deg)}to{transform:rotate(18deg)}}` },
+  // Eine Katze sitzt im Fenster und lässt den Schwanz hängen; nebenan eine Taube, die das nicht kümmert
   { n: "fensterkatze", ort: "turm", platz: "turm-a-fenster", wetter: "sbrn",
-    bild: (() => { const z = zelle(A, 10, 1), x = z.x + A.cw / 2, y = z.y + A.gh; return F(fenster(A, 10, 1), "#ffe2a0") + F(`M${f(x - .3)} ${f(y)}Q${f(x - .34)} ${f(y - .6)} ${f(x)} ${f(y - .62)}Q${f(x + .34)} ${f(y - .6)} ${f(x + .3)} ${f(y)}Z`, "#2f2b28")
-      + dreh("fu-fk-kopf", x, y - .58, `<circle cx="${f(x)}" cy="${f(y - .74)}" r=".2" fill="#2f2b28"/>` + F(`M${f(x - .2)} ${f(y - .8)}l.04 -.26l.14 .18ZM${f(x + .2)} ${f(y - .8)}l-.04 -.26l-.14 .18Z`, "#2f2b28")) + pendel(x + .26, y, L(`M${f(x + .26)} ${f(y - .05)}q.3 .3 .2 .7`, "#2f2b28", .1), 16, 1.2); })(),
-    css: `.fu-fk-kopf{animation:fu-fk-kopf 6s ease-in-out infinite}@keyframes fu-fk-kopf{0%,55%,100%{rotate:0deg}63%,78%{rotate:-16deg}87%{rotate:6deg}}` },
+    bild: (() => { const p = platz(A, 10, 1, .45), q = platz(A, 10, 2, .45), D = "#3a3438", T = "#2c2a2e", H = "#5d555a", W = "#f8f3ea";
+      return am(p.x, p.y, p.g, buero(p.b, p.h, "#f6d796")
+          + dreh("fu-t2z-schwanz", .75, -.1, F("M.5-.5C1-.4 1.14 .1 1.06 .8C1 1.5 1 2 1.36 2.36C1.6 2.5 1.72 2.24 1.56 2.04C1.3 1.7 1.44 1.2 1.48 .7C1.52-.1 1.2-.7 .6-.8Z", D) + dreh("fu-t2z-spitze", 1.2, 2, F("M1.14 2C1.16 2.3 1.34 2.62 1.66 2.66C1.98 2.66 2.06 2.3 1.86 2.18C1.7 2.1 1.56 2.06 1.5 1.86Z", D)))
+          + F("M-1 0C-1.1-.9-.8-1.7-.4-2.1H.5C.9-1.6 1.16-.8 1.06 0Z", D) + F("M.5-2.1C.9-1.6 1.16-.8 1.06 0H.5C.8-.7 .7-1.4 .5-2.1Z", T) + F("M-.96-.5C-.94-1.1-.72-1.7-.4-2.1H-.2C-.6-1.6-.8-1-.8-.3Z", H)
+          + F("M-.34-1.9H.3C.4-1.4 .24-1 0-.8C-.26-1-.42-1.4-.34-1.9Z", W) + F("M-.44 .1C-.56-.1-.46-.34-.26-.34C-.06-.34 .02-.1-.06 .1ZM.06 .1C-.02-.1 .06-.34 .26-.34C.46-.34 .56-.1 .44 .1Z", W) + F("M.26-.34C.46-.34 .56-.1 .44 .1H.3Q.42-.14 .26-.34Z", "#d8d2cf")
+          + dreh("fu-t2z-kopf", 0, -1.9, F("M-.76-2.3C-.84-2.8-.84-3.2-.74-3.56L-.3-3.1H.3L.74-3.56C.84-3.2 .84-2.8 .76-2.3C.6-1.9 .3-1.76 0-1.76C-.3-1.76-.6-1.9-.76-2.3Z", D) + F("M.3-3.1L.74-3.56C.84-3.2 .84-2.8 .76-2.3C.6-1.9 .3-1.76 0-1.76Q.66-2.2 .3-3.1Z", T) + F("M-.66-3.3L-.4-3.02L-.66-2.84ZM.66-3.3L.4-3.02L.66-2.84Z", "#c08e88")
+            + F("M0-2.5C.14-2.3 .36-2.26 .34-2.06C.28-1.88 .12-1.8 0-1.8C-.12-1.8-.28-1.88-.34-2.06C-.36-2.26-.14-2.3 0-2.5Z", W) + F("M-.09-2.28H.09L0-2.17Z", "#d98a86")
+            + `<g class="fu-t2z-auge">` + F(kreis(-.36, -2.56, .17, .19) + kreis(.36, -2.56, .17, .19), "#e6c04a") + `<path class="fu-t2z-blick" fill="${T}" d="${kreis(-.36, -2.56, .07, .16)}${kreis(.36, -2.56, .07, .16)}"/></g>`) + F("M-.5-1.86Q0-1.6 .5-1.86L.46-1.66Q0-1.42-.46-1.66Z", "#c8102e") + F(kreis(0, -1.5, .12), "#e6b23e"))
+        // Taube auf dem Nachbarsims
+        + am(q.x + .15, q.y, .5, `<g class="fu-t2z-taube">` + F("M.1-.14V0M.3-.14V0", "#c0625a") + L("M.02-.2V-.02M.26-.2V-.02", "#c0625a", .09) + F("M-.6-1C-.66-1.34-.44-1.56-.2-1.54C.04-1.5 .1-1.3 .1-1.1C.5-1.06 .9-.8 1.5-.52L1.44-.36L.8-.34C.5-.12 .1-.1-.14-.2C-.42-.34-.54-.66-.5-.96Z", "#9aa3b2") + F("M1.5-.52L1.44-.36L.8-.34C.5-.12 .1-.1-.14-.2C.3-.24 .8-.5 1.1-.7Z", "#7c8596") + F("M.06-.94C.5-.98 .9-.7 1.3-.46C.8-.36 .2-.4 .06-.94Z", "#c3cad4") + F("M.56-.78L.7-.72L.6-.42L.44-.46ZM.86-.64L.98-.58L.9-.42L.76-.42Z", "#5d6472") + F("M-.56-1.1C-.3-.96-.08-1 .1-1.14C.12-.94 .04-.72-.16-.62C-.36-.66-.48-.8-.5-.96Z", "#8a9f93") + F("M-.58-1.3L-.84-1.18L-.58-1.14Z", "#5d6472") + F(kreis(-.36, -1.3, .07), "#d8683a") + `</g>`); })(),
+    css: `.fu-t2z-kopf{animation:fu-t2z-kopf 12s ease-in-out infinite}@keyframes fu-t2z-kopf{0%,22%,100%{transform:rotate(0deg)}27%,62%{transform:translate(.14px,0) rotate(11deg)}68%,84%{transform:rotate(-4deg)}}
+.fu-t2z-blick{animation:fu-t2z-blick 12s ease-in-out infinite}@keyframes fu-t2z-blick{0%,18%,70%,100%{transform:translate(0,0)}22%,64%{transform:translate(.08px,0)}}
+.fu-t2z-auge{transform-box:fill-box;transform-origin:50% 50%;animation:fu-t2z-auge 12s linear infinite}@keyframes fu-t2z-auge{0%,9%,12%,74%,78%,81%,100%{transform:scale(1,1)}10.5%,76%{transform:scale(1,.08)}}
+.fu-t2z-schwanz{animation:fu-t2z-schwanz 3s ease-in-out infinite alternate}@keyframes fu-t2z-schwanz{from{transform:rotate(-9deg)}to{transform:rotate(11deg)}}
+.fu-t2z-spitze{animation:fu-t2z-spitze 1.5s ease-in-out infinite alternate}@keyframes fu-t2z-spitze{from{transform:rotate(16deg)}to{transform:rotate(-26deg)}}
+.fu-t2z-taube{animation:fu-t2z-taube 12s ease-in-out infinite}@keyframes fu-t2z-taube{0%,30%{transform:translate(0,0)}33%{transform:translate(-.3px,-.1px)}36%{transform:translate(-.3px,0)}39%{transform:translate(-.6px,-.1px)}42%,80%{transform:translate(-.6px,0)}84%{transform:translate(-.3px,-.1px)}88%,100%{transform:translate(0,0)}}` },
 ];

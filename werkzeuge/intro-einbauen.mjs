@@ -17,6 +17,10 @@ import { createHash } from "node:crypto";
 import { FERIEN, TERMINE, festeFuer, festeDateien } from "./intro-feste.mjs";
 import { BONI_SVG, BONI_CSS, boniSzene } from "./intro-boni.mjs";
 import { szeneFassung } from "./szene-bauen.mjs";
+import { WOLKEN as WOLKENFORM, VOGEL } from "./szene/himmel.mjs";
+import { WELLEN, SCHIFF, WASSERDINGE } from "./szene/wasser.mjs";
+import { LEBEN, LEBEN_CSS } from "./szene/leben.mjs";
+import { KACHELN } from "./szene/niederschlag.mjs";
 
 const DOCS = "docs", ZIEL = "docs";
 const fassung = t => createHash("sha1").update(t).digest("hex").slice(0, 8), SZENE_V = szeneFassung();
@@ -46,42 +50,19 @@ const FENSTER = (() => {
   return `<path class="i-glas" d="${pfade.map(p => /d="([^"]+)"/.exec(p)[1]).join("")}"${(/transform="[^"]+"/.exec(pfade[0]) || [""])[0].replace(/^/, " ")}/>` + pfade.map((pfad, i) => pfad.replace("<path ", `<path style="--v:${wann[i]}ms;--f:${ton[i]}" `)).join("");
 })();
 
-// ---------- Szene (Einheiten wie im Logo: 128 = Logobreite; Bandmitte = 640; H = Horizont) ----------
-const B = 1280, H = 60;
-const f = n => +n.toFixed(1);
+// ---------- Szene (Einheiten wie im Logo: 128 = Logobreite; Bandbreite 1280, Bandmitte 640) ----------
 const zufall = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
-const kreis = (cx, cy, rx, ry = rx) => `M${f(cx - rx)} ${f(cy)}a${f(rx)} ${f(ry)} 0 1 0 ${f(rx * 2)} 0a${f(rx)} ${f(ry)} 0 1 0 ${f(-rx * 2)} 0Z`;
 
-// Rhein: feine Wellenstriche in zwei Tönen (um das Logo herum frei gelassen), Spiegelung am Ufer, ein kleines Ausflugsschiff
-const WASSER = (() => {
-  const r = zufall(11); let blau = "", weiss = "";
-  for (let i = 0; i < 110; i++) {
-    const y = 2.4 + r() * r() * 44, l = 8 + r() * 46 * (.45 + y / 44), x = r() * B, hell = r() < .4;
-    if (x + l > 574 && x < 706) continue;
-    if (hell) weiss += `M${f(x)} ${f(y)}h${f(l)}`; else blau += `M${f(x)} ${f(y)}h${f(l)}`;
-  }
-  return { blau, weiss };
-})();
-const WASSERDINGE = (() => {
-  const r = zufall(19); let ringe = "", eis = "", laub = "";
-  const frei = (x, breit) => x + breit < 572 || x > 708;
-  for (let i = 0; i < 16; i++) { const x = 300 + r() * 680, y = 4 + r() * 30; if (frei(x - 4, 8)) ringe += `<ellipse class="w-ring" cx="${f(x)}" cy="${f(y)}" rx="${f(2.2 + y * .06)}" ry="${f(.55 + y * .015)}" style="animation-delay:${f(-r() * 3.6)}s"/>`; }
-  for (let i = 0; i < 30; i++) { const x = 300 + r() * 680, y = 3 + r() * r() * 34, b = 3 + r() * 7; if (frei(x, b)) eis += `M${f(x)} ${f(y)}h${f(b)}a.55 .55 0 0 1 0 1.1h${f(-b)}a.55 .55 0 0 1 0-1.1Z`; }
-  for (let i = 0; i < 34; i++) { const x = 300 + r() * 680, y = 3 + r() * r() * 30; if (frei(x, 2)) laub += `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(.7 + r() * .5)}" ry=".32" fill="${["#d98a3d", "#c9642f", "#e0b04a", "#b5532e"][i % 4]}" transform="rotate(${Math.round(r() * 30 - 15)} ${f(x)} ${f(y)})"/>`; }
-  return { regen: `<g>${ringe}</g>`, schnee: `<path class="w-eis" d="${eis}"/>`, herbst: `<g>${laub}</g>` };
-})();
-const SCHIFF = `<g class="i-schiff"><path class="s-spiegel" d="M725.5 5.3h14M728 6.2h8"/><path class="s-rumpf" d="M723.6 2.7h18.2l-1.9 2h-14.4Z"/><path class="s-aufbau" d="M727 2.7v-1.5h10.4l.9 1.5ZM729.6 1.2v-.9h4.6v.9Z"/><path class="s-linie" d="M724.6 3.5h16.4"/><path class="s-fenster" d="M728.2 1.7h1v.6h-1ZM730.4 1.7h1v.6h-1ZM732.6 1.7h1v.6h-1ZM734.8 1.7h1v.6h-1Z"/></g>`;
-
-// Wolken: drei gezeichnete Formen (Haufenwolke, lange Bank, kleiner Bausch) mit weichem Verlauf nach unten und einer
-// helleren Kuppe; als <symbol> einmal abgelegt und je Wolke nur verwiesen.
-const WOLKENFORM = [
-  [52, "M8 23C4.2 23 2 20.6 2.4 18C2.8 15.4 5.2 14 7.8 14.5C7.4 10.6 10.4 7.6 14.2 8.2C15.6 4.2 19.8 1.6 24.4 2.4C28.4 3.1 31.4 6 32.2 9.6C34.4 7.8 37.8 7.4 40.4 8.8C43.2 10.3 44.6 13.2 44.2 16C47 15.4 49.8 17 50.2 19.6C50.5 21.6 49 23 47 23Z"],
-  [59, "M7 22C3.6 22 2 19.8 2.6 17.6C3.2 15.4 5.6 14.4 7.8 15C8.4 11.8 11.6 9.8 14.8 10.6C16.6 7.4 20.6 5.8 24.2 6.8C26.4 4 30.6 2.8 34.2 4.2C37 5.3 38.8 7.6 39.2 10.2C42 8.8 45.6 9.6 47.4 12C48.6 13.6 48.8 15.4 48.4 17C51.4 16.2 54.6 17.4 56 19.6C57 21.2 55.6 22 54 22Z"],
-  [36, "M6 20C3.4 20 2 18.2 2.4 16.4C2.8 14.6 4.6 13.6 6.4 14C6.6 10.6 9.6 8.2 13 8.8C14.8 5.6 18.8 4.2 22.2 5.6C25 6.7 26.8 9.2 27 12C29.4 11.2 32 12.4 32.8 14.6C33.6 16.8 32.4 20 29.6 20Z"],
-];
+// Wolken: fünf gezeichnete Formen (werkzeuge/szene/himmel.mjs), als <symbol> einmal abgelegt und je Wolke nur verwiesen. Farben über --wo, --wos und --wow
+// (warmer Saum zur Sonne); rechts vom Dom gespiegelt, damit die helle Seite immer zur Sonne zeigt.
 const WOLKEN_DEFS = `<svg class="i-defs" width="0" height="0" aria-hidden="true"><defs><linearGradient id="i-wg" x1="0" y1="0" x2="0" y2="1"><stop offset=".3" style="stop-color:var(--wo,#fffdf9)"/><stop offset="1" style="stop-color:var(--wos,#ece5e1)"/></linearGradient></defs>`
-  + WOLKENFORM.map(([, d], i) => `<symbol id="i-w${i}"><path fill="url(#i-wg)" d="${d}"/><path fill="#fff" opacity=".55" transform="translate(${i === 2 ? 3.4 : 5.2} 1.4) scale(.78)" d="${d}"/></symbol>`).join("") + `</svg>`;
-const WOLKE = i => `<svg viewBox="0 0 ${WOLKENFORM[i][0]} 25"><use href="#i-w${i}"/></svg>`;
+  + WOLKENFORM.map(([, innen], i) => `<symbol id="i-w${i}">${innen}</symbol>`).join("") + `</svg>`;
+const WOLKE = (i, rechts) => `<svg viewBox="0 0 ${WOLKENFORM[i][0]} 25"><use href="#i-w${i}"${rechts ? ` transform="translate(${WOLKENFORM[i][0]}) scale(-1 1)"` : ""}/></svg>`;
+// Sonnenglitzer auf dem Rhein: zwei Gruppen kleiner Lichter, die sich im Funkeln abwechseln (nur Deckkraft); dicht an der Bildmitte, vor dem Logo frei
+const GLITZER = (() => { const r = zufall(23), g = ["", ""], z = n => +n.toFixed(2);
+  for (let i = 0; i < 72; i++) { const weit = 69 + r() * r() * 130, x = 640 + (i % 2 ? weit : -weit), y = 1.5 + r() * r() * 27, b = (.45 + r() * .8) * (1 + y / 34), h = b * .17;
+    g[i % 4 < 2 ? 0 : 1] += `M${z(x - b)} ${z(y)}Q${z(x)} ${z(y - h)} ${z(x + b)} ${z(y)}Q${z(x)} ${z(y + h)} ${z(x - b)} ${z(y)}Z`; }
+  return `<path class="w-glitz" d="${g[0]}"/><path class="w-glitz w-g2" d="${g[1]}"/>`; })();
 // Wolken: Lage in % der Logofläche, Breite als Vielfaches der Logobreite, Weg beim Scrollen; „mehr“ = nur bei bedecktem Himmel
 const WOLKEN = [
   { l: -62, t: -50, g: .5, fx: "-34vw", v: 0 }, { l: 104, t: -36, g: .38, fx: "30vw", v: .25 },
@@ -90,43 +71,6 @@ const WOLKEN = [
   { l: -118, t: -34, g: .62, fx: "-40vw", v: .2, mehr: 1 }, { l: 252, t: -46, g: .62, fx: "48vw", v: .1, mehr: 1 }, { l: -252, t: -52, g: .58, fx: "-52vw", v: .3, mehr: 1 },
   { l: -74, t: -96, g: .46, fx: "-18vw", v: .45, mehr: 1 },
 ];
-
-// Niederschlag: kleine SVG-Kacheln, die als Hintergrund gekachelt und nur per transform verschoben werden (läuft auf der
-// Grafikkarte). Die Bewegung ist genau ein Kachelschritt, deshalb läuft sie nahtlos.
-const kachel = (w, h, innen) => `url("data:image/svg+xml,${`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'>${innen}</svg>`.replace(/[%#<>]/g, c => "%" + c.charCodeAt(0).toString(16).toUpperCase())}")`;
-// Regen: jeder Tropfen ist ein feiner Strich mit kräftigerem unteren Ende
-const regen = (w, h, n, seed, lang, dicke) => {
-  const r = zufall(seed); let t = "";
-  for (let i = 0; i < n; i++) {
-    const l = lang * (.55 + r() * .7), x = 8 + r() * (w - 12), y = 2 + r() * (h - lang * 1.3 - 4), dx = -l * w / h, o = .16 + r() * .22;
-    t += `<path d='M${f(x)} ${f(y)}l${f(dx)} ${f(l)}' stroke='#6d8498' stroke-width='${dicke}' stroke-linecap='round' opacity='${o.toFixed(2)}'/>`
-      + `<path d='M${f(x + dx * .55)} ${f(y + l * .55)}l${f(dx * .45)} ${f(l * .45)}' stroke='#5a7389' stroke-width='${f(dicke * 1.15)}' stroke-linecap='round' opacity='${(o + .14).toFixed(2)}'/>`;
-  }
-  return kachel(w, h, t);
-};
-// Schnee: weiche Flocken – weißer Kern, zarter Hof, ein Hauch Kontur (sonst verschwinden sie vor hellem Papier)
-const schnee = (w, h, n, seed, gr, kontur = .5) => {
-  const r = zufall(seed); let t = "";
-  for (let i = 0; i < n; i++) {
-    const g = gr * (.5 + r()), x = f(6 + r() * (w - 12)), y = f(6 + r() * (h - 12));
-    t += `<circle cx='${x}' cy='${y}' r='${f(g * 1.9)}' fill='#fff' opacity='.28'/><circle cx='${x}' cy='${y}' r='${f(g)}' fill='#fff' stroke='#9db0c2' stroke-width='${kontur}' opacity='${(.85 + r() * .15).toFixed(2)}'/>`;
-  }
-  return kachel(w, h, t);
-};
-const blaetter = (w, h, n, seed, farben, form, mass = 1) => {
-  const r = zufall(seed); let t = "";
-  for (let i = 0; i < n; i++) t += `<path d='${form}' transform='translate(${f(14 + r() * (w - 28))} ${f(14 + r() * (h - 28))}) rotate(${Math.round(r() * 360)}) scale(${(mass * (.7 + r() * .7)).toFixed(2)})' fill='${farben[Math.floor(r() * farben.length)]}' opacity='${(.8 + r() * .2).toFixed(2)}'/>`;
-  return kachel(w, h, t);
-};
-const LAUB = ["#d98a3d", "#c9642f", "#e0b04a", "#b5532e", "#cf7a2c"];
-// Blatt mit Stiel und Spitze, Blütenblatt als Tropfen
-const BLATT = "M0 0C1.4 -3.4 5.4 -4.4 9 -2.8C8.4 .8 5.6 3.6 1.8 3.4L-1.6 5L.2 2.4C-.4 1.6 -.4 .8 0 0Z", BLUETE = "M0 0q1.6 -2.6 4.6 0q-3 2.6 -4.6 0Z";
-const KACHELN = {
-  regen1: regen(170, 680, 9, 2, 22, 1), regen2: regen(130, 520, 8, 9, 15, .75), regen3: regen(100, 400, 8, 14, 10, .55),
-  schnee1: schnee(240, 480, 12, 4, 2.7), schnee2: schnee(170, 340, 14, 6, 1.7), schnee3: schnee(120, 240, 22, 8, .95, .3),
-  laub1: blaetter(280, 560, 4, 12, LAUB, BLATT), laub2: blaetter(210, 420, 2, 17, LAUB, BLATT, .8),
-  bluete: blaetter(260, 520, 8, 23, ["#f6bfd0", "#fbdde6", "#f2a8bf"], BLUETE, 1.32),
-};
 
 // Vögel: klein und dezent. Sie tauchen am Rand auf und fliegen vom Betrachter weg in die Sonne – das Ziel (l, t in % der
 // Logofläche) liegt auf der roten Fläche neben den Domtürmen; unterwegs werden sie kleiner und verschwinden.
@@ -149,12 +93,12 @@ const VARIANTEN = `.i-nieder{position:absolute;inset:0;z-index:1;overflow:hidden
 .i-nieder .n{display:none;position:absolute;inset:calc(var(--ky) * -1) calc(var(--kx) * -1 - 12px) 0 calc(var(--kx) * -1 - 12px);background-size:var(--kx) var(--ky);animation:i-fall var(--kd) linear infinite;will-change:transform}
 /* Jahreszeiten */
 .intro[data-zeit="fruehling"]{--ba:#9bc48a;--bb:#86b77b;--bc:#f0aec2;--bh:#b8d8a8;--bch:#fbd7e1;--bu:#8fbd80;--buh:#b4d6a3;--wi:#a6cc92;--hu1:#dfeadb;--hu2:#cfe3bf;--tu1:#f3c3cf;--tu2:#b6d4a3;--wieg:12px}
-.intro[data-zeit="fruehling"]:not([data-wetter="regen"]) .n3{display:block;background-image:${KACHELN.bluete};--kx:260px;--ky:520px;--kr:-1;--kd:13s}
+.intro[data-zeit="fruehling"]:not([data-wetter="regen"]) .n3{display:block;background-image:${KACHELN.bluete};--kx:380px;--ky:760px;--kr:-1;--kd:19s}
 .intro[data-zeit="sommer"]{--ba:#6fae5a;--bb:#5a9c52;--bc:#66a655;--bh:#97c97f;--bch:#97c97f;--bu:#64a258;--buh:#97c97f;--wi:#8fc474;--hu1:#d5e6cf;--hu2:#bcdba6;--tu1:#a1c98b;--tu2:#aed39a;--d2:#b08f7c}
 .intro[data-zeit="sommer"][data-wetter="sonne"]{--h1:#fbe2cf;--h2:#f8ece0;--h3:#e9f2f4;--h4:#cfe5f5;--wa1:#bfdcf0;--wa2:#dcebf3;--wl:#8fbcd9;--wu:#93b9d2}
 .intro[data-zeit="herbst"]{--ba:#dca45c;--bb:#c8773e;--bc:#b5533a;--bh:#efc986;--bch:#d88f6c;--bu:#b98a4e;--buh:#d6ad6c;--wi:#c6b98c;--hu1:#e6e3d6;--hu2:#dcd5b5;--tu1:#d2a55f;--tu2:#c58a55;--wieg:12px}
-.intro[data-zeit="herbst"] .n3{display:block;background-image:${KACHELN.laub1};--kx:280px;--ky:560px;--kr:-1;--kd:10s}
-.intro[data-zeit="herbst"]:not([data-wetter="regen"]) .n4{display:block;background-image:${KACHELN.laub2};--kx:210px;--ky:420px;--kr:-1;--kd:15s;opacity:.8}
+.intro[data-zeit="herbst"] .n3{display:block;background-image:${KACHELN.laub1};--kx:420px;--ky:840px;--kr:-1;--kd:15s}
+.intro[data-zeit="herbst"]:not([data-wetter="regen"]) .n4{display:block;background-image:${KACHELN.laub2};--kx:350px;--ky:700px;--kr:-1;--kd:25s;opacity:.8}
 .intro[data-zeit="winter"]{--bu:#a59a8e;--buh:#b9afa3;--wi:#d0cfc6;--hu1:#e6e8e6;--hu2:#dadcd5;--tu1:#cbcec6;--tu2:#cfd2ca}
 .intro[data-zeit="winter"][data-wetter="sonne"]{--h1:#f9e4da;--h4:#e2eaf1}
 /* Wetterlagen */
@@ -201,23 +145,19 @@ const css = `/* INTRO-START – „Morgen über Mainz“ (nur hell; bei jedem Au
 .i-welt{position:absolute;inset:0}
 .i-vorn{opacity:calc(var(--ip,0) * 3.4)}
 .i-welt .i-sonne{opacity:calc((.5 - var(--ip,0)) * 12)}
-.i-kante{display:none}
 .i-himmel,.i-boden{position:absolute;left:50%;width:300vw;height:160vh;margin-left:-150vw}
 .i-himmel{bottom:39.45%;background:linear-gradient(to top,var(--h1,#fbe6d8) 0,var(--h2,#f9ede3) 16vh,var(--h3,#f1f2ef) 40vh,var(--h4,#e9f0f3) 78vh);opacity:calc(1 - var(--ie,0) * .55)}
 .i-himmel::after,.i-boden::after{content:"";position:absolute;inset:0;opacity:0;animation:i-aus 1.9s ease-in-out .3s both}
 .i-himmel::after{background:linear-gradient(to top,#ecd8d0 0,#dcdbe3 24vh,#c6cedb 78vh)}
 .i-boden{top:calc(60.55% - 1px);background:linear-gradient(var(--wa1,#d9e6ed) 0,var(--wa2,#e7eef0) 8vh,#f6f4ef 24vh);translate:0 calc(var(--ie,0) * -27vh);will-change:transform}
 .i-boden::after{background:linear-gradient(#c2cddb 0,#d2dae3 12vh,#e2e6ea 44vh)}
-.i-boden>img,.i-boden>svg{position:absolute;left:50%;top:0;width:calc(var(--L) * 10);margin-left:calc(var(--L) * -5);height:auto;aspect-ratio:1280/50;overflow:visible;z-index:1}
-.w-welle{fill:none;stroke:var(--wl,#b3cad8);stroke-width:.42;stroke-linecap:round;animation:i-wasser 9s ease-in-out infinite alternate}
-.w-welle.w-hell{stroke:#fff;stroke-width:.5;opacity:.85}
-.w-ufer{fill:var(--wu,#aebfc9);opacity:.5}.w-ufer2{fill:var(--wu,#aebfc9);opacity:.22}
-.i-schiff{animation:i-schiff 70s ease-in-out infinite alternate}
-.i-schiff .s-rumpf{fill:#fdfcf8;stroke:#8f9aa1;stroke-width:.22}
-.i-schiff .s-aufbau{fill:#ebe6dc;stroke:#8f9aa1;stroke-width:.2}
-.i-schiff .s-linie{stroke:#c8102e;stroke-width:.34;opacity:.75}
-.i-schiff .s-fenster{fill:#7f8f99;stroke:none}
-.i-schiff .s-spiegel{stroke:#fff;stroke-width:.5;opacity:.8}
+/* Bild und Wellen im selben Maßstab wie die Stadt (--nah), damit das Spiegelbild unter den Häusern liegt; was auf dem Wasser schwimmt (i-leben), hat eigene Plätze */
+.i-boden>img,.i-boden>svg{position:absolute;left:50%;top:0;width:calc(var(--L) * 10 * var(--nah,1));margin-left:calc(var(--L) * -5 * var(--nah,1));height:auto;aspect-ratio:1280/50;overflow:visible;z-index:1}
+.i-boden>svg.i-leben{width:calc(var(--L) * 10);margin-left:calc(var(--L) * -5)}
+.w-welle{fill:var(--wl,#b3cad8);opacity:.75;animation:i-wasser 9s ease-in-out infinite alternate}
+.w-welle.w-hell{fill:#fff;opacity:.8;animation-duration:12s;animation-direction:alternate-reverse}
+.w-glitz{fill:#fffdf4;animation:i-glitz 2.9s ease-in-out infinite alternate}.w-g2{animation-delay:-2.9s}.intro:not([data-wetter="sonne"]) .w-glitz{display:none}
+.i-schiff{animation:i-schiff 48s ease-in-out infinite alternate}
 .i-licht{position:absolute;left:50%;top:60.55%;width:0;height:0;opacity:calc(var(--schein,1) - var(--ip,0) * 1.5);scale:calc(1 + var(--ie,0) * 1.4)}
 .i-schein,.i-strahlen{position:absolute;border-radius:50%;aspect-ratio:1}
 .i-schein{width:calc(var(--L) * 4.2);margin:calc(var(--L) * -2.1);background:radial-gradient(closest-side,rgba(226,70,60,.26),rgba(240,140,96,.13) 36%,rgba(246,200,160,0) 72%);animation:i-schein 1.7s var(--weich) .75s both}
@@ -228,7 +168,7 @@ const css = `/* INTRO-START – „Morgen über Mainz“ (nur hell; bei jedem Au
 .i-strahlen::after{background:repeating-conic-gradient(from 6deg,rgba(244,160,96,0) 0deg,rgba(244,160,96,.06) 4deg,rgba(244,160,96,0) 8deg,rgba(244,160,96,0) 22.5deg);animation:i-drehen 200s linear infinite reverse}
 .i-wolke{position:absolute;width:calc(var(--L) * var(--g));translate:calc(var(--ie,0) * var(--fx)) calc(var(--ie,0) * -8vh);opacity:calc(1 - var(--ip,0) * 1.8)}
 .i-mehr{display:none}
-.i-defs{position:absolute}
+.i-defs{position:absolute}.intro:not([data-wetter="sonne"]){--wow:var(--wo)}
 .i-wolke>div{animation:i-zieh 46s ease-in-out calc(2.8s + var(--v) * 9) infinite alternate}
 .i-wolke svg{display:block;width:100%;height:auto;opacity:var(--wod,.92);animation:i-wolke 2.2s var(--weich) calc(.5s + var(--v)) both}
 .i-l{position:absolute;inset:0;transform-origin:0 0;transform:translate(var(--dx,0px),var(--dy,0px)) scale(var(--ds,1))}
@@ -275,10 +215,11 @@ html.intro-vorn .bb-nieder i,html.intro-vorn .w-tropfen,html.intro-vorn .w-flock
   -webkit-mask:linear-gradient(90deg,#000 calc(50% - var(--L) * .56),transparent calc(50% - var(--L) * .47),transparent calc(50% + var(--L) * .47),#000 calc(50% + var(--L) * .56));mask:linear-gradient(90deg,#000 calc(50% - var(--L) * .56),transparent calc(50% - var(--L) * .47),transparent calc(50% + var(--L) * .47),#000 calc(50% + var(--L) * .56))}
 .i-flocken{display:none;position:absolute;left:50%;bottom:39.45%;width:140vw;margin-left:-70vw;height:calc(78vh + 240px);background-image:${KACHELN.schnee3};background-size:120px 240px;animation:i-flocken 13s linear infinite;will-change:transform}
 .w-ring{fill:none;stroke:#fff;stroke-width:.3;transform-box:fill-box;transform-origin:50% 50%;animation:i-ring 3.6s ease-out infinite}
-.w-eis{fill:#fdfdfd;stroke:#b9c7d2;stroke-width:.14}
 .i-vogel{position:absolute;width:calc(var(--L) * var(--g));translate:calc(var(--ie,0) * var(--fx)) calc(var(--ie,0) * var(--fy));scale:calc(1 + var(--ie,0) * 3);opacity:calc(.72 - var(--ip,0) * 1.7);animation:i-ein 1.2s ease 1.3s both}
 .i-vogel svg{display:block;width:100%;height:auto;overflow:visible;animation:i-flug var(--d) cubic-bezier(.3,.25,.55,1) var(--v) infinite}
-.i-vogel path{fill:#4a443e;transform-box:fill-box;transform-origin:50% 62%;animation:i-schlag .62s ease-in-out calc(var(--v) * .37) infinite alternate}
+/* Möwen: ein paar Flügelschläge, dann eine Weile gleiten */
+.i-vogel .v-l,.i-vogel .v-r{transform-box:view-box;animation:i-schwinge calc(var(--d) * .27) ease-in-out calc(var(--v) * .6) infinite}
+.i-vogel .v-r{animation-name:i-schwinge2}
 .i-titelplatz{position:relative;z-index:2;flex:none}
 .i-titel{margin:0;font:760 clamp(46px,13.6vw,100px)/1 var(--serif);letter-spacing:-.025em;text-align:center;
   transform:translate(var(--tx,0px),var(--ty,0px)) scale(var(--ts,1));opacity:var(--to,1);will-change:transform,opacity}
@@ -318,14 +259,14 @@ html.intro-vorn .bb-nieder i,html.intro-vorn .w-tropfen,html.intro-vorn .w-flock
 @keyframes i-ein{from{opacity:0}}
 @keyframes i-zoom{from{scale:var(--z)}}
 @keyframes i-steig{from{translate:0 104%}}
-${VARIANTEN}${BONI_CSS}
+${VARIANTEN}${BONI_CSS}${LEBEN_CSS}
 @keyframes i-flocken{from{transform:translateY(-240px)}}
 @keyframes i-ring{from{transform:scale(.15);opacity:.9}to{transform:scale(1);opacity:0}}
 @keyframes i-fall{to{transform:translate3d(calc(var(--kx) * var(--kr,0)),var(--ky),0)}}
 @keyframes i-wiegen{from{transform:translateX(calc(var(--wieg,0px) * -1))}to{transform:translateX(var(--wieg,0px))}}
 @keyframes i-wolke{from{transform:translateX(calc(var(--fx) * .25));opacity:0}}
 @keyframes i-zieh{to{transform:translateX(16%)}}
-@keyframes i-schiff{from{transform:translateX(5px)}to{transform:translateX(-9px)}}
+@keyframes i-schiff{from{transform:translateX(4px)}to{transform:translateX(-4px)}}
 @keyframes i-wasser{from{transform:translateX(-6px)}to{transform:translateX(6px)}}
 @keyframes i-schein{from{transform:scale(.25);opacity:0}}
 @keyframes i-drehen{to{transform:rotate(360deg)}}
@@ -337,7 +278,9 @@ ${VARIANTEN}${BONI_CSS}
 @keyframes i-dom{from{transform:translateY(3px);opacity:0}}
 @keyframes i-blatt{from{transform:translateY(3.5%);opacity:0}}
 @keyframes i-flug{0%{transform:translate(calc(var(--L) * var(--x0)),calc(var(--L) * var(--y0))) scale(1);opacity:0}7%{opacity:1}86%{opacity:1}100%{transform:translate(0,0) scale(.3);opacity:0}}
-@keyframes i-schlag{from{transform:scaleY(1.08)}to{transform:scaleY(.42)}}
+@keyframes i-schwinge{0%,52%,100%{transform:rotate(-3deg)}7%{transform:rotate(17deg)}15%{transform:rotate(-15deg)}23%{transform:rotate(17deg)}31%{transform:rotate(-14deg)}39%{transform:rotate(13deg)}}
+@keyframes i-glitz{0%,18%{opacity:0}100%{opacity:.95}}
+@keyframes i-schwinge2{0%,52%,100%{transform:rotate(3deg)}7%{transform:rotate(-17deg)}15%{transform:rotate(15deg)}23%{transform:rotate(-17deg)}31%{transform:rotate(14deg)}39%{transform:rotate(-13deg)}}
 @keyframes i-buchstabe{from{transform:translateY(112%)}}
 @keyframes i-punkt{from{transform:scale(.5);opacity:0}}
 @keyframes i-unter{from{opacity:0;transform:translateY(6px) scaleX(1.1)}}
@@ -361,18 +304,17 @@ const html = `<!-- INTRO-START -->
       <div class="i-himmel"></div>
       <div class="i-licht"><div class="i-schein"></div><div class="i-strahlen"></div></div>
       <div class="i-l i-sonne"><svg viewBox="0 0 128 128"><defs><clipPath id="i-horizont"><rect width="128" height="76.7"/></clipPath></defs><g clip-path="url(#i-horizont)"><path d="M9.6 77.5a54.4 54.4 0 0 1 108.8 0Z"/></g></svg></div>
-      ${WOLKEN.map((w, i) => `<div class="i-wolke${w.mehr ? " i-mehr" : ""}" style="left:${w.l}%;top:${w.t}%;--g:${w.g};--fx:${w.fx};--v:${w.v}s"><div>${WOLKE(i % 3)}</div></div>`).join("\n      ")}
+      ${WOLKEN.map((w, i) => `<div class="i-wolke${w.mehr ? " i-mehr" : ""}" style="left:${w.l}%;top:${w.t}%;--g:${w.g};--fx:${w.fx};--v:${w.v}s"><div>${WOLKE(i % WOLKENFORM.length, w.l > 50)}</div></div>`).join("\n      ")}
       <div class="i-flocken"></div>
       ${band("i-huegel", bild("ferne"))}
       ${band("i-huegel2", bild("huegel"))}
       ${band("i-fern", bild("fern"))}
-      ${band("i-stadt", bild("tuerme") + BONI_SVG + bild("stadt"))}
+      ${band("i-stadt", bild("tuerme") + BONI_SVG + bild("stadt") + LEBEN)}
       ${band("i-ufer", bild("ufer"))}
       <div class="i-dunst"></div>
-      <div class="i-boden">${bild("wasser")}<svg viewBox="0 0 ${B} 50"><path class="w-ufer" d="M0 0H${B}V1.3H0Z"/><path class="w-ufer2" d="M0 1.3H${B}V3.4H0Z"/><path class="w-welle" d="${WASSER.blau}"/><path class="w-welle w-hell" d="${WASSER.weiss}"/>${SCHIFF}</svg></div>
-      <div class="i-kante"></div>
+      <div class="i-boden">${bild("wasser")}<svg viewBox="0 0 1280 50"><path class="w-welle" d="${WELLEN.blau}"/><path class="w-welle w-hell" d="${WELLEN.weiss}"/>${GLITZER}${SCHIFF}</svg></div>
       </div>
-      ${VOEGEL.map(v => `<div class="i-vogel" style="left:${v.l}%;top:${v.t}%;--g:${v.g};--x0:${v.x0};--y0:${v.y0};--d:${v.d}s;--v:${v.v}s;--fx:${v.fx};--fy:${v.fy}"><svg viewBox="0 0 32 13"><path d="M16 6.6C14.4 4.2 11.8 2.7 9 2.7C6 2.7 3.2 4 1 6.2C3.6 4.9 6.4 4.5 9 5C11.8 5.6 14.2 7.2 16 9.6C17.8 7.2 20.2 5.6 23 5C25.6 4.5 28.4 4.9 31 6.2C28.8 4 26 2.7 23 2.7C20.2 2.7 17.6 4.2 16 6.6Z"/></svg></div>`).join("\n      ")}
+      ${VOEGEL.map(v => `<div class="i-vogel" style="left:${v.l}%;top:${v.t}%;--g:${v.g};--x0:${v.x0};--y0:${v.y0};--d:${v.d}s;--v:${v.v}s;--fx:${v.fx};--fy:${v.fy}"><svg viewBox="0 0 32 13">${VOGEL}</svg></div>`).join("\n      ")}
     </div>
     <div class="i-titelplatz"><h1 class="i-titel"><span class="i-w">${buchstaben("Mainzer", 0)}</span> <br><span class="i-w">${buchstaben("Boniblatt", 7)}</span><b>.</b></h1></div>
     <p class="i-unter"><span>Deine tagesaktuelle Fachzeitung aus Mainz</span></p>

@@ -1,150 +1,299 @@
-// Fundstücke am Rheinufer, Teil 3 (für den Jahreskalender 2027): 50 weitere Szenen, Leute und Tiere.
+// Fundstücke am Rheinufer, Teil 3 (für den Jahreskalender 2027): Fastnacht, Sport, Straßenkunst und Buden.
 // Bauweise wie in ufer-szenen.mjs: um x = 0 gezeichnet, höchstens 16 breit, Boden bei y = 0.
-import { f, am, dreh, fahrt, hinher, figur, vogel, rad, TINTE, BUNT, HAUT, kreis, rechteck, L, F, E, schatten, amUfer, FUSS } from "./hilfen.mjs";
-import { geht, steht, ruhig, pendel, tretwerk, TRET, kurbelwerk, radler } from "./teile.mjs";
+import { f, am, dreh, fahrt, hinher, figur, armbild, beinbild, vogel, rad, rumpfband, rumpfform, misch, imSchatten, TINTE, HAUT, kreis, L, F, E, schatten, amUfer, FUSS } from "./hilfen.mjs";
+import { geht, steht, pendel, TRET, kurbelwerk, radler, ente, taube } from "./teile.mjs";
+import { tisch, glas, funkelstern } from "./dinge.mjs";
 
-const NOTE = "M0 0a.34 .25 0 1 1 -.02 -.3V-1.5l.8 -.2v.36l-.6 .16V0";
+const U = (b, innen, x = 0) => amUfer(schatten(b, x) + innen);
+const ROT = "#c8102e", BLAU = "#2f5fa8", GELB = "#efbf45", WEISS = "#fbf8f1";       // Fastnachtsfarben
+const sch = (c, o = .17) => imSchatten(c, o), li = (c, o = .25) => misch(c, "#fff3e2", o);
+const reihe = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join("");
+const brezel = (x, y, g = 1) => am(x, y, g, L("M0 .34Q-.8 .3 -.62 -.34Q-.42 -.78 0 -.3Q.42 -.78 .62 -.34Q.8 .3 0 .34M-.3 .28L.22 -.5M.3 .28L-.22 -.5", "#a8672a", .2) + L("M-.56 -.3Q-.4 -.62 -.06 -.34", "#cf9450", .07));
 
-const HERZ = "M0 .9C-.8 .3 -1 -.1 -1 -.4C-1 -.75 -.75 -1 -.45 -1C-.25 -1 -.1 -.88 0 -.7C.1 -.88 .25 -1 .45 -1C.75 -1 1 -.75 1 -.4C1 -.1 .8 .3 0 .9Z";
+// Gesicht von vorn, Mitte bei (0, 0), Halbmesser rund .6. zu: Augen geschlossen
+const gesicht = (haut, { zu = false, mund = "M-.17 .33Q0 .46 .17 .33" } = {}) => { const S = imSchatten(haut, .15);
+  return F("M-.24 .4H.24V.95Q0 1.12-.24 .95Z", S) + E(-.58, .03, .11, .15, S) + E(.58, .03, .11, .15, haut) + F("M-.57-.14C-.59-.56-.32-.7 0-.7C.32-.7 .59-.56 .57-.14C.57 .28 .32 .62 0 .64C-.32 .62-.57 .28-.57-.14Z", haut)
+    + F("M-.57-.14C-.59-.5-.4-.66-.2-.69C-.44-.3-.4 .3-.08 .63C-.36 .58-.57 .26-.57-.14Z", S, `opacity=".6"`) + E(-.32, .2, .13, .09, "#e2452f", `opacity=".16"`) + E(.34, .2, .13, .09, "#e2452f", `opacity=".16"`)
+    + (zu ? L("M-.34-.01Q-.23 .08-.12-.01M.12-.01Q.23 .08 .34-.01", TINTE, .055) : F(kreis(-.22, -.02, .06, .085) + kreis(.22, -.02, .06, .085), TINTE)) + L("M-.02 .12Q.06 .2 .07 .13" + mund, misch(haut, "#8a3a2e", .5), .05); };
+// Ein Glied von a über b nach c als Fläche, an jedem Gelenk mit eigener halber Breite
+const glied = (a, b, c, [r0, r1, r2], farbe) => { const n = (p, q) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; return [-(q[1] - p[1]) / l, (q[0] - p[0]) / l]; }, u = n(a, b), v = n(b, c), w = [(u[0] + v[0]), (u[1] + v[1])], lw = Math.hypot(...w) || 1, m = [w[0] / lw, w[1] / lw], k = Math.min(1.5, 1 / Math.max(.5, m[0] * u[0] + m[1] * u[1]));
+  const p = (q, e, r) => `${f(q[0] + e[0] * r)} ${f(q[1] + e[1] * r)}`; return F(`M${p(a, u, r0)}Q${p(b, m, r1 * k * 1.06)} ${p(c, v, r2)}A${r2} ${r2} 0 0 1 ${p(c, v, -r2)}L${p(b, m, -r1 * k)}L${p(a, u, -r0)}A${r0} ${r0} 0 0 1 ${p(a, u, r0)}Z`.replace(/Q(\S+ \S+) /, "L$1L"), farbe); };
 
-const FUNKEL = "M0 -1.6L.42 -.42L1.6 0L.42 .42L0 1.6L-.42 .42L-1.6 0L-.42 -.42Z";
+// ---- Schwellkopp ---- Kopf aus Pappmaché, um (0, 0), rund 5,6 breit und 6,4 hoch
+const SCHWELL = (() => { const H = "#edc09a", S = sch(H, .14), T = sch(H, .27), G = li(H, .45), HAAR = "#a85a2c";
+  const kappe = [["M-1.95-2.5L-2.15-3.75Q-1.7-4.05-1.2-4.16L-1.02-2.86Z", sch(BLAU, .12)], ["M-1.02-2.86L-1.2-4.16Q-.5-4.34 .1-4.3L.1-3.02Z", WEISS], ["M.1-3.02V-4.3Q.8-4.28 1.36-4.08L1.14-2.88Z", ROT], ["M1.14-2.88L1.36-4.08Q1.9-3.9 2.16-3.64L1.86-2.56Z", GELB]].map(([d, c]) => F(d, c)).join("");
+  return F("M-1.5-2.3C-2.7-2.3-3.2-1.2-2.9-.3C-3.3 .3-2.9 1.3-2.2 1.3L-1.2 .4Z", sch(HAAR, .18))
+    + F("M-2.45-.4C-2.6-2.2-1.5-3.1 .1-3.1C1.6-3.1 2.4-2.3 2.4-1.1C2.45-.7 2.7-.3 2.84 .3C3.05 1.2 2.86 2 2.2 2.62C1.7 3.1 1.1 3.3 .3 3.24C-1.2 3.2-2.1 2.3-2.32 1.1Z", H)
+    // Schatten hinten und unter dem Kinn, Stirnfalte; Papierlagen
+    + F("M-2.45-.4C-2.6-2.2-1.5-3.1 .1-3.1C-1.3-2.4-1.7-1.2-1.5 .4C-1.3 1.9-.4 2.7 1.3 3.14Q.9 3.28 .3 3.24C-1.2 3.2-2.1 2.3-2.32 1.1Z", S) + F("M.2 2.72Q1.3 3 2.26 2.3Q1.9 3.26 .7 3.24Q.3 3 .2 2.72Z", S)
+    + F("M-.9-1.9L.1-2.3L.3-1.8L-.7-1.5ZM-1.5 1.1L-.6 .8L-.5 1.5L-1.2 1.7Z", G, `opacity=".4"`)
+    // Ohr und Locken
+    + F("M-1.5-.5C-2.1-.9-2.5-.3-2.3 .3C-2.2 .9-1.8 1.1-1.4 .8Z", H) + L("M-1.66-.18Q-2.1-.3-2.02 .2Q-1.96 .5-1.72 .5", T, .13)
+    + F("M-.9-2.9C-2.2-3.1-3-2.2-2.72-1.5C-3.1-1.1-2.9-.5-2.3-.5C-2.1-.2-1.6-.3-1.56-.7C-1.1-.9-1.1-1.3-1.3-1.5C-.8-1.7-.5-2.2-.7-2.6Z", HAAR) + L("M-2.3-1.9Q-1.9-2.4-1.5-2.1M-2.4-1.1Q-2-1.5-1.7-1.2M-1.5-2.6Q-1.1-2.7-1-2.4", li(HAAR, .3), .12)
+    // Wangen
+    + E(.28, .75, .62, .5, "#dd6a56", `opacity=".55"`) + E(.36, .66, .36, .28, "#e88b74", `opacity=".6"`)
+    // Mund: weit offen, oben die Zahnreihe, dahinter schaut der Träger heraus
+    + F("M.1 1.14C.9 1.5 2.1 1.44 2.86 .8C2.98 1.9 2.3 2.72 1.5 2.7C.7 2.66 .2 2 .1 1.14Z", "#4a2428") + F("M.1 1.14C.9 1.5 2.1 1.44 2.86 .8Q2.9 1.2 2.78 1.56Q1.5 2 .22 1.66Q.1 1.4 .1 1.14Z", WEISS) + L("M.64 1.36V1.76M1.14 1.46V1.86M1.66 1.46V1.84M2.16 1.32V1.74M2.58 1.06V1.6", "#d8cfc2", .07)
+    + F("M.72 2.34Q1.5 2.06 2.24 2.28Q1.9 2.7 1.5 2.7Q1.06 2.68 .72 2.34Z", "#c9555a") + `<g class="fu-skp-aug">` + F(kreis(1.24, 2.08, .13, .1) + kreis(1.72, 2.06, .13, .1), "#f3e6d8") + F(kreis(1.28, 2.08, .06) + kreis(1.76, 2.06, .06), "#2c2a2e") + `</g>` + L("M.0 1.02Q.02 1.24 .14 1.34M2.96 .68Q2.98 .9 2.88 1", T, .14)
+    // Augen mit schweren Lidern, Brauen
+    + F(kreis(.66, -.86, .5, .62) + kreis(1.9, -.9, .42, .58), WEISS) + F(kreis(.86, -.76, .25, .3) + kreis(2.05, -.8, .22, .28), "#3f7aa0") + F(kreis(.9, -.74, .13, .16) + kreis(2.08, -.78, .12, .15), "#2c2a2e") + F(kreis(.97, -.86, .06) + kreis(2.14, -.9, .055), "#fff")
+    + F("M.14-.9C.14-1.3 .4-1.5 .68-1.5C.96-1.5 1.16-1.24 1.18-.94Q.66-1.26 .14-.9ZM1.46-.98C1.5-1.34 1.7-1.5 1.92-1.5C2.16-1.5 2.34-1.26 2.34-.94Q1.94-1.26 1.46-.98Z", S) + F("M-.02-1.74Q.5-2.36 1.2-1.86Q.6-2-.02-1.74ZM1.5-1.9Q2-2.3 2.5-1.72Q2-2 1.5-1.9Z", HAAR, `stroke="${HAAR}" stroke-width=".16" stroke-linejoin="round"`)
+    // Knollennase
+    + F("M1.2-.34C1.3-.7 1.66-.76 1.9-.5C2.6-.56 3.24-.1 3.14 .44C3.04 .98 2.4 1.1 1.94 .96C1.5 1.06 1.06 .86 1.06 .44C1.06 .1 1.16-.1 1.2-.34Z", "#dd8068") + F("M1.06 .44C1.06 .1 1.16-.1 1.2-.34C1.4 .2 1.9 .6 3.02 .74Q2.6 1.1 1.94 .96C1.5 1.06 1.06 .86 1.06 .44Z", "#c4634f") + F("M2.1-.28Q2.74-.34 2.84 .14Q2.5-.1 2.1-.28Z", "#f0a890")
+    // am Nacken ist die Farbe ab: darunter Zeitung
+    + F("M-1.72 1.6L-1.02 1.44L-.7 1.9L-.92 2.5L-1.5 2.3Z", "#efe9de") + L("M-1.46 1.72L-1.02 1.62M-1.42 1.92L-.94 1.81M-1.32 2.1L-.92 2.01M-1.2 2.28L-.96 2.22", "#8f877b", .07) + F("M-1.44 1.58L-1.06 1.49L-1.03 1.57L-1.42 1.66Z", ROT)
+    // Komiteemütze mit Schellen
+    + `<g transform="rotate(-7)">` + kappe + F("M-2.15-3.75Q-1.7-4.05-1.2-4.16L-1.02-2.86L-1.95-2.5L-2.02-2.94Z", "#213", `opacity=".14"`) + F("M-2.05-2.24Q0-3.24 1.96-2.3L1.9-2.7Q0-3.5-2.0-2.68Z", WEISS) + F("M-2.05-2.24Q0-3.24 1.96-2.3L1.95-2.4Q0-3.34-2.04-2.36Z", "#d8cfc2")
+    + F(kreis(-2.2, -3.72, .24) + kreis(2.2, -3.6, .24), "#d9a52e") + F(kreis(-2.12, -3.8, .08) + kreis(2.28, -3.68, .08), "#fbe9b4") + `</g>`; })();
+const KRAUSE = (() => { const n = 9, d = reihe(n, i => `A.34 .36 0 0 1 ${f(-1.9 + (i + 1) * 3.8 / n)} ${f(-.1 + .34 * Math.sin((i + 1) / n * Math.PI))}`); return F(`M-1.9-.1${d}Q0-.75-1.9-.1Z`, WEISS) + L(reihe(n - 1, i => `M${f(-1.9 + (i + 1) * 3.8 / n)} ${f(-.1 + .34 * Math.sin((i + 1) / n * Math.PI))}L${f((-1.9 + (i + 1) * 3.8 / n) * .7)}-.3`), "#cfc6bb", .09); })();
 
-const auf = (innen, { d = 4, v = 0, x = .6, h = -4, o = .9 } = {}) => `<g class="fu-auf" style="--d:${d}s;--v:${v}s;--x:${x}px;--h:${h}px;--o:${o}">${innen}</g>`;
+// ---- Gardist ---- Dreispitz und Trommel
+const DREISPITZ = am(.08, -4.66, 1, // Federbusch hinten, dann Hut
+  F("M.3-1C.1-1.8-.5-2.3-.2-3C.1-3.3 .5-3.1 .6-2.7C.8-2.1 .7-1.5 .52-1Z", WEISS) + F("M.3-1C.1-1.8-.5-2.3-.2-3Q-.1-3.1 .04-3.14C-.16-2.5 .3-1.7 .4-1Z", "#d9d4d3") + F("M.3-1Q.22-1.3 .07-1.6Q.4-1.72 .68-1.55Q.62-1.24 .52-1Z", ROT)
+  + F("M-.62-.5C-.6-1-.2-1.2 .1-1.2C.5-1.2 .7-.9 .72-.5Z", "#2f3340") + F("M-1.16-.66C-.8-.36-.3-.24 .1-.26C.6-.26 1.1-.38 1.42-.72C1.1-.8 .86-.98 .5-1.22C.2-1.4-.1-1.34-.34-1.16C-.6-.96-.84-.8-1.16-.66Z", "#3a3f4e") + F("M-1.16-.66C-.8-.36-.3-.24 .1-.26C.6-.26 1.1-.38 1.42-.72C1-.5 .5-.46 .1-.46C-.4-.46-.8-.5-1.16-.66Z", "#272a35")
+  + L("M-1.16-.66C-.84-.8-.6-.96-.34-1.16C-.1-1.34 .2-1.4 .5-1.22C.86-.98 1.1-.8 1.42-.72", GELB, .1) + F(kreis(.44, -.86, .19), WEISS) + F(kreis(.44, -.86, .11), ROT));
+const TROMMEL = `<g transform="translate(1.72 -1.72) rotate(14)">` + F("M-.82-.62V.62A.82 .24 0 0 0 .82 .62V-.62Z", BLAU) + F("M-.82-.62V.62Q-.7 .78-.4 .83V-.45Z", sch(BLAU, .22)) + F("M-.76 .66L-.52-.46L-.27 .78L0-.4L.27 .8L.54-.46L.76 .68Q0 1-.76 .66Z", ROT) + L("M-.76 .6L-.52-.44L-.27 .74L0-.38L.27 .74L.54-.44L.76 .6", WEISS, .07)
+  + F("M-.88-.7V-.46A.88 .25 0 0 0 .88-.46V-.7ZM-.88 .46V.68A.88 .25 0 0 0 .88 .68V.46A.88 .25 0 0 1-.88 .46Z", "#d9a52e") + F("M-.88-.7V-.46Q-.7-.3-.4-.24V-.5ZM-.88 .46V.68Q-.7 .84-.4 .9V.68Q-.7 .62-.88 .46Z", "#b3832a") + E(0, -.7, .88, .25, "#d9a52e") + E(0, -.71, .78, .2, "#f6efe0") + `</g>`;
 
-const wipp = (innen, d = 1.2, h = -.3, v = 0) => `<g class="fu-wipp" style="--d:${d}s;--h:${h}px;--v:${v}s">${innen}</g>`;
+// ---- Hüpfkästchen ---- Weg und Sprung laufen getrennt, damit der Bogen stimmt: vier Sprünge hin, umdrehen, vier zurück
+const HKW = 1.5, HK = (() => { let k = ""; const N = 4, W = HKW / 1.2;
+  for (let i = 0; i < 2 * N; i++) { const vor = i < N, a = vor ? i * W : (2 * N - i) * W, b = vor ? (i + 1) * W : (2 * N - i - 1) * W, s = vor ? 1 : -1, p = i * 12.5, z = x => `{transform:translate(${f(x)}px,0) scale(${s},1)}`;
+    k += `${f(p)}%,${f(p + 4.5)}%${z(a)}${f(p + 12.49)}%${z(b)}`; }
+  return `.fu-hkk{animation:fu-hkk 7.2s linear infinite}@keyframes fu-hkk{${k}100%{transform:translate(0px,0) scale(1,1)}}
+.fu-hkk-h{transform-box:view-box;transform-origin:0 0;animation:fu-hkk-h .9s linear infinite}@keyframes fu-hkk-h{0%{transform:translate(0,0) scale(1.03,.95)}16%{transform:translate(0,0) scale(1,1)}36%{transform:translate(0,0) scale(.99,1.02);animation-timing-function:cubic-bezier(.33,.67,.67,1)}68%{transform:translate(0,-1px) scale(1,1);animation-timing-function:cubic-bezier(.33,0,.67,.33)}100%{transform:translate(0,0) scale(1.03,.95)}}
+.fu-hkk-t{animation:fu-hkk-t .9s ease-in-out infinite}@keyframes fu-hkk-t{0%,20%{transform:rotate(0deg)}60%{transform:rotate(-26deg)}88%{transform:rotate(-70deg)}100%{transform:rotate(0deg)}}`; })();
 
-const huepf = (innen, d = 2, h = -1, v = 0, x = 0) => `<g class="fu-huepf" style="--d:${d}s;--h:${h}px;--x:${x}px;--v:${v}s">${innen}</g>`;
+// ---- Kreidebild ---- Kniet am Boden und malt: der Oberkörper ist um die Hüfte gekippt; kn() rechnet einen Punkt der Szene in dessen Maße um
+const KN = { x: -.72, y: -1.02, w: 50 }, kn = (x, y) => { const a = -KN.w * Math.PI / 180, p = x - KN.x, q = y - KN.y; return [f(p * Math.cos(a) - q * Math.sin(a)), f(p * Math.sin(a) + q * Math.cos(a) - 2.05)]; };
+const kniet = (o, hose, schuh) => F("M-1.9-.5C-1.9-.2-1.75 0-1.5 0H-1.2L-1.24-.42Z", schuh) + F("M-1.4-.42C-.8-.5-.2-.5 .2-.5Q.56-.46 .54-.2Q.5 0 .2 0H-1.4Z", sch(hose, .2)) + F("M-1.16-1.5C-.8-1.72-.3-1.5-.1-1.16L.56-.34Q.6-.04 .3-.02Q0 0-.3-.2L-1.1-.56Q-1.4-1.1-1.16-1.5Z", hose) + F("M-1.3-.9Q-1.1-.6-.8-.56Q-.2-.42 .5-.1Q.4 0 .3-.02Q0 0-.3-.2L-1.1-.56Q-1.24-.76-1.3-.9Z", sch(hose, .2))
+  + `<g transform="translate(${KN.x} ${KN.y}) rotate(${KN.w}) translate(0 2.05)">${figur({ hose, schatten: false, beine: "", ...o })}</g>`;
+// Der Mainzer Dom in Kreide, Blick von Süden: links die Westgruppe, rechts die Ostgruppe. Grundlinie y = 0, x 0 … 7
+const KREIDEDOM = (() => { const R = "#dd9a88", RS = "#bb7468", DA = "#9aa6c0", DS = "#7c88a4", W = "#fffdf6";
+  const spitz = (x, b, y, h) => `M${f(x - b)} ${y}L${x} ${f(y - h)}L${f(x + b)} ${y}Z`, turm = (x, b, y) => `M${f(x - b)} 0V${y}H${f(x + b)}V0Z`;
+  // Strichlagen: schräg, ungleich lang, sie halten sich nicht an den Rand
+  const lage = (x0, x1, y0, y1, n, c, w = .1) => L(reihe(n, i => { const x = x0 + (i + .5) * (x1 - x0) / n; return `M${f(x - .2)} ${f(y0 + (i * 7 % 5) * .07 - .12)}L${f(x + .2)} ${f(y1 - (i * 3 % 4) * .08 + .1)}`; }), c, w);
+  const west = F(turm(.5, .26, -2.5) + turm(2.3, .26, -2.5) + turm(1.4, .62, -2.9) + "M.1 0V-1.5H2.9V0ZM2.9 0V-1.15H5.1V0Z", R) + F("M.24 0V-2.5H.42V0ZM2.04 0V-2.5H2.22V0ZM.78-1.5V-2.9H1.1V-1.5ZM.1 0V-1.5H.24V0ZM2.9 0V-1.15H3.1V0Z", RS) + F(spitz(.5, .32, -2.5, .95) + spitz(2.3, .32, -2.5, .95) + "M.7-2.9C.8-3.3 1.1-3.4 1.16-3.6V-3.9H1.64V-3.6C1.7-3.4 2-3.3 2.1-2.9ZM2.7-1.15L2.9-1.95H5.1V-1.15Z" + spitz(1.4, .3, -3.9, 1.05), DA) + F("M.7-2.9C.8-3.3 1.1-3.4 1.16-3.6V-3.9H1.3V-2.9ZM.18-2.5L.5-3.45L.44-2.5ZM1.98-2.5L2.3-3.45L2.24-2.5Z", DS)
+    + lage(.25, 2.9, 0, -1.45, 9, "#eec0b0") + lage(3.1, 5, 0, -1.05, 7, "#eec0b0") + lage(.85, 1.95, -1.6, -2.8, 4, "#eec0b0", .09) + lage(3, 5, -1.2, -1.9, 6, "#bcc6d8", .09)
+    + L("M1.16-2.6V-2.25M1.4-2.6V-2.25M1.64-2.6V-2.25M.5-2.1V-1.8M2.3-2.1V-1.8M1-1V-.5M1.5-1V-.5M2-1V-.5M3.3-.9V-.7M3.8-.9V-.7M4.3-.9V-.7M4.8-.9V-.7M3.3-.38V-.14M3.8-.38V-.14M4.3-.38V-.14M4.8-.38V-.14", "#84525a", .14);
+  const ost = F(turm(5.06, .2, -2.3) + turm(6.5, .2, -2.3) + turm(5.78, .5, -2.3) + "M4.9 0V-1.4H6.7V0Z", R) + F(spitz(5.06, .26, -2.3, .7) + spitz(6.5, .26, -2.3, .7) + "M5.2-2.3Q5.4-3.1 5.78-3.3Q6.16-3.1 6.36-2.3Z", DA) + lage(5, 6.65, 0, -2.1, 6, "#eec0b0");
+  // Umriss aus freier Hand: die Striche laufen über die Ecken hinaus, Achsen und Grundlinie bleiben stehen
+  const umriss = L("M-.3 .03H7.3M.1 .1V-1.6M-.1-1.5H2.96M.24-1.5V-2.5L.5-3.5L.8-2.4V-1.5M.76-2.9H2.06M.74-2.8Q.9-3.3 1.14-3.5V-3.96L1.4-5L1.68-3.94V-3.5Q2-3.3 2.08-2.8M2.02-1.5V-2.44L2.3-3.5L2.58-2.44V-1.5M1.4-4.96V-5.4M1.27-5.24H1.53M2.64-1.15L2.9-2H5.2M2.6-1.14H5.2M4.86 .1V-2.34L5.06-3.1L5.28-2.2M4.76-2.3H6.84M5.22-2.3Q5.4-3.1 5.78-3.36Q6.2-3.1 6.34-2.3M6.28-2.2L6.5-3.06L6.72-2.2V.1M4.8-1.4H6.86M5.28-1.4V-2.3M6.28-1.4V-2.3M5.5-1V-.5M5.8-1V-.5M6.1-1V-.5M5.56-2V-1.7M5.78-2V-1.7M6-2V-1.7", W, .075) + L("M5.78 .2V-4M1.4-5.4V-5.7M4.6-3.34H7", W, .05, `opacity=".7"`);
+  // Himmel in schrägen Strichen, die über den Rand hinauslaufen, darin die aufgehende Sonne
+  const hoch = [1.9, 2.9, 3.7, 4.6, 4.5, 4, 3.6, 3.9, 4.1, 3.5, 2.9, 2.1], himmel = F("M-.5-.1L-.1-1.7L.5-3L1.1-3.5L1.5-4.4L2.3-4.3L3-3.7L4-3.5L5-3.9L5.9-3.3L6.7-2.6L7.3-.1Z", "#bdd5de") + [["#a9c8d6", 0, .1], ["#d9e8eb", .3, .08]].map(([c, v, w]) => L(reihe(12, i => { const x = -.1 + i * .6 + v; return `M${f(x - .3)} ${f(-.5 - (i * 5 % 7) * .2)}L${f(x + .22)} ${f(-hoch[i] - (i * 3 % 4) * .1 + v)}`; }), c, w)).join("")
+    + F("M2.5-1.3C2.5-2.3 3.1-2.86 3.95-2.84C4.8-2.84 5.36-2.2 5.36-1.3Z", "#d9606a") + L("M2.76-1.5L3.2-2.5M3.3-1.3L3.98-2.7M4-1.3L4.66-2.62M4.7-1.3L5.16-2.1", "#eb9a96", .1);
+  return { himmel, west, ost, umriss }; })();
 
-const U = (b, innen) => amUfer(schatten(b) + innen);
+// ---- Lastenrad ---- Kiste vorn, Rahmen nach unten gekröpft; Sattel, Lenker und Tretlager passen zu radler()
+const KIND = (x, y, { haut, haar, mantel, helm, schlaeft }, g = .74) => am(x, y, g, F("M-1 1.9C-1 1.1-.8 .8-.4 .7L-.26 .2H.2V.74C.66 .8 .82 1.2 .84 1.9Z", sch(haut)) + F("M-1 1.9C-1 1.1-.8 .8-.4 .7Q-.1 1 .2 .74C.66 .8 .82 1.2 .84 1.9Z", mantel) + F("M-1 1.9C-1 1.1-.8 .8-.4 .7C-.6 1-.5 1.5-.5 1.9Z", sch(mantel))
+    + F("M-.5-.3H.52C.56 0 .6 .04 .7 .12Q.76 .22 .62 .25C.66 .5 .5 .64 .34 .62C.1 .6-.1 .46-.2 .26Z", haut) + F("M-.64-.3H.24Q.1-.1 .06 .12L-.12-.06Q-.3 0-.24 .2Q-.26 .36-.4 .42Q-.66 .2-.64-.3Z", haar) + E(-.1, .08, .1, .13, sch(haut)) + E(.34, .22, .13, .09, "#e2452f", `opacity=".16"`) + L("M-.26-.3L.04 .32L.3 .62", "#4a4540", .05)
+    + (schlaeft ? L("M.3-.02Q.4 .06 .5-.02", TINTE, .06) + E(.52, .42, .06, .07, "#8a3a3a") : F(kreis(.4, -.03, .065, .09), TINTE) + L("M.44 .4Q.56 .44 .62 .34", "#a5624e", .05))
+    + F("M-.8-.16C-.9-.7-.5-1.02 .02-1.02C.48-1.02 .78-.74 .8-.32Q.2-.42-.5-.06Q-.72 0-.8-.16Z", helm) + F("M-.8-.16C-.9-.7-.5-1.02 .02-1.02C-.4-.86-.6-.56-.42-.1L-.5-.06Q-.72 0-.8-.16Z", sch(helm)) + F("M-.3-.44Q-.3-.76 .04-.86L-.1-.5ZM.12-.54Q.14-.76 .36-.82L.36-.56Z", sch(helm, .45)));
+const lastenrad = (() => { const HOLZ = "#cda06a", HS = sch(HOLZ), M = "#3f6f86", MS = sch(M, .22);
+  return rad(-1.45, -1, .95, { d: .7 }) + rad(4.75, -.68, .66, { d: .49 }) + L("M-2.55-.95C-2.55-1.64-2.07-2.13-1.45-2.13C-1.1-2.13-.77-1.98-.55-1.68M3.98-.95C4.06-1.44 4.4-1.6 4.8-1.58C5.2-1.56 5.5-1.3 5.6-.98", MS, .13) + F("M-2.66-1.5L-2.5-1.58L-2.44-1.3L-2.62-1.24Z", "#d6243a")
+    + L("M-1.45-1.1L.05-1.27M-1.45-.9L.05-.83", "#6b645a", .05) + L("M.05-1.05L-1.45-1L-.42-2.3M1.3-.7L1.5-.16M1.5-.14H1.24", MS, .11)
+    // langer, tiefer Holm zur vorderen Gabel
+    + L("M.05-1.05L-.44-2.42M-.37-2.2C.2-2.1 .7-1.7 1.14-1.1M.05-1.05Q.5-.64 1.3-.62H3.6Q4-.66 4.16-1.1L4.3-1.9", M, .19) + L("M4.34-2.06L4.24-1.7C4.34-1.3 4.5-1 4.75-.68", M, .14) + L("M1.14-1.1L.98-2.56", M, .17) + L("M1.2-.9L1.5-.46H4.2L4.7-.66", "#8d867b", .06)
+    + L("M-.44-2.4L-.47-2.56M.98-2.55L.9-2.86C1.1-2.92 1.35-2.86 1.6-2.96", "#a9a59d", .1) + F("M-.92-2.66C-.8-2.72-.6-2.66-.36-2.68C-.2-2.69-.06-2.68 .02-2.62C-.1-2.55-.3-2.54-.5-2.48C-.7-2.42-.94-2.48-.92-2.66Z", TINTE) + L("M1.14-2.99L1.56-2.98", TINTE, .15)
+    // hintere Kistenwand, Kinder: eins schläft, eins hält das Windrad
+    + F("M1.62-2.5H4.2L4.1-2.2H1.7Z", sch(HOLZ, .42))
+    + `<g transform="rotate(-20 2.2 -2.3)">` + KIND(2.24, -3.3, { haut: HAUT[1], haar: "#3a2a20", mantel: "#d9a441", helm: "#7fb0a0", schlaeft: 1 }) + `</g>`
+    + KIND(3.4, -3.42, { haut: HAUT[0], haar: "#a8622e", mantel: "#5f93b8", helm: "#d8485a" }) + L("M4.34-2.9L4.5-4", "#b98a55", .08) + armbild({ von: [3.62, -2.68], bis: [4.34, -2.94], mantel: "#5f93b8", haut: HAUT[0], lang: .56 })
+    + dreh("fu-dreh", 4.5, -4.04, [ROT, GELB, BLAU, WEISS].map((c, i) => `<g transform="rotate(${i * 90} 4.5 -4.04)">` + F("M4.5-4.04V-4.84Q4.94-4.74 5.02-4.4Z", c) + F("M4.5-4.04L5.02-4.4Q4.84-4.18 4.5-4.04Z", sch(c, .2)) + `</g>`).join("") + F(kreis(4.5, -4.04, .1), "#8a5f38"), "--d:1.5s")
+    // Kiste aus Holz
+    + F("M1.52-2.5H4.28L4-.78H1.78Z", HOLZ) + F("M1.52-2.5H2L2.16-.78H1.78ZM1.72-1.1H4.05L4-.78H1.78Z", HS) + L("M1.6-1.94H4.18M1.68-1.4H4.1", sch(HOLZ, .28), .05) + L("M1.5-2.5H4.3", li(HOLZ, .5), .15) + F(kreis(2.98, -1.67, .34), WEISS) + F("M2.72-1.56A.26 .26 0 0 1 3.24-1.56Z", ROT) + F("M4.3-2.1L4.56-2.16Q4.64-2.02 4.56-1.88L4.3-1.92Z", "#fff0b8")
+    + F(kreis(-1.45, -1, .14) + kreis(4.75, -.68, .11), TINTE) + kurbelwerk; })();
 
-const tisch = (x, b = 2.4, h = 2.6, farbe = "#9a6e44") => F(rechteck(x - b / 2, -h, b, .28), farbe) + L(`M${f(x - b / 2 + .3)} ${f(-h + .2)}V0M${f(x + b / 2 - .3)} ${f(-h + .2)}V0`, "#5f564c", .2);
+// ---- Blumen ----
+const BL = (x, y, r, n = 5) => reihe(n, i => { const a = i * 2 * Math.PI / n - 1.57; return kreis(x + Math.cos(a) * r * .58, y + Math.sin(a) * r * .58, r * .47); });
+// Viele Blüten sparsam: jedes Blütenblatt ist ein Punkt mit runden Enden
+const PKT = (x, y) => `M${f(x)} ${f(y)}h0`, BP = (x, y, r, n = 5) => reihe(n, i => { const a = i * 2 * Math.PI / n - 1.57; return PKT(x + Math.cos(a) * r * .58, y + Math.sin(a) * r * .58); });
+// Eimer mit Strauß: Standpunkt (x, y), art bestimmt Blüte und Farbe
+const eimer = (x, y, art, farbe, g = 1) => { const p = { rund: [[-.42, -1.42], [0, -1.72], [.42, -1.4], [-.2, -1.16], [.24, -1.1]], tulpe: [[-.44, -1.5], [-.1, -1.8], [.26, -1.74], [.5, -1.36], [.04, -1.36]], sonne: [[-.36, -1.72], [.38, -1.6], [.04, -2.3]], rispe: [[-.46, -1.5], [-.2, -1.86], [.08, -2], [.34, -1.8], [.54, -1.42]] }[art], S = sch(farbe, .17);
+  const bl = { rund: () => L(p.map(([a, b]) => BP(a, b, .31)).join(""), farbe, .3) + L(p.map(q => PKT(...q)).join(""), farbe === WEISS ? "#e0b043" : li(farbe, .6), .18), sonne: () => L(p.map(([a, b]) => BP(a, b, .5, 9)).join(""), farbe, .24) + L(p.map(q => PKT(...q)).join(""), farbe, .6) + L(p.map(q => PKT(...q)).join(""), "#6b4a30", .36),
+    tulpe: () => F(p.map(([a, b]) => `M${f(a - .17)} ${f(b - .24)}q.1 .1 .17-.04q.08 .14 .17 .04q.09 .4-.17 .42q-.26-.02-.17-.42Z`).join(""), farbe) + F(p.map(([a, b]) => `M${f(a - .17)} ${f(b - .24)}q.1 .24 .17 .42q-.26-.02-.17-.42Z`).join(""), S),
+    rispe: () => L(p.map(([a, b]) => PKT(a, b - .22) + PKT(a * .97, b - .04) + PKT(a * .92, b + .14) + PKT(a * .86, b + .3)).join(""), farbe, .22) + L(p.map(([a, b]) => PKT(a * .97 - .05, b + .02) + PKT(a * .9 - .05, b + .22)).join(""), S, .1) }[art]();
+  return am(x, y, g, L(p.map(([a, b]) => `M${f(a * .3)}-.6L${a} ${b}`).join(""), "#6f9a5c", .08) + `<use href="#fu-blu-laub"/>` + bl + `<use href="#fu-blu-topf"/>`); };
 
-const hocker = x => F(rechteck(x - .7, -2.1, 1.4, .22), "#8a5f38") + L(`M${f(x - .5)} -1.9V0M${f(x + .5)} -1.9V0`, "#5f564c", .18);
-
-const bude = (x, b, h, wand, dach, streif, wh = h * .46) => F(rechteck(x - b / 2, -wh, b, wh), wand) + F(`M${f(x - b / 2 - .5)} ${f(-h + .9)}L${f(x - b / 2 + .3)} ${-h}H${f(x + b / 2 - .3)}L${f(x + b / 2 + .5)} ${f(-h + .9)}Z`, dach)
-  + F(Array.from({ length: Math.floor(b / 1.4) }, (_, i) => `M${f(x - b / 2 - .3 + i * 1.4 + .35)} ${f(-h + .9)}L${f(x - b / 2 + i * 1.4 + .75)} ${-h}h.7L${f(x - b / 2 - .3 + i * 1.4 + 1.05)} ${f(-h + .9)}Z`).join(""), streif) + L(`M${f(x - b / 2 + .2)} ${f(-h + .9)}V${f(-wh)}M${f(x + b / 2 - .2)} ${f(-h + .9)}V${f(-wh)}`, "#8a7d6e", .18);
-
-const ball = (x, y, r, farbe = "#fdfcf9") => `<circle cx="${x}" cy="${y}" r="${r}" fill="${farbe}" stroke="${TINTE}" stroke-width=".06"/>`;
-
-const noten = (x, y) => auf(am(x, y, .7, F(NOTE, "#5f564c")), { d: 3.4, h: -3, x: .8 }) + auf(am(x + .9, y + .2, .6, F(NOTE, "#5f564c")), { d: 3.4, v: -1.6, h: -3.2, x: -.5 });
-
-const kind = (x, o = {}, kl = "", stil = "") => steht(x, o, .95, kl, stil);
-
-const brezel = (x, y, g = 1, farbe = "#a8672a") => am(x, y, g, L("M0 .34Q-.8 .3 -.62 -.34Q-.42 -.78 0 -.3Q.42 -.78 .62 -.34Q.8 .3 0 .34M-.3 .28L.22 -.5M.3 .28L-.22 -.5", farbe, .17));
-
-// Sitzt auf dem Boden, die Beine nach vorn ausgestreckt
-const sitzt = (x, o = {}, g = 1.25, kreuz = false) => { const s = o.s || 1, hose = o.hose || "#4b5261";
-  return am(x, f(2.05 * g - .46), g, figur({ schatten: false, hose, ...o, beine: kreuz
-    ? L(`M${f(-.2 * s)} -2.05L${f(1.02 * s)} -2.26L${f(.34 * s)} -1.9`, hose, .46, `stroke-linejoin="round"`) + E(.24 * s, -1.86, .34, .16, o.schuh || TINTE)
-    : L(`M${f(-.2 * s)} -2.05H${f(2 * s)}`, hose, .5) + E(2.2 * s, -2.15, .17, .36, TINTE) })); };
-
-// Hockt und beugt sich vor, eine Hand am Boden (Blick nach rechts)
-const hockt = (x, o = {}, g = .95) => { const hose = o.hose || "#4b5261";
-  return am(x, f(1.5 * g), g, `<g transform="rotate(25 0 -2.05)">` + figur({ schatten: false, hose, armV: [1.44, -2.5], ...o,
-    beine: L("M0 -2.05L.58 -2.7L.59 -1.85", hose, .5) + E(.74, -1.84, .42, .17, o.schuh || TINTE, `transform="rotate(-25 .59 -1.85)"`) }) + `</g>`); };
-
-// Einrad: die Füße laufen auf den Pedalen mit
-const EINRAD = tretwerk("ein", [0, -.27], [0, -2.05], .27, 1.06);
-
-// Lastenrad (Kiste vorn) und Rikscha (Kabine hinten) – beide mit dem Tretwerk des Fahrrads, der Fahrer kommt aus radler()
-const lastenrad = (d = .7) => rad(-1.45, -1, .95, { d }) + rad(4.3, -.66, .66, { d: f(d * .7) }) + F(kreis(-1.45, -1, .13) + kreis(4.3, -.66, .1), TINTE)
-  + L("M.05 -1.05L-1.45 -1", "#5f564c", .09) + L("M-1.45 -1L-.45 -2.25L.05 -1.05M-.45 -2.25H1.04M.05 -1.05L1.3 -.72H3.5L4.3 -.66", "#3d3934", .2) + L("M1.12 -2.95L1.3 -.76M3.5 -.72L3.95 -1.6", "#3d3934", .14)
-  + L("M-.52 -2.25L-.4 -2.47", "#5f564c", .12) + L("M-.78 -2.5h.7", TINTE, .26) + L("M.86 -2.99h.62", TINTE, .22)
-  + `<circle cx="2.15" cy="-2.62" r=".4" fill="${HAUT[0]}"/><circle cx="3.05" cy="-2.62" r=".4" fill="${HAUT[3]}"/><circle cx="2.34" cy="-2.6" r=".05" fill="${TINTE}"/><circle cx="3.24" cy="-2.6" r=".05" fill="${TINTE}"/>`
-  + F("M1.73 -2.7a.42 .44 0 0 1 .84 0Z", "#f4c542") + F("M2.63 -2.7a.42 .44 0 0 1 .84 0Z", "#e9506b")
-  + F("M1.5 -2.2H3.7L3.45 -.8H1.7Z", "#5f8fb5") + F("M1.5 -2.2H3.7l-.06 .34H1.53Z", "#4a7399") + F("M2.9 -1.86h.74L3.45 -.8H3.1Z", "#000", `opacity=".08"`) + kurbelwerk;
-
-const rikscha = (d = 1.05) => rad(1.45, -1, .95, { d }) + F(kreis(1.45, -1, .13), TINTE)
-  + L("M-.45 -2.25H.9L1.45 -1M-.45 -2.25L.05 -1.05L.9 -2.25M.9 -2.25L1.12 -2.95M.05 -1.05L-1.6 -1.3", "#3d3934", .2) + L("M-.52 -2.25L-.4 -2.47", "#5f564c", .12) + L("M-.78 -2.5h.7", TINTE, .26) + L("M.86 -2.99h.62", TINTE, .22)
-  + L("M-4.55 -3V-4.7M-1.75 -3V-4.7", "#857d70", .12) + F("M-5 -4.6Q-3.15 -5.6 -1.3 -4.6L-1.6 -4.25H-4.7Z", "#f4c542") + F("M-5 -4.6Q-4.1 -5.1 -3.15 -5.2L-3.3 -4.25H-4.7Z", "#000", `opacity=".07"`) + L("M-4.7 -4.25q.39 .3 .78 0t.78 0t.78 0t.76 0", "#e0b032", .1)
-  + F("M-4.4 -3.4Q-4.4 -3.7 -4.1 -3.7H-3.5Q-3.2 -3.7 -3.2 -3.4V-2.6H-4.4Z", "#6fb0e6") + F("M-3 -3.4Q-3 -3.7 -2.7 -3.7H-2.1Q-1.8 -3.7 -1.8 -3.4V-2.6H-3Z", "#8ccf7e")
-  + `<circle cx="-3.76" cy="-4.08" r=".45" fill="#6b4a2e"/><circle cx="-3.7" cy="-4.04" r=".42" fill="${HAUT[1]}"/><circle cx="-2.36" cy="-4.08" r=".45" fill="#c9c2b8"/><circle cx="-2.3" cy="-4.04" r=".42" fill="${HAUT[2]}"/><circle cx="-3.5" cy="-4.06" r=".05" fill="${TINTE}"/><circle cx="-2.1" cy="-4.06" r=".05" fill="${TINTE}"/>`
-  + F("M-4.8 -3H-1.5V-1.6Q-1.5 -1.2 -1.9 -1.2H-4.4Q-4.8 -1.2 -4.8 -1.6Z", "#d6243a") + F("M-4.8 -3H-1.5v.3H-4.8Z", "#b01d30") + L("M-4.45 -1.62A1.16 1.16 0 0 1 -2.15 -1.62", "#b01d30", .16)
-  + rad(-3.3, -1, .95, { d }) + F(kreis(-3.3, -1, .13), TINTE) + kurbelwerk;
-
-// Hüpfkästchen: vier Sprünge hin, umdrehen, vier Sprünge zurück (Weg und Sprung laufen getrennt, damit der Bogen stimmt)
-const HK = (() => { let k = ""; const N = 4, W = 1.2 / .95;
-  for (let i = 0; i < 2 * N; i++) { const vor = i < N, a = vor ? i * W : (2 * N - i) * W, b = vor ? (i + 1) * W : (2 * N - i - 1) * W, s = vor ? 1 : -1, p = i * 12.5;
-    k += `${f(p)}%{translate:${f(a)}px 0;scale:${s} 1}${f(p + 3.75)}%{translate:${f(a)}px 0;scale:${s} 1}${f(p + 12.49)}%{translate:${f(b)}px 0;scale:${s} 1}`; }
-  return `.fu-hkk{animation:fu-hkk 6.4s linear infinite}@keyframes fu-hkk{${k}100%{translate:0px 0;scale:1 1}}
-.fu-hkk-h{animation:fu-hkk-h .8s linear infinite}@keyframes fu-hkk-h{0%,30%{translate:0 0;animation-timing-function:cubic-bezier(.33,.67,.67,1)}65%{translate:0 -1px;animation-timing-function:cubic-bezier(.33,0,.67,.33)}100%{translate:0 0}}`; })();
+// Kürzer schreiben: keine führenden Nullen, kein Abstand vor dem Minus, runde Strichenden einmal für das ganze Stück
+const knapp = s => `<g stroke-linecap="round" stroke-linejoin="round">${s.replaceAll(' stroke-linecap="round" stroke-linejoin="round"', "").replace(/stroke-width="0\./g, 'stroke-width=".').replace(/ d="([^"]+)"/g, (_, d) => ` d="${d.replace(/(^|[^\d.])0\.(?=\d)/g, "$1.").replace(/(^|[^\d.])0\.(?=\d)/g, "$1.").replace(/ -/g, "-").replace(/([A-Za-z]) /g, "$1").replace(/(\.\d+) (?=\.)/g, "$1")}"`)}</g>`;
 
 export default [
-  // Mainzer Schwellkopp
+  // Mainzer Schwellkopp: Träger unter einem riesigen Kopf aus Pappmaché. Im Mund sieht man ihn herausschauen.
   { n: "schwellkopp", ort: "ufer", platz: "ufer-weg", zeit: "w", stufe: 3, spiegeln: true,
-    bild: hinher(wipp(am(0, 0, 1.3, figur({ mantel: "#2f5fb5", hose: "#c8102e", kopf: "glatze", haut: "#f0c9a8", armV: [1.1, -2.2], armH: [-1.1, -2.2], gehen: true, vorn: F("M-.5 -3.98h1v.3h-1Z", "#fdfcf9") }), "fu-geht", "--takt:.6s")
-      + E(-2.2, -7.4, .42, .62, "#e3b392") + E(.1, -7.6, 2.5, 2.9, "#f0c9a8") + F("M-2.2 -8.6Q.1 -11.6 2.5 -8.6Q.2 -9.4 -2.2 -8.6Z", "#6b4a2e") + E(1.2, -7.9, .28, .36, "#fdfcf9") + `<circle cx="1.3" cy="-7.9" r=".14" fill="${TINTE}"/>` + L("M.8 -8.5Q1.2 -8.7 1.6 -8.5", "#6b4a2e", .14)
-      + E(2.3, -7.2, .7, .5, "#e9a58c") + L("M.6 -6Q1.5 -5.3 2.2 -6.1", "#a8472b", .2) + E(.2, -6.7, .5, .36, "#e9506b", 'opacity=".5"'), .6, -.25), { von: 520, bis: 574, d: 60, y: FUSS }) },
-  // Gardist mit Trommel
+    bild: hinher(am(0, 0, 1.2, figur({ mantel: BLAU, hose: ROT, kopf: "glatze", haut: WEISS, armV: [1.34, -2.7], armH: [-1.3, -2.75], schwung: true, gehen: true, schuh: "#4a3a30",
+        vorn: F(kreis(.3, -3.3, .1) + kreis(.3, -2.8, .1) + kreis(.3, -2.3, .1), GELB) }), "fu-geht", "--fg:1.2;--takt:.6s")
+      + dreh("fu-pendel", 0, -4.9, am(-.1, -4.75, 1, KRAUSE) + am(-.1, -7.66, .88, SCHWELL), "--w:2.4deg;--d:.6s"), { von: 520, bis: 574, d: 60, y: FUSS }),
+    css: `.fu-skp-aug{transform-box:fill-box;transform-origin:50% 50%;animation:fu-skp-aug 4.6s linear infinite}@keyframes fu-skp-aug{0%,46%,50%,88%,92%,100%{transform:translate(0,0) scale(1,1)}48%,90%{transform:translate(0,0) scale(1,.1)}}` },
+  // Gardist mit Trommel: weiße Hose, blauer Rock mit roten Aufschlägen, Dreispitz – und ein Ranzen, wie es sich für die Ranzengarde gehört
   { n: "gardist", ort: "ufer", platz: "ufer-weg", zeit: "w", stufe: 2, spiegeln: true,
-    bild: hinher(geht(0, { mantel: "#2f5fb5", hose: "#fdfcf9", kopf: "hut", hut: "#2f5fb5", haar: "#262321", armV: [1, -2.6], klV: "fu-gard-arm", armH: [.5, -2.5], klH: "fu-gard-arm2",
-        vorn: L("M-.6 -3.5L.6 -2.3M.6 -3.5L-.6 -2.3", "#fdfcf9", .16) + F(kreis(0, -2.9, .12), "#f4c542") + L("M-.66 -3.86h.5M.16 -3.86h.5", "#f4c542", .16) + E(1.05, -2.05, .5, .62, "#c8102e") + E(1.05, -2.05, .34, .46, "#fdfcf9"),
-        inHand: L("M1 -2.6L1.2 -2.2", "#9a6e44", .1), inHandH: L("M.5 -2.5L.9 -2.2", "#9a6e44", .1) })
-      + pendel(.1, -7.3, am(.1, -7.3, .5, F("M0 -2.4Q.7 -1.2 0 0Q-.7 -1.2 0 -2.4Z", "#f4c542") + F("M0 -2.4Q.3 -1.2 0 0Z", "#fdfcf9", `opacity=".5"`)), 8, .5), { von: 706, bis: 754, d: 40, y: FUSS }),
-    css: `.fu-gard-arm,.fu-gard-arm2{animation:fu-gard .25s ease-in-out infinite alternate}.fu-gard-arm2{animation-direction:alternate-reverse}@keyframes fu-gard{from{rotate:-10deg}to{rotate:12deg}}` },
-  // Zwei mit Walking-Stöcken: Arme und Stöcke schwingen im Schritt mit
+    bild: hinher(geht(0, { mantel: BLAU, hose: WEISS, kopf: "kurz", haar: "#ddd8d2", haut: HAUT[4], schuh: "#2f2c30", armV: [1.42, -2.72], klV: "fu-gard-a", armH: [1.82, -2.72], klH: "fu-gard-b",
+        hinten: F("M-.5-4.4C-.9-4.3-1-3.9-.86-3.3Q-.7-3.5-.6-3.9Z", "#c9c3bd"),
+        // Schöße mit rotem Umschlag, Bauch in weißer Weste, Kreuzriemen, Patronentasche mit Fleischworscht
+        vorn: F("M-.68-2.5C-.9-1.9-1.1-1.3-1.06-.86L-.3-.94C-.16-1.4 0-1.7 .1-2.1Z", BLAU) + F("M-1.06-.86L-.3-.94Q-.24-1.2-.14-1.4Q-.6-1.5-.72-2Q-1-1.4-1.06-.86Z", ROT) + F("M.3-4C.94-3.8 1.44-3.2 1.38-2.6C1.3-2.04 .9-1.84 .3-1.82L.06-2.9Z", WEISS) + F("M1.39-2.8C1.36-2.1 .9-1.84 .3-1.82L.2-2.24Q1.04-2.1 1.39-2.8Z", "#d8d2d0") + F("M.24-4L.56-3.86C.5-3.1 .54-2.5 .42-1.86L0-1.88C.2-2.6 .1-3.4 .24-4Z", ROT) + F(kreis(.34, -3.3, .06) + kreis(.36, -2.9, .06) + kreis(.34, -2.5, .06), GELB)
+          + L("M-.5-3.94Q.3-3.2 1.06-2.5", WEISS, .19) + L("M.2-3.9Q-.3-3-.74-2.3", WEISS, .19) + L("M-1.1-2.02C-1.36-2.3-1.2-2.6-.9-2.5C-.7-2.4-.7-2.1-.86-2", "#c4604c", .2) + F("M-1.16-2.06H-.42L-.5-1.34H-1.1Z", "#3a3436") + F("M-1.16-2.06H-.42L-.45-1.76Q-.8-1.6-1.14-1.76Z", "#57494a") + F(kreis(-.79, -1.68, .07), GELB) + F("M-.34-4.06Q0-3.7 .34-4.02L.3-3.72Q0-3.5-.34-3.76Z", ROT) + TROMMEL,
+        inHand: L("M1.2-2.8L1.98-2.44", "#8a5f38", .11) + F(kreis(2, -2.43, .1), "#c99f6c") + F("M.9-2.94L1.16-3.06L1.3-2.64L1.04-2.52Z", ROT), inHandH: L("M1.66-2.8L2.3-2.3", "#8a5f38", .11) + F(kreis(2.32, -2.28, .1), "#c99f6c") }).replace(/<\/g><\/g>$/, t => DREISPITZ + t), { von: 706, bis: 754, d: 40, y: FUSS }),
+    css: `.fu-gard-a,.fu-gard-b{animation:fu-gard 2s ease-in-out infinite}.fu-gard-b{animation-name:fu-gard2}@keyframes fu-gard{0%,25%,50%,75%,87.5%,100%{transform:rotate(3deg)}12.5%,37.5%,62.5%,81%,94%{transform:rotate(-15deg)}}@keyframes fu-gard2{0%,25%,50%,75%,100%{transform:rotate(-15deg)}12.5%,37.5%,62.5%,87.5%{transform:rotate(2deg)}}` },
+  // Zwei mit Walking-Stöcken: Sie geht wie im Lehrbuch, er trägt seine Stöcke spazieren und isst eine Brezel
   { n: "nordic-walking", ort: "ufer", platz: "ufer-weg", spiegeln: true,
-    bild: hinher([[-1.4, "#e9506b", "zopf", "#c9c2b8"], [1.3, "#8ccf7e", "kappe", "#8a7d6e"]].map(([x, farbe, kopf, haar]) => geht(x, { mantel: farbe, hose: "#2f3542", kopf, hut: "#fdfcf9", haar, schwung: true, armV: [.75, -2.5], armH: [-.5, -2.45],
-        inHand: L("M.75 -2.62L.1 -.05", "#857d70", .08) + L("M.75 -2.74v.3", TINTE, .16), inHandH: L("M-.5 -2.57L-1.15 -.05", "#857d70", .08) })).join(""), { von: 700, bis: 756, d: 36, y: FUSS }) },
-  // Yoga am Ufer: der Baum
+    bild: hinher(geht(-1.9, { mantel: "#5f8f86", hose: "#4b4f5e", kopf: "kappe", hut: "#f0ece3", haar: "#a79d92", bart: "kurz", schuh: "#b9b1a6", armV: [.86, -3.66], klV: "fu-nwk-iss", armH: [-.5, -2.45],
+        vorn: F(rumpfband(-3.6, -3.32), "#e9e4d8") + L("M-1.9-1.5L1.15-3.06M-1.86-1.76L1.2-3.3", "#6b6a70", .1) + L("M.86-2.92L1.18-3.08M.9-3.16L1.22-3.32", TINTE, .2), inHand: brezel(1.02, -3.86, .5) })
+      + geht(1.7, { mantel: "#d8586a", hose: "#3b4152", kopf: "zopf", haar: "#b9b0a6", haut: HAUT[4], schuh: "#e9e4d8", schwung: true, armV: [.82, -2.62], armH: [-.44, -2.5],
+        vorn: F(rumpfband(-3.5, -3.2), "#f4ede2") + F("M-.66-2.52Q0-2.4 .64-2.5L.66-2.3Q0-2.2-.68-2.3Z", "#4a4540") + F("M-.84-2.72Q-.84-2.86-.7-2.86H-.5Q-.38-2.86-.38-2.72L-.4-2.14H-.82Z", "#7fb0c4") + F("M-.72-3.04H-.5V-2.84H-.72Z", "#f4ede2"),
+        inHand: dreh("fu-nwk-s1", .82, -2.62, L("M.86-2.78L-.9-.04", "#7d7a80", .09) + L("M.92-2.88L.74-2.58", TINTE, .2) + L("M-.84-.14L-.96 .04", TINTE, .14)), inHandH: dreh("fu-nwk-s2", -.44, -2.5, L("M-.4-2.66L-2.1-.04", "#6a676d", .09) + L("M-.34-2.76L-.52-2.46", TINTE, .2)) }), { von: 700, bis: 756, d: 36, y: FUSS }),
+    // Die Stöcke gleichen den Armschwung zum Teil aus: Die Spitze bleibt hinter dem Körper am Boden
+    css: `.fu-nwk-s1,.fu-nwk-s2{animation:fu-nwk-s1 calc(var(--takt,.5s) * 2) ease-in-out infinite}.fu-nwk-s1{animation-delay:calc(var(--takt,.5s) * -1)}.fu-nwk-s2{animation-name:fu-nwk-s2}@keyframes fu-nwk-s1{0%,100%{transform:rotate(calc(var(--fw,1) * 14deg))}50%{transform:rotate(calc(var(--fw,1) * -17deg))}}@keyframes fu-nwk-s2{0%,100%{transform:rotate(calc(var(--fw,1) * 18deg))}50%{transform:rotate(calc(var(--fw,1) * -8deg))}}
+.fu-nwk-iss{animation:fu-nwk-iss 6s ease-in-out infinite}@keyframes fu-nwk-iss{0%,30%,62%,100%{transform:rotate(14deg)}38%,54%{transform:rotate(-30deg)}}` },
+  // Yoga am Ufer, die Haltung heißt Baum – ein Spatz nimmt das wörtlich
   { n: "yoga", ort: "ufer", platz: "ufer-*", zeit: "fs", wetter: "sb",
-    bild: U(2, F("M-2.3 -.14H2.3L2.2 0H-2.2Z", "#b07cd8") + F("M-2.3 -.14H2.3v.05H-2.3Z", "#fff", `opacity=".3"`) + am(0, -.14, 1.3, dreh("fu-pendel", -.2, 0, figur({ mantel: "#6fb0e6", hose: "#2f3542", kopf: "dutt", haar: "#6b4a2e", armV: [.16, -5.75], armH: [0, -5.72], schatten: false, kurzarm: true,
-        beine: L("M-.2 -2.05V-.2", "#2f3542", .5) + L("M.25 -2.05L1.05 -1.35L-.05 -1.1", "#2f3542", .46) + E(-.04, -.1, .42, .17, HAUT[0]) + E(-.1, -1.08, .2, .13, HAUT[0]) }), "--w:1.1deg;--d:2.9s"))
-      + F("M3 -.9h.5v.9h-.5Z", "#6fb0e6") + F("M3.06 -1.06h.38v.2h-.38Z", "#fdfcf9")) },
-  // Seilspringen
+    bild: U(2.3, F("M-2.5-.2H2.3L2.5 0H-2.5Z", "#a58bbf") + F("M-2.5-.06H2.5V.06H-2.5Z", "#846c9e")
+      + am(0, -.1, 1.3, dreh("fu-pendel", -.14, 0, (() => { const H = "#3f5568", T = "#5fa39a", K = HAUT[1], KS = sch(K, .16), HA = "#4f342a";
+          const arm = s => glied([s * .46, -3.72], [s * .84, -4.74], [s * .07, -5.66], [.17, .14, .1], s < 0 ? KS : K) + F(s < 0 ? "M-.2-5.5Q-.24-5.86 0-6.2V-5.36Z" : "M.2-5.5Q.24-5.86 0-6.2V-5.36Z", s < 0 ? KS : K);
+          return F("M-.52-2.16L-.3-.3Q-.42-.02-.5 0H.16Q.14-.2 .02-.34L.2-2.06Z", H) + F("M-.52-2.16L-.3-.3Q-.2-.26-.12-.26C-.2-1-.16-1.6-.24-2.1Z", sch(H, .2)) + F("M-.34-.32Q-.56-.06-.62 0H.2Q.2-.2 .04-.34Z", K)
+            // angewinkeltes Bein: Oberschenkel zur Seite, Fuß am Standbein
+            + F("M.1-2.3C.7-2.26 1.3-2 1.62-1.64Q1.76-1.4 1.5-1.26L.16-.98L.1-1.3L.98-1.54L.1-1.78Z", H) + F("M1.62-1.64Q1.76-1.4 1.5-1.26L.16-.98L.1-1.3L1.1-1.52Q1.4-1.56 1.62-1.64Z", sch(H, .2)) + F("M.2-1.34Q-.1-1.36-.3-1.12Q-.34-.96-.2-.92Q.06-.9 .24-1Z", K)
+            + arm(-1) + arm(1) + F("M-.24-4L-.52-3.9Q-.66-3.6-.5-3.1C-.42-2.8-.56-2.4-.6-2.04Q0-1.8 .6-2.04C.56-2.4 .42-2.8 .5-3.1Q.66-3.6 .52-3.9L.24-4Q0-3.66-.24-4Z", T) + F("M-.24-4L-.52-3.9Q-.66-3.6-.5-3.1C-.42-2.8-.56-2.4-.6-2.04Q-.4-1.94-.2-1.9C-.3-2.5-.1-3.1-.32-3.9Z", sch(T)) + F("M-.57-2.3Q0-2.1 .57-2.3L.6-2.04Q0-1.8-.6-2.04Z", sch(T, .3))
+            + F(kreis(.46, -5.26, .3, .28), sch(HA, .2)) + am(0, -4.66, 1, gesicht(K, { zu: true }) + F("M-.62 .0C-.72-.6-.36-.86 0-.86C.36-.86 .72-.6 .62 0C.56-.3 .44-.46 .1-.56C-.2-.42-.5-.36-.62 0Z", HA) + F("M-.64-.3Q0-.62 .64-.3L.65-.44Q0-.78-.65-.44Z", "#d8586a"))
+            + `<g class="fu-yog-spatz">` + am(.02, -6.08, .62, dreh("fu-yog-dreh", .1, 0, vogel({ farbe: "#8a6a4c", bauch: "#e4d8c8", schnabel: "#5a5048" }))) + `</g>`; })(), "--w:1deg;--d:3.1s"))
+      + F("M3.5-1.12V-.1Q3.5 0 3.62 0H4.1Q4.22 0 4.22-.1V-1.12Q4.2-1.3 4.02-1.36H3.7Q3.52-1.3 3.5-1.12Z", "#8fb9cc") + F("M3.5-1.12V-.1Q3.5 0 3.62 0H3.72V-1.36Q3.52-1.3 3.5-1.12Z", "#6f9ab0") + F("M3.66-1.66H4.06V-1.34H3.66Z", "#efe9dd")),
+    css: `.fu-yog-spatz{animation:fu-yog-sp 13s ease-in-out infinite}@keyframes fu-yog-sp{0%,4%{transform:translate(3.2px,-3px);opacity:0}7%{opacity:1}11%{transform:translate(0,-.5px)}12.5%,86%{transform:translate(0,0);opacity:1}92%{opacity:1}97%,100%{transform:translate(-3.4px,-3px);opacity:0}}
+.fu-yog-dreh{animation:fu-yog-dr 13s linear infinite}@keyframes fu-yog-dr{0%,26%{transform:scale(-1,1)}26.4%,52%{transform:scale(1,1)}52.4%,70%{transform:scale(-1,1)}70.4%,100%{transform:scale(-1,1)}}` },
+  // Seilspringen; die Ente macht mit
   { n: "seilspringen", ort: "ufer", platz: "ufer-*", zeit: "fsh", wetter: "sb",
-    bild: U(1.6, `<g class="fu-seil" style="animation-delay:-.17s">` + L("M-1.1 -2Q0 2.2 1.1 -2", "#e9506b", .1) + `</g>` + huepf(kind(0, { mantel: "#f4c542", hose: "#4a7399", kopf: "zopf", haar: "#8a5a34", armV: [1.15, -2.1], armH: [-1.15, -2.1], schatten: false,
-        inHand: L("M1.15 -2.24v.3", TINTE, .14), inHandH: L("M-1.15 -2.24v.3", TINTE, .14) }), .9, -.7)),
-    css: `.fu-seil{transform-box:fill-box;transform-origin:50% 0;animation:fu-seil .9s linear infinite}@keyframes fu-seil{0%,100%{scale:1 1}50%{scale:1 -2.2}}` },
-  // Hüpfkästchen: auf einem Bein von Feld zu Feld und wieder zurück
+    bild: amUfer(`<g class="fu-seil-sch">` + schatten(1.3) + `</g>` + (() => { const K = HAUT[4], KS = sch(K, .15), HA = "#8a5230", T = "#f0c04c", J = "#5b86a8", seil = kl => `<g class="fu-seil-${kl}"><g transform="translate(0 -2.5)"><g class="fu-seil-um">` + L("M-1.34 0C-2-5.7 2-5.7 1.34 0", kl === "v" ? "#c8344a" : "#a83246", .12) + `</g></g></g>`;
+        const zopf = s => dreh("fu-seil-z" + (s < 0 ? "l" : "r"), s * .5, -4.7, F(`M${s * .46}-4.96C${s * 1}-4.96 ${s * 1.1}-4.4 ${s * .98}-3.86Q${s * .86}-3.56 ${s * .7}-3.7C${s * .84}-4.1 ${s * .74}-4.5 ${s * .46}-4.6Z`, s < 0 ? sch(HA) : HA) + F(`M${s * .68}-3.96L${s * 1.02}-3.84L${s * .98}-3.7L${s * .66}-3.8Z`, "#d8485a"));
+        const bein = s => F(`M${s * .06}-1.9L${s * .5}-1.86C${s * .56}-1.4 ${s * .46}-.9 ${s * .36}-.34H${s * .12}C${s * .1}-.9 ${s * .02}-1.4 ${s * .06}-1.9Z`, s < 0 ? KS : K) + F(`M${s * .1}-.7L${s * .42}-.68L${s * .36}-.3H${s * .12}Z`, "#f4ede2") + F(`M${s * .1}-.36H${s * .38}Q${s * .46}-.1 ${s * .44} 0H${s * .1}Q${s * .04}-.2 ${s * .1}-.36Z`, s < 0 ? sch("#d8485a") : "#d8485a");
+        const arm = s => glied([s * .52, -3.62], [s * .8, -2.86], [s * 1.28, -2.5], [.19, .15, .1], s < 0 ? KS : K) + F(`M${s * .34}-3.94Q${s * .66}-3.9 ${s * .8}-3.3L${s * .44}-3.12Z`, s < 0 ? sch(T) : T) + L(`M${s * 1.2}-2.62L${s * 1.42}-2.4`, "#8a5f38", .17);
+        return am(0, 0, .98, `<g class="fu-seil-hoch">` + seil("h") + bein(-1) + bein(1) + arm(-1) + arm(1) + F("M-.24-3.98Q-.6-3.94-.58-3.5L-.52-2.6H.52L.58-3.5Q.6-3.94 .24-3.98Q0-3.7-.24-3.98Z", T)
+            // Latzkleid, der Rock hebt sich
+            + F("M-.36-3.4H.36L.5-2.7C.7-2.3 .9-1.9 .98-1.6Q.5-1.36 0-1.44Q-.5-1.36-.98-1.6C-.9-1.9-.7-2.3-.5-2.7Z", J) + F("M-.36-3.4H-.12L-.2-2.7C-.3-2.2-.4-1.8-.4-1.42Q-.7-1.46-.98-1.6C-.9-1.9-.7-2.3-.5-2.7ZM.2-2.6C.34-2.2 .4-1.8 .4-1.42L.56-1.45C.5-1.9 .4-2.3 .2-2.6Z", sch(J)) + L("M-.34-3.4L-.36-3.94M.34-3.4L.36-3.94", J, .13) + F(kreis(-.26, -3.26, .06) + kreis(.26, -3.26, .06), GELB)
+            + zopf(-1) + zopf(1) + am(0, -4.66, 1, gesicht(K, { mund: "" }) + F("M-.2 .28Q0 .36 .2 .28Q.14 .5 0 .5Q-.14 .5-.2 .28Z", "#9a3a3e") + F("M-.63 .0C-.74-.6-.38-.88 0-.88C.38-.88 .74-.6 .63 0C.56-.34 .36-.4 0-.42C-.36-.4-.56-.34-.63 0Z", HA) + L("M0-.86V-.44", sch(HA, .3), .05) + F("M.1-.8Q.44-.76 .54-.4Q.36-.62 .1-.8Z", li(HA, .25)))
+            + seil("v") + `</g>`); })()
+      + am(3.9, 0, .86, schatten(1) + `<g class="fu-seil-ente">` + ente({ farbe: "#9aa0a4", bauch: "#d5d3cf", kopf: "#4d7a66", gehen: false, s: -1 }).replace(/<ellipse[^>]*opacity="\.1\d*"[^>]*>/, "") + `</g>`)),
+    css: `.fu-seil-um{animation:fu-seil-um .9s ease-in-out infinite}@keyframes fu-seil-um{0%,100%{transform:scale(1,-.73)}50%{transform:scale(1,1)}}
+.fu-seil-h,.fu-seil-v{animation:fu-seil-v .9s linear infinite}.fu-seil-h{animation-name:fu-seil-h}@keyframes fu-seil-v{0%,49.9%{opacity:0}50%,100%{opacity:1}}@keyframes fu-seil-h{0%,49.9%{opacity:1}50%,100%{opacity:0}}
+.fu-seil-hoch{animation:fu-seil-ho .9s infinite}@keyframes fu-seil-ho{0%,100%{transform:translate(0,-.72px);animation-timing-function:cubic-bezier(.33,0,.67,.33)}30%{transform:translate(0,0)}36%{transform:translate(0,.05px)}70%{transform:translate(0,0);animation-timing-function:cubic-bezier(.33,.67,.67,1)}}
+.fu-seil-sch{transform-box:fill-box;transform-origin:50% 50%;animation:fu-seil-sc .9s ease-in-out infinite}@keyframes fu-seil-sc{0%,100%{transform:scale(.68)}34%,66%{transform:scale(1)}}
+.fu-seil-zl,.fu-seil-zr{animation:fu-seil-zr .9s ease-in-out infinite}.fu-seil-zl{animation-name:fu-seil-zl}@keyframes fu-seil-zr{0%,72%{transform:rotate(-8deg)}22%{transform:rotate(-58deg)}46%{transform:rotate(4deg)}100%{transform:rotate(-8deg)}}@keyframes fu-seil-zl{0%,72%{transform:rotate(8deg)}22%{transform:rotate(58deg)}46%{transform:rotate(-4deg)}100%{transform:rotate(8deg)}}
+.fu-seil-ente{animation:fu-seil-en 7.2s infinite}@keyframes fu-seil-en{0%,50%,62.5%,75%,100%{transform:translate(0,0);animation-timing-function:cubic-bezier(.33,.67,.67,1)}56.2%,68.7%{transform:translate(0,-.5px);animation-timing-function:cubic-bezier(.33,0,.67,.33)}}` },
+  // Hüpfkästchen: Auf dem Weg ins Amt kommt einer nicht daran vorbei, die Erfinderin schaut genau hin
   { n: "huepfkaestchen", ort: "ufer", platz: "ufer-*", zeit: "fsh", wetter: "sb",
-    bild: amUfer(L("M-3.6 -.06H3.4M-3.6 -.2V.06M-2.4 -.2V.06M-1.2 -.2V.06M0 -.2V.06M1.2 -.2V.06M2.4 -.2V.06M3.4 -.2V.06", "#fdfcf9", .1)
-      + am(-3, 0, .95, dreh("fu-hkk", 0, 0, `<g class="fu-hkk-h">` + figur({ mantel: "#e9506b", hose: "#2f3542", kopf: "zopf", haar: "#262321", haut: HAUT[3], armV: [1, -3.4], armH: [-1, -3.3], schatten: false,
-          beine: L("M-.1 -2.05L-.5 -1.3L-1.15 -1.5", "#2f3542", .44) + E(-1.26, -1.56, .17, .3, TINTE) + L("M0 -2.05V-.2", "#2f3542", .5) + E(.16, -.1, .42, .17, TINTE) }) + `</g>`))
-      + am(4.6, 0, .95, figur({ s: -1, mantel: "#8ccf7e", hose: "#4b5261", kopf: "kappe", hut: "#f19a4a", armV: [-.9, -3.6], armH: [-.7, -3.5] }), "fu-huepf", "--d:3.2s;--h:-.3px")),
+    bild: amUfer([["#e08a98", 0], ["#8fb9d8", 1], ["#efcf72", 2], ["#9cc79a", 3], ["#e08a98", 4]].map(([c, i]) => { const x = -4.15 + i * HKW; return F(`M${f(x + .14)}-.3H${f(x + HKW + .04)}L${f(x + HKW - .1)}-.02H${f(x)}Z`, c, `opacity=".85"`); }).join("") + L(reihe(6, i => `M${f(-4.02 + i * HKW)}-.33L${f(-4.18 + i * HKW)} .02`) + "M-4.02-.32H3.48M-4.18 .01H3.34", "#fffdf6", .09)
+      + am(-3.4, -.1, 1.2, dreh("fu-hkk", 0, 0, `<g class="fu-hkk-h">` + figur({ mantel: "#66748c", hose: "#66748c", schnitt: "anzug", kopf: "kurz", haar: "#8f857b", brille: true, armV: [1.3, -3.5], armH: [-1.24, -3.1], schatten: false, schuh: "#4a3a30",
+          vorn: F("M-.25-4.05Q0-3.76 .23-4L.26-3.66L.18-3L-.03-3.5Z", "#f4efe6") + dreh("fu-hkk-t", .1, -3.84, F("M.02-3.9H.2L.18-3.72L.28-2.9L.14-2.7L0-2.9L.05-3.72Z", ROT)) + F("M-.25-4.05L-.42-3.82L-.32-3.56L.17-2.98L.03-3.5ZM.23-4L.42-3.84L.17-2.98Z", "#7c8aa2"),
+          inHandH: L("M-1.44-2.96Q-1.24-3.2-1.04-2.96", "#5a3a26", .1) + F("M-1.96-2.94H-.52Q-.44-2.94-.44-2.86V-2.04Q-.44-1.94-.54-1.94H-1.94Q-2.04-1.94-2.04-2.04V-2.86Q-2.04-2.94-1.96-2.94Z", "#8a5a38") + F("M-2.04-2.5Q-1.24-2.3-.44-2.5V-2.04Q-.44-1.94-.54-1.94H-1.94Q-2.04-1.94-2.04-2.04Z", "#6f452a") + F("M-1.34-2.52H-1.14V-2.28H-1.34Z", GELB),
+          beine: beinbild({ teil: "ganz", x: .1, y: -2.05, hose: "#66748c", schuh: "#4a3a30" }) + `<g transform="translate(-.1 -2.05) rotate(-18)"><g transform="translate(0 .86) rotate(92)">` + beinbild({ teil: "unter", lang: 1.05, hose: "#66748c", schuh: "#4a3a30", fern: true }) + `</g>` + beinbild({ teil: "ober", hose: "#66748c", fern: true }) + `</g>` }) + `</g>`))
+      + am(5.3, 0, .92, figur({ s: -1, mantel: "#e0a13c", hose: "#5b7a98", kopf: "zopf", haar: "#2f2724", haut: HAUT[3], schuh: "#d8485a", armV: [-.55, -2.95], armH: [.3, -2.9] }), "fu-huepf", "--d:3.6s;--h:-.35px")),
     css: HK },
-  // Kreidebild auf dem Pflaster
+  // Kreidebild: 3D-Straßenmalerei, von hier aus steht der Dom auf dem Pflaster. Der Taube fehlt die Erfahrung mit Kunst.
   { n: "kreidebild", ort: "ufer", platz: "ufer-*", zeit: "fsh", wetter: "sb",
-    bild: U(1.2, E(1.7, -.05, 2.8, .17, "#f3ead2", 'opacity=".5"') + E(.7, -.05, .7, .1, "#f4c542") + L("M-.3 -.05h.2M1.5 -.05h.2M.3 -.15l-.2 -.03M1.1 -.15l.2 -.03", "#f4c542", .07) + E(2.5, -.05, .5, .08, "#e9506b") + E(2.5, -.05, .2, .04, "#f4c542") + L("M3.2 -.05h.9", "#8ccf7e", .08) + E(3.7, -.09, .3, .05, "#6fb0e6")
-      + hockt(-1.5, { mantel: "#b07cd8", hose: "#4a7399", kopf: "lang", haar: "#f19a4a", klV: "fu-kreide-arm", inHand: L("M1.44 -2.5l.08 .3", "#e9506b", .14) })
-      + F("M-4.2 -.5h1v.5h-1Z", "#fdfcf9", `stroke="#b9b1a3" stroke-width=".05"`) + L("M-4 -.5v-.3", "#e9506b", .14) + L("M-3.7 -.5v-.34", "#6fb0e6", .14) + L("M-3.44 -.5v-.28", "#f4c542", .14)),
-    css: `.fu-kreide-arm{animation:fu-kreide 1.6s ease-in-out infinite alternate}@keyframes fu-kreide{from{rotate:-7deg}to{rotate:6deg}}` },
-  // Pantomime in der unsichtbaren Kiste
+    bild: amUfer(F("M-1.9-.02Q-1.7-.9-.9-.74Q.3-1 1.6-.78Q3-1 4.3-.76Q5.7-.9 6 .0Q5 .18 3.9 .06Q2.4 .24 .8 .06Q-.7 .2-1.9-.02Z", "#a9c1c9") + F("M-1.5-.06Q-1.3-.5-.7-.46Q.3-.7 1.6-.5Q3-.7 4.3-.48Q5.3-.56 5.6-.06Q4.6 .06 3.9-.04Q2.4 .12 .8-.04Q-.6 .08-1.5-.06Z", "#8397a8") + L("M-1.5-.3L-.9-.66M4.9-.66L5.7-.2M5.2-.7L5.9-.3M1-.8L1.5-.72M-.2 .1L.5-.04M3-.02L3.9 .1", "#dbe7ea", .08)
+      + am(-1.05, -.26, .94, KREIDEDOM.himmel + KREIDEDOM.west + `<g class="fu-krd-ost">${KREIDEDOM.ost}</g>` + KREIDEDOM.umriss)
+      + am(-3.05, 0, 1.24, schatten(1.7, -.3) + kniet({ mantel: "#e3dccf", haut: HAUT[1], kopf: "dutt", haar: "#3a2a26", armV: kn(1.62, -1.16), armH: kn(1, -.16), klV: "fu-krd-arm", kurzarm: false,
+          vorn: F(rumpfform(), "#e3dccf") + F("M-.62-2.62C-.61-2.36-.69-2.2-.7-1.96Q0-1.82 .7-1.97C.7-2.25 .63-2.45 .63-2.72L.5-3.4H-.2L-.5-2.8Z", "#5b7f9c") + L("M-.1-3.4L-.3-3.98M.44-3.4L.26-3.98", "#5b7f9c", .16) + F("M-.3-2.3L-.02-2.5L.1-2.2L-.16-2.06Z", "#d98a78", `opacity=".8"`) + F("M.3-2.9L.46-3L.5-2.7Z", WEISS),
+          inHand: (([x, y]) => L(`M${x} ${y}L${f(x - .05)} ${f(y - .36)}`, "#e7a08c", .15))(kn(1.72, -1.1)) }, "#5b7f9c", "#4a4540"))
+      // Kasten mit Kreiden
+      + F("M-6.5-.56H-4.9L-5 0H-6.4Z", "#c39a63") + F("M-6.5-.56H-6.1L-6.06 0H-6.4ZM-6.48-.2H-4.93L-5 0H-6.4Z", "#a47d4b") + L("M-6.24-.6V-.86M-5.28-.6V-.94", ROT, .18) + L("M-6-.6V-1M-5.52-.6V-.82", "#6f9fc4", .18) + L("M-5.76-.6V-.88", GELB, .18)
+      + am(6.3, 0, .95, taube(-1, 0, 14)) + F(reihe(4, i => `M${f(6.9 + i * .34)}-.06l.16-.05l-.02 .05l.02 .05Z`), "#e08a98")),
+    css: `.fu-krd-arm{animation:fu-krd-arm 9s ease-in-out infinite}@keyframes fu-krd-arm{0%,8%,16%,24%,32%,40%,70%,78%,100%{transform:rotate(-5deg)}4%,12%,20%,28%,36%,74%,82%{transform:rotate(7deg)}46%,64%{transform:rotate(14deg)}}
+.fu-krd-ost{animation:fu-krd-ost 27s linear infinite}@keyframes fu-krd-ost{0%,24%{opacity:0}30%,42%{opacity:.34}48%,60%{opacity:.6}66%,95%{opacity:1}100%{opacity:0}}` },
+  // Pantomime in der unsichtbaren Kiste. Die Taube sitzt obendrauf.
   { n: "pantomime", ort: "ufer", platz: "ufer-*", stufe: 2, wetter: "sb",
-    bild: U(2, steht(0, { mantel: "#2f3542", hose: "#2f3542", kopf: "hut", hut: "#2f3542", haut: "#fdfcf9", haar: "#262321", armV: [1.5, -4.1], armH: [-1.5, -3.5], klV: "fu-pan-a", klH: "fu-pan-b",
-        vorn: F("M-.66 -3.5h1.32v.24h-1.32ZM-.68 -3h1.36v.24h-1.36ZM-.7 -2.5h1.4v.24h-1.4Z", "#fdfcf9") + F("M-.4 -3.98h.8v.22h-.8Z", "#d6243a") })
-      + L("M2.3 -7V-.4M-2.3 -7V-.4M-2.3 -7H2.3", "#fff", .06, 'stroke-dasharray=".3 .5" opacity=".7"') + F("M-4 -.5H-2.9L-3.1 0H-3.8Z", "#5f564c") + F(kreis(-3.5, -.5, .12) + kreis(-3.25, -.52, .1), "#f4c542")),
-    css: `.fu-pan-a,.fu-pan-b{animation:fu-pan 2.8s ease-in-out infinite}.fu-pan-b{animation-name:fu-pan2}@keyframes fu-pan{0%,100%{rotate:-14deg}22%,50%{rotate:10deg}72%{rotate:-14deg}}@keyframes fu-pan2{0%,28%{rotate:12deg}50%,78%{rotate:-12deg}100%{rotate:12deg}}` },
-  // Lebende Statue in Gold – wenn sie sich bewegt, erschrickt das Kind
+    bild: U(2, am(0, 0, 1.3, `<g transform="rotate(3)">` + figur({ mantel: "#4a5068", hose: "#3f4250", kopf: "kurz", haut: "#fbf7f0", haar: "#2f2b2c", schuh: "#2f2b2c", schatten: false, armV: [1.5, -4.5], armH: [1.52, -3.05], klV: "fu-pan-a", klH: "fu-pan-b",
+        vorn: F(rumpfform(), "#4a5068") + F([-3.72, -3.28, -2.84, -2.4].map(y => rumpfband(y, y + .24)).join(""), "#f6f1e7") + F("M-.69-2.2Q0-2.1 .68-2.2L.7-1.97Q0-1.82-.7-1.96Z", "#3f4250") + L("M-.36-2.1Q-.46-3-.3-3.94M.4-2.1Q.5-3 .3-3.92", ROT, .15) + F("M-.3-4.06Q0-3.76 .28-4L.3-3.8Q0-3.56-.34-3.84Z", "#3f4250") }).replace(/(<\/g>)$/, "$1")
+        // Melone mit einer Blume, die den Kopf hängen lässt
+        + am(.08, -4.66, 1, F("M-.6-.4C-.66-1.02-.3-1.22 .04-1.22C.4-1.22 .7-1 .64-.42Z", "#4a4650") + F("M-.6-.4C-.66-1.02-.3-1.22 .04-1.22C-.24-1.1-.34-.8-.3-.4Z", "#33303a") + F("M-.94-.52C-.8-.3-.4-.3 0-.34C.5-.36 .84-.34 1.02-.6C.9-.2 .5-.14 0-.16C-.5-.14-.9-.2-.94-.52Z", "#33303a") + F("M-.62-.62Q0-.5 .65-.64L.64-.42Q0-.3-.6-.4Z", ROT))
+        + pendel(.3, -5.3, L("M.3-5.3Q.34-6 .6-6.2", "#6f9a5c", .07) + F(BL(.66, -6.24, .24), "#d8485a") + F(kreis(.66, -6.24, .08), GELB), 7, 1.9) + `</g>`)
+      // Glanz auf der Scheibe, Taube auf der Kante
+      + `<g class="fu-pan-glas">` + F("M2.34-7.3L2.5-7.4V-4.6L2.34-4.3ZM2.34-3.9L2.5-4.2V-2.6L2.34-2.3Z", "#fff") + `</g>` + `<g class="fu-pan-glas">` + L("M-2.9-7.94H-.3", "#fff", .09) + `</g>` + am(-1.5, -7.9, 1, taube(1, -1.2, 24))
+      + F("M-4.4-.52H-3L-3.2 0H-4.2Z", "#4a4650") + E(-3.7, -.52, .72, .13, "#33303a") + F(kreis(-3.85, -.56, .15, .08) + kreis(-3.5, -.54, .13, .07), GELB) + F("M-4.66-.5Q-3.7-.24-2.74-.5Q-3-.36-3.1-.34Q-3.7-.24-4.3-.34Z", "#4a4650")),
+    css: `.fu-pan-a,.fu-pan-b{animation:fu-pan 5.6s ease-in-out infinite}.fu-pan-b{animation-name:fu-pan2}@keyframes fu-pan{0%,30%,100%{transform:rotate(0deg)}11%,19%{transform:rotate(-14deg)}55%,72%{transform:rotate(12deg)}}@keyframes fu-pan2{0%,24%,74%,100%{transform:rotate(0deg)}40%,62%{transform:rotate(-20deg)}84%,92%{transform:rotate(12deg)}}
+.fu-pan-glas{animation:fu-pan-g 5.6s ease-in-out infinite}@keyframes fu-pan-g{0%,8%,70%,100%{opacity:.15}30%,48%{opacity:.75}}` },
+  // Lebende Statue: Johannes Gutenberg in Bronze auf einer umgedrehten Weinkiste. Klimpert es, zwinkert er und hebt die Letter.
   { n: "lebende-statue", ort: "ufer", platz: "ufer-*", stufe: 2, wetter: "sb",
-    bild: U(2.4, F(rechteck(-1.3, -1.2, 2.6, 1.2), "#b9b1a3") + F(rechteck(-1.5, -1.4, 3, .26), "#a39a8c") + F(rechteck(.5, -1.14, .8, 1.14), "#000", `opacity=".08"`)
-      + am(0, -1.4, 1.3, figur({ mantel: "#d9b23c", hose: "#c9a030", haut: "#e8c95a", haar: "#c9a030", schuh: "#b08a20", kopf: "hut", hut: "#c9a030", armV: [1.2, -4.4], klV: "fu-statue", schatten: false }))
-      + `<path class="fu-blink" style="--d:1.9s" fill="#fff" transform="translate(-.9 -8.4) scale(.26)" d="${FUNKEL}"/>`
-      + F("M2.6 -.4H3.8L3.6 0H2.8Z", "#5f564c") + F(kreis(3.1, -.4, .11) + kreis(3.35, -.42, .1), "#f4c542") + am(5, 0, .95, figur({ s: -1, mantel: "#e9506b", hose: "#4b5261", kopf: "zopf", haar: "#8a5a34", armV: [-1, -3.4] }), "fu-huepf", "--d:7s;--h:-.5px;--v:1.1s")),
-    css: `.fu-statue{animation:fu-statue 7s ease-in-out infinite}@keyframes fu-statue{0%,80%,100%{rotate:0deg}86%,94%{rotate:-22deg}90%{rotate:-8deg}}` },
-  // Zauberer mit Hut und Kaninchen
+    bild: U(2.1, (() => { const B = "#b08a55", S = "#8c6a40", T = "#6d5134", H = "#d3b27c", HO = "#c9a066";
+        return F("M-1.6-1.4H1.6V0H-1.6Z", HO) + F("M-1.6-1.4H-1.2V0H-1.6ZM-1.6-.74H1.6V-.66H-1.6ZM-1.6-.12H1.6V0H-1.6Z", sch(HO, .22)) + F("M-1.68-1.5H1.68V-1.3H-1.68Z", li(HO, .3)) + F([[-.22, -1.05], [.02, -1.05], [.26, -1.05], [-.1, -.87], [.14, -.87], [.02, -.69]].map(p => kreis(...p, .12)).join(""), "#8a5a74") + F("M.02-1.16Q.2-1.34 .4-1.2Q.24-1.08 .02-1.16Z", "#7d9a52")
+          + am(0, -1.5, 1.24, figur({ mantel: B, hose: S, haut: H, haar: S, schuh: T, kopf: "kurz", schatten: false, armV: [1.5, -3.16], klV: "fu-stat-arm", armH: [.86, -2.5],
+            inHand: F("M1.4-3.98H1.96V-3.2H1.4Z", "#dfe3e4") + F("M1.4-3.98H1.52V-3.2H1.4Z", "#a9b1b6") + L("M1.84-3.84V-3.4M1.84-3.84H1.74Q1.58-3.82 1.6-3.72Q1.62-3.63 1.84-3.63H1.72Q1.54-3.6 1.56-3.5Q1.58-3.4 1.84-3.4", ROT, .075),
+            vorn: F("M-.3-4.05C-.76-3.94-.84-3.5-.82-3C-.84-2-1-1.1-1.04-.26Q-.1-.02 .92-.26C.9-1.2 .78-2.2 .74-3C.78-3.5 .66-3.92 .26-4.02Z", B) + F("M-.3-4.05C-.76-3.94-.84-3.5-.82-3C-.84-2-1-1.1-1.04-.26Q-.7-.14-.4-.12C-.44-1.2-.2-2.2-.3-3C-.36-3.4-.5-3.7-.3-4.05ZM.0-2.3C-.02-1.5-.06-.8-.1-.1L.1-.1C.1-.9 .1-1.6 0-2.3Z", S) + F("M.14-3.98L.5-3.92C.62-3 .6-1.4 .74-.2L.34-.12C.3-1.4 .36-2.8 .14-3.98Z", H) + F("M.14-3.98L.24-3.96C.46-2.8 .4-1.4 .46-.14L.34-.12C.3-1.4 .36-2.8 .14-3.98Z", S) + F("M-.78-2.56Q0-2.36 .75-2.54L.76-2.34Q0-2.16-.8-2.36Z", T) + L("M-.1-2.3L-.16-1.6M-.1-2.3L.04-1.7", T, .08)
+              // Bibel im Arm
+              + `<g transform="rotate(-12 .8 -2.9)">` + F("M.4-3.5H1.34V-2.28H.4Z", T) + F("M1.3-3.44H1.42V-2.34H1.3Z", H) + F("M.5-3.4H1.2V-3.3H.5ZM.5-2.48H1.2V-2.38H.5ZM.78-3.1H.94V-2.66H.78ZM.66-2.98H1.06V-2.84H.66Z", H) + `</g>` })
+            // Kopf mit langem Bart und Pelzmütze
+            .replace(/(<\/g>)?$/, "$1") + `<g class="fu-stat-lid">` + F("M.28-4.84H.64V-4.58H.28Z", H) + L("M.34-4.7Q.46-4.6 .58-4.7", T, .06) + `</g>` + F("M.2-4.52C.3-4.3 .6-4.34 .74-4.4C.84-4 .8-3.5 .62-3.1Q.54-2.96 .48-3.1Q.36-2.84 .26-3.08C.06-3.4-.12-4-.14-4.4Q.04-4.34 .2-4.52Z", S) + L("M.3-4.16Q.3-3.6 .36-3.2M.54-4.14Q.58-3.6 .5-3.24", H, .06) + F("M.38-4.34Q.56-4.42 .76-4.28Q.56-4.3 .46-4.2Z", H)
+            + F("M-.66-5.1C-.9-5.5-.6-5.8 .0-5.82C.6-5.86 1.02-5.6 .84-5.1Z", B) + F("M-.66-5.1C-.9-5.5-.6-5.8 .0-5.82C-.3-5.7-.44-5.4-.3-5.1Z", S) + F("M-.84-5.1Q-.9-5.36-.68-5.34Q-.56-5.48-.4-5.38Q-.24-5.52-.08-5.42Q.1-5.54 .24-5.42Q.42-5.52 .54-5.4Q.72-5.46 .8-5.32Q1-5.28 .96-5.06Q1-4.86 .8-4.86Q.62-5-.0-4.98Q-.5-4.96-.66-4.78Q-.92-4.84-.84-5.1Z", T) + L("M-.56-5.2V-5.04M-.24-5.26V-5.1M.1-5.28V-5.12M.44-5.26V-5.1M.72-5.18V-5.02", H, .06))
+          // Sammelbüchse, Kind, Münze
+          + F("M2.5-.84H3.7V0H2.5Z", "#7f93a0") + F("M2.5-.84H2.86V0H2.5Z", "#65788a") + E(3.1, -.84, .6, .15, "#4f5f6e") + `<g class="fu-stat-mz">` + E(3.12, -.95, .15, .15, GELB) + `</g>` + am(5.4, 0, .92, figur({ s: -1, mantel: "#d8586a", hose: "#56647c", kopf: "zopf", haar: "#a8622e", armV: [-1.2, -3.1], klV: "fu-stat-wurf" }), "fu-stat-kind"); })()),
+    css: `.fu-stat-arm{animation:fu-stat-a 9s ease-in-out infinite}@keyframes fu-stat-a{0%,27%,80%,100%{transform:rotate(0deg)}36%,70%{transform:rotate(-38deg)}44%{transform:rotate(-30deg)}50%{transform:rotate(-40deg)}}
+.fu-stat-lid{animation:fu-stat-l 9s linear infinite}@keyframes fu-stat-l{0%,39%,50%,55%,62%,100%{opacity:0}40%,49.9%,55.1%,61.9%{opacity:1}}
+.fu-stat-mz{animation:fu-stat-m 9s linear infinite}@keyframes fu-stat-m{0%,16%{transform:translate(1px,-2.1px);opacity:0}16.5%{transform:translate(1px,-2.1px);opacity:1}19%{transform:translate(.5px,-2.9px);opacity:1}24%{transform:translate(0,0);opacity:1}25%,100%{transform:translate(0,.1px);opacity:0}}
+.fu-stat-wurf{animation:fu-stat-w 9s ease-in-out infinite}@keyframes fu-stat-w{0%,10%,30%,100%{transform:rotate(-30deg)}14%{transform:rotate(-40deg)}17%,20%{transform:rotate(20deg)}}
+.fu-stat-kind{animation:fu-stat-k 9s infinite}@keyframes fu-stat-k{0%,40%,46%,52%,100%{transform:translate(0,0)}43%,49%{transform:translate(0,-.5px)}}` },
+  // Zauberer mit Zylinder und Kaninchen – unter dem Tischtuch stehen die Hinterpfoten
   { n: "zauberer", ort: "ufer", platz: "ufer-*", stufe: 2,
-    bild: U(2.6, tisch(2.2, 1.8, 2.6, "#6b3f6b") + F("M1.4 -2.6h1.6v1.2h-1.6Z", "#8a2f4a") + `<g class="fu-hase">` + E(2.2, -4.2, .42, .5, "#fdfcf9") + L("M2.05 -4.6V-5.4M2.38 -4.6V-5.3", "#fdfcf9", .2) + L("M2.05 -4.7V-5.3M2.38 -4.7V-5.2", "#f6c9d0", .07) + `<circle cx="2.34" cy="-4.26" r=".06" fill="${TINTE}"/><circle cx="2.58" cy="-4.14" r=".05" fill="#e9a58c"/></g>`
-      + F("M1.6 -3.9h1.2v1.3H1.6Z", TINTE) + F("M1.3 -2.75h1.8v.16H1.3Z", TINTE) + F("M1.6 -3.2h1.2v.2H1.6Z", "#8a2f4a")
-      + steht(-.4, { mantel: "#2f3542", hose: "#2f3542", kopf: "hut", hut: "#2f3542", haar: "#262321", armV: [1.6, -4.2], klV: "fu-zau-arm", inHand: L("M1.6 -4.2L2.3 -5", TINTE, .1) + L("M2.16 -4.84L2.3 -5", "#fdfcf9", .1), hinten: F("M-.7 -3.9L-1.5 -1L.2 -1.4Z", "#8a2f4a") })
-      + `<path class="fu-zau-stern" fill="#f4c542" transform="translate(2.5 -5.9) scale(.3)" d="${FUNKEL}"/>`),
-    css: `.fu-hase{animation:fu-hase 6s ease-in-out infinite}@keyframes fu-hase{0%,42%,94%,100%{translate:0 1.3px}54%,84%{translate:0 0}}
-.fu-zau-arm{animation:fu-zau 6s ease-in-out infinite}@keyframes fu-zau{0%,36%,92%,100%{rotate:14deg}42%{rotate:-16deg}47%{rotate:2deg}52%,84%{rotate:-4deg}}
-.fu-zau-stern{transform-box:fill-box;transform-origin:50% 50%;animation:fu-zau-s 6s ease-out infinite}@keyframes fu-zau-s{0%,44%,90%,100%{opacity:0;scale:.3}50%{opacity:1;scale:1.2}60%,80%{opacity:.8;scale:.8}}` },
-  // Kiosk mit Zeitungen
+    bild: U(2.4, am(-1.5, 0, 1.3, figur({ mantel: "#4a4458", hose: "#4a4458", schnitt: "anzug", haar: "#2f2a2c", schuh: "#2f2a2c", armV: [1.5, -3.7], klV: "fu-zaub-arm", armH: [-1.62, -3.9], schatten: false,
+          // Umhang, am hinteren Arm aufgespannt
+          hinten: F("M.1-4C-.5-4-1.2-3.96-1.66-3.9C-2-3-2.1-1.7-1.86-.5Q-1.5-.74-1.2-.5Q-.9-.74-.6-.46Q-.3-.7 .1-.5L.3-2.2Z", "#a63a4c") + F("M-.6-4C-.9-2.9-1-1.6-.9-.58Q-1.06-.6-1.2-.5Q-1.5-.74-1.86-.5C-2.1-1.7-2-3-1.66-3.9ZM-.3-3.4C-.5-2.4-.5-1.4-.6-.46Q-.3-.7 .1-.5L.3-2.2Z", "#8a2c40") + F("M-1.66-3.9C-2-3-2.1-1.7-1.86-.5L-1.72-.58C-1.9-1.7-1.8-2.9-1.5-3.92Z", "#3a3448"),
+          inHand: L("M1.34-3.62L2.5-4.14", "#3a3448", .12) + L("M2.3-4.05L2.5-4.14", WEISS, .13) }) + F("M-.36-4.1Q0-3.7 .36-4.04L.5-3.84Q.1-3.5-.5-3.86Z", "#3a3448") + F("M.3-3.78L.02-3.96V-3.56ZM.3-3.78L.56-3.94V-3.56Z", ROT) + L("M.52-4.36Q.76-4.3 .92-4.52M.5-4.36Q.66-4.28 .7-4.3", "#2f2a2c", .09))
+      // Tischbeine, Kaninchen im Hut, Tischtuch davor
+      + am(2.5, 0, 1, L("M-.8-2.4V-.06M.8-2.4V-.06", "#6b4a3a", .18) + `<g class="fu-zaub-fuss">` + F("M-.5-.5H-.14V-.16Q.02-.12 .04 0H-.48Z M.1-.5H.46V-.16Q.62-.12 .64 0H.12Z", "#f6f1ea") + F("M-.48-.1H.04V0H-.48ZM.12-.1H.64V0H.12Z", "#cfc6c4") + `</g>`
+        + E(0, -4.22, .78, .2, "#2a262e") + `<g class="fu-zaub-hase">` + F("M-.42-5.3C-.66-5.9-.6-6.7-.36-6.84C-.1-6.7-.06-6-.12-5.4ZM.1-5.4C.06-6 .2-6.7 .46-6.76C.7-6.6 .6-5.9 .38-5.3Z", "#f6f1ea") + F("M-.34-5.5C-.48-5.9-.44-6.4-.34-6.56C-.22-6.3-.18-5.9-.2-5.5ZM.18-5.5C.18-5.9 .3-6.4 .44-6.5C.5-6.2 .42-5.8 .32-5.5Z", "#e3a9a4")
+          + F("M0-5.66C.4-5.66 .6-5.3 .58-4.94C.66-4.6 .5-4.3 .5-3.6H-.5C-.5-4.3-.66-4.6-.58-4.94C-.6-5.3-.4-5.66 0-5.66Z", "#f6f1ea") + F("M-.1-5.65C-.44-5.62-.6-5.3-.58-4.94C-.66-4.6-.5-4.3-.5-3.6H-.2C-.3-4.4-.46-5-.1-5.65Z", "#d6cecd") + F(kreis(-.24, -5.06, .08, .1) + kreis(.26, -5.06, .08, .1), TINTE) + F("M-.1-4.86H.12L.01-4.74Z", "#d98a8a") + L("M.01-4.74V-4.64M-.2-4.78L-.54-4.84M-.2-4.7L-.52-4.66M.24-4.78L.56-4.84M.24-4.7L.55-4.66", "#a89c98", .04) + F("M-.1-4.62H.12V-4.44H-.1Z", "#fff") + `</g>`
+        + F("M-.78-4.22A.78 .2 0 0 0 .78-4.22L1.1-4.28Q.9-3.86 .56-3.82L.52-2.7H-.52L-.56-3.82Q-.9-3.86-1.1-4.28Z", "#3d3844") + F("M-.56-3.82L-.52-2.7H-.2L-.26-3.84Z", "#2a262e") + F("M-.56-3.7Q0-3.56 .56-3.7L.55-3.4Q0-3.26-.55-3.4Z", "#a63a4c") + F("M-1.1-4.28Q-.9-3.94-.5-3.88Q0-3.8 .5-3.88Q.9-3.94 1.1-4.28Q.9-4.12 .74-4.12Q0-3.94-.74-4.12Q-.9-4.12-1.1-4.28Z", "#55505e")
+        + F("M-1-2.84H1L1.14-2.62L1.2-.62Q1-.46 .8-.62Q.6-.8 .4-.62Q.2-.46 0-.62Q-.2-.8-.4-.62Q-.6-.46-.8-.62Q-1-.8-1.2-.62L-1.14-2.62Z", "#6f7fa8") + F("M-1.14-2.62L-1.2-.62Q-1-.8-.8-.62L-.84-2.62ZM-.4-2.62L-.4-.62Q-.2-.8 0-.62V-2.62ZM.4-2.62V-.62Q.6-.8 .8-.62L.7-2.62Z", "#5b6a92") + F("M-1-2.84H1L1.14-2.62H-1.14Z", "#8a99bd") + F([[-.62, -1.9], [.2, -1.5], [.92, -2.1], [-.2, -2.2], [.56, -1]].map(([x, y]) => `M${x} ${f(y - .16)}L${f(x + .05)} ${f(y - .05)}L${f(x + .16)} ${y}L${f(x + .05)} ${f(y + .05)}L${x} ${f(y + .16)}L${f(x - .05)} ${f(y + .05)}L${f(x - .16)} ${y}L${f(x - .05)} ${f(y - .05)}Z`).join(""), GELB)
+        + `<g class="fu-zaub-stern">` + funkelstern({ x: -.9, y: -5.3, r: .55, farbe: GELB }) + funkelstern({ x: 1.05, y: -5.9, r: .4, farbe: GELB }) + funkelstern({ x: 1.2, y: -4.9, r: .28, farbe: WEISS }) + `</g>`), .4),
+    css: `.fu-zaub-hase{animation:fu-zaub-h 8s ease-in-out infinite}@keyframes fu-zaub-h{0%,34%,92%,100%{transform:translate(0,3px)}41%{transform:translate(0,-.15px)}44%,82%{transform:translate(0,0)}}
+.fu-zaub-fuss{animation:fu-zaub-f 8s ease-in-out infinite}@keyframes fu-zaub-f{0%,34%,92%,100%{transform:translate(0,0)}41%,82%{transform:translate(0,-.3px)}}
+.fu-zaub-arm{animation:fu-zaub-a 8s ease-in-out infinite}@keyframes fu-zaub-a{0%,18%,90%,100%{transform:rotate(-26deg)}24%{transform:rotate(2deg)}27%{transform:rotate(-10deg)}31%{transform:rotate(4deg)}40%,80%{transform:rotate(-14deg)}}
+.fu-zaub-stern{transform-box:fill-box;transform-origin:50% 60%;animation:fu-zaub-s 8s ease-out infinite}@keyframes fu-zaub-s{0%,31%,78%,100%{transform:scale(.4);opacity:0}38%{transform:scale(1.05);opacity:1}64%{transform:scale(1);opacity:.85}}` },
+  // Trinkhalle mit Zeitungen, Eisfahne und Stammgast; auf dem Dach schläft die Katze
   { n: "kiosk", ort: "ufer", platz: "ufer-*",
-    bild: U(3.4, F(rechteck(-2.6, -5.6, 5.2, 5.6), "#5f7a8a") + F("M-3.1 -5.6H3.1L2.6 -6.5H-2.6Z", "#4a6373") + F(rechteck(-1.5, -7.3, 3, .8), "#fdfcf9") + L("M-1.1 -6.9H1.1", "#c8102e", .22) + F(rechteck(-2, -4.6, 4, 2.2), "#2f3f4a")
-      + am(0, 1, 1, figur({ mantel: "#b5651d", kopf: "kurz", haar: "#c9c2b8", beine: "", schatten: false, armV: [1.3, -3.6] }))
-      + F("M-2.3 -4.9H2.3L2.8 -4.2H-2.8Z", "#fdfcf9") + F("M-2.3 -4.9h.8l-.12 .7h-.98ZM-.4 -4.9h.8l.1 .7h-1ZM1.5 -4.9h.8l.5 .7h-1Z", "#c8102e")
-      + F(rechteck(-2.6, -2.5, 5.2, 2.5), "#5f7a8a") + F(rechteck(-2.8, -2.6, 5.6, .3), "#e9d9b8") + F(rechteck(1.4, -2.3, 1.2, 2.3), "#000", `opacity=".08"`)
-      + F("M-2.2 -2h1.1v1.4h-1.1ZM-.8 -2H.3v1.4H-.8ZM.6 -2h1.1v1.4H.6Z", "#fdfcf9") + L("M-2 -1.7h.7M-.6 -1.7h.7M.8 -1.7h.7", "#c8102e", .14) + L("M-2 -1.4h.7M-2 -1.2h.5M-.6 -1.4h.7M-.6 -1.2h.5M.8 -1.4h.7M.8 -1.2h.5", "#b9b1a3", .06)
-      + ruhig(4.2, { s: -1, mantel: "#8a5f8a", hose: "#3f3a44", kopf: "lang", haar: "#6b4a2e", armV: [-1.1, -2.9], inHand: F("M-1.5 -3.4h.8v1h-.8Z", "#fdfcf9") + L("M-1.4 -3.2h.6", "#c8102e", .1) + L("M-1.4 -3h.6M-1.4 -2.84h.4", "#b9b1a3", .05) }, 1.3, 3.2)) },
-  // Blumenstand
+    bild: U(4, (() => { const W = "#f2e6d0", M = "#7fa9a0", MS = sch(M, .18), H = "#4c4650";
+        const buchst = "M0 0V-1M.52-1L.04-.48L.54 0M.96 0V-1M1.74-1A.34 .5 0 1 0 1.74 0A.34 .5 0 1 0 1.74-1ZM3.06-.86Q2.84-1.06 2.6-.94Q2.36-.74 2.6-.56L2.9-.44Q3.14-.24 2.9-.06Q2.6 .08 2.4-.14M3.56 0V-1M4.08-1L3.6-.48L4.1 0";
+        // Katze, Schrift, Dach
+        return am(-2.06, -7.86, .98, L(buchst, ROT, .22)) + L("M-2.3-7.72H2.2M-2-7.72V-7.5M1.9-7.72V-7.5", "#8d867b", .09)
+          // Innenraum mit Regal
+          + F("M-4.1-7H2V0H-4.1Z", W) + F("M-3.5-6.1H1.4V-2.7H-3.5Z", "#5d5560") + F("M-3.5-6.1H1.4V-5.9H-3.5ZM-3.5-4.62H1.4V-4.5H-3.5Z", "#453f49") + F("M-3.2-4.62V-5.3Q-3.1-5.5-3.1-5.7H-2.94Q-2.94-5.5-2.84-5.3V-4.62ZM-.1-4.62V-5.3Q0-5.5 0-5.7H.16Q.16-5.5 .26-5.3V-4.62Z", "#6f9a7c") + F("M-2.7-4.62V-5.24Q-2.6-5.4-2.6-5.6H-2.46Q-2.46-5.4-2.36-5.24V-4.62Z", "#b98a55") + F("M.44-4.62V-5.3H.84V-4.62Z", "#d98a78") + F("M.92-4.62V-5.16H1.28V-4.62Z", GELB)
+          + am(-1.1, 1.5, 1.2, figur({ mantel: "#b96a50", kopf: "dutt", haar: "#c9c2b8", brille: true, beine: "", schatten: false, armV: [1.3, -3.7], armH: [.9, -3.64] }))
+          // Brüstung mit Kacheln, Theke, Bonbongläser
+          + F("M-4.1-2.7H2V0H-4.1Z", M) + F("M-4.1-2.7H-3.5V0H-4.1ZM-3.5-2.7H1.4V-2.44H-3.5ZM-4.1-.26H2V0H-4.1Z", MS) + L("M-3.5-1.9H2M-3.5-1.1H2M-2.3-2.4V-.3M-1.1-2.4V-.3M.1-2.4V-.3M1.3-2.4V-.3", MS, .05) + F("M-4.1-7H-3.5V-2.7H-4.1Z", sch(W, .12)) + F("M-3.8-2.9H1.8V-2.62H-3.8Z", "#c39a63") + F("M-3.8-2.7H1.8V-2.62H-3.8Z", "#94703f") + F("M-3.3-2.9V-3.5H-2.7V-2.9Z", "#dfe9ea") + F("M-3.26-2.9V-3.3H-2.74V-2.9Z", "#d8586a") + F("M-3.34-3.64H-2.66V-3.48H-3.34Z", ROT)
+          + [[-2.8, 1], [-1.66, 1], [-.5, 1]].map(([x]) => F(`M${f(x - .42)}-2.2H${f(x + .42)}V-1H${f(x - .42)}Z`, WEISS) + F(`M${f(x - .32)}-2.1H${f(x + .32)}V-1.98H${f(x - .32)}Z`, "#2f2b2c") + F(`M${f(x - .24)}-1.52A.24 .24 0 0 1 ${f(x + .24)}-1.52Z`, ROT) + L(`M${f(x - .3)}-1.36H${f(x + .3)}M${f(x - .3)}-1.2H${f(x + .1)}`, "#b5aea4", .06)).join("")
+          + F("M.5-.98H1.7V-.8H.5ZM.56-.8H1.66V-.62H.56ZM.5-.62H1.7V-.44H.5ZM.56-.44H1.66V-.26H.56Z", WEISS) + F("M.5-.86H1.7V-.8H.5ZM.56-.68H1.66V-.62H.56ZM.5-.5H1.7V-.44H.5ZM.56-.32H1.66V-.26H.56Z", "#cfc6bb") + L("M1.1-1V-.26", ROT, .07)
+          // Vordach mit runder Ecke und Markise
+          + F("M-4.5-7.5H2.5Q2.9-7.5 2.9-7.24Q2.9-6.98 2.5-6.98H-4.5Q-4.9-6.98-4.9-7.24Q-4.9-7.5-4.5-7.5Z", "#faf4e6") + F("M-4.86-7.14H2.86Q2.8-6.98 2.5-6.98H-4.5Q-4.8-6.98-4.86-7.14Z", "#c9bda6") + F("M-4.1-6.98H2V-6.76H-4.1Z", "#5a3c4a", `opacity=".22"`)
+          + F("M-3.5-6.5H1.4L1.9-5.5Q1.56-5.2 1.22-5.5Q.88-5.2 .54-5.5Q.2-5.2-.14-5.5Q-.48-5.2-.82-5.5Q-1.16-5.2-1.5-5.5Q-1.84-5.2-2.18-5.5Q-2.52-5.2-2.86-5.5Q-3.2-5.2-3.54-5.5Q-3.77-5.28-4-5.5Z", WEISS) + F("M-3.5-6.5H-2.96L-3.36-5.5Q-3.68-5.2-4-5.5ZM-2.42-6.5H-1.88L-2.1-5.5Q-2.42-5.2-2.74-5.5ZM-1.33-6.5H-.79L-.82-5.5Q-1.15-5.2-1.48-5.5ZM-.24-6.5H.3L.45-5.5Q.13-5.2-.2-5.5ZM.85-6.5H1.4L1.9-5.5Q1.56-5.2 1.22-5.5Z", "#cf4a50")
+          + am(-3.5, -7.48, 1, F("M-1-.0C-1.1-.5-.6-.84 0-.8C.3-.8 .5-.74 .62-.7L.68-.98L.9-.8L1.14-.96L1.16-.62Q1.28-.3 1.06-.06L.9 0Z", "#8f8078") + F("M-1 0C-1.06-.3-.9-.5-.7-.62C-.8-.3-.4-.14 .2-.16L.5 0Z", "#746660") + L("M.78-.4Q.86-.34 .94-.4M1.04-.4Q1.1-.35 1.16-.4", TINTE, .05) + `<g class="fu-kio-schw">` + L("M-.84-.1Q-.96 .5-.8 .74Q-.74 .9-.9 1", "#8f8078", .22) + `</g>`)
+          // Eisfahne
+          + L("M-4.1-5.3L-6.2-6.2", "#8d867b", .12) + `<g class="fu-kio-fahne">` + F("M-6.16-6.14L-4.66-5.5V-3.3Q-5-3.5-5.4-3.5Q-5.8-3.5-6.16-3.84Z", WEISS) + F("M-6.16-6.14L-5.8-5.98Q-5.9-4.8-5.74-3.6L-6.16-3.84Z", "#d8d2d0") + F("M-5.72-4.9H-5.02L-5.36-3.84Z", "#d6a059") + F(kreis(-5.56, -5.02, .26) + kreis(-5.18, -4.96, .24), "#e79aa4") + F(kreis(-5.38, -5.26, .24), "#f3dfa0") + `</g>`
+          // Stehtisch und Stammgast mit Schoppen und Worscht
+          + tisch({ x: 4.5, breite: 1.9, hoehe: 3.3, art: "bistro" }) + F("M3.86-3.44H4.84Q4.7-3.32 4.35-3.32Q4-3.32 3.86-3.44Z", WEISS) + L("M4.02-3.56Q4.3-3.78 4.66-3.54", "#b9584a", .22)
+          + am(6.3, 0, 1.3, figur({ s: -1, mantel: "#6f7d5c", hose: "#57504a", kopf: "kappe", hut: "#857664", haar: "#b9b0a6", haut: HAUT[4], armV: [-1.06, -3], klV: "fu-kio-arm", armH: [-.8, -2.72], vorn: F("M.3-4.08Q0-3.72-.3-4.02L-.4-3.68Q-.1-3.36 .4-3.76ZM-.34-3.7L-.08-3.6L-.14-2.7L-.46-2.74Z", ROT) + F("M-.37-3.4L-.1-3.34L-.12-3.14L-.39-3.18ZM-.43-2.94L-.13-2.9L-.14-2.7L-.46-2.74Z", WEISS),
+            inHand: dreh("fu-kio-glas", -1.06, -3, glas({ s: -1, x: -1.18, y: -2.62, art: "schoppen", voll: .6 })) }) + F("M-.5-4.44Q-.7-4.5-.86-4.36Q-.7-4.3-.5-4.34Q-.34-4.3-.24-4.4Z", "#b9b0a6")); })(), -.6),
+    css: `.fu-kio-arm{animation:fu-kio-a 9s ease-in-out infinite}@keyframes fu-kio-a{0%,30%,62%,100%{transform:rotate(0deg)}40%,54%{transform:rotate(74deg)}}.fu-kio-glas{animation:fu-kio-g 9s ease-in-out infinite}@keyframes fu-kio-g{0%,30%,62%,100%{transform:rotate(0deg)}40%{transform:rotate(-60deg)}46%,52%{transform:rotate(-36deg)}}
+.fu-kio-fahne{transform-box:fill-box;transform-origin:0 0;animation:fu-kio-f 2.6s ease-in-out infinite alternate}@keyframes fu-kio-f{from{transform:skewX(-4deg)}to{transform:skewX(5deg)}}
+.fu-kio-schw{transform-box:fill-box;transform-origin:50% 0;animation:fu-kio-s 7s ease-in-out infinite}@keyframes fu-kio-s{0%,60%,76%,100%{transform:rotate(0deg)}66%{transform:rotate(16deg)}71%{transform:rotate(-10deg)}}` },
+  // Blumenkarren: Die Hummel nimmt den Strohhut der Verkäuferin für das beste Angebot
   { n: "blumenstand", ort: "ufer", platz: "ufer-*", zeit: "fsh",
-    bild: U(3.4, bude(0, 5.4, 6.4, "#8a9a6a", "#fdfcf9", "#8ccf7e") + am(-.2, 0, 1.15, figur({ mantel: "#3f7a52", kopf: "zopf", haar: "#8a5a34", beine: "", schatten: false, armV: [1.2, -3], klV: "fu-pendel" }))
-      + F(rechteck(-2.7, -2.9, 5.4, 2.9), "#8a9a6a") + F(rechteck(-2.7, -2.9, 5.4, .24), "#76865a") + [-2.6, -1.3, 0, 1.3].map((x, i) => F(`M${x + .1} -1h1l-.14 1h-.72Z`, "#857d70") + F(`M${x + .1} -1h1l-.03 .2h-.94Z`, "#6f685c")
-        + pendel(x + .6, -1, L(`M${x + .35} -1v-.8M${x + .6} -1v-1.1M${x + .85} -1v-.7`, "#5f8f4a", .08) + F(kreis(x + .35, -1.9, .26) + kreis(x + .85, -1.8, .24), BUNT[i]) + F(kreis(x + .6, -2.2, .28), BUNT[(i + 2) % 6]) + F(kreis(x + .35, -1.9, .1) + kreis(x + .85, -1.8, .09) + kreis(x + .6, -2.2, .1), "#fdf3c8"), 3, 2.2 + i * .3, -i * .5)).join("")) },
-  // Lastenrad mit zwei Kindern
+    bild: U(4, (() => { const HO = "#a9764a", HS = sch(HO), G = "#7fa184", D = ["#d8586a", "#f0c04c", WEISS, "#a58bbf", "#ec9a7c"];
+        return `<defs>` + F("M-.34-.66C-.74-.8-.76-1.2-.56-1.3Q-.3-1.16-.2-.86Q-.16-1.2 .1-1.3Q.2-1.1 .16-.88Q.4-1.2 .64-1.14Q.66-.8 .32-.66Z", "#7d9f5c", `id="fu-blu-laub"`) + `<g id="fu-blu-topf">` + F("M-.4-.72H.4L.3 0H-.3Z", "#9fb0b6") + F("M-.4-.72H-.12L-.1 0H-.3Z", "#7f9299") + F("M-.44-.78H.44V-.68H-.44Z", "#c3ced0") + `</g></defs>` + L("M-4.3-2.9V-6.6M1.9-2.9V-6.6", "#8a6440", .17)
+          // hintere Reihe auf der Stufe
+          + F("M-4.1-3.5H1.7V-2.8H-4.1Z", sch(HO, .3)) + eimer(-3.5, -3.4, "rispe", D[3], 1.05) + eimer(-2.1, -3.4, "sonne", D[1], 1.05) + eimer(-.6, -3.4, "tulpe", D[0], 1.05) + eimer(.95, -3.4, "rund", D[2], 1.05)
+          // Wagenkasten, Deichsel, Räder
+          + F("M-4.5-2.9H2.1V-2.66H-4.5Z", li(HO, .35)) + F("M-4.4-2.66H2L1.8-1.5H-4.2Z", HO) + F("M-4.4-2.66H2V-2.5H-4.4ZM-4.4-2.66H-4L-3.84-1.5H-4.2ZM-4.3-2.06H1.9V-2H-4.3Z", HS) + L("M1.9-1.8C2.4-1.9 2.6-2.4 2.9-2.5", HO, .18)
+          + L("M1.2-1.5V-.04M-.1-1.5V-.5", HS, .2) + F("M-2.1-2.5H-.3V-1.72H-2.1Z", "#4b5551") + L("M-1.86-2.24H-.9M-1.86-1.98H-1.2", "#e9ece6", .07) + F(BL(-.6, -2.1, .2), "#f0c04c") + rad(-2.9, -1.12, 1.1, { speichen: 10, farbe: "#7a5434", d: 0 }).replace(/ class="fu-dreh"/, "")
+          // am Boden
+          + eimer(-.72, .04, "rund", D[4], 1.02) + eimer(.42, .06, "tulpe", D[1], 1.02)
+          // Markise
+          + F(`M-4.3-7.5H1.9L2.7-6.3${"q-.43 .4-.87 0".repeat(9)}Z`, WEISS) + F(reihe(5, i => `M${f(-4.3 + i * 1.378)}-7.5h.69L${f(-5.1 + i * 1.734 + .867)}-6.3q-.43 .4-.87 0Z`), G) + F(`M-5-6.45H2.6L2.7-6.3${"q-.43 .4-.87 0".repeat(9)}Z`, "#5a3c4a", `opacity=".13"`)
+          // Verkäuferin bindet einen Strauß
+          + am(4.1, 0, 1.3, figur({ s: -1, mantel: "#e9dfcc", hose: "#5b6f8a", kopf: "lang", haar: "#b0682f", armV: [-.95, -3.1], armH: [-1.05, -2.94], klV: "fu-blu-arm",
+              vorn: F(rumpfform(-1), "#e9dfcc") + F("M.5-3.4L-.44-3.5L-.66-2.6L-.78-1.1Q-.1-.9 .58-1.14L.56-2.6Z", "#6f9178") + F("M.5-3.4L.2-3.43L.26-2.6L.2-1.02Q.42-1.06 .58-1.14L.56-2.6Z", sch("#6f9178")) + L("M.3-3.4L.2-3.96M-.36-3.46L-.3-3.96", "#6f9178", .13),
+              inHandH: L("M-1.1-2.3L-1.08-3", "#6f9a5c", .24) + F("M-1.64-3.3C-1.44-3.6-.84-3.6-.64-3.3L-1-2.8Z", "#7d9f5c") + L(BP(-1.5, -3.56, .25) + BP(-.8, -3.56, .25), D[0], .24) + L(BP(-1.16, -3.76, .28), WEISS, .27) + L(PKT(-1.16, -3.76) + PKT(-1.5, -3.56) + PKT(-.8, -3.56), GELB, .16) })
+            // Strohhut mit Blüte
+            + am(-.06, -4.73, 1, `<g transform="rotate(7)">` + F("M-1.2-.4C-.8-.24 .6-.2 1.1-.56Q1.3-.44 1.16-.3C.6-.0-.6-.06-1.2-.24Q-1.34-.34-1.2-.4Z", "#c9a45c") + F("M-.64-.4C-.66-.96-.3-1.14 .02-1.14C.4-1.14 .66-.94 .62-.44C.3-.3-.3-.26-.64-.4Z", "#e3c684") + F("M.1-1.14C.44-1.12 .66-.92 .62-.44Q.5-.38 .36-.36C.44-.7 .3-1 .1-1.14Z", "#c9a45c") + F("M-.65-.58Q0-.44 .64-.62L.62-.44C.3-.3-.3-.26-.64-.4Z", "#6f9178") + F(BL(-.42, -.66, .24), "#d8586a") + F(kreis(-.42, -.66, .08), GELB) + `</g>`))
+          // Hummel
+          + `<g class="fu-blu-hum"><g class="fu-wipp" style="--d:.5s;--h:-.16px">` + E(-.08, -.26, .2, .12, "#fff", `opacity=".8" transform="rotate(-24 -.08 -.26)"`) + E(.12, -.27, .18, .11, "#fff", `opacity=".8" transform="rotate(24 .12 -.27)"`) + E(0, 0, .32, .23, "#3a3230") + F("M-.1-.22Q.02-.24 .12-.21Q.18 0 .12 .21Q.02 .24-.1 .22Q-.04 0-.1-.22Z", GELB) + F("M.22-.16Q.32-.1 .32 0Q.32 .1 .22 .16Q.18 0 .22-.16Z", WEISS) + `</g></g>`; })(), .2),
+    css: `.fu-blu-arm{animation:fu-blu-a 5s ease-in-out infinite}@keyframes fu-blu-a{0%,40%,70%,100%{transform:rotate(0deg)}48%,60%{transform:rotate(-9deg)}54%{transform:rotate(4deg)}}
+.fu-blu-hum{animation:fu-blu-h 14s ease-in-out infinite}@keyframes fu-blu-h{0%,18%,100%{transform:translate(3.3px,-7.2px)}24%{transform:translate(1.6px,-5.6px)}30%{transform:translate(2.2px,-4.9px)}38%{transform:translate(.2px,-5.3px)}44%,54%{transform:translate(-1.2px,-5.9px)}62%{transform:translate(-3.4px,-5.7px)}74%{transform:translate(0,-5px)}86%{transform:translate(2.2px,-6.2px)}94%{transform:translate(3.3px,-7.2px)}}` },
+  // Lastenrad mit zwei Kindern: eins hält das Windrad, eins verschläft die Fahrt
   { n: "lastenrad", ort: "ufer", platz: "ufer-weg",
-    bild: fahrt(am(0, 0, 1.25, schatten(3.7, 1.5) + radler({ mantel: "#f19a4a", hose: "#2f3542", helm: "#fdfcf9", fahrzeug: lastenrad() })), { von: 480, bis: 800, d: 30, v: -9, y: FUSS }), css: TRET },
-];
+    bild: fahrt(am(0, 0, 1.22, schatten(3.9, 1.5) + radler({ mantel: "#c98a4a", hose: "#4b5570", helm: "#f0ece3", haar: "#3a2c26", bart: "kurz", haut: HAUT[1], fahrzeug: lastenrad })), { von: 480, bis: 800, d: 30, v: -9, y: FUSS }), css: TRET },
+].map(x => ({ ...x, bild: knapp(x.bild) }));
