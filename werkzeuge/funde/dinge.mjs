@@ -176,6 +176,8 @@ function krone(x, y, rx, ry, n, saat = 3, flach = 0) { const r = zufall(saat), p
   return p.reduce((d, [a, b], i) => { const [c, e] = p[(i + 1) % n], l = Math.hypot(c - a, e - b) * (.54 + r() * .12); return d + (i ? "" : `M${f(a)} ${f(b)}`) + `A${f(l)} ${f(l)} 0 0 1 ${f(c)} ${f(e)}`; }, "") + "Z"; }
 function reihe2(n, fn) { return Array.from({ length: n }, (_, i) => fn(i)); }
 
+// Laubfarben je Jahreszeit, dieselben Töne wie die Bäume der Stadt (szene/pinsel.mjs). Startbild und Kalender setzen sie als Variablen; im Winter fehlen sie, dann ist der Baum kahl
+export const LAUBFARBEN = { fruehling: "--ba:#b3cf94;--bb:#98b988;--bh:#cfe0a6", sommer: "--ba:#98ba8b;--bb:#80a580;--bh:#b6cf99", herbst: "--ba:#dbb17a;--bb:#c0946a;--bh:#edcd92" };
 // Baum in den Farben der Jahreszeit (--bb Schatten, --ba Laub, --bh Licht; im Winter bleiben Stamm und Äste). art: "rund" | "platane" (geschnitten wie am Rhein,
 // breite flache Krone, gefleckter Stamm). saat = andere Zahl, andere Krone. laub = Anzahl Blätter, die herabsegeln
 export const baum = ({ s = 1, x = 0, y = 0, hoehe = 13, breite, art = "rund", saat = 7, laub = 0 } = {}) => { const { F, L, B, boden } = stift(s, x, y), pl = art === "platane", b = (breite || hoehe * (pl ? .8 : .66)) / 2, h = -hoehe, ast = h * (pl ? .44 : .38), my = pl ? h * .74 : h * .66, ry = -h - -my, holz = pl ? "#b5a68f" : "#8d7560", H = ton(holz), t = hoehe * .032, g = hoehe / 13;

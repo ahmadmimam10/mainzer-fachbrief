@@ -130,7 +130,7 @@ Sparsam in Lücken, nie vor Eingängen oder Erkern. Die Platanen der Promenade s
 Mit Schnee darf es ein Drittel mehr sein. Die Größe je Lage nennt `szene-bauen.mjs`. Was spart: gleiche Geschosse über `geschosse`, Wiederholtes über `vorlage`, runde Maße, kleine Bäume (h unter 6,5). Halbdurchsichtige Flächen vermeiden.
 
 ## 13. Vor dem Abgeben
-1. `node werkzeuge/szene-bauen.mjs stadt`, dann `docs/bilder/szene/stadt-sommer.svg` im Browser stark vergrößern: sitzen alle Kanten, schwebt nichts, ragt nichts über?
+1. `node werkzeuge/szene-bauen.mjs stadt stadtrand`, dann `docs/bilder/szene/stadt-sommer.svg` (x 536–799) bzw. `stadtrand-sommer.svg` im Browser stark vergrößern: sitzen alle Kanten, schwebt nichts, ragt nichts über?
 2. Alle fünf Varianten ansehen, auch `-schnee` und `-winter`.
 3. Nach `node werkzeuge/intro-einbauen.mjs` in der Seite mit Logo (`index.html?intro&wetter=sommer-sonne&zeit=9&fund=aus&fest=aus`): bleibt der Dom der Held, stoßen Umrisse unschön aneinander?
 4. Neben dem Foto: Würde eine Mainzerin das Gebäude in zwei Sekunden erkennen?

@@ -95,7 +95,6 @@ svg.k-band{position:absolute;inset:0;width:100%;height:100%}
 .g-nav button,.g-zu{width:42px;height:42px;border:0;border-radius:50%;background:var(--tinte);color:var(--pap);font:600 17px/1 var(--sans);cursor:pointer;transition:scale .3s cubic-bezier(.3,1.7,.5,1)}
 .g-nav button:hover:not(:disabled),.g-zu:hover{scale:1.12}.g-nav button:disabled{opacity:.2;cursor:default}
 .g-zu{position:absolute;right:14px;top:14px;z-index:3;background:rgba(31,28,24,.75)}
-footer{max-width:1320px;margin:0 auto;padding:0 clamp(12px,3vw,34px) 46px;font-size:13.5px;opacity:.7}
 @media (max-width:560px){.k-monat{padding:18px 12px 14px;border-radius:24px}.k-tage{gap:4px}.t{border-radius:9px;font-size:11px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.k-monat{opacity:1;transform:none}.t.auf{scale:1}}
 </style>
@@ -119,7 +118,6 @@ footer{max-width:1320px;margin:0 auto;padding:0 clamp(12px,3vw,34px) 46px;font-s
   </section>
   <section class="k-jahr" id="jahr" aria-label="Kalender"></section>
 </main>
-<footer>Die Zeichnungen sind von Hand als kleine Vektorbilder gebaut und bewegen sich – einfach antippen.</footer>
 <dialog class="k-gross" id="gross" aria-label="Fundstück">
   <button class="g-zu" type="button" aria-label="Schließen">×</button>
   <div class="g-bild" id="g-bild"></div>
@@ -160,7 +158,8 @@ footer{max-width:1320px;margin:0 auto;padding:0 clamp(12px,3vw,34px) 46px;font-s
   // Großansicht: Was ins Band der Szene gehört, steht vor der echten Kulisse – dieselben Bilder wie im Startbild, in der Jahreszeit seines Tages.
   // Lagen hinter und vor dem Stück; wo die Kulisse genau liegt (Platz, Größe), setzt passen(), sobald der Kasten des Stücks bekannt ist.
   const TIEFE = { ferne: 1, huegel: 2, fern: 3, turm: 4, stadt: 5, ufer: 6, wasser: 6 }, PLATZ = { ufer: [562, 717, 537, 743], wasser: [736, 548] };
-  const kulisse = (x, tag) => { const m = +tag.slice(5, 7), z = x.w === "n" ? "schnee" : m > 2 && m < 6 ? "fruehling" : m > 5 && m < 9 ? "sommer" : m > 8 && m < 12 ? "herbst" : "winter", kalt = z === "schnee";
+  const zeitVon = (x, tag) => { const m = +tag.slice(5, 7); return x.w === "n" ? "schnee" : m > 2 && m < 6 ? "fruehling" : m > 5 && m < 9 ? "sommer" : m > 8 && m < 12 ? "herbst" : "winter"; };
+  const kulisse = (x, tag) => { const z = zeitVon(x, tag), kalt = z === "schnee";
     const lage = (n, h) => `<image href="bilder/szene/${n}-${z}.svg?v=${KAL.S}" width="1280" height="${h || 60}"/>`, turm = `<image href="bilder/kalender-tuerme${x.h === "b" ? "-b" : ""}.svg" x="${KAL.T[0]}" y="${KAL.T[1]}" width="${KAL.T[2]}" height="${KAL.T[3]}"/>`;
     const l = [lage("ferne"), lage("huegel"), lage("fern"), x.o === "turm" ? turm : lage("tuerme"), lage("stadtrand") + lage("stadt"), lage("ufer")], t = TIEFE[x.o], verlauf = (id, y1, y2, f) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${y1}" y2="${y2}">${f.map((c, i) => `<stop offset="${i / (f.length - 1)}" stop-color="${c}"/>`).join("")}</linearGradient>`;
     return [`<defs>${verlauf("k-hg", 60, -45, kalt ? ["#e3e6ea", "#d6dde5", "#c5cfdb"] : ["#fbe6d8", "#f8ece0", "#ebf1f2", "#dcebf4"])}${verlauf("k-wg", 60, 100, kalt ? ["#c3d0db", "#dde4e9"] : ["#c6dfef", "#dfecf3"])}</defs><g class="k-szene"><rect x="-300" y="-200" width="1900" height="262" fill="url(#k-hg)"/>${l.slice(0, t).join("")}<rect x="-300" y="60" width="1900" height="200" fill="url(#k-wg)"/><g transform="translate(0 60)">${lage("wasser", 50)}</g></g>`,
@@ -171,8 +170,9 @@ footer{max-width:1320px;margin:0 auto;padding:0 clamp(12px,3vw,34px) 46px;font-s
   const titel = x => { const nr = Math.min(15, Math.max(0, +x.x || 0)), [a, e] = nr < 7 ? [0, 7] : [7, 16], art = d => d === 0 ? "k-an" : Math.abs(d) === 1 ? "k-nb" : "k-rand"; let w = "";
     for (let i = a; i < e; i++) w += `<i class="${art(i - nr)}">${TITEL[i]}</i>`;
     return `<span class="k-titel">${w}${e === 16 ? `<b class="${art(nr === 15 ? 0 : 16 - nr)}">.</b>` : ""}<span class="fu-t">${x.m}</span></span>`; };
-  const bild = (x, tag, gross) => gross && KAL.S && TIEFE[x.o] ? ((k = kulisse(x, tag)) => `<svg class="k-band" data-o="${x.o}">${k[0]}<g class="k-stueck"><g class="fu-${x.n}">${x.m}</g></g>${k[1]}</svg>`)()
-    : BAND.includes(x.o) ? `<svg class="k-band">${hinter(x)}<g class="k-stueck"><g class="fu-${x.n}">${x.m}</g></g></svg>`
+  const laub = (x, tag) => (KAL.F || {})[zeitVon(x, tag)] || "";        // Farben für Bäume in den Stücken (im Winter keine: kahl)
+  const bild = (x, tag, gross) => gross && KAL.S && TIEFE[x.o] ? ((k = kulisse(x, tag)) => `<svg class="k-band" data-o="${x.o}" style="${laub(x, tag)}">${k[0]}<g class="k-stueck"><g class="fu-${x.n}">${x.m}</g></g>${k[1]}</svg>`)()
+    : BAND.includes(x.o) ? `<svg class="k-band" style="${laub(x, tag)}">${hinter(x)}<g class="k-stueck"><g class="fu-${x.n}">${x.m}</g></g></svg>`
     : x.m ? `<div class="k-frei${x.o === "titel" ? " k-ti" : ""}" data-ms="${x.ms}"><div class="k-stueck fu-${x.n}">${x.o === "titel" ? titel(x) : x.m.replace("{{TAG}}", tag.split("-").reverse().join("."))}</div></div>` : `<span class="k-schmuck">✦</span>`;
   // Ausschnitt eines Bandes: der Kasten um das Stück, ohne was die Klasse k-ohne trägt (Leinen, Fäden, Nachbarn …) und ohne was ein
   // clip-path abschneidet (was gerade unter Wasser ist)

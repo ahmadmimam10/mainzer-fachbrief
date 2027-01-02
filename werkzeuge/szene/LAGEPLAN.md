@@ -3,7 +3,9 @@
 Links vom Dom kommt das Licht von RECHTS, rechts vom Dom von LINKS. Sichtbar sind auf dem Laptop etwa x 462…818, auf Full-HD x 402…878,
 auf dem Handy x 536…744. Der schwarze Dom des Logos verdeckt etwa x 598…682.
 
-## Vordere Reihe (Lage „stadt“), von links nach rechts
+## Vordere Reihe, von links nach rechts
+Zwei Bilder: „stadt“ ist die Mitte (x 536–799, mehr sieht man am Handy nicht), „stadtrand“ alles links und rechts davon; er liegt dahinter und wird am Handy nicht geladen.
+
 | x | was | Höhe und feste Punkte | Datei |
 |---|---|---|---|
 | 0–300 | Kastel und Neustadt: Häuserzeilen, kleine Kirche, Bäume in Lücken | 46…54 | rand.mjs |

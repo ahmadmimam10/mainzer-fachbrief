@@ -21,6 +21,7 @@ import { WOLKEN as WOLKENFORM, VOGEL } from "./szene/himmel.mjs";
 import { WELLEN, SCHIFF, WASSERDINGE } from "./szene/wasser.mjs";
 import { LEBEN, LEBEN_CSS } from "./szene/leben.mjs";
 import { KACHELN } from "./szene/niederschlag.mjs";
+import { LAUBFARBEN } from "./funde/dinge.mjs";
 
 const DOCS = "docs", ZIEL = "docs";
 const fassung = t => createHash("sha1").update(t).digest("hex").slice(0, 8), SZENE_V = szeneFassung();
@@ -92,14 +93,14 @@ const VARIANTEN = `.i-nieder{position:absolute;inset:0;z-index:1;overflow:hidden
 .i-wieg{position:absolute;inset:0;animation:i-ein 1.4s ease 1s both,i-wiegen 4.6s ease-in-out infinite alternate}
 .i-nieder .n{display:none;position:absolute;inset:calc(var(--ky) * -1) calc(var(--kx) * -1 - 12px) 0 calc(var(--kx) * -1 - 12px);background-size:var(--kx) var(--ky);animation:i-fall var(--kd) linear infinite;will-change:transform}
 /* Jahreszeiten */
-.intro[data-zeit="fruehling"]{--ba:#9bc48a;--bb:#86b77b;--bc:#f0aec2;--bh:#b8d8a8;--bch:#fbd7e1;--bu:#8fbd80;--buh:#b4d6a3;--wi:#a6cc92;--hu1:#dfeadb;--hu2:#cfe3bf;--tu1:#f3c3cf;--tu2:#b6d4a3;--wieg:12px}
+.intro[data-zeit="fruehling"]{${LAUBFARBEN.fruehling};--wieg:12px}
 .intro[data-zeit="fruehling"]:not([data-wetter="regen"]) .n3{display:block;background-image:${KACHELN.bluete};--kx:380px;--ky:760px;--kr:-1;--kd:19s}
-.intro[data-zeit="sommer"]{--ba:#6fae5a;--bb:#5a9c52;--bc:#66a655;--bh:#97c97f;--bch:#97c97f;--bu:#64a258;--buh:#97c97f;--wi:#8fc474;--hu1:#d5e6cf;--hu2:#bcdba6;--tu1:#a1c98b;--tu2:#aed39a;--d2:#b08f7c}
+.intro[data-zeit="sommer"]{${LAUBFARBEN.sommer}}
 .intro[data-zeit="sommer"][data-wetter="sonne"]{--h1:#fbe2cf;--h2:#f8ece0;--h3:#e9f2f4;--h4:#cfe5f5;--wa1:#bfdcf0;--wa2:#dcebf3;--wl:#8fbcd9;--wu:#93b9d2}
-.intro[data-zeit="herbst"]{--ba:#dca45c;--bb:#c8773e;--bc:#b5533a;--bh:#efc986;--bch:#d88f6c;--bu:#b98a4e;--buh:#d6ad6c;--wi:#c6b98c;--hu1:#e6e3d6;--hu2:#dcd5b5;--tu1:#d2a55f;--tu2:#c58a55;--wieg:12px}
+.intro[data-zeit="herbst"]{${LAUBFARBEN.herbst};--wieg:12px}
 .intro[data-zeit="herbst"] .n3{display:block;background-image:${KACHELN.laub1};--kx:420px;--ky:840px;--kr:-1;--kd:15s}
 .intro[data-zeit="herbst"]:not([data-wetter="regen"]) .n4{display:block;background-image:${KACHELN.laub2};--kx:350px;--ky:700px;--kr:-1;--kd:25s;opacity:.8}
-.intro[data-zeit="winter"]{--bu:#a59a8e;--buh:#b9afa3;--wi:#d0cfc6;--hu1:#e6e8e6;--hu2:#dadcd5;--tu1:#cbcec6;--tu2:#cfd2ca}
+
 .intro[data-zeit="winter"][data-wetter="sonne"]{--h1:#f9e4da;--h4:#e2eaf1}
 /* Wetterlagen */
 .intro:not([data-wetter="sonne"]) .i-strahlen{display:none}.intro:not([data-wetter="sonne"]) .i-mehr{display:block}
@@ -111,7 +112,7 @@ const VARIANTEN = `.i-nieder{position:absolute;inset:0;z-index:1;overflow:hidden
 .intro[data-wetter="regen"] .n1{display:block;background-image:${KACHELN.regen1};--kx:170px;--ky:680px;--kr:-1;--kd:1.05s}
 .intro[data-wetter="regen"] .n2{display:block;background-image:${KACHELN.regen2};--kx:130px;--ky:520px;--kr:-1;--kd:1.4s;opacity:.7}
 .intro[data-wetter="schnee"]{--wos:#c3cdd9;--h1:#e3e6ea;--h2:#d6dde5;--h3:#c5cfdb;--h4:#b3c0d0;--schein:.2;--wo:#eef1f5;--wod:1;--wa1:#c3d0db;--wa2:#dde4e9;--wl:#a2b4c2;--wu:#9fb1bf;--du:rgba(236,240,244,.6);
-  --d1:#f1f3f4;--d2:#fbfbfb;--hu1:#f1f3f4;--hu2:#eaedef;--tu1:#dfe3e4;--tu2:#e3e6e7;--bu:#eceef0;--buh:#fafbfb;--wi:#f6f7f8;--ka:#fdfdfd;--wieg:18px}
+  --d1:#f1f3f4;--ka:#fdfdfd;--wieg:18px}
 .intro[data-wetter="schnee"] .i-flocken{display:block}
 .intro[data-wetter="schnee"] .n1{display:block;background-image:${KACHELN.schnee1};--kx:240px;--ky:480px;--kd:8s}
 .intro[data-wetter="schnee"] .n2{display:block;background-image:${KACHELN.schnee2};--kx:170px;--ky:340px;--kd:12s;opacity:.9}
