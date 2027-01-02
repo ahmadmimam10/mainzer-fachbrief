@@ -1,7 +1,7 @@
 /* Boniblatt-Podcast: neueste Folge – erzeugt von Podcast/werkzeuge/veroeffentlichen.mjs.
    Am Tag des Erscheinens fliegt der Werbeflieger mit „Neue Podcast-Folge ist raus!“; der Podcast-Knopf glänzt an diesem und am nächsten Tag.
    Vorschau: ?podcast=neu */
-window.BONIBLATT_PODCAST = {"neueste":{"id":"2026-12-14-praevention-wirkung","nummer":4,"titel":"Was bringt Prävention? Wirkung messen, wenn das Geld knapp wird","datum":"2026-12-14"},"tageNeu":1,"tageFlieger":0};
+window.BONIBLATT_PODCAST = {"neueste":{"id":"2027-01-04-ki-verwaltung","nummer":5,"titel":"Der Kaffee ist noch heiß, die Umfrage schon fertig","datum":"2027-01-04"},"tageNeu":1,"tageFlieger":0};
 (function () {
   var p = window.BONIBLATT_PODCAST, n = p && p.neueste;
   if (!n) return;
