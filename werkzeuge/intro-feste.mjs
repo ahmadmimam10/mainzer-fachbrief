@@ -4,7 +4,7 @@ import himmel2 from "./feste/himmel-2.mjs";
 import ufer1 from "./feste/ufer-1.mjs";
 import ufer2 from "./feste/ufer-2.mjs";
 import wasser from "./feste/wasser.mjs";
-// Besondere Tage im Intro. intro-einbauen.mjs schreibt daraus docs/intro-feste.js; das Startbild lädt die Datei nur, wenn es etwas davon zeigt. Die täglichen Fundstücke stehen in intro-funde.mjs;
+// Besondere Tage im Intro. intro-einbauen.mjs schreibt daraus docs/feste/<motiv>.js; das Startbild lädt nur, was es heute zeigt. Die täglichen Fundstücke stehen in intro-funde.mjs;
 // einige davon (Schwäne, Frachtschiff, Heißluftballon …) benutzen Zeichnungen aus dieser Datei.
 // – festeFuer() läuft im Browser (wird als Text in die Seite geschrieben) und bestimmt aus Datum, Jahreszeit und Wetter,
 //   welche Elemente heute erscheinen.
@@ -115,9 +115,19 @@ export const FEST_CSS = GRUND_CSS.replace("\n.f{display:none}\n", () => "\n.f{di
 // Für den Fundstück-Kalender (über intro-funde.mjs): die Feste, die auch Fundstück des Tages sind, je als eigenes Bild
 export const FEST_BILDER = Object.fromEntries(Object.entries(MOTIVE).filter(([, m]) => m.kalender).map(([n, m]) => [n, m.kalender]));
 
-// ---- Ausgabe: docs/intro-feste.js. Je Motiv die Teile mit ihrem Ort (himmel, vorn, stadt, ufer, wasser, buehne) und die Regeln dazu.
-// Gerufen wird window.BONI_FEST (Skript in intro-einbauen.mjs), das genau die Motive aus data-fest in die Szene setzt.
-export function festeDatei() {
-  const teile = Object.fromEntries(Object.entries(MOTIVE).filter(([, m]) => m.teile.length).map(([n, m]) => [n, m.teile.map(t => [m.wo, t])]));
-  return "/* Mainzer Boniblatt – Festschmuck des Startbilds. Erzeugt von werkzeuge/intro-einbauen.mjs aus werkzeuge/feste/, nicht von Hand ändern. */\nwindow.BONI_FEST && window.BONI_FEST(" + JSON.stringify({ css: FEST_CSS, teile }) + ");\n";
+// ---- Ausgabe: je Motiv eine Datei docs/feste/<name>.js mit seinen Teilen ([Ort, HTML], Ort: himmel, vorn, stadt, ufer, wasser, buehne) und genau den
+// Regeln, die es braucht. Das Startbild lädt nur, was heute zu sehen ist (window.BONI_FEST im Skript von intro-einbauen.mjs).
+const regelnVon = css => { const r = []; let tiefe = 0, start = 0;
+  for (let i = 0; i < css.length; i++) { if (css[i] === "{") tiefe++; else if (css[i] === "}" && !--tiefe) { r.push(css.slice(start, i + 1).trim()); start = i + 1; } }
+  return r.filter(Boolean); };
+/** Die Regeln aus FEST_CSS, die das Motiv n mit der Zeichnung html braucht, samt Keyframes */
+export function regelnFuer(n, html) {
+  const klassen = new Set(["f", ...[...html.matchAll(/class="([^"]+)"/g)].flatMap(t => t[1].split(/\s+/))]), alle = regelnVon(FEST_CSS.replace(/\/\*[\s\S]*?\*\//g, ""));
+  const passt = s => { const fest = [...s.matchAll(/data-fest~="([^"]+)"/g)].map(t => t[1]), kl = [...s.replace(/\[[^\]]*\]/g, "").matchAll(/\.([\w-]+)/g)].map(t => t[1]); return fest.length ? fest.includes(n) : kl.some(k => klassen.has(k)) && kl.filter(k => /^f(\d|-|$)/.test(k)).every(k => klassen.has(k)); };
+  const wahl = r => { const j = r.indexOf("{"), sel = r.slice(0, j).split(/,(?![^(]*\))/).filter(passt); return sel.length ? sel.map(s => s.trim()).join(",") + r.slice(j) : ""; };
+  const regeln = alle.map(r => r.startsWith("@media") ? (innen => innen && r.slice(0, r.indexOf("{") + 1) + innen + "}")(regelnVon(r.slice(r.indexOf("{") + 1, -1)).map(wahl).join("")) : r.startsWith("@") ? "" : wahl(r)).filter(Boolean);
+  const benutzt = regeln.join("") + html, kf = alle.filter(r => { const t = /^@keyframes\s+([\w-]+)/.exec(r); return t && new RegExp("animation(-name)?:[^;}\"]*(^|[^\\w-])" + t[1] + "(?![\\w-])").test(benutzt); });
+  return regeln.concat(kf).join("\n");
 }
+/** Motiv → Inhalt seiner Datei */
+export const festeDateien = () => Object.entries(MOTIVE).map(([n, m]) => [n, `/* Mainzer Boniblatt – Festschmuck. Erzeugt von werkzeuge/intro-einbauen.mjs aus werkzeuge/feste/, nicht von Hand ändern. */\nBONI_FEST(${JSON.stringify(n)},${JSON.stringify(regelnFuer(n, m.teile.join("")))},${JSON.stringify(m.teile.map(t => [m.wo, t]))});\n`]);

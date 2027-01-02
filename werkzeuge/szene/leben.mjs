@@ -1,6 +1,7 @@
 // Leise Bewegung in der Stadt. Liegt als kleine Zeichnung über dem ruhenden Bild der Lage „stadt“ (intro-einbauen.mjs).
 // Bewegt wird nur mit transform und opacity, je Element eine Bewegung – das macht die Grafikkarte allein. Sparsam bleiben: höchstens rund ein Dutzend Teile.
 import { MASTEN } from "./holzturm.mjs";
+import { HAHN } from "./quintin.mjs";
 const f = n => +n.toFixed(2);
 
 // 1. Die vergoldeten Kreuze und Hähne blitzen nacheinander in der Morgensonne auf (nur bei Sonne)
@@ -8,18 +9,18 @@ const GOLD = [[550, 25.3], [702.5, 27.1], [465.1, 24.5], [477, 24.5], [810.5, 19
 const stern = (x, y, r) => { const k = r * .08; return `M${f(x)} ${f(y - r)}Q${f(x + k)} ${f(y - k)} ${f(x + r)} ${f(y)}Q${f(x + k)} ${f(y + k)} ${f(x)} ${f(y + r)}Q${f(x - k)} ${f(y + k)} ${f(x - r)} ${f(y)}Q${f(x - k)} ${f(y - k)} ${f(x)} ${f(y - r)}Z`; };
 const funkeln = GOLD.map(([x, y], i) => `<path class="l-funkel" style="--v:${f(3.6 + i * 2.7)}s" d="${stern(x, y, 1.5)}"/>`).join("");
 
-// 2. Drei Stadtfahnen vor dem Rathaus: Rot-Weiß geteilt, darauf klein das Wappen mit den beiden Rädern. Der Mast ist die rechte Kante.
-//    Bewusst kein ganz rotes Banner: Das weckt an einem Amtsgebäude die falsche Erinnerung.
-const ring = (x, y, r) => `M${f(x - r)} ${y}a${r} ${r} 0 1 0 ${f(2 * r)} 0a${r} ${r} 0 1 0 ${f(-2 * r)} 0`;
-const TUCH = `<path fill="#d9736b" d="M-.1 0C-.45.08-.78.05-1.12.02L-1.08 6.01C-.76 5.94-.42 5.97-.1 6.08Z"/><path fill="#c65a55" d="M-.1 0C-.26.04-.42.06-.58.06L-.54 5.97C-.4 5.98-.25 6.02-.1 6.08Z"/>`
-  + `<path fill="#fbf4ea" d="M-1.12.02C-1.48-.02-1.84 0-2.15.1L-2.1 6C-1.78 6.09-1.44 6.08-1.08 6.01Z"/><path fill="#e3dad6" d="M-1.7.01C-1.86.02-2.01.05-2.15.1L-2.1 6C-1.97 6.04-1.83 6.06-1.68 6.07Z"/>`
-  + `<path fill="#fbf4ea" d="M-1.72 1.3H-.5V2.5Q-.52 3.12-1.11 3.42Q-1.7 3.12-1.72 2.5Z"/><path fill="#c8102e" d="M-1.6 1.42H-.62V2.48Q-.64 3-1.11 3.27Q-1.58 3-1.6 2.48Z"/><path fill="none" stroke="#fff" stroke-width=".09" d="${ring(-1.33, 1.82, .19)}${ring(-.89, 2.6, .19)}M-1.23 1.99L-.99 2.43"/>`;
-const fahnen = MASTEN.map((x, i) => `<g transform="translate(${x} 44)"><g class="l-fahne" style="--v:${f(-i * 1.3)}s">${TUCH}</g></g>`).join("");
+// 2. Drei Stadtflaggen vor dem Rathaus: Rot mit den beiden weißen Rädern, schräg durch ein Kreuz verbunden, quer im Wind. (Lange rote Hängebanner
+//    wären falsch: Die wecken an einem Amtsgebäude eine andere Erinnerung.) Der Mast ist die linke Kante.
+const rad = (x, y, r) => { const s = r * .87, h = r * .5; return `M${f(x - r)} ${y}a${r} ${r} 0 1 0 ${f(2 * r)} 0a${r} ${r} 0 1 0 ${f(-2 * r)} 0M${x} ${f(y - r)}V${f(y + r)}M${f(x - s)} ${f(y - h)}L${f(x + s)} ${f(y + h)}M${f(x - s)} ${f(y + h)}L${f(x + s)} ${f(y - h)}`; };
+const TUCH = `<path fill="#d25a54" d="M0 0C.5-.3 1-.26 1.55.02S2.65.3 3.15-.04L3.1 2.06C2.6 2.4 2.1 2.3 1.55 2.08S.5 1.8 0 2.1Z"/><path fill="#bd4643" d="M1.25-.13C1.35-.09 1.45-.03 1.55.02 1.85.17 2.2.28 2.5.24L2.45 2.35C2.1 2.34 1.8 2.18 1.55 2.08 1.42 2.03 1.3 1.98 1.18 1.95Z"/><path fill="#e17a72" d="M0 0C.18-.11.36-.17.54-.2L.5 1.9C.32 1.93.16 2 0 2.1Z"/>`
+  + `<path fill="none" stroke="#fdf4ee" stroke-width=".12" d="${rad(1, .68, .4)}${rad(2.08, 1.5, .4)}M1.33.93L1.75 1.25M1.45 1.24L1.63.94"/>`;
+const fahnen = MASTEN.map((x, i) => `<g transform="translate(${f(x + .08)} 43.95)"><g class="l-fahne" style="--v:${f(-i * 1.1)}s">${TUCH}</g></g>`).join("");
 
-export const LEBEN = `<svg class="i-leben" viewBox="0 0 1280 60">${fahnen}${funkeln}</svg>`;
+// 3. Der kleine Hahn auf St. Quintin steht still; das Fundstück „Wetterhahn“ blendet ihn aus (.l-hahn) und setzt sich an seine Stelle
+export const LEBEN = `<svg class="i-leben" viewBox="0 0 1280 60"><g class="l-hahn">${HAHN()}</g>${fahnen}${funkeln}</svg>`;
 export const LEBEN_CSS = `
 .l-funkel{fill:#fff8dc;transform-box:fill-box;transform-origin:50% 50%;opacity:0;animation:l-funkel 13.5s ease-in-out var(--v) infinite}
 .intro:not([data-wetter="sonne"]) .l-funkel{display:none}
 @keyframes l-funkel{0%{opacity:0;transform:scale(.2) rotate(0deg)}3.5%{opacity:1;transform:scale(1) rotate(20deg)}5%{opacity:.75;transform:scale(.8) rotate(26deg)}9%,100%{opacity:0;transform:scale(.2) rotate(45deg)}}
-.l-fahne{transform-box:view-box;transform-origin:0 0;animation:l-fahne 3.9s ease-in-out var(--v) infinite alternate}
-@keyframes l-fahne{0%{transform:skewY(1.5deg) scaleX(.9)}45%{transform:skewY(-3.5deg) scaleX(1)}100%{transform:skewY(-6deg) scaleX(.84)}}`;
+.l-fahne{transform-box:view-box;transform-origin:0 0;animation:l-fahne 2.7s ease-in-out var(--v) infinite alternate}
+@keyframes l-fahne{0%{transform:skewY(5deg) scaleX(.93)}38%{transform:skewY(-2deg) scaleX(1)}70%{transform:skewY(2deg) scaleX(.96)}100%{transform:skewY(-5deg) scaleX(.9)}}`;

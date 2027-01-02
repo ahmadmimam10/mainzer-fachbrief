@@ -8,62 +8,39 @@
 //   flieger  ein Papierflieger segelt aus dem 20. OG
 // Immer dabei: Bürolichter, die nach und nach an- und ausgehen, rote Flugwarnleuchten; im Advent ein Lichterbaum aus Fenstern.
 
+import { maler, re, poly, mix, streu } from "./szene/pinsel.mjs";
+import { am, figur, kopfbild, hand, pfad, misch, imSchatten } from "./funde/hilfen.mjs";
+
 const f = n => +n.toFixed(2);
 const zufall = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
 const rechteck = (x, y, w, h) => `M${f(x)} ${f(y)}h${f(w)}v${f(h)}h${f(-w)}Z`;
 const SOCKEL = 57.5;                               // Oberkante Erdgeschoss; darunter verdecken die Häuser der Stadt die Türme
 const KRONE = 1.5;                                 // geschlossenes Band unter der Dachkante
 
-// Ein Turm: Vorderseite (im Licht) mit Fensterbändern zwischen Brüstungen, schmale Seitenfläche (im Schatten), Dachkrone.
-// kern = geschlossener Treppenhausstreifen in der Mitte der Vorderseite.
-function turm({ x, w, s, oben, geschosse, spalten, kern = 0, r }) {
+// Ein Turm: nur Maße und Fensterzellen (daran hängen Lichter und Fundstücke), gezeichnet wird in fassade().
+// kern = geschlossener Streifen in der Mitte der Vorderseite.
+function turm({ x, w, s, oben, geschosse, spalten, kern = 0, technik, r }) {
   const fh = (SOCKEL - oben - KRONE) / geschosse, m = .45, g = .16, luecken = spalten - 1 - (kern ? 1 : 0);
   const cw = (w - 2 * m - kern - luecken * g) / spalten, gh = fh * .56;
-  const t = { x, w, s, oben, fh, cw, gh, glas: "", schatten: "", bank: "", glasSeite: "", schattenSeite: "", jalousie: "", schlitz: "", zellen: [] };
-  const sx = [];
+  const t = { x, w, s, oben, fh, cw, gh, geschosse, spalten, kern, technik, zellen: [] };
+  const sx = t.sx = [];
   for (let c = 0, cx = x + m; c < spalten; c++) { sx.push(cx); cx += cw + (kern && c === spalten / 2 - 1 ? kern : g); }
-  for (let n = 1; n <= geschosse; n++) {
-    const y = SOCKEL - n * fh + fh * .24;                                  // Fensterband im Geschoss n (1 = 1. OG)
-    for (let c = 0; c < spalten; c++) {
-      const z = r(); t.zellen.push({ n, c, x: sx[c], y, z });
-      t.glas += rechteck(sx[c], y, cw, gh); t.schatten += rechteck(sx[c], y, cw, .13);
-      if (z > .34 && z < .47) t.jalousie += rechteck(sx[c], y + .13, cw, gh * (.3 + (z - .34) * 3));
-    }
-    t.bank += rechteck(x + m, y + gh, w - 2 * m, .1);
-    if (kern) t.schlitz += rechteck(x + w / 2 - .13, y + gh * .15, .26, gh * .7);
-    const b = (s - .75) / 2;
-    t.glasSeite += rechteck(x + w + .3, y, b, gh) + rechteck(x + w + .45 + b, y, b, gh);
-    t.schattenSeite += rechteck(x + w + .3, y, s - .6, .13);
-  }
+  for (let n = 1; n <= geschosse; n++) for (let c = 0; c < spalten; c++) t.zellen.push({ n, c, x: sx[c], y: SOCKEL - n * fh + fh * .24, z: r() });   // Fensterband im Geschoss n (1 = 1. OG)
   return t;
 }
 
 const r = zufall(41);
-const A = turm({ x: 707, w: 11, s: 2.8, oben: 8.6, geschosse: 24, spalten: 6, kern: .9, r });
-const BT = turm({ x: 724.2, w: 9.4, s: 2.5, oben: 14.4, geschosse: 21, spalten: 5, r });
+const A = turm({ x: 707, w: 11, s: 2.8, oben: 8.6, geschosse: 24, spalten: 6, kern: .9, technik: 11, r });
+const BT = turm({ x: 724.2, w: 9.4, s: 2.5, oben: 14.4, geschosse: 21, spalten: 5, technik: 8, r });
 const zelle = (t, n, c) => t.zellen.find(z => z.n === n && z.c === c);
 
-// Fassade eines Turms: Flächen, Glas mit Himmelsverlauf und Spiegelung, Brüstungslinien, Jalousien, Kanten, Dachkrone
-function fassade(t, id) {
-  const { x, w, s, oben } = t, re = x + w, lamellen = (() => { let d = ""; for (let lx = x + .6; lx < re - .3; lx += .62) d += `M${f(lx)} ${f(oben + .45)}v${f(KRONE - .65)}`; return d; })();
-  return `<defs><clipPath id="${id}"><path d="${t.glas}"/></clipPath></defs>`
-    + `<path fill="url(#bt-vorn)" d="${rechteck(x, oben, w, 60 - oben)}"/><path fill="url(#bt-seite)" d="${rechteck(re, oben, s, 60 - oben)}"/>`
-    + (t.schlitz ? `<path fill="#cbc4b8" d="${rechteck(x + w / 2 - .45, oben + KRONE, .9, SOCKEL - oben - KRONE)}"/><path fill="#9aa7ae" d="${t.schlitz}"/>` : "")
-    + `<path fill="url(#bt-glas)" d="${t.glas}"/><path fill="url(#bt-glas2)" d="${t.glasSeite}"/>`
-    + `<g clip-path="url(#${id})"><path fill="#fff" opacity=".2" d="M${x} ${f(oben + 15)}L${re} ${f(oben + 4)}V${f(oben + 11)}L${x} ${f(oben + 22)}ZM${x} ${f(oben + 27)}L${re} ${f(oben + 16)}V${f(oben + 18.5)}L${x} ${f(oben + 29.5)}Z"/></g>`
-    + `<path fill="#d8dcdb" d="${t.jalousie}"/><path fill="#75858f" opacity=".75" d="${t.schatten}"/><path fill="#6b7880" opacity=".7" d="${t.schattenSeite}"/><path fill="#ebe6de" d="${t.bank}"/>`
-    + `<path fill="#f1ede6" opacity=".7" d="${rechteck(x, oben, .22, 60 - oben)}"/><path fill="#a39b8f" d="${rechteck(re - .07, oben, .14, 60 - oben)}"/>`
-    // Dachkrone: Band mit feinen Lamellen, darüber eine helle, leicht überstehende Abdeckung
-    + `<path fill="#dcd6cc" d="${rechteck(x, oben, w, KRONE)}"/><path fill="#b9b1a5" d="${rechteck(re, oben, s, KRONE)}"/>`
-    + `<path fill="none" stroke="#c5bdb1" stroke-width=".08" d="${lamellen}"/><path fill="#a9a195" opacity=".8" d="${rechteck(x, oben + KRONE - .12, w + s, .12)}"/>`
-    + `<path fill="#ece8e0" d="${rechteck(x - .2, oben - .08, w + .2, .36)}"/><path fill="#cfc8bd" d="${rechteck(re, oben - .08, s + .2, .36)}"/>`;
-}
-
-// Bürolichter: einige brennen schon, andere gehen nacheinander an, wenige wieder aus, ein paar flackern im Takt
+// Bürolichter: einige brennen schon, andere gehen nacheinander an, wenige wieder aus, ein paar flackern im Takt.
+// Das Technikgeschoss hat keine Fenster.
 function lichter(t, schonAn = .06) {
   let fest = "", mehr = "", einzeln = "";
   for (const z of t.zellen) {
-    const d = rechteck(z.x, z.y + .13, t.cw, t.gh - .13);
+    if (z.n === t.technik) continue;
+    const links = z.c ? z.x + .07 : t.x + .12, d = rechteck(links, z.y + .13, z.x + t.cw - .07 - links, t.gh - .13);   // das Eckfenster läuft um die runde Ecke
     if (z.z < schonAn) fest += d;
     else if (z.z < .15) einzeln += `<path class="bt-an" style="--v:${f(2.2 + r() * 13)}s" d="${d}"/>`;
     else if (z.z < .18) einzeln += `<path class="bt-aus" style="--v:${f(5 + r() * 12)}s" d="${d}"/>`;
@@ -81,111 +58,174 @@ const BAUM = (() => {
   return `<g class="bt-baum"><path fill="#ffd77a" d="${stern}"/><path fill="#9fd08a" d="${d}"/></g>`;
 })();
 
-// ---- Dachaufbauten: Geländer, Technikgeschoss mit Lüftungslamellen, Aufzugsüberfahrt, Antennenmast, Flugwarnleuchten ----
-const gelaender = (x1, x2, y) => { let d = `M${f(x1)} ${f(y - .72)}H${f(x2)}M${f(x1)} ${f(y - .36)}H${f(x2)}`; for (let x = x1; x <= x2 + .01; x += (x2 - x1) / Math.round((x2 - x1) / 1.5)) d += `M${f(x)} ${f(y - .72)}V${f(y - .08)}`; return d; };
-const kasten = (x, y, w, h, s, lam = 0) => `<path fill="#cdc6ba" d="${rechteck(x, y, w, h)}"/><path fill="#b1a99d" d="${rechteck(x + w, y, s, h)}"/><path fill="#e3ded5" d="${rechteck(x - .08, y - .06, w + .08, .24)}"/><path fill="#c2baae" d="${rechteck(x + w, y - .06, s + .08, .24)}"/>`
-  + (lam ? `<path fill="none" stroke="#a79f93" stroke-width=".09" d="${Array.from({ length: lam }, (_, i) => `M${f(x + .5)} ${f(y + .55 + i * .34)}h${f(w * .42)}M${f(x + w * .58)} ${f(y + .55 + i * .34)}h${f(w * .42 - .5)}`).join("")}"/>` : "");
+// ---- Die ruhende Zeichnung: heller Waschbeton mit durchlaufenden Pfeilern, runde Ecken mit umlaufendem Glas, auf halber Höhe das
+//      dunkle Technikband über einem geschlossenen Betonfeld, oben die hohe Betonkrone. Handschrift und Farben: szene/REGELN.md.
+//      Die Sonne steht links. Die Türme stehen hinter der Altstadt: alle Töne liegen eine Spur im Morgendunst.
 const ax = A.x, ao = A.oben - .08, bx = BT.x, bo = BT.oben - .08, MAST = ax + 4.6;
-const DACH = `<path fill="none" stroke="#91897d" stroke-width=".07" d="${gelaender(ax + .3, ax + A.w + A.s - .3, ao)}${gelaender(bx + .3, bx + BT.w + BT.s - .3, bo)}"/>`
-  + kasten(ax + 2.3, ao - 2.5, 5.4, 2.5, 1.3, 4) + kasten(ax + 9.2, ao - 1.5, 1.6, 1.5, .7)
-  // Antennenmast mit Querträgern, Richtfunkschüssel und Abspannung
-  + `<path fill="none" stroke="#a69e92" stroke-width=".05" d="M${MAST} ${f(ao - 6.1)}L${f(ax + 2.5)} ${f(ao - 2.5)}M${MAST} ${f(ao - 6.1)}L${f(ax + 7.5)} ${f(ao - 2.5)}"/>`
-  + `<path fill="none" stroke="#877f74" stroke-width=".2" stroke-linecap="round" d="M${MAST} ${f(ao - 2.5)}V${f(ao - 7.1)}"/>`
-  + `<path fill="none" stroke="#877f74" stroke-width=".11" stroke-linecap="round" d="M${f(MAST - .95)} ${f(ao - 4.5)}h1.9M${f(MAST - .6)} ${f(ao - 5.5)}h1.2M${f(MAST - .95)} ${f(ao - 4.5)}v-.5M${f(MAST + .95)} ${f(ao - 4.5)}v-.5M${f(MAST - .6)} ${f(ao - 5.5)}v-.38M${f(MAST + .6)} ${f(ao - 5.5)}v-.38"/>`
-  + `<ellipse cx="${f(MAST - .5)}" cy="${f(ao - 3.5)}" rx=".3" ry=".44" fill="#e6e1d8" stroke="#8f877b" stroke-width=".07"/><path stroke="#8f877b" stroke-width=".07" d="M${f(MAST - .2)} ${f(ao - 3.5)}h.2"/>`
-  + kasten(bx + 1.9, bo - 1.9, 4.6, 1.9, 1.1, 3) + kasten(bx + 7.3, bo - 1.05, 1.5, 1.05, .6)
-  + `<path fill="none" stroke="#877f74" stroke-width=".13" stroke-linecap="round" d="M${f(bx + 3.1)} ${f(bo - 1.9)}v-2.3M${f(bx + 2.65)} ${f(bo - 3.4)}h.9"/>`
-  ;
-const WARN = `<g class="bt-warn"><circle class="bt-hof" cx="${MAST}" cy="${f(ao - 7.3)}" r="1.05"/><circle cx="${MAST}" cy="${f(ao - 7.3)}" r=".36"/>`
-  + `<circle class="bt-hof" cx="${f(bx + 3.1)}" cy="${f(bo - 4.35)}" r=".85"/><circle cx="${f(bx + 3.1)}" cy="${f(bo - 4.35)}" r=".3"/>`
-  + `<circle cx="${f(ax + .35)}" cy="${f(ao - .86)}" r=".2"/><circle cx="${f(ax + A.w + A.s - .35)}" cy="${f(ao - .86)}" r=".2"/><circle cx="${f(bx + BT.w + BT.s - .35)}" cy="${f(bo - .86)}" r=".2"/></g>`;
-const DACHSCHNEE = `<path fill="#fbfcfe" d="${[[ax - .2, ao, A.w + A.s + .4], [ax + 2.2, ao - 2.56, 6.8], [bx - .2, bo, BT.w + BT.s + .4], [bx + 1.8, bo - 1.96, 5.9]].map(([x, y, w]) => `M${f(x)} ${f(y + .12)}q${f(w / 2)} ${f(-.62)} ${f(w)} 0v.2h${f(-w)}Z`).join("")}"/>`;
+function stoffe(m) {
+  const { T, schnee } = m, D = schnee ? "#e4e9f0" : "#f7ebe0", d = (c, k = .1) => mix(c, D, k), toene = ["glanz", "licht", "grund", "schatten", "tief"], satz = s => Object.fromEntries(toene.map(n => [n, d(s[n])]));
+  const beton = (s, q, k) => Object.fromEntries(toene.map(n => [n, d(mix(s[n], mix(q.stahl[n], q.eisen[n], .5), k))])), mit = (a, b, k) => Object.fromEntries(toene.map(n => [n, mix(a[n], b[n], k)])), glas = (a, b) => d(mix(mix(a, b, .5), T.stahl.licht, .3), .06), G = T.glas, B = T.blau;
+  return { N: beton(T.natur, T, .32), S: beton(mit(T.natur.sonne, T.natur, .4), T, .05), AB: beton(T.natur.ab, { stahl: T.stahl.ab, eisen: T.stahl.ab }, .4), E: satz(T.eisen),       // Waschbeton: kühler und grauer als der Naturstein am Rathaus
+    // Glas von dunkel (spiegelt die Stadt) bis hell (spiegelt den Himmel)
+    G: [glas(G.tief, B.tief), glas(G.grund, B.grund), glas(mix(G.grund, G.himmel, .5), mix(B.grund, B.himmel, .5)), glas(G.himmel, B.himmel), mix(glas(G.himmel, B.himmel), T.schnee.licht, .5)], LEIB: glas(mix(G.tief, T.eisen.grund, .3), B.tief) };
+}
+// Rechteck, beschnitten auf den Streifen zwischen zwei Geraden, die zur Sonne hin ansteigen (y = a + k · x … y = b + k · x)
+const streif = (x, y, b, h, a, e, k) => { let p = [[x, y], [x + b, y], [x + b, y + h], [x, y + h]];
+  for (const [c, s] of [[a, 1], [e, -1]]) { const q = [], w = ([u, v]) => s * (v - c - k * u); p.forEach((o, i) => { const n = p[(i + 1) % p.length], A = w(o), B = w(n); if (A >= 0) q.push(o); if (A * B < 0) { const t = A / (A - B); q.push([o[0] + (n[0] - o[0]) * t, o[1] + (n[1] - o[1]) * t]); } }); p = q; if (!p.length) return ""; }
+  return poly(...p); };
 
-// Flachbau zwischen den Türmen (schaut nur zwischen den Häusern der Stadt hervor)
-const FLACHBAU = `<path fill="#cfc8bd" d="${rechteck(703.5, 53.4, 36, 6.6)}"/><path fill="#e6e1d8" d="${rechteck(703.3, 53.25, 36.4, .3)}"/><path fill="#97a5ad" d="${rechteck(704.2, 54.5, 34.6, .9)}${rechteck(704.2, 56.4, 34.6, .9)}"/>`;
+function fassade(m, t, wolken) {
+  const { x, w, s, oben, fh, cw, gh, sx, geschosse: N_, spalten, kern, technik } = t, { N, S, AB, E, G, LEIB } = stoffe(m), R = x + w, Z = R + s, UNTEN = 60;
+  const yf = n => SOCKEL - n * fh + fh * .24, letzte = sx[spalten - 1];
+  // Pfeiler der Front (linke Kante), sitzen auf den Fugen zwischen den Fenstern
+  const pf = []; for (let c = 0; c < spalten - 1; c++) { const a = sx[c] + cw, e = sx[c + 1]; if (e - a > .5) pf.push([a, .32], [e - .32, .32]); else pf.push([a - .07, .3]); }
+  const P0 = pf[0][0], P1 = pf[pf.length - 1][0] + .3, ps = [R + .62, Z - .62];            // letzte zwei: Pfeiler der Schattenseite
+  // Betonton entlang der Abwicklung: runde Ecke links in der Sonne, Front, runde Ecke rechts, Schattenseite, hintere Ecke
+  const zonen = [[x, x + .28, S.grund], [x + .28, x + 1.05, S.licht], [x + 1.05, P0, S.grund], [P0, P1, mix(N.grund, N.licht, .5)], [P1, R - .5, N.grund], [R - .5, R + .1, mix(N.grund, AB.grund, .55)], [R + .1, Z - .3, AB.grund], [Z - .3, Z, AB.schatten]];
+  const wand = (y, h, q = m, rand = 0) => zonen.forEach(([a, e, c], i) => q.f(c, re(a + (i ? 0 : rand), y, e - a - (i ? 0 : rand) - (i === zonen.length - 1 ? rand : 0), h)));
+
+  // Rumpf: im Fensterband springt der Umriss etwas zurück, die Brüstungen stehen vor
+  m.f(G[1], re(x + .12, oben + KRONE, Z - x - .24, UNTEN - oben - KRONE));
+
+  // Glas: Himmel von oben nach unten dunkler, dazu große schräge Wolkenstreifen über die ganze Fassade
+  for (const q of t.zellen) { if (q.n === technik) continue;
+    const links = q.c === 0, rechts = q.c === spalten - 1, a = links ? x + .12 : q.x, e = rechts ? R + .1 : q.x + cw, hell = q.n / N_ * 1.5 + .75 - q.c * .09 + (streu(q.n * 3.1, q.c * 7.3 + x) - .5) * .8 + (links ? .5 : rechts ? -.5 : 0), i = Math.max(0, Math.min(3, Math.round(hell)));
+    m.f(G[i], re(a, q.y, e - a, gh));
+    for (const [o, u] of wolken) m.f(G[i + 1], streif(a, q.y, e - a, gh, oben + o - .8 * x, oben + u - .8 * x, .8));
+    if (q.z > .34 && q.z < .47) m.f(mix(N.glanz, G[3], .35), re(q.x + .07, q.y, cw - .14, .13 + (gh - .13) * (.3 + (q.z - .34) * 3.6)));         // Jalousie
+  }
+  for (let n = 1; n <= N_; n++) if (n !== technik) m.f(G[streu(n, x) > .6 ? 1 : 0], re(R + .1, yf(n), Z - .12 - R - .1, gh));
+
+  // Ein Geschoss als Vorlage: Schatten unter der Brüstung, Fensterteilung, Brüstung mit heller Oberkante
+  const y0 = yf(1), stab = mix(N.grund, G[2], .45), linien = (yo, h) => sx.map(c => [c + cw * .36, c + cw * .68].map(l => `M${f(l)} ${yo}v${h}`).join("")).join("") + `M${f(R - .2)} ${yo}v${h}M${f(R + 1.22)} ${yo}v${h}`;
+  const geschoss = m.vorlage(q => {
+    q.f(LEIB, re(x + .12, y0, Z - x - .24, .13)).s(stab, .06, linien(f(y0 + .13), f(gh - .13)));
+    wand(y0 + gh, fh - gh, q); q.f(N.glanz, re(P0, y0 + gh, P1 - P0, .1)).f(S.glanz, re(x, y0 + gh, P0 - x, .1)).f(N.licht, re(P1, y0 + gh, R - P1, .1));
+    if (q.schnee) q.schneekante([[x, P0, y0 + gh + .02], ...pf.slice(0, -1).map(([a, b], i) => [a + b, pf[i + 1][0], y0 + gh + .02]).filter(([a, b]) => b - a > .5), [P1, R + .2, y0 + gh + .02]], .1);
+  });
+  m.setze(geschoss, Array.from({ length: N_ }, (_, i) => i + 1).filter(n => n !== technik).map(n => [0, -(n - 1) * fh]));
+
+  // Technikgeschoss: dunkles Lamellenband unter der Brüstung, darunter geschlossener Beton mit Plattenfugen
+  const yt = yf(technik), TB = .84; wand(yt + TB, fh - TB); m.f(E.grund, re(x + .12, yt, Z - x - .24, TB)).f(E.schatten, re(x + .12, yt, Z - x - .24, .16), re(R - .1, yt, s - .02, TB)).s(mix(E.grund, N.grund, .4), .06, `${[.32, .48, .64].map(d => `M${f(x + .12)} ${f(yt + d)}H${f(Z - .12)}`).join("")}`);
+  m.f(N.glanz, re(P0, yt + TB, P1 - P0, .08)).f(S.glanz, re(x, yt + TB, P0 - x, .08));
+
+  // Erdgeschoss: zurückgesetztes dunkles Glas unter einem Vordach
+  m.f(G[0], re(x + .12, SOCKEL, Z - x - .24, UNTEN - SOCKEL)).f(LEIB, re(x + .12, SOCKEL, Z - x - .24, .5)).f(N.glanz, re(x, SOCKEL - .1, R - x, .22)).f(AB.licht, re(R, SOCKEL - .1, s, .22));
+
+  // Krone: zwei Plattenreihen mit Fugen, oben eine feine helle Kante; die Ecken fallen in der Untersicht leicht ab
+  const k1 = yf(N_), fuge = f(oben + .98), ecke = (a, e, c, i) => i === 0 ? `M${f(a)} ${f(k1)}V${f(oben + .3)}Q${f(a)} ${f(oben)} ${f(e)} ${f(oben)}V${f(k1)}Z` : i === zonen.length - 1 ? `M${f(a)} ${f(k1)}V${f(oben)}Q${f(e)} ${f(oben)} ${f(e)} ${f(oben + .3)}V${f(k1)}Z` : re(a, oben, e - a, k1 - oben);
+  zonen.forEach(([a, e, c], i) => m.f(c, ecke(a, e, c, i)));
+  const platten = sx.flatMap(c => [c + cw / 2]).concat(x + .28, R + .1, R + 1.25);
+  m.s(N.schatten, .06, `M${f(x)} ${fuge}H${f(R + .1)}` + platten.filter(p => p < R).map(p => `M${f(p)} ${f(oben + .14)}V${f(k1)}`).join("")).s(AB.schatten, .06, `M${f(R + .1)} ${fuge}H${f(Z)}M${f(R + 1.25)} ${f(oben + .14)}V${f(k1)}`);
+  m.f(S.glanz, re(x + .28, oben, P0 - x - .28, .14)).f(N.glanz, re(P0, oben, R - .5 - P0, .14)).f(AB.licht, re(R - .5, oben, s + .2, .14));
+
+  // Pfeiler: laufen von unten bis in die Krone, links eine Sonnenkante, rechts ein schmaler Schatten auf Glas und Brüstung
+  const po = oben + .42;
+  if (kern) { const [a, e] = [sx[spalten / 2 - 1] + cw, sx[spalten / 2]]; m.f(mix(N.schatten, N.grund, .4), re(a, po, e - a, UNTEN - po)).f(N.grund, re(a + .42, po, e - a - .74, UNTEN - po)); }
+  m.wurf(pf.map(([a, b]) => re(a + b, po + .1, .14, UNTEN - po)).join("") + ps.map(a => re(a + .24, po + .1, .1, UNTEN - po)).join(""), .2);
+  m.f(N.licht, pf.map(([a, b]) => re(a, po, b, UNTEN - po))).f(S.glanz, pf.map(([a]) => re(a, po, .12, UNTEN - po))).f(AB.licht, ps.map(a => re(a, po, .24, UNTEN - po)));
+}
+
+// Dachaufbauten: Technikgeschosse mit Lüftungslamellen, Antennenmast mit Funkfeldern und Schüssel, schlanke Stabantennen
+function dach(m) {
+  const { N, S, AB, E } = stoffe(m);
+  const kasten = (x, y, b, h, s, lam) => { m.f(N.grund, re(x, y, b, h)).f(S.licht, re(x, y, .3, h)).f(AB.grund, re(x + b, y, s, h)).f(N.glanz, re(x - .08, y, b + .08, .16)).f(AB.licht, re(x + b, y, s + .08, .16)).f(N.schatten, re(x, y + .16, b, .1));
+    if (lam) { const y1 = y + .55, hl = h - .95; m.f(mix(N.schatten, E.grund, .35), re(x + .7, y1, b * .36, hl), re(x + b * .55, y1, b * .36, hl)).s(N.grund, .07, Array.from({ length: Math.round(hl / .26) }, (_, i) => `M${f(x + .7)} ${f(y1 + .2 + i * .26)}h${f(b * .36)}M${f(x + b * .55)} ${f(y1 + .2 + i * .26)}h${f(b * .36)}`).join("")); }
+    if (m.schnee) m.schneekante([[x - .08, x + b + s + .08, y]], .26); };
+  const stab = (x, y, h) => m.f(E.grund, poly([x - .07, y + .1], [x - .03, y - h], [x + .03, y - h], [x + .07, y + .1]));
+  stab(ax + 1.3, ao, 2.6); stab(ax + 12.3, ao, 2.2); stab(bx + 1, bo, 1.9); stab(bx + 10.6, bo, 2.3);
+  kasten(ax + 9.2, ao - 1.5, 1.6, 1.58, .7); kasten(ax + 2.3, ao - 2.5, 5.4, 2.58, 1.3, 1);
+  kasten(bx + 7.3, bo - 1.05, 1.5, 1.13, .6); kasten(bx + 1.9, bo - 1.9, 4.6, 1.98, 1.1, 1);
+  stab(ax + 6.9, ao - 2.5, 1.7); stab(bx + 5.9, bo - 1.9, 1.5);
+  // Mast auf Turm A (an ihm hängen Fundstücke: Spitze, Querträger und Fuß bleiben an ihrer Stelle)
+  const y = ao - 2.5, My = MAST;
+  m.s(E.licht, .05, `M${f(My)} ${f(y - 3.4)}L${f(ax + 2.7)} ${f(y)}M${f(My)} ${f(y - 3.4)}L${f(ax + 6.5)} ${f(y)}`);
+  m.f(E.grund, poly([My - .15, y], [My - .07, y - 4.6], [My + .07, y - 4.6], [My + .15, y])).f(E.licht, poly([My - .15, y], [My - .07, y - 4.6], [My - .02, y - 4.6], [My - .06, y]));
+  m.f(E.grund, re(My - .95, y - 2.05, 1.9, .1), re(My - .6, y - 3.05, 1.2, .1)).f(E.licht, [-.95, .95].map(d => re(My + d - .11, y - 2.55, .22, .85)), [-.6, .6].map(d => re(My + d - .09, y - 3.45, .18, .65))).f(N.glanz, [-.95, .95].map(d => re(My + d - .11, y - 2.55, .09, .85)), [-.6, .6].map(d => re(My + d - .09, y - 3.45, .08, .65)));
+  m.f(E.grund, `M${f(My - .2)} ${f(y - .95)}h.2v.1h-.2Z`).f(N.schatten, `M${f(My - .28)} ${f(y - 1.35)}A.3 .46 0 0 1 ${f(My - .28)} ${f(y - .45)}Q${f(My - .12)} ${f(y - .9)} ${f(My - .28)} ${f(y - 1.35)}Z`).f(N.glanz, `M${f(My - .28)} ${f(y - 1.35)}A.3 .46 0 0 0 ${f(My - .28)} ${f(y - .45)}Q${f(My - .16)} ${f(y - .9)} ${f(My - .28)} ${f(y - 1.35)}Z`);
+  // kleiner Mast auf Turm B
+  const q = bo - 1.9, Mb = bx + 3.1; m.f(E.grund, poly([Mb - .1, q], [Mb - .05, q - 2.3], [Mb + .05, q - 2.3], [Mb + .1, q]), re(Mb - .5, q - 1.55, 1, .09)).f(N.glanz, [-.5, .5].map(d => re(Mb + d - .08, q - 1.85, .16, .6)));
+  // Ständer der Warnleuchten an den Dachkanten
+  m.f(E.grund, [[ax + .5, ao], [ax + A.w + A.s - .5, ao], [bx + BT.w + BT.s - .5, bo]].map(([x, y]) => re(x - .05, y - .5, .1, .6)));
+}
+const WARN = `<g class="bt-warn"><circle class="bt-hof" cx="${MAST}" cy="${f(ao - 7.3)}" r="1.05"/><circle cx="${MAST}" cy="${f(ao - 7.3)}" r=".32"/>`
+  + `<circle class="bt-hof" cx="${f(bx + 3.1)}" cy="${f(bo - 4.35)}" r=".85"/><circle cx="${f(bx + 3.1)}" cy="${f(bo - 4.35)}" r=".28"/>`
+  + `<circle cx="${f(ax + .5)}" cy="${f(ao - .6)}" r=".18"/><circle cx="${f(ax + A.w + A.s - .5)}" cy="${f(ao - .6)}" r=".18"/><circle cx="${f(bx + BT.w + BT.s - .5)}" cy="${f(bo - .6)}" r=".18"/></g>`;
 
 // ---- Raucherbalkon im 20. OG von Turm A (vier Etagen unter der obersten), an der linken Gebäudekante ----
 const ETAGE = 20, BODEN = SOCKEL - (ETAGE - 1) * A.fh, BL = 702;                   // Fußboden und linke Kante des Balkons
 const TUER = zelle(A, ETAGE, 0);
 const TAKT = 8, PAUSE = 10;                                                         // Sekunden je Zug an der Zigarette / je Schluck Kaffee
-// Eine kleine Figur am Geländer (k = Größe). ding: "zig" = Zigarette, "becher" = Kaffeebecher.
-// Ruhehaltung: Unterarm schräg nach vorn unten, die Hand liegt am Handlauf. Beim Zug bzw. Schluck dreht der Unterarm
-// nach oben (Hand vor dem Mund); Zigarette bzw. Becher drehen gegenläufig, damit sie richtig zum Gesicht stehen.
-function mensch({ x, s, k = 1, mantel, arm, hose, haar, haut = "#e8bf9b", schal, frisur = "kurz", bart, rock, ding = "zig", band = "#c8102e", v, d }) {
-  const y = BODEN, X = a => x + s * a * k, N = a => x + a * k, Y = b => y - b * k, b = n => f(n * k);
-  const S = [X(.14), Y(1.76)], E = [X(.38), Y(1.42)];                                // Schulter, Ellbogen
-  const hand = [E[0] + s * .386 * k, E[1] + .46 * k], spitze = [hand[0] + s * .17 * k, hand[1] - .2 * k], mund = [X(.3), Y(2.07)];
-  const kx = X(.04), ky = Y(2.2), st = `--s:${s};--v:${v}s`, kaffee = ding === "becher";
-  const bx = hand[0] + s * .03 * k, bo = hand[1] - .33 * k;                          // Becher: Mitte und Oberkante
-  const haare = {
-    kurz: `<circle cx="${f(kx - s * .05 * k)}" cy="${f(ky - .05 * k)}" r="${b(.28)}" fill="${haar}"/>`,
-    // leichte Locken: ein Kranz kleiner Kringel über Stirn, Scheitel und Hinterkopf
-    locken: `<circle cx="${f(kx - s * .04 * k)}" cy="${f(ky - .03 * k)}" r="${b(.25)}" fill="${haar}"/><path fill="${haar}" d="${[-58, -30, -2, 26, 54, 82, 108].map((a, i) => { const w = a * Math.PI / 180, r = (i % 2 ? .125 : .11) * k, cx = kx - s * Math.sin(w) * .225 * k, cy = ky - .02 * k - Math.cos(w) * .235 * k; return `M${f(cx - r)} ${f(cy)}a${f(r)} ${f(r)} 0 1 0 ${f(2 * r)} 0a${f(r)} ${f(r)} 0 1 0 ${f(-2 * r)} 0Z`; }).join("")}"/>`,
-    // lange Haare, die über den Rücken fallen
-    lang: `<circle cx="${f(kx - s * .05 * k)}" cy="${f(ky - .05 * k)}" r="${b(.285)}" fill="${haar}"/><path fill="${haar}" d="M${f(kx - s * .02 * k)} ${f(ky - .1 * k)}L${f(kx - s * .31 * k)} ${f(ky - .1 * k)}Q${f(kx - s * .4 * k)} ${f(ky + .3 * k)} ${f(kx - s * .33 * k)} ${f(ky + .62 * k)}Q${f(kx - s * .16 * k)} ${f(ky + .66 * k)} ${f(kx - s * .1 * k)} ${f(ky + .5 * k)}Z"/>`,
-    // Pferdeschwanz mit Haargummi
-    zopf: `<circle cx="${f(kx - s * .05 * k)}" cy="${f(ky - .05 * k)}" r="${b(.275)}" fill="${haar}"/><path class="bt-zopf" style="transform-origin:${f(kx - s * .28 * k)}px ${f(ky - .14 * k)}px" fill="none" stroke="${haar}" stroke-width="${b(.15)}" stroke-linecap="round" d="M${f(kx - s * .28 * k)} ${f(ky - .14 * k)}Q${f(kx - s * .56 * k)} ${f(ky - .08 * k)} ${f(kx - s * .46 * k)} ${f(ky + .44 * k)}"/><circle cx="${f(kx - s * .33 * k)}" cy="${f(ky - .13 * k)}" r="${b(.06)}" fill="${band}"/>`,
-    // Dutt
-    dutt: `<circle cx="${f(kx - s * .05 * k)}" cy="${f(ky - .04 * k)}" r="${b(.27)}" fill="${haar}"/><circle cx="${f(kx - s * .2 * k)}" cy="${f(ky - .36 * k)}" r="${b(.15)}" fill="${haar}"/>`,
-  }[frisur];
-  const beinB = rock ? .15 : .23, saum = rock ? .62 : .9, weit = rock ? .44 : .35;
+// Leute am Geländer, gebaut aus den Figuren der Fundstücke (funde/hilfen.mjs: Füße bei (0, 0), gut 5 hoch), hier mit Gelenken:
+// Ober- und Unterarm drehen sich um Schulter und Ellbogen, Zigarette bzw. Becher gegenläufig dazu, damit sie richtig zum Gesicht stehen.
+// s = Blickrichtung, k = Größe, ding: "zig" = Zigarette, "becher" = Kaffeebecher, v = Vorlauf, d = Takt des Wiegens.
+const GR = .47, SCHULTER = [.3, -3.7], MUND = [.72, -4.31], NACKEN = [.02, -3.95];
+// Ellbogen zu einer Hand: Ober- und Unterarm je .82 lang, der Ellbogen hängt nach unten
+const ellbogen = ([hx, hy]) => { const [sx, sy] = SCHULTER, dx = hx - sx, dy = hy - sy, d = Math.hypot(dx, dy), h = Math.sqrt(Math.max(0, .6724 - d * d / 4)); return [sx + dx / 2 - dy / d * h, sy + dy / 2 + dx / d * h]; };
+const grad = ([a, b], [c, d]) => Math.atan2(d - b, c - a) * 180 / Math.PI, kurz = w => (w + 540) % 360 - 180;
+// verjüngtes Armstück von a nach b (Halbmesser r, q), dazu die Schattenseite unten
+const armteil = (a, b, r, q, s, hell, dunkel) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], n = [-u[1], u[0]], p = (o, t, w) => `${f(o[0] + u[0] * t + n[0] * w)} ${f(o[1] + u[1] * t + n[1] * w)}`;
+  return `<path fill="${hell}" d="${pfad(`M${p(a, 0, r)}A${r} ${r} 0 0 1 ${p(a, 0, -r)}L${p(b, 0, -q)}A${q} ${q} 0 0 1 ${p(b, 0, q)}Z`, s)}"/><path fill="${dunkel}" d="${pfad(`M${p(a, 0, r)}L${p(b, 0, q)}L${p(b, .05, q * .25)}L${p(a, 0, r * .25)}Z`, s)}"/>`; };
+// kurze dichte Locken über dem Schopf: dunkle Ringel am Umriss, einzelne helle Bögen
+const locken = (s, x, y, haar) => { const R = [[.5, -.5, .12], [.34, -.68, .15], [.1, -.78, .17], [-.16, -.78, .15], [-.39, -.66, .17], [-.56, -.45, .15], [-.63, -.2, .15], [-.6, .04, .13], [-.5, .24, .11]];
+  return `<path fill="${haar}" d="${R.map(([a, b, r]) => pfad(`M${f(a - r)} ${b}A${r} ${r} 0 1 1 ${f(a + r)} ${b}A${r} ${r} 0 1 1 ${f(a - r)} ${b}Z`, s, x, y)).join("")}"/>`
+    + `<path fill="none" stroke="${misch(haar, "#f3dfcc", .2)}" stroke-width=".05" stroke-linecap="round" d="${[[.3, -.72], [.06, -.82], [-.22, -.78], [-.45, -.6], [.12, -.62], [-.14, -.6], [-.38, -.4], [-.58, -.2]].map(([a, b]) => pfad(`M${f(a - .09)} ${f(b + .03)}Q${a} ${f(b - .1)} ${f(a + .1)} ${b}`, s, x, y)).join("")}"/>`; };
+function mensch({ x, s, k = 1, mantel, hose, haar, haut = "#e8c9a8", kopf = "kurz", bart, brille, rock, kragen, ding = "zig", band = "#c8102e", v, d }) {
+  const g = GR * k, kaffee = ding === "becher", st = `--v:${v}s`, dr = (kl, [a, b], innen, w) => `<g class="${kl}" style="transform-origin:${f(s * a)}px ${f(b)}px;${st}${w ? ";" + w : ""}">${innen}</g>`, w = n => `--w:${f(n * s)}deg`;
+  // Ruhe: Hand am Handlauf · oben: Filter an den Lippen bzw. Becherrand am Mund
+  const H0 = kaffee ? [1.3, -2.62] : [1.32, -2.5], H1 = kaffee ? [1.2, -4.22] : [1, -4.2], E0 = ellbogen(H0), E1 = ellbogen(H1);
+  const ober = kurz(grad(SCHULTER, E1) - grad(SCHULTER, E0)), ganz = kurz(grad(E1, H1) - grad(E0, H0)), dreht = (kaffee ? -56 : 52) - ganz;      // Becher kippt, Zigarette legt sich waagerecht
+  const dunkel = /^#[0-4]/.test(mantel), hell = dunkel ? misch(mantel, "#efe3d8", .17) : misch(mantel, "#fff3e2", .1), schatten = dunkel ? misch(mantel, "#efe3d8", .02) : imSchatten(mantel, .17);
+  // Dienstausweis am Band, dazu Hemdkragen oder Schal
+  const vorn = `<path fill="none" stroke="${misch(band, "#ffffff", .25)}" stroke-width=".08" d="${pfad("M-.12-3.92L.2-2.95L.3-3.9", s)}"/><path fill="#fbf8f2" d="${pfad("M.07-2.98H.36V-2.56H.07Z", s)}"/><path fill="${imSchatten(haut, .1)}" d="${pfad("M.13-2.9H.23V-2.76H.13Z", s)}"/>`
+    + (kragen ? `<path fill="${kragen}" d="${pfad(kaffee ? "M-.4-4.08Q0-3.72 .36-4.02L.38-3.76Q0-3.42-.46-3.8Z" : "M-.34-4.1L-.02-3.78L.02-3.5L-.34-3.72ZM.28-4.05L.1-3.78L.12-3.52L.38-3.78Z", s)}"/>` : "");
+  const kp = { s, haut, haar, kopf, bart, brille }, kx = s * .08, ky = -4.66, teil = kopfbild({ ...kp, x: kx, y: ky, band }).replaceAll(misch(haut, haar, .55), misch(haut, haar, .76));   // Bart etwas dunkler
+  // Der Kopf bekommt sein eigenes Gelenk, der vordere Arm wird neu gebaut: beides aus der fertigen Figur herauslösen
+  let leib = figur({ ...kp, mantel, hose, rock, vorn, hut: band, schatten: false, schuh: "#3d3934", armH: kaffee ? [-s * .38, -2.5] : undefined, klH: kaffee ? "bt-geste" : "", klV: "bt-arm0" });
+  leib = leib.slice(0, leib.indexOf('<g class="bt-arm0"'));
+  const kopf0 = kopfbild({ ...kp, x: kx, y: ky, band: mantel }), i = leib.lastIndexOf(kopf0); if (i < 0) throw new Error("intro-boni.mjs: Kopf nicht gefunden – passt figur() in funde/hilfen.mjs noch zu kopfbild()?"); leib = leib.slice(0, i);
+  const zopf = kopf === "zopf" ? dr("bt-zopf", [-.55, -5.08], `<path fill="${misch(haar, "#fff3e2", .1)}" d="${pfad("M-.5-5.1C-.86-5.1-.94-4.74-.9-4.36C-.88-3.98-1-3.68-1.24-3.5C-1.16-3.84-1.26-4.18-1.24-4.6C-1.2-5-.88-5.28-.5-5.22Z", s)}"/>`) : "";
+  const u = [s * (H0[0] - E0[0]), H0[1] - E0[1]], [hx, hy] = H0, greift = hand({ x: f(s * hx), y: hy, u, s, haut });
+  // Zigarette: zeigt in Ruhe schräg nach oben, vom Filter in der Hand zur Glut
+  const r = -54 * Math.PI / 180, an = t => [hx + .1 + Math.cos(r) * t, hy + Math.sin(r) * t], spitze = an(.62), bo = hy - .46;
+  const sache = kaffee
+    ? dr("bt-bech", H0, `<path fill="#fbf8f2" d="${pfad(`M${hx - .27} ${bo}H${hx + .27}L${hx + .19} ${hy + .36}H${hx - .19}Z`, s)}"/><path fill="#ddd5ca" d="${pfad(`M${hx - .27} ${bo}H${hx - .1}L${hx - .07} ${hy + .36}H${hx - .19}Z`, s)}"/><path fill="${band}" d="${pfad(`M${hx - .245} ${hy - .2}H${hx + .245}L${hx + .21} ${hy + .14}H${hx - .21}Z`, s)}"/><path fill="#6b625a" d="${pfad(`M${hx - .3} ${bo - .1}H${hx + .3}V${bo + .02}H${hx - .3}Z`, s)}"/>`, w(dreht))
+    : dr("bt-zig", H0, `<path fill="none" stroke="#d8cabd" stroke-width=".17" d="${pfad(`M${an(-.22).map(f).join(" ")}L${spitze.map(f).join(" ")}`, s)}"/><path fill="none" stroke="#fffdf9" stroke-width=".11" d="${pfad(`M${an(-.22).map(f).join(" ")}L${spitze.map(f).join(" ")}`, s)}"/><path fill="none" stroke="#d9a468" stroke-width=".13" d="${pfad(`M${an(-.22).map(f).join(" ")}L${an(.02).map(f).join(" ")}`, s)}"/><circle class="bt-glut" style="--v:${v}s" cx="${f(s * spitze[0])}" cy="${f(spitze[1])}" r=".09"/>`, w(dreht));
+  const unterarm = dr(kaffee ? "bt-arm2" : "bt-arm", E0, sache + greift + armteil(E0, [hx - (hx - E0[0]) * .17, hy - (hy - E0[1]) * .17], .21, .165, s, hell, schatten), w(ganz - ober));
+  const arm = dr(kaffee ? "bt-arm2" : "bt-arm", SCHULTER, unterarm + armteil(SCHULTER, E0, .25, .21, s, hell, schatten), w(ober));
+  const X = a => f(x + s * a * g), Y = b => f(BODEN + b * g);
   return {
-    figur: `<g class="bt-m" style="transform-origin:${f(x)}px ${f(y)}px;--d:${d}s"><g${kaffee ? ` class="bt-lacht" style="--v:${v}s"` : ""}>`
-    // hinterer Arm (bei den Kaffeetrinkerinnen gestikuliert er)
-    + `<path${kaffee ? ` class="bt-geste" style="transform-origin:${f(X(-.2))}px ${f(Y(1.74))}px;${st};--g:${-62 * s}deg"` : ""} fill="none" stroke="${arm}" stroke-width="${b(.2)}" stroke-linecap="round" opacity=".85" d="M${f(X(-.2))} ${f(Y(1.74))}L${f(X(-.3))} ${f(Y(1.12))}"/>`
-    + `<path fill="${hose}" d="${rechteck(N(-.27) + (rock ? .05 * k : 0), Y(1.05), beinB * k, 1.05 * k)}${rechteck(N(.04) + (rock ? .03 * k : 0), Y(1.05), beinB * k, 1.05 * k)}"/>`
-    + `<path fill="#2c2825" d="${rechteck(N(-.29) + s * .05 * k, Y(.11), .3 * k, .11 * k)}${rechteck(N(.02) + s * .05 * k, Y(.11), .3 * k, .11 * k)}"/>`
-    + `<path fill="${mantel}" d="M${f(N(-weit))} ${f(Y(saum))}L${f(N(-.3))} ${f(Y(1.7))}Q${f(N(-.3))} ${f(Y(1.93))} ${f(N(-.08))} ${f(Y(1.93))}H${f(N(.08))}Q${f(N(.3))} ${f(Y(1.93))} ${f(N(.3))} ${f(Y(1.7))}L${f(N(weit))} ${f(Y(saum))}Z"/>`
-    + `<path fill="${arm}" opacity=".55" d="${rechteck(X(.19) - .03 * k, Y(1.75), .06 * k, .82 * k)}"/>`
-    // Dienstausweis am Band
-    + `<path fill="none" stroke="#f4efe6" stroke-width="${b(.035)}" d="M${f(X(-.1))} ${f(Y(1.9))}L${f(X(.02))} ${f(Y(1.5))}L${f(X(.12))} ${f(Y(1.9))}"/><path fill="#fbf8f2" d="${rechteck(X(.02) - .06 * k, Y(1.5), .12 * k, .16 * k)}"/>`
-    + `<path fill="${schal}" d="${rechteck(N(-.19), Y(1.99), .38 * k, .15 * k)}"/>`
-    + `<g class="${kaffee ? "bt-kopf2" : "bt-kopf"}" style="transform-origin:${f(x)}px ${f(Y(1.95))}px;${st};--k:${(kaffee ? -8 : -11) * s}deg">` + haare
-    + `<circle cx="${f(kx + s * .045 * k)}" cy="${f(ky + .04 * k)}" r="${b(.235)}" fill="${haut}"/>`
-    + (bart ? `<path fill="none" stroke="${haar}" stroke-width="${b(.1)}" stroke-linecap="round" opacity=".9" d="M${f(kx + s * .045 * k - s * .19 * k)} ${f(ky + .1 * k)}A${b(.2)} ${b(.2)} 0 0 ${s > 0 ? 0 : 1} ${f(kx + s * .045 * k + s * .16 * k)} ${f(ky + .17 * k)}"/>` : "")
-    + `<circle cx="${f(kx + s * .15 * k)}" cy="${f(ky + .01 * k)}" r="${b(.028)}" fill="#2e2622"/></g>`
-    + `<path fill="none" stroke="${arm}" stroke-width="${b(.21)}" stroke-linecap="round" d="M${f(S[0])} ${f(S[1])}L${f(E[0])} ${f(E[1])}"/>`
-    + `<g class="${kaffee ? "bt-arm2" : "bt-arm"}" style="transform-origin:${f(E[0])}px ${f(E[1])}px;${st};--w:${(kaffee ? -105 : -138) * s}deg">`
-    + (kaffee
-      // Becher mit Deckel und farbiger Manschette
-      ? `<g class="bt-bech" style="transform-origin:${f(hand[0])}px ${f(hand[1])}px;${st};--w:${55 * s}deg"><path fill="#fbf8f2" d="M${f(bx - .115 * k)} ${f(bo)}h${b(.23)}l${b(-.03)} ${b(.37)}h${b(-.17)}Z"/><path fill="${band}" d="${rechteck(bx - .105 * k, bo + .13 * k, .21 * k, .12 * k)}"/><path fill="#5f564c" d="${rechteck(bx - .13 * k, bo - .04 * k, .26 * k, .06 * k)}"/></g>`
-      : `<g class="bt-zig" style="transform-origin:${f(hand[0])}px ${f(hand[1])}px;${st};--w:${178 * s}deg"><path fill="none" stroke="#fbf7ef" stroke-width="${b(.075)}" d="M${f(hand[0])} ${f(hand[1])}L${f(spitze[0])} ${f(spitze[1])}"/>`
-        + `<circle class="bt-glut" style="--v:${v}s" cx="${f(spitze[0])}" cy="${f(spitze[1])}" r="${b(.07)}"/></g>`)
-    + `<path fill="none" stroke="${arm}" stroke-width="${b(.2)}" stroke-linecap="round" d="M${f(E[0])} ${f(E[1])}L${f(hand[0] - s * .05 * k)} ${f(hand[1] - .06 * k)}"/>`
-    + `<circle cx="${f(hand[0])}" cy="${f(hand[1])}" r="${b(.105)}" fill="${haut}"/></g></g></g>`,
+    figur: `<g class="bt-m" style="transform-origin:${f(x)}px ${f(BODEN)}px;--d:${d}s">` + am(x, BODEN, f(g), `<g${kaffee ? ` class="bt-lacht"` : ""} style="${st};--g:${-86 * s}deg">` + leib + dr(kaffee ? "bt-kopf2" : "bt-kopf", NACKEN, zopf + teil + (kopf === "kurz" && bart ? locken(s, kx, ky, haar) : ""), `--k:${(kaffee ? -8 : -11) * s}deg`) + arm + `</g>`) + `</g>`,
     // Rauch: feiner Faden von der Zigarette (solange die Hand unten ist) und drei Wölkchen beim Ausatmen.
     // Kaffee: Dampf über dem Becher, solange er am Geländer steht.
-    rauch: kaffee ? `<path class="bt-dampf" style="--v:${v}s" d="M${f(bx)} ${f(bo - .1 * k)}c.16-.2-.14-.4 0-.62s.14-.36-.02-.6"/>`
-      : `<path class="bt-faden" style="--v:${v}s" d="M${f(spitze[0])} ${f(spitze[1] - .07)}c.2-.28-.18-.56 0-.86s.18-.5-.02-.84"/>`
-      + [0, 1, 2].map(i => `<circle class="bt-hauch" style="--s:${s};--v:${f(v + i * .28)}s" cx="${f(mund[0])}" cy="${f(mund[1])}" r="${f(.15 + i * .03)}"/>`).join("") };
+    rauch: kaffee ? `<path class="bt-dampf" style="--v:${v}s" d="M${X(hx)} ${Y(bo - .3)}c.16-.2-.14-.4 0-.62s.14-.36-.02-.6"/>`
+      : `<path class="bt-faden" style="--v:${v}s" d="M${X(spitze[0])} ${f(Y(spitze[1]) - .07)}c.2-.28-.18-.56 0-.86s.18-.5-.02-.84"/>`
+      + [0, 1, 2].map(i => `<circle class="bt-hauch" style="--s:${s};--v:${f(v + i * .28)}s" cx="${X(MUND[0] + .1)}" cy="${Y(MUND[1])}" r="${f(.15 + i * .03)}"/>`).join("") };
 }
 // Zwei Kollegen beim Rauchen: links der Herausgeber (dunkle, leicht lockige Haare, kurzer Bart, dunkles Hemd), rechts ein Kollege
-const M1 = mensch({ x: 703.4, s: 1, mantel: "#343a48", arm: "#444b5c", hose: "#4b5261", haar: "#2a211c", haut: "#d9a982", schal: "#4a5163", frisur: "locken", bart: true, v: 0, d: 5.3 });
-const M2 = mensch({ x: 706.15, s: -1, mantel: "#b4513d", arm: "#c7624c", hose: "#4a4038", haar: "#7a5638", schal: "#efe9dd", v: -4, d: 6.4 });
+const M1 = mensch({ x: 703.45, s: 1, k: 1.02, mantel: "#343a48", hose: "#5b6272", haar: "#2a211c", haut: "#d9a982", kragen: "#4b5263", bart: "kurz", v: 0, d: 5.3 });
+const M2 = mensch({ x: 706.1, s: -1, mantel: "#b4604c", hose: "#4a4a55", haar: "#8a6244", haut: "#edcdb0", kragen: "#efe4d8", v: -4, d: 6.4 });
 // Drei Kolleginnen in der Kaffeepause: Sie nippen reihum am Becher, erzählen mit der freien Hand, nicken und lachen
-const F1 = mensch({ x: 702.95, s: 1, k: .95, ding: "becher", mantel: "#d9a441", arm: "#e6b657", hose: "#3f3a44", haar: "#3b2a22", schal: "#f3ece0", frisur: "lang", rock: true, band: "#c8102e", v: 0, d: 5.6 });
-const F2 = mensch({ x: 704.84, s: -1, k: .97, ding: "becher", mantel: "#2f7f86", arm: "#41979e", hose: "#3f4654", haar: "#d2a95c", schal: "#e9e2d4", frisur: "zopf", band: "#f19a4a", v: -3.6, d: 6.2 });
-const F3 = mensch({ x: 706.2, s: -1, k: .93, ding: "becher", mantel: "#a8456b", arm: "#bd5c82", hose: "#4a4038", haar: "#8a4a2e", haut: "#e3b48f", schal: "#f6dfe6", frisur: "dutt", rock: true, band: "#2f7f86", v: -6.9, d: 5.1 });
-// Der Balkon selbst ist immer da; darauf stehen je Aufruf die Raucher oder die Kaffeerunde.
-const BALKON_RUHE = `<path fill="#ffe2a0" d="${rechteck(TUER.x, TUER.y + .13, A.cw, A.gh - .13)}"/>`
-  + `<path fill="#aaa296" d="M707 ${f(BODEN + .3)}V${f(BODEN + 1.55)}L${f(BL + 1.6)} ${f(BODEN + .3)}Z"/><path fill="#c9c2b6" d="${rechteck(BL, BODEN, 707 - BL, .3)}"/><path fill="#e9e4dc" d="${rechteck(BL, BODEN, 707 - BL, .09)}"/>`
-  // Standaschenbecher links
-  + `<path fill="none" stroke="#6f675d" stroke-width=".09" d="M${f(BL + .42)} ${f(BODEN)}v-.78"/><path fill="#7d756a" d="${rechteck(BL + .25, BODEN - .92, .34, .16)}"/>`;
+const F1 = mensch({ x: 702.95, s: 1, k: .96, ding: "becher", mantel: "#d3a24e", hose: "#3f3a44", haar: "#3b2a22", kragen: "#f3ece0", kopf: "lang", rock: true, band: "#c8102e", v: 0, d: 5.6 });
+const F2 = mensch({ x: 704.95, s: -1, k: .98, ding: "becher", mantel: "#3f868b", hose: "#3f4654", haar: "#c9a15c", kragen: "#e9e2d4", kopf: "zopf", band: "#e39a58", v: -3.6, d: 6.2 });
+const F3 = mensch({ x: 706.35, s: -1, k: .93, ding: "becher", mantel: "#a35372", hose: "#4a4038", haar: "#8a4a2e", haut: "#e3b48f", kragen: "#f3dde3", kopf: "dutt", rock: true, band: "#3f868b", v: -6.9, d: 5.1 });
+// Der Balkon selbst ist immer da (balkonplatte); darauf stehen je Aufruf die Raucher oder die Kaffeerunde.
 const BALKON = `<g class="bt-balkon">`
   + `<g class="bt-raucher">${M1.figur}${M2.figur}</g><g class="bt-kaffee">${F1.figur}${F2.figur}${F3.figur}</g>`
   // Glasbrüstung mit Handlauf und Pfosten (vor den Beinen)
-  + `<path fill="#c3d2d8" opacity=".42" d="${rechteck(BL + .05, BODEN - .98, 707 - BL - .05, .98)}"/><path fill="#fff" opacity=".35" d="M${f(BL + .7)} ${f(BODEN - .98)}h.5l-.55 .98h-.5ZM${f(BL + 3.6)} ${f(BODEN - .98)}h.28l-.55 .98h-.28Z"/>`
-  + `<path fill="none" stroke="#6f675d" stroke-width=".11" stroke-linecap="round" d="M${f(BL)} ${f(BODEN - 1.03)}H707"/><path fill="none" stroke="#7d756a" stroke-width=".08" d="M${f(BL + .05)} ${f(BODEN - 1.03)}V${f(BODEN)}M${f(BL + 1.7)} ${f(BODEN - 1.03)}V${f(BODEN)}M${f(BL + 3.35)} ${f(BODEN - 1.03)}V${f(BODEN)}"/>`
+  + `<path fill="#c9d6dc" opacity=".4" d="${rechteck(BL + .1, BODEN - .96, 707 - BL - .1, .92)}"/><path fill="#fff" opacity=".4" d="M${f(BL + .75)} ${f(BODEN - .96)}h.5l-.5 .92h-.5ZM${f(BL + 3.65)} ${f(BODEN - .96)}h.28l-.5 .92h-.28Z"/>`
+  + `<path fill="#a9a7ae" d="${[.02, 1.67, 3.32, 4.9].map(a => rechteck(BL + a, BODEN - 1, .09, 1)).join("")}"/><path fill="#8d8c95" d="${rechteck(BL - .04, BODEN - 1.08, 5.04, .13)}"/><path fill="#e6e0d8" d="${rechteck(BL - .04, BODEN - 1.08, 5.04, .05)}"/>`
   + `<g class="bt-raucher">${M1.rauch}${M2.rauch}</g><g class="bt-kaffee">${F1.rauch}${F2.rauch}${F3.rauch}</g></g>`;
 
 // ---- Fensterputzer an Turm B: Seile (wachsen mit) und Gondel mit Person, die wischt ----
 const GY = BT.oben + 2.6, S1 = bx + 1.2, S2 = bx + 8.2, FAHRT = 24;
-const PUTZER = `<g class="bt-putzer"><path class="bt-seil" fill="none" stroke="#7d756b" stroke-width=".09" d="M${S1} ${f(BT.oben)}V${GY}M${S2} ${f(BT.oben)}V${GY}"/>`
-  + `<g class="bt-gondel"><path fill="#3f6fa3" d="M${f(bx + 4.4)} ${f(GY + .12)}v-.75q.3-.22 .6 0v.75Z"/><circle cx="${f(bx + 4.7)}" cy="${f(GY - .86)}" r=".25" fill="#e8bf9b"/><path fill="#f0c53f" d="M${f(bx + 4.42)} ${f(GY - .9)}a.28 .28 0 0 1 .56 0h.1v.07h-.76v-.07Z"/>`
-  + `<g class="bt-wisch" style="transform-origin:${f(bx + 4.95)}px ${f(GY - .5)}px"><path fill="none" stroke="#3f6fa3" stroke-width=".16" stroke-linecap="round" d="M${f(bx + 4.95)} ${f(GY - .5)}l.6-.5"/><path fill="none" stroke="#5d564d" stroke-width=".09" stroke-linecap="round" d="M${f(bx + 5.45)} ${f(GY - 1.15)}l.25 .3"/></g>`
-  + `<path fill="#8fb6d9" d="${rechteck(bx + 3.5, GY - .3, .36, .42)}"/>`
-  + `<path fill="#e3a33c" d="${rechteck(S1 - .5, GY + .12, S2 - S1 + 1, .6)}"/><path fill="#f3c467" d="${rechteck(S1 - .5, GY + .12, S2 - S1 + 1, .13)}"/>`
-  + `<path fill="none" stroke="#9a6e2a" stroke-width=".09" d="M${f(S1 - .45)} ${f(GY - .42)}H${f(S2 + .45)}M${f(S1 - .45)} ${f(GY - .42)}V${f(GY + .12)}M${f(S2 + .45)} ${f(GY - .42)}V${f(GY + .12)}M${f((S1 + S2) / 2)} ${f(GY - .42)}V${f(GY + .12)}"/></g></g>`;
+const PUTZER = `<g class="bt-putzer"><path class="bt-seil" fill="none" stroke="#85818a" stroke-width=".09" d="M${S1} ${f(BT.oben)}V${f(GY + .14)}M${S2} ${f(BT.oben)}V${f(GY + .14)}"/>`
+  + `<g class="bt-gondel"><path fill="#77757d" d="${[S1 - .45, S2 + .36, (S1 + S2) / 2 - .04].map(x => rechteck(x, GY - .42, .09, .6)).join("")}${rechteck(S1 - .45, GY - .46, S2 - S1 + .9, .09)}"/>`
+  // Eimer am Geländer, der Putzer mit Abzieher (steht hinter der Brüstung der Gondel)
+  + `<path fill="#9fb9cf" d="M${f(bx + 2.9)} ${f(GY - .34)}h.5l-.06 .5h-.38Z"/><path fill="#c9dae6" d="${rechteck(bx + 2.87, GY - .38, .56, .09)}"/>`
+  + am(f(bx + 4.5), f(GY + .66), .33, figur({ mantel: "#4f78a3", hose: "#46506a", haut: "#e8c9a8", haar: "#6b4a34", kopf: "helm", hut: "#ecc257", schatten: false, armV: [1.25, -4.3], klV: "bt-wisch",
+    inHand: `<path fill="#6b6870" d="${pfad("M1.3-4.55L1.44-4.42L1.86-5.06L1.72-5.14Z")}"/><path fill="#8d8c95" d="${pfad("M1.36-5.36L1.44-5.48L2.3-4.94L2.22-4.8Z")}"/>` }))
+  + `<path fill="#d9a055" d="${rechteck(S1 - .5, GY + .12, S2 - S1 + 1, .62)}"/><path fill="#efc482" d="${rechteck(S1 - .5, GY + .12, S2 - S1 + 1, .12)}${rechteck(S1 - .5, GY + .12, .14, .62)}"/><path fill="#b98243" d="${rechteck(S1 - .5, GY + .64, S2 - S1 + 1, .1)}${[1, 2, 3, 4].map(i => rechteck(S1 - .5 + i * (S2 - S1 + 1) / 5, GY + .24, .05, .4)).join("")}"/></g></g>`;
 
 // ---- Papierflieger aus dem 20. OG ----
 const FENSTER = zelle(A, ETAGE, 5);
@@ -193,18 +233,31 @@ const FLIEGER = `<g transform="translate(${f(FENSTER.x + 1)} ${f(FENSTER.y + .4)
 
 // ---- Zwei Teile: was ruht, steht als Bild in docs/bilder/szene/tuerme-*.svg (werkzeuge/szene-bauen.mjs); was sich bewegt (Lichter,
 //      Warnleuchten, Menschen auf dem Balkon), liegt als kleine Zeichnung darüber. Die Häuser der Stadt stehen als eigenes Bild davor.
-const VERLAEUFE = `<defs><linearGradient id="bt-vorn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dad4ca"/><stop offset="1" stop-color="#cdc6bb"/></linearGradient>`
-  + `<linearGradient id="bt-seite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfb7ab"/><stop offset="1" stop-color="#b5ada1"/></linearGradient>`
-  + `<linearGradient id="bt-glas" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aebdc5"/><stop offset=".6" stop-color="#96a5ae"/><stop offset="1" stop-color="#8f9da5"/></linearGradient>`
-  + `<linearGradient id="bt-glas2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d9ba3"/><stop offset="1" stop-color="#78858d"/></linearGradient></defs>`;
-export const tuermeBild = v => VERLAEUFE + FLACHBAU + fassade(A, "bt-ka") + fassade(BT, "bt-kb") + DACH + (v === "schnee" ? DACHSCHNEE : "") + BALKON_RUHE;
+// Der Balkon ohne Leute: auskragende Betonplatte auf einer Konsole, Standaschenbecher, warmes Licht hinter der Balkontür
+function balkonplatte(m) {
+  const { N, S, AB, E } = stoffe(m), b = 707 - BL;
+  m.f(m.T.glas.warm, re(A.x + .12, TUER.y + .13, TUER.x + A.cw - .19 - A.x, A.gh - .13)).f(mix(m.T.glas.warm, N.grund, .5), re(TUER.x + A.cw * .5 - .03, TUER.y + .13, .06, A.gh - .13));
+  m.f(AB.grund, poly([BL + .9, BODEN + .3], [707, BODEN + .3], [707, BODEN + 1.6])).f(AB.schatten, re(BL + .25, BODEN + .3, b - .25, .1));
+  m.f(N.grund, re(BL, BODEN, b, .32)).f(N.licht, re(BL, BODEN, b, .1)).f(S.grund, re(BL, BODEN + .1, .2, .22)).f(N.schatten, re(BL + .2, BODEN + .24, b - .2, .08));
+  m.f(E.grund, re(BL + .38, BODEN - .8, .08, .8), re(BL + .24, BODEN - .95, .36, .18)).f(E.licht, re(BL + .24, BODEN - .95, .12, .18));
+  if (m.schnee) m.schneekante([[BL - .05, 707, BODEN]], .2).schneekante([[BL + .22, BL + .62, BODEN - .95]], .14);
+}
+export const tuermeBild = v => { const m = maler(v, "links", "bt"), { N, AB, G } = stoffe(m);
+  // Flachbau zwischen den Türmen (schaut nur zwischen den Häusern der Stadt hervor)
+  m.f(N.grund, re(703.5, 53.4, 36, 6.6)).f(G[1], re(704.2, 54.4, 34.6, .9), re(704.2, 56.4, 34.6, .9)).f(N.glanz, re(703.3, 53.2, 36.4, .24));
+  dach(m); fassade(m, A, [[3, 9.5], [12, 13.6], [25, 31], [33.5, 34.6]]); fassade(m, BT, [[-2, 2.5], [11, 16.5], [18.5, 20], [31, 34]]);
+  if (m.schnee) m.schneekante([[ax + .1, ax + A.w + A.s - .1, A.oben], [bx + .1, bx + BT.w + BT.s - .1, BT.oben]], .3);
+  balkonplatte(m);
+  const dunst = m.schnee ? "#eef1f5" : "#fdf1e4";                                     // zum Boden hin verschwinden die Türme im Morgendunst
+  m.roh(`<defs><linearGradient id="bt-dunst" x1="0" y1="28" x2="0" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${dunst}" stop-opacity="0"/><stop offset="1" stop-color="${dunst}" stop-opacity=".42"/></linearGradient></defs><path fill="url(#bt-dunst)" d="M${ax} 28h${f(A.w + A.s)}v32H${ax}ZM${bx} 28h${f(BT.w + BT.s)}v32H${bx}Z"/>`);
+  return m.svg(); };
 export const BONI_LEBEN = `<defs><linearGradient id="bt-fg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`
   + `<g class="bt-a">${lichter(A)}</g><g class="bt-b">${lichter(BT)}</g>${BAUM}` + WARN + BALKON;
 export const BONI_SVG = `<svg class="bt" viewBox="0 0 1280 60">${BONI_LEBEN}</svg>`;
 
 export const BONI_CSS = `
-.bt-licht{fill:#f7da97}.bt-baum{display:none}
-.intro:not([data-wetter="sonne"]) .bt-mehr{fill:#f3d892}.intro[data-wetter="sonne"] .bt-mehr{display:none}
+.bt-licht{fill:#fddc93;fill-opacity:.88}.bt-baum{display:none}
+.intro:not([data-wetter="sonne"]) .bt-mehr{fill:#f8d98f}.intro[data-wetter="sonne"] .bt-mehr{display:none}
 .bt-an{animation:bt-an .5s ease var(--v) both}.bt-aus{animation:bt-an .5s ease var(--v) reverse both}
 .bt-flack{animation:bt-flack var(--d) steps(1,end) var(--v) infinite}
 @keyframes bt-an{from{opacity:0}to{opacity:1}}
@@ -230,7 +283,7 @@ export const BONI_CSS = `
   63%{opacity:.55;transform:translate(calc(var(--s) * .55px),-1.3px) scale(1.8)}78%{opacity:.25;transform:translate(calc(var(--s) * .4px + .7px),-2.6px) scale(2.7)}90%,100%{opacity:0;transform:translate(calc(var(--s) * .3px + 1.6px),-3.7px) scale(3.3)}}
 /* Kaffeerunde: Schluck (Arm hoch, Becher kippt, Kopf leicht zurück), danach erzählen, nicken, lachen */
 .bt-lacht{animation:bt-lachen ${PAUSE}s ease-in-out var(--v) infinite}
-@keyframes bt-lachen{0%,70%{transform:translateY(0)}72%{transform:translateY(-.07px)}74%{transform:translateY(0)}76%{transform:translateY(-.06px)}78%{transform:translateY(0)}80%{transform:translateY(-.04px)}82%,100%{transform:translateY(0)}}
+@keyframes bt-lachen{0%,70%{transform:translateY(0)}72%{transform:translateY(-0.15px)}74%{transform:translateY(0)}76%{transform:translateY(-0.13px)}78%{transform:translateY(0)}80%{transform:translateY(-0.08px)}82%,100%{transform:translateY(0)}}
 .bt-arm2,.bt-bech{animation:bt-schluck ${PAUSE}s cubic-bezier(.45,0,.3,1) var(--v) infinite}
 @keyframes bt-schluck{0%,5%{transform:rotate(0deg)}15%,19%{transform:rotate(calc(var(--w) * .93))}22%,27%{transform:rotate(var(--w))}39%,100%{transform:rotate(0deg)}}
 .bt-kopf2{animation:bt-kopf2 ${PAUSE}s ease-in-out var(--v) infinite}
@@ -245,7 +298,7 @@ export const BONI_CSS = `
 .bt-gondel{animation:bt-gondel 80s ease-in-out 3s infinite alternate both}
 .bt-seil{transform-box:fill-box;transform-origin:50% 0;animation:bt-seil 80s ease-in-out 3s infinite alternate both}
 @keyframes bt-gondel{from{transform:translateY(0)}to{transform:translateY(${FAHRT}px)}}
-@keyframes bt-seil{from{transform:scaleY(1)}to{transform:scaleY(${f((FAHRT + GY - BT.oben) / (GY - BT.oben))})}}
+@keyframes bt-seil{from{transform:scaleY(1)}to{transform:scaleY(${f((FAHRT + GY + .14 - BT.oben) / (GY + .14 - BT.oben))})}}
 .bt-wisch{animation:bt-wisch .9s ease-in-out infinite alternate}
 @keyframes bt-wisch{from{transform:rotate(-30deg)}to{transform:rotate(28deg)}}
 .bt-flieger{animation:bt-flieger 16s linear 4.4s infinite both}
@@ -258,7 +311,7 @@ export const BONI_CSS = `
 //      Regeln und Keyframes kommen aus BONI_CSS, damit Kalender und Startbild gleich laufen.
 export const TUERME_RAHMEN = [698, -1, 44, 61.5];                                   // Ausschnitt des Bilds in Einheiten des Stadtbands
 export const TUERME_BILD = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${TUERME_RAHMEN.join(" ")}" width="${TUERME_RAHMEN[2] * 8}" height="${TUERME_RAHMEN[3] * 8}">`
-  + `<style>.bt-licht{fill:#f7da97}.bt-baum,.bt-raucher,.bt-kaffee,.bt-putzer,.bt-flieger,.bt-schnee,.bt-mehr,.bt-flack{display:none}.bt-warn{fill:#e8463c}.bt-hof{opacity:.22}</style>${tuermeBild("sommer")}${BONI_LEBEN}</svg>\n`;
+  + `<style>.bt-licht{fill:#fddc93;fill-opacity:.88}.bt-baum,.bt-raucher,.bt-kaffee,.bt-putzer,.bt-flieger,.bt-schnee,.bt-mehr,.bt-flack{display:none}.bt-warn{fill:#e8463c}.bt-hof{opacity:.22}</style>${tuermeBild("sommer")}${BONI_LEBEN}</svg>\n`;
 // dasselbe ohne die Lichter in Turm B (docs/bilder/kalender-tuerme-b.svg) – für Bilder aus Fenstern, die im Startbild die übrigen Lichter dort ausschalten
 export const TUERME_BILD_B = TUERME_BILD.replace("</style>", ".bt-b .bt-licht{display:none}</style>");
 const regel =(sel, neu = sel) => { const i = BONI_CSS.lastIndexOf(sel + "{"); if (i < 0) throw new Error(`intro-boni.mjs: Regel „${sel}“ fehlt`); return neu + BONI_CSS.slice(i + sel.length, BONI_CSS.indexOf("}", i) + 1); };

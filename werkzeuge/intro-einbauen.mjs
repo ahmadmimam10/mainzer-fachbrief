@@ -12,17 +12,19 @@
 //   2. Bewegt wird ausschließlich mit transform und opacity – das macht die Grafikkarte allein. In SVG gilt das nur für „transform: …“,
 //      nicht für die Einzelbefehle translate, rotate, scale, und nur, wenn je Element EINE Bewegung transform benutzt.
 //   3. Was heute nicht zu sehen ist (Festschmuck, Fundstücke, die andere Balkonrunde), steht nicht in der Seite, sondern wird bei Bedarf geladen.
-import { readFileSync, writeFileSync, renameSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, renameSync, existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { FERIEN, TERMINE, festeFuer, festeDatei } from "./intro-feste.mjs";
+import { FERIEN, TERMINE, festeFuer, festeDateien } from "./intro-feste.mjs";
 import { BONI_SVG, BONI_CSS, boniSzene } from "./intro-boni.mjs";
 import { szeneFassung } from "./szene-bauen.mjs";
 
 const DOCS = "docs", ZIEL = "docs";
 const fassung = t => createHash("sha1").update(t).digest("hex").slice(0, 8), SZENE_V = szeneFassung();
-// Festschmuck: eigene Datei, die das Startbild nur an den Tagen lädt, an denen es etwas davon zeigt
-const FESTE = festeDatei(), FESTE_V = fassung(FESTE);
-writeFileSync(`${DOCS}/intro-feste.js.neu`, FESTE); renameSync(`${DOCS}/intro-feste.js.neu`, `${DOCS}/intro-feste.js`);
+// Festschmuck: je Motiv eine Datei (docs/feste/), die das Startbild nur an den Tagen lädt, an denen es zu sehen ist
+const FESTE = festeDateien(), FESTE_V = fassung(FESTE.map(x => x[1]).join(""));
+mkdirSync(`${DOCS}/feste`, { recursive: true });
+for (const d of readdirSync(`${DOCS}/feste`)) if (!FESTE.some(([n]) => n + ".js" === d)) rmSync(`${DOCS}/feste/${d}`);
+for (const [n, t] of FESTE) { writeFileSync(`${DOCS}/feste/${n}.js.neu`, t); renameSync(`${DOCS}/feste/${n}.js.neu`, `${DOCS}/feste/${n}.js`); }
 // Fassung der Fundstücke (docs/intro-funde.js aus werkzeuge/intro-funde.mjs): hängt als ?v=… an der Adresse, damit nach
 // einer Änderung niemand die alte Datei aus dem Zwischenspeicher bekommt.
 const FUNDE_V = existsSync(`${DOCS}/intro-funde.js`) ? fassung(readFileSync(`${DOCS}/intro-funde.js`)) : "";
@@ -438,16 +440,15 @@ const html = `<!-- INTRO-START -->
     q.get("fest").split(",").forEach(n => { const a = fest.alle.find(x => x[0] === n); (a ? a[1] : n === "aus" ? [] : [n]).forEach(e => elemente.push(e)); });
   }
   intro.dataset.fest = elemente.join(" ");
-  // Festschmuck steht in einer eigenen Datei (intro-feste.js) und wird nur geladen, wenn heute etwas davon zu sehen ist – auch einige
-  // Fundstücke (Heißluftballon, Schwäne …) kommen von dort. Eingesetzt wird genau, was in data-fest steht.
+  // Festschmuck steht je Motiv in einer eigenen Datei (feste/<name>.js) und wird nur geladen, wenn er heute zu sehen ist – auch einige
+  // Fundstücke (Heißluftballon, Schwäne …) kommen von dort. Ohne Angaben gerufen, holt BONI_FEST nach, was in data-fest steht.
   const still = q.has("zeit") || q.has("p"), nachladen = adresse => { if (still) document.write('<script src="' + adresse + '"><' + "/script>"); else { const x = document.createElement("script"); x.src = adresse; document.head.appendChild(x); } };
-  const festDa = new Set(); let festGeladen = false;
-  window.BONI_FEST = F => {
-    if (F) { const stil = document.createElement("style"); stil.textContent = F.css; document.head.appendChild(stil); window.BONI_FEST.F = F; }
-    F = window.BONI_FEST.F; if (!F) { if (!festGeladen) { festGeladen = true; nachladen("intro-feste.js?v=${FESTE_V}"); } return; }
-    for (const n of (intro.dataset.fest || "").split(" ")) { if (!n || festDa.has(n)) continue; festDa.add(n);
-      for (const [wo, html] of F.teile[n] || []) { const vor = { himmel: ".i-huegel", vorn: ".i-boden", buehne: ".i-nieder" }[wo];
-        if (vor) intro.querySelector(vor).insertAdjacentHTML("beforebegin", html); else leben(wo).insertAdjacentHTML("beforeend", html); } }
+  const MOTIVE = ${JSON.stringify(FESTE.map(x => x[0]))}, festDa = new Set();
+  window.BONI_FEST = (name, css, teile) => {
+    if (!name) { for (const n of (intro.dataset.fest || "").split(" ")) if (MOTIVE.includes(n) && !festDa.has(n)) { festDa.add(n); nachladen("feste/" + n + ".js?v=${FESTE_V}"); } return; }
+    const stil = document.createElement("style"); stil.textContent = css; document.head.appendChild(stil);
+    for (const [wo, html] of teile) { const vor = { himmel: ".i-huegel", vorn: ".i-boden", buehne: ".i-nieder" }[wo];
+      if (vor) intro.querySelector(vor).insertAdjacentHTML("beforebegin", html); else leben(wo).insertAdjacentHTML("beforeend", html); }
   };
   if (elemente.length) window.BONI_FEST();
   // Bonifaziustürme: Auf dem Balkon stehen je Aufruf die Raucher oder die Kaffeerunde (werkzeuge/intro-boni.mjs); ?boni=raucher, ?boni=kaffee

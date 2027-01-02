@@ -81,7 +81,7 @@ die letzte Ausgabe.
 - Werkstatt: `docs/ueber.html` erzählt, wie das Boniblatt entstanden ist (JHP-Newsletter mit Make.com, Notion, DeepSeek, Outlook) und zeigt das Startbild mit Umschaltern
 - `werkzeuge/intro-einbauen.mjs` – baut das Intro („Morgen über Mainz“) in `docs/index.html`; dazu
   `szene-bauen.mjs` mit `szene/*.mjs` (die gezeichnete Stadt → `docs/bilder/szene/`), `intro-boni.mjs` (Bonifaziustürme mit Balkon),
-  `intro-feste.mjs` mit `feste/*.mjs` (besondere Tage, Ferien- und Festtermine → `docs/intro-feste.js`),
+  `intro-feste.mjs` mit `feste/*.mjs` (besondere Tage, Ferien- und Festtermine → `docs/feste/`),
   `intro-funde.mjs` mit `funde/*.mjs` (die Fundstücke des Tages → `docs/intro-funde.js` und `docs/funde/`), `wetter.mjs` (Wetterlage
   je Tag), `termine-pruefen.mjs` (Jahresplan und fehlende Termine)
 - `routinen/` – Aufträge und Einstellungen der beiden Cloud-Routinen · `NEUE-STADT.md` – Übernahme für eine andere Stadt

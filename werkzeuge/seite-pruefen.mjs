@@ -89,10 +89,11 @@ try {
   for (const v of VARIANTEN) { let s = 0; for (const l of LAGEN) { const g = await groesse(`bilder/szene/${l}-${v}.svg`); if (!g) befunde.push(`docs/bilder/szene/${l}-${v}.svg fehlt – node werkzeuge/szene-bauen.mjs`); s += g || 0; }
     if (s > SZENE_GRENZE * 1024) befunde.push(`Die Szenenbilder für „${v}“ wiegen zusammen ${kb(s)} – Grenze ${SZENE_GRENZE} kB`); }
   let funde = {}, kaputt = 0; const lies = async (rel, umgebung) => { try { const u = { ...umgebung }; u.window = u; vm.runInNewContext(await readFile(path.join(DOCS, rel), "utf8"), u, { timeout: 4000 }); return u; } catch (e) { befunde.push(`docs/${rel} ist nicht lesbar: ${e.message}`); kaputt++; return {}; } };
-  const plan = (await lies("intro-funde.js", { document: { getElementById: () => null } })).BONI_FUNDSTUECKE; if (!plan && !kaputt) befunde.push("docs/intro-funde.js enthält keine Fundstücke"); await lies("intro-feste.js", { BONI_FEST: () => {} });
+  const plan = (await lies("intro-funde.js", { document: { getElementById: () => null } })).BONI_FUNDSTUECKE; if (!plan && !kaputt) befunde.push("docs/intro-funde.js enthält keine Fundstücke"); let feste = 0; for (const d of await readdir(path.join(DOCS, "feste")).catch(() => [])) if (d.endsWith(".js")) await lies("feste/" + d, { BONI_FEST: n => { if (n + ".js" === d) feste++; } });
+  if (!feste) befunde.push("docs/feste/ enthält keinen Festschmuck – node werkzeuge/intro-einbauen.mjs");
   for (const d of await readdir(path.join(DOCS, "funde")).catch(() => [])) if (d.endsWith(".js")) await lies("funde/" + d, { BONI_FUND: n => { if (!d.startsWith("monat-")) funde[n] = 1; } });
   for (const x of (plan && plan.F) || []) if (!["fest", "boni"].includes(x.o) && !funde[x.n]) befunde.push(`Fundstück „${x.n}“ hat keine Zeichnung in docs/funde/ – node werkzeuge/intro-funde.mjs`);
-  gut.push(`Startbild: ${LAGEN.length * VARIANTEN.length} Szenenbilder, ${Object.keys(funde).length} Zeichnungen der Fundstücke geprüft`);
+  gut.push(`Startbild: ${LAGEN.length * VARIANTEN.length} Szenenbilder, ${Object.keys(funde).length} Zeichnungen der Fundstücke, ${feste} Festmotive geprüft`);
 }
 
 // 6. Veröffentlichte Seite

@@ -68,7 +68,7 @@ export default v => {
   m.rund(x, klein, D, { kanten: eckig(D, D.sonne) }); if (m.schnee) m.schneerund(x, klein, { ab: .4 });
   m.f(T.eisen.schatten, poly([x - .12, 28.9], [x - .04, 27.6], [x + .04, 27.6], [x + .12, 28.9]));
   m.f(T.gold.grund, kreis(x, 28.25, .22)).f(T.gold.glanz, kreis(x - .07, 28.18, .08));
-  hahn(x, 27.75);
+  // Der Wetterhahn sitzt auf 702,5 / 27,75 und steht in leben.mjs (HAHN): Am Tag des Fundstücks „Wetterhahn“ macht er dem großen Platz
   return m.svg();
 
   /** gemalte Quaderfugen: waagerechte Lagen als ruhige, unterbrochene Linien */
@@ -77,14 +77,17 @@ export default v => {
   function masswerk(a, y, b, farbe, w, bein = .22) { const t = y + b * .86, q = b / 4 - w * .25, bo = s => `M${a + s * q - q} ${t + b * bein}C${a + s * q - q} ${t} ${a + s * q - q * .5} ${t - b * .14} ${a + s * q} ${t - b * .22}C${a + s * q + q * .5} ${t - b * .14} ${a + s * q + q} ${t} ${a + s * q + q} ${t + b * bein}`; m.s(farbe, w, [bo(-1), bo(1), kreis(a, y + b * .42, b * .17)]); }
   /** hohes Kirchenfenster mit Mittelpfosten und Maßwerk */
   function gotisch(a, y, b, h) { m.bogenfenster([[a, y, b]], { b: b * .69, h, art: "ohne", form: "spitz", stein: F, gewaende: .15, bank: false }); m.f(T.dunkel.himmel, poly([a - b / 2, y + h], [a - b / 2, y + h * .5], [a + b / 2, y + h * .36], [a + b / 2, y + h])).f(T.dunkel.tief, re(a - b / 2, y + b * .8, .12, h - b * .8)).f(F.glanz, re(a - b / 2 - .25, y + h, b + .5, .15)); masswerk(a, y, b, T.dunkel.sprosse, .09); m.s(T.dunkel.sprosse, .09, `M${a} ${y + b}V${y + h}`).s(mix(T.dunkel.sprosse, T.dunkel.himmel, .5), .05, [.46, .64, .82].map(t => `M${a - b / 2} ${y + h * t}h${b}`)); if (m.schnee) m.schneekante([[a - b / 2 - .22, a + b / 2 + .22, y + h]], .14); }
-  /** Wetterhahn, schaut zur Sonne; (a, b) = Bauch unten, Kamm auf b - .75 */
-  function hahn(a, b) {
+};
+
+/** Wetterhahn, schaut zur Sonne; (a, b) = Bauch unten, Kamm auf b - .75 */
+function hahn(m, a, b) { const { T } = m;
     const p = (X, Y) => `${a + X} ${b + Y}`;
     m.f(T.gold.grund, `M${p(-.66, -.47)}L${p(-.5, -.56)}Q${p(-.47, -.68)} ${p(-.34, -.66)}Q${p(-.24, -.62)} ${p(-.22, -.5)}Q${p(-.16, -.34)} ${p(.06, -.34)}Q${p(.14, -.66)} ${p(.42, -.74)}Q${p(.62, -.78)} ${p(.72, -.62)}Q${p(.58, -.66)} ${p(.5, -.58)}Q${p(.68, -.58)} ${p(.74, -.4)}Q${p(.58, -.46)} ${p(.48, -.38)}Q${p(.6, -.34)} ${p(.6, -.18)}Q${p(.5, -.26)} ${p(.38, -.2)}Q${p(.26, .02)} ${p(-.02, .02)}Q${p(-.34, 0)} ${p(-.42, -.26)}L${p(-.46, -.43)}Z`);
     m.f(T.leuchtrot.schatten, `M${p(-.5, -.58)}L${p(-.5, -.7)}L${p(-.42, -.64)}L${p(-.38, -.75)}L${p(-.32, -.65)}L${p(-.24, -.7)}L${p(-.25, -.58)}Q${p(-.38, -.68)} ${p(-.5, -.58)}Z`, `M${p(-.5, -.44)}Q${p(-.52, -.32)} ${p(-.45, -.3)}L${p(-.42, -.42)}Z`);
     m.f(T.gold.licht, `M${p(-.4, -.44)}Q${p(-.36, -.16)} ${p(-.06, -.1)}Q${p(-.28, -.22)} ${p(-.28, -.48)}Z`);
-  }
-};
+}
+/** der kleine ruhende Wetterhahn für leben.mjs */
+export const HAHN = () => { const m = maler("sommer", "links", "quintin-hahn"); hahn(m, 702.5, 27.75); return m.svg(); };
 
 /** grobe Flächen für die Spiegelung im Rhein */
 export const spiegel = [["#a7aab6", [[690, 50.3], [692.9, 46], [699.1, 46], [699.1, 50.3]]], ["#e6a593", [[690, 50.3], [699.1, 50.3], [699.1, 57.6], [690, 57.6]]], ["#e9a18e", [[699.1, 35.4], [705.9, 35.4], [705.9, 57.6], [699.1, 57.6]]], ["#a7aab6", [[698.8, 35.5], [700.4, 32.8], [704.6, 32.8], [706.2, 35.5]]], ["#e29480", [[701.2, 32.8], [701.2, 30], [703.8, 30], [703.8, 32.8]]]];
