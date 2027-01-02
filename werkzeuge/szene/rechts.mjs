@@ -1,7 +1,7 @@
 // Rechter Rand der Stadt (x 868–990): Eisenturm, vier Altstadthäuser, Südbrücke mit Regionalzug. Sonne steht links.
 // Eisenturm nach den Fotos: weiß, rote Eckquader, kleine rot gerahmte Fenster in zwei Achsen, ein Gesims, steiles Walmdach mit zwei Knäufen und
 // rot-weiß gewinkeltem Lukenladen, links und rechts angelehnte Flügel mit steilen Dächern, rote Konsolen über dem breiten Tor.
-// Südbrücke, wie sie heute steht: gerade K-Fachwerkträger (keine Bögen), davor auf der Mainzer Seite die neugotischen Zinnentürme aus rotem Sandstein.
+// Südbrücke, wie sie heute steht: gerade K-Fachwerkträger (keine Bögen), davor auf der Mainzer Seite die beiden runden Zinnentürme aus rotem Sandstein.
 import { maler, re, poly, bogen, kreis, mix, ton } from "./pinsel.mjs";
 
 const B = 57.6;
@@ -74,7 +74,7 @@ function bruecke(m) {
   // K-Fachwerk eines Felds: von jedem Ständer laufen zwei Streben aus seiner Mitte zu den Gurten des nächsten, zur Brückenmitte hin gespiegelt
   const stab = (x0, oben, unten) => { const y = (oben + unten) / 2; let p = "", k = ""; for (let i = 0; i <= 10; i++) { const x = x0 + i * FELD; p += `M${x} ${oben}V${unten}`; if (i < 10) { const [a, b] = i < 5 ? [x + FELD, x] : [x, x + FELD]; k += `M${b} ${oben}L${a} ${y}L${b} ${unten}`; } } return [p, k]; };
   // hinterer Zinnenturm und hinterer Träger, blass
-  turm(m, 909.2, 3.3, 43.4, 1);
+  turm(m, 911, 1.85, 42.9, 1);
   const hinten = mix(ST.licht, T.putz.grund, .35), h = m.vorlage(n => { const [p] = stab(0, O - .35, U - .3); n.s(hinten, .13, p).f(hinten, re(0, O - .45, W, .2)); });
   m.setze(h, [0, 1, 2].map(i => [X0 + .7 + i * W]));
   // Zug zwischen den Trägern
@@ -95,22 +95,25 @@ function bruecke(m) {
   m.f(R.grund, re(986.4, 51.9, 4.2, B - 51.9)).f(R.sonne.grund, re(985.8, 51.9, .9, B - 51.9)).quader(986.9, 52.6, 3.7, 4.6, R, { lage: .7, laenge: 1.4, fuge: false }).gesims(985.8, 990.6, 51.7, R, { h: .34, vor: .12 }).gitter(987, 990.5, 50.9, .8);
   // Rampe und vorderer Zinnenturm
   m.f(R.schatten, re(904.8, 52.2, 2, B - 52.2)).gesims(904.8, 906.4, 52, R, { h: .3, vor: 0 });
-  turm(m, 905.8, 4.1, 42.6, 0);
+  turm(m, 907.6, 2.15, 41.9, 0);
 }
-// neugotischer Brückenturm: Zinnenkranz auf Bogenfries, Ecktürmchen, schmale Spitzbogenfenster
-function turm(m, x, b, y, fern) {
-  const { T } = m, R = fern ? Object.fromEntries(["glanz", "licht", "grund", "schatten", "tief"].map(k => [k, mix(T.rot[k], T.putz.grund, .3)])) : T.rot, s = .95;
-  const z = [...Array(4)].map((_, i) => re(x - .25 + i * (b + .5 - .7) / 3, y, .7, .75));
-  m.f(R.grund, re(x, y + 1.2, b, B - y - 1.2)).f(fern ? R.licht : T.rot.sonne.grund, re(x, y + 1.2, s, B - y - 1.2));
-  m.f(R.schatten, re(x, y + 1.6, b, .35)).f(R.licht, re(x - .25, y + .7, b + .5, .8), z).f(R.glanz, re(x - .25, y + .7, b + .5, .12), z.map((_, i) => re(x - .25 + i * (b - .2) / 3, y, .7, .13))).f(R.schatten, [...Array(Math.round(b / .5))].map((_, i) => bogen(x + .1 + i * .5, y + 1.25, .3, .3)));
-  if (m.schnee) m.schneekante([0, 1, 2, 3].map(i => [x - .25 + i * (b - .2) / 3, x + .45 + i * (b - .2) / 3, y]), .2);
-  if (fern) return;
-  m.quader(x + 1, y + 2.2, b - 1, 12.4, R, { lage: .62, laenge: 1.1, anteil: .24, fuge: false });
-  const q = x + (b + s) / 2; m.bogenfenster([[q, y + 2.9]], { b: .8, h: 2.1, form: "spitz", stein: R, art: "einfach", gewaende: .2 }).bogenfenster([[q, y + 10]], { b: .8, h: 2.1, form: "spitz", stein: R, art: "einfach", gewaende: .2 });
-  m.gesims(x, x + b, y + 6.1, R, { h: .3, vor: .12 }).gesims(x, x + b, y + 9, R, { h: .3, vor: .12 });
+// Brückenturm: runder Turm aus rotem Sandstein mit auskragendem Zinnenkranz, daran ein niedrigerer runder Treppenturm. x = Mitte, r = Halbmesser, y = Oberkante der Zinnen
+function turm(m, x, r, y, fern) {
+  const { T } = m, blass = s => Object.fromEntries(Object.entries(s).map(([k, c]) => [k, typeof c === "string" ? mix(c, T.putz.grund, .34) : c && typeof c === "object" ? blass(c) : c])), R = fern ? blass(T.rot) : T.rot;
+  const einer = (x, r, y, breit) => { const q = r + .3;
+    m.turm(x, r, y + 1.9, B, R).rund(x, [[r, y + 2.1], [q, y + 1.5], [q, y + .75]], R, { sohle: "flach" });
+    const w = breit ? [-72, -46, -16, 16, 46, 72] : [-64, -20, 20, 64];
+    w.forEach((g, i) => { const s = Math.sin(g * Math.PI / 180), c = Math.cos(g * Math.PI / 180), b = (breit ? .74 : .5) * Math.max(.5, c), X = x + q * s * .93 - b / 2; m.f(g < -20 ? R.glanz : g < 30 ? R.licht : R.grund, re(X, y, b, .85)).f(g < 30 ? R.glanz : R.licht, re(X, y, b, .14)); });
+    const n = Math.round(r * 4.4); m.f(R.schatten, Array.from({ length: n }, (_, i) => { const g = (-78 + 156 * i / (n - 1)) * Math.PI / 180, b = .32 * Math.max(.4, Math.cos(g)); return bogen(x + (r + .16) * Math.sin(g) - b / 2, y + 1.62, b, .42); }));
+    if (m.schnee) m.schneekante(w.filter((_, i) => i % 2 === (breit ? 0 : 1)).map(g => { const X = x + q * Math.sin(g * Math.PI / 180) * .93; return [X - .36, X + .36, y]; }), .2); };
+  einer(x, r, y, true);
+  if (!fern) { m.ring(x, r, y + 8.6, R, { h: .32, vor: .12 }); m.quader(x - r * .35, y + 2.9, r * .78, 5.2, R, { lage: .5, laenge: .95, anteil: .26, fuge: false }).quader(x - r * .35, y + 9.4, r * .78, 4.6, R, { lage: .5, laenge: .95, anteil: .26, fuge: false });
+    m.bogenfenster([[x - .25, y + 3.3]], { b: .74, h: 2.3, stein: R, art: "einfach", gewaende: .2 }).bogenfenster([[x - .25, y + 10.1]], { b: .74, h: 2.1, stein: R, art: "einfach", gewaende: .2 }); }
+  einer(x + r + .55, r * .52, y + 2.5, false);
+  if (!fern) m.f(T.dunkel.grund, [0, 1, 2].map(i => re(x + r + .36, y + 6 + i * 3, .26, .95)));
 }
 
 export default v => { const m = maler(v, "links", "rechts"); bruecke(m); haeuser(m); eisenturm(m); return m.svg(); };
 
 /** grobe Flächen für die Spiegelung im Rhein: Farbe und Eckpunkte */
-export const spiegel = [["#f4e8d9", [[868, 51.3], [870.2, 51.3], [870.2, 38.5], [877.2, 38.5], [877.2, 51.3], [880, 51.3], [880, 57.6], [868, 57.6]]], ["#a7aab6", [[870, 38.5], [873.2, 34.7], [875.5, 34.7], [877.4, 38.5]]], ["#dae0cd", [[880.8, 50.3], [883.7, 46], [886.6, 50.3], [886.6, 57.6], [880.8, 57.6]]], ["#f0d9b6", [[886.7, 48], [893.9, 48], [893.9, 57.6], [886.7, 57.6]]], ["#f0d1c5", [[894.1, 49], [904.8, 49], [904.8, 57.6], [894.1, 57.6]]], ["#dea591", [[905.6, 42.6], [912, 42.6], [912, 57.6], [905.6, 57.6]]], ["#bfc8c6", [[912, 48], [987, 48], [987, 52.3], [912, 52.3]]]];
+export const spiegel = [["#f4e8d9", [[868, 51.3], [870.2, 51.3], [870.2, 38.5], [877.2, 38.5], [877.2, 51.3], [880, 51.3], [880, 57.6], [868, 57.6]]], ["#a7aab6", [[870, 38.5], [873.2, 34.7], [875.5, 34.7], [877.4, 38.5]]], ["#dae0cd", [[880.8, 50.3], [883.7, 46], [886.6, 50.3], [886.6, 57.6], [880.8, 57.6]]], ["#f0d9b6", [[886.7, 48], [893.9, 48], [893.9, 57.6], [886.7, 57.6]]], ["#f0d1c5", [[894.1, 49], [904.8, 49], [904.8, 57.6], [894.1, 57.6]]], ["#dea591", [[905.4, 41.9], [909.8, 41.9], [909.8, 44.4], [913, 44.4], [913, 57.6], [905.4, 57.6]]], ["#bfc8c6", [[912, 48], [987, 48], [987, 52.3], [912, 52.3]]]];

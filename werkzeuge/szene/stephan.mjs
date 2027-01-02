@@ -147,7 +147,7 @@ function altstadt(m, T) {
 }
 
 function zitadelle(m, T) {
-  const Z = T.bruch, R = T.rot, K = misch(T.putz, T.rose, .5);
+  const Z = T.bruch, R = T.rot;
   const SB = { glanz: Z.licht, licht: Z.grund, grund: ton(Z, -.3), schatten: Z.schatten, tief: Z.tief };      // abgewandte Flanke der Bastion
   // ---- Drususstein auf seiner Kuppe ----
   const W = m.schnee ? T.schnee : T.wiese;
@@ -162,22 +162,29 @@ function zitadelle(m, T) {
   if (m.schnee) m.schneekante([[x - 1.5, x + 1.45, 43.05]], .28);
   m.f(R.schatten, bogen(x + .2, 46.2, .76, 1.45)).f(T.dunkel.tief, bogen(x + .36, 46.42, .46, 1.15));
 
-  // ---- Kommandantenbau über dem Tor ----
-  m.walmdach(838.2, 849.4, 48.3, 840.6, 847, 45).gaube([[841.9, 47.9], [843.8, 47.9], [845.7, 47.9]], { g: .8, art: "mansard" });
-  m.f(K.grund, re(838.5, 48.3, 10.6, 5)).eckquader(838.5, 48.6, 53, 1, R, { schmal: .7 }).eckquader(849.1, 48.6, 53, -1, R, { schmal: .7 });
-  m.fenster([840.2, 842, 843.8, 845.6, 847.4].map(a => [a, 49.4]), { b: .8, h: 1.5, wand: K }).gesims(838.5, 849.1, 48.2, R, { h: .28, wand: K, schneit: false });
+  // ---- Kommandantenbau: zwei Flügel mit Walmdach auf der Mauer, dazwischen zurückgesetzt der niedrige Mittelbau über dem Tor ----
+  const P = T.putz;
+  m.dach([[842.4, 50.2], [843, 48.3], [846.4, 48.3], [847, 50.2]], { grat: 0, saat: 4 });
+  m.f(P.schatten, re(842.9, 50.2, 3.7, 2.4)).f(P.tief, re(842.9, 50.2, 3.7, .32));
+  for (const [x1, x2, saat] of [[838.2, 842.9, 7], [846.6, 851.3, 11]]) { const mi = (x1 + x2) / 2;
+    m.schornstein(x2 - 1.9, 44.6, .55, 1.4);
+    m.walmdach(x1 - .35, x2 + .35, 48.1, x1 + 1, x2 - 1, 45.2, { saat }).gaube([[mi - .95, 47.7], [mi + .95, 47.7]], { g: .78, art: "mansard" });
+    m.f(P.grund, re(x1, 48.1, x2 - x1, 4.3)).eckquader(x1, 48.45, 52.2, 1, R, { schmal: .65 }).eckquader(x2, 48.45, 52.2, -1, R, { schmal: .65 });
+    m.fenster([mi - .82, mi + .82].map(a => [a]), { geschosse: [48.75, 50.65], b: .68, h: 1.02, stein: R, wand: P, art: "fluegel" }).gesims(x1, x2, 48, R, { h: .28, wand: P, schneit: false }); }
 
   // ---- Bastion ----
-  m.f(Z.grund, re(838, 52.2, 13, BODEN - 52.2)).quader(838, 52.8, 13, 4.8, Z, { lage: .42, laenge: .8, anteil: .45, aus: [[840.6, 52, 6.4, 6]] });
+  m.f(Z.grund, re(838, 52.2, 13, BODEN - 52.2)).quader(838, 52.8, 13, 4.8, Z, { lage: .42, laenge: .8, anteil: .45, aus: [[842.3, 50.8, 5, 7]] });
   m.f(Z.sonne.grund, poly([851, 52.2], [858, 52.2], [858, BODEN], [850.4, BODEN])).f(SB.grund, poly([858, 52.2], [866, 52.2], [866.4, BODEN], [858, BODEN]));
   m.quader(851.2, 53, 6.2, 4.6, Z.sonne, { lage: .42, laenge: .8, anteil: .45 }).quader(858.7, 53, 7.2, 4.6, SB, { lage: .42, laenge: .8, anteil: .4 });
   m.eckquader(858, 52.9, BODEN, -1, R.sonne, { schmal: .8 }).eckquader(858, 52.9, BODEN, 1, { ...R, licht: ton(R, .1), grund: ton(R, -.25) }, { schmal: .8 });
   m.gesims(838, 851, 52.2, R, { h: .32, vor: 0, wand: Z }).gesims(850.9, 858, 52.2, R.sonne, { h: .32, vor: 0, wand: Z.sonne }).gesims(858, 866.1, 52.2, { ...R, glanz: R.licht, licht: R.grund, grund: R.schatten }, { h: .32, vor: 0, unter: 0 });
   m.busch(864.2, 52.3, 2.4).busch(851.4, 52.3, 1.8, { saat: 5 });
-  // Tor mit Rustika
-  m.f(R.grund, re(841.2, 52.1, 5.2, BODEN - 52.1)).quader(841.2, 52.9, 5.2, 4.7, R, { lage: .6, laenge: 1.2, anteil: .6 });
-  m.f(R.licht, bogen(842.3, 53.3, 3, 4.3)).f(T.dunkel.tief, bogen(842.7, 53.7, 2.2, 3.9)).f(T.dunkel.grund, bogen(843.5, 54.8, 1.3, 2.8));
-  m.gesims(841.2, 846.4, 52, R, { h: .4, vor: .25 });
+  // Torbau aus Rotsandstein: Rustika, zwei Pilaster, Dreiecksgiebel mit dem Mainzer Rad
+  m.f(R.grund, re(842.6, 51.2, 4.3, BODEN - 51.2)).quader(842.6, 52.1, 4.3, 5.5, R, { lage: .6, laenge: 1.1, anteil: .55 });
+  m.f(R.licht, bogen(843.35, 53.1, 2.8, 4.5)).f(T.dunkel.tief, bogen(843.72, 53.47, 2.06, 4.13)).f(T.dunkel.grund, bogen(844.4, 54.6, 1.38, 3));
+  for (const a of [842.45, 846.35]) m.f(R.licht, re(a, 51.5, .7, BODEN - 51.5)).f(R.glanz, re(a, 51.5, .22, BODEN - 51.5)).f(R.schatten, re(a + .7, 51.8, .16, BODEN - 51.8));
+  m.f(R.schatten, poly([842.2, 51.3], [844.75, 49.5], [847.3, 51.3])).f(R.licht, poly([842.2, 51.3], [844.75, 49.5], [847.3, 51.3], [846.7, 51.3], [844.75, 49.92], [842.8, 51.3])).f(P.licht, kreis(844.75, 50.7, .3)).f(R.grund, kreis(844.75, 50.7, .12));
+  m.gesims(842.3, 847.2, 51.2, R, { h: .34, vor: .2 });
   return m;
 }
 
@@ -186,5 +193,5 @@ export const spiegel = [
   ["#f0d9cd", [[786, 43], [822, 43], [822, 57.6], [786, 57.6]]], ["#a7aab6", [[785.7, 43], [789.8, 37], [819.4, 37], [822.3, 43]]],
   ["#eccfc2", [[806.4, 31], [814.6, 31], [814.6, 38], [806.4, 38]]], ["#a7aab6", [[806, 31], [807, 27.2], [809.6, 24.8], [811.4, 24.8], [814, 27.2], [815, 31]]],
   ["#ecdccb", [[800, 51], [808.3, 45.6], [820.1, 45.2], [836, 51], [836, 57.6], [800, 57.6]]],
-  ["#f2ddd0", [[838.5, 48.3], [840.6, 45], [847, 45], [849.1, 48.3], [849.1, 52.2], [838.5, 52.2]]], ["#cfbca1", [[838, 52.2], [866, 52.2], [866.4, 57.6], [838, 57.6]]],
+  ["#f4e6dc", [[838.2, 48.1], [839.2, 45.2], [841.9, 45.2], [842.9, 48.1], [842.9, 52.2], [838.2, 52.2]]], ["#f4e6dc", [[846.6, 48.1], [847.6, 45.2], [850.3, 45.2], [851.3, 48.1], [851.3, 52.2], [846.6, 52.2]]], ["#cfbca1", [[838, 52.2], [866, 52.2], [866.4, 57.6], [838, 57.6]]],
   ["#cbb699", [[855.9, 50.9], [857.1, 43.1], [860.1, 43.1], [861.4, 50.9]]]];

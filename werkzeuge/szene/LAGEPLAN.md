@@ -29,10 +29,10 @@ auf dem Handy x 536…744. Der schwarze Dom des Logos verdeckt etwa x 598…682.
 | 771–799 | **Rathaus** (Arne Jacobsen): flacher Bau mit Natursteinraster, Oberkante y 49,5, davor drei Masten (die Stadtflaggen wehen in leben.mjs) | | holzturm.mjs |
 | 786–822 | **St. Stephan** auf dem Stephansberg, steht HINTER Rathaus und Altstadt: Schiff mit einer Reihe steiler Zeltdächer, First y 37, achteckiger Turm x 806–815 mit Haube und Laterne, Spitze y 18,5; Fenster in Chagall-Blau | hintere Reihe | stephan.mjs |
 | 800–836 | Altstadtzeile: fünf, sechs schmale Giebelhäuser, Firste y 45…49 | | stephan.mjs |
-| 838–866 | **Zitadelle** mit Bastionsmauer, Kommandantenbau und dem römischen **Drususstein** auf grüner Kuppe, Oberkante bis y 43 | | stephan.mjs |
+| 838–866 | **Zitadelle** mit Bastionsmauer, Kommandantenbau (zwei Flügel, dazwischen das Torhaus mit Giebel) und dem römischen **Drususstein** auf grüner Kuppe, Oberkante bis y 43 | | stephan.mjs |
 | 868–880 | **Eisenturm**: weiß mit roten Quadern, steiles Dach bis y 34, links und rechts angelehnte Flügel, breites Tor | | rechts.mjs |
 | 880–905 | vier Altstadthäuser | 46…49 | rechts.mjs |
-| 905–990 | **Südbrücke**: drei gerade Fachwerkträger (keine Bögen), Zinnentürme nur links auf der Mainzer Seite (y 42,6), kleiner Zug; läuft rechts aus der Stadt hinaus | | rechts.mjs |
+| 905–990 | **Südbrücke**: drei gerade Fachwerkträger (keine Bögen), zwei runde Zinnentürme mit Treppenturm nur links auf der Mainzer Seite (y 41,9), kleiner Zug; läuft rechts aus der Stadt hinaus | | rechts.mjs |
 | 990–1280 | Häuserzeilen, kleine Kirche, Weinberge | 46…54 | rand.mjs |
 
 Dahinter, als eigenes Bild (Lage „tuerme“): die **Bonifaziustürme** x 707–737 (Turm A x 707–720,8, Dach y 8,6; Turm B x 724,2–736,7, Dach y 14,4). Die Häuser davor

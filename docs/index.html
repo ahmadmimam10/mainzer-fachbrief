@@ -405,7 +405,7 @@ html.intro-vorn .bb-nieder i,html.intro-vorn .w-tropfen,html.intro-vorn .w-flock
   intro.dataset.zeit = zeit; intro.dataset.wetter = wetter; intro.dataset.tag = heute;
   // Die ruhenden Lagen als fertige Bilder in der Fassung des Tages (werkzeuge/szene-bauen.mjs). Der Stadtrand (links bis zum Schloss, rechts ab St. Stephan)
   // liegt bis 640 Bildpunkte Breite außerhalb des Bilds: Am Handy wird er nicht geladen, nach dem Drehen ins Querformat schon.
-  const ladeSzene = () => { for (const b of intro.querySelectorAll("img[data-szene]:not([src])")) if (innerWidth > 640 || b.dataset.szene !== "stadtrand") b.src = "bilder/szene/" + b.dataset.szene + "-" + (wetter === "schnee" ? wetter : zeit) + ".svg?v=cafea9d4"; };
+  const ladeSzene = () => { for (const b of intro.querySelectorAll("img[data-szene]:not([src])")) if (innerWidth > 640 || b.dataset.szene !== "stadtrand") b.src = "bilder/szene/" + b.dataset.szene + "-" + (wetter === "schnee" ? wetter : zeit) + ".svg?v=71034f78"; };
   ladeSzene(); addEventListener("resize", ladeSzene);
   // Für alles, was über einer Lage liegt (Festschmuck, Fundstücke): eine eigene Zeichnung je Lage, die erst entsteht, wenn sie gebraucht wird
   const LAGE = { ferne: ".i-huegel", huegel: ".i-huegel2", fern: ".i-fern", stadt: ".i-stadt", ufer: ".i-ufer", wasser: ".i-boden" };
