@@ -80,8 +80,9 @@ die letzte Ausgabe.
   Repository-Secret `NOTION_TOKEN` (Notion-Verbindung mit Lesezugriff auf „AZ“); prüft am 7.12. ein letztes Mal nach und schaltet sich dann selbst ab
 - Werkstatt: `docs/ueber.html` erzählt, wie das Boniblatt entstanden ist (JHP-Newsletter mit Make.com, Notion, DeepSeek, Outlook) und zeigt das Startbild mit Umschaltern
 - `werkzeuge/intro-einbauen.mjs` – baut das Intro („Morgen über Mainz“) in `docs/index.html`; dazu
-  `intro-feste.mjs` (besondere Tage, Ferien- und Festtermine), `intro-boni.mjs` (Bonifaziustürme mit Balkon),
-  `intro-funde.mjs` mit `funde/*.mjs` (die Fundstücke des Tages → `docs/intro-funde.js`), `wetter.mjs` (Wetterlage
+  `szene-bauen.mjs` mit `szene/*.mjs` (die gezeichnete Stadt → `docs/bilder/szene/`), `intro-boni.mjs` (Bonifaziustürme mit Balkon),
+  `intro-feste.mjs` mit `feste/*.mjs` (besondere Tage, Ferien- und Festtermine → `docs/intro-feste.js`),
+  `intro-funde.mjs` mit `funde/*.mjs` (die Fundstücke des Tages → `docs/intro-funde.js` und `docs/funde/`), `wetter.mjs` (Wetterlage
   je Tag), `termine-pruefen.mjs` (Jahresplan und fehlende Termine)
 - `routinen/` – Aufträge und Einstellungen der beiden Cloud-Routinen · `NEUE-STADT.md` – Übernahme für eine andere Stadt
 - `docs/bilder/` – Logo (`logo-hell.svg`, `logo-dunkel.svg`), Favicon und die Icons (`icons/hell`, `icons/dunkel`)
@@ -145,11 +146,22 @@ In den Bonifaziustürmen gehen Bürolichter an und aus; am Balkon im 20. OG steh
 oder drei Kolleginnen mit Kaffee. Zum Ausprobieren: `?intro`, `?wetter=winter-schnee`, `?fest=advent`,
 `?boni=raucher` / `?boni=kaffee`, `?tag=2027-06-18` (ein anderer Tag), `?zeit=6` (Standbild nach 6 Sekunden).
 
+**Die Stadt** ist von Hand gezeichnet (als Programm, ohne Bilddateien): vom Zollhafen über Theodor-Heuss-Brücke, Staatstheater, St. Peter,
+Kurfürstliches Schloss und Christuskirche bis St. Quintin, Bonifaziustürme, Holzturm, Rathaus, St. Stephan, Zitadelle und Südbrücke. Je
+Wahrzeichen eine Datei in `werkzeuge/szene/`, Standorte in `LAGEPLAN.md`, Handschrift und Pinselkasten in `REGELN.md` (beide dort).
+Jede Jahreszeit und Schnee haben eigene Bilder; `node werkzeuge/szene-bauen.mjs` schreibt sie nach `docs/bilder/szene/`.
+
+**Damit die Seite schnell bleibt**, gilt: Was ruht, ist ein fertiges Bild. Nur was sich bewegt, liegt als kleine Zeichnung darüber, und bewegt
+wird ausschließlich mit `transform` und `opacity` (das übernimmt die Grafikkarte; in SVG gilt das nur für `transform: …`, nicht für die
+Einzelbefehle `translate`, `rotate`, `scale`, und nur mit einer solchen Bewegung je Element). Was heute nicht zu sehen ist, wird nicht geladen.
+
+Reihenfolge nach Änderungen: `szene-bauen.mjs` (Stadt) → `intro-funde.mjs` (Fundstücke) → `intro-einbauen.mjs` (Seite).
+
 ### Fundstücke des Tages
 
 Damit es jeden Tag etwas zu entdecken gibt, erscheinen in der Szene täglich zwei bis vier kleine Fundstücke – für alle
 dieselben, jeden Tag andere: Leute und Tiere am Ufer, Boote auf dem Rhein, etwas am Himmel, auf den Dächern, an den
-Türmen oder auf dem Zeitungsblatt selbst (rund 160 Stück, `node werkzeuge/intro-funde.mjs --liste`). Die Auswahl richtet
+Türmen oder auf dem Zeitungsblatt selbst (261 Stück, `node werkzeuge/intro-funde.mjs --liste`). Die Auswahl richtet
 sich nach Jahreszeit, Wetter und Wochentag; jedes Stück hat seinen Platz, damit sich nichts überdeckt, und an Festtagen
 bleibt der Platz den Festmotiven. Gewöhnliche Stücke kommen etwa alle sechs Wochen an die Reihe, besondere alle zwölf,
 seltene zweimal im Jahr; einige nur an einem bestimmten Tag (1. April, Freitag der 13., Walpurgisnacht, Halloween).
@@ -157,17 +169,18 @@ seltene zweimal im Jahr; einige nur an einem bestimmten Tag (1. April, Freitag d
 - **Werbeflieger:** In etwa jeder dritten Ausgabe zieht ein kleines Flugzeug ein Banner mit einem Spruch des Tages über
   den Himmel. Ob er fliegt und was draufsteht, entscheidet die Morgenredaktion (Feld `flieger` der Ausgabe, Regeln in
   `REDAKTION.md`; `redaktion.mjs` schreibt daraus `docs/daten/flieger.js`). Ansehen: `?spruch=Guten%20Morgen`.
-- Zeichnungen: `werkzeuge/funde/*.mjs` (je Ort eine Datei, gemeinsame Bausteine und Plätze in `hilfen.mjs`).
+- Zeichnungen: `werkzeuge/funde/*.mjs` (Regeln in `LIES-MICH.md` dort; Figuren und Plätze in `hilfen.mjs`, Tiere, Fahrzeuge und
+  Requisiten in `tiere.mjs`, `fahrzeuge.mjs`, `dinge.mjs`). Die Seite lädt nur die Zeichnungen des Tages (`docs/funde/<name>.js`).
 - Nach Änderungen: `node werkzeuge/intro-funde.mjs`, dann `node werkzeuge/intro-einbauen.mjs`.
 - Ansehen: `?fund=angler,gummiente` zeigt bestimmte Stücke (`angler@ufer-r2` = an diesem Platz), `?fund=aus` keine.
-  `node werkzeuge/intro-funde.mjs --plan=2027-03` zeigt, was an welchem Tag erscheint; `--nur=ufer-szenen --blatt=1`
-  schreibt ein Prüfblatt mit allen Stücken einer Datei (`docs/_blatt-ufer-szenen.html`).
+  `node werkzeuge/intro-funde.mjs --plan=2027-03` zeigt, was an welchem Tag erscheint; `--nur=ufer-szenen-1 --blatt=1`
+  schreibt ein Prüfblatt mit allen Stücken einer Datei (`docs/_blatt-ufer-szenen-1.html`).
 
 ### Besondere Tage – wann erscheinen die Motive?
 
 Maßstab ist der Arbeitsalltag in der Verwaltung (TVöD, Stadt Mainz): frei sind Wochenende, Feiertage in
 Rheinland-Pfalz, Heiligabend, Silvester und Rosenmontag; ein einzelner Arbeitstag zwischen zwei freien Tagen gilt als
-Brückentag. Regeln in `werkzeuge/intro-feste.mjs`, Jahresplan mit `node werkzeuge/termine-pruefen.mjs 2027`.
+Brückentag. Regeln in `werkzeuge/intro-feste.mjs`, Zeichnungen in `werkzeuge/feste/`, Jahresplan mit `node werkzeuge/termine-pruefen.mjs 2027`.
 
 | Anlass | Motiv erscheint |
 |---|---|

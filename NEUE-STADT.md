@@ -57,9 +57,10 @@ Die Werkzeuge legen fehlende Dateien beim ersten Lauf selbst wieder an. Danach `
 |---|---|
 | `docs/bilder/logo-hell.svg`, `logo-dunkel.svg`, `favicon-*.svg`, `docs/bilder/intro/*.svg` | Bildzeichen (hier: Sonne, Dom, Zeitung) und Schriftzug. Der Schriftzug ist Times New Roman Bold, in Pfade umgewandelt (Maßstab 0,88, Höhe der Großbuchstaben 72,8). |
 | `docs/index.html`, `docs/ueber.html` | Titel, Beschreibung, Texte über die Zeitung, Kontakt im Fuß, Bildbreite der Logos (`width`). |
-| `werkzeuge/intro-einbauen.mjs` | Titel und Untertitel im Intro (`buchstaben(…)`, `i-unter`), Stadtsilhouette (`STADT`/`FERN` → `marken`), Fluss/Ufer; danach `node werkzeuge/intro-einbauen.mjs`. Ist das Seitenverhältnis des Logos anders, auch `inset(0 0 0 14.2%)` (Anteil des Bildzeichens an der Logobreite). |
+| `werkzeuge/intro-einbauen.mjs` | Titel und Untertitel im Intro (`buchstaben(…)`, `i-unter`); danach `node werkzeuge/intro-einbauen.mjs`. Ist das Seitenverhältnis des Logos anders, auch `inset(0 0 0 14.2%)` (Anteil des Bildzeichens an der Logobreite). |
+| `werkzeuge/szene/*.mjs` | Die Stadt selbst: je Wahrzeichen eine Datei (Schloss, Christuskirche, St. Stephan …), dazu Ufer, Hügel, Himmel und Fluss. Was wo steht, zeigt `LAGEPLAN.md` im selben Ordner; `REGELN.md` erklärt den gemeinsamen Pinselkasten (`pinsel.mjs`: Mauern, Fenster, Dächer, Türme, Schnee), mit dem sich andere Wahrzeichen in derselben Handschrift zeichnen lassen. Danach `node werkzeuge/szene-bauen.mjs` und `node werkzeuge/intro-einbauen.mjs`. |
 | `werkzeuge/intro-boni.mjs` | Die Bonifaziustürme mit ihrem Balkon sind Mainz-spezifisch: durch ein eigenes Wahrzeichen ersetzen oder die Einbindung (`BONI_*`, `boniSzene`) in `intro-einbauen.mjs` entfernen. |
-| `werkzeuge/funde/*.mjs` | Fundstücke des Tages. Ufer, Wasser und Himmel passen fast überall; `stadt.mjs` (Dächer, Hügel) und `tuerme.mjs` hängen an der Mainzer Silhouette und brauchen neue Plätze (oder aus `MODULE` in `intro-funde.mjs` streichen). Danach `node werkzeuge/intro-funde.mjs`. |
+| `werkzeuge/funde/*.mjs` | Fundstücke des Tages. Ufer, Wasser und Himmel passen fast überall; `stadt-*.mjs` (Dächer, Hügel) und `tuerme-*.mjs` hängen an der Mainzer Silhouette und brauchen neue Plätze (oder aus `MODULE` in `funde/module.mjs` streichen). Danach `node werkzeuge/intro-funde.mjs`. |
 | `README.md`, `QUALITAET.md`, `REDAKTION.md`, `werkzeuge/*.mjs` (Kopfkommentare), `.github/workflows/*.yml` (`git config user.name`) | Namen und Adressen. |
 
 **d) Besondere Tage** (`werkzeuge/intro-feste.mjs`)
