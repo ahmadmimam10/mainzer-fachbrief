@@ -231,7 +231,7 @@ svg.k-band{position:absolute;inset:0;width:100%;height:100%}
       x0 = Math.min(x0, r.left); y0 = Math.min(y0, o); x1 = Math.max(x1, r.right); y1 = Math.max(y1, u); }
     return x0 < Infinity ? { l: x0, t: y0, r: x1, b: y1 } : null; };
   // Rand oben, rechts, unten, links (Anteil der Fläche); Titel in der Großansicht als Ausschnitt (der Buchstabe mit Nachbarn füllt nur die Mitte)
-  const RAND = { t: [.17, .11, .09, .11], tt: [.3, .07, .06, .16], g: [.1, .1, .1, .1], gt: [.25, .28, .25, .28] }, PROBEN = Array.from({ length: 16 }, (_, i) => i * 400), PROBEN_BAND = [0, 1000, 2000, 3000];
+  const RAND = { t: [.17, .11, .09, .11], tt: [.3, .07, .06, .16], g: [.1, .1, .1, .1], gt: [.25, .28, .25, .28] }, PROBEN = Array.from({ length: 25 }, (_, i) => i < 13 ? i * 100 : 1200 + (i - 12) * 400), PROBEN_BAND = [0, 1000, 2000, 3000];
   const freiIn = wurzel => [...wurzel.querySelectorAll(".k-frei")];
   const einpassen = (liste, proben = [0]) => { if (!liste.length) return;
     const st = liste.map(el => { const tb = el.parentElement, W = tb.offsetWidth, H = tb.offsetHeight, box = document.createElement("div"), k = el.cloneNode(true);

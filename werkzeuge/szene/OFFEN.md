@@ -1,13 +1,12 @@
 # Startbild: was noch offen ist (Stand 2.1.2027)
 
-Die Stadt, der Rhein, der Himmel, der Festschmuck und 248 von 261 Fundstücken sind neu gezeichnet und eingebaut. Offen sind:
+Stadt, Rhein, Himmel, Festschmuck und alle 261 Fundstücke sind neu gezeichnet, streng durchgesehen und eingebaut. Kalender, Handyansicht und Festtage sind vollständig geprüft.
+Was bleibt, sind Kleinigkeiten:
 
-1. **13 Fundstücke auf dem Wasser sind noch die alten Zeichnungen** (`funde/neu-wasser-1.mjs`): tretboot, schlauchboot, ruderboot, faehre, kajak, jetski, hausboot, baggerschiff,
-   kreuzfahrtschiff, taucher, rheinschwimmer, wasserball, luftmatratze. Bausteine dafür gibt es schon (`bootsrumpf`, `ruder`, `segel`, `rettungsring`, `kleinwagen` in `funde/fahrzeuge.mjs`).
-   Ihre Bewegungen nutzen noch `rotate`/`translate`/`scale` einzeln: an diesen 13 Tagen rechnet der Hauptprozessor mehr mit als nötig (so wie früher immer).
-2. **Zweite Runde Feinschliff.** Zuerst die schwächsten: lichtwelle (leuchtet auch im Technikgeschoss, 11. OG), maehroboter, fischsprung, bueroklammer, fensterputzer, turmflieger, fassadenkletterer,
-   dazu die Festmotive regenbogen, herzen, flugzeug.
-3. **Noch nicht streng durchgesehen:** ufer-szenen-1, ufer-szenen-3, himmel-2, neu-ufer-1 bis -4, neu-wasser-2, neu-himmel-1, Festmotive ufer-1, ufer-2, wasser und tauben. Beim groben Durchsehen war nichts kaputt.
-4. **Nur stichprobenweise geprüft:** jedes Stück auf der echten Seite am Handy, die Großansichten im Kalender, die Festtage auf der ganzen Seite (`?fest=advent`, `?fest=johannisnacht` …).
-5. **Gewicht:** Die Startseite lädt rund 145 KB mehr als vorher (die gezeichnete Stadt). Zeit kostet das kaum; wer sparen will, fängt bei `stadt` (75 KB gepackt) und `ufer` (22 KB) an.
-6. **Kleinigkeiten in der Stadt:** An den Rändern sehr breiter Bildschirme wiederholen sich Häuser und Bäume; der Kommandantenbau der Zitadelle und die Türme der Südbrücke sind ohne Nahfoto gezeichnet.
+1. **Nur in Chrome geprüft.** Auf einem iPhone (Safari) und in Firefox einmal ansehen. Bewegungen wurden als Standbilder zu mehreren Zeitpunkten geprüft, nicht im Ablauf.
+2. **Am Handy sehr klein:** Leute und Tiere an den Bonifaziustürmen und auf den Dächern messen dort nur 6 bis 15 Bildpunkte. Mehr geht nicht, ohne dass sie ihre Häuser überragen.
+   In wirklicher Größe am schwächsten: kopierer, bueroparty, liegestuhl, tauben.
+3. **Schwere Stücke** (über 15 KB ungepackt, geladen nur an ihrem Tag): schneeballschlacht, katzenrettung, looping, baggerschiff.
+4. **Sehr breite Bildschirme** (ab etwa 2200 Bildpunkten): Ganz außen wiederholen sich Haustypen und Bäume (`rand.mjs`, `ufer.mjs`).
+5. **Jahresplan:** Der Plan 2027 steht in `../funde/jahresplan-2027.json`. Für 2028 rechnet `intro-funde.mjs` ihn neu; danach die Feiertage auf Überschneidungen mit dem Festschmuck ansehen
+   (Weihnachten: kein Himmelsstück am Tag des Schlittens, nichts in den Fenstern von Turm B, solange dort der Lichterbaum leuchtet).

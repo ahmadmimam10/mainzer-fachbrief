@@ -27,16 +27,21 @@ const schwung = (n, h, d, arm, hand, nach = .16) => { const hin = arm.length ===
 const schwinge = (n, x, y, arm, hand, v = 0, g = 1, neigt = 0) => `<g transform="translate(${x} ${y})${neigt ? ` rotate(${neigt})` : ""}${g === 1 ? "" : ` scale(${g})`}"${v ? ` style="--v:${v}s"` : ""}><g class="fu-${n}-halt"><g class="fu-${n}-hand">${hand}</g></g><g class="fu-${n}-arm">${arm}</g></g>`;
 
 // Flügelschlag, räumlich gerechnet: Der Flügel schwingt um die Längsachse des Vogels (oben/unten = Grad über und unter der Waagerechten), gesehen ein wenig
-// von oben (blick). Die Hand hinkt dem Arm nach und holt weiter aus; abwärts geht es ruhiger als aufwärts. Auf der Kante steht nie ein Flügel: Er bleibt
-// mindestens knapp hoch und klappt im Durchgang binnen eines Bildes um, Arm und Hand zugleich. Der ferne Flügel bleibt immer über dem Rücken.
-// h = Länge des Arms; Klassen: -arm und -hand (nah), -farm und -fhand (fern); -fern = ferner Flügel aus einem Stück.
+// von oben (blick). Die Hand hinkt dem Arm nach und holt weiter aus; abwärts geht es ruhiger als aufwärts. Auf der Kante stünde der Flügel als dünner Strich
+// da: Er bleibt darum mindestens knapp hoch und klappt im Durchgang um, Arm und Hand zugleich. Ist „flach“ unter den Teilen, schwenkt im Durchgang eine eigene
+// schmale Zeichnung des Flügels über hinten von oben nach unten, und der ferne Flügel taucht hinter dem Rumpf ab; sonst bleibt er über dem Rücken stehen.
+// h = Länge des Arms; Klassen: -arm und -hand (nah), -farm und -fhand (fern); -fern = ferner Flügel aus einem Stück, -flach = naher Flügel im Durchgang.
 export const schlag = (n, { h, d, oben, unten, blick = 18, hinkt = .08, weit = 1.2, hinten = [4, 12], lehnt = 7, knapp = .36, teile = ["arm", "hand", "fern"] }) => {
-  const G = Math.PI / 180, m = (oben + unten) / 2, a = (oben - unten) / 2, w = (u, k) => { u -= Math.floor(u); u = u < .56 ? u / 1.12 : .5 + (u - .56) / .88; return m + a * k * Math.cos(2 * Math.PI * u); };
-  const c = Math.acos((blick - m) / a) / 2 / Math.PI, ab = c * 1.12, auf = .56 + (.5 - c) * .88, unter = u => u > ab && u < auf, s = (u, b, k, o) => { const q = Math.sin((w(u, k) + b) * G) * o; return o * (knapp + (1 - knapp) * Math.max(0, q)); };
-  const bild = (u, kl) => { const fern = kl[0] === "f", b = fern ? blick : -blick, o = !fern && unter(u) ? -1 : 1, arm = s(u, b, 1, o), hand = s(u - hinkt, b, weit, o), v = (1 - Math.cos(2 * Math.PI * (u - hinkt))) / 2;
-    return /arm$/.test(kl) ? `skewX(${lehnt}deg) scale(1,${f(arm)})` : kl === "fern" ? `skewX(${lehnt}deg) scale(1,${f((arm + hand) / 2)})` : `translate(${f(-h * arm * Math.tan(lehnt * G))}px,${f(-h * arm)}px) skewX(${f(hinten[0] + (hinten[1] - hinten[0]) * v)}deg) scale(1,${f(hand)})`; };
-  const zeit = kl => [...Array.from({ length: 13 }, (_, i) => i / 12), ...(kl[0] === "f" ? [] : [ab - .003, ab + .003, auf - .003, auf + .003])].sort((x, y) => x - y);
-  return teile.map(kl => `.fu-${n}-${kl}{animation:fu-${n}-${kl} ${d}s linear var(--v,0s) infinite}@keyframes fu-${n}-${kl}{${zeit(kl).map(u => `${f(u * 100)}%{transform:${bild(u, kl)}}`).join("")}}`).join(""); };
+  const G = Math.PI / 180, m = (oben + unten) / 2, a = (oben - unten) / 2, flach = teile.includes("flach"), Q = flach ? .2 : 0, w = (u, k) => { u -= Math.floor(u); u = u < .56 ? u / 1.12 : .5 + (u - .56) / .88; return m + a * k * Math.cos(2 * Math.PI * u); };
+  // ab1 … ab2 und auf1 … auf2: So lange steht der nahe Flügel waagerecht
+  const c = q => Math.acos((blick + Math.asin(q) / G - m) / a) / 2 / Math.PI, [ab1, ab2, auf1, auf2] = [c(Q) * 1.12, c(-Q) * 1.12, .56 + (.5 - c(-Q)) * .88, .56 + (.5 - c(Q)) * .88], TIEF = .12, weg = Math.acos((Math.asin(TIEF) / G - blick - m) / a) / 2 / Math.PI, unter = u => u > (ab1 + ab2) / 2 && u < (auf1 + auf2) / 2, eben = u => flach && (u > ab1 && u < ab2 || u > auf1 && u < auf2);
+  const s = (u, b, k, o) => o * (knapp + (1 - knapp) * Math.max(0, (Math.sin((w(u, k) + b) * G) * o - Q) / (1 - Q)));
+  const bild = (u, kl) => { const fern = kl[0] === "f" && kl !== "flach", b = fern ? blick : -blick, o = !fern && unter(u) ? -1 : 1, arm = s(u, b, 1, o), hand = s(u - hinkt, b, weit, o), v = (1 - Math.cos(2 * Math.PI * (u - hinkt))) / 2, tief = Math.sin((w(u, 1) + blick) * G);
+    if (kl === "flach") return `transform:rotate(${u < (ab1 + ab2) / 2 || u > (auf1 + auf2) / 2 ? 46 : -46}deg);opacity:${eben(u) ? 1 : 0}`;
+    const sinkt = flach && fern ? `translate(0,${f(3.2 * Math.max(0, Math.min(1, 1 - tief / .35)))}px) ` : "", t = /arm$/.test(kl) ? `skewX(${lehnt}deg) scale(1,${f(arm)})` : kl === "fern" ? `skewX(${lehnt}deg) scale(1,${f((arm + hand) / 2)})` : `translate(${f(-h * arm * Math.tan(lehnt * G))}px,${f(-h * arm)}px) skewX(${f(hinten[0] + (hinten[1] - hinten[0]) * v)}deg) scale(1,${f(hand)})`;
+    return `transform:${sinkt}${t}` + (flach ? `;opacity:${(fern ? tief < TIEF : eben(u)) ? 0 : 1}` : ""); };
+  const E = .0001, rand = flach ? [ab1, ab2, auf1, auf2] : [ab1, auf1], zeit = kl => [...(kl === "flach" ? [0, 1] : Array.from({ length: 13 }, (_, i) => i / 12)), ...(kl[0] !== "f" || kl === "flach" ? rand : flach ? [weg * 1.12, .56 + (.5 - weg) * .88] : []).flatMap(u => [u - E, u + E])].sort((x, y) => x - y);
+  return teile.map(kl => `.fu-${n}-${kl}{animation:fu-${n}-${kl} ${d}s linear var(--v,0s) infinite}@keyframes fu-${n}-${kl}{${zeit(kl).map(u => `${f(u * 100)}%{${bild(u, kl)}}`).join("")}}`).join(""); };
 
 // ---- Segelflugzeug ---- räumlich gerechnet (Meter), damit Streckung und Schräglage stimmen: x nach vorn, y zum Betrachter, z nach oben
 const SEGELFLIEGER = (() => {
@@ -90,10 +95,13 @@ const KRANICHE = (() => {
   // Schwinge so lang wie der Vogel von der Brust bis zu den Zehen: graue Decken, schwarze Schwungfedern an Hinterkante und Spitze, fünf gespreizte Finger
   const arm = F(K("1,.6! -1.6,.6 -2.8,-.2 -2.7,-1.6 -2.2,-3.6 -2.1,-5.6 -1.2,-6.5 1,-6.7 1,-3!"), d) + F(K("2,.35! 2.7,-2.4 2.65,-5.4 1.9,-6.4 .5,-6.7 -.4,-6! -.5,-3.4 -1.1,-1 -.7,.7!"), g) + F(K("2,.35! 2.7,-2.4 2.65,-5.4 2.1,-6.3 1.5,-6.5! 1.6,-2.8 .8,.6!"), gl);
   const hand = F(schlauch("1.9,.4,1.5 1.9,-3,1 .9,-5.8,.72 -.3,-7.9,.34|1.1,.4,1.5 .8,-3.3,1 -.5,-5.9,.72 -1.9,-7.7,.34|.3,.4,1.5 -.3,-3.1,1 -1.8,-5.3,.72 -3.3,-6.7,.34|-.5,.4,1.5 -1.2,-2.6,.95 -2.8,-4.3,.7 -4.2,-5.3,.34|-1.2,.4,1.5 -2,-1.7,.9 -3.3,-2.9,.66 -4.4,-3.5,.34"), d) + F(K("2.6,.1! 2.7,-1.5 2.1,-3.6 1.2,-2.9 .2,-1.6 -.3,.1!"), g) + F(K("2.6,.1! 2.7,-1.5 2.1,-3.6 1.6,-2 1.5,.1!"), gl);
+  // der nahe Flügel im Durchgang: schmal, weil er auf uns zeigt, die Finger nach hinten; er schwenkt von schräg oben nach schräg unten
+  const flach = F(schlauch("-1.2,-.75,1 -3.8,-1.2,.7 -6.2,-1.95,.34|-1.3,-.35,1 -4.1,-.55,.7 -6.9,-1,.34|-1.3,.05,1 -4.1,.12,.7 -6.9,0,.34|-1.2,.45,1 -3.9,.76,.68 -6.4,.95,.34|-1,.8,.9 -3.3,1.3,.62 -5.3,1.7,.32"), d) + F(K("1.2,.9! -.6,1.25 -2.6,1.1 -3.2,.3 -2.8,-.75 -1,-1.05!"), d)
+    + F(K("2.1,-.1! 1.6,-.95 .2,-1.25 -1.8,-1.05 -3,-.5 -1.6,.2 .2,.6 1.7,.55!"), g) + F(K("2.1,-.1! 1.6,-.95 .2,-1.25 -1.8,-1.05 -3,-.5 -1.7,-.6 -.1,-.65 1.2,-.3!"), gl);
   const kopf = F(K("6.1,-.95 6.7,-1.15 7.25,-.95 7.35,-.6 6.9,-.35 6.2,-.35"), d) + F(K("6.4,-1.02 6.75,-1.17 7.15,-1 6.8,-.85"), "#c8353c"), auge2 = F(kreis(6.95, -.72, .1), "#f1d9b0");
   const jung = F(K("5.6,-.9 6.6,-1.15 7.25,-.95 7.35,-.6 6.9,-.35 5.8,-.3"), "#9a7558"), oben = F("M7.1 -.95L9 -.52L7.2 -.6Z", "#a99a78"), unten = F("M7.1 -.62L8.9 -.48L7.1 -.42Z", "#8b7d60");
-  const teil = { l: leib, a: arm, h: hand, k: kopf + auge2 + unten + oben, j: jung + auge2 + unten + oben }, u = k => `<use href="#fu-kranichteil-${k}"/>`;
-  const flug = (x, y, m, v, k) => `<g transform="translate(${x} ${y}) scale(${m})" style="--v:${f(v)}s"><g class="fu-wipp" style="--d:.65s;--h:-.5px"><g transform="translate(.8 -.5)" opacity=".72"><g class="fu-kraniche-fern"><g transform="translate(0 -5.8)">${u("h")}</g>${u("a")}</g></g>${u("l")}${k}<g transform="translate(0 -.2)"><g class="fu-kraniche-hand">${u("h")}</g><g class="fu-kraniche-arm">${u("a")}</g></g></g></g>`;
+  const teil = { l: leib, a: arm, h: hand, w: flach, k: kopf + auge2 + unten + oben, j: jung + auge2 + unten + oben }, u = k => `<use href="#fu-kranichteil-${k}"/>`;
+  const flug = (x, y, m, v, k) => `<g transform="translate(${x} ${y}) scale(${m})" style="--v:${f(v)}s"><g class="fu-wipp" style="--d:.65s;--h:-.5px"><g transform="translate(.8 -.5)" opacity=".72"><g class="fu-kraniche-fern"><g transform="translate(0 -5.8)">${u("h")}</g>${u("a")}</g></g>${u("l")}${k}<g transform="translate(0 -.2)"><g class="fu-kraniche-hand">${u("h")}</g><g class="fu-kraniche-arm">${u("a")}</g><g class="fu-kraniche-flach">${u("w")}</g></g></g></g>`;
   return `<defs>${Object.entries(teil).map(([k, w]) => `<g id="fu-kranichteil-${k}">${w}</g>`).join("")}</defs>`
     + flug(25, -.6, .74, -1.5, u("k")) + flug(36, 3, .7, -.62, u("j")) + flug(47, 6.6, .76, -.95, u("k"))
     + flug(13, 29, .74, -.35, u("k")) + flug(24, 26.4, .7, -.8, u("j")) + flug(35.5, 23.4, .76, -1.3, `<g class="fu-kraniche-ruf" style="animation-delay:-5.6s">${kopf + auge2 + oben}</g><g class="fu-kraniche-schnabel" style="animation-delay:-5.6s">${unten}</g>`) + flug(47, 20, .75, -.83, u("k"))
@@ -265,8 +273,8 @@ export default [
   // Kraniche ziehen im Keil; der vorderste trompetet, hinten antwortet einer
   { n: "kraniche", ort: "himmel", platz: "himmel-zug", zeit: "fh",
     bild: zug(-64, .5, "0 0 70 26", KRANICHE, { d: 52, v: -12 }),
-    css: schlag("kraniche", { h: 5.8, d: 1.3, oben: 62, unten: -26, blick: 14 })
-      + `.fu-kraniche-ruf,.fu-kraniche-schnabel{transform-origin:7.1px -.6px;animation:fu-kraniche-ruf 7s ease-in-out infinite}.fu-kraniche-schnabel{animation-name:fu-kraniche-schnabel}@keyframes fu-kraniche-ruf{0%,20%,42%,100%{transform:rotate(0deg)}23%,28%,33%,38%{transform:rotate(-9deg)}26%,35%{transform:rotate(-4deg)}}@keyframes fu-kraniche-schnabel{0%,20%,42%,100%{transform:rotate(0deg)}23%,28%,33%,38%{transform:rotate(16deg)}26%,35%{transform:rotate(3deg)}}` },
+    css: schlag("kraniche", { h: 5.8, d: 1.3, oben: 62, unten: -26, blick: 14, knapp: .42, teile: ["arm", "hand", "fern", "flach"] })
+      + `.fu-kraniche-flach{transform-origin:1px 0px}.fu-kraniche-ruf,.fu-kraniche-schnabel{transform-origin:7.1px -.6px;animation:fu-kraniche-ruf 7s ease-in-out infinite}.fu-kraniche-schnabel{animation-name:fu-kraniche-schnabel}@keyframes fu-kraniche-ruf{0%,20%,42%,100%{transform:rotate(0deg)}23%,28%,33%,38%{transform:rotate(-9deg)}26%,35%{transform:rotate(-4deg)}}@keyframes fu-kraniche-schnabel{0%,20%,42%,100%{transform:rotate(0deg)}23%,28%,33%,38%{transform:rotate(16deg)}26%,35%{transform:rotate(3deg)}}` },
   // Ein Bussard kreist ruhig, ohne Flügelschlag. Der Krähe passt das gar nicht
   { n: "bussard", ort: "himmel", platz: "himmel-r", wetter: "sb",
     bild: himmel(107, -60, .32, "0 0 48 30", `<g transform="translate(24 15) scale(1 .66)"><g class="fu-bussard-b"><g transform="scale(1.38)">${BUSSARD}</g></g><g class="fu-bussard-k">${KRAEHE}</g></g>`),

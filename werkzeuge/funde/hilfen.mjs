@@ -20,14 +20,15 @@ export const am = (x, y, g, innen, kl = "", stil = "") => `<g transform="transla
 // Gruppe, die sich um einen Punkt dreht (Punkt in den Einheiten, die an dieser Stelle gelten). Die Bewegung kommt aus der Klasse.
 export const dreh = (kl, x, y, innen, stil = "") => `<g class="${kl}" style="transform-box:view-box;transform-origin:${zk(x)}px ${zk(y)}px${stil ? ";" + stil : ""}">${innen}</g>`;
 // Fährt in d Sekunden von x = von bis x = bis durchs Bild und beginnt von vorn. innen wird bei x = 0 gezeichnet.
-// Der Anfang liegt so, dass man das Stück beim Öffnen der Seite gleich sieht: Nach gut zwei Sekunden (Schnelle etwas später) taucht es bei x = 541
-// auf, von rechts kommend bei 739. Das ist am Handy der Bildrand; bis zum Logo (x 592 bzw. 688) hat es dann freie Fahrt.
-const ANFANG = 541, FREI = 51;
+// Der Anfang liegt so, dass man das Stück beim Öffnen der Seite gleich sieht: Nach gut zwei Sekunden (Schnelle etwas später) ist es bei x = 562, von rechts
+// kommend bei 718. Das ist am Handy der Bildrand (Ufer und Rhein erscheinen 1,3-fach um die Bildmitte vergrößert, am PC ist es dann schon länger zu sehen);
+// bis zum Logo hat es noch 36 Einheiten freie Fahrt.
+const ANFANG = 562, FREI = 36;
 export const fahrt = (innen, { von, bis, d, y = 0 }) => { const tempo = Math.abs(bis - von) / d, x = bis > von ? ANFANG : 1280 - ANFANG, nach = Math.max(2.2, 5 - FREI / tempo / 2), v = nach - (x - von) / (bis - von) * d;
   return `<g transform="translate(0 ${f(y)})"><g class="fu-fahrt" style="--a:${f(von)}px;--b:${f(bis)}px;--d:${d}s;--v:${f(v)}s;--fv:${f(tempo)}">${innen}</g></g>`; };
 // Geht zwischen von und bis hin und her und wendet an den Enden. innen wird bei x = 0 gezeichnet, Blick nach rechts.
 // Liegt von am Handy noch außerhalb des Bilds (x < 537), ist das Stück schon ein Stück weit gegangen.
-export const hinher = (innen, { von, bis, d, v = von > 200 && von < 537 ? 2.2 - (ANFANG - von) / (bis - von) * d / 2 : 0, y = 0 }) => `<g transform="translate(0 ${f(y)})"><g class="fu-hinher" style="transform-box:view-box;transform-origin:0px 0px;--a:${f(von)}px;--b:${f(bis)}px;--d:${d}s;--v:${f(v)}s;--fv:${f(Math.abs(bis - von) / d * 2)}">${innen}</g></g>`;
+export const hinher = (innen, { von, bis, d, v = von > 200 && von < 537 ? 2.2 - (541 - von) / (bis - von) * d / 2 : 0, y = 0 }) => `<g transform="translate(0 ${f(y)})"><g class="fu-hinher" style="transform-box:view-box;transform-origin:0px 0px;--a:${f(von)}px;--b:${f(bis)}px;--d:${d}s;--v:${f(v)}s;--fv:${f(Math.abs(bis - von) / d * 2)}">${innen}</g></g>`;
 
 // Frei schwebendes Element im Himmel (eigenes kleines Bild). l, t = Lage in % der Logofläche (0/0 = linke obere Ecke des
 // Logos, negativ = links davon bzw. darüber), g = Breite als Anteil der Logobreite, fx = Weg zur Seite beim Scrollen.

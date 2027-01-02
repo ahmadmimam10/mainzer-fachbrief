@@ -532,7 +532,7 @@ img[data-szene]:not([src]){display:none}
   // Dieselbe Datei zeichnet auch den Werbeflieger mit dem Spruch des Tages (daten/flieger.js); ?spruch=Text zeigt einen beliebigen.
   // Für Standbilder (?zeit, ?p) wird alles sofort mitgeladen, damit das Bild verlässlich vollständig ist.
   const fq = /^[a-z0-9-]+$/.test(q.get("fq") || "") ? q.get("fq") : ""; window.BONI_NACHLADEN = nachladen;
-  if (q.get("fund") !== "aus" || q.has("spruch") || (window.BONIBLATT_FLIEGER || {})[heute]) nachladen(fq ? "_funde-" + fq + ".js?" + Date.now() : "intro-funde.js?v=188e9597");
+  if (q.get("fund") !== "aus" || q.has("spruch") || (window.BONIBLATT_FLIEGER || {})[heute]) nachladen(fq ? "_funde-" + fq + ".js?" + Date.now() : "intro-funde.js?v=893d4ac9");
   intro.hidden = false;
   // Erst bewegen, wenn alles da ist: Bis Schriften und Bilder geladen sind (höchstens 2,5 Sekunden), ruhen alle Animationen des Startbilds.
   if (!q.has("zeit") && !q.has("p")) { intro.classList.add("wartet");
