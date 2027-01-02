@@ -1,4 +1,4 @@
-// Besondere Tage im Intro (wird von intro-einbauen.mjs eingebunden). Die täglichen Fundstücke stehen in intro-funde.mjs;
+// Besondere Tage im Intro. intro-einbauen.mjs schreibt daraus docs/intro-feste.js; das Startbild lädt die Datei nur, wenn es etwas davon zeigt. Die täglichen Fundstücke stehen in intro-funde.mjs;
 // einige davon (Schwäne, Frachtschiff, Heißluftballon …) benutzen Zeichnungen aus dieser Datei.
 // – festeFuer() läuft im Browser (wird als Text in die Seite geschrieben) und bestimmt aus Datum, Jahreszeit und Wetter,
 //   welche Elemente heute erscheinen.
@@ -411,3 +411,16 @@ ${NAMEN.map(n => `.intro[data-fest~="${n}"] .f-${n}`).join(",")}{display:block}
 @keyframes f-treib2{from{transform:translateX(4px)}to{transform:translateX(-52px)}}
 @keyframes f-herab{from{transform:translateY(-110%)}}
 @keyframes f-flattern{from{transform:scaleY(1)}to{transform:scaleY(1.1)}}`;
+
+// ---- Ausgabe: docs/intro-feste.js. Je Motiv die Teile mit ihrem Ort (himmel, vorn, stadt, ufer, wasser, buehne) und die Regeln dazu.
+// Gerufen wird window.BONI_FEST (Skript in intro-einbauen.mjs), das genau die Motive aus data-fest in die Szene setzt.
+export function festeDatei() {
+  // Oberste Elemente einer Zeichnung einzeln herauslösen (je Element ein Motiv: class="f f-<name>" bzw. "f f-h f-<name>")
+  const einzeln = html => { const l = []; let tiefe = 0, ab = -1; for (const m of html.matchAll(/<(\/?)([a-zA-Z]+)([^>]*?)(\/?)>/g)) { if (m[1]) { if (!--tiefe) { l.push(html.slice(ab, m.index + m[0].length)); ab = -1; } } else if (!m[4]) { if (!tiefe++) ab = m.index; } else if (!tiefe) l.push(m[0]); } return l; };
+  const teile = {};
+  for (const [wo, html] of [["himmel", FEST_HIMMEL], ["vorn", FEST_VORN], ["stadt", FEST_STADT], ["ufer", FEST_UFER], ["wasser", FEST_WASSER]]) for (const t of einzeln(html)) {
+    const k = /class="([^"]+)"/.exec(t)[1].split(/\s+/), n = NAMEN.find(x => k.includes("f-" + x)); if (!n) throw new Error("intro-feste.mjs: Motiv ohne Namen: " + t.slice(0, 80));
+    (teile[n] ||= []).push([wo, t]); }
+  for (const n of ["wimpel-fastnacht", "wimpel-bunt", "wimpel-gelbweiss", "wimpel-wein"]) teile[n] = [["buehne", FEST_BUEHNE]];
+  return "/* Mainzer Boniblatt – Festschmuck des Startbilds. Erzeugt von werkzeuge/intro-einbauen.mjs aus intro-feste.mjs, nicht von Hand ändern. */\nwindow.BONI_FEST && window.BONI_FEST(" + JSON.stringify({ css: FEST_CSS, teile }) + ");\n";
+}

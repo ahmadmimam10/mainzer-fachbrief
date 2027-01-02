@@ -100,7 +100,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 clamp(12px,3vw,34px) 46px;font-s
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.k-monat{opacity:1;transform:none}.t.auf{scale:1}}
 </style>
 <link rel="stylesheet" href="blatt/kopf.css?v=2">
-<script src="blatt/rahmen.js?v=3"></script>
+<script src="blatt/rahmen.js?v=4"></script>
 <script src="blatt/feiertage.js?v=1"></script>
 <script src="blatt/lage.js?v=6"></script>
 </head>
@@ -128,6 +128,13 @@ footer{max-width:1320px;margin:0 auto;padding:0 clamp(12px,3vw,34px) 46px;font-s
 <script src="intro-funde.js"></script>
 <script src="kalender-bilder.js"></script>
 <script>
+/* Die Zeichnungen stehen gebündelt je Monat in funde/monat-01.js …: Geladen werden nur die Monate, von denen schon etwas aufgedeckt ist. */
+(() => {
+  const B = window.BONI_FUNDSTUECKE || {}, t = new URLSearchParams(location.search).get("heute"), heute = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(t || "") ? t : new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date());
+  for (const m of [...new Set(Object.keys(B.PLAN || {}).filter(d => d <= heute).map(d => d.slice(5, 7)))].sort()) document.write('<script src="funde/monat-' + m + ".js?v=" + B.V + '"><' + "/script>");
+})();
+</script>
+<script>
 (() => {
   const B = window.BONI_FUNDSTUECKE || {}, F = B.F || [], PLAN = B.PLAN || {}, KAL = window.BONI_KALENDER || {}, KB = KAL.B || {}, q = new URLSearchParams(location.search);
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -136,8 +143,8 @@ footer{max-width:1320px;margin:0 auto;padding:0 clamp(12px,3vw,34px) 46px;font-s
   // Kalenderbilder (kalender-bilder.js): Feste und Turm-Szenen bekommen hier ein eigenes Bild, manche Stücke einen anderen Zeitpunkt (z, in Sekunden),
   // an dem das Vorschaubild stehen bleibt und die Großansicht beginnt, einen eigenen Hintergrund (g) oder Turm B ohne Lichter (h).
   // Titelstücke: Regeln für den Titel des Startbilds gelten hier für den kleinen Titel.
-  const stueck = Object.fromEntries(F.map(x => { const k = KB[x.n] || {}, c = x.o === "titel" ? x.c.replace(/\.intro \.i-titel/g, ".fu-" + x.n + " .k-titel") : x.c;
-    return [x.n, { ...x, o: k.o || x.o, m: k.m || x.m, c: [c, k.c].filter(Boolean).join("\n"), ms: (k.z ?? 5) * 1000, h: k.h, g: k.g }]; }));
+  const stueck = Object.fromEntries(F.map(x => { const k = KB[x.n] || {}, c = x.o === "titel" ? (x.c || "").replace(/\.intro \.i-titel/g, ".fu-" + x.n + " .k-titel") : x.c;
+    return [x.n, { ...x, o: k.o || x.o, m: k.m || x.m || "", c: [c, k.c].filter(Boolean).join("\n"), ms: (k.z ?? 5) * 1000, h: k.h, g: k.g }]; }));
   const mittag = d => new Date(d + "T12:00:00"), zwei = n => String(n).padStart(2, "0");
   // Anzeigename aus dem Kennwort (ae → ä, oe → ö, ue → ü); wo das nicht stimmt (ß, Bindestrich, echtes „ue“), steht er ausgeschrieben
   const NAME = { heissluftballon: "Heißluftballon", floss: "Floß", litfass: "Litfaßsäule", "lebende-statue": "Lebende Statue", "moewe-brezel": "Möwe mit Brezel", taichi: "Tai-Chi",

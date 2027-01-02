@@ -1,18 +1,31 @@
 #!/usr/bin/env node
-// Baut das Intro „Morgen über Mainz“ in docs/index.html ein: Papierlagen-Szene (Hügel, Stadt, Ufer, Rhein) hinter den
+// Baut das Intro „Morgen über Mainz“ in docs/index.html ein: die Szene (Hügel, Stadt, Ufer, Rhein) hinter den
 // Logo-Teilen aus docs/bilder/intro/*.svg (Kirche, Boniturm mit Fenstern, Zeitung links/rechts – gleiche 128×128-Fläche wie die Sonne).
 // Aufbau läuft von selbst (rund 3 s); der Weggang ist an das Scrollen gekoppelt (Bühne bleibt stehen, Ausgabe schiebt
 // sich darüber, Logo dockt in der Kopfzeile an). Wiederholbar: ersetzt die markierten Blöcke INTRO-START … INTRO-ENDE.
 //   node werkzeuge/intro-einbauen.mjs
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
+// Reihenfolge nach Änderungen: szene-bauen.mjs (ruhende Bilder) → intro-funde.mjs (Fundstücke) → intro-einbauen.mjs.
+//
+// So bleibt die Szene flüssig (bitte so lassen):
+//   1. Was ruht, ist ein fertiges Bild (docs/bilder/szene/…): Der Browser malt es ein einziges Mal. Nur was sich bewegt, liegt als kleine
+//      Zeichnung darüber.
+//   2. Bewegt wird ausschließlich mit transform und opacity – das macht die Grafikkarte allein. In SVG gilt das nur für „transform: …“,
+//      nicht für die Einzelbefehle translate, rotate, scale, und nur, wenn je Element EINE Bewegung transform benutzt.
+//   3. Was heute nicht zu sehen ist (Festschmuck, Fundstücke, die andere Balkonrunde), steht nicht in der Seite, sondern wird bei Bedarf geladen.
+import { readFileSync, writeFileSync, renameSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { FERIEN, TERMINE, festeFuer, FEST_CSS, FEST_HIMMEL, FEST_VORN, FEST_STADT, FEST_UFER, FEST_WASSER, FEST_BUEHNE } from "./intro-feste.mjs";
+import { FERIEN, TERMINE, festeFuer, festeDatei } from "./intro-feste.mjs";
 import { BONI_SVG, BONI_CSS, boniSzene } from "./intro-boni.mjs";
+import { szeneFassung } from "./szene-bauen.mjs";
 
 const DOCS = "docs", ZIEL = "docs";
+const fassung = t => createHash("sha1").update(t).digest("hex").slice(0, 8), SZENE_V = szeneFassung();
+// Festschmuck: eigene Datei, die das Startbild nur an den Tagen lädt, an denen es etwas davon zeigt
+const FESTE = festeDatei(), FESTE_V = fassung(FESTE);
+writeFileSync(`${DOCS}/intro-feste.js.neu`, FESTE); renameSync(`${DOCS}/intro-feste.js.neu`, `${DOCS}/intro-feste.js`);
 // Fassung der Fundstücke (docs/intro-funde.js aus werkzeuge/intro-funde.mjs): hängt als ?v=… an der Adresse, damit nach
 // einer Änderung niemand die alte Datei aus dem Zwischenspeicher bekommt.
-const FUNDE_V = existsSync(`${DOCS}/intro-funde.js`) ? createHash("sha1").update(readFileSync(`${DOCS}/intro-funde.js`)).digest("hex").slice(0, 8) : "";
+const FUNDE_V = existsSync(`${DOCS}/intro-funde.js`) ? fassung(readFileSync(`${DOCS}/intro-funde.js`)) : "";
 const teil = n => {
   const svg = readFileSync(`${DOCS}/bilder/intro/${n}.svg`, "utf8");
   return [...svg.matchAll(/<path [^>]*\/>/g)].map(m => m[0].replace(/ fill="[^"]*"/, "")).join("");
@@ -28,7 +41,7 @@ const FENSTER = (() => {
   const wann = []; let ms = 0;
   folge.forEach((f, k) => { wann[f] = Math.round(ms); ms += k < 3 ? 210 + z() * 90 : k >= folge.length - 4 ? 240 + z() * 200 : 34 + z() * 62; });
   const ton = pfade.map(() => { const w = z(); return w < .38 ? "#fffaf0" : w < .8 ? "#f1e6d0" : "#dccdb2"; });
-  return pfade.map((pfad, i) => pfad.replace("<path ", `<path style="--v:${wann[i]}ms;--f:${ton[i]}" `)).join("");
+  return `<path class="i-glas" d="${pfade.map(p => /d="([^"]+)"/.exec(p)[1]).join("")}"${(/transform="[^"]+"/.exec(pfade[0]) || [""])[0].replace(/^/, " ")}/>` + pfade.map((pfad, i) => pfad.replace("<path ", `<path style="--v:${wann[i]}ms;--f:${ton[i]}" `)).join("");
 })();
 
 // ---------- Szene (Einheiten wie im Logo: 128 = Logobreite; Bandmitte = 640; H = Horizont) ----------
@@ -36,132 +49,6 @@ const B = 1280, H = 60;
 const f = n => +n.toFixed(1);
 const zufall = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
 const kreis = (cx, cy, rx, ry = rx) => `M${f(cx - rx)} ${f(cy)}a${f(rx)} ${f(ry)} 0 1 0 ${f(rx * 2)} 0a${f(rx)} ${f(ry)} 0 1 0 ${f(-rx * 2)} 0Z`;
-
-// Gebäude: Umriss, dazu Dächer (etwas dunkler), Kuppeln (Patina), Fenster (heller) und einzelne erleuchtete Fenster.
-// Feinheiten obendrauf: Schattenseite (rechts), Traufen und Gesimse als feine Linien, Schornsteine, Türen, Uhren und Kreuze
-// an den Kirchtürmen, an den Kuppeln Rippen, Glanz, eine richtige Laterne mit Haube und Kreuz und Ecktürmchen.
-function bauten(teile, r) {
-  const r2 = zufall(4711);                 // eigene Zufallsfolge für die Feinheiten – die Fenster bleiben, wo sie waren
-  let x = 0, umriss = `M0 ${H}`, dach = "", patina = "", fenster = "", licht = "", schatten = "", linie = "", rippe = "", glanz = "", tuer = "", wand = "";
-  for (const [typ, w, h = 0, e = 0] of teile) {
-    const y = H - h, x2 = x + w, xm = x + w / 2, haus = "hgs".includes(typ) && w >= 6 && w < 40 && h >= 6;
-    umriss += `V${f(y)}`;
-    if (typ === "g") {                                                   // Giebel / Turmspitze
-      const p = `L${f(xm)} ${f(y - e)}L${f(x2)} ${f(y)}`; umriss += p; if (w > 3) dach += `M${f(x)} ${f(y)}${p}Z`;
-      if (w > 3) { schatten += `M${f(xm)} ${f(y - e)}L${f(x2)} ${f(y)}H${f(xm)}Z`; linie += `M${f(x - .2)} ${f(y)}H${f(x2 + .2)}`; }
-      else linie += `M${f(xm)} ${f(y - e)}v-1.3M${f(xm - .4)} ${f(y - e - .85)}h.8`;                       // schlanke Spitze: Kreuz
-      if (haus && w >= 8 && r2() < .6) { const cx = x + w * (.66 + r2() * .1), cy = y - e * (1 - Math.abs((cx - x) / w - .5) * 2); dach += `M${f(cx - .45)} ${f(cy + .5)}v-1.9h.9v1.9Z`; }
-    } else if (typ === "s") {                                            // Walmdach
-      const p = `L${f(x + w * .22)} ${f(y - e)}H${f(x + w * .78)}L${f(x2)} ${f(y)}`; umriss += p; dach += `M${f(x)} ${f(y)}${p}Z`;
-      schatten += `M${f(x + w * .62)} ${f(y - e)}H${f(x + w * .78)}L${f(x2)} ${f(y)}H${f(x + w * .62)}Z`; linie += `M${f(x - .2)} ${f(y)}H${f(x2 + .2)}`;
-      if (haus && r2() < .7) { const cx = x + w * (.3 + r2() * .4); dach += `M${f(cx - .45)} ${f(y - e + .3)}v-1.7h.9v1.7Z`; }
-      if (haus && w >= 10) { const gx = x + w * .5; fenster += `M${f(gx - .5)} ${f(y - e * .28)}h1v${f(e * .22)}h-1Z`; linie += `M${f(gx - .8)} ${f(y - e * .3)}L${f(gx)} ${f(y - e * .62)}L${f(gx + .8)} ${f(y - e * .3)}`; }
-    } else if (typ === "T") {                                            // Turm mit Helm, Uhr, Schallfenster und Kreuz
-      umriss += `H${f(x + w * .2)}V${f(y - e * .28)}L${f(xm)} ${f(y - e)}L${f(x2 - w * .2)} ${f(y - e * .28)}V${f(y)}H${f(x2)}`;
-      dach += `M${f(x + w * .2)} ${f(y - e * .28)}L${f(xm)} ${f(y - e)}L${f(x2 - w * .2)} ${f(y - e * .28)}Z`;
-      schatten += `M${f(xm)} ${f(y - e)}L${f(x2 - w * .2)} ${f(y - e * .28)}H${f(xm)}Z` + `M${f(xm + w * .12)} ${f(y)}H${f(x2)}V${H}H${f(xm + w * .12)}Z`;
-      fenster += `M${f(xm - .55)} ${f(y + 5)}v-1.6a.55 .55 0 0 1 1.1 0v1.6Z` + kreis(xm, y + 1.5, .78);
-      linie += `M${f(xm)} ${f(y + 1.5)}v-.5M${f(xm)} ${f(y + 1.5)}h.36` + `M${f(xm)} ${f(y - e)}v-1.5M${f(xm - .45)} ${f(y - e - 1)}h.9` + `M${f(x - .15)} ${f(y)}H${f(x2 + .15)}`;
-      if (h > 14) fenster += `M${f(xm - .45)} ${f(y + 8.6)}v-1.3a.45 .45 0 0 1 .9 0v1.3Z`;
-    } else if (typ === "k") {                                            // Kuppel auf einem Tambour, mit Laterne, Haube und Kreuz
-      const lb = w * .065, lu = y - e, lo = y - e * 1.22;                // Laterne: halbe Breite, Unterkante, Oberkante des Schafts
-      const p = `C${f(x)} ${f(y - e * .9)} ${f(xm - w * .14)} ${f(lu)} ${f(xm - lb)} ${f(lu)}V${f(lo)}Q${f(xm)} ${f(y - e * 1.48)} ${f(xm + lb)} ${f(lo)}V${f(lu)}C${f(xm + w * .14)} ${f(lu)} ${f(x2)} ${f(y - e * .9)} ${f(x2)} ${f(y)}`;
-      umriss += p; patina += `M${f(x)} ${f(y)}${p}Z`;
-      for (let i = 0; i < 3; i++) fenster += `M${f(x + w * (.22 + i * .28) - .5)} ${f(y + 3.6)}v-1.7a.5 .5 0 0 1 1 0v1.7Z`;
-      for (const k of [-.36, -.19, 0, .19, .36]) rippe += `M${f(xm + k * w)} ${f(y - (k ? .1 : 0))}Q${f(xm + k * w * 1.04)} ${f(y - e * (1 - Math.abs(k) * .62))} ${f(xm + k * w * .16)} ${f(lu + .15)}`;
-      glanz += `M${f(x + w * .09)} ${f(y - e * .3)}C${f(x + w * .1)} ${f(y - e * .78)} ${f(xm - w * .2)} ${f(y - e * .95)} ${f(xm - w * .13)} ${f(y - e * .97)}C${f(xm - w * .24)} ${f(y - e * .8)} ${f(x + w * .17)} ${f(y - e * .62)} ${f(x + w * .16)} ${f(y - e * .3)}Z`;
-      schatten += `M${f(xm + w * .2)} ${f(y)}H${f(x2)}V${H}H${f(xm + w * .2)}Z`;
-      linie += `M${f(x - .35)} ${f(y)}H${f(x2 + .35)}M${f(x - .15)} ${f(y + 1)}H${f(x2 + .15)}` + `M${f(xm - lb - .25)} ${f(lu)}h${f(lb * 2 + .5)}` + `M${f(xm)} ${f(y - e * 1.35)}v-1.6M${f(xm - .5)} ${f(y - e * 1.35 - 1.05)}h1`;
-      fenster += `M${f(xm - lb * .62)} ${f(lu - .45)}v${f(-(lu - lo) * .5)}a${f(lb * .23)} ${f(lb * .23)} 0 0 1 ${f(lb * .46)} 0v${f((lu - lo) * .5)}Z` + `M${f(xm + lb * .16)} ${f(lu - .45)}v${f(-(lu - lo) * .5)}a${f(lb * .23)} ${f(lb * .23)} 0 0 1 ${f(lb * .46)} 0v${f((lu - lo) * .5)}Z`;
-      if (w >= 16) for (const tx of [x - 2.3, x2 + .1]) {                 // Ecktürmchen neben der großen Kuppel
-        wand += `M${f(tx)} ${f(y + 3.2)}V${f(y - e * .3)}h2.2V${f(y + 3.2)}Z`; patina += `M${f(tx - .25)} ${f(y - e * .3)}Q${f(tx + 1.1)} ${f(y - e * .56)} ${f(tx + 2.45)} ${f(y - e * .3)}Z`;
-        fenster += `M${f(tx + .75)} ${f(y - e * .06)}v-1.2a.35 .35 0 0 1 .7 0v1.2Z`; linie += `M${f(tx + 1.1)} ${f(y - e * .43)}v-1`;
-      }
-    } else umriss += `H${f(x2)}`;
-    if (haus) {                                                          // Fensterreihen, Schattenseite, Tür
-      const sp = Math.max(1, Math.floor((w - 1.6) / 2.3)), ze = Math.max(1, Math.floor((h - 2.2) / 2.7)), ab = (w - sp * .9) / (sp + 1);
-      for (let i = 0; i < sp; i++) for (let j = 0; j < ze; j++) {
-        const z = r(); if (z < .2) continue;
-        const d = `M${f(x + ab + i * (.9 + ab))} ${f(y + 1.5 + j * 2.7)}h.9v1.3h-.9Z`;
-        if (z > .93) licht += d; else fenster += d;
-      }
-      schatten += `M${f(x + w * .7)} ${f(y)}H${f(x2)}V${H}H${f(x + w * .7)}Z`;
-      if (typ === "h") linie += `M${f(x - .15)} ${f(y)}H${f(x2 + .15)}`;                                   // Flachdach: Attika
-      if (w >= 7 && r2() < .7) { const tx = x + ab + Math.floor(r2() * sp) * (.9 + ab) + .45; tuer += `M${f(tx - .55)} ${H}v-1.7a.55 .55 0 0 1 1.1 0v1.7Z`; }
-    }
-    x = x2;
-  }
-  return { umriss: umriss + `V${H}Z` + wand, dach, patina, fenster, licht, schatten, linie, rippe, glanz, tuer };
-}
-
-function stadt({ seed, hMin, hMax, wMin, wMax, marken }) {
-  const r = zufall(seed), teile = [], m = [...marken].sort((a, b) => a.x - b.x);
-  let x = 0;
-  while (x < B) {
-    if (m.length && x >= m[0].x) { for (const t of m.shift().teile) { teile.push(t); x += t[1]; } continue; }
-    let w = wMin + r() * (wMax - wMin); const h = hMin + r() * (hMax - hMin), z = r();
-    if (m.length && x + w > m[0].x) w = Math.max(1, m[0].x - x);
-    teile.push(z < .34 ? ["h", w, h] : z < .74 ? ["g", w, h, w * (.26 + r() * .2)] : z < .92 ? ["s", w, h, w * .22] : ["h", w * .6, hMin * .6]);
-    x += teile.at(-1)[1];
-  }
-  return bauten(teile, r);
-}
-
-// Hügel in zwei Lagen; auf der vorderen Kuppe ein paar Baumtupfen
-const huegel = (y, tupfen) => {
-  let d = `M0 ${H}V${f(y(0))}`;
-  for (let x = 20; x <= B; x += 20) d += `Q${x - 10} ${f(y(x - 10) - .6)} ${x} ${f(y(x))}`;
-  const t = ["", ""];
-  if (tupfen) { const r = zufall(3); let i = 0; for (let x = 8; x < B; x += 5 + r() * 16) { const g = .7 + r() * .9; t[i++ % 2] += kreis(x, y(x) - g * .3, g, g * .8); } }
-  return { d: d + `V${H}Z`, t };
-};
-const HUEGEL_FERN = huegel(x => H - (15 + 6 * Math.sin(x / 120 + 1.4) + 4 * Math.sin(x / 53) + 2 * Math.sin(x / 23 + 2)));
-const HUEGEL_NAH = huegel(x => H - (9 + 6 * Math.sin(x / 95) + 4 * Math.sin(x / 41 + 1) + 3 * Math.sin(x / 170 + 2)), true);
-
-const FERN = stadt({ seed: 7, hMin: 3, hMax: 8, wMin: 6, wMax: 13, marken: [
-  { x: 150, teile: [["h", 7, 18]] }, { x: 300, teile: [["g", 1.8, 26, 8]] },
-  { x: 498, teile: [["h", 7, 19], ["h", 3, 6], ["h", 6, 23]] },
-  { x: 716, teile: [["h", 2, 27], ["h", 4, 5], ["h", 2.4, 23]] },
-  { x: 770, teile: [["h", 8, 17]] }, { x: 960, teile: [["h", 6, 21], ["h", 3, 5], ["h", 7, 16]] }, { x: 1120, teile: [["g", 1.8, 24, 8]] },
-] });
-
-const STADT = stadt({ seed: 21, hMin: 6, hMax: 12, wMin: 7, wMax: 14, marken: [
-  { x: 120, teile: [["g", 5, 16, 12]] }, { x: 290, teile: [["T", 6, 15, 10], ["g", 13, 10, 4]] },
-  { x: 440, teile: [["T", 6, 16, 9], ["g", 12, 11, 4], ["T", 6, 16, 9]] },
-  { x: 500, teile: [["g", 10, 9, 3], ["h", 8, 12], ["s", 12, 8, 3], ["h", 6, 10], ["h", 5, 12], ["k", 18, 15, 13], ["h", 5, 12], ["g", 9, 8, 3], ["s", 11, 10, 3], ["h", 8, 7],
-    ["h", 98, 6], ["g", 9, 9, 3], ["T", 7, 21, 12], ["g", 15, 13, 5], ["h", 7, 8], ["s", 12, 10, 3], ["g", 8, 12, 4], ["h", 10, 7], ["T", 5, 15, 9], ["g", 11, 9, 4]] },
-  { x: 880, teile: [["k", 14, 10, 9]] }, { x: 1010, teile: [["g", 5, 17, 13]] }, { x: 1150, teile: [["T", 6, 14, 9]] },
-] });
-
-// Uferpromenade: Laubbäume (Krone aus drei Kugeln mit hellem Fleck), Pappeln, Büsche, Laternen, Wiese und Kaimauer.
-// Für die Jahreszeiten liegen die Kronen in drei Farbgruppen (a, b, c – c blüht im Frühling als Kirschbaum), dazu
-// kahle Äste für den Winter und Blumen für den Frühling. Die Zufallsfolge bleibt wie bisher, damit die Bäume stehen bleiben.
-const UFER = (() => {
-  const r = zufall(5), rb = zufall(8), fuss = H - 1.6;
-  const k = { a: "", b: "", c: "", hell: "", chell: "", busch: "", buschhell: "", stamm: "", kahl: "", lampe: "", blume1: "", blume2: "" };
-  const ast = (x, y, dx, dy) => `M${f(x)} ${f(y)}l${f(dx)} ${f(dy)}`;
-  for (let x = 5; x < B; x += 6.5 + r() * 8.5) {
-    const art = r(), g = 2.1 + r() * 1.7, z = r(), ton = z < .42 ? "b" : z > .76 ? "c" : "a";
-    if (art < .17) {                                                     // Pappel
-      const ry = g * 1.95, cy = fuss - 1 - ry, t2 = ton === "c" ? "a" : ton;
-      k.stamm += `M${f(x - .3)} ${fuss}V${f(cy)}h.6V${fuss}Z`; k[t2] += kreis(x, cy, g * .6, ry); k.hell += kreis(x - g * .16, cy - ry * .18, g * .28, ry * .62);
-      k.kahl += `M${f(x)} ${f(cy)}V${f(cy - ry * .82)}`;
-      for (let i = 1; i <= 5; i++) k.kahl += ast(x, fuss - 1 - i * ry * .33, (i % 2 ? -1 : 1) * g * .34, -ry * .3);
-    } else if (art < .3) {                                               // Busch
-      k.busch += kreis(x, fuss - g * .5, g * .95, g * .62) + kreis(x + g * .85, fuss - g * .36, g * .62, g * .45); k.buschhell += kreis(x - g * .25, fuss - g * .72, g * .4, g * .26);
-    } else {                                                             // Laubbaum
-      const cy = fuss - 2.3 - g;
-      k.stamm += `M${f(x - .34)} ${fuss}V${f(cy)}h.68V${fuss}ZM${f(x)} ${f(cy + g + 1.1)}l${f(g * .5)} ${f(-g * .5)}`;
-      k[ton] += kreis(x, cy, g) + kreis(x - g * .64, cy + g * .34, g * .62) + kreis(x + g * .68, cy + g * .3, g * .58);
-      k[ton === "c" ? "chell" : "hell"] += kreis(x - g * .3, cy - g * .32, g * .46);
-      k.kahl += ast(x, cy + g * .95, -g * .8, -g * .95) + ast(x, cy + g * .95, g * .85, -g * .9) + ast(x, cy + g * .35, -g * .52, -g * .85) + ast(x, cy + g * .35, g * .48, -g * .95)
-        + ast(x, cy, 0, -g * .9) + ast(x - g * .44, cy + g * .47, -g * .38, -g * .1) + ast(x + g * .46, cy + g * .42, g * .36, -g * .2);
-    }
-    for (let i = 0; i < 3; i++) if (rb() < .55) k[rb() < .5 ? "blume1" : "blume2"] += kreis(x - 3 + rb() * 6, fuss - .75, .46);
-  }
-  for (let x = 14; x < B; x += 27) k.lampe += `M${x} ${fuss}v-4.4h1.3v.5h-.8V${fuss}Z`;
-  return k;
-})();
 
 // Rhein: feine Wellenstriche in zwei Tönen (um das Logo herum frei gelassen), Spiegelung am Ufer, ein kleines Ausflugsschiff
 const WASSER = (() => {
@@ -179,10 +66,8 @@ const WASSERDINGE = (() => {
   for (let i = 0; i < 16; i++) { const x = 300 + r() * 680, y = 4 + r() * 30; if (frei(x - 4, 8)) ringe += `<ellipse class="w-ring" cx="${f(x)}" cy="${f(y)}" rx="${f(2.2 + y * .06)}" ry="${f(.55 + y * .015)}" style="animation-delay:${f(-r() * 3.6)}s"/>`; }
   for (let i = 0; i < 30; i++) { const x = 300 + r() * 680, y = 3 + r() * r() * 34, b = 3 + r() * 7; if (frei(x, b)) eis += `M${f(x)} ${f(y)}h${f(b)}a.55 .55 0 0 1 0 1.1h${f(-b)}a.55 .55 0 0 1 0-1.1Z`; }
   for (let i = 0; i < 34; i++) { const x = 300 + r() * 680, y = 3 + r() * r() * 30; if (frei(x, 2)) laub += `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(.7 + r() * .5)}" ry=".32" fill="${["#d98a3d", "#c9642f", "#e0b04a", "#b5532e"][i % 4]}" transform="rotate(${Math.round(r() * 30 - 15)} ${f(x)} ${f(y)})"/>`; }
-  return `<g class="w-ringe">${ringe}</g><path class="w-eis" d="${eis}"/><g class="w-laub">${laub}</g>`;
+  return { regen: `<g>${ringe}</g>`, schnee: `<path class="w-eis" d="${eis}"/>`, herbst: `<g>${laub}</g>` };
 })();
-// Schneebank auf der Kaimauer (nur bei Schnee)
-const SCHNEEBANK = (() => { const r = zufall(27); let d = `M0 ${H - 1.5}`; for (let x = 0; x < B; ) { const b = 4 + r() * 7; d += `q${f(b / 2)} ${f(-.5 - r() * .9)} ${f(b)} 0`; x += b; } return d + `V${H - 1.35}H0Z`; })();
 const SCHIFF = `<g class="i-schiff"><path class="s-spiegel" d="M725.5 5.3h14M728 6.2h8"/><path class="s-rumpf" d="M723.6 2.7h18.2l-1.9 2h-14.4Z"/><path class="s-aufbau" d="M727 2.7v-1.5h10.4l.9 1.5ZM729.6 1.2v-.9h4.6v.9Z"/><path class="s-linie" d="M724.6 3.5h16.4"/><path class="s-fenster" d="M728.2 1.7h1v.6h-1ZM730.4 1.7h1v.6h-1ZM732.6 1.7h1v.6h-1ZM734.8 1.7h1v.6h-1Z"/></g>`;
 
 // Wolken: drei gezeichnete Formen (Haufenwolke, lange Bank, kleiner Bausch) mit weichem Verlauf nach unten und einer
@@ -262,30 +147,26 @@ const VARIANTEN = `.i-nieder{position:absolute;inset:0;z-index:1;overflow:hidden
 .i-nieder .n{display:none;position:absolute;inset:calc(var(--ky) * -1) calc(var(--kx) * -1 - 12px) 0 calc(var(--kx) * -1 - 12px);background-size:var(--kx) var(--ky);animation:i-fall var(--kd) linear infinite;will-change:transform}
 /* Jahreszeiten */
 .intro[data-zeit="fruehling"]{--ba:#9bc48a;--bb:#86b77b;--bc:#f0aec2;--bh:#b8d8a8;--bch:#fbd7e1;--bu:#8fbd80;--buh:#b4d6a3;--wi:#a6cc92;--hu1:#dfeadb;--hu2:#cfe3bf;--tu1:#f3c3cf;--tu2:#b6d4a3;--wieg:12px}
-.intro[data-zeit="fruehling"] .b-blume{display:block}
 .intro[data-zeit="fruehling"]:not([data-wetter="regen"]) .n3{display:block;background-image:${KACHELN.bluete};--kx:260px;--ky:520px;--kr:-1;--kd:13s}
 .intro[data-zeit="sommer"]{--ba:#6fae5a;--bb:#5a9c52;--bc:#66a655;--bh:#97c97f;--bch:#97c97f;--bu:#64a258;--buh:#97c97f;--wi:#8fc474;--hu1:#d5e6cf;--hu2:#bcdba6;--tu1:#a1c98b;--tu2:#aed39a;--d2:#b08f7c}
-.intro[data-zeit="sommer"] :is(.i-stadt,.i-fern){filter:saturate(1.25)}
 .intro[data-zeit="sommer"][data-wetter="sonne"]{--h1:#fbe2cf;--h2:#f8ece0;--h3:#e9f2f4;--h4:#cfe5f5;--wa1:#bfdcf0;--wa2:#dcebf3;--wl:#8fbcd9;--wu:#93b9d2}
 .intro[data-zeit="herbst"]{--ba:#dca45c;--bb:#c8773e;--bc:#b5533a;--bh:#efc986;--bch:#d88f6c;--bu:#b98a4e;--buh:#d6ad6c;--wi:#c6b98c;--hu1:#e6e3d6;--hu2:#dcd5b5;--tu1:#d2a55f;--tu2:#c58a55;--wieg:12px}
-.intro[data-zeit="herbst"] :is(.b-blume,.w-laub){display:block}.intro[data-zeit="herbst"]{--bl1:#d98a3d;--bl2:#b5532e}
 .intro[data-zeit="herbst"] .n3{display:block;background-image:${KACHELN.laub1};--kx:280px;--ky:560px;--kr:-1;--kd:10s}
 .intro[data-zeit="herbst"]:not([data-wetter="regen"]) .n4{display:block;background-image:${KACHELN.laub2};--kx:210px;--ky:420px;--kr:-1;--kd:15s;opacity:.8}
 .intro[data-zeit="winter"]{--bu:#a59a8e;--buh:#b9afa3;--wi:#d0cfc6;--hu1:#e6e8e6;--hu2:#dadcd5;--tu1:#cbcec6;--tu2:#cfd2ca}
 .intro[data-zeit="winter"][data-wetter="sonne"]{--h1:#f9e4da;--h4:#e2eaf1}
-.intro[data-zeit="winter"] :is(.b-a,.b-b,.b-c,.b-hell,.b-chell){display:none}.intro[data-zeit="winter"] .b-kahl{display:block}
 /* Wetterlagen */
 .intro:not([data-wetter="sonne"]) .i-strahlen{display:none}.intro:not([data-wetter="sonne"]) .i-mehr{display:block}
 .intro[data-wetter="bewoelkt"]{--wos:#d9dfe6;--h1:#f2e6df;--h2:#edebe8;--h3:#e6e9eb;--h4:#dce2e8;--schein:.42;--wo:#f6f7f8;--wod:.95;--wa1:#d2dde4;--wa2:#e3e8ea;--wl:#a8bcc9}
 .intro[data-wetter="regen"]{--wos:#b9c3ce;--h1:#e2e1e2;--h2:#dbdfe3;--h3:#cfd6dd;--h4:#bfc9d4;--schein:.14;--wo:#e3e7eb;--wod:1;--wa1:#c4d0d9;--wa2:#dbe1e5;--wl:#9db0bd;--wu:#9fb0bb}
-.intro[data-wetter="regen"] :is(.i-ufer,.i-huegel2){filter:saturate(.8) brightness(.97)}
-.intro:is([data-wetter="regen"],[data-wetter="schnee"]) .i-dunst,.intro[data-wetter="regen"] .w-ringe{display:block}
+.intro[data-wetter="regen"] :is(.i-ufer,.i-huegel2) img{filter:saturate(.8) brightness(.97)}
+.intro:is([data-wetter="regen"],[data-wetter="schnee"]) .i-dunst{display:block}
 .intro[data-wetter="regen"] .n5{display:block;background-image:${KACHELN.regen3};--kx:100px;--ky:400px;--kr:-1;--kd:1.9s;opacity:.5}
 .intro[data-wetter="regen"] .n1{display:block;background-image:${KACHELN.regen1};--kx:170px;--ky:680px;--kr:-1;--kd:1.05s}
 .intro[data-wetter="regen"] .n2{display:block;background-image:${KACHELN.regen2};--kx:130px;--ky:520px;--kr:-1;--kd:1.4s;opacity:.7}
 .intro[data-wetter="schnee"]{--wos:#c3cdd9;--h1:#e3e6ea;--h2:#d6dde5;--h3:#c5cfdb;--h4:#b3c0d0;--schein:.2;--wo:#eef1f5;--wod:1;--wa1:#c3d0db;--wa2:#dde4e9;--wl:#a2b4c2;--wu:#9fb1bf;--du:rgba(236,240,244,.6);
   --d1:#f1f3f4;--d2:#fbfbfb;--hu1:#f1f3f4;--hu2:#eaedef;--tu1:#dfe3e4;--tu2:#e3e6e7;--bu:#eceef0;--buh:#fafbfb;--wi:#f6f7f8;--ka:#fdfdfd;--wieg:18px}
-.intro[data-wetter="schnee"] :is(.b-reif,.b-schnee,.i-flocken),.intro[data-wetter="schnee"] .i-boden .w-eis{display:block}
+.intro[data-wetter="schnee"] .i-flocken{display:block}
 .intro[data-wetter="schnee"] .n1{display:block;background-image:${KACHELN.schnee1};--kx:240px;--ky:480px;--kd:8s}
 .intro[data-wetter="schnee"] .n2{display:block;background-image:${KACHELN.schnee2};--kx:170px;--ky:340px;--kd:12s;opacity:.9}
 .intro:is([data-wetter="regen"],[data-wetter="schnee"]) .i-vogel{display:none}`;
@@ -325,12 +206,10 @@ const css = `/* INTRO-START – „Morgen über Mainz“ (nur hell; bei jedem Au
 .i-himmel::after{background:linear-gradient(to top,#ecd8d0 0,#dcdbe3 24vh,#c6cedb 78vh)}
 .i-boden{top:calc(60.55% - 1px);background:linear-gradient(var(--wa1,#d9e6ed) 0,var(--wa2,#e7eef0) 8vh,#f6f4ef 24vh);translate:0 calc(var(--ie,0) * -27vh);will-change:transform}
 .i-boden::after{background:linear-gradient(#c2cddb 0,#d2dae3 12vh,#e2e6ea 44vh)}
-.i-boden svg{position:absolute;left:50%;top:0;width:calc(var(--L) * 10);margin-left:calc(var(--L) * -5);height:auto;overflow:visible;z-index:1}
-.i-boden svg>path:not(.w-ufer):not(.w-ufer2):not(.w-eis){animation:i-wasser 9s ease-in-out infinite alternate}
-.i-boden svg>path{fill:none;stroke:var(--wl,#b3cad8);stroke-width:.42;stroke-linecap:round}
-.i-boden .w-hell{stroke:#fff;stroke-width:.5;opacity:.85}
-.i-boden .w-ufer{fill:var(--wu,#aebfc9);stroke:none;opacity:.5}
-.i-boden .w-ufer2{fill:var(--wu,#aebfc9);stroke:none;opacity:.22}
+.i-boden>img,.i-boden>svg{position:absolute;left:50%;top:0;width:calc(var(--L) * 10);margin-left:calc(var(--L) * -5);height:auto;aspect-ratio:1280/50;overflow:visible;z-index:1}
+.w-welle{fill:none;stroke:var(--wl,#b3cad8);stroke-width:.42;stroke-linecap:round;animation:i-wasser 9s ease-in-out infinite alternate}
+.w-welle.w-hell{stroke:#fff;stroke-width:.5;opacity:.85}
+.w-ufer{fill:var(--wu,#aebfc9);opacity:.5}.w-ufer2{fill:var(--wu,#aebfc9);opacity:.22}
 .i-schiff{animation:i-schiff 70s ease-in-out infinite alternate}
 .i-schiff .s-rumpf{fill:#fdfcf8;stroke:#8f9aa1;stroke-width:.22}
 .i-schiff .s-aufbau{fill:#ebe6dc;stroke:#8f9aa1;stroke-width:.2}
@@ -348,22 +227,24 @@ const css = `/* INTRO-START – „Morgen über Mainz“ (nur hell; bei jedem Au
 .i-wolke{position:absolute;width:calc(var(--L) * var(--g));translate:calc(var(--ie,0) * var(--fx)) calc(var(--ie,0) * -8vh);opacity:calc(1 - var(--ip,0) * 1.8)}
 .i-mehr{display:none}
 .i-defs{position:absolute}
-.i-wolke svg{display:block;width:100%;height:auto;opacity:var(--wod,.92);animation:i-wolke 2.2s var(--weich) calc(.5s + var(--v)) both,i-zieh 46s ease-in-out calc(2.8s + var(--v) * 9) infinite alternate}
+.i-wolke>div{animation:i-zieh 46s ease-in-out calc(2.8s + var(--v) * 9) infinite alternate}
+.i-wolke svg{display:block;width:100%;height:auto;opacity:var(--wod,.92);animation:i-wolke 2.2s var(--weich) calc(.5s + var(--v)) both}
 .i-l{position:absolute;inset:0;transform-origin:0 0;transform:translate(var(--dx,0px),var(--dy,0px)) scale(var(--ds,1))}
 .i-l svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 /* Auftakt des Logos – ruhig: Nichts wächst, dreht oder springt. Zeitung, Kirche und Boniturm stehen von Anfang an an ihrem Platz und treten
    nur aus dem Morgendunst hervor (Deckkraft, wenige Pixel Weg). Dahinter geht langsam die Sonne auf, und im Turm geht nach und nach das Licht
    an – jedes Fenster einzeln, kurz ganz hell, dann in seinem eigenen Ton zwischen Warmweiß und Beige. Alles zusammen fährt die Kamera ein kleines Stück heran. */
-.i-sonne svg,.i-dom svg,.i-turm svg,.i-fenster svg{transform-origin:50% 60.55%;--z:1.16;animation:i-zoom 3.4s cubic-bezier(.2,.7,.2,1) both}
+.i-sonne svg,.i-dom svg,.i-turm svg,.i-fenster svg{transform-origin:50% 60.55%;animation:i-heran 3.4s cubic-bezier(.2,.7,.2,1) both}
 .i-dom svg,.i-turm svg{fill:#151414}
 .i-dom g{transform-box:view-box;animation:i-dom 1.7s cubic-bezier(.22,.61,.36,1) .45s both}
 .i-turm g{transform-box:view-box;animation:i-dom 1.7s cubic-bezier(.22,.61,.36,1) .65s both}
 .i-turm .i-dunkel{fill:#2f2b2b}
 .i-fenster path{fill:var(--f,#f6eedd);animation:i-fenster .9s cubic-bezier(.3,.6,.3,1) calc(1.75s + var(--v)) both}
+.i-fenster .i-glas{fill:#57524d;animation:i-ein 1.2s ease 1.3s both}
 /* Nur etwa die Hälfte der Fenster leuchtet, der Rest ist dunkelgrau; alle paar Sekunden geht eines an oder aus (docs/blatt/rahmen.js):
    .aus = von Anfang an dunkel, .dunkel = geht gerade aus, .an = geht gerade an */
-.i-l.i-fenster path.aus{fill:#57524d;animation:i-ein 1.2s ease 1.3s both}
-.i-l.i-fenster path.dunkel{fill:#57524d;animation:none;transition:fill 2.6s ease}
+.i-l.i-fenster path.aus{opacity:0;animation:none}
+.i-l.i-fenster path.dunkel{animation:i-dunkel 2.6s ease both}
 .i-l.i-fenster path.an{animation:i-licht 1.9s ease both}
 .i-sonne path{fill:#cf073d;transform-box:view-box;animation:i-sonne 3.4s cubic-bezier(.22,.61,.36,1) .3s both}
 .i-zl svg,.i-zr svg{fill:#151414;transform-origin:50% 75%}
@@ -376,26 +257,23 @@ const css = `/* INTRO-START – „Morgen über Mainz“ (nur hell; bei jedem Au
    die Elemente mit Dauerbewegung (nicht „alles in der Ausgabe“): So kostet das Setzen und Lösen der Klasse fast nichts.
    Kommt in blatt/bb.css oder im Kopf eine neue Dauerbewegung dazu, hier ergänzen. */
 html.intro-vorn .bb-nieder i,html.intro-vorn .w-tropfen,html.intro-vorn .w-flocke,html.intro-vorn .w-wolke,html.intro-vorn .w-sonne,html.intro-vorn .bb-lieg,html.intro-vorn .bb-welle svg,html.intro-vorn .h-glut,html.intro-vorn .f-bild svg,html.intro-vorn .kopf-podcast,html.intro-vorn .kopf-podcast::before{animation-play-state:paused!important}
-.i-band{position:absolute;left:50%;bottom:39.45%;width:calc(var(--L) * 10);margin-left:calc(var(--L) * -5);transform-origin:50% 100%;
-  translate:0 calc(var(--ie,0) * var(--hub,-26vh));scale:calc(var(--nah,1) * (1 + var(--ie,0) * var(--k) * .12));will-change:transform}
+.i-band{position:absolute;left:50%;bottom:39.45%;width:calc(var(--L) * 10 * var(--nah,1));margin-left:calc(var(--L) * -5 * var(--nah,1));transform-origin:50% 100%;
+  translate:0 calc(var(--ie,0) * var(--hub,-26vh));scale:calc(1 + var(--ie,0) * var(--k) * .12);will-change:transform}
 /* Die Lagen steigen langsamer als das Blatt (ferne etwas weniger als nahe): Das Blatt holt die Stadt erst kurz vor dem Ziel ein und deckt sie von unten zu */
 .i-huegel{--hub:-22vh}.i-huegel2{--hub:-23.5vh}.i-fern{--hub:-25vh}.i-stadt{--hub:-26vh}.i-ufer{--hub:-27vh}
 .intro{--nah:1.1}@media (min-width:700px){.intro{--nah:1.3}}@media (min-width:1000px){.intro{--nah:1.52}}
-.i-band svg{display:block;width:100%;height:auto;transform-origin:50% 100%;animation:i-zoom 2.5s var(--fahrt) both,i-steig .95s cubic-bezier(.2,.9,.25,1.04) var(--ab,0s) both}
-.i-huegel{--k:.08}.i-huegel svg{fill:var(--hu1,#dfe4dc);--z:1.16;animation:i-zoom 2.5s var(--fahrt) both}
-.i-huegel2{--k:.18}.i-huegel2 svg{fill:var(--hu2,#d3dac8);--z:1.3;animation:i-zoom 2.5s var(--fahrt) both}.i-huegel2 .i-tupfen{fill:var(--tu1,#c2cdb6)}.i-huegel2 .t2{fill:var(--tu2,#c2cdb6)}
-.i-fern{--k:.4}.i-fern svg{fill:#d3ccc1;--z:1.5;--ab:0s}.i-fern .i-dach{fill:var(--d1,#c7bfb4)}.i-fern .i-fenster{fill:#e1dcd4}.i-fern .i-lichter{fill:#f3e3bd}
-.i-stadt{--k:1}.i-stadt svg{fill:#bcb3a6;--z:1.9;--ab:.12s}.i-stadt .i-dach{fill:var(--d2,#a89d90)}.i-stadt .i-patina{fill:#9fb5a7}.i-schatten{fill:#3d3428;opacity:.075}.i-glanz{fill:#fff;opacity:.2}.i-rippe{fill:none;stroke:#6f8c7e;stroke-width:.16;stroke-linecap:round;opacity:.7}.i-linie{fill:none;stroke:#7d7265;stroke-width:.2;stroke-linecap:round;opacity:.6}.i-tuer{fill:#8f8475}.i-fern .i-linie,.i-fern .i-tuer{opacity:.3}.i-fern .i-schatten{opacity:.05}.i-stadt .i-fenster{fill:#d6cfc4}.i-stadt .i-lichter{fill:#f8dfa2}
-.i-ufer{--k:2.2}.i-ufer svg{fill:#a8a092;--z:2.5;--ab:.26s}
-.i-ufer .b-a{fill:var(--ba,#8da582)}.i-ufer .b-b{fill:var(--bb,#7f9a78)}.i-ufer .b-c{fill:var(--bc,#8da582)}.i-ufer .b-hell{fill:var(--bh,#a8bb9b)}.i-ufer .b-chell{fill:var(--bch,#a8bb9b)}
-.i-ufer .b-busch{fill:var(--bu,#86a07c)}.i-ufer .b-buschhell{fill:var(--buh,#a8bb9b)}.i-ufer .b-stamm{fill:#8a7d6e;stroke:#8a7d6e;stroke-width:.3}.i-ufer .b-lampe{fill:#857d70}
-.i-ufer .b-kahl{display:none;fill:none;stroke:#7b6f63;stroke-width:.3;stroke-linecap:round}.i-ufer .b-wiese{fill:var(--wi,#a5bb95)}.i-ufer .b-kante{fill:var(--ka,#bcb4a7)}.i-ufer .b-blume{display:none}.i-ufer .bl1{fill:var(--bl1,#fff4c2)}.i-ufer .bl2{fill:var(--bl2,#f3a3ba)}
-.i-ufer .b-reif{display:none;fill:none;stroke:#fff;stroke-width:.26;stroke-linecap:round}.i-ufer .b-schnee{display:none;fill:#fdfdfd}
+.i-lage{position:relative;aspect-ratio:1280/60;transform-origin:50% 100%;animation:i-zoom 2.5s var(--fahrt) both,i-steig .95s cubic-bezier(.2,.9,.25,1.04) var(--ab,0s) both}
+.i-lage>*{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
+.i-huegel{--k:.08}.i-huegel .i-lage{--z:1.16;animation:i-zoom 2.5s var(--fahrt) both}
+.i-huegel2{--k:.18}.i-huegel2 .i-lage{--z:1.3;animation:i-zoom 2.5s var(--fahrt) both}
+.i-fern{--k:.4}.i-fern .i-lage{--z:1.5;--ab:0s}
+.i-stadt{--k:1}.i-stadt .i-lage{--z:1.9;--ab:.12s}
+.i-ufer{--k:2.2}.i-ufer .i-lage{--z:2.5;--ab:.26s}
 .i-dunst{display:none;position:absolute;left:50%;bottom:39.45%;width:300vw;margin-left:-150vw;height:13vh;background:linear-gradient(to top,var(--du,rgba(215,222,228,.7)),transparent);
   -webkit-mask:linear-gradient(90deg,#000 calc(50% - var(--L) * .56),transparent calc(50% - var(--L) * .47),transparent calc(50% + var(--L) * .47),#000 calc(50% + var(--L) * .56));mask:linear-gradient(90deg,#000 calc(50% - var(--L) * .56),transparent calc(50% - var(--L) * .47),transparent calc(50% + var(--L) * .47),#000 calc(50% + var(--L) * .56))}
 .i-flocken{display:none;position:absolute;left:50%;bottom:39.45%;width:140vw;margin-left:-70vw;height:calc(78vh + 240px);background-image:${KACHELN.schnee3};background-size:120px 240px;animation:i-flocken 13s linear infinite;will-change:transform}
-.w-ringe,.w-laub,.i-boden .w-eis{display:none}.w-ring{fill:none;stroke:#fff;stroke-width:.3;transform-box:fill-box;transform-origin:50% 50%;animation:i-ring 3.6s ease-out infinite}
-.i-boden .w-eis{fill:#fdfdfd;stroke:#b9c7d2;stroke-width:.14}
+.w-ring{fill:none;stroke:#fff;stroke-width:.3;transform-box:fill-box;transform-origin:50% 50%;animation:i-ring 3.6s ease-out infinite}
+.w-eis{fill:#fdfdfd;stroke:#b9c7d2;stroke-width:.14}
 .i-vogel{position:absolute;width:calc(var(--L) * var(--g));translate:calc(var(--ie,0) * var(--fx)) calc(var(--ie,0) * var(--fy));scale:calc(1 + var(--ie,0) * 3);opacity:calc(.72 - var(--ip,0) * 1.7);animation:i-ein 1.2s ease 1.3s both}
 .i-vogel svg{display:block;width:100%;height:auto;overflow:visible;animation:i-flug var(--d) cubic-bezier(.3,.25,.55,1) var(--v) infinite}
 .i-vogel path{fill:#4a443e;transform-box:fill-box;transform-origin:50% 62%;animation:i-schlag .62s ease-in-out calc(var(--v) * .37) infinite alternate}
@@ -441,7 +319,6 @@ html.intro-vorn .bb-nieder i,html.intro-vorn .w-tropfen,html.intro-vorn .w-flock
 ${VARIANTEN}${BONI_CSS}
 @keyframes i-flocken{from{transform:translateY(-240px)}}
 @keyframes i-ring{from{transform:scale(.15);opacity:.9}to{transform:scale(1);opacity:0}}
-${FEST_CSS}
 @keyframes i-fall{to{transform:translate3d(calc(var(--kx) * var(--kr,0)),var(--ky),0)}}
 @keyframes i-wiegen{from{transform:translateX(calc(var(--wieg,0px) * -1))}to{transform:translateX(var(--wieg,0px))}}
 @keyframes i-wolke{from{transform:translateX(calc(var(--fx) * .25));opacity:0}}
@@ -451,8 +328,10 @@ ${FEST_CSS}
 @keyframes i-schein{from{transform:scale(.25);opacity:0}}
 @keyframes i-drehen{to{transform:rotate(360deg)}}
 @keyframes i-sonne{from{transform:translateY(44px)}}
-@keyframes i-fenster{0%{opacity:0;fill:#fffdf8}35%{opacity:1;fill:#fffdf8}100%{opacity:1}}
-@keyframes i-licht{0%{fill:#57524d}32%{fill:#fffdf8}}
+@keyframes i-fenster{0%{opacity:0}35%{opacity:1}55%{opacity:.84}100%{opacity:1}}
+@keyframes i-licht{0%{opacity:0}30%{opacity:1}48%{opacity:.8}100%{opacity:1}}
+@keyframes i-dunkel{to{opacity:0}}
+@keyframes i-heran{from{transform:scale(1.16)}}
 @keyframes i-dom{from{transform:translateY(3px);opacity:0}}
 @keyframes i-blatt{from{transform:translateY(3.5%);opacity:0}}
 @keyframes i-flug{0%{transform:translate(calc(var(--L) * var(--x0)),calc(var(--L) * var(--y0))) scale(1);opacity:0}7%{opacity:1}86%{opacity:1}100%{transform:translate(0,0) scale(.3);opacity:0}}
@@ -466,10 +345,9 @@ ${FEST_CSS}
 /* INTRO-ENDE */
 `;
 
-const svgBand = (kl, innen, nach = "") => `<div class="i-band ${kl}"><svg viewBox="0 0 ${B} ${H}">${innen}</svg>${nach}</div>`;
-// Stadtlage mit leichtem Dunst nach unten (Verlauf), Dächern, Fenstern und einzelnen Lichtern
-const stadtBand = (kl, b, id, oben, unten, extra = "", vorher = "", nach = "") => svgBand(kl, `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset=".3" stop-color="${oben}"/><stop offset="1" stop-color="${unten}"/></linearGradient></defs>`
-  + vorher + `<path fill="url(#${id})" d="${b.umriss}"/><path class="i-schatten" d="${b.schatten}"/><path class="i-dach" d="${b.dach}"/>${b.patina ? `<path class="i-patina" d="${b.patina}"/><path class="i-glanz" d="${b.glanz}"/><path class="i-rippe" d="${b.rippe}"/>` : ""}<path class="i-tuer" d="${b.tuer}"/><path class="i-fenster" d="${b.fenster}"/><path class="i-lichter" d="${b.licht}"/><path class="i-linie" d="${b.linie}"/>${extra}`, nach);
+// Eine Lage: das ruhende Bild (die Adresse setzt das Skript unten, je nach Jahreszeit und Wetter), darüber was sich bewegt
+const bild = lage => `<img data-szene="${lage}" alt="" decoding="async">`;
+const band = (kl, innen) => `<div class="i-band ${kl}"><div class="i-lage">${innen}</div></div>`;
 
 const html = `<!-- INTRO-START -->
 <section class="intro" id="intro" hidden aria-label="Mainzer Boniblatt">
@@ -481,18 +359,15 @@ const html = `<!-- INTRO-START -->
       <div class="i-himmel"></div>
       <div class="i-licht"><div class="i-schein"></div><div class="i-strahlen"></div></div>
       <div class="i-l i-sonne"><svg viewBox="0 0 128 128"><defs><clipPath id="i-horizont"><rect width="128" height="76.7"/></clipPath></defs><g clip-path="url(#i-horizont)"><path d="M9.6 77.5a54.4 54.4 0 0 1 108.8 0Z"/></g></svg></div>
-      ${WOLKEN.map((w, i) => `<div class="i-wolke${w.mehr ? " i-mehr" : ""}" style="left:${w.l}%;top:${w.t}%;--g:${w.g};--fx:${w.fx};--v:${w.v}s">${WOLKE(i % 3)}</div>`).join("\n      ")}
+      ${WOLKEN.map((w, i) => `<div class="i-wolke${w.mehr ? " i-mehr" : ""}" style="left:${w.l}%;top:${w.t}%;--g:${w.g};--fx:${w.fx};--v:${w.v}s"><div>${WOLKE(i % 3)}</div></div>`).join("\n      ")}
       <div class="i-flocken"></div>
-      ${FEST_HIMMEL}
-      ${svgBand("i-huegel", `<path d="${HUEGEL_FERN.d}"/>`)}
-      ${svgBand("i-huegel2", `<path d="${HUEGEL_NAH.d}"/><path class="i-tupfen" d="${HUEGEL_NAH.t[0]}"/><path class="i-tupfen t2" d="${HUEGEL_NAH.t[1]}"/>`)}
-      ${stadtBand("i-fern", FERN, "i-dunst1", "#cdc6bb", "#ddd7ce")}
-      ${stadtBand("i-stadt", STADT, "i-dunst2", "#b4ab9e", "#c8c0b5", FEST_STADT, BONI_SVG)}
-      ${svgBand("i-ufer", `<path class="b-lampe" d="${UFER.lampe}"/><path class="b-stamm" d="${UFER.stamm}"/><defs><path id="i-ast" d="${UFER.kahl}"/></defs><use class="b-kahl" href="#i-ast"/><use class="b-reif" href="#i-ast" transform="translate(-.1 -.24)"/><path class="b-a" d="${UFER.a}"/><path class="b-b" d="${UFER.b}"/><path class="b-c" d="${UFER.c}"/><path class="b-hell" d="${UFER.hell}"/><path class="b-chell" d="${UFER.chell}"/>`
-        + `<path class="b-busch" d="${UFER.busch}"/><path class="b-buschhell" d="${UFER.buschhell}"/><path class="b-wiese" d="M0 ${H - 2.05}H${B}v.5H0Z"/><path class="b-blume bl1" d="${UFER.blume1}"/><path class="b-blume bl2" d="${UFER.blume2}"/><path d="M0 ${H}V${H - 1.6}H${B}V${H}Z"/><path class="b-kante" d="M0 ${H - 1.6}H${B}v.45H0Z"/><path class="b-schnee" d="${SCHNEEBANK}"/>${FEST_UFER}`)}
+      ${band("i-huegel", bild("ferne"))}
+      ${band("i-huegel2", bild("huegel"))}
+      ${band("i-fern", bild("fern"))}
+      ${band("i-stadt", bild("tuerme") + BONI_SVG + bild("stadt"))}
+      ${band("i-ufer", bild("ufer"))}
       <div class="i-dunst"></div>
-      ${FEST_VORN}
-      <div class="i-boden"><svg viewBox="0 0 ${B} 50"><path class="w-ufer" d="M0 0H${B}V1.3H0Z"/><path class="w-ufer2" d="M0 1.3H${B}V3.4H0Z"/><path d="${WASSER.blau}"/><path class="w-hell" d="${WASSER.weiss}"/>${WASSERDINGE}${SCHIFF}${FEST_WASSER}</svg></div>
+      <div class="i-boden">${bild("wasser")}<svg viewBox="0 0 ${B} 50"><path class="w-ufer" d="M0 0H${B}V1.3H0Z"/><path class="w-ufer2" d="M0 1.3H${B}V3.4H0Z"/><path class="w-welle" d="${WASSER.blau}"/><path class="w-welle w-hell" d="${WASSER.weiss}"/>${SCHIFF}</svg></div>
       <div class="i-kante"></div>
       </div>
       ${VOEGEL.map(v => `<div class="i-vogel" style="left:${v.l}%;top:${v.t}%;--g:${v.g};--x0:${v.x0};--y0:${v.y0};--d:${v.d}s;--v:${v.v}s;--fx:${v.fx};--fy:${v.fy}"><svg viewBox="0 0 32 13"><path d="M16 6.6C14.4 4.2 11.8 2.7 9 2.7C6 2.7 3.2 4 1 6.2C3.6 4.9 6.4 4.5 9 5C11.8 5.6 14.2 7.2 16 9.6C17.8 7.2 20.2 5.6 23 5C25.6 4.5 28.4 4.9 31 6.2C28.8 4 26 2.7 23 2.7C20.2 2.7 17.6 4.2 16 6.6Z"/></svg></div>`).join("\n      ")}
@@ -501,7 +376,6 @@ const html = `<!-- INTRO-START -->
     <p class="i-unter"><span>Deine tagesaktuelle Fachzeitung aus Mainz</span></p>
     <nav class="i-wahl" aria-label="Fachbereich wählen">${[["jugendhilfeplanung", "Jugendhilfeplanung", "stadtplan"], ["fruehe-hilfen", "Fachstelle", "haende"], ["quartiersmanagement", "Quartiermanagement", "parkbank"], ["drogenhilfe", "Drogenhilfe", "bruecke"]].map(([id, name, bild], i) => `<button type="button" data-r="${id}" style="--nr:${i};--bild:url(bilder/motive/${bild}.webp)"><i aria-hidden="true"></i>${name}</button>`).join("")}</nav>
   </div>
-  ${FEST_BUEHNE}
   <div class="i-nieder" aria-hidden="true"><div class="i-wieg"><div class="n n1"></div><div class="n n2"></div><div class="n n5"></div><div class="n n3"></div><div class="n n4"></div></div></div>
   <button type="button" class="i-weiter">Zur Ausgabe<i aria-hidden="true">↓</i></button>
  </div>
@@ -513,6 +387,7 @@ const html = `<!-- INTRO-START -->
       <div class="i-l i-zl"><svg viewBox="0 0 128 128">${LINKS}</svg></div>
       <div class="i-l i-zr"><svg viewBox="0 0 128 128">${RECHTS}</svg></div>
  </div></div>
+ ${Object.entries(WASSERDINGE).map(([n, t]) => `<template data-wasser="${n}"><svg>${t}</svg></template>`).join("")}
  <div class="i-woge" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 60V30C100 6 200 6 300 30S500 54 600 30S800 6 900 30S1100 54 1200 30V60Z"/></svg><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 60V30C100 6 200 6 300 30S500 54 600 30S800 6 900 30S1100 54 1200 30V60Z"/></svg></div>
 </section>
 <script src="daten/wetter.js"></script>
@@ -541,6 +416,18 @@ const html = `<!-- INTRO-START -->
   if (!["sonne", "bewoelkt", "regen", "schnee"].includes(wetter)) wetter = "sonne";
   if (wetter === "schnee" && zeit !== "winter") wetter = "bewoelkt";   // Schnee-Bild gibt es nur im Winter; „regen“ steht für viel Regen
   intro.dataset.zeit = zeit; intro.dataset.wetter = wetter; intro.dataset.tag = heute;
+  // Die ruhenden Lagen als fertige Bilder in der Fassung des Tages (werkzeuge/szene-bauen.mjs)
+  for (const b of intro.querySelectorAll("img[data-szene]")) b.src = "bilder/szene/" + b.dataset.szene + "-" + (wetter === "schnee" ? wetter : zeit) + ".svg?v=${SZENE_V}";
+  // Für alles, was über einer Lage liegt (Festschmuck, Fundstücke): eine eigene Zeichnung je Lage, die erst entsteht, wenn sie gebraucht wird
+  const LAGE = { ferne: ".i-huegel", huegel: ".i-huegel2", fern: ".i-fern", stadt: ".i-stadt", ufer: ".i-ufer", wasser: ".i-boden" };
+  const leben = window.BONI_LEBEN = wo => {
+    if (wo === "turm") return intro.querySelector(".i-stadt .bt");
+    const lage = intro.querySelector(LAGE[wo] + (wo === "wasser" ? "" : " .i-lage")); let z = lage.querySelector(":scope > svg.i-leben");
+    if (!z) { lage.insertAdjacentHTML("beforeend", '<svg class="i-leben" viewBox="0 0 1280 ' + (wo === "wasser" ? 50 : 60) + '"></svg>'); z = lage.lastElementChild; }
+    return z;
+  };
+  // Ringe bei Regen, Eisschollen bei Schnee, Laub im Herbst
+  for (const n of [wetter, zeit]) { const v = intro.querySelector('template[data-wasser="' + n + '"]'); if (v) intro.querySelector(".i-boden > svg").append(...v.content.firstElementChild.cloneNode(true).childNodes); }
   // Besondere Tage (Regeln in werkzeuge/intro-feste.mjs). ?fest=advent oder ?fest=riesenrad zeigt
   // einen Anlass bzw. ein Element gezielt, ?fest=aus keines.
   const festeFuer = ${festeFuer.toString()};
@@ -551,15 +438,26 @@ const html = `<!-- INTRO-START -->
     q.get("fest").split(",").forEach(n => { const a = fest.alle.find(x => x[0] === n); (a ? a[1] : n === "aus" ? [] : [n]).forEach(e => elemente.push(e)); });
   }
   intro.dataset.fest = elemente.join(" ");
+  // Festschmuck steht in einer eigenen Datei (intro-feste.js) und wird nur geladen, wenn heute etwas davon zu sehen ist – auch einige
+  // Fundstücke (Heißluftballon, Schwäne …) kommen von dort. Eingesetzt wird genau, was in data-fest steht.
+  const still = q.has("zeit") || q.has("p"), nachladen = adresse => { if (still) document.write('<script src="' + adresse + '"><' + "/script>"); else { const x = document.createElement("script"); x.src = adresse; document.head.appendChild(x); } };
+  const festDa = new Set(); let festGeladen = false;
+  window.BONI_FEST = F => {
+    if (F) { const stil = document.createElement("style"); stil.textContent = F.css; document.head.appendChild(stil); window.BONI_FEST.F = F; }
+    F = window.BONI_FEST.F; if (!F) { if (!festGeladen) { festGeladen = true; nachladen("intro-feste.js?v=${FESTE_V}"); } return; }
+    for (const n of (intro.dataset.fest || "").split(" ")) { if (!n || festDa.has(n)) continue; festDa.add(n);
+      for (const [wo, html] of F.teile[n] || []) { const vor = { himmel: ".i-huegel", vorn: ".i-boden", buehne: ".i-nieder" }[wo];
+        if (vor) intro.querySelector(vor).insertAdjacentHTML("beforebegin", html); else leben(wo).insertAdjacentHTML("beforeend", html); } }
+  };
+  if (elemente.length) window.BONI_FEST();
   // Bonifaziustürme: Auf dem Balkon stehen je Aufruf die Raucher oder die Kaffeerunde (werkzeuge/intro-boni.mjs); ?boni=raucher, ?boni=kaffee
   (${boniSzene.toString()})(intro, q);
   // Fundstücke des Tages (werkzeuge/intro-funde.mjs): werden nachgeladen und suchen sich ihren Platz selbst.
   // ?fund=name,name zeigt bestimmte, ?fund=aus keine; ?fq=ufer lädt einen Entwurf (docs/_funde-ufer.js).
   // Dieselbe Datei zeichnet auch den Werbeflieger mit dem Spruch des Tages (daten/flieger.js); ?spruch=Text zeigt einen beliebigen.
-  const fq = /^[a-z-]+$/.test(q.get("fq") || "") ? q.get("fq") : "", fundSkript = document.createElement("script");
-  fundSkript.src = fq ? "_funde-" + fq + ".js?" + Date.now() : "intro-funde.js?v=${FUNDE_V}";
-  // Für Standbilder (?zeit, ?p) wird die Datei sofort mitgeladen, damit das Bild verlässlich alles enthält.
-  if (q.get("fund") === "aus" && !q.has("spruch") && !(window.BONIBLATT_FLIEGER || {})[heute]) ; else if (q.has("zeit") || q.has("p")) document.write('<script src="' + fundSkript.src + '"><' + '/script>'); else document.head.appendChild(fundSkript);
+  // Für Standbilder (?zeit, ?p) wird alles sofort mitgeladen, damit das Bild verlässlich vollständig ist.
+  const fq = /^[a-z0-9-]+$/.test(q.get("fq") || "") ? q.get("fq") : ""; window.BONI_NACHLADEN = nachladen;
+  if (q.get("fund") !== "aus" || q.has("spruch") || (window.BONIBLATT_FLIEGER || {})[heute]) nachladen(fq ? "_funde-" + fq + ".js?" + Date.now() : "intro-funde.js?v=${FUNDE_V}");
   intro.hidden = false;
   // Erst bewegen, wenn alles da ist: Bis Schriften und Bilder geladen sind (höchstens 2,5 Sekunden), ruhen alle Animationen des Startbilds.
   if (!q.has("zeit") && !q.has("p")) { intro.classList.add("wartet");

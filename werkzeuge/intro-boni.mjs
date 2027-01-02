@@ -95,10 +95,11 @@ const DACH = `<path fill="none" stroke="#91897d" stroke-width=".07" d="${gelaend
   + `<ellipse cx="${f(MAST - .5)}" cy="${f(ao - 3.5)}" rx=".3" ry=".44" fill="#e6e1d8" stroke="#8f877b" stroke-width=".07"/><path stroke="#8f877b" stroke-width=".07" d="M${f(MAST - .2)} ${f(ao - 3.5)}h.2"/>`
   + kasten(bx + 1.9, bo - 1.9, 4.6, 1.9, 1.1, 3) + kasten(bx + 7.3, bo - 1.05, 1.5, 1.05, .6)
   + `<path fill="none" stroke="#877f74" stroke-width=".13" stroke-linecap="round" d="M${f(bx + 3.1)} ${f(bo - 1.9)}v-2.3M${f(bx + 2.65)} ${f(bo - 3.4)}h.9"/>`
-  + `<g class="bt-warn"><circle class="bt-hof" cx="${MAST}" cy="${f(ao - 7.3)}" r="1.05"/><circle cx="${MAST}" cy="${f(ao - 7.3)}" r=".36"/>`
+  ;
+const WARN = `<g class="bt-warn"><circle class="bt-hof" cx="${MAST}" cy="${f(ao - 7.3)}" r="1.05"/><circle cx="${MAST}" cy="${f(ao - 7.3)}" r=".36"/>`
   + `<circle class="bt-hof" cx="${f(bx + 3.1)}" cy="${f(bo - 4.35)}" r=".85"/><circle cx="${f(bx + 3.1)}" cy="${f(bo - 4.35)}" r=".3"/>`
-  + `<circle cx="${f(ax + .35)}" cy="${f(ao - .86)}" r=".2"/><circle cx="${f(ax + A.w + A.s - .35)}" cy="${f(ao - .86)}" r=".2"/><circle cx="${f(bx + BT.w + BT.s - .35)}" cy="${f(bo - .86)}" r=".2"/></g>`
-  + `<path class="bt-schnee" d="${[[ax - .2, ao, A.w + A.s + .4], [ax + 2.2, ao - 2.56, 6.8], [bx - .2, bo, BT.w + BT.s + .4], [bx + 1.8, bo - 1.96, 5.9]].map(([x, y, w]) => `M${f(x)} ${f(y + .12)}q${f(w / 2)} ${f(-.62)} ${f(w)} 0v.2h${f(-w)}Z`).join("")}"/>`;
+  + `<circle cx="${f(ax + .35)}" cy="${f(ao - .86)}" r=".2"/><circle cx="${f(ax + A.w + A.s - .35)}" cy="${f(ao - .86)}" r=".2"/><circle cx="${f(bx + BT.w + BT.s - .35)}" cy="${f(bo - .86)}" r=".2"/></g>`;
+const DACHSCHNEE = `<path fill="#fbfcfe" d="${[[ax - .2, ao, A.w + A.s + .4], [ax + 2.2, ao - 2.56, 6.8], [bx - .2, bo, BT.w + BT.s + .4], [bx + 1.8, bo - 1.96, 5.9]].map(([x, y, w]) => `M${f(x)} ${f(y + .12)}q${f(w / 2)} ${f(-.62)} ${f(w)} 0v.2h${f(-w)}Z`).join("")}"/>`;
 
 // Flachbau zwischen den Türmen (schaut nur zwischen den Häusern der Stadt hervor)
 const FLACHBAU = `<path fill="#cfc8bd" d="${rechteck(703.5, 53.4, 36, 6.6)}"/><path fill="#e6e1d8" d="${rechteck(703.3, 53.25, 36.4, .3)}"/><path fill="#97a5ad" d="${rechteck(704.2, 54.5, 34.6, .9)}${rechteck(704.2, 56.4, 34.6, .9)}"/>`;
@@ -129,7 +130,7 @@ function mensch({ x, s, k = 1, mantel, arm, hose, haar, haut = "#e8bf9b", schal,
   }[frisur];
   const beinB = rock ? .15 : .23, saum = rock ? .62 : .9, weit = rock ? .44 : .35;
   return {
-    figur: `<g class="bt-m${kaffee ? " bt-m2" : ""}" style="transform-origin:${f(x)}px ${f(y)}px;--d:${d}s;--v:${v}s">`
+    figur: `<g class="bt-m" style="transform-origin:${f(x)}px ${f(y)}px;--d:${d}s"><g${kaffee ? ` class="bt-lacht" style="--v:${v}s"` : ""}>`
     // hinterer Arm (bei den Kaffeetrinkerinnen gestikuliert er)
     + `<path${kaffee ? ` class="bt-geste" style="transform-origin:${f(X(-.2))}px ${f(Y(1.74))}px;${st};--g:${-62 * s}deg"` : ""} fill="none" stroke="${arm}" stroke-width="${b(.2)}" stroke-linecap="round" opacity=".85" d="M${f(X(-.2))} ${f(Y(1.74))}L${f(X(-.3))} ${f(Y(1.12))}"/>`
     + `<path fill="${hose}" d="${rechteck(N(-.27) + (rock ? .05 * k : 0), Y(1.05), beinB * k, 1.05 * k)}${rechteck(N(.04) + (rock ? .03 * k : 0), Y(1.05), beinB * k, 1.05 * k)}"/>`
@@ -151,7 +152,7 @@ function mensch({ x, s, k = 1, mantel, arm, hose, haar, haut = "#e8bf9b", schal,
       : `<g class="bt-zig" style="transform-origin:${f(hand[0])}px ${f(hand[1])}px;${st};--w:${178 * s}deg"><path fill="none" stroke="#fbf7ef" stroke-width="${b(.075)}" d="M${f(hand[0])} ${f(hand[1])}L${f(spitze[0])} ${f(spitze[1])}"/>`
         + `<circle class="bt-glut" style="--v:${v}s" cx="${f(spitze[0])}" cy="${f(spitze[1])}" r="${b(.07)}"/></g>`)
     + `<path fill="none" stroke="${arm}" stroke-width="${b(.2)}" stroke-linecap="round" d="M${f(E[0])} ${f(E[1])}L${f(hand[0] - s * .05 * k)} ${f(hand[1] - .06 * k)}"/>`
-    + `<circle cx="${f(hand[0])}" cy="${f(hand[1])}" r="${b(.105)}" fill="${haut}"/></g></g>`,
+    + `<circle cx="${f(hand[0])}" cy="${f(hand[1])}" r="${b(.105)}" fill="${haut}"/></g></g></g>`,
     // Rauch: feiner Faden von der Zigarette (solange die Hand unten ist) und drei Wölkchen beim Ausatmen.
     // Kaffee: Dampf über dem Becher, solange er am Geländer steht.
     rauch: kaffee ? `<path class="bt-dampf" style="--v:${v}s" d="M${f(bx)} ${f(bo - .1 * k)}c.16-.2-.14-.4 0-.62s.14-.36-.02-.6"/>`
@@ -166,11 +167,11 @@ const F1 = mensch({ x: 702.95, s: 1, k: .95, ding: "becher", mantel: "#d9a441", 
 const F2 = mensch({ x: 704.84, s: -1, k: .97, ding: "becher", mantel: "#2f7f86", arm: "#41979e", hose: "#3f4654", haar: "#d2a95c", schal: "#e9e2d4", frisur: "zopf", band: "#f19a4a", v: -3.6, d: 6.2 });
 const F3 = mensch({ x: 706.2, s: -1, k: .93, ding: "becher", mantel: "#a8456b", arm: "#bd5c82", hose: "#4a4038", haar: "#8a4a2e", haut: "#e3b48f", schal: "#f6dfe6", frisur: "dutt", rock: true, band: "#2f7f86", v: -6.9, d: 5.1 });
 // Der Balkon selbst ist immer da; darauf stehen je Aufruf die Raucher oder die Kaffeerunde.
-const BALKON = `<g class="bt-balkon">`
-  + `<path class="bt-tuer" d="${rechteck(TUER.x, TUER.y + .13, A.cw, A.gh - .13)}"/>`
+const BALKON_RUHE = `<path fill="#ffe2a0" d="${rechteck(TUER.x, TUER.y + .13, A.cw, A.gh - .13)}"/>`
   + `<path fill="#aaa296" d="M707 ${f(BODEN + .3)}V${f(BODEN + 1.55)}L${f(BL + 1.6)} ${f(BODEN + .3)}Z"/><path fill="#c9c2b6" d="${rechteck(BL, BODEN, 707 - BL, .3)}"/><path fill="#e9e4dc" d="${rechteck(BL, BODEN, 707 - BL, .09)}"/>`
   // Standaschenbecher links
-  + `<path fill="none" stroke="#6f675d" stroke-width=".09" d="M${f(BL + .42)} ${f(BODEN)}v-.78"/><path fill="#7d756a" d="${rechteck(BL + .25, BODEN - .92, .34, .16)}"/>`
+  + `<path fill="none" stroke="#6f675d" stroke-width=".09" d="M${f(BL + .42)} ${f(BODEN)}v-.78"/><path fill="#7d756a" d="${rechteck(BL + .25, BODEN - .92, .34, .16)}"/>`;
+const BALKON = `<g class="bt-balkon">`
   + `<g class="bt-raucher">${M1.figur}${M2.figur}</g><g class="bt-kaffee">${F1.figur}${F2.figur}${F3.figur}</g>`
   // Glasbrüstung mit Handlauf und Pfosten (vor den Beinen)
   + `<path fill="#c3d2d8" opacity=".42" d="${rechteck(BL + .05, BODEN - .98, 707 - BL - .05, .98)}"/><path fill="#fff" opacity=".35" d="M${f(BL + .7)} ${f(BODEN - .98)}h.5l-.55 .98h-.5ZM${f(BL + 3.6)} ${f(BODEN - .98)}h.28l-.55 .98h-.28Z"/>`
@@ -190,19 +191,19 @@ const PUTZER = `<g class="bt-putzer"><path class="bt-seil" fill="none" stroke="#
 const FENSTER = zelle(A, ETAGE, 5);
 const FLIEGER = `<g transform="translate(${f(FENSTER.x + 1)} ${f(FENSTER.y + .4)}) scale(1.8)"><g class="bt-flieger"><path fill="#fffdf8" stroke="#8c847a" stroke-width=".05" stroke-linejoin="round" d="M-.5 -.12L.78 0L-.5 .3L-.26 .03Z"/><path fill="#d9d2c6" d="M-.5 .3L-.26 .03L-.08 .2Z"/></g></g>`;
 
-// In das Stadtband, hinter die Häuser der Stadt gezeichnet (die Häuser stehen davor und verdecken den Fuß)
-export const BONI_SVG = `<g class="bt" aria-hidden="true"><defs>`
-  + `<linearGradient id="bt-vorn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dad4ca"/><stop offset="1" stop-color="#cdc6bb"/></linearGradient>`
+// ---- Zwei Teile: was ruht, steht als Bild in docs/bilder/szene/tuerme-*.svg (werkzeuge/szene-bauen.mjs); was sich bewegt (Lichter,
+//      Warnleuchten, Menschen auf dem Balkon), liegt als kleine Zeichnung darüber. Die Häuser der Stadt stehen als eigenes Bild davor.
+const VERLAEUFE = `<defs><linearGradient id="bt-vorn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dad4ca"/><stop offset="1" stop-color="#cdc6bb"/></linearGradient>`
   + `<linearGradient id="bt-seite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfb7ab"/><stop offset="1" stop-color="#b5ada1"/></linearGradient>`
   + `<linearGradient id="bt-glas" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aebdc5"/><stop offset=".6" stop-color="#96a5ae"/><stop offset="1" stop-color="#8f9da5"/></linearGradient>`
-  + `<linearGradient id="bt-glas2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d9ba3"/><stop offset="1" stop-color="#78858d"/></linearGradient>`
-  + `<linearGradient id="bt-fg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`
-  + FLACHBAU + fassade(A, "bt-ka") + fassade(BT, "bt-kb")
-  + `<g class="bt-a">${lichter(A)}</g><g class="bt-b">${lichter(BT)}</g>${BAUM}`
-  + DACH + BALKON + PUTZER + FLIEGER + `</g>`;
+  + `<linearGradient id="bt-glas2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d9ba3"/><stop offset="1" stop-color="#78858d"/></linearGradient></defs>`;
+export const tuermeBild = v => VERLAEUFE + FLACHBAU + fassade(A, "bt-ka") + fassade(BT, "bt-kb") + DACH + (v === "schnee" ? DACHSCHNEE : "") + BALKON_RUHE;
+export const BONI_LEBEN = `<defs><linearGradient id="bt-fg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`
+  + `<g class="bt-a">${lichter(A)}</g><g class="bt-b">${lichter(BT)}</g>${BAUM}` + WARN + BALKON;
+export const BONI_SVG = `<svg class="bt" viewBox="0 0 1280 60">${BONI_LEBEN}</svg>`;
 
 export const BONI_CSS = `
-.bt-licht{fill:#f7da97}.bt-baum,.bt-raucher,.bt-kaffee,.bt-putzer,.bt-flieger,.bt-schnee{display:none}
+.bt-licht{fill:#f7da97}.bt-baum{display:none}
 .intro:not([data-wetter="sonne"]) .bt-mehr{fill:#f3d892}.intro[data-wetter="sonne"] .bt-mehr{display:none}
 .bt-an{animation:bt-an .5s ease var(--v) both}.bt-aus{animation:bt-an .5s ease var(--v) reverse both}
 .bt-flack{animation:bt-flack var(--d) steps(1,end) var(--v) infinite}
@@ -210,49 +211,46 @@ export const BONI_CSS = `
 @keyframes bt-flack{0%,44%{opacity:0}45%,88%{opacity:1}89%,100%{opacity:0}}
 .bt-warn{fill:#e8463c;animation:bt-warn 2.6s ease-in-out infinite}.bt-hof{opacity:.22}
 @keyframes bt-warn{0%,100%{opacity:.25}10%,24%{opacity:1}34%{opacity:.25}}
-.intro[data-wetter="schnee"] .bt-schnee{display:inline;fill:#fbfcfe}
 .intro[data-fest~="tannenbaum"] .bt-baum{display:inline;animation:bt-an .8s ease 2.4s both}
 .intro[data-fest~="tannenbaum"] .bt-b .bt-licht{display:none}
-.intro[data-boni~="raucher"] .bt-raucher,.intro[data-boni~="kaffee"] .bt-kaffee{display:inline}
-.bt-tuer{fill:#ffe2a0}
 .bt-m,.bt-kopf,.bt-kopf2,.bt-arm,.bt-arm2,.bt-zig,.bt-bech,.bt-geste,.bt-zopf,.bt-wisch{transform-box:view-box}
 .bt-m{animation:bt-wiegen var(--d) ease-in-out infinite alternate}
-@keyframes bt-wiegen{from{rotate:-1.4deg}to{rotate:1.7deg}}
+@keyframes bt-wiegen{from{transform:rotate(-1.4deg)}to{transform:rotate(1.7deg)}}
 .bt-arm,.bt-zig{animation:bt-zug ${TAKT}s cubic-bezier(.45,0,.3,1) var(--v) infinite}
-@keyframes bt-zug{0%,8%{rotate:0deg}19%,31%{rotate:var(--w)}43%,66%{rotate:0deg}69%{rotate:calc(var(--w) * -.05)}71%{rotate:0deg}73%{rotate:calc(var(--w) * -.04)}76%,100%{rotate:0deg}}
+@keyframes bt-zug{0%,8%{transform:rotate(0deg)}19%,31%{transform:rotate(var(--w))}43%,66%{transform:rotate(0deg)}69%{transform:rotate(calc(var(--w) * -.05))}71%{transform:rotate(0deg)}73%{transform:rotate(calc(var(--w) * -.04))}76%,100%{transform:rotate(0deg)}}
 .bt-kopf{animation:bt-kopf ${TAKT}s ease-in-out var(--v) infinite}
-@keyframes bt-kopf{0%,40%{rotate:0deg}48%,60%{rotate:var(--k)}70%,82%{rotate:0deg}86%{rotate:calc(var(--k) * -.5)}90%{rotate:0deg}94%{rotate:calc(var(--k) * -.4)}98%,100%{rotate:0deg}}
-.bt-glut{fill:#ee5f28;transform-box:fill-box;transform-origin:50% 50%;animation:bt-glut ${TAKT}s ease-in-out var(--v) infinite}
-@keyframes bt-glut{0%,19%{scale:1;fill:#ee5f28}23%,29%{scale:1.6;fill:#ffb53d}37%,100%{scale:1;fill:#ee5f28}}
-.bt-faden{fill:none;stroke:url(#bt-fg);stroke-width:.08;stroke-linecap:round;stroke-dasharray:.46 .26;animation:bt-faden 1.9s linear infinite,bt-fadenweg ${TAKT}s linear var(--v) infinite}
-@keyframes bt-faden{to{stroke-dashoffset:-1.44}}
+@keyframes bt-kopf{0%,40%{transform:rotate(0deg)}48%,60%{transform:rotate(var(--k))}70%,82%{transform:rotate(0deg)}86%{transform:rotate(calc(var(--k) * -.5))}90%{transform:rotate(0deg)}94%{transform:rotate(calc(var(--k) * -.4))}98%,100%{transform:rotate(0deg)}}
+.bt-glut{fill:#f9822f;transform-box:fill-box;transform-origin:50% 50%;animation:bt-glut ${TAKT}s ease-in-out var(--v) infinite}
+@keyframes bt-glut{0%,19%{transform:scale(1);opacity:.7}23%,29%{transform:scale(1.6);opacity:1}37%,100%{transform:scale(1);opacity:.7}}
+.bt-faden{fill:none;stroke:url(#bt-fg);stroke-width:.08;stroke-linecap:round;transform-box:fill-box;transform-origin:50% 100%;animation:bt-faden 1.9s ease-in-out infinite alternate,bt-fadenweg ${TAKT}s linear var(--v) infinite}
+@keyframes bt-faden{from{transform:skewX(-9deg) scaleY(.94)}to{transform:skewX(11deg) scaleY(1.1)}}
 @keyframes bt-fadenweg{0%,6%{opacity:1}9%,43%{opacity:0}50%,100%{opacity:1}}
 .bt-hauch{fill:#fdfcfa;opacity:0;transform-box:fill-box;transform-origin:50% 50%;animation:bt-hauch ${TAKT}s ease-out var(--v) infinite}
-@keyframes bt-hauch{0%,47%{opacity:0;translate:0 0;scale:.3}50%{opacity:.85;translate:calc(var(--s) * .15px) -.15px;scale:.6}
-  63%{opacity:.55;translate:calc(var(--s) * .55px) -1.3px;scale:1.8}78%{opacity:.25;translate:calc(var(--s) * .4px + .7px) -2.6px;scale:2.7}90%,100%{opacity:0;translate:calc(var(--s) * .3px + 1.6px) -3.7px;scale:3.3}}
+@keyframes bt-hauch{0%,47%{opacity:0;transform:translate(0,0) scale(.3)}50%{opacity:.85;transform:translate(calc(var(--s) * .15px),-.15px) scale(.6)}
+  63%{opacity:.55;transform:translate(calc(var(--s) * .55px),-1.3px) scale(1.8)}78%{opacity:.25;transform:translate(calc(var(--s) * .4px + .7px),-2.6px) scale(2.7)}90%,100%{opacity:0;transform:translate(calc(var(--s) * .3px + 1.6px),-3.7px) scale(3.3)}}
 /* Kaffeerunde: Schluck (Arm hoch, Becher kippt, Kopf leicht zurück), danach erzählen, nicken, lachen */
-.bt-m2{animation:bt-wiegen var(--d) ease-in-out infinite alternate,bt-lachen ${PAUSE}s ease-in-out var(--v) infinite}
-@keyframes bt-lachen{0%,70%{translate:0 0}72%{translate:0 -.07px}74%{translate:0 0}76%{translate:0 -.06px}78%{translate:0 0}80%{translate:0 -.04px}82%,100%{translate:0 0}}
+.bt-lacht{animation:bt-lachen ${PAUSE}s ease-in-out var(--v) infinite}
+@keyframes bt-lachen{0%,70%{transform:translateY(0)}72%{transform:translateY(-.07px)}74%{transform:translateY(0)}76%{transform:translateY(-.06px)}78%{transform:translateY(0)}80%{transform:translateY(-.04px)}82%,100%{transform:translateY(0)}}
 .bt-arm2,.bt-bech{animation:bt-schluck ${PAUSE}s cubic-bezier(.45,0,.3,1) var(--v) infinite}
-@keyframes bt-schluck{0%,5%{rotate:0deg}15%,19%{rotate:calc(var(--w) * .93)}22%,27%{rotate:var(--w)}39%,100%{rotate:0deg}}
+@keyframes bt-schluck{0%,5%{transform:rotate(0deg)}15%,19%{transform:rotate(calc(var(--w) * .93))}22%,27%{transform:rotate(var(--w))}39%,100%{transform:rotate(0deg)}}
 .bt-kopf2{animation:bt-kopf2 ${PAUSE}s ease-in-out var(--v) infinite}
-@keyframes bt-kopf2{0%,17%{rotate:0deg}22%,27%{rotate:var(--k)}35%,50%{rotate:0deg}54%{rotate:calc(var(--k) * -.7)}58%{rotate:0deg}62%{rotate:calc(var(--k) * -.6)}66%,70%{rotate:0deg}75%,80%{rotate:calc(var(--k) * .8)}86%,100%{rotate:0deg}}
+@keyframes bt-kopf2{0%,17%{transform:rotate(0deg)}22%,27%{transform:rotate(var(--k))}35%,50%{transform:rotate(0deg)}54%{transform:rotate(calc(var(--k) * -.7))}58%{transform:rotate(0deg)}62%{transform:rotate(calc(var(--k) * -.6))}66%,70%{transform:rotate(0deg)}75%,80%{transform:rotate(calc(var(--k) * .8))}86%,100%{transform:rotate(0deg)}}
 .bt-geste{animation:bt-geste ${PAUSE}s ease-in-out var(--v) infinite}
-@keyframes bt-geste{0%,42%{rotate:0deg}48%{rotate:var(--g)}52%{rotate:calc(var(--g) * .6)}56%{rotate:var(--g)}60%{rotate:calc(var(--g) * .7)}64%{rotate:calc(var(--g) * .95)}72%,100%{rotate:0deg}}
+@keyframes bt-geste{0%,42%{transform:rotate(0deg)}48%{transform:rotate(var(--g))}52%{transform:rotate(calc(var(--g) * .6))}56%{transform:rotate(var(--g))}60%{transform:rotate(calc(var(--g) * .7))}64%{transform:rotate(calc(var(--g) * .95))}72%,100%{transform:rotate(0deg)}}
 .bt-zopf{animation:bt-zopf 3.1s ease-in-out infinite alternate}
-@keyframes bt-zopf{from{rotate:-7deg}to{rotate:8deg}}
-.bt-dampf{fill:none;stroke:url(#bt-fg);stroke-width:.09;stroke-linecap:round;stroke-dasharray:.3 .2;animation:bt-faden 2.3s linear infinite,bt-dampfweg ${PAUSE}s linear var(--v) infinite}
+@keyframes bt-zopf{from{transform:rotate(-7deg)}to{transform:rotate(8deg)}}
+.bt-dampf{fill:none;stroke:url(#bt-fg);stroke-width:.09;stroke-linecap:round;transform-box:fill-box;transform-origin:50% 100%;animation:bt-faden 2.3s ease-in-out infinite alternate,bt-dampfweg ${PAUSE}s linear var(--v) infinite}
 @keyframes bt-dampfweg{0%,4%{opacity:.9}7%,40%{opacity:0}47%,100%{opacity:.9}}
-.intro[data-boni~="putzer"] .bt-putzer{display:inline;animation:bt-an .6s ease 3s both}
+.bt-putzer{animation:bt-an .6s ease 3s both}
 .bt-gondel{animation:bt-gondel 80s ease-in-out 3s infinite alternate both}
 .bt-seil{transform-box:fill-box;transform-origin:50% 0;animation:bt-seil 80s ease-in-out 3s infinite alternate both}
-@keyframes bt-gondel{from{translate:0 0}to{translate:0 ${FAHRT}px}}
-@keyframes bt-seil{from{scale:1 1}to{scale:1 ${f((FAHRT + GY - BT.oben) / (GY - BT.oben))}}}
+@keyframes bt-gondel{from{transform:translateY(0)}to{transform:translateY(${FAHRT}px)}}
+@keyframes bt-seil{from{transform:scaleY(1)}to{transform:scaleY(${f((FAHRT + GY - BT.oben) / (GY - BT.oben))})}}
 .bt-wisch{animation:bt-wisch .9s ease-in-out infinite alternate}
-@keyframes bt-wisch{from{rotate:-30deg}to{rotate:28deg}}
-.intro[data-boni~="flieger"] .bt-flieger{display:inline;animation:bt-flieger 16s linear 4.4s infinite both}
-@keyframes bt-flieger{0%{opacity:0;translate:0 0;rotate:-8deg}2%{opacity:1}14%{translate:7px 1.2px;rotate:6deg}28%{translate:14px 3.8px;rotate:-7deg}
-  42%{translate:21px 7.8px;rotate:9deg}54%{translate:27px 12.5px;rotate:14deg;opacity:1}60%,100%{translate:30px 15px;rotate:16deg;opacity:0}}
+@keyframes bt-wisch{from{transform:rotate(-30deg)}to{transform:rotate(28deg)}}
+.bt-flieger{animation:bt-flieger 16s linear 4.4s infinite both}
+@keyframes bt-flieger{0%{opacity:0;transform:translate(0,0) rotate(-8deg)}2%{opacity:1}14%{transform:translate(7px,1.2px) rotate(6deg)}28%{transform:translate(14px,3.8px) rotate(-7deg)}
+  42%{transform:translate(21px,7.8px) rotate(9deg)}54%{transform:translate(27px,12.5px) rotate(14deg);opacity:1}60%,100%{transform:translate(30px,15px) rotate(16deg);opacity:0}}
 `;
 
 // ---- Für den Fundstück-Kalender (über intro-funde.mjs): die Türme als ruhiges Bild (docs/bilder/kalender-tuerme.svg, ohne
@@ -260,15 +258,15 @@ export const BONI_CSS = `
 //      Regeln und Keyframes kommen aus BONI_CSS, damit Kalender und Startbild gleich laufen.
 export const TUERME_RAHMEN = [698, -1, 44, 61.5];                                   // Ausschnitt des Bilds in Einheiten des Stadtbands
 export const TUERME_BILD = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${TUERME_RAHMEN.join(" ")}" width="${TUERME_RAHMEN[2] * 8}" height="${TUERME_RAHMEN[3] * 8}">`
-  + `<style>.bt-licht{fill:#f7da97}.bt-baum,.bt-raucher,.bt-kaffee,.bt-putzer,.bt-flieger,.bt-schnee,.bt-mehr,.bt-flack{display:none}.bt-warn{fill:#e8463c}.bt-hof{opacity:.22}.bt-tuer{fill:#ffe2a0}</style>${BONI_SVG}</svg>\n`;
+  + `<style>.bt-licht{fill:#f7da97}.bt-baum,.bt-raucher,.bt-kaffee,.bt-putzer,.bt-flieger,.bt-schnee,.bt-mehr,.bt-flack{display:none}.bt-warn{fill:#e8463c}.bt-hof{opacity:.22}</style>${tuermeBild("sommer")}${BONI_LEBEN}</svg>\n`;
 // dasselbe ohne die Lichter in Turm B (docs/bilder/kalender-tuerme-b.svg) – für Bilder aus Fenstern, die im Startbild die übrigen Lichter dort ausschalten
 export const TUERME_BILD_B = TUERME_BILD.replace("</style>", ".bt-b .bt-licht{display:none}</style>");
 const regel =(sel, neu = sel) => { const i = BONI_CSS.lastIndexOf(sel + "{"); if (i < 0) throw new Error(`intro-boni.mjs: Regel „${sel}“ fehlt`); return neu + BONI_CSS.slice(i + sel.length, BONI_CSS.indexOf("}", i) + 1); };
 const bewegung = (...namen) => namen.map(n => { const m = new RegExp(`@keyframes ${n}\\{(?:[^{}]*\\{[^{}]*\\})*[^{}]*\\}`).exec(BONI_CSS); if (!m) throw new Error(`intro-boni.mjs: Keyframes „${n}“ fehlen`); return m[0]; }).join("\n");
 export const BONI_BILDER = {
-  putzer: { o: "turm", m: PUTZER, c: [regel('.intro[data-boni~="putzer"] .bt-putzer', ".bt-putzer"), regel(".bt-gondel"), regel(".bt-seil"), ".bt-wisch{transform-box:view-box}" + regel(".bt-wisch"), bewegung("bt-an", "bt-gondel", "bt-seil", "bt-wisch")].join("\n") },
+  putzer: { o: "turm", m: PUTZER, c: [regel(".bt-putzer"), regel(".bt-gondel"), regel(".bt-seil"), ".bt-wisch{transform-box:view-box}" + regel(".bt-wisch"), bewegung("bt-an", "bt-gondel", "bt-seil", "bt-wisch")].join("\n") },
   // Der Flieger mitten im Flug, eingerahmt zusammen mit dem Fenster, aus dem er kommt (unsichtbares Rechteck)
-  flieger: { o: "turm", m: FLIEGER + `<path fill="none" d="${rechteck(FENSTER.x, FENSTER.y, A.cw, A.gh)}"/>`, c: regel('.intro[data-boni~="flieger"] .bt-flieger', ".bt-flieger") + "\n" + bewegung("bt-flieger") },
+  flieger: { o: "turm", m: FLIEGER + `<path fill="none" d="${rechteck(FENSTER.x, FENSTER.y, A.cw, A.gh)}"/>`, c: regel(".bt-flieger") + "\n" + bewegung("bt-flieger") },
 };
 
 // Läuft im Browser: Auf dem Balkon stehen je Aufruf die Raucher oder die Kaffeerunde (?boni=raucher / ?boni=kaffee,
@@ -277,6 +275,8 @@ export function boniSzene(intro, q) {
   const teile = q.has("boni") ? q.get("boni").split(",") : [];
   if (!teile.some(t => t === "raucher" || t === "kaffee" || t === "aus")) teile.push(Math.random() < .5 ? "raucher" : "kaffee");
   intro.dataset.boni = teile.join(" ");
+  // Wer heute nicht auf dem Balkon steht, kommt ganz aus der Seite: Verstecktes rechnete der Browser sonst trotzdem bei jedem Bild mit.
+  ["raucher", "kaffee"].forEach(t => { if (!teile.includes(t)) intro.querySelectorAll(".bt-" + t).forEach(x => x.remove()); });
 }
 
 // Maße der Türme für die Fundstücke (werkzeuge/funde/tuerme.mjs)

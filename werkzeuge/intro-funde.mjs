@@ -2,13 +2,16 @@
 // Fundstücke des Tages: kleine Überraschungen im Intro (Leute am Ufer, Tiere, Boote, Dinge am Himmel, an den Türmen,
 // auf dem Zeitungsblatt …). Jeden Tag erscheinen zwei bis vier davon – für alle dieselben, passend zu Jahreszeit,
 // Wetter und Wochentag. Die Zeichnungen stehen in werkzeuge/funde/*.mjs (Regeln dort in LIES-MICH.md).
-//   node werkzeuge/intro-funde.mjs               → schreibt docs/intro-funde.js (wird vom Intro nachgeladen)
+//   node werkzeuge/intro-funde.mjs               → schreibt docs/intro-funde.js (Auswahl, Plan und gemeinsame Regeln; wird vom Intro nachgeladen),
+//                                                  docs/funde/<name>.js (je Stück seine Zeichnung – das Startbild lädt nur die des Tages) und
+//                                                  docs/funde/monat-01.js … (dieselben Zeichnungen gebündelt für den Fundstück-Kalender)
 //   node werkzeuge/intro-funde.mjs --nur=ufer    → schreibt docs/_funde-ufer.js (Entwurf, im Browser mit ?fq=ufer)
 //   node werkzeuge/intro-funde.mjs --nur=ufer --blatt=1  → Prüfblatt docs/_blatt-ufer.html (alle Stücke des Moduls groß nebeneinander)
 //   node werkzeuge/intro-funde.mjs --liste       → zeigt alle Fundstücke; --plan=2027-03 zeigt, was an welchem Tag erscheint
 // Danach node werkzeuge/intro-einbauen.mjs (trägt die neue Fassung in die Seite ein).
 // Im Browser: ?fund=name,name zeigt bestimmte, ?fund=aus keine, ?tag=2027-06-18 einen anderen Tag.
-import { writeFileSync, renameSync, existsSync, readFileSync } from "node:fs";
+import { writeFileSync, renameSync, existsSync, readFileSync, mkdirSync, readdirSync, rmSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { CSS_ALLE, BELEGT, MIT, zufall, f, huegelFern } from "./funde/hilfen.mjs";
 import { FLUGZEUG } from "./funde/himmel.mjs";
 import { FEST_BILDER, FEST_CSS } from "./intro-feste.mjs";
@@ -40,6 +43,8 @@ const daten = funde.map(x => {
     if (k.hinter !== undefined && typeof k.hinter !== "string") fehler("kalender.hinter: SVG-Zeichnung als Text");
     if (k.zeit !== undefined && !(k.zeit >= 0 && k.zeit <= 60)) fehler("kalender.zeit: Sekunde zwischen 0 und 60");
     if (k.ort && !ORTE.includes(k.ort)) fehler(`kalender.ort: unbekannter Ort ${k.ort}`); }
+  const boni = x.ort === "boni" ? BONI_BILDER[x.dazu[0]] : null; if (x.ort === "boni" && !boni) fehler(`keine Turm-Szene „${x.dazu[0]}“ in intro-boni.mjs`);
+  if (boni) return { n: x.n, o: boni.o, p: [].concat(x.platz), z: x.zeit || "fshw", w: x.wetter || "sb", t: x.tage || "1234567", s: x.stufe || 1, a: 0, m: boni.m, c: boni.c, x: 0, sp: 0 };
   return { n: x.n, o: x.ort, p: [].concat(x.platz), z: x.zeit || "fshw", w: x.wetter || "sb", t: x.tage || "1234567", s: x.stufe || 1, a: x.am ? [].concat(x.am) : 0,
     m: x.bild || "", c: (x.css || "").trim(), x: x.dazu || 0, sp: x.spiegeln ? 1 : 0 };
 });
@@ -103,8 +108,16 @@ if (!nur) {
 // ---- Jahreskalender: An jedem Werktag (Mo–Fr) des Kalenderjahres erscheint genau ein Fundstück, jedes genau einmal.
 // Feste Tage (am) bleiben fest, Jahreszeiten werden beachtet (das Wetter nicht mehr – der Kalender steht vorher fest);
 // der Rest wird so verteilt, dass gleiche Bereiche und seltene Stücke möglichst weit auseinanderliegen. Seed = Jahr.
+// Der einmal berechnete Plan liegt in werkzeuge/funde/jahresplan-<Jahr>.json und gilt: Was im Kalender schon klebt, bleibt an seinem Tag, auch
+// wenn Stücke umgezeichnet oder anders beschrieben werden. Für ein neues Jahr fehlt die Datei – dann wird gerechnet und gespeichert.
 const KALENDERJAHR = 2027;
 function jahresplan(jahr, liste) {
+  const ablage = new URL(`./funde/jahresplan-${jahr}.json`, import.meta.url), namen = new Set(liste.map(x => x.n));
+  if (existsSync(ablage)) { const plan = JSON.parse(readFileSync(ablage, "utf8")), fremd = Object.entries(plan).filter(([, n]) => !namen.has(n));
+    if (fremd.length) throw new Error(`jahresplan-${jahr}.json nennt Stücke, die es nicht gibt: ${fremd.map(x => x.join(" ")).join(", ")}`); return plan; }
+  const plan = planRechnen(jahr, liste); writeFileSync(ablage, "{\n" + Object.keys(plan).sort().map(d => " " + JSON.stringify(d) + ": " + JSON.stringify(plan[d])).join(",\n") + "\n}\n"); return plan;
+}
+function planRechnen(jahr, liste) {
   const zwei = n => String(n).padStart(2, "0"), tage = [];
   for (let m = 0; m < 12; m++) for (let d = 1; d <= new Date(jahr, m + 1, 0).getDate(); d++) { const wt = new Date(jahr, m, d).getDay();
     if (wt >= 1 && wt <= 5) tage.push({ tag: `${jahr}-${zwei(m + 1)}-${zwei(d)}`, md: `${zwei(m + 1)}-${zwei(d)}`, z: m >= 2 && m <= 4 ? "f" : m >= 5 && m <= 7 ? "s" : m >= 8 && m <= 10 ? "h" : "w", wt, fr13: wt === 5 && d === 13, nr: tage.length }); }
@@ -128,8 +141,12 @@ function jahresplan(jahr, liste) {
 }
 
 // ---- Läuft im Browser ----
-function fundeZeigen(F, CSS, BELEGT, MIT, FLUGZEUG, PLAN) {
-  window.BONI_FUNDSTUECKE = { F, CSS, PLAN };                            // für den Fundstück-Kalender (auch ohne Intro)
+// F: alle Stücke (nur Angaben zur Auswahl, im Entwurfsbau samt Zeichnung m und Regeln c). Die Zeichnung des Tages lädt das Skript nach: docs/funde/<name>.js
+// ruft BONI_FUND(name, zeichnung, regeln). V ist die Fassung für die Adressen.
+function fundeZeigen(F, CSS, BELEGT, MIT, FLUGZEUG, PLAN, V) {
+  window.BONI_FUNDSTUECKE = { F, CSS, PLAN, V };                         // für den Fundstück-Kalender (auch ohne Intro)
+  let setzen = null, fehlen = 0;
+  window.BONI_FUND = (n, m, c) => { const x = F.find(y => y.n === n); if (!x || x.m !== undefined) return; x.m = m; x.c = c; if (setzen && !--fehlen) setzen(); };
   const intro = document.getElementById("intro"); if (!intro || intro.dataset.funde !== undefined) return;
   const q = new URLSearchParams(location.search), D = intro.dataset;
   const tag = D.tag || new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date());
@@ -178,12 +195,13 @@ function fundeZeigen(F, CSS, BELEGT, MIT, FLUGZEUG, PLAN) {
     kann.filter(x => !x.a && x.s === 1 && !wahl.includes(x) && !anDer(x, at - 1)).sort((a, b) => rang(a) - rang(b)).forEach(x => { if (wahl.length < min) nimm(x); });
   }
   D.funde = wahl.map(x => x.n).join(" ");
-  if (wahl.some(x => pl(x).includes("wasser-r"))) intro.classList.add("fu-wasser-r");      // Platz für das Stück: Das Ausflugsschiff bleibt heute im Hafen
+  if (wahl.some(x => pl(x).includes("wasser-r"))) { const s = intro.querySelector(".i-schiff"); if (s) s.remove(); }      // Platz für das Stück: Das Ausflugsschiff bleibt heute im Hafen
   window.BONI_FUNDE = { heute: wahl.map(x => x.n), alle: F.map(x => x.n) };
   if (!wahl.length && !spruch) return;
-  const stil = document.createElement("style"); stil.textContent = CSS + wahl.map(x => x.c).join("\n"); document.head.appendChild(stil);
+  setzen = () => {
+  const stil = document.createElement("style"); stil.textContent = CSS + wahl.map(x => x.c || "").join("\n"); document.head.appendChild(stil);
   const NS = "http://www.w3.org/2000/svg", welt = intro.querySelector(".i-welt"), buehne = intro.querySelector(".intro-buehne"), titel = intro.querySelector(".i-titel");
-  const ZIEL = { stadt: ".i-stadt svg", turm: ".i-stadt .bt", ufer: ".i-ufer svg", wasser: ".i-boden svg", huegel: ".i-huegel2 svg", ferne: ".i-huegel svg", fern: ".i-fern svg" };
+  const LAGEN = ["stadt", "turm", "ufer", "wasser", "huegel", "ferne", "fern"];      // liegen als eigene Zeichnung über dem Bild der Lage (BONI_LEBEN im Intro)
   const amTitel = [], GROSS = { ufer: 1.3, wasser: 1.3 }, MITTE = { "ufer-l1": 537, "ufer-l2": 562, "ufer-r1": 717, "ufer-r2": 743, "wasser-l": 548, "wasser-r": 736 };
   // Ins Bild rücken: Auf schmalen Bildschirmen (Handy, Hochformat) liegt ein Teil der Plätze am Ufer und auf dem Wasser
   // außerhalb des Fensters. Was dort steht oder hin- und hergeht, rückt dann gerade so weit zur Mitte, dass es ganz zu
@@ -191,22 +209,21 @@ function fundeZeigen(F, CSS, BELEGT, MIT, FLUGZEUG, PLAN) {
   const ruecker = [];
   const ruecken = () => { const nah = parseFloat(getComputedStyle(intro).getPropertyValue("--nah")) || 1;
     ruecker.forEach(r => { const svg = r.g.ownerSVGElement, breite = parseFloat(getComputedStyle(svg).width) || 0; if (!breite) return;
-      const k = breite / 1280 * (r.ufer ? nah : 1), halb = innerWidth / 2 / k, rand = r.ufer ? 4.5 : 5;
+      const k = breite / 1280, halb = innerWidth / 2 / k, rand = r.ufer ? 4.5 : 5;
       let a = r.von, b = r.bis; if (a === undefined) { let q; try { q = r.innen.getBBox(); } catch (e) { return; } if (!q.width) return; a = r.cx + (q.x - r.cx) * r.k; b = r.cx + (q.x + q.width - r.cx) * r.k; }
       if (r.g.hasAttribute("transform")) { const t = a; a = 1280 - b; b = 1280 - t; }                 // gespiegelt
       const links = (a + b) / 2 < 640, frei = r.ufer ? (links ? [640 - halb + rand, 638 - 31 / nah] : [642 + 35 / nah, 640 + halb - rand]) : [640 - halb + rand, 640 + halb - rand];
       let d = 0; if (a < 640 - halb + rand || b > 640 + halb - rand) d = b - a > frei[1] - frei[0] ? (frei[0] + frei[1]) / 2 - (a + b) / 2 : a < frei[0] ? frei[0] - a : b > frei[1] ? frei[1] - b : 0;
       r.innen.setAttribute("transform", "translate(" + ((r.g.hasAttribute("transform") ? -d : d) / r.k).toFixed(2) + " 0)"); }); };
   wahl.forEach(x => {
-    if (x.o === "fest") { D.fest = ((D.fest || "") + " " + x.x.join(" ")).trim(); return; }
-    if (x.o === "boni") { D.boni = ((D.boni || "") + " " + x.x.join(" ")).trim(); return; }
-    if (ZIEL[x.o]) { const g = document.createElementNS(NS, "g"); g.setAttribute("class", "fu fu-" + x.n); const innen = '<g class="fu-rueck">' + (x.dx ? '<g transform="translate(' + x.dx + ' 0)">' + x.m + "</g>" : x.m) + "</g>", k = GROSS[x.o];
+    if (x.o === "fest") { D.fest = ((D.fest || "") + " " + x.x.join(" ")).trim(); if (window.BONI_FEST) window.BONI_FEST(); return; }
+    if (LAGEN.includes(x.o)) { const g = document.createElementNS(NS, "g"); g.setAttribute("class", "fu fu-" + x.n); const innen = '<g class="fu-rueck">' + (x.dx ? '<g transform="translate(' + x.dx + ' 0)">' + x.m + "</g>" : x.m) + "</g>", k = GROSS[x.o];
       // Vordergrund größer: um den Standpunkt des Stücks (Platzmitte, Boden bzw. Wasserlinie), damit nichts verrutscht.
       // Was hin- und hergeht, wird um die Mitte seiner Strecke vergrößert (sonst wandert die Strecke nach außen).
       const hh = /fu-hinher"[^>]*--a:([-0-9.]+)px;--b:([-0-9.]+)px/.exec(x.m), strecke = hh && [+hh[1], +hh[2]].sort((a, b) => a - b);
       const cx = k ? x.dx || (strecke ? (strecke[0] + strecke[1]) / 2 : MITTE[pl(x)[0]] || 640) : 0;
       if (k) { const cy = x.o === "ufer" ? 58.4 : 0; g.innerHTML = '<g transform="translate(' + (cx * (1 - k)).toFixed(2) + " " + (cy * (1 - k)).toFixed(2) + ") scale(" + k + ')">' + innen + "</g>"; } else g.innerHTML = innen;
-      if (x.gespiegelt) g.setAttribute("transform", "translate(1280 0) scale(-1 1)"); intro.querySelector(ZIEL[x.o]).appendChild(g);
+      if (x.gespiegelt) g.setAttribute("transform", "translate(1280 0) scale(-1 1)"); window.BONI_LEBEN(x.o).appendChild(g);
       if (k && !/fu-fahrt/.test(x.m)) { const r = { g, innen: g.querySelector(".fu-rueck"), ufer: x.o === "ufer", k, cx };
         if (strecke) { let q = { x: -8, width: 16 }; try { q = g.querySelector(".fu-hinher").getBBox(); } catch (e) { /* noch nicht gezeichnet */ } const w = Math.max(Math.abs(q.x), Math.abs(q.x + q.width)), ab = x.dx || 0;      // mit Platz (dx) zählt die Strecke ab dem Platz
           r.von = cx + (ab + strecke[0] - w - cx) * k; r.bis = cx + (ab + strecke[1] + w - cx) * k; }
@@ -244,6 +261,9 @@ function fundeZeigen(F, CSS, BELEGT, MIT, FLUGZEUG, PLAN) {
   const heften = () => { const fs = parseFloat(getComputedStyle(titel).fontSize), bs = titel.querySelectorAll("i");
     amTitel.forEach(([d, nr]) => { const b = bs[nr]; if (!b) return; d.style.setProperty("--tl", ((b.offsetLeft + b.offsetWidth / 2) / fs).toFixed(3) + "em"); d.style.setProperty("--tt", (b.offsetTop / fs).toFixed(3) + "em"); d.style.setProperty("--tb", (b.offsetWidth / fs).toFixed(3) + "em"); d.style.setProperty("--tw", (titel.offsetWidth / fs).toFixed(3) + "em"); }); };
   if (amTitel.length) { heften(); addEventListener("resize", heften); addEventListener("load", heften); if (document.fonts && document.fonts.ready) document.fonts.ready.then(heften); }
+  };
+  const ohne = wahl.filter(x => x.o !== "fest" && x.m === undefined); fehlen = ohne.length;
+  if (!fehlen) setzen(); else ohne.forEach(x => window.BONI_NACHLADEN("funde/" + x.n + ".js?v=" + V));
 }
 
 // ---- Ausgabe ----
@@ -280,14 +300,27 @@ addEventListener("load", () => { for (const a of document.getAnimations()) { a.p
     const tag = `${j}-${String(mo).padStart(2, "0")}-${String(d).padStart(2, "0")}`, ds = { tag, zeit: mo >= 3 && mo <= 5 ? "fruehling" : mo >= 6 && mo <= 8 ? "sommer" : mo >= 9 && mo <= 11 ? "herbst" : "winter", wetter, fest: "" };
     globalThis.window = {}; globalThis.location = { search: "" };
     globalThis.document = { getElementById: () => ({ dataset: ds, querySelector: () => null }), createElement: () => { throw 0; } };
-    try { fundeZeigen(daten, "", BELEGT, MIT, "", nur ? null : jahresplan(KALENDERJAHR, daten)); } catch { /* ohne Browser endet der Lauf nach der Auswahl */ }
+    try { fundeZeigen(daten, "", BELEGT, MIT, "", nur ? null : jahresplan(KALENDERJAHR, daten), ""); } catch { /* ohne Browser endet der Lauf nach der Auswahl */ }
     console.log(tag, ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][new Date(j, mo - 1, d).getDay()], ds.funde);
   }
 } else {
-  const js = `/* Mainzer Boniblatt – Fundstücke des Tages. Erzeugt von werkzeuge/intro-funde.mjs, nicht von Hand ändern. */\n(${fundeZeigen.toString()})(${JSON.stringify(daten)},${JSON.stringify(CSS_ALLE.trim())},${JSON.stringify(BELEGT)},${JSON.stringify(MIT)},${JSON.stringify(FLUGZEUG)},${JSON.stringify(nur ? null : jahresplan(KALENDERJAHR, daten))});\n`;
-  const ziel = nur ? `docs/_funde-${nur}.js` : "docs/intro-funde.js";
-  writeFileSync(ziel + ".neu", js); renameSync(ziel + ".neu", ziel);
-  console.log(`${ziel}: ${daten.length} Fundstücke, ${js.length} Zeichen`);
+  const schreibe = (datei, inhalt) => { if (existsSync(datei) && readFileSync(datei, "utf8") === inhalt) return; writeFileSync(datei + ".neu", inhalt); renameSync(datei + ".neu", datei); };
+  const plan = nur ? null : jahresplan(KALENDERJAHR, daten), stueck = x => `BONI_FUND(${JSON.stringify(x.n)},${JSON.stringify(x.m)},${JSON.stringify(x.c)});\n`;
+  const fassung = createHash("sha1").update(daten.map(stueck).join("")).digest("hex").slice(0, 8);
+  // Entwurf (--nur=…): alles in einer Datei; sonst nur die Angaben zur Auswahl, die Zeichnungen stehen einzeln in docs/funde/
+  const angaben = nur ? daten : daten.map(({ m, c, ...x }) => x);
+  const js = `/* Mainzer Boniblatt – Fundstücke des Tages. Erzeugt von werkzeuge/intro-funde.mjs, nicht von Hand ändern. */\n(${fundeZeigen.toString()})(${JSON.stringify(angaben)},${JSON.stringify(CSS_ALLE.trim())},${JSON.stringify(BELEGT)},${JSON.stringify(MIT)},${JSON.stringify(FLUGZEUG)},${JSON.stringify(plan)},${JSON.stringify(fassung)});\n`;
+  schreibe(nur ? `docs/_funde-${nur}.js` : "docs/intro-funde.js", js);
+  console.log(`${nur ? `docs/_funde-${nur}.js` : "docs/intro-funde.js"}: ${daten.length} Fundstücke, ${js.length} Zeichen`);
+  if (!nur) {
+    mkdirSync("docs/funde", { recursive: true });
+    const dateien = new Map(daten.filter(x => x.o !== "fest").map(x => [x.n + ".js", stueck(x)]));
+    for (let m = 1; m <= 12; m++) { const mm = String(m).padStart(2, "0"), namen = new Set(Object.entries(plan).filter(([t]) => t.slice(5, 7) === mm).map(([, n]) => n)); dateien.set(`monat-${mm}.js`, daten.filter(x => namen.has(x.n)).map(stueck).join("")); }
+    for (const d of readdirSync("docs/funde")) if (!dateien.has(d)) rmSync("docs/funde/" + d);
+    for (const [d, t] of dateien) schreibe("docs/funde/" + d, t);
+    const gr = [...dateien].filter(([d]) => !d.startsWith("monat-")).map(([d, t]) => [d, t.length]).sort((a, b) => b[1] - a[1]);
+    console.log(`docs/funde/: ${gr.length} Zeichnungen, im Mittel ${(gr.reduce((a, x) => a + x[1], 0) / gr.length / 1024).toFixed(1)} KB, größte ${gr.slice(0, 3).map(x => x[0] + " " + (x[1] / 1024).toFixed(1)).join(", ")}`);
+  }
   if (!nur) {                                                      // nur zum vollständigen Bau: Bilder für den Fundstück-Kalender
     // H: der ferne Hügel (x 600…780) als Umriss – Hintergrund der Stücke dort (Schafe, Hirsch, Windräder …)
     const H = "M600 61" + Array.from({ length: 91 }, (_, i) => `L${600 + i * 2} ${f(huegelFern(600 + i * 2))}`).join("") + "L780 61Z";

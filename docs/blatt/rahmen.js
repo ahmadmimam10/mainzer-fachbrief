@@ -28,8 +28,9 @@
 @keyframes ug-kommt{from{opacity:0;translate:0 14px}}
 .logo-rahmen{position:relative;display:inline-block;flex:none;line-height:0;vertical-align:baseline}.logo-rahmen>img{display:block}
 .logo-licht{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.logo-licht rect{fill:#f6eedd;transition:fill 2.6s ease}
-.logo-licht rect.aus{fill:#57524d}.logo-licht.sofort rect{transition:none}`;
+/* Jedes Fenster: dunkle Scheibe, darüber das Licht. An und aus geht es über die Deckkraft – das macht die Grafikkarte allein (ein Farbwechsel ließe den Browser dauernd mitrechnen). */
+.logo-licht path{fill:#57524d}.logo-licht rect{fill:#f6eedd;transition:opacity 2.6s ease}
+.logo-licht rect.aus{opacity:0}.logo-licht.sofort rect,html.intro-vorn .logo-licht rect{transition:none}`;   // solange das Startbild vorn ist, sieht man das kleine Logo nicht
   d.head.appendChild(stil);
 
   // ---------- 1. Seitenwechsel ----------
@@ -91,7 +92,7 @@
   function kopfLogo(bild) {
     let r = bild.parentNode; if (!r.classList.contains("logo-rahmen")) { r = d.createElement("span"); r.className = "logo-rahmen"; bild.replaceWith(r); r.appendChild(bild); }
     if (r.querySelector(".logo-licht")) return;
-    r.insertAdjacentHTML("beforeend", `<svg class="logo-licht sofort" viewBox="0 0 128 128" aria-hidden="true"><g transform="translate(1.662 -1.801) scale(.100375)">${Array.from({ length: N }, (_, i) => `<rect x="${800.2 + i % 3 * 46}" y="${(68.2 + Math.floor(i / 3) * 63.4).toFixed(1)}" width="35.6" height="39.6"/>`).join("")}</g></svg>`);
+    r.insertAdjacentHTML("beforeend", `<svg class="logo-licht sofort" viewBox="0 0 128 128" aria-hidden="true"><g transform="translate(1.662 -1.801) scale(.100375)"><path d="${Array.from({ length: N }, (_, i) => `M${800.2 + i % 3 * 46} ${(68.2 + Math.floor(i / 3) * 63.4).toFixed(1)}h35.6v39.6h-35.6Z`).join("")}"/>${Array.from({ length: N }, (_, i) => `<rect x="${800.2 + i % 3 * 46}" y="${(68.2 + Math.floor(i / 3) * 63.4).toFixed(1)}" width="35.6" height="39.6"/>`).join("")}</g></svg>`);
     const licht = r.lastChild, scheiben = [...licht.querySelectorAll("rect")];
     melden((i, z) => scheiben[i].classList.toggle("aus", !z));
     requestAnimationFrame(() => requestAnimationFrame(() => licht.classList.remove("sofort")));
