@@ -28,20 +28,21 @@ const lichterkette = (() => {
   const mast = `<g id="${id}m">${boden(1.5)}${P("M-.2-.8L-.14-10.7H.14L.2-.8Z", "#c29a6c")}${P("M-.2-.8L-.14-10.7H-.02V-.8Z", "#94714c")}${P(kreis(0, -10.85, .24), "#d8b255")}${P(re(-.2, -10.32, .4, .2), "#5b6660")}<g transform="scale(1.22)">`
     // Fass: Dauben, zwei Reifen, oben Grün
     + P("M-.95-1.6Q-.8-2.1-.4-1.95Q-.1-2.35 .25-1.98Q.7-2.15 .95-1.6Z", "#7f9d6a") + P("M-.1-1.6Q.3-2.2 .55-1.9Q.9-1.95 .95-1.6Z", "#a5bd86") + P("M-1-1.62H1Q1.22-.8 .92 0H-.92Q-1.22-.8-1-1.62Z", "#b88655") + P("M-1-1.62H-.45Q-.58-.8-.4 0H-.92Q-1.22-.8-1-1.62Z", "#8f653e") + P("M.5-1.62H1Q1.22-.8 .92 0H.5Q.66-.8 .5-1.62Z", "#cfa06c") + P("M-1.05-1.38H1.05L1.08-1.16H-1.08ZM-1.06-.46H1.06L1.02-.24H-1.02Z", "#6d6f70") + "</g></g>";
-  const links = [339.5, 369, 398.5, 428, 457.5, 487, 516.5, 546, 575.5], rechts = [704.5, 729, 753.5, 778, 807.5, 837, 866.5, 896, 925.5];
-  const felder = [...links.map(x => [x, 0]), [675, 0], ...rechts.slice(0, 3).map(x => [x, 1]), ...rechts.slice(3).map(x => [x, 0])];
-  const use = (n, x, s) => `<use href="#${id}${n}" transform="translate(${x})${s ? " scale(-1 1)" : ""}"/>`;
-  // Wo Tannenbaum oder Riesenrad stehen, macht die Kette Platz (Klassen …-baum, …-rad)
-  const platz = x => x === 546 ? `f-lichterkette-baum` : x === 729 || x === 753.5 ? "f-lichterkette-rad" : "", huelle = (x, t) => platz(x) ? `<g class="${platz(x)}">${t}</g>` : t;
+  // Sechs Gruppen, damit die Kette Platz machen kann (Regeln bei den Motiven): l = links, rad = die Lücke vor dem Logo (Tannenbaum, Riesenrad), dom = der Mast rechts am
+  // Logo, nah = die Felder daneben, mann = das Feld des Schneemanns, r = rechts. Zum Logo hin laufen die Felder dahinter weiter. Steht der Schneemann da, rückt „nah“ zum
+  // Logo und hängt dort an der Spitze des kleinen Domturms. Kein Mast steht in einem festen Uferplatz der Fundstücke (Mitte 537, 562, 717, 743; nur neben dem Riesenrad).
+  const masten = [...[339.5, 369, 398.5, 428, 457.5, 487, 516.5, 546, 575.5].map(x => ["l", x]), ["rad", 605], ["dom", 675], ["nah", 704.5], ...[729, 753.5, 778, 807.5, 837, 866.5, 896, 925.5, 955].map(x => ["r", x])];
+  const felder = [...[339.5, 369, 398.5, 428, 457.5, 487, 516.5, 546].map(x => ["l", x, 0]), ["rad", 575.5, 0], ["rad", 605, 0], ["nah", 645.5, 0], ["nah", 675, 0], ["mann", 704.5, 1], ["r", 729, 1], ["r", 753.5, 1], ...[778, 807.5, 837, 866.5, 896, 925.5].map(x => ["r", x, 0])];
+  const use = (n, x, s) => `<use href="#${id}${n}" transform="translate(${x})${s ? " scale(-1 1)" : ""}"/>`, gruppe = (kl, t) => `<g class="${id}${kl}">${t}</g>`, gruppen = inhalt => ["l", "rad", "dom", "nah", "mann", "r"].map(kl => { const t = inhalt(kl); return t && gruppe(kl, t); }).join("");
   const [bx, by] = punkt(29.5, 3), spatz = (dx, s) => { const t = (bx + dx) / 29.5; return am(516.5 + bx + dx, -HOCH + 4 * t * (1 - t) * HANG - .04, .82, vogel({ s, farbe: "#8d6f55", bauch: "#dccfbd", schnabel: "#6a5f58" })); };
   return `<g class="f f-lichterkette"><defs><radialGradient id="${id}s"><stop offset="0" stop-color="#ffd98a" stop-opacity=".75"/><stop offset=".4" stop-color="#ffdb95" stop-opacity=".28"/><stop offset="1" stop-color="#ffe3ad" stop-opacity="0"/></radialGradient>${feld(LANG[0], "a")}${feld(LANG[1], "b")}${mast}</defs><g transform="translate(0 ${FUSS})">`
-    + links.map(x => use("m", x)).join("") + rechts.map(x => x === 753.5 ? huelle(x, use("m", x, 1)) : use("m", x, 1)).join("") + use("m", 955, 1)
-    + felder.map(([x, k]) => huelle(x, use("ab"[k], x))).join("")
-    + [0, 1, 2, 3].map(g => `<g class="f-lichterkette-licht" style="animation-delay:${-g * 1.7}s">${felder.map(([x, k], i) => huelle(x, use("ab"[k] + (g + i) % 4, x))).join("")}</g>`).join("")
-    + spatz(-1.15, 1) + `<g class="f-lichterkette-spatz">${spatz(1.5, -1)}</g></g></g>`;
+    + gruppen(kl => masten.map(([g, x]) => g === kl ? use("m", x, x > 640) : "").join("") + felder.map(([g, x, k]) => g === kl ? use("ab"[k], x) : "").join(""))
+    + [0, 1, 2, 3].map(n => `<g class="f-lichterkette-licht" style="animation-delay:${-n * 1.7}s">${gruppen(kl => felder.map(([g, x, k], i) => g === kl ? use("ab"[k] + (n + i) % 4, x) : "").join(""))}</g>`).join("")
+    + gruppe("l", spatz(-1.15, 1) + `<g class="f-lichterkette-spatz">${spatz(1.5, -1)}</g>`) + "</g></g>";
 })();
 
-// ---- Tannenbaum ---- Nordmanntanne aus Zweigreihen, von unten nach oben gelegt; Licht von rechts
+// ---- Tannenbaum ---- Nordmanntanne aus Zweigreihen, von unten nach oben gelegt; Licht von rechts. Steht zwischen Christuskirche und Logo, damit die Kirche mit der
+// Nikolausmütze frei bleibt.
 const GRUEN = ["#2f5a48", "#3d6f56", "#4f8463", "#6b9c76"];
 const tanne = (reihen, { z = zufall(7), schnee = true } = {}) => reihen.map(([y, w, l, n, auf = 62]) => { const t = [[], [], [], []], sch = [];
   for (let i = 0; i < n; i++) { const q = i % 2 ? 1 - (i >> 1) * 2 / (n - 1) : -1 + (i >> 1) * 2 / (n - 1);   // von außen nach innen
@@ -59,7 +60,7 @@ const tannenbaum = (() => {
   const licht = gr.map((g, i) => `<g class="f-tannenbaum-licht" style="animation-delay:${-i * 1.3}s">${g.map(([x, y]) => `<circle cx="${f(x)}" cy="${f(y)}" r="1.05" fill="url(#f-tannenbaum-s)"/>`).join("")}</g>`).join("") + P(gr.flat().map(([x, y]) => kreis(x, y, .27)).join(""), "#fff1c9");
   const stern = (r, r2) => "M" + Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r2 : r; return `${f(Math.cos(a) * q)} ${f(Math.sin(a) * q)}`; }).join("L") + "Z";
   const halb = [0, 1, 2, 3, 4].map(i => { const a = -Math.PI / 2 + i * 2 * Math.PI / 5, b = a - Math.PI / 5; return `M0 0L${f(Math.cos(a) * 1.9)} ${f(Math.sin(a) * 1.9)}L${f(Math.cos(b) * .82)} ${f(Math.sin(b) * .82)}Z`; }).join("");
-  return `<g class="f f-tannenbaum" transform="translate(556 ${FUSS})"><defs><radialGradient id="f-tannenbaum-s"><stop offset="0" stop-color="#ffe09a" stop-opacity=".9"/><stop offset="1" stop-color="#ffdf9c" stop-opacity="0"/></radialGradient></defs>${boden(8.6)}`
+  return `<g class="f f-tannenbaum" transform="translate(587 ${FUSS})"><defs><radialGradient id="f-tannenbaum-s"><stop offset="0" stop-color="#ffe09a" stop-opacity=".9"/><stop offset="1" stop-color="#ffdf9c" stop-opacity="0"/></radialGradient></defs>${boden(8.6)}`
     + P("M-.75-3.4H.75L.95 0H-.95Z", "#7b5b43") + P("M-.75-3.4H-.1L-.15 0H-.95Z", "#5d4433")
     + P("M0-20.6L-1.2-17.5L-3.4-11.5L-6.4-2.9Q0-1.6 6.4-2.9L3.4-11.5L1.3-17.5Z", "#2c5343") + P(zweig(0, -19.4, 180, 2.7, .55) + zweig(0, -21.3, 0, 2.2, .62), GRUEN[2]) + tanne(reihen) + licht
     + [[-4.9, -4.1, .56, "#b93a42"], [2.5, -4.9, .58, "#d9b257"], [6, -3.9, .54, "#b93a42"], [3.9, -8.4, .5, "#b93a42"], [-3.4, -11, .48, "#d9b257"], [.6, -11.3, .5, "#b93a42"], [-1.3, -14.6, .42, "#b93a42"]].map(a => kugel(...a)).join("") + [[-2.2, -7.7, 1, -10], [1.6, -15.6, .82, 12]].map(b => brezel(...b)).join("")
@@ -89,7 +90,7 @@ const maibaum = (() => {
   const reihen = [[-14.9, "weck", "worscht"], [-11.2, "woi", "buch"], [-7.5, "fisch", "rad"]];
   const H = { s: -1, haut: "#e3b48f", haar: "#8d8781", kopf: "hut", hut: "#6f7f5f", bart: "kurz" }, KOPF = kopfbild({ ...H, x: -.08, y: -4.66, band: "#7d6a58" }), zu = KOPF.replace(/<path fill="#3d3934" d="[^"]*"\/>/, S("M-.56-4.62Q-.44-4.54-.33-4.62", TINTE, .07));
   const wache = figur({ ...H, mantel: "#7d6a58", hose: "#4f5664", sitzen: true, schatten: false, armV: [-.95, -2.5], armH: [-1.1, -2.42] }), nickt = wache.replace(KOPF, dreh("f-maibaum-nickt", 0, -4.05, zu));
-  return `<g class="f f-maibaum" transform="translate(556 ${FUSS})">${boden(2.4)}`
+  return `<g class="f f-maibaum" transform="translate(578 ${FUSS})">${boden(2.4)}`
     + `<g class="f-maibaum-kranz">${[[-3.1, 4.6, "#d9b257"], [0, 5, "#f4ece0"], [3.1, 4.5, "#f4ece0"]].map(([x, l, c], i) => flatter(x, -21.6, l, imSchatten(c, .1), i + 3)).join("")}<g transform="translate(0 -21)">${kranz(180, 360, 13, ["#48745a", "#54825f"])}</g></g>`
     + P(poly([-.5, 0], [-.28, -26.5], [.28, -26.5], [.5, 0]), HOLZ) + P(band, "#c5404a") + P(poly([-.5, 0], [-.28, -26.5], [-.1, -26.5], [-.16, 0]), "#5a4650", ".24")
     + `<g transform="translate(0 -25.4)">${P("M0-5.4L-.9-2.4L-1.5-.3H1.5L.9-2.4Z", "#2c5343")}${P(zweig(0, -4, 180, 2, .36) + zweig(0, -5, 0, 1.5, .4, 2), GRUEN[2])}${tanne([[-.9, 1.9, 2.1, 5], [-2.2, 1.5, 1.8, 5], [-3.4, .95, 1.5, 5, 50], [-4.5, .4, 1.2, 3, 42]], { schnee: false })}</g>`
@@ -103,9 +104,9 @@ const maibaum = (() => {
 })();
 
 // ---- Riesenrad ---- acht Gondeln mit Fahrgästen in richtiger Größe. Das Rad dreht, hält zum Einsteigen und dreht weiter; die Gondeln drehen gegen und pendeln
-// beim Anhalten kurz nach. Licht von links.
+// beim Anhalten kurz nach. Gezeichnet mit Licht von links und gespiegelt zwischen Christuskirche und Logo gestellt (am Handy bleibt rechts und links ein Spalt).
 const riesenrad = (() => {
-  const cx = 754, cy = 40.1, r = 12.3, g = "f-riesenrad-", STAHL = ["#71818f", "#93a3ae", "#bcc8ce"], pt = (w, q) => [f(Math.cos(w) * q), f(Math.sin(w) * q)];
+  const cx = 578, mass = .96, cy = 40.1, r = 12.3, g = "f-riesenrad-", STAHL = ["#71818f", "#93a3ae", "#bcc8ce"], pt = (w, q) => [f(Math.cos(w) * q), f(Math.sin(w) * q)];
   // kleine Fahrgäste: Kopf im Profil, Schultern. s = Blickrichtung
   const HAAR = { kurz: "M-.5.12C-.72-.55-.3-.78.1-.74.46-.74.56-.5.5-.3.2-.42.06-.26.02.02L-.18.06Z", lang: "M-.42.95C-.8.5-.74-.74.06-.76.5-.76.58-.48.5-.3.2-.42.08-.2.06.1Q.06.6-.02.95Z", hut: "M-.84-.3Q-.5-.34-.48-.5-.48-1 .04-1T.56-.5Q.6-.36.92-.34.7-.14.04-.2-.6-.14-.84-.3Z", muetze: "M-.58-.16C-.64-.66-.34-.86.04-.86S.64-.6.56-.22Q0-.36-.58-.16ZM-.14-.9a.18.18 0 1 0 .36 0 .18.18 0 1 0-.36 0Z", dutt: "M-.5.12C-.72-.55-.3-.78.1-.74.46-.74.56-.5.5-.3.2-.42.06-.26.02.02L-.18.06ZM-.8-.62a.3.3 0 1 0 .6 0 .3.3 0 1 0-.6 0Z" };
   const gast = (x, s, pulli, haar, art, { haut = "#e8c9a8", k = 1, mehr = "" } = {}) => `<g transform="translate(${x} ${f(2.42 + (1 - k) * 1.1)}) scale(${f(s * .92 * k)} ${f(.92 * k)})">${P("M-.78 1.4Q-.8.66-.2.56H.22Q.76.66.78 1.4Z", pulli)}${P(`M${s > 0 ? "" : "-"}.2.56Q${s > 0 ? "" : "-"}.76.66 ${s > 0 ? "" : "-"}.78 1.4H${s > 0 ? "" : "-"}.34Q${s > 0 ? "" : "-"}.5.8 ${s > 0 ? "" : "-"}.2.56Z`, imSchatten(pulli, .2))}${P("M-.52-.1C-.5-.7.48-.72.5-.16L.68.1.54.18Q.56.56.26.58L.2.78H-.22L-.2.42Q-.5.3-.52-.1Z", haut)}${P(HAAR[art], haar)}${P(kreis(.32, -.02, .075, .1), TINTE)}${mehr}</g>`;
@@ -130,7 +131,7 @@ const riesenrad = (() => {
   const bock = (x, hell, dunkel, w) => S(`M0 0L${-x} 17.5M0 0L${x} 17.5`, dunkel, w) + S(`M${-.14} 0L${-x - .14} 17.5M${-.14} 0L${x - .14} 17.5`, hell, f(w * .42));
   const junge = am(-8.6, 18.3, .86, `<g class="${g}reckt">${figur({ s: 1, mantel: "#d9a24f", hose: "#56657e", haar: "#8a5a34", schuh: "#a8464a", schatten: false, armV: [.52, -2.3] })}</g>`);
   return `<g class="f f-riesenrad"><defs><g id="${g}h">${P("M-1.95 1.4H1.95V3.3H-1.95Z", "#6b6672", ".13")}${S("M0-.1V.5M-1.75 1.4V3.3M1.75 1.4V3.3", STAHL[0], .2)}</g><g id="${g}w"><path d="M-2.15 3.1H2.15Q2.1 4.75 1.1 4.75H-1.1Q-2.1 4.75-2.15 3.1Z"/>${P("M2.15 3.1Q2.1 4.75 1.1 4.75H-1.1Q-1.7 4.75-1.95 4.2Q1.2 4.5 1.3 3.1Z", "#2b2340", ".2")}${P("M-2.32 2.95H2.32V3.3H-2.32Z", "#fbf5e9")}${P("M1.2 2.95H2.32V3.3H1.2ZM-2.32 3.2H2.32V3.3H-2.32Z", "#2b2340", ".17")}${S("M-1.5 3.75Q0 4.3 1.5 3.75", "#fbf5e9", .16, ".75")}</g><g id="${g}d">${P("M.15.4L.42.4L2.35 1.35Q1.9 1.95 1.4 1.35Z", "#2b2340", ".17")}${P(kreis(0, .28, .32), "#d9b257")}</g></defs>`
-    + `<g transform="translate(${cx} ${cy})">${boden(9).replace("cy=\"0\"", `cy="${f(FUSS - cy)}"`)}`
+    + `<g transform="translate(${cx} ${f(FUSS - (FUSS - cy) * mass)}) scale(${-mass} ${mass})">${boden(9).replace("cy=\"0\"", `cy="${f(FUSS - cy)}"`)}`
     + bock(5.4, STAHL[1], STAHL[0], .5) + S("M-3.4 11H3.4M-4.6 15H4.6", STAHL[0], .2)
     + `<g class="${g}rad">${S(speichen, STAHL[1], .17)}${S(zick, STAHL[1], .15)}${S(kreis(0, 0, r), STAHL[0], .5)}${S(kreis(0, 0, r), STAHL[2], .17)}${S(kreis(0, 0, r - 1.55), STAHL[0], .28)}${S(kreis(0, 0, 4.6), STAHL[1], .2)}${zwei}${reihe(8, gondel)}</g>`
     // vorderer Bock, Nabe mit der halben Sonne, Podest
@@ -182,16 +183,17 @@ const schultuete = (() => {
 export default {
   lichterkette: { wo: "ufer", teile: [lichterkette], css: `.f-lichterkette-licht{animation:f-lichterkette-licht 3.4s ease-in-out infinite alternate}
 .f-lichterkette-spatz{animation:f-lichterkette-spatz 9s ease-in-out infinite}
+.intro[data-fest~="schneemann"] .f-lichterkette-mann,.intro[data-fest~="schneemann"] .f-lichterkette-dom{display:none}.intro[data-fest~="schneemann"] .f-lichterkette-nah{transform:translateX(-10px)}
 @keyframes f-lichterkette-licht{0%,20%{opacity:.5}80%,100%{opacity:1}}
 @keyframes f-lichterkette-spatz{0%,30%{transform:translate(.9px,-.08px)}33%{transform:translate(.45px,-.5px)}36%,86%{transform:translate(0,0)}89%{transform:translate(.45px,-.5px)}92%,100%{transform:translate(.9px,-.08px)}}` },
-  tannenbaum: { wo: "ufer", teile: [tannenbaum], css: `.intro[data-fest~="tannenbaum"] .f-lichterkette-baum{display:none}
+  tannenbaum: { wo: "ufer", teile: [tannenbaum], css: `.intro[data-fest~="tannenbaum"] .f-lichterkette-rad{display:none}
 .f-tannenbaum-licht{animation:f-tannenbaum-licht 2.8s ease-in-out infinite alternate}
 @keyframes f-tannenbaum-licht{0%,15%{opacity:.4}85%,100%{opacity:1}}` },
   maibaum: { wo: "ufer", teile: [maibaum], css: `.f-maibaum-band{transform-box:view-box;animation:f-maibaum-band 2.9s ease-in-out infinite alternate}
 .f-maibaum-nickt{animation:f-maibaum-nickt 7s ease-in-out infinite}
 @keyframes f-maibaum-band{from{transform:rotate(-3deg) skewX(-3deg)}to{transform:rotate(8deg) skewX(5deg)}}
 @keyframes f-maibaum-nickt{0%,100%{transform:rotate(-8deg)}58%{transform:rotate(-22deg)}72%{transform:rotate(-24deg)}77%{transform:rotate(-2deg)}86%{transform:rotate(-4deg)}}` },
-  riesenrad: { wo: "ufer", teile: [riesenrad], css: `.intro[data-fest~="riesenrad"] .f-lichterkette-rad{display:none}
+  riesenrad: { wo: "ufer", teile: [riesenrad], css: `.intro[data-fest~="riesenrad"] .f-lichterkette-rad{display:none}.intro[data-fest~="riesenrad"] .f-lichterkette-l{transform:translateX(-13.5px)}
 .f-riesenrad-rad,.f-riesenrad-gondel{transform-box:view-box;transform-origin:0 0;animation:f-riesenrad-rad 60s ease-in-out infinite}
 .f-riesenrad-gondel{animation-name:f-riesenrad-gondel}
 .f-riesenrad-licht{animation:f-riesenrad-licht 1.9s ease-in-out infinite alternate}

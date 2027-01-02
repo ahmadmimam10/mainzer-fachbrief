@@ -31,6 +31,9 @@ const GITARRE = "M-1 0C-1-.5-.62-.68-.3-.66C0-.64 .06-.42 .28-.42C.45-.42 .56-.5
 // Weinglas, dessen Wein die Füllfarbe von <use> annimmt
 const GLAS = glas({ wein: "#eed77e" }).replace(' fill="#eed77e"', "").replace(imSchatten("#eed77e", .17), '#3a1030" opacity=".16').replace(misch("#eed77e", "#fff3e2", .28), '#fff3e2" opacity=".3');
 
+// Offene Ringschachtel, Boden bei (x, y): Deckel steht hinten hoch, der Ring funkelt
+const ringkasten = (x, y, g, v = 0) => am(x, y, g, F("M-.3-.3L-.44-.8L.04-.92L.3-.3Z", "#a3415a") + F("M-.2-.32L-.3-.7L0-.78L.18-.32Z", "#f3e4d8") + F("M-.3-.28H.3V0H-.3Z", "#8e2f4a") + F("M-.3-.28H-.18V0H-.3ZM-.3-.08H.3V0H-.3Z", "#6d2138") + L("M-.1-.32a.14 .15 0 1 1 .2 0", "#d9a93e", .08) + funkelstern({ y: -.68, r: .4, farbe: "#fffaf0", blinkt: true, v }));
+
 export default [
   // Angler auf dem Klappstuhl; hinter ihm sitzt jemand, der sich nur für den Eimer interessiert
   { n: "angler", ort: "ufer", platz: "ufer-*", wetter: "sbr",
@@ -49,11 +52,16 @@ export default [
       // Rute: Korkgriff, Rolle, feine Spitze
       + dreh("fu-ang-rute", .5, -2.85, F("M-.3-2.5L-.22-2.36Q2.8-4.5 5.52-5.76L5.5-5.81Q2.7-4.62-.3-2.5Z", "#7a5233") + F("M-.36-2.47L-.22-2.28L1-3.1L.9-3.27Z", "#c99f6c") + F("M-.36-2.47L-.22-2.28L-.06-2.39L-.19-2.58Z", "#56473a")
         + L("M2.2-4.02V-3.86M3.5-4.76V-4.62M4.6-5.34V-5.22", "#56473a", .09) + F(kreis(1.25, -3.02, .27), "#8b949a") + F(kreis(1.25, -3.02, .15), "#dfe4e4") + L("M1.25-3.02L1.5-2.72", "#56473a", .08) + F(kreis(1.53, -2.68, .09), "#56473a")
-        + L("M1.3-3.24Q3.6-4.68 5.5-5.8Q5.66-2 5.55 .2", "#aab3b7", .07)
-        // Das Wasser liegt als eigenes Bild davor und deckt alles unter y = 1 bis 1.2: Zieht der Fisch, ist der Schwimmer weg.
-        + `<g class="fu-ang-pose">` + L("M5.55 .3V.08", "#4a4540", .08) + F("M5.34 .92Q5.3 .28 5.55 .26Q5.8 .28 5.76 .92Z", "#d6243a") + F("M5.34 .92Q5.3 .28 5.55 .26Q5.46 .48 5.49 .92Z", "#a81b30") + F("M5.34 .92H5.76Q5.7 1.26 5.55 1.32Q5.4 1.26 5.34 .92Z", "#fdfcf9") + `</g>`)),
+        + L("M1.3-3.24Q3.6-4.68 5.5-5.8", "#aab3b7", .07))
+      // Die Schnur hängt an der Spitze und wird um genau so viel länger, wie der Schwimmer sinkt. Beides taucht an der Wasserlinie ein (y = 1.26):
+      // Zieht der Fisch, ist der Schwimmer weg. Im Startbild liegt das Wasser als eigenes Bild davor und deckt alles unter y = 1 bis 1.2.
+      + `<clipPath id="fu-ang-w"><path d="M4-9H8V1.26H4Z"/></clipPath><g clip-path="url(#fu-ang-w)">` + dreh("fu-ang-rute", .5, -2.85, dreh("fu-ang-schnur", 5.5, -5.8, L("M5.5-5.8Q5.66-2 5.55 .2", "#aab3b7", .07))
+        + `<g class="fu-ang-pose">` + L("M5.55 .3V.08", "#4a4540", .08) + F("M5.34 .92Q5.3 .28 5.55 .26Q5.8 .28 5.76 .92Z", "#d6243a") + F("M5.34 .92Q5.3 .28 5.55 .26Q5.46 .48 5.49 .92Z", "#a81b30") + F("M5.34 .92H5.76Q5.7 1.26 5.55 1.32Q5.4 1.26 5.34 .92Z", "#fdfcf9") + `</g>`) + `</g>`
+      + F("M5.1 1.28Q5.55 1.2 6 1.28Q5.55 1.35 5.1 1.28Z", "#fff", `opacity=".8"`) + `<path class="fu-ang-ring" fill="#fff" fill-rule="evenodd" d="${kreis(5.4, 1.34, 1.1, .16) + kreis(5.4, 1.33, .96, .11)}"/>`),
     css: `.fu-ang-rute{animation:fu-ang-r 6.5s ease-in-out infinite}@keyframes fu-ang-r{0%,100%{transform:rotate(-.7deg)}30%{transform:rotate(.5deg)}60%{transform:rotate(-.5deg)}72%{transform:rotate(.3deg)}75%{transform:rotate(2.4deg)}78%{transform:rotate(-.3deg)}82%{transform:rotate(3deg)}88%{transform:rotate(-1deg)}}
 .fu-ang-pose{animation:fu-ang-p 6.5s ease-in-out infinite}@keyframes fu-ang-p{0%,72%,92%,100%{transform:translate(0,0)}75%{transform:translate(0,.34px)}78%{transform:translate(0,.04px)}82%{transform:translate(0,.7px)}}
+.fu-ang-schnur{animation:fu-ang-s 6.5s ease-in-out infinite}@keyframes fu-ang-s{0%,72%,92%,100%{transform:scale(1,1)}75%{transform:scale(1,1.0567)}78%{transform:scale(1,1.0067)}82%{transform:scale(1,1.1167)}}
+.fu-ang-ring{transform-box:fill-box;transform-origin:50% 50%;animation:fu-ang-o 6.5s ease-out infinite}@keyframes fu-ang-o{0%,73%{transform:scale(.25);opacity:0}74%{opacity:.95}80%{transform:scale(1.05);opacity:0}80.1%{transform:scale(.25);opacity:0}81%{opacity:.95}93%,100%{transform:scale(1.5);opacity:0}}
 .fu-ang-fisch{animation:fu-ang-f 6.5s ease-in-out infinite}@keyframes fu-ang-f{0%,40%,54%,100%{transform:rotate(0deg)}43%{transform:rotate(13deg)}46%{transform:rotate(-10deg)}49%{transform:rotate(9deg)}}` },
 
   // Auf der Bank liest jemand das Boniblatt – so vertieft, dass die Taube an die Brezel kommt
@@ -168,8 +176,8 @@ export default [
     bild: szene(am(-3.4, .5, 1, figur({ mantel: "#6a8f86", hose: "#6a6052", kopf: "kappe", hut: "#d9a94a", haar: "#4a3a2e", schatten: false, armV: [1.12, -4.2], armH: [.95, -4.36],
           beine: hocke(-.26, true) + hocke(.3, false), hinten: F("M-.4-3.86H-.86Q-1.36-3.8-1.38-3.3V-2.4Q-1.36-2.12-1.1-2.1H-.4Z", "#b08a5e") + F("M-1.38-3.1V-2.4Q-1.36-2.12-1.1-2.1H-.4V-2.34H-1Q-1.2-2.4-1.2-3.1Z", "#8c6b45") + F("M-1.44-3H-.9V-2.44H-1.3Q-1.44-2.46-1.44-2.6Z", "#c39d70") + F("M-1.38-3.42H-.5V-3.28H-1.38Z", "#8c6b45"), vorn: L("M-.12-3.96C.16-3.5 .1-3-.3-2.66", "#8c6b45", .15),
           inHand: F("M.74-5.02H1Q1.04-5.2 1.2-5.2Q1.36-5.2 1.4-5.02H1.5V-4.42H.74Z", "#4a464e") + F("M.74-4.58H1.5V-4.42H.74Z", "#37343b") + F("M1.5-4.98H2.02V-4.46H1.5Z", "#5d5962") + F("M1.5-4.6H2.02V-4.46H1.5ZM1.66-4.98H1.74V-4.46H1.66Z", "#37343b") + E(2.02, -4.72, .07, .26, "#9fc0cd") + F("M1.02-5.5H1.46V-5.2H1.02Z", "#4a464e") + F("M1.4-5.46H1.5V-5.24H1.4Z", "#f4efe2") }))
-      + schatten(1.1, -3.3) + `<g class="fu-foto-blitz">` + E(-1.8, -4.84, 1.3, 1.3, "#fff", `opacity=".35"`) + funkelstern({ x: -1.8, y: -4.84, r: 1.15, farbe: "#fffdf4" }) + `</g>`
-      + schatten(.9, 1.85) + am(1.9, 0, .74, dreh("fu-foto-kind", 0, 0, `<path class="fu-foto-zunge" fill="#d8596a" d="M-.58-4.36L-.8-4.34Q-1.16-4.22-1.14-3.98Q-1.04-3.88-.92-3.98L-.6-4.26Z"/>` + figur({ s: -1, mantel: "#e0a64c", hose: "#5f7a98", kopf: "muetze", hut: "#c8553d", haar: "#7a5236", armV: [-.62, -2.2], armH: [.5, -2.2], schuh: "#c8553d", schatten: false })))
+      + schatten(1.1, -3.3) + `<g class="fu-foto-blitz">` + E(-1.8, -4.84, 1.5, 1.5, "#fff", `opacity=".16"`) + E(-1.8, -4.84, 1.05, 1.05, "#fff", `opacity=".2"`) + E(-1.8, -4.84, .65, .65, "#fff", `opacity=".3"`) + funkelstern({ x: -1.8, y: -4.84, r: 1.15, farbe: "#fffdf4" }) + `</g>`
+      + schatten(.9, 1.85) + am(1.9, 0, .74, dreh("fu-foto-kind", 0, 0, `<g class="fu-foto-zunge">` + F("M-.58-4.38Q-.9-4.44-1.12-4.24Q-1.28-4.04-1.15-3.93Q-1-3.84-.88-4Q-.78-4.16-.58-4.2Z", "#d8596a") + L("M-.74-4.3Q-.94-4.27-1.06-4.08", "#b23c50", .045) + `</g>` + figur({ s: -1, mantel: "#e0a64c", hose: "#5f7a98", kopf: "muetze", hut: "#c8553d", haar: "#7a5236", armV: [-.62, -2.2], armH: [.5, -2.2], schuh: "#c8553d", schatten: false })))
       + ruht(3.45, { s: -1, mantel: "#b9607a", rock: true, kopf: "lang", haar: "#b98a55", armV: [-1.3, -2.86], schuh: "#7f2f47" }, 3.3)),
     css: `.fu-foto-blitz{transform-box:fill-box;transform-origin:50% 50%;animation:fu-foto 6s ease-out infinite}@keyframes fu-foto{0%,80%,92%,100%{opacity:0;transform:scale(.25)}82%{opacity:1;transform:scale(1.05)}86%{opacity:.75;transform:scale(.9)}}
 .fu-foto-kind{animation:fu-foto-k 6s ease-in-out infinite}@keyframes fu-foto-k{0%,70%,97%,100%{transform:rotate(0deg)}76%,92%{transform:rotate(-7deg)}}
@@ -201,9 +209,9 @@ export default [
       // Tachymeter: Gabel, Fernrohr, Okular
       + F("M-2.98-4.3H-2.22V-4.18H-2.98Z", "#4a464e") + F("M-3.34-4.86H-1.94V-4.46H-3.34Z", "#5d5962") + F("M-3.48-4.76H-3.34V-4.56H-3.48Z", "#37343b") + F("M-2-4.94H-1.82V-4.38H-2Z", "#37343b") + F("M-1.82-4.86H-1.76V-4.46H-1.82Z", "#9fc0cd") + F("M-2.98-4.3V-5Q-2.98-5.16-2.82-5.16H-2.38Q-2.22-5.16-2.22-5V-4.3Z", "#edc04c") + F("M-2.98-4.3V-5Q-2.98-5.16-2.82-5.16H-2.76V-4.3Z", "#c99a34") + F(kreis(-2.56, -4.68, .17), "#8b949a") + F("M-2.8-5.3H-2.4V-5.16H-2.8Z", "#4a464e")
       + gedreht(5, -4.5, 0, leute(-4.5, { mantel: "#5a6a7a", hose: "#6a6052", kopf: "kappe", hut: "#5d8a73", schatten: false, armV: [1.56, -3.2], armH: [.95, -3.92], klV: "fu-verm-arm", vorn: warnweste() })))
-      + am(-.95, 0, 1, `<g class="fu-verm-m">` + am(3.1, 0, 1, figur({ s: -1, mantel: "#8a7f9a", hose: "#4b5261", kopf: "helm", hut: "#f6f1e6", haut: HAUT[1], haar: "#3a2c24", armV: [-.98, -3.25], armH: [-.95, -2.6], vorn: warnweste({ s: -1, farbe: "#e6c84a" }) }))
-        + F("M1.98-6.6h.2V0h-.2Z", "#fbf8f0") + F([0, 1, 2, 3].map(i => rechteck(1.98, -6.6 + i * 1.66, .2, .83)).join(""), "#cf3a42") + F("M1.98-6.6h.07V0h-.07Z", "#5a3c4a", `opacity=".18"`) + F("M2.02-.04L2.08 .14L2.14-.04Z", "#4a464e")
-        + F(kreis(2.08, -6.96, .4), "#4a464e") + F(kreis(2.05, -6.96, .28), "#9fc0cd") + F("M2.05-7.24A.28 .28 0 0 1 2.33-6.96L2.05-6.96Z", "#dcebf1") + F(kreis(2.06, -3.32, .1) + kreis(2.1, -3.14, .09), HAUT[1]) + `</g>`)
+      + am(-.95, 0, 1, `<g class="fu-verm-m">` + am(3.1, 0, 1, figur({ s: -1, mantel: "#76879b", hose: "#4b5261", kopf: "helm", hut: "#f6f1e6", haut: HAUT[1], haar: "#3a2c24", armV: [-1.34, -3.25], armH: [-1.3, -2.6], vorn: warnweste({ s: -1, farbe: "#e6c84a" }) }))
+        + am(-.36, 0, 1, F("M1.98-6.6h.2V0h-.2Z", "#fbf8f0") + F([0, 1, 2, 3].map(i => rechteck(1.98, -6.6 + i * 1.66, .2, .83)).join(""), "#cf3a42") + F("M1.98-6.6h.07V0h-.07Z", "#5a3c4a", `opacity=".18"`) + F("M2.02-.04L2.08 .14L2.14-.04Z", "#4a464e")
+        + F(kreis(2.08, -6.96, .4), "#4a464e") + F(kreis(2.05, -6.96, .28), "#9fc0cd") + F("M2.05-7.24A.28 .28 0 0 1 2.33-6.96L2.05-6.96Z", "#dcebf1") + F(kreis(2.06, -3.32, .1) + kreis(2.1, -3.14, .09), HAUT[1])) + `</g>`)
       + `<g class="fu-verm-e">` + am(4.1, 0, .78, ente({ s: 1, kopf: "#4f7a5f", farbe: "#a39a90", bauch: "#d6cec2", gehen: false })) + `</g>`),
     css: `.fu-verm-m{animation:fu-verm 7s ease-in-out infinite}@keyframes fu-verm{0%,20%,100%{transform:translate(0,0)}23%{transform:translate(.14px,-.1px)}26%,36%{transform:translate(.3px,0)}39%{transform:translate(.44px,-.1px)}42%,52%{transform:translate(.6px,0)}55%{transform:translate(.74px,-.1px)}58%,82%{transform:translate(.9px,0)}}
 .fu-verm-e{animation:fu-verm-e 7s ease-in-out infinite}@keyframes fu-verm-e{0%,25%,100%{transform:translate(0,0)}27%{transform:translate(.15px,-.25px)}29%,41%{transform:translate(.3px,0)}43%{transform:translate(.45px,-.25px)}45%,57%{transform:translate(.6px,0)}59%{transform:translate(.75px,-.3px)}61%,84%{transform:translate(.9px,0)}}
@@ -214,9 +222,9 @@ export default [
     bild: szene(schatten(1.7, -1.5) + am(-1.6, 1.05, 1, figur({ mantel: "#43506a", hose: "#3d4659", schnitt: "anzug", haar: "#3a2c24", haut: HAUT[1], schatten: false, armV: [1.5, -3.6], armH: [1.1, -3.3],
           beine: beinbild({ x: -.26, y: -1.98, teil: "ober", lang: .74, hose: "#3d4659", fern: true }) + gedreht(86, -.26, -1.26, beinbild({ x: -.26, y: -1.26, teil: "unter", lang: 1.1, hose: "#3d4659", fern: true, schuh: "" })) + F("M-1.1-1.46L-1.56-1.5Q-1.72-1.3-1.64-1.05H-1.34Q-1.34-1.16-1.1-1.12Z", "#2f2b2a")
             + beinbild({ x: 1.08, y: -1.98, teil: "unter", lang: .93, hose: "#3d4659" }) + gedreht(-86, .22, -1.94, beinbild({ x: .22, y: -1.94, teil: "ober", lang: .9, hose: "#3d4659" })),
-          inHand: F("M1.3-3.94H1.9V-3.66H1.3Z", "#8e2f4a") + F("M1.3-3.94H1.42V-3.66H1.3ZM1.3-3.74H1.9V-3.66H1.3Z", "#6d2138") + F("M1.3-3.96L1.16-4.44L1.64-4.56L1.9-3.96Z", "#a3415a") + F("M1.4-3.98L1.3-4.34L1.6-4.42L1.78-3.98Z", "#f3e4d8") + L("M1.5-3.98a.14 .15 0 1 1 .2 0", "#d9a93e", .07) })
-        + am(1.6, -4.36, 1, funkelstern({ r: .42, farbe: "#fffaf0", blinkt: true })))
-      + am(1.85, 0, 1, figur({ s: -1, mantel: "#6f9a94", rock: true, kopf: "lang", haar: "#8a4f34", schuh: "#7f2f47", armV: [-.62, -4.12], armH: [.98, -2.72], klH: "fu-hei-box", inHandH: F("M.78-2.94H1.38V-2.5H.78Z", "#8e2f4a") + F("M.78-2.94H1.38V-2.78H.78Z", "#a3415a") + F("M.78-2.94H.9V-2.5H.78Z", "#6d2138") + F("M1.02-2.86H1.14V-2.7H1.02Z", "#d9a93e") }), "fu-huepf", "--d:3.2s;--h:-.2px")
+          inHand: ringkasten(1.62, -3.66, 1.2) }))
+      + am(1.85, 0, 1, figur({ s: -1, mantel: "#6f9a94", rock: true, kopf: "lang", haar: "#8a4f34", schuh: "#7f2f47", armV: [-.62, -4.12], armH: [-.1, -2.1],
+          hinten: dreh("fu-hei-box", .5, -3.5, ringkasten(1.44, -2.9, 1.2, -1.6) + armbild({ von: [.5, -3.5], bis: [1.34, -2.84], mantel: "#6f9a94", fern: true, lang: .62 })) }), "fu-huepf", "--d:3.2s;--h:-.2px")
       + [[-.1, 0, "#d8596a", -.5], [.7, -2.2, "#e59aa8", .5]].map(([x, v, c, w], i) => `<g class="fu-auf" style="--d:4.4s;--v:${v}s;--x:${w}px;--h:-2.6px;--o:.95">${herz({ x, y: -5.5 - i * .4, r: .36 - i * .07, farbe: c })}</g>`).join("")),
     css: `.fu-hei-box{animation:fu-hei-b 6s ease-in-out infinite}@keyframes fu-hei-b{0%,40%,80%,100%{transform:rotate(0deg)}50%,70%{transform:rotate(-16deg)}54%,62%{transform:rotate(-12deg)}58%,66%{transform:rotate(-17deg)}}` },
 

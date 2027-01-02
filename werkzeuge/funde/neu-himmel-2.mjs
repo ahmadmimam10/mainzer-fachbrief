@@ -27,7 +27,7 @@ const sichel = ([x, y, r, w, h, d]) => { const p = a => `${f(x + r * Math.cos(a 
 const ballen = b => b.map(([x, y, r]) => kreis(x, y, r)).join("");
 // Herz aus zwei Wolkenhälften: [Klasse, Umriss (Kern und wenige, sehr ungleiche Ballen), Schattensicheln, Ballen davor, warme Lichtkanten]
 const HERZ = [
-  ["r", K("20,9 23.6,8 28.4,7.8 33,11.8 32,15.4 31,19 27,21.4 24,26 20.6,29 18.6,27 18,18 18.6,12") + ballen([[23.6, 8.3, 2.7], [28.5, 7.9, 4.6], [33.2, 12.2, 3], [31.7, 16.3, 3.9], [30.9, 20.9, 1.9], [26.6, 21.8, 4.3], [23.9, 26.9, 2.5], [20.7, 29, 2.5]]),
+  ["r", K("18.6,12 18,18 18.6,27 20.6,29 24,26 27,21.4 31,19 32,15.4 33,11.8 28.4,7.8 23.6,8 20,9") + ballen([[23.6, 8.3, 2.7], [28.5, 7.9, 4.6], [33.2, 12.2, 3], [31.7, 16.3, 3.9], [30.9, 20.9, 1.9], [26.6, 21.8, 4.3], [23.9, 26.9, 2.5], [20.7, 29, 2.5]]),
     [[31.7, 16.3, 3.9, 62, 52, .7], [30.9, 20.9, 1.9, 72, 62, .45], [26.6, 21.8, 4.3, 68, 50, 1.05], [23.9, 26.9, 2.5, 70, 60, .5]],
     [[[27.4, 9.2, 4.2], [31.5, 11.4, 2.9], [24.3, 11.6, 2.5], [28.8, 13.6, 4.2]], [[27.4, 18.9, 3.7], [30.3, 20.2, 1.9], [24.6, 20.6, 2.6], [26.9, 22.1, 3]]],
     [[28.5, 7.9, 4.6, -42, 58, .55], [33.2, 12.2, 3, -18, 62, .5], [31.7, 16.3, 3.9, 4, 34, .35], [31.5, 11.4, 2.9, -38, 50, .3], [28.8, 13.6, 4.2, -18, 42, .36], [27.4, 18.9, 3.7, -48, 48, .4], [30.3, 20.2, 1.9, -25, 60, .28]]],
@@ -69,20 +69,28 @@ const WELLE = { n: 13, b: 2.6, hub: .62, d: 3.6, lang: 22 }, teppichwelle = `@ke
 // Kunstflug: Winkel in der Schleife nach der Zeit (oben langsam, unten schnell, wie im Leben) und umgekehrt
 const SCHLEIFE = (() => { const n = 720, t = [0]; for (let i = 0; i < n; i++) t.push(t[i] + 1 / Math.sqrt(1 - .72 * Math.cos((i + .5) / n * 2 * Math.PI))); const zeit = g => t[Math.round(g / 360 * n)] / t[n], winkel = q => { let i = 0; while (t[i + 1] < q * t[n]) i++; return (i + (q * t[n] - t[i]) / (t[i + 1] - t[i])) * 360 / n; }; return { zeit, winkel }; })();
 const LOOP = 8;                                            // Sekunden für eine Schleife
-// Offener Doppeldecker, leicht schräg von vorn oben gesehen, Nase rechts, um (0, 0): die nahen Flügelhälften kommen auf uns zu
+// Offener Doppeldecker von der Seite, Nase rechts, um (0, 0): eine geschlossene Form, die Tragflächen nur leicht gekippt, damit er in jeder Lage der Schleife ganz bleibt
 const MUETZE = F("M-.8 .05Q-.95 -.72 -.1 -.84Q.72 -.86 .84 -.1Q.1 .22 -.8 .05Z", "#bd9160") + F("M-.8 .05Q-.95 -.72 -.1 -.84Q-.56 -.5 -.42 .11Z", "#94693f") + F("M.42 -.06Q.62 -.2 .84 -.22Q1.5 -.14 1.62 .26Q1 .08 .36 .12Z", "#5d4130");
-const DOPPELDECKER = F(K("1.9,.2! 2.9,-1.9 3.5,-2.2 5,-2.2 5.3,-1.9 4.6,.2!"), "#a31a30") + L("M1.7 1.5L2.2 4.2M3.6 1.4L2.5 4.2", "#6d6862", .32) + F(kreis(2.35, 4.5, 1), "#3f3b3d") + F(kreis(2.35, 4.5, .4), "#cfc8be")
-  // Leitwerk, Rumpf weiß mit roter Haube
-  + F(K("-5.6,-.5! -7.5,-3.2 -6.8,-3.9 -5.6,-3.5 -4,-1!"), "#c8102e") + F(K("-5.9,-.6! -7.5,-3.2 -6.8,-3.9! -6.5,-2.6 -5.4,-.7!"), "#9e1c31")
-  + F(K("5.2,-1.25! 5.6,0 5.1,1.3! 2,1.75 -2.4,1.15 -6.9,-.05! -6.8,-.6! -2.6,-1.25 1,-1.45"), "#fbf7ef") + F(K("5.5,.3! 5.1,1.3! 2,1.75 -2.4,1.15 -6.9,-.05! -6.85,-.3! -2,.35 2,.65"), "#c3cad6") + F(K("5.2,-1.25! 5.6,0 5.1,1.3! 3.5,1.6! 3.8,0 3.5,-1.4!"), "#c8102e") + F("M5.55 .3L5.1 1.3L3.5 1.6L3.7 .6Z", "#8f1a2c")
-  + F("M-4.6 -.4L-6.4 -.35L-7.6 1.1L-5.9 1.2Z", "#dd4a58") + F("M-7.6 1.1L-5.9 1.2L-5.9 1.5L-7.6 1.4Z", "#8f1a2c")
-  // Sitz, Scheibe
-  + F("M-3.6 -1.1Q-2.1 -.8 -.5 -1.34L-1 -.9Q-2.3 -.66 -3.5 -.9Z", "#5b4334") + F("M-.7 -1.3L-.1 -2.2L.2 -1.38Z", "#a9c6d4")
-  // unterer Flügel, ein Strebenpaar, oberer Flügel
-  + F(K("3.9,.9! 1,.7! -1.4,4 -1.1,4.4 1.9,4.5 2.4,4.2"), "#d4263d") + F(K("-1.5,4.2! 1.9,4.3 2.4,4! 2.4,4.5 1.9,4.95 -1.1,4.85"), "#861528")
-  + L("M-.7 4L-.3 -3.6M1.7 4L2.4 -3.6", "#8b7a66", .3)
-  + F(K("2.4,-7.4! 5.4,-7.4! 5.5,-6.9 3.4,-3.3 2.9,-2.9 -.7,-3 -1,-3.4"), "#dd4a58") + F(K("-1.1,-3.3! 2.8,-3.2 3.4,-3.4 5.5,-7.1! 5.6,-6.7 3.6,-2.9 2.9,-2.4 -.7,-2.5"), "#861528")
-  + propeller(5.85, 0, 2.5);
+const DOPPELDECKER = (() => { const rot = "#c8102e", hell = "#d93f4f", tief = "#8f1a2c", weiss = "#fbf7ef", wg = "#c9ced8", holz = "#8b7a66";
+  // Tragfläche: w = Flügeltiefe hinten und vorn in der Mitte [x, y]; a…b = Anteil der halben Spannweite (1 = nahe Spitze, -1 = ferne), c…d = Anteil der Tiefe
+  const fl = (h, v) => (a, b, c = 0, d = 1) => "M" + [[a, c], [a, d], [b, d], [b, c]].map(([s, t]) => `${f(h[0] + (v[0] - h[0]) * t - 1.25 * s)} ${f(h[1] + (v[1] - h[1]) * t + 1.12 * s)}`).join("L") + "Z", oben = fl([.3, -4.1], [4.6, -4.3]), unten = fl([-.45, 1.35], [3.75, 1.25]);
+  const spitze = (x, y) => F(K(`${f(x)},${f(y)}! ${f(x + 2)},${f(y - .18)} ${f(x + 3.9)},${f(y - .24)} ${f(x + 4.55)},${f(y + .02)} ${f(x + 4.2)},${f(y + .3)} ${f(x + 2)},${f(y + .32)} ${f(x)},${f(y + .14)}!`), tief);
+  const hinten = F(oben(-1, -.98), tief) + L("M2.5 -1.2L2.5 -4.7M4.5 -1.2L4.9 -4.9", "#6f6258", .2) + F(kreis(3, 3.5, .9), "#2f2c30") + F("M-5.5 -.75L-7.1 -.7L-6.5 -1.5L-5.3 -1.45Z", "#9e1c31");
+  return hinten
+    // Fahrwerk, Sporn
+    + L("M1 1.4L1.9 3.7M3.1 1.4L2.1 3.7", "#6d6862", .34) + F(kreis(2, 3.95, 1.02), "#3f3b3d") + F(kreis(2, 3.95, .46), "#cfc8be") + F(kreis(2, 3.95, .16), "#6d6862") + L("M-5.7 .3L-6.3 1.05", "#6d6862", .28)
+    // Seitenleitwerk mit halber Sonne
+    + F(K("-5,-.8! -6,-2.5 -6.9,-3.4 -7.9,-3.3 -8.1,-2 -7.6,.05! -7,-.3!"), rot) + F(K("-7,-3.38! -7.9,-3.3 -8.1,-2 -7.6,.05! -7.05,-.2!"), tief) + F("M-7.3 -1.75A.72 .72 0 0 1 -5.86 -1.75Z", weiss)
+    // Rumpf, Bauch im Schatten, roter Strich, Motorhaube mit Auspuff
+    + F(K("4.3,-1.4! 4.3,1.5! 1.5,1.66 -2.2,1.24 -5.2,.48 -7.4,-.06! -7.4,-.6! -5,-.88 -3.4,-1.12 -1,-1.34 1.6,-1.48"), weiss) + F(K("4.3,.35! 4.3,1.5! 1.5,1.66 -2.2,1.24 -5.2,.48 -7.4,-.06! -7.4,-.2! -5,.12 -2,.5 1.5,.66"), wg) + F(K("4.3,-.42! 1,-.4 -3,-.42 -7.4,-.44! -7.4,-.24! -3,-.04 1,.14 4.3,.16!"), rot)
+    + F(K("4.2,-1.48! 5.2,-1.28 5.75,-.55 5.85,.05 5.7,.75 5.1,1.42 4.2,1.56!"), rot) + F(K("4.2,-1.48! 5.2,-1.28 5.6,-.8! 5,-.96 4.2,-1.06!"), hell) + F(K("4.2,.5! 5.8,.45! 5.7,.75 5.1,1.42 4.2,1.56!"), tief) + L("M4.7 .95L3 1.2", "#5f5a58", .32) + L("M4.25 -1.46V1.54", "#8f1a2c", .1)
+    // Höhenleitwerk, Sitz, Scheibe
+    + F("M-5.5 -.5L-7.3 -.42L-8.3 .62L-6.5 .7Z", hell) + F("M-8.3 .62L-6.5 .7L-6.55 .95L-8.3 .88Z", tief) + F(K("-3.5,-1.14! -2.2,-.86 -.8,-1.36! -1.2,-.84 -2.2,-.62 -3.1,-.76"), "#5b4334") + F("M-.75 -1.36L-.15 -2.3L.15 -1.44Z", "#a9c6d4") + L("M-.72 -1.36L-.15 -2.3", "#6f8b9a", .1)
+    // Baldachin, unterer Flügel, nahes Strebenpaar mit Verspannung, oberer Flügel; weiße Streifen an den Spitzen
+    + L("M1.4 -1.4L1.3 -4M3.2 -1.4L3.5 -4.1", holz, .24) + F(unten(0, 1), rot) + F(unten(0, 1, .74), hell) + F(unten(.5, .74), weiss) + F(unten(0, .14), tief, `opacity=".45"`) + spitze(-1.7, 2.47)
+    + L("M-.9 2.3L2.55 -3.2M1.9 2.2L-.1 -3.1", "#7b7570", .07) + L("M-.95 2.3L-.15 -3.1M1.85 2.2L2.5 -3.2", holz, .3)
+    + F(oben(-1, 1), hell) + F(oben(-1, 1, 0, .3), rot) + F(oben(.5, .74) + oben(-.74, -.5), weiss) + F(oben(.5, .74, 0, .3) + oben(-.74, -.5, 0, .3), wg) + spitze(-.95, -2.98)
+    + F(K("5.75,-.38! 6.2,-.1 6.2,.2 5.75,.46!"), "#5f5a58") + propeller(6.05, .04, 2.6); })();
 
 export default [
   // Ein Hut im Wind – in der Delle reist ein Spatz mit
@@ -149,7 +157,7 @@ export default [
       + `<linearGradient id="fu-hw-b" x1=".7" y1="0" x2=".35" y2="1"><stop offset=".1" stop-color="#fffdf9"/><stop offset=".45" stop-color="#fffdf9" stop-opacity=".85"/><stop offset=".95" stop-color="#fffdf9" stop-opacity="0"/></linearGradient></defs>`
       // Amors Pfeil: erst der Schaft samt Flieger als Spitze, dann die Federn
       + `<g transform="translate(-7 28.2) rotate(-23)"><g class="fu-hw-spur">${F("M0 -.5L62 -.34V.34L0 .5Z", "#fff") + F("M0 .02L62 .02V.34L0 .5Z", "#aebdd0")}</g><g class="fu-hw-fe">${F([.3, 3.7, 7.1].map(x => pfad("M0 -.4H2.9Q2.2 -1.7 .6 -2.7L-2 -3Q-.5 -1.8 0 -.4Z", 1, x)).join(""), "#fff") + F([.3, 3.7, 7.1].map(x => pfad("M0 .4H2.9Q2.2 1.7 .6 2.7L-2 3Q-.5 1.8 0 .4Z", 1, x)).join(""), "#b3c1d4")}</g>`
-      + `<g class="fu-hw-jet">${am(.9, 0, 1.3, F("M2.4 -.3L-.4 -3.1H-1.1L.5 -.3Z", "#a9b5c5") + F("M-1.5 -.3L-3.1 -2.3H-2.1L-.3 -.35Z", "#c8102e")
+      + `<g class="fu-hw-jet">${am(.9, 0, 1.62, F("M2.4 -.3L-.4 -3.1H-1.1L.5 -.3Z", "#a9b5c5") + F("M-1.5 -.3L-3.1 -2.3H-2.1L-.3 -.35Z", "#c8102e")
         + F(K("4.9,.1! 4.3,-.35 3.2,-.55 -.8,-.5 -2.7,-.25! -2.6,.05! -.8,.5 3.4,.55 4.5,.35"), "#fdfbf5") + F(K("4.9,.1! 2,.12 -2.6,.05! -.8,.5 3.4,.55 4.5,.35"), "#8796ab") + F("M3.9 -.32L4.35 -.12H3.75Z", "#5d6b7e")
         + F("M-1.3 .1L-3 1.4H-2.3L-.2 .2Z", "#77869c") + F("M2.6 .2L-1.2 4H-.3L1 3.2L.5 .2Z", "#93a1b5") + F("M1 3.2L-.3 4H-1.2L.5 .2H1.1Z", "#77869c"))}</g></g>`
       + HERZ.map(([kl, umriss, dunkel, davor, licht]) => `<g class="fu-hw-${kl}"><path fill="url(#fu-hw-g)" d="${umriss}"/><path fill="url(#fu-hw-s)" d="${dunkel.map(sichel).join("")}"/>${davor.map(b => `<path fill="url(#fu-hw-b)" d="${ballen(b)}"/>`).join("")}<path fill="#ffd9c4" opacity=".8" d="${licht.map(sichel).join("")}"/></g>`).join(""), "fu-hw", { stil: "--lb:-92%" }),
@@ -181,8 +189,8 @@ export default [
       // Rauch: liegt zuerst als schmales Band in der Flugrichtung, quillt dann auf und löst sich ungleich auf (drei Arten zu altern); innen zurückgedreht, damit der Schatten unten bleibt
       + Array.from({ length: 36 }, (_, i) => { const w = i * 10, a = (w - 20) * Math.PI / 180, q = [1.1, .84, 1.24, .95, .78, 1.16, 1][i * 3 % 7], r = 14 + (i * 5 % 4 - 1.5) * .3; return `<g transform="translate(${f(20 + r * Math.sin(a))} ${f(20 - r * Math.cos(a))}) rotate(${w - 20})"><g class="fu-lo-p${["", " fu-lo-p2", "", " fu-lo-p3", " fu-lo-p2"][i * 2 % 5]}" style="--v:${f((SCHLEIFE.zeit(w) - 1) * LOOP)}s"><use href="#fu-lo-w${i * 4 % 7 % 3}" transform="rotate(${20 - w}) scale(${i % 3 ? q : -q} ${q})"/></g></g>`; }).join("")
       + `<g class="fu-lo-m"><g class="fu-lo-md">${am(0, 0, 1.67, MUETZE)}</g></g>`
-      // Pilot mit rot-weißem Schal
-      + dreh("fu-lo-flug", 20, 20, `<g transform="translate(20 6) scale(1.15 -1.15)">${dreh("fu-lo-sch", -2.6, -2, F(K("-2.2,-2.7! -3.4,-3.5 -4.5,-3.2 -5.6,-4 -7,-3.9! -6.7,-2.9! -5.6,-2.9 -4.5,-2.1 -3.4,-2.4 -2.2,-1.6!"), "#fdfaf1") + F(K("-3.1,-3.3! -3.8,-3.45! -3.8,-2.35! -3.1,-2.25!|-4.7,-3.3! -5.4,-3.85! -5.3,-2.8! -4.7,-2.25!"), "#c8102e"))}${F(K("-3.3,-.8! -3.2,-1.9 -2.3,-2.3 -1.4,-2 -.9,-.8!"), "#6a4a36")}${F(kreis(-2, -2.95, 1.1) + kreis(-.9, -2.65, .26), HAUT[0]) + F(K("-3.1,-2.8! -2.8,-2.1 -2.2,-1.85 -1.5,-2.1! -2.2,-2.4 -2.4,-3.2!"), "#cda888") + F(K("-3.15,-2.7! -3.2,-3.7 -2,-4.1 -1.05,-3.6! -2,-3.5 -2.3,-2.5!"), "#4f3a2c") + F(kreis(-1.4, -3.05, .25), TINTE)}<g class="fu-lo-auf">${am(-2, -3.35, 1.45, MUETZE)}</g>${DOPPELDECKER}</g>`)),
+      // Pilotin mit Fliegerbrille, Zopf und rot-weißem Schal
+      + dreh("fu-lo-flug", 20, 20, `<g transform="translate(20 6) scale(1.27 -1.27)">${dreh("fu-lo-sch", -2.5, -1.9, F(K("-2.1,-2.5! -3.4,-2.9 -4.5,-2.5 -5.7,-3 -7,-2.7! -6.8,-1.8! -5.6,-1.95 -4.5,-1.5 -3.4,-1.85 -2.1,-1.45!"), "#fdfaf1") + F(K("-3.1,-2.84! -3.8,-2.8! -3.8,-1.74! -3.1,-1.78!|-4.8,-2.6! -5.5,-2.95! -5.4,-1.9! -4.8,-1.6!"), "#c8102e") + F(K("-2.5,-3.5! -3.5,-4 -4.5,-3.7 -5.1,-4.1! -4.7,-3.1 -3.6,-3.1 -2.6,-2.7!"), "#4f3a2c"))}${F(K("-3.3,-.8! -3.2,-1.8 -2.3,-2.1 -1.3,-1.9 -.9,-.8!"), "#6a4a36") + F(K("-1.9,-2.05! -1.3,-1.9 -.9,-.8! -1.6,-.8!"), "#543a2b")}${F(kreis(-1.95, -2.9, 1.06, 1.1) + kreis(-.9, -2.66, .24), HAUT[0]) + F(K("-3,-2.8! -2.7,-2.1 -2.1,-1.82 -1.4,-2.05! -2.1,-2.4 -2.3,-3.2!"), "#cda888") + F(K("-3.05,-2.6! -3.15,-3.6 -2,-4.05 -1,-3.55! -1.9,-3.4 -2.2,-2.5!"), "#4f3a2c") + L("M-3 -3.1L-1.5 -3.15", "#33302f", .24) + F(kreis(-1.3, -3.08, .46, .42), "#33302f") + F(kreis(-1.26, -3.08, .32, .29), "#b9d6e0") + F(kreis(-1.2, -3.05, .15), TINTE) + L("M-1.5 -2.25Q-1.2 -2.1 -1 -2.28", "#9c5f4c", .12)}<g class="fu-lo-auf">${am(-2, -3.35, 1.45, MUETZE)}</g>${DOPPELDECKER}</g>`)),
     css: (() => { const o = SCHLEIFE.zeit(180), p = q => f(q * 100), z = q => p(o * q); let k = ""; for (let i = 0; i <= 24; i++) k += `${f(i / 24 * 100)}%{transform:rotate(${f(SCHLEIFE.winkel(Math.min(i / 24, .99999)))}deg)}`;
       const jung = `0%{transform:translate(0,0) scale(.5,.16);opacity:0}2%{transform:translate(0,0) scale(.98,.24);opacity:1}14%{transform:translate(0,0) scale(1,.55);opacity:1}`;
       return `.fu-lo-flug{animation:fu-lo-fl ${LOOP}s linear infinite}@keyframes fu-lo-fl{${k}}
@@ -218,7 +226,7 @@ export default [
 .fu-rk-k{animation:fu-rk-k 5s ease-in-out infinite}@keyframes fu-rk-k{0%,30%,100%{transform:translate(-.15px,0)}42%,80%{transform:translate(.2px,.08px)}}` },
   // Ein Satellit zieht blinkend vorbei (ganz selten) – mit Geranien auf dem Gehäuse
   { n: "satellit", ort: "himmel", platz: "himmel-zug", stufe: 3,
-    bild: zug(-62, .115, "0 -2 28 15", pendel(14, 6, (() => { const paneel = (x, v) => { const q = [0, 1, 2], z = (i, a, b) => `${f(x + i * 3.15 + a * 2.95)} ${f(3 + b * 5.6 - (x + i * 3.15 + a * 2.95 - 14) * .07)}`;
+    bild: zug(-62, .13, "0 -2 28 15", pendel(14, 6, (() => { const paneel = (x, v) => { const q = [0, 1, 2], z = (i, a, b) => `${f(x + i * 3.15 + a * 2.95)} ${f(3 + b * 5.6 - (x + i * 3.15 + a * 2.95 - 14) * .07)}`;
         return F(q.map(i => `M${z(i, -.03, -.05)}L${z(i, 1.03, -.05)}L${z(i, 1.03, 1.06)}L${z(i, -.03, 1.06)}Z`).join(""), "#b9bec6") + F(q.map(i => `M${z(i, .03, 0)}L${z(i, .97, 0)}L${z(i, .97, 1)}L${z(i, .03, 1)}Z`).join(""), "#45628f") + F(q.map(i => `M${z(i, .03, 0)}L${z(i, .97, 0)}L${z(i, .03, .9)}Z`).join(""), "#5f7fac")
           + L(q.map(i => `M${z(i, .5, 0)}L${z(i, .5, 1)}` + [.25, .5, .75].map(b => `M${z(i, .03, b)}L${z(i, .97, b)}`).join("")).join(""), "#8fa9c9", .1)
           + `<path class="fu-sa-glanz" style="--v:${v}s" fill="#fff6e2" d="M${z(0, .03, 0)}L${z(2, .97, 0)}L${z(2, .97, 1)}L${z(0, .03, 1)}Z"/>`; };
@@ -226,7 +234,7 @@ export default [
           // Gehäuse in Goldfolie mit Knitterflächen
           + F("M10.8 3.2L15.6 2.9L17.2 3.6V9L12.2 9.5L10.8 8.6Z", "#cfa352") + F("M10.8 3.2L15.6 2.9L17.2 3.6L12.2 3.9Z", "#f0d596") + F("M10.8 3.2L12.2 3.9V9.5L10.8 8.6Z", "#9c7436") + F("M12.2 3.9L14.4 3.77L13 5.6ZM15.2 5.4L17.2 4.2V6.2ZM12.2 8L13.8 6.6L14.6 9.26L13.2 9.4ZM15.4 7.4L17.2 7V8.2Z", "#ecca80") + F("M14.4 3.77L15.2 5.4L13 5.6ZM13.8 6.6L15.4 7.4L14.6 9.26ZM17.2 6.2L15.4 7.4L15.2 5.4Z", "#b58a40")
           // Schüssel zur Erde, Antenne mit Warnlicht
-          + L("M14.4 9.3L14.7 10.4", "#8b8378", .4) + F(K("12.2,10.6! 14.9,10 17.5,10.2! 16.9,11.9 15.2,12.6 13.3,12.1"), "#a3acb9") + F(K("12.2,10.6! 14.9,10 17.5,10.2! 15,11.3"), "#dfe2e6") + F(K("12.2,10.6! 13.4,11.1 13.6,12.25! 12.8,11.6"), "#828c9b") + L("M14.8 10.6L15.3 13.3", "#8b8378", .18) + F(kreis(15.3, 13.4, .32), "#6b665f")
+          + L("M14.2 9.2L14.5 10.5", "#8b8378", .5) + `<g transform="translate(15.2 11.9) rotate(-32)">` + F("M-2.75 -.1C-2.5 -1.9 -1 -2.35 0 -2.35S2.5 -1.9 2.75 -.1Z", "#98a2b1") + F("M-2.75 -.1C-2.5 -1.9 -1 -2.35 0 -2.35C-1.1 -1.9 -1.7 -1.2 -1.8 -.1Z", "#7e8999") + E(0, 0, 2.75, 1.35, "#f4f3ee") + E(0, .02, 2.4, 1.1, "#c3cad4") + F("M-2.4 .02A2.4 1.1 0 0 1 2.4 .02Q0 -.75 -2.4 .02Z", "#a9b3c0") + L("M-2.1 .5L0 2.9L2.1 .5M0 -.95V2.7", "#6b665f", .15) + F(kreis(0, 2.85, .42), "#4f4b4a") + `</g>`
           + L("M16.6 3.2V-.4", "#8b8378", .24) + `<circle class="fu-sa-licht k-ohne" cx="16.6" cy="-.8" r="1.15" fill="#f08a92"/><circle cx="16.6" cy="-.8" r=".55" fill="#c8102e"/>`
           // Blumenkasten
           + F("M10.9 2.1L15.3 1.85L15.1 3.1L11.1 3.35Z", "#a9603f") + F("M10.7 1.95L15.5 1.68V2.1L10.7 2.4Z", "#c27a54") + F(kreis(11.4, 1.5, .62) + kreis(12.5, 1.1, .72) + kreis(13.7, 1.15, .68) + kreis(14.8, 1.25, .6) + kreis(11.1, 2.3, .4) + kreis(14.1, 2.2, .42), "#6b8f5c") + F(kreis(11.3, .8, .46) + kreis(12.7, .3, .5) + kreis(13.9, .55, .44) + kreis(15, .7, .42) + kreis(12, 1.7, .32) + kreis(14.4, 1.8, .3), "#d2404f"); })(), 3.4, 7.5), { d: 60, v: -20 }),
@@ -292,8 +300,8 @@ export default [
     css: `.fu-pg-leib{animation:fu-pg-leib 2.5s ease-in-out infinite}@keyframes fu-pg-leib{0%,100%{transform:translate(0,0)}34%{transform:translate(0,1px)}66%{transform:translate(0,-.5px)}}
 .fu-pg-fl1{animation:fu-pg-fl 2.5s linear infinite}.fu-pg-fl2{animation:fu-pg-fl 2.5s linear -.08s infinite}@keyframes fu-pg-fl{0%{transform:rotate(0deg) scale(1,1);animation-timing-function:ease-in-out}13%{transform:rotate(5deg) scale(1,1.02);animation-timing-function:ease-in}29%{transform:rotate(-66deg) scale(.66,.9)}35%{transform:rotate(-112deg) scale(-.66,.86);animation-timing-function:ease-out}46%{transform:rotate(-172deg) scale(-.98,.78);animation-timing-function:ease-in-out}56%{transform:rotate(-176deg) scale(-.95,.74);animation-timing-function:ease-in}71%{transform:rotate(-114deg) scale(-.62,.8)}77%{transform:rotate(-72deg) scale(.62,.84);animation-timing-function:ease-out}100%{transform:rotate(0deg) scale(1,1)}}
 .fu-pg-schatten{animation:fu-pg-s 2.5s linear infinite}@keyframes fu-pg-s{0%,32%,76%,100%{opacity:0}41%,64%{opacity:1}}
-.fu-pg-v1,.fu-pg-v2,.fu-pg-h1,.fu-pg-h2{animation:fu-pg-b 2.5s ease-in-out infinite}.fu-pg-v2{animation-delay:-.45s}.fu-pg-h1{animation-delay:-1.25s}.fu-pg-h2{animation-delay:-1.5s}@keyframes fu-pg-b{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(13deg)}}
-.fu-pg-v1u,.fu-pg-v2u{animation:fu-pg-vu 2.5s ease-in-out infinite}.fu-pg-v2u{animation-delay:-.6s}@keyframes fu-pg-vu{0%,100%{transform:rotate(-36deg)}50%{transform:rotate(26deg)}}
+.fu-pg-v1,.fu-pg-v2,.fu-pg-h1,.fu-pg-h2{animation:fu-pg-b 2.5s ease-in-out infinite}.fu-pg-v2{animation-delay:-.9s}.fu-pg-h1{animation-delay:-1.25s}.fu-pg-h2{animation-delay:-1.5s}@keyframes fu-pg-b{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(13deg)}}
+.fu-pg-v1u,.fu-pg-v2u{animation:fu-pg-vu 2.5s ease-in-out infinite}.fu-pg-v2u{animation-delay:-1.05s}@keyframes fu-pg-vu{0%,100%{transform:rotate(-36deg)}50%{transform:rotate(26deg)}}
 .fu-pg-h1u,.fu-pg-h2u{animation:fu-pg-hu 2.5s ease-in-out -1.25s infinite}.fu-pg-h2u{animation-delay:-1.9s}@keyframes fu-pg-hu{0%,100%{transform:rotate(22deg)}50%{transform:rotate(-6deg)}}
 .fu-pg-sw{animation:fu-pg-sw 2.5s ease-in-out infinite}@keyframes fu-pg-sw{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(7deg)}}
 .fu-pg-eisen{animation:fu-pg-e 10s linear infinite}@keyframes fu-pg-e{0%,24.5%{transform:translate(2.6px,23.4px) rotate(70deg);opacity:0}25%{transform:translate(2.4px,23.6px) rotate(70deg);opacity:1;animation-timing-function:cubic-bezier(.4,0,.8,.7)}54%{opacity:1}62%,100%{transform:translate(-9px,66px) rotate(-470deg);opacity:0}}` },

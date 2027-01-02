@@ -75,6 +75,10 @@ const FAHNE = (() => { let innen = ""; const n = 6, w = .56, x0 = 1.56; for (let
 const KAPPE = F("M-.66-5.06C-1.02-5.7-1.02-6.3-.86-6.76C-.5-6.3-.1-6.4 .2-6.7C.56-7.06 1.06-7.1 1.3-6.72C.96-6.7 .86-6.4 .82-6C.8-5.6 .78-5.3 .74-5.06Q0-4.86-.66-5.06Z", NARREN[2]) + F("M-.3-5V-6.42C-.1-6.46 .06-6.56 .2-6.7L.24-4.95Z", NARREN[0]) + F("M.24-4.95L.2-6.7C.3-6.8 .44-6.9 .56-6.94L.5-4.98Z", NARREN[1]) + F("M.5-4.98L.56-6.94C.84-7.06 1.14-6.98 1.3-6.72C.96-6.7 .86-6.4 .82-6C.8-5.6 .78-5.3 .74-5.06Z", NARREN[3])
   + F("M-.66-5.06C-1.02-5.7-1.02-6.3-.86-6.76Q-.76-6.62-.62-6.52C-.72-6-.66-5.5-.44-5Z", "#2f558b") + F("M-.72-5.3Q0-5.06 .8-5.28L.76-4.96Q0-4.76-.66-4.98Z", "#e0b23c") + F("M-.72-5.3Q0-5.06 .8-5.28V-5.2Q0-4.98-.71-5.22Z", "#f6dc94") + F(kreis(-.86, -6.84, .15) + kreis(1.34, -6.66, .17), "#e0b23c") + F(kreis(1.3, -6.7, .06) + kreis(-.9, -6.88, .05), "#f9e8b8");
 
+// Pumps von der Seite, an der Fersenkappe (0, 0) gehalten: das „etwas Blaue“ der Braut. c = Leder, t = Absatz und Sohle, i = innen
+const pumps = (x, w, c, t, i) => `<g transform="translate(${x} -2.5) rotate(${w}) scale(1.02) translate(-.03 1.02)">` + F("M.03-1.02C.2-1 .38-.84 .52-.68C.64-.55 .76-.46 .9-.4L.6-.3L.1-.8Z", i) + F("M.15-.6C.3-.56 .42-.44 .52-.28C.62-.12 .74 0 .94 0H1.42C1.5 0 1.52-.08 1.42-.14L.8-.16L.1-.7L-.06-.64C-.03-.45 0-.25 0 0H.1C.11-.2 .13-.4 .15-.6Z", t)
+  + F("M-.06-.64C-.08-.8-.06-.94 .03-1.02C.1-.97 .2-.84 .34-.68C.48-.52 .66-.4 .88-.44C1.06-.4 1.28-.26 1.43-.14Q1.48-.1 1.48-.05L.98-.07C.8-.08 .7-.2 .58-.38C.48-.54 .32-.66 .14-.66Z", c) + F("M.88-.44C1.06-.4 1.28-.26 1.43-.14L1.1-.2C.98-.24 .8-.34 .72-.43Z", misch(c, "#fff8ee", .35)) + `</g>`;
+
 export default [
   // Postbotin am gelben Kasten; oben auf dem Deckel ist die Schneckenpost unterwegs
   { n: "postbotin", ort: "ufer", platz: "ufer-*",
@@ -120,9 +124,9 @@ export default [
   // Brautpaar: Sie geht in roten Turnschuhen, er trägt ihr die Pumps hinterher
   { n: "hochzeitspaar", ort: "ufer", platz: "ufer-weg", zeit: "fsh", stufe: 2, spiegeln: true,
     bild: hinher(am(0, 0, 1.3, E(-2.2, 0, 1.5, .15, "#112", `opacity=".12"`)
-      + schreitet(1.02, { mantel: "#39435c", hose: "#39435c", schnitt: "anzug", haar: "#2f2826", haut: HAUT[1], bart: "kurz", armH: [-1.22, -2.66], armV: [.86, -2.5],
+      + schreitet(1.02, { mantel: "#39435c", hose: "#39435c", schnitt: "anzug", haar: "#2f2826", haut: HAUT[1], bart: "kurz", armH: [-1.22, -2.66], armV: [1, -2.6],
           vorn: F(kreis(.4, -3.3, .13), "#d8596a") + F("M.4-3.2L.3-2.98L.5-3.06Z", "#6f9a52"),
-          inHand: dreh("fu-pendel", .86, -2.5, [[.2, 8, "#dccbcd"], [.02, 24, "#f8eeec"]].map(([x, w, c]) => `<g transform="translate(${.74 + x} -2.44) rotate(${w}) scale(.95)">` + F("M.02-.2C.24-.24 .62 .1 .76 .32L.3 .24Z", "#b5747e") + F("M.01 .74L-.07 .2C-.16-.02-.1-.16 .02-.2C.16 .08 .44 .28 .74 .3C1 .34 1.2 .56 1.18 .7H.82C.56 .66 .3 .42 .1 .3L.06 .74Z", c) + F("M1.18 .7H.82C.56 .66 .3 .42 .1 .3L.09 .22C.34 .36 .6 .6 1.19 .62Z", "#d9909a") + `</g>`).join("") + F("M.66-2.58Q.9-2.7 1-2.48L.8-2.36Z", HAUT[1]), "--w:7deg;--d:.8s") })
+          inHand: dreh("fu-pendel", 1.02, -2.5, pumps(1.16, 6, "#5f7f9f", "#46617d", "#c3cdd6") + pumps(1, 22, "#7b9dbe", "#4f6f90", "#dfe6ec") + F("M.84-2.66Q1-2.8 1.2-2.66Q1.3-2.52 1.2-2.42Q1-2.36 .9-2.46Z", HAUT[1]) + L("M1.02-2.5Q1.12-2.52 1.22-2.62", imSchatten(HAUT[1], .2), .04), "--w:6deg;--d:.8s") })
       + schreitet(-1.4, { mantel: "#fbf9f8", hose: "#efecf1", kopf: "dutt", haar: "#a3673e", haut: HAUT[2], schuh: "#c8102e", kurzarm: true, armH: [1.16, -2.66], armV: [.66, -3], klH: "",
           hinten: `<g class="fu-hzp-schleier">` + F("M-.3-5.44C-1.1-5.3-1.5-4.4-1.9-3.3C-2.2-2.4-2.7-1.5-3.2-1Q-2.2-1.2-1.5-1.1Q-.8-2-.4-3.6Z", "#fff", `opacity=".62"`) + F("M-.34-5.3C-1.1-4.6-1.3-3.6-1.7-2.7C-2-2-2.2-1.5-2.5-1.14Q-2-1.2-1.5-1.1Q-.8-2-.4-3.6Z", "#e9e2ec", `opacity=".6"`) + `</g>`,
           // Kleid mit kleiner Schleppe; der Schatten folgt den Falten
@@ -138,8 +142,8 @@ export default [
     bild: hinher(am(0, 0, 1.3, schreitet(-3.75, { mantel: "#5d8a6c", hose: "#5b5f70", haar: "#6b4a34", haut: HAUT[4], bart: true, armV: [1, -3.06], armH: [1.16, -3.14], inHand: lid(.08, -4.66, HAUT[4]) })
       + E(.9, 0, 3.3, .18, "#112", `opacity=".14"`)
       // Gestell
-      + L("M-2.9-3.16Q-2.3-3.1-2.02-2.6L-1.02-.96M-1.5-2.1L3.1-.86M-1.02-1H3.3M1-1.1L2.9-2.3", "#8f958f", .13) + L("M-3-3.18H-2.62", TINTE, .19)
-      + F("M-.9-1.16H2.5L2.34-.72Q.8-.58-.72-.72Z", "#7b766e") + F("M-.9-1.16H2.5L2.48-1.06H-.86Z", "#96918a")
+      + L("M-2.9-3.16Q-2.3-3.1-2.02-2.6L-1.02-.96M-1.5-2.1L3.1-.86M-1.02-1H3.2M1-1.1L2.2-1.9", "#8f958f", .13) + L("M-3-3.18H-2.62", TINTE, .19)
+      + F("M-.9-1.16H3.1L2.98-.64Q1-.5-.8-.64Z", "#7b766e") + F("M-.9-1.16H3.1L3.08-1.04H-.87Z", "#96918a") + L("M-1.02-.52H3.2", "#5f5b56", .1)
       // Kaffee im Halter am Griff
       + becher({ x: -1.98, y: -3.02, dampf: true }) + L("M-2.24-3.24H-1.74", "#6b6f6c", .1)
       + [[-.4, "#587fa3", "#efd08a", HAUT[2], true], [2.1, "#587fa3", "#e9b9a8", HAUT[3], false]].map(([x, c, decke, haut, schlaf]) => am(x, 0, 1,

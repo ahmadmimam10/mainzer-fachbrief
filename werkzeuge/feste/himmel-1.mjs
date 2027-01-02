@@ -1,6 +1,6 @@
 // Festmotive. Je Motiv: wo (himmel | vorn | stadt | ufer | wasser | buehne), teile (fertige Elemente mit class="f f-<name>"), css (eigene Regeln,
 // Klassen beginnen mit f-<name>), kalender (o = Hintergrund im Fundstück-Kalender, m = Bild ohne die Hüllen f / f-h; k-ohne = zählt beim Einpassen nicht).
-import { f, kreis, himmel } from "./teile.mjs";
+import { f, kreis, himmel, zufall } from "./teile.mjs";
 import { figur, pfad, misch, imSchatten, L, F, E } from "../funde/hilfen.mjs";
 
 const ROT = "#c8102e", PAPIER = "#fdfcf9";
@@ -36,15 +36,27 @@ const HEISSLUFT = (() => {
     + L("M11.9 38.5V39.6", "#7d6a58", .2) + F("M11.3 39.7Q11.9 39.3 12.5 39.7L12.8 41.4Q11.9 42 11 41.4Z", "#e5d3b3") + F("M12.1 39.5L12.5 39.7L12.8 41.4Q12.4 41.7 12 41.7Z", "#bda682") + `</g>`;
 })();
 
-// ---- Regenbogen ---- Farben gehen ineinander über, die Füße lösen sich im Dunst auf; außen der blasse Nebenbogen mit umgekehrten Farben
-const REGENBOGEN = (() => {
-  const stufen = (a, b, farben, o) => farben.map((c, i) => { const n = farben.length - 1, t = i / n; return `<stop offset="${f((a + (b - a) * t) / 100)}" stop-color="${c}" stop-opacity="${f(i === 0 || i === n ? 0 : o)}"/>`; }).join("");
-  const farben = ["#c3b2e2", "#b6a4dc", "#93b4e0", "#a5d3a4", "#efe08a", "#f2bd80", "#e98f8c", "#eda9a2"];
-  const ring = (a, b, w) => { const p = (r, g) => `${f(100 + r * Math.cos(g * Math.PI / 180))} ${f(100 - r * Math.sin(g * Math.PI / 180))}`; return `M${p(b, 180 - w)}A${b} ${b} 0 0 1 ${p(b, w)}L${p(a, w)}A${a} ${a} 0 0 0 ${p(a, 180 - w)}Z`; };
-  const schichten = (a, b, id, o) => [1, 3, 5, 7.5, 10, 13, 16, 19.5, 23, 27, 32].map((w, i) => `<path fill="url(#${id})" opacity="${f(o * Math.min(1, .25 + i * .2))}" d="${ring(a, b, w)}"/>`).join("");
-  return `<defs><radialGradient id="f-rb" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="100">${stufen(65, 83, farben, 1)}</radialGradient><radialGradient id="f-rn" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="100">${stufen(90, 99.5, [...farben].reverse(), .5)}</radialGradient><radialGradient id="f-rh" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="68"><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity=".5"/></radialGradient></defs>`
-    + [4, 12, 20, 29, 39].map(w => F(ring(26, 68, w), "url(#f-rh)", `opacity=".24"`)).join("") + schichten(64, 84, "f-rb", .22) + schichten(89, 99.8, "f-rn", .09);
-})();
+// ---- Regenbogen ---- Alle Farben stehen in einem Verlauf um (100, 100), r = 0 … 100: innen der hellere Himmel mit einem Hauch Nebenfarben, der Hauptbogen (Violett innen,
+// Rot außen), das eine Spur dunklere Band dazwischen, außen der blasse Nebenbogen in umgekehrter Folge. Nach unten löst sich der Bogen in schmalen Streifen im Dunst auf,
+// rechts früher als links. Ab und zu rutscht ein Spatz im Papierschiff den Rand hinunter (g = Größe des Schiffs)
+const SPATZENSCHIFF = F("M-4 -2L0 -1.25L4 -2L2.1 -.4H-2.1Z", "#aeaaa6")
+  // Spatz im Heck, die Flügel hochgerissen
+  + F("M2.7 -2.75C2.55 -3.6 2.75 -4.5 3.35 -5.1C3.75 -4.4 3.7 -3.4 3.4 -2.6Z", "#6b5342") + F("M2.05 -1.3C1.85 -2.2 2.2 -2.85 2.8 -2.85C3.5 -2.75 3.9 -2 4.1 -1.4Z", "#a98a6c") + F("M2.05 -1.3C1.9 -2 2.05 -2.6 2.4 -2.8C2.45 -2.1 2.6 -1.6 3 -1.3Z", "#e7dccb")
+  + F("M2.85 -2.65C3.35 -3.5 4.2 -4.2 5.2 -4.35C4.9 -3.4 4.3 -2.5 3.4 -2Z", "#8a6a50") + F("M3.5 -3.3C4 -3.85 4.6 -4.2 5.2 -4.35C5 -3.7 4.7 -3.1 4.2 -2.65Z", "#5f4838")
+  + F(kreis(2.35, -3.2, .6), "#e7dccb") + F("M1.8 -3.4C1.9 -3.85 2.3 -4 2.7 -3.8C3.1 -3.55 3.05 -2.95 2.8 -2.65C2.7 -3.1 2.45 -3.35 1.8 -3.4Z", "#80553c") + F("M1.85 -3.12L1.2 -2.95L1.9 -2.78Q2.05 -2.5 2.3 -2.55Q2.2 -2.85 1.85 -3.12Z", "#4a4038") + F(kreis(2.15, -3.3, .1), "#3d3934")
+  // Segel und Bordwand: eine Seite des Boniblatts
+  + F("M-.3 -5.4L-2.5 -.7H-.3Z", "#fdfcf9") + F("M-.3 -5.4L1.55 -.7H-.3Z", "#cbc6bf") + F("M-1.75 -1.85A.68 .68 0 0 1 -.39 -1.85Z", ROT) + L("M-1.05 -3.35H-.5M-.82 -3.85H-.5M-1.25 -2.85H-.5", "#a39f99", .18)
+  + F("M-4 -2Q-2 -1.1 0 -1.05V.65H-2.15Q-3.3 -.6 -4 -2Z", "#f8f5ee") + F("M4 -2Q2 -1.1 0 -1.05V.65H2.15Q3.3 -.6 4 -2Z", "#c6c0b8") + L("M-2.7 -.78L-.4 -.52", "#4a464c", .36) + L("M-2.25 -.15L-.4 0M.4 -.52L2.5 -.76M.4 0L2.1 -.16", "#a39f99", .18)
+  // Gischt in den Farben des Bogens
+  + F("M-3 .32Q0 1.05 3 .22Q4.1 -.1 5.1 -.1Q3.8 .65 2.5 .85Q0 1.25 -3 .32Z", "#fff", `opacity=".75"`) + F(kreis(5.3, -.7, .28), "#e58a80") + F(kreis(6.3, -.35, .2), "#f0c77c") + F(kreis(6, -1.25, .17), "#9ecbb0") + F(kreis(4.6, -1.05, .16), "#f3dc8c");
+const REGENBOGEN = (g = 1) => {
+  const farben = [[28, "#fff", 0], [52, "#fff", .1], [66.5, "#fffefa", .3], [68.2, "#f3f8f1", .34], [69.3, "#f3e6f2", .4], [70.3, "#e9e8f6", .46], [71.4, "#cfb9e6", .6], [72.5, "#b3a6e0", .7], [73.6, "#93aee2", .74], [74.6, "#8cc6de", .74], [75.6, "#9fd6b0", .76], [76.5, "#c8e49c", .8], [77.2, "#f5ec9a", .88],
+    [77.9, "#fadf88", .88], [78.6, "#f6b97c", .84], [79.4, "#ec8d7a", .78], [80.2, "#df7172", .58], [81, "#d96d74", .26], [82, "#d96d74", 0], [83, "#8f93ab", .05], [90.4, "#8f93ab", .05], [91.6, "#e58a84", .05], [92.8, "#e8918a", .27], [93.8, "#f2bd8c", .3], [94.8, "#f2e3a0", .32], [95.9, "#b9dbaa", .28], [97, "#a1cae3", .26], [98.2, "#b7acdd", .19], [99.6, "#b7acdd", 0]];
+  const n = 40, h = 1.15; let dunst = `<path d="M0 0H200V42L0 57Z"/>`;
+  for (let i = 0; i < n; i++) { const t = (i + .5) / n, y = 57 + i * h; dunst += `<path opacity="${f(1 - t * t * (3 - 2 * t))}" d="M0 ${f(y)}l200-15v${h}L0 ${f(y + h)}Z"/>`; }
+  return `<defs><radialGradient id="f-rb" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="100">${farben.map(([r, c, o]) => `<stop offset="${r / 100}" stop-color="${c}" stop-opacity="${o}"/>`).join("")}</radialGradient></defs><g opacity=".84" fill="url(#f-rb)" shape-rendering="crispEdges">${dunst}</g>`
+    + `<g class="f-regenbogen-rutsch"><g transform="translate(100 19.9) scale(${g})">${SPATZENSCHIFF}</g></g>`;
+};
 
 // ---- Drachen ---- Papier auf zwei Leisten, vom Wind nach hinten gewölbt; Licht von rechts. Am Schweif hängt zuletzt eine Ringelsocke
 const schleife = (x, y, w, c) => `<g transform="translate(${x} ${y}) rotate(${w})">` + F("M0 0Q-1.5 -1.7 -2.9 -1.3Q-2.5 0 -2.9 1.3Q-1.5 1.5 0 0Z", imSchatten(c, .16)) + F("M0 0Q1.5 -1.7 2.9 -1.3Q2.5 0 2.9 1.3Q1.5 1.5 0 0Z", c) + F(kreis(0, 0, .55), imSchatten(c, .3)) + `</g>`;
@@ -70,9 +82,17 @@ const LUFTBALLONS = (() => {
     + F("M21.5 47.3Q19.5 45.9 19.2 47Q19.4 48 21.5 47.6Q23.6 48 23.8 47Q23.5 45.9 21.5 47.3Z", R) + L("M21.5 47.5L21.7 50.5", "#8d8375", .26) + dreht("f-luftballons-karte", 21.7, 50.3, F("M18.3 50.7L25.1 50.1L25.5 54.9L18.7 55.5Z", PAPIER) + F("M18.65 54.9L25.45 54.3L25.5 54.9L18.7 55.5Z", "#d8d5d2") + F("M19.3 53.5A1.25 1.25 0 0 1 21.8 53.28Z", ROT) + L("M22.7 52L24.4 51.85M22.75 53.1L24.1 52.98", "#a39b91", .28)) + `</g>`;
 })();
 
-// ---- Herzen ---- aus Papier geschnitten und in der Mitte gefaltet; sie schlagen mit den Hälften wie Falter
-const herz = (c, v) => { const h = k => `M6 1.9C${f(6 - 1.3 * k)} .6 ${f(6 - 2.4 * k)} 0 ${f(6 - 3.3 * k)} .1C${f(6 - 5 * k)} .3 ${f(6 - 6 * k)} 1.6 ${f(6 - 6 * k)} 3.2C${f(6 - 6 * k)} 5.6 ${f(6 - 3.2 * k)} 7.6 6 10.6Z`;
-  const teil = (k, c1, c2, kl) => dreht(kl, 6, 6, F(h(k), c1) + F(`M6 1.9V10.6C${f(6 - 1 * k)} 9.5 ${f(6 - 1.9 * k)} 8.5 ${f(6 - 2.7 * k)} 7.6C${f(6 - 1.1 * k)} 6 ${f(6 - .5 * k)} 4 6 1.9Z`, c2), `animation-delay:${v}s`); return teil(-.94, imSchatten(c, .13), imSchatten(c, .24), "f-herzen-re") + teil(1, c, imSchatten(c, .07), "f-herzen-li"); };
+// ---- Herzen ---- aus Papier geschnitten und in der Mitte gefaltet. Gezeichnet wird je Hälfte von der Faltkante (u = 0) nach außen, eine Matrix stellt sie schräg in den Raum:
+// die Lichtseite breit, die Schattenseite schmal. Ein Verlauf quer zur Kante gibt die Wölbung. schnitt = Form der Hälfte, art = Farbe | "zeitung" | "karo"
+const SCHNITT = ["M0 2.1C1 .6 2.2 -.1 3.4 0C5 .2 6 1.5 6 3.1C6 5.6 3.1 7.8 0 10.8Z", "M0 1.9C.8 .2 1.9 -.5 3.1 -.3C4.6 0 5.5 1.3 5.4 3C5.2 5.7 2.3 8 0 11.3Z", "M0 2.6C1.4 .9 2.9 .4 4.2 .8C5.7 1.3 6.3 2.7 5.9 4.2C5.2 6.6 2.4 8.2 0 10.4Z"];
+const HERZ = (nr, art, schnitt, rechts, [k1, m1, k2, m2], flug) => { const d = SCHNITT[schnitt], zeitung = art === "zeitung", karo = art === "karo", weiss = zeitung || karo, c = zeitung ? "#f0ebe0" : karo ? "#f4f4f0" : art, s = weiss ? "#bcc0cb" : imSchatten(c, .2), t = weiss ? "#9aa1b1" : imSchatten(c, .36);
+  const lauf = (id, st) => `<linearGradient id="f-h${id}${nr}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="6" y2="0">${st.map(([o, q]) => `<stop offset="${o}" stop-color="${q}"/>`).join("")}</linearGradient>`;
+  const defs = `<defs>${lauf("a", [[0, misch(c, t, weiss ? .5 : .42)], [.16, c], [.58, misch(c, "#fff6ec", weiss ? .8 : .24)], [1, misch(c, t, .1)]])}${lauf("b", [[0, t], [.3, misch(s, t, .3)], [.75, s], [1, misch(s, c, .45)]])}${karo ? `<clipPath id="f-hk"><path d="${d}"/></clipPath>` : ""}</defs>`;
+  const kasten = (farbe, rand) => `<g clip-path="url(#f-hk)">` + L([1, 2, 3, 4, 5].map(x => `M${x} 0V11`).join("") + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(y => `M0 ${y}H6`).join(""), farbe, .13) + (rand ? L("M4.4 0V11", "#cf6a6a", .2) : "") + `</g>`;
+  // an den Schnittkanten schaut die Papierstärke hell hervor
+  const hell = `<g transform="translate(.12 .2)">` + F(d, misch(c, weiss ? "#8f97a6" : "#fff8f0", weiss ? .4 : .55)) + `</g>` + F(d, `url(#f-ha${nr})`) + (zeitung ? F("M.9 3.1A.72 .72 0 0 1 2.34 3.1Z", ROT) + F("M2.75 2.4H5.2V3.1H2.75Z", "#4f4b53") + L("M.9 4H5.4M.85 4.75H2.9M3.3 4.75H5.3M.8 5.5H2.9M3.3 5.5H4.9M.75 6.25H2.9M3.3 6.25H4.1M.7 7H2.9M.6 7.75H2.3M.5 8.5H1.4", "#9a958f", .27) : karo ? kasten("#a5c0d3", true) : "");
+  const dunkel = `<g transform="translate(.16 .12)">` + F(d, misch(c, "#fff8f0", weiss ? .2 : .35)) + `</g>` + F(d, `url(#f-hb${nr})`) + (zeitung ? F("M1 3.2H4.6V5.6H1Z", "#8896a5") + F("M1 4.9L2.2 4.1L3 4.8L3.8 4.3L4.6 5V5.6H1Z", "#6c7b89") + L("M1 2.4H4.8M.8 6.3H4.1M.7 7.05H3.2M.6 7.8H2.4M.5 8.55H1.5", "#868794", .27) : karo ? kasten("#8b9fb5") : "");
+  return defs + `<g${rechts ? "" : ` transform="matrix(-1 0 0 1 12 0)"`}><g class="f-herzen-flug" style="${flug}"><g class="f-herzen-b"><g transform="matrix(${-k2} ${m2} 0 1 6 0)">${dunkel}</g></g><g class="f-herzen-a"><g transform="matrix(${k1} ${m1} 0 1 6 0)">${hell}</g></g></g></g>`; };
 
 // ---- Papierflieger ---- gefaltet aus einer Seite des Boniblatts. Titelzeile, rote Sonne und Spalten liegen schräg auf dem Flügel
 const FLIEGER = zwei => F("M23.7 2.7L5.8 4.7L8.2 11.5Z", "#bcc0ca") + F("M23.7 2.7L8.2 11.5L7.2 8.7Z", "#a3a8b4") + F("M23.7 2.7L4 .3L5.8 4.7Z", "#dddfe4") + F("M23.7 2.7L5.8 4.7L.3 10.6Z", "#fffefb") + F("M23.7 2.7L.3 10.6L1.1 9.74Z", "#dcdadb")
@@ -80,19 +100,29 @@ const FLIEGER = zwei => F("M23.7 2.7L5.8 4.7L8.2 11.5Z", "#bcc0ca") + F("M23.7 2
   + (zwei ? F("M6.1 5.2L10.8 4.6L7.9 6.7L4.1 7.4Z", "#8fa7b3") + L("M12.3 4.7L17 3.95M10.9 5.7L15 4.9M3.6 8.5L11.5 6.7", "#b0aba8", .3)
     : F("M6 5.15L15.2 3.95L13.8 4.6L5 6.2Z", "#37332f") + F("M2.7 8.8Q4.6 6.5 7.3 6.85Q8.4 7 8.7 7.25Z", ROT) + L("M9.9 6.5L15 5.3", "#b0aba8", .32));
 
-// ---- Flugzeug ---- Reiseflug: zwei Streifen hinter den Triebwerken, die nach hinten breiter, flockiger und blasser werden
-const FLUGZEUG = `<defs><linearGradient id="f-streif" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity=".95"/></linearGradient></defs>`
-  + `<path fill="url(#f-streif)" opacity=".6" d="M64 5.7C54 5.4 48 4.7 40 4.5Q36 3.7 33 4.2Q29 3 25.5 3.7Q21 2.4 17 3.2Q12 1.9 8 2.7Q3 1.8 0 2.4V9.7Q4 10.3 8 9.4Q13 10 17 9Q22 9.5 26 8.4Q30 8.8 34 7.8Q39 7.7 43 7.3C50 7 56 6.5 64 6.2Z"/><path fill="url(#f-streif)" d="M65.6 5.05C52 4.8 36 4.8 14 4.1Q7 4.6 0 4.3V5.5Q20 5.9 40 5.5Q54 5.3 65.6 5.3ZM68.4 7.35C52 7.1 34 7.2 18 7.5Q8 7.1 0 7.7V8.7Q16 8.7 34 8Q50 7.6 68.4 7.65Z"/>`
-  + F("M71.3 5L67.9 2.7H67L68.7 5Z", "#a9b2bc") + F("M69 4.2H70.4Q70.7 4.5 70.4 4.8H69Z", "#8b96a2")
-  // Rumpf, Bauch im Schatten, Leitwerk mit halber Sonne
-  + F("M61.6 4.9Q63.5 4.5 66 4.5H75.8Q77.9 4.5 78.9 5.35Q79.7 6 79 6.45Q77.9 7 75.5 7H67.5Q64 6.3 61.6 5.25Z", "#f7f6f3") + F("M61.8 5.3Q66 6.2 79.3 5.98Q79.3 6.3 79 6.45Q77.9 7 75.5 7H67.5Q64 6.3 61.8 5.3Z", "#c3c9d1")
-  + F("M63.3 4.7L60.9 1.3H62.8L66.9 4.5Z", "#c9333f") + F("M63.3 4.7L60.9 1.3H61.6L64.6 4.6Z", "#9f2836") + F("M62.7 3.3A.62 .62 0 0 1 63.9 3.3Z", "#fdfcf9") + F("M63.6 5L60.5 5.9V6.1H61.6L65.4 5.35Z", "#dfe3e8")
-  + F("M76.9 4.95H78.1L78.7 5.45L76.9 5.55Z", "#566271") + F(Array.from({ length: 15 }, (_, i) => `M${f(66.4 + i * .68)} 5.2h.34v.42h-.34Z`).join(""), "#7f8d9c")
-  // Triebwerk und naher Flügel, schräg nach hinten unten
-  + F("M69.2 7.1H71.3Q71.8 7.5 71.3 7.9H69.2Q68.5 7.7 68.3 7.5Q68.5 7.3 69.2 7.1Z", "#98a3ae") + F("M71.1 7.1H71.3Q71.8 7.5 71.3 7.9H71.1Z", "#566271") + F("M73.4 6.3L66.3 9.5L64.9 9.7V9.2L68.9 6.3Z", "#e6e9ec") + F("M70 6.3L65.6 9.6L64.9 9.7V9.2L68.9 6.3Z", "#aeb7c1") + F("M66.3 9.5L64.9 9.7L63.7 8.3H64.3Z", "#c9333f")
-  // einmal blitzt die Sonne auf den Fenstern
-  + `<g class="f-flugzeug-blitz">` + F("M73.9 2.2L74.25 5.05L77.1 5.4L74.25 5.75L73.9 8.6L73.55 5.75L70.7 5.4L73.55 5.05Z", "#ffd976") + F(kreis(73.9, 5.4, .62), "#fffdf5") + `</g>`;
-const streifen = FLUGZEUG.replace(/<path fill="url\(#f-streif\)"/g, '<path class="k-ohne" fill="url(#f-streif)"');
+// ---- Flugzeug ---- Reiseflug nach rechts, die nahe Tragfläche zum Betrachter geneigt. Die Morgensonne steht tief: Bauch und Vorderkanten warm, Rücken im Schatten. Die Streifen
+// beginnen ein Stück hinter den beiden Triebwerken, werden breiter und fasern aus
+const fahne = (x0, x1, y, b, saat, v = 0) => { const r = zufall(saat), p = a => a.map(f).join(" "), q = u => .16 + b * Math.pow(u, .7) * (1 + .3 * u * Math.sin(u * 27 + v)), m = u => y + .55 * u * Math.sin(u * 11 + v);
+  const seite = s => { const P = [[x0, y]]; let x = x0; while (x > x1 + .2) { const t = (x0 - x) / (x0 - x1), n = Math.max(x1, x - (.9 + 3.6 * t) * (.55 + r())), u = (x0 - n) / (x0 - x1), h = (t + u) / 2; P.push([(x + n) / 2, m(h) + s * (q(h) + (.06 + 1.3 * t) * (.3 + r()))], [n, m(u) + s * q(u)]); x = n; } return P; };
+  const o = seite(-1), u = seite(1).reverse(); let d = `M${p(o[0])}`; for (let i = 1; i < o.length; i += 2) d += `Q${p(o[i])} ${p(o[i + 1])}`; d += `L${p(u[0])}`; for (let i = 1; i < u.length; i += 2) d += `Q${p(u[i])} ${p(u[i + 1])}`; return d + "Z"; };
+const faser = (x1, x2, y, h) => `M${x1} ${y}Q${f(x1 + (x2 - x1) * .3)} ${f(y - h)} ${x2} ${f(y - h * .3)}Q${f(x1 + (x2 - x1) * .6)} ${f(y + h * .6)} ${x1} ${y}Z`;
+const FLUGZEUG = (() => { const lauf = (id, farbe, stufen) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="62" y2="0">${stufen.map(([o, a]) => `<stop offset="${o}" stop-color="${farbe}" stop-opacity="${a}"/>`).join("")}</linearGradient>`;
+  const fenster = Array.from({ length: 17 }, (_, i) => i === 3 || i === 14 ? "" : `M${f(64.7 + i * .72)} 5.88h.36v.5h-.36Z`).join("");
+  return `<defs>${lauf("f-streif", "#fff", [[0, 0], [.14, .3], [.35, .62], [.6, .88], [1, 1]])}${lauf("f-strek", "#a7b8cc", [[0, 0], [.2, .34], [.5, .62], [1, .72]])}</defs>`
+  + `<g class="k-ohne">` + F(fahne(54.6, 0, 5.4, 1.6, 5) + fahne(60.6, 0, 10, 1.7, 9, 2), "url(#f-strek)") + F(fahne(55.4, 0, 4.85, 1.5, 5) + fahne(61.4, 0, 9.35, 1.6, 9, 2) + faser(-6, 9, 7.3, .7) + faser(5, 20, 7.1, .55) + faser(-9, 4, 2.2, .6) + faser(-10, 5, 12.9, .75) + faser(18, 30, 7.2, .5), "url(#f-streif)") + `</g>`
+  // ferne Tragfläche, fernes Höhenleitwerk
+  + F("M70.6 5.2L65.3 1.95Q64.6 1.55 63.8 1.65L66.4 5.2Z", "#8d9aaa") + F("M70.6 5.2L65.3 1.95Q64.6 1.55 63.8 1.65L64.2 1.95L69.3 5.2Z", "#b7c1cc")
+  // Seitenleitwerk mit dem Dom, Rumpf, rotes Heck
+  + F("M65.4 5C64 4.8 63.2 4.3 62.6 3.5L60.5 .65Q60.3 .35 59.8 .35H58.2L59 5.2Z", ROT) + F("M59 5.2L58.2 .35H59.2L60.4 5.1Z", "#971127") + F("M59.9 4.45V3.4L60.17 2.9L60.44 3.4V3.55H60.6V2.8Q60.65 2.35 60.95 2.1V1.6H61.1V2.1Q61.4 2.35 61.45 2.8V3.55H61.6V3.2L61.87 2.75L62.14 3.2V4.45Z", PAPIER)
+  + F("M57.7 5.25C59.2 5 61 4.9 63 4.9H75C76.7 4.9 77.9 5.25 78.8 5.85C79.5 6.2 79.9 6.45 79.85 6.72C79.6 7.3 78.3 7.7 76 7.7H67C63.6 7.6 60.4 6.6 57.8 5.75Q57.3 5.45 57.7 5.25Z", "#e1e5ea") + F("M57.7 5.25C59.2 5 61 4.9 63 4.9H75C76.7 4.9 77.9 5.25 78.8 5.85L77 5.65Q70 5.45 62 5.5L57.5 5.5Q57.4 5.35 57.7 5.25Z", "#9fadbc")
+  + F("M79.75 6.95Q76 6.8 68 6.95Q65 6.9 62 6.85Q64.6 7.55 67 7.7H76C78.2 7.7 79.4 7.45 79.75 6.95Z", "#fff0dc") + F("M57.7 5.25C59.2 5 61 4.9 64.2 4.9C62.9 5.3 61.9 5.9 61.1 6.62C59.9 6.36 58.8 6.08 57.8 5.75Q57.3 5.45 57.7 5.25Z", ROT) + F("M57.7 5.25C59.2 5 61 4.9 64.2 4.9Q63.3 5.2 62.9 5.5H57.5Q57.4 5.35 57.7 5.25Z", "#971127")
+  + F(fenster, "#5f7083") + F("M66.72 5.72h.62v1.05h-.62ZM74.64 5.72h.62v1.05h-.62Z", "#c3cbd4") + F("M72.62 5.82h.36v.56h-.36Z", "#ffd489") + F(kreis(72.8, 6.2, .13), "#8a5a3c") + L("M72.9 6.2L73.06 5.94", "#c98f6a", .1) + F("M77 5.4L78.3 5.65L78.95 6.05L77.25 6.08Z", "#465364") + F("M77.1 5.48L77.65 5.57L77.75 6.06L77.25 6.08Z", "#7f90a3")
+  // nahes Höhenleitwerk; Triebwerk am Pylon, nahe Tragfläche mit Klappen und hochgezogener Spitze
+  + F("M62.9 5.85L59.2 8.2Q58.5 8.55 57.8 8.4L59.4 5.85Z", "#dfe4e9") + F("M59.4 5.85L57.8 8.4L58.7 8.3L61 5.85Z", "#b3bfcb")
+  + F("M67.3 9.05L66 9.3L67.3 9.55Z", "#5d6a79") + F("M67.2 8.85Q68 8.4 70.6 8.42Q71.5 8.55 71.5 9.3Q71.5 10.05 70.6 10.17Q68.2 10.2 67.2 9.75Q66.7 9.3 67.2 8.85Z", "#aab6c3") + F("M67.1 9.6Q69 9.8 71.4 9.65Q71.2 10.1 70.6 10.17Q68.2 10.2 67.2 9.75Z", "#ffe9d0") + E(71.05, 9.3, .36, .82, "#eef0f2") + E(71.1, 9.3, .22, .58, "#465364")
+  + F("M73 7L65 11.95Q64.2 12.4 63.3 12.25L62.2 11.75Q63.3 11.7 63.9 11.2L66.5 8.9L66.8 7.25Z", "#c3cdd7") + F("M66.8 7.25L66.5 8.9L63.9 11.2L64.8 11.15L67.7 8.75L68.5 7.2Z", "#97a5b4") + F("M73 7L65 11.95Q64.2 12.4 63.3 12.25Q64.3 12 65 11.5L71.5 7.05Z", "#fff0dc")
+  // einmal blitzt die Sonne auf den Scheiben
+  + `<g class="f-flugzeug-blitz">` + F("M66.6 6.1L70.05 5.8L70.3 4.6L70.55 5.8L74 6.1L70.55 6.4L70.3 7.6L70.05 6.4Z", "#fff3d2") + `</g>`; })();
 
 // ---- Schmetterlinge ---- vier Arten, die man am Rhein wirklich trifft; gezeichnet ist die rechte Hälfte, die linke wird gespiegelt.
 // Sie fliegen vor der Stadt, hinter dem Logo
@@ -114,22 +144,29 @@ export default {
     css: `.f-heissluftballon-feuer{transform-box:fill-box;transform-origin:50% 100%;animation:f-flamme-ballon 9s linear infinite}.f-heissluftballon-glut{animation:f-flamme-glut 9s ease-in-out infinite}
 @keyframes f-flamme-ballon{0%,41%,61%,66%,74%,100%{transform:scale(.5,.1);opacity:0}43%{transform:scale(1,1);opacity:1}46%{transform:scale(.9,.82);opacity:1}49%{transform:scale(1.05,1.1);opacity:1}52%{transform:scale(.92,.88);opacity:1}55%{transform:scale(1,1.06);opacity:1}58%{transform:scale(.9,.8);opacity:1}68%{transform:scale(1,1);opacity:1}71%{transform:scale(.9,.8);opacity:1}}
 @keyframes f-flamme-glut{0%,40%,78%,100%{opacity:0}46%,57%{opacity:1}64%{opacity:.35}69%{opacity:.8}}` },
-  regenbogen: { wo: "himmel", teile: [`<div class="f f-regenbogen"><svg viewBox="0 0 200 100">${REGENBOGEN}</svg></div>`], kalender: { o: "himmel", m: `<svg viewBox="0 0 200 100"><g opacity=".8">${REGENBOGEN}</g></svg>` } },
-  drachen: { wo: "himmel", teile: [himmel("drachen", -24, -66, .16, "-30vw", DRACHEN, "0 0 30 52")], kalender: { o: "himmel", m: `<svg viewBox="0 0 30 54">${DRACHEN}</svg>` },
+  regenbogen: { wo: "himmel", teile: [`<div class="f f-regenbogen"><svg viewBox="0 0 200 100">${REGENBOGEN()}</svg></div>`],
+    // im Kalender ein Ausschnitt: das unsichtbare Rechteck gibt den Rahmen vor
+    kalender: { o: "himmel", m: `<svg viewBox="0 0 200 100"><rect x="12" y="17" width="74" height="54" fill-opacity="0"/><g class="k-ohne">${REGENBOGEN(1.9)}</g></svg>` },
+    css: `.f-regenbogen{opacity:calc(1 - var(--ip,0) * 2.4)}
+.f-regenbogen svg{animation:f-bogen 2.6s ease 1.6s both,f-regenbogen-atem 11s ease-in-out 4.2s infinite alternate}@keyframes f-regenbogen-atem{from{opacity:1}to{opacity:.72}}
+.f-regenbogen-rutsch{transform-box:view-box;transform-origin:100px 100px;animation:f-regenbogen-rutsch 26s linear infinite}@keyframes f-regenbogen-rutsch{0%,7%{transform:rotate(-24deg);opacity:0;animation-timing-function:cubic-bezier(.5,.1,.8,.75)}10%,31%{opacity:1}33%,100%{transform:rotate(-91deg);opacity:0}}` },
+  drachen: { wo: "himmel", teile: [himmel("drachen", -24, -66, .16, "-30vw", DRACHEN, "0 0 30 52")], kalender: { o: "himmel", m: `<svg viewBox="0 0 30 54" style="overflow:visible">${DRACHEN}</svg>` },
     css: `.f-drachen-schweif{animation:f-drachen-schweif 2.3s ease-in-out -.6s infinite alternate}@keyframes f-drachen-schweif{from{transform:rotate(11deg)}to{transform:rotate(-9deg)}}` },
   luftballons: { wo: "himmel", teile: [himmel("luftballons", 106, -62, .22, "32vw", LUFTBALLONS, "0 0 43 57")], kalender: { o: "himmel", m: `<svg viewBox="0 0 43 57">${LUFTBALLONS}</svg>` },
     css: `.f-luftballons-los{animation:f-luftballons-los 16s ease-in infinite}@keyframes f-luftballons-los{0%{transform:translate(-9px,9px);opacity:1}18%{transform:translate(-4px,4px);opacity:1}45%{transform:translate(3px,-7px);opacity:1}70%{transform:translate(7px,-26px);opacity:1}86%{transform:translate(12px,-46px);opacity:0}87%{transform:translate(-9px,9px);opacity:0}100%{transform:translate(-9px,9px);opacity:1}}
 .f-luftballons-karte{animation:f-luftballons-karte 2.9s ease-in-out infinite alternate}@keyframes f-luftballons-karte{from{transform:rotate(-9deg)}to{transform:rotate(7deg)}}` },
-  herzen: { wo: "himmel", teile: [[-30, -22, .1, 0, "#d4475a"], [-8, -56, .07, 1.4, "#eeb0b6"], [104, -44, .09, .7, "#d4475a"], [122, -10, .07, 2.1, "#eeb0b6"], [58, -72, .06, 2.8, "#f3ddd3"]].map(([l, t, g, v, c]) =>
-    himmel("herzen", l, t, g, (l < 50 ? "-" : "") + "24vw", `<g class="f-steig" style="animation-delay:${v}s">${herz(c, f(-v * .8))}</g>`, "0 0 12 11")),
-    css: `.f-herzen-li{animation:f-herzen-li 2.6s ease-in-out infinite}.f-herzen-re{animation:f-herzen-re 2.6s ease-in-out infinite}
-@keyframes f-herzen-li{0%,36%,100%{transform:skewY(0deg) scale(1,1)}50%{transform:skewY(14deg) scale(.62,1)}62%{transform:skewY(-5deg) scale(1,1)}76%{transform:skewY(12deg) scale(.68,1)}88%{transform:skewY(-3deg) scale(1,1)}}
-@keyframes f-herzen-re{0%,36%,100%{transform:skewY(0deg) scale(1,1)}50%{transform:skewY(-14deg) scale(.62,1)}62%{transform:skewY(5deg) scale(1,1)}76%{transform:skewY(-12deg) scale(.68,1)}88%{transform:skewY(3deg) scale(1,1)}}` },
+  // Sie schaukeln herab wie Papier: an jedem Umkehrpunkt ein kurzes Zögern, dann gleiten sie zur anderen Seite. Immer sind mehrere unterwegs
+  herzen: { wo: "himmel", teile: [[-30, -24, .115, 1, "#c9515b", 0, [1, -.05, .7, -.2], 13, -.5], [-8, -56, .08, 1, "#dd9c9b", 1, [.96, -.08, .8, -.12], 11.5, -3.2], [104, -46, .1035, 0, "zeitung", 2, [1, -.04, .74, -.2], 14, -12.4], [122, -12, .08, 0, "#a8434f", 1, [.92, -.1, .62, -.22], 12, -7], [58, -72, .07, 1, "karo", 0, [.98, -.06, .72, -.18], 12.5, -9]].map(([l, t, g, rechts, art, schnitt, lage, d, v], i) =>
+    himmel("herzen", l, t, g, (l < 50 ? "-" : "") + "24vw", HERZ(i, art, schnitt, rechts, lage, `animation-duration:${d}s;animation-delay:${v}s`), "0 0 12 11")),
+    css: `.f-herzen-flug{transform-box:view-box;transform-origin:6px 5px;animation:f-herzen-flug 13s ease-in-out infinite}
+@keyframes f-herzen-flug{0%{transform:translate(-2px,-10px) rotate(-12deg);opacity:0}9%{opacity:1}18%{transform:translate(3.4px,-6.4px) rotate(17deg)}37%{transform:translate(-3.2px,-2.4px) rotate(-19deg)}56%{transform:translate(3.6px,1.8px) rotate(14deg)}75%{transform:translate(-2.8px,5.8px) rotate(-17deg)}90%{opacity:1}100%{transform:translate(2px,10px) rotate(10deg);opacity:0}}
+.f-herzen-a,.f-herzen-b{transform-box:view-box;transform-origin:6px 6px;animation:f-herzen-a 2.4s ease-in-out infinite alternate}.f-herzen-b{animation-name:f-herzen-b}
+@keyframes f-herzen-a{from{transform:skewY(0deg) scale(1,1)}to{transform:skewY(-5deg) scale(.9,1)}}@keyframes f-herzen-b{from{transform:skewY(0deg) scale(1,1)}to{transform:skewY(7deg) scale(.72,1)}}` },
   papierflieger: { wo: "himmel", teile: [
     `<div class="f f-h f-papierflieger" style="--l:-46%;--t:-18%;--tb:-8%;--g:.15;--fx:0vw"><svg viewBox="0 0 24 12">${FLIEGER()}</svg></div>`,
     `<div class="f f-h f-papierflieger p2" style="--l:-70%;--t:-46%;--tb:-20%;--g:.1;--fx:0vw"><svg viewBox="0 0 24 12">${FLIEGER(1)}</svg></div>`], kalender: { o: "himmel", m: `<svg viewBox="0 0 24 12">${FLIEGER()}</svg>` } },
-  flugzeug: { wo: "himmel", teile: [`<div class="f f-h f-flugzeug" style="--l:-20%;--t:-66%;--lb:-90%;--tb:-30%;--g:.62;--fx:0vw"><svg viewBox="0 0 80 11">${FLUGZEUG}</svg></div>`], kalender: { o: "himmel", m: `<svg viewBox="0 0 80 11">${streifen}</svg>` },
-    css: `.f-flugzeug-blitz{transform-box:fill-box;transform-origin:50% 50%;animation:f-flugzeug-blitz 15s ease-in-out infinite}@keyframes f-flugzeug-blitz{0%,29%,39%,100%{transform:translate(-5px,0) scale(.2,.2);opacity:0}33%{transform:translate(-1px,0) scale(1,1);opacity:1}35%{transform:translate(1px,0) scale(.8,.8);opacity:.8}}` },
+  flugzeug: { wo: "himmel", teile: [`<div class="f f-h f-flugzeug" style="--l:-20%;--t:-66%;--lb:-90%;--tb:-30%;--g:.66;--fx:0vw"><svg viewBox="0 0 80 13">${FLUGZEUG}</svg></div>`], kalender: { o: "himmel", m: `<svg viewBox="0 0 80 13">${FLUGZEUG}</svg>` },
+    css: `.f-flugzeug-blitz{transform-box:fill-box;transform-origin:50% 50%;animation:f-flugzeug-blitz 13s ease-in-out infinite}@keyframes f-flugzeug-blitz{0%,20%,31%,100%{transform:scale(.2,.2);opacity:0}24%{transform:scale(1,1);opacity:1}26%{transform:scale(.8,.8);opacity:.8}}` },
   schmetterlinge: { wo: "vorn", teile: FALTER_VORN
     .map(([l, t, art, g], i) => `<div class="f f-h f-schmetterlinge" style="--l:${l}%;--t:${t}%;--g:${f(.075 * g)};--fx:${l < 50 ? "-" : ""}30vw"><svg viewBox="0 0 12 10" class="f-gaukel" style="animation-delay:${-i * 1.7}s">${FALTER(art, -i * .7)}</svg></div>`),
     // ein paar Flügelschläge, dann gleiten sie ein Stück mit offenen Flügeln

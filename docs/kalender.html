@@ -70,6 +70,7 @@ h1 i{font-weight:320;color:#a8472b}#jahrzahl{display:inline-block;font-style:nor
 .t.heute{outline:3px solid var(--a);outline-offset:2px;animation:k-heute 2.4s ease-in-out infinite}
 @keyframes k-heute{50%{outline-offset:5px}}
 .t-bild{position:absolute;inset:0;display:block;background:#f6e6dc}
+:is(.t-bild,.g-bild):is([data-o="buehne"],[data-o="titel"],[data-o="unter"]){background:#f5f3ee}
 .t-bild[data-o="himmel"],.t-bild[data-o="vorn"],.g-bild[data-o="himmel"],.g-bild[data-o="vorn"]{background:linear-gradient(#bcd9ea,#e3eef2)}
 /* Zeichnungen: Stücke aus einem Band des Startbilds (Ufer, Wasser, Stadt, Türme …) als SVG, der Ausschnitt passt sich dem Stück an (passen);
    alle anderen stehen frei und werden nach ihrem sichtbaren Inhalt eingepasst (einpassen). Titelstücke sitzen auf ihren Buchstaben. */
@@ -158,7 +159,7 @@ svg.k-band{position:absolute;inset:0;width:100%;height:100%}
   // Großansicht: Was ins Band der Szene gehört, steht vor der echten Kulisse – dieselben Bilder wie im Startbild, in der Jahreszeit seines Tages.
   // Lagen hinter und vor dem Stück; wo die Kulisse genau liegt (Platz, Größe), setzt passen(), sobald der Kasten des Stücks bekannt ist.
   const TIEFE = { ferne: 1, huegel: 2, fern: 3, turm: 4, stadt: 5, ufer: 6, wasser: 6 }, PLATZ = { ufer: [562, 717, 537, 743], wasser: [736, 548] };
-  const zeitVon = (x, tag) => { const m = +tag.slice(5, 7); return x.w === "n" ? "schnee" : m > 2 && m < 6 ? "fruehling" : m > 5 && m < 9 ? "sommer" : m > 8 && m < 12 ? "herbst" : "winter"; };
+  const zeitVon = (x, tag) => { const m = +tag.slice(5, 7); return m > 2 && m < 6 ? "fruehling" : m > 5 && m < 9 ? "sommer" : m > 8 && m < 12 ? "herbst" : (x.w || "")[0] === "n" ? "schnee" : "winter"; };
   const kulisse = (x, tag) => { const z = zeitVon(x, tag), kalt = z === "schnee";
     const lage = (n, h) => `<image href="bilder/szene/${n}-${z}.svg?v=${KAL.S}" width="1280" height="${h || 60}"/>`, turm = `<image href="bilder/kalender-tuerme${x.h === "b" ? "-b" : ""}.svg" x="${KAL.T[0]}" y="${KAL.T[1]}" width="${KAL.T[2]}" height="${KAL.T[3]}"/>`;
     const l = [lage("ferne"), lage("huegel"), lage("fern"), x.o === "turm" ? turm : lage("tuerme"), lage("stadtrand") + lage("stadt"), lage("ufer")], t = TIEFE[x.o], verlauf = (id, y1, y2, f) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${y1}" y2="${y2}">${f.map((c, i) => `<stop offset="${i / (f.length - 1)}" stop-color="${c}"/>`).join("")}</linearGradient>`;
@@ -230,7 +231,7 @@ svg.k-band{position:absolute;inset:0;width:100%;height:100%}
       x0 = Math.min(x0, r.left); y0 = Math.min(y0, o); x1 = Math.max(x1, r.right); y1 = Math.max(y1, u); }
     return x0 < Infinity ? { l: x0, t: y0, r: x1, b: y1 } : null; };
   // Rand oben, rechts, unten, links (Anteil der Fläche); Titel in der Großansicht als Ausschnitt (der Buchstabe mit Nachbarn füllt nur die Mitte)
-  const RAND = { t: [.17, .11, .09, .11], tt: [.3, .07, .06, .16], g: [.1, .1, .1, .1], gt: [.25, .28, .25, .28] }, PROBEN = [0, 1000, 2000, 3000, 4000, 5000, 6000], PROBEN_BAND = [0, 1000, 2000, 3000];
+  const RAND = { t: [.17, .11, .09, .11], tt: [.3, .07, .06, .16], g: [.1, .1, .1, .1], gt: [.25, .28, .25, .28] }, PROBEN = Array.from({ length: 16 }, (_, i) => i * 400), PROBEN_BAND = [0, 1000, 2000, 3000];
   const freiIn = wurzel => [...wurzel.querySelectorAll(".k-frei")];
   const einpassen = (liste, proben = [0]) => { if (!liste.length) return;
     const st = liste.map(el => { const tb = el.parentElement, W = tb.offsetWidth, H = tb.offsetHeight, box = document.createElement("div"), k = el.cloneNode(true);
@@ -279,8 +280,10 @@ svg.k-band{position:absolute;inset:0;width:100%;height:100%}
 
   // Großansicht
   const gross = document.getElementById("gross");
+  // Dieselbe Zeichnung steht schon als Vorschaubild auf der Seite: Verläufe und Ausschnitte der Großansicht bekommen eigene Kennungen
+  const eigen = h => h.replace(/\bid="([^"]+)"/g, 'id="g-$1"').replace(/url\(#([^)]+)\)/g, "url(#g-$1)").replace(/href="#([^"]+)"/g, 'href="#g-$1"');
   const zeige = async i => { akt = i; const tag = offen[i]; try { await ladeMonat(tag.slice(5, 7)); } catch (e) { return; } const x = stueck(PLAN[tag]); if (!x || akt !== i) return;
-    gb.innerHTML = bild(x, tag, true); gb.dataset.o = x.o; gb.getAnimations({ subtree: true }).forEach(a => { a.currentTime = x.ms; }); passen(gross, x.ms, PROBEN_BAND); heften(gb); einpassen(freiIn(gb), PROBEN);
+    gb.innerHTML = eigen(bild(x, tag, true)); gb.dataset.o = x.o; gb.getAnimations({ subtree: true }).forEach(a => { a.currentTime = x.ms; }); passen(gross, x.ms, PROBEN_BAND); heften(gb); einpassen(freiIn(gb), PROBEN);
     if (x.o === "titel" && document.fonts) document.fonts.load(SCHRIFT).then(() => { if (gross.open && akt === i) titelNeu(gb); }, () => {});
     document.getElementById("g-tag").textContent = mittag(tag).toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     document.getElementById("g-name").textContent = fundName(x.n);
@@ -290,7 +293,7 @@ svg.k-band{position:absolute;inset:0;width:100%;height:100%}
   document.getElementById("g-vor").onclick = () => zeige(akt - 1); document.getElementById("g-nach").onclick = () => zeige(akt + 1);
   gross.querySelector(".g-zu").onclick = () => gross.close();
   gross.addEventListener("click", e => { if (e.target === gross) gross.close(); });
-  gross.addEventListener("close", () => { document.getElementById("g-bild").innerHTML = ""; });
+  gross.addEventListener("close", () => { if (!gross.open) document.getElementById("g-bild").innerHTML = ""; });
   addEventListener("keydown", e => { if (!gross.open) return; if (e.key === "ArrowLeft" && akt > 0) zeige(akt - 1); if (e.key === "ArrowRight" && akt < offen.length - 1) zeige(akt + 1); });
   // Neue Fenstergröße: frei stehende Stücke neu einpassen (die Bänder passen sich über ihren Ausschnitt von selbst an)
   let breite = (jahr.querySelector(".t-bild") || {}).offsetWidth, warte = 0;

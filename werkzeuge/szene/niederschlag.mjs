@@ -13,11 +13,17 @@ const regen = (w, h, n, seed, lang, dicke) => {
   }
   return kachel(w, h, t);
 };
+// Damit sich auch auf breiten Bildschirmen nichts sichtbar wiederholt, ist eine Kachel aus Schnee, Laub oder Blüten vier Felder breit (4 × b): In jedem liegt dieselbe
+// Zeichnung, aber gedreht oder gespiegelt und in der Höhe versetzt (was unten hinausragt, kommt oben wieder herein), und nie stehen sich zwei Felder wie im Spiegel
+// gegenüber. [Spiegelung x, y, Lage x in b, y in h]
+const FELDER = [[1, 1, 0, 0], [-1, -1, 2, 1.62], [-1, 1, 3, .35], [1, -1, 3, 1.17]];
+const felder = (b, h, defs, feld) => kachel(4 * b, h, `<defs>${defs}<g id='feld'>${feld}</g></defs>`
+  + FELDER.flatMap(([sx, sy, dx, dy]) => (dy ? [dy, dy - 1] : [0]).map(q => `<use href='#feld' transform='translate(${dx * b} ${Math.round(q * h)})scale(${sx} ${sy})'/>`)).join(""));
 // Schnee: weiche Flocken mit hellem Kern und zartem bläulichem Saum – so sind sie vor dem Himmel hell und vor dem hellen Papier noch zu sehen, ohne Umriss
 const schnee = (w, h, n, seed, gr) => {
-  const r = zufall(seed); let t = "<defs><radialGradient id='s'><stop offset='.3' stop-color='#fff'/><stop offset='.56' stop-color='#f3f7fb'/><stop offset='.72' stop-color='#c9d6e3' stop-opacity='.62'/><stop offset='1' stop-color='#bccbdb' stop-opacity='0'/></radialGradient></defs>";
+  const r = zufall(seed), verlauf = "<radialGradient id='s'><stop offset='.3' stop-color='#fff'/><stop offset='.56' stop-color='#f3f7fb'/><stop offset='.72' stop-color='#c9d6e3' stop-opacity='.62'/><stop offset='1' stop-color='#bccbdb' stop-opacity='0'/></radialGradient>"; let t = "";
   for (let i = 0; i < n; i++) t += `<circle cx='${f(8 + r() * (w - 16))}' cy='${f(8 + r() * (h - 16))}' r='${f(gr * (.5 + r()) * 1.55)}' fill='url(#s)' opacity='${(.78 + r() * .22).toFixed(2)}'/>`;
-  return kachel(w, h, t);
+  return felder(w, h, verlauf, t);
 };
 // Blätter: jede Art als rechte und linke Hälfte (eine im Licht, eine im Schatten), dazu Adern und Stiel. Stielansatz bei 0/0, Spitze oben.
 const ARTEN = {
@@ -27,21 +33,26 @@ const ARTEN = {
 };
 const spiegel = d => d.replace(/([MLQCHV])([^MLQCHV]*)/g, (_, b, z) => { let i = 0; return b + (z.match(/-?\d*\.?\d+/g) || []).map(n => (i++ % 2 === 0 ? f(-n * 1) : +n)).join(" "); });
 const LAUB = [["#e0a04a", "#c9822f", "#f0c27a"], ["#cf7440", "#b45a2b", "#e39a68"], ["#e6bd5c", "#cf9f3c", "#f5da94"], ["#b9583a", "#9c4429", "#d47f5f"], ["#d68a3a", "#b96f28", "#eab06c"]];   // Licht, Schatten, Adern
-const blatt = (art, [hell, dunkel, ader]) => { const a = ARTEN[art]; return `<path d='${spiegel(a.halb)}Z' fill='${hell}'/><path d='${a.halb}Z' fill='${dunkel}'/><path d='${a.ader}' fill='none' stroke='${ader}' stroke-width='.45' stroke-linecap='round'/>`; };
 // Kirschblüte: einzelnes Blütenblatt mit Kerbe, am Grund dunkler
 const BLUETEN = [["#fbdbe4", "#f3b3c5"], ["#f8cbd8", "#ee9fb6"], ["#fdeaf0", "#f6c4d2"]];
-const bluetenblatt = ([hell, dunkel]) => `<path d='M0 0C-3.3-1.4-4-5-1.7-6.6L0-5.7L1.7-6.6C4-5 3.3-1.4 0 0Z' fill='${hell}'/><path d='M0 0C-1.2-.5-1.6-1.8-1.1-2.9L-.3-1.9L0-3.4L.3-1.9L1.1-2.9C1.6-1.8 1.2-.5 0 0Z' fill='${dunkel}'/>`;
-// n Stück locker verteilt: jedes anders gedreht, verschieden groß und beim Trudeln perspektivisch verkürzt
-const streuen = (w, h, n, seed, mass, zeichne) => {
-  const r = zufall(seed); let t = "";
-  for (let i = 0; i < n; i++) { const g = mass * (.75 + r() * .6), y = 18 + (i + r() * .8) / n * (h - 36); t += `<g transform='translate(${f(16 + r() * (w - 32))} ${f(y)}) rotate(${Math.round(r() * 360)}) scale(${g.toFixed(2)} ${(g * (.5 + r() * .5)).toFixed(2)})'>${zeichne(r, i)}</g>`; }
-  return kachel(w, h, t);
+// Jede Form steht einmal in der Kachel; die Farben kommen von außen: fill = Licht, color = Schatten, stroke = Adern
+const FORMEN = { ...Object.fromEntries(Object.entries(ARTEN).map(([n, a]) => [n, `<path d='${spiegel(a.halb)}Z' stroke='none'/><path d='${a.halb}Z' fill='currentColor' stroke='none'/><path d='${a.ader}' fill='none' stroke-width='.45' stroke-linecap='round'/>`])),
+  bluete: "<path d='M0 0C-3.3-1.4-4-5-1.7-6.6L0-5.7L1.7-6.6C4-5 3.3-1.4 0 0Z'/><path d='M0 0C-1.2-.5-1.6-1.8-1.1-2.9L-.3-1.9L0-3.4L.3-1.9L1.1-2.9C1.6-1.8 1.2-.5 0 0Z' fill='currentColor'/>" };
+// Laub und Blüten: n Stücke je Feld, jedes anders gedreht, verschieden groß und beim Trudeln perspektivisch verkürzt (vor allem quer zum Stiel); neue Stücke suchen sich
+// die größte Lücke, auch über die Feld- und Kachelgrenzen hinweg.
+const streuen = (b, h, n, seed, mass, arten, farben) => {
+  const r = zufall(seed), w = 4 * b, rand = 11 * mass, da = [], gruppen = farben.map(() => "");
+  const bilder = (x, y) => FELDER.map(([sx, sy, dx, dy]) => [sx * x + dx * b, sy * y + dy * h]), um = (a, c, g) => { const d = Math.abs(a - c) % g; return Math.min(d, g - d); }, weit = (p, q) => Math.hypot(um(p[0], q[0], w), um(p[1], q[1], h));
+  for (let i = 0; i < n; i++) { let best, wert = -1;
+    for (let k = 0; k < 24; k++) { const o = bilder(rand + r() * (b - 2 * rand), rand + r() * (h - 2 * rand)), d = Math.min(...da.flatMap(q => o.map(p => weit(p, q))), ...o.slice(1).map(p => weit(o[0], p))); if (d > wert) { wert = d; best = o; } }
+    da.push(...best); const g = mass * (.75 + r() * .6), [x, y] = best[0];
+    gruppen[(i * 2 + 1) % farben.length] += `<use href='#${arten[i % arten.length][0]}' transform='translate(${Math.round(x)} ${Math.round(y)})rotate(${Math.round(r() * 360)})scale(${[.55 + r() * .45, .82 + r() * .18].map(q => +(g * q).toFixed(2)).join(" ")})'/>`; }
+  return felder(b, h, arten.map(a => `<g id='${a[0]}'>${FORMEN[a]}</g>`).join(""), gruppen.map((t, i) => `<g fill='${farben[i][0]}' color='${farben[i][1]}'${farben[i][2] ? ` stroke='${farben[i][2]}'` : ""}>${t}</g>`).join(""));
 };
-const aus = (r, l) => l[Math.floor(r() * l.length)];
 export const KACHELN = {
   regen1: regen(170, 680, 9, 2, 22, 1), regen2: regen(130, 520, 8, 9, 15, .75), regen3: regen(100, 400, 8, 14, 10, .55),
   schnee1: schnee(240, 480, 12, 4, 2.7), schnee2: schnee(170, 340, 14, 6, 1.7), schnee3: schnee(120, 240, 22, 8, 1),
-  // große Kacheln, damit sich das Muster nicht sichtbar wiederholt; die Maße stehen auch in den Regeln von intro-einbauen.mjs (--kx, --ky)
-  laub1: streuen(420, 840, 9, 12, 1.7, (r, i) => blatt(["platane", "linde", "kirsche"][i % 3], LAUB[(i * 2 + 1) % 5])), laub2: streuen(350, 700, 5, 17, 1.25, (r, i) => blatt(["linde", "platane", "kirsche"][i % 3], LAUB[i * 3 % 5])),
-  bluete: streuen(380, 760, 17, 23, 1.6, r => bluetenblatt(aus(r, BLUETEN))),
+  // Maße (4 × b, h) stehen auch in den Regeln von intro-einbauen.mjs (--kx, --ky)
+  laub1: streuen(480, 1040, 12, 12, 1.7, ["platane", "linde", "kirsche"], LAUB), laub2: streuen(460, 960, 9, 17, 1.25, ["linde", "platane", "kirsche"], LAUB),
+  bluete: streuen(480, 1000, 28, 23, 1.6, ["bluete"], BLUETEN),
 };

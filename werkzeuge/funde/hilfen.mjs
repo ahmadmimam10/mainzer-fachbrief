@@ -19,11 +19,15 @@ export const huegelNah = x => 60 - (9 + 6 * Math.sin(x / 95) + 4 * Math.sin(x / 
 export const am = (x, y, g, innen, kl = "", stil = "") => `<g transform="translate(${f(x)} ${f(y)}) scale(${g})">${kl ? `<g class="${kl}"${stil ? ` style="${stil}"` : ""}>${innen}</g>` : innen}</g>`;
 // Gruppe, die sich um einen Punkt dreht (Punkt in den Einheiten, die an dieser Stelle gelten). Die Bewegung kommt aus der Klasse.
 export const dreh = (kl, x, y, innen, stil = "") => `<g class="${kl}" style="transform-box:view-box;transform-origin:${zk(x)}px ${zk(y)}px${stil ? ";" + stil : ""}">${innen}</g>`;
-// Fährt in d Sekunden von x = von bis x = bis durchs Bild und beginnt von vorn (v = Vorlauf in Sekunden, negativ = schon unterwegs).
-// innen wird bei x = 0 gezeichnet.
-export const fahrt = (innen, { von, bis, d, v = 0, y = 0 }) => `<g transform="translate(0 ${f(y)})"><g class="fu-fahrt" style="--a:${f(von)}px;--b:${f(bis)}px;--d:${d}s;--v:${v}s;--fv:${f(Math.abs(bis - von) / d)}">${innen}</g></g>`;
+// Fährt in d Sekunden von x = von bis x = bis durchs Bild und beginnt von vorn. innen wird bei x = 0 gezeichnet.
+// Der Anfang liegt so, dass man das Stück beim Öffnen der Seite gleich sieht: Nach gut zwei Sekunden (Schnelle etwas später) taucht es bei x = 541
+// auf, von rechts kommend bei 739. Das ist am Handy der Bildrand; bis zum Logo (x 592 bzw. 688) hat es dann freie Fahrt.
+const ANFANG = 541, FREI = 51;
+export const fahrt = (innen, { von, bis, d, y = 0 }) => { const tempo = Math.abs(bis - von) / d, x = bis > von ? ANFANG : 1280 - ANFANG, nach = Math.max(2.2, 5 - FREI / tempo / 2), v = nach - (x - von) / (bis - von) * d;
+  return `<g transform="translate(0 ${f(y)})"><g class="fu-fahrt" style="--a:${f(von)}px;--b:${f(bis)}px;--d:${d}s;--v:${f(v)}s;--fv:${f(tempo)}">${innen}</g></g>`; };
 // Geht zwischen von und bis hin und her und wendet an den Enden. innen wird bei x = 0 gezeichnet, Blick nach rechts.
-export const hinher = (innen, { von, bis, d, v = 0, y = 0 }) => `<g transform="translate(0 ${f(y)})"><g class="fu-hinher" style="transform-box:view-box;transform-origin:0px 0px;--a:${f(von)}px;--b:${f(bis)}px;--d:${d}s;--v:${v}s;--fv:${f(Math.abs(bis - von) / d * 2)}">${innen}</g></g>`;
+// Liegt von am Handy noch außerhalb des Bilds (x < 537), ist das Stück schon ein Stück weit gegangen.
+export const hinher = (innen, { von, bis, d, v = von > 200 && von < 537 ? 2.2 - (ANFANG - von) / (bis - von) * d / 2 : 0, y = 0 }) => `<g transform="translate(0 ${f(y)})"><g class="fu-hinher" style="transform-box:view-box;transform-origin:0px 0px;--a:${f(von)}px;--b:${f(bis)}px;--d:${d}s;--v:${f(v)}s;--fv:${f(Math.abs(bis - von) / d * 2)}">${innen}</g></g>`;
 
 // Frei schwebendes Element im Himmel (eigenes kleines Bild). l, t = Lage in % der Logofläche (0/0 = linke obere Ecke des
 // Logos, negativ = links davon bzw. darüber), g = Breite als Anteil der Logobreite, fx = Weg zur Seite beim Scrollen.
@@ -284,12 +288,12 @@ export const rad = (x, y, r, { farbe = TINTE, d = 1.2, speichen = 6 } = {}) => {
 //   Hügel   huegel-l · huegel-r (ferner Hügel rechts vom Logo; auf dem Handy ist davon x 676…698 frei) · fern-l · fern-r
 //   Blatt   titel · unter (Unterzeile) · rand-o, rand-ol, rand-or, rand-ul, rand-ur (Ränder und Ecken der Bühne) · logo-dom
 export const BELEGT = {
-  tannenbaum: ["ufer-l2", "turm-b-fenster"], maibaum: ["ufer-l2"], fahne: ["ufer-l2"], riesenrad: ["ufer-r2", "dach-r3"], schneemann: ["ufer-r1"],
+  tannenbaum: ["ufer-l2", "dach-l3", "turm-b-fenster"], maibaum: ["ufer-l2", "dach-l3"], fahne: ["ufer-l2"], riesenrad: ["ufer-l1", "ufer-l2", "dach-l2", "dach-l3"], schneemann: ["ufer-r1"],
   schultuete: ["ufer-l2", "ufer-r1"], kuerbisse: ["ufer-l1", "ufer-l2", "ufer-r1"], laternen: ["ufer-l1", "ufer-l2", "ufer-r1", "ufer-r2", "ufer-weg"],
   ostern: ["ufer-l1", "ufer-l2", "ufer-r1", "ufer-r2", "ufer-weg"], nikolaus: ["dach-kuppel"],
   segelboot: ["wasser-l"], schwaene: ["wasser-l"], frachtschiff: ["wasser-l", "wasser-weg"],
   heissluftballon: ["himmel-r"], regenbogen: ["himmel-r", "huegel-r"], feuerwerk: ["himmel-l", "himmel-r", "himmel-m"], stern: ["himmel-r"],
-  schlitten: ["himmel-zug", "himmel-m"], drachen: ["himmel-l"], luftballons: ["himmel-r"], herzen: ["himmel-l", "himmel-r"],
+  schlitten: ["himmel-zug", "himmel-m", "himmel-l"], drachen: ["himmel-l"], luftballons: ["himmel-r"], herzen: ["himmel-l", "himmel-r"],
   papierflieger: ["himmel-zug"], flugzeug: ["himmel-zug"], fledermaeuse: ["himmel-l", "himmel-r"], schmetterlinge: [],
   "wimpel-fastnacht": ["rand-o", "rand-ol", "rand-or"], "wimpel-bunt": ["rand-o", "rand-ol", "rand-or"], "wimpel-gelbweiss": ["rand-o", "rand-ol", "rand-or"], "wimpel-wein": ["rand-o", "rand-ol", "rand-or"],
 };
@@ -323,7 +327,7 @@ export const CSS_ALLE = `
 .fu-t>svg{position:absolute;overflow:visible}
 .fu-u{position:absolute;pointer-events:none;animation:i-ein .5s ease 3.2s both}.fu-u>svg{display:block;width:100%;height:auto;overflow:visible}
 .fu-logo{opacity:calc(1 - var(--ip,0) * 5)}.fu-logo>svg{animation:i-ein .8s ease 2.6s both}
-.fu-geht{--tn:clamp(.3,calc(1.2 * var(--fg,1.3) / var(--fv,2.6)),.64);--takt:calc(var(--tn) * 1s);--fw:clamp(.5,calc(var(--fv,2.6) * var(--tn) / (1.5 * var(--fg,1.3))),1.25);animation:fu-tritt calc(var(--takt,.5s) / 2) ease-in-out infinite alternate}
+.fu-geht{--tn:clamp(.3,calc(1.2 * var(--fg,1.3) / var(--fv,2.6)),.64);--takt:calc(var(--tn) * 1s);--fw:clamp(.5,calc(var(--fv,2.6) * var(--tn) / (1.87 * var(--fg,1.3))),1.25);animation:fu-tritt calc(var(--takt,.5s) / 2) ease-in-out infinite alternate}
 .fu-geht .fu-b1,.fu-geht .fu-b2{animation:fu-pfote calc(var(--takt,.5s) * 2) linear infinite}
 .fu-geht .fu-b2{animation-delay:calc(var(--takt,.5s) * -1)}
 @keyframes fu-pfote{0%,100%{transform:rotate(-24deg) scale(1,1)}50%{transform:rotate(23deg) scale(1,1);animation-timing-function:ease-in-out}76%{transform:rotate(-4deg) scale(1,.76)}}

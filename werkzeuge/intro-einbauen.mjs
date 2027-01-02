@@ -92,14 +92,19 @@ const buchstaben = (wort, ab) => [...wort].map((b, i) => `<i style="--i:${ab + i
 const VARIANTEN = `.i-nieder{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;opacity:calc(1 - var(--ip,0) * 2.6)}
 .i-wieg{position:absolute;inset:0;animation:i-ein 1.4s ease 1s both,i-wiegen 4.6s ease-in-out infinite alternate}
 .i-nieder .n{display:none;position:absolute;inset:calc(var(--ky) * -1) calc(var(--kx) * -1 - 12px) 0 calc(var(--kx) * -1 - 12px);background-size:var(--kx) var(--ky);animation:i-fall var(--kd) linear infinite;will-change:transform}
-/* Jahreszeiten */
+/* Jahreszeiten. Blätter und Blüten fallen in breiten Kacheln (::before) und schwingen mit dem Wind hin und her (die Lage selbst), vorn weiter als hinten.
+   Das Bild steht direkt an ::before, nicht in einer Variablen: Sonst malt der Browser es in jedem Bild neu. */
+.intro:is([data-zeit="fruehling"],[data-zeit="herbst"]) :is(.n3,.n4){--wieg:56px;inset:0;animation:i-wiegen 7.3s ease-in-out infinite alternate}
+.intro:is([data-zeit="fruehling"],[data-zeit="herbst"]) :is(.n3,.n4)::before{content:"";position:absolute;inset:calc(var(--ky) * -1) -70px 0;background-position:50% 0;background-size:var(--kx) var(--ky);animation:i-fall var(--kd) linear infinite;will-change:transform}
 .intro[data-zeit="fruehling"]{${LAUBFARBEN.fruehling};--wieg:12px}
-.intro[data-zeit="fruehling"]:not([data-wetter="regen"]) .n3{display:block;background-image:${KACHELN.bluete};--kx:380px;--ky:760px;--kr:-1;--kd:19s}
+.intro[data-zeit="fruehling"]:not([data-wetter="regen"]) .n3{display:block;--kx:1920px;--ky:1000px;--kd:25s}
+.intro[data-zeit="fruehling"] .n3::before{background-image:${KACHELN.bluete}}
 .intro[data-zeit="sommer"]{${LAUBFARBEN.sommer}}
 .intro[data-zeit="sommer"][data-wetter="sonne"]{--h1:#fbe2cf;--h2:#f8ece0;--h3:#e9f2f4;--h4:#cfe5f5;--wa1:#bfdcf0;--wa2:#dcebf3;--wl:#8fbcd9;--wu:#93b9d2}
 .intro[data-zeit="herbst"]{${LAUBFARBEN.herbst};--wieg:12px}
-.intro[data-zeit="herbst"] .n3{display:block;background-image:${KACHELN.laub1};--kx:420px;--ky:840px;--kr:-1;--kd:15s}
-.intro[data-zeit="herbst"]:not([data-wetter="regen"]) .n4{display:block;background-image:${KACHELN.laub2};--kx:350px;--ky:700px;--kr:-1;--kd:25s;opacity:.8}
+.intro[data-zeit="herbst"] .n3{display:block;--kx:1920px;--ky:1040px;--kd:18s}
+.intro[data-zeit="herbst"] .n3::before{background-image:${KACHELN.laub1}}.intro[data-zeit="herbst"] .n4::before{background-image:${KACHELN.laub2}}
+.intro[data-zeit="herbst"]:not([data-wetter="regen"]) .n4{display:block;--kx:1840px;--ky:960px;--kd:33s;--wieg:34px;animation-duration:9.1s;opacity:.8}
 
 .intro[data-zeit="winter"][data-wetter="sonne"]{--h1:#f9e4da;--h4:#e2eaf1}
 /* Wetterlagen */
@@ -114,8 +119,9 @@ const VARIANTEN = `.i-nieder{position:absolute;inset:0;z-index:1;overflow:hidden
 .intro[data-wetter="schnee"]{--wos:#c3cdd9;--h1:#e3e6ea;--h2:#d6dde5;--h3:#c5cfdb;--h4:#b3c0d0;--schein:.2;--wo:#eef1f5;--wod:1;--wa1:#c3d0db;--wa2:#dde4e9;--wl:#a2b4c2;--wu:#9fb1bf;--du:rgba(236,240,244,.6);
   --d1:#f1f3f4;--ka:#fdfdfd;--wieg:18px}
 .intro[data-wetter="schnee"] .i-flocken{display:block}
-.intro[data-wetter="schnee"] .n1{display:block;background-image:${KACHELN.schnee1};--kx:240px;--ky:480px;--kd:8s}
-.intro[data-wetter="schnee"] .n2{display:block;background-image:${KACHELN.schnee2};--kx:170px;--ky:340px;--kd:12s;opacity:.9}
+.intro[data-wetter="schnee"] :is(.n1,.n2){left:-12px;right:-12px}
+.intro[data-wetter="schnee"] .n1{display:block;background-image:${KACHELN.schnee1};--kx:960px;--ky:480px;--kd:8s}
+.intro[data-wetter="schnee"] .n2{display:block;background-image:${KACHELN.schnee2};--kx:680px;--ky:340px;--kd:12s;opacity:.9}
 .intro:is([data-wetter="regen"],[data-wetter="schnee"]) .i-vogel{display:none}`;
 
 const css = `/* INTRO-START – „Morgen über Mainz“ (nur hell; bei jedem Aufruf der Ausgabe) */
@@ -207,6 +213,8 @@ html.intro-vorn .bb-nieder i,html.intro-vorn .w-tropfen,html.intro-vorn .w-flock
 .intro{--nah:1.1}@media (min-width:700px){.intro{--nah:1.3}}@media (min-width:1000px){.intro{--nah:1.52}}
 .i-lage{position:relative;aspect-ratio:1280/60;transform-origin:50% 100%;animation:i-zoom 2.5s var(--fahrt) both,i-steig .95s cubic-bezier(.2,.9,.25,1.04) var(--ab,0s) both}
 .i-lage>*{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
+/* Ein Bild ohne Adresse (am Handy der Stadtrand) bekäme sonst einen dünnen grauen Rahmen */
+img[data-szene]:not([src]){display:none}
 .i-huegel{--k:.08}.i-huegel .i-lage{--z:1.16;animation:i-zoom 2.5s var(--fahrt) both}
 .i-huegel2{--k:.18}.i-huegel2 .i-lage{--z:1.3;animation:i-zoom 2.5s var(--fahrt) both}
 .i-fern{--k:.4}.i-fern .i-lage{--z:1.5;--ab:0s}
@@ -214,7 +222,7 @@ html.intro-vorn .bb-nieder i,html.intro-vorn .w-tropfen,html.intro-vorn .w-flock
 .i-ufer{--k:2.2}.i-ufer .i-lage{--z:2.5;--ab:.26s}
 .i-dunst{display:none;position:absolute;left:50%;bottom:39.45%;width:300vw;margin-left:-150vw;height:13vh;background:linear-gradient(to top,var(--du,rgba(215,222,228,.7)),transparent);
   -webkit-mask:linear-gradient(90deg,#000 calc(50% - var(--L) * .56),transparent calc(50% - var(--L) * .47),transparent calc(50% + var(--L) * .47),#000 calc(50% + var(--L) * .56));mask:linear-gradient(90deg,#000 calc(50% - var(--L) * .56),transparent calc(50% - var(--L) * .47),transparent calc(50% + var(--L) * .47),#000 calc(50% + var(--L) * .56))}
-.i-flocken{display:none;position:absolute;left:50%;bottom:39.45%;width:140vw;margin-left:-70vw;height:calc(78vh + 240px);background-image:${KACHELN.schnee3};background-size:120px 240px;animation:i-flocken 13s linear infinite;will-change:transform}
+.i-flocken{display:none;position:absolute;left:50%;bottom:39.45%;width:140vw;margin-left:-70vw;height:calc(78vh + 240px);background-image:${KACHELN.schnee3};background-size:480px 240px;animation:i-flocken 13s linear infinite;will-change:transform}
 .w-ring{fill:none;stroke:#fff;stroke-width:.3;transform-box:fill-box;transform-origin:50% 50%;animation:i-ring 3.6s ease-out infinite}
 .i-vogel{position:absolute;width:calc(var(--L) * var(--g));translate:calc(var(--ie,0) * var(--fx)) calc(var(--ie,0) * var(--fy));scale:calc(1 + var(--ie,0) * 3);opacity:calc(.72 - var(--ip,0) * 1.7);animation:i-ein 1.2s ease 1.3s both}
 .i-vogel svg{display:block;width:100%;height:auto;overflow:visible;animation:i-flug var(--d) cubic-bezier(.3,.25,.55,1) var(--v) infinite}

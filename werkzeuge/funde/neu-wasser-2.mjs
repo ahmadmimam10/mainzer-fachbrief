@@ -81,20 +81,20 @@ export default [
   (() => {
     const g = "#7d5c43", s = "#614532", t = "#4a3427", l = "#9a7656", hell = "#dcc5a6";
     return { n: "otter", ort: "wasser", platz: "wasser-*", stufe: 2,
-      bild: aufWasser(treib(spiegel(3) + ring(-.2, 3.1, "--d:3.6s") + schaukel(
+      bild: aufWasser(treib(spiegel(3.4) + ring(.1, 3.5, "--d:3.6s") + schaukel(
         pendel(-2.2, -.1, S("-2,-.12,.5 -2.8,-.16,.42 -3.6,-.3,.3 -4.3,-.62,.14", s), 5, 1.3)
         + G("-1.8,-.3 -2.15,-.75 -2.2,-1.25 -2.05,-1.5 -1.8,-1.42 -1.55,-1.5 -1.45,-1.2 -1.4,-.6", t) + G("-2.1,-.25 -2.6,-.6 -2.95,-1.1 -2.88,-1.38 -2.6,-1.36 -2.4,-1.5 -2.2,-1.3 -1.95,-.8 -1.6,-.35", s) + L("M-2.72 -1.18L-2.35 -.72M-2.42 -1.28L-2.18 -.78", t, .06)
-        + G("-2.45,.1! -2.3,-.35 -1.5,-.75 -.4,-.95 .7,-.9 1.6,-.75 1.9,-.2 1.5,.1!", g) + G("-1.95,-.55 -1.3,-.8 -.4,-.96 .7,-.9 1.4,-.72 .7,-.5 -.5,-.42 -1.5,-.4", hell) + G("-2.45,.1! -2.35,-.18 -1,-.16 .6,-.18 1.9,-.2 1.5,.1!", s)
+        + G("-2.45,.1! -2.35,-.4 -1.6,-.86 -.4,-1.08 .8,-1.06 2,-.9 2.6,-.3 2.3,.1!", g) + G("-2.1,-.6 -1.5,-.9 -.4,-1.09 .8,-1.07 1.9,-.92 1.5,-.5 .2,-.32 -1.3,-.36", hell) + G("-2.1,-.6 -1.3,-.36 .2,-.32 1.5,-.5 1.9,-.92! 1.3,-.66 .2,-.52 -1.2,-.56", "#c4aa8a") + G("-2.45,.1! -2.35,-.12 -1,-.1 .6,-.12 2.5,-.16 2.3,.1!", s)
         // Glas
         + `<g class="fu-otter-glas">` + F("M-1.22 -.84h.66l-.2 -.14h-.06l-.02 -.42h-.1l-.02 .42h-.06Z", "#7fa37a") + F("M-1.24 -2.1H-.54Q-.46 -1.4 -.89 -1.36Q-1.32 -1.4 -1.24 -2.1Z", "#eef4f2", `opacity=".8"`) + F("M-1.27 -1.82H-.51Q-.52 -1.4 -.89 -1.36Q-1.26 -1.4 -1.27 -1.82Z", "#e6cf74") + L("M-1.1 -2V-1.66", "#fff", .07) + `</g>`
         // Kopf, schaut aus dem Bild
-        + `<g class="fu-otter-kopf">` + G("1.05,-1.45 1,-1.72 1.22,-1.85 1.45,-1.68|2.6,-1.62 2.86,-1.78 3.02,-1.58 2.88,-1.35", s) + G("1.02,-.9 1.12,-1.45 1.55,-1.82 2.1,-1.88 2.6,-1.65 2.92,-1.15 2.85,-.6 2.5,-.22 1.9,-.1 1.35,-.3", g) + G("1.3,-1.62 1.55,-1.82 2.1,-1.88 2.6,-1.65 2.2,-1.72 1.7,-1.68", l)
+        + `<g transform="translate(.72 -.14)"><g class="fu-otter-kopf">` + G("1.05,-1.45 1,-1.72 1.22,-1.85 1.45,-1.68|2.6,-1.62 2.86,-1.78 3.02,-1.58 2.88,-1.35", s) + G("1.02,-.9 1.12,-1.45 1.55,-1.82 2.1,-1.88 2.6,-1.65 2.92,-1.15 2.85,-.6 2.5,-.22 1.9,-.1 1.35,-.3", g) + G("1.3,-1.62 1.55,-1.82 2.1,-1.88 2.6,-1.65 2.2,-1.72 1.7,-1.68", l)
           + G("1.02,-.9 1.3,-.72 1.55,-.95 1.95,-.98 2.35,-.95 2.62,-.75 2.9,-.88 2.85,-.6 2.5,-.22 1.9,-.1 1.35,-.3", hell) + G("1.68,-1.12 1.95,-1.18 2.24,-1.12 2.12,-.9 1.95,-.82 1.8,-.9", "#35292a") + L("M1.95 -.84V-.68M1.66 -.64Q1.82 -.54 1.95 -.68Q2.1 -.54 2.26 -.64", "#6b4c3c", .07)
-          + `<g class="fu-otter-auge">` + auge(1.5, -1.22, .12) + auge(2.42, -1.2, .12) + `</g>` + L("M1.5 -.72L.82 -.82M1.5 -.6L.86 -.5M2.44 -.72L3.12 -.8M2.44 -.6L3.08 -.46", "#fbf4e8", .05) + `</g>`
+          + `<g class="fu-otter-auge">` + auge(1.5, -1.22, .12) + auge(2.42, -1.2, .12) + `</g>` + L("M1.5 -.72L.82 -.82M1.5 -.6L.86 -.5M2.44 -.72L3.12 -.8M2.44 -.6L3.08 -.46", "#fbf4e8", .05) + `</g></g>`
         // Muschel, Pfoten mit Stein
         + G("-.3,-.98 -.1,-1.28 .3,-1.36 .68,-1.14 .78,-.94 .3,-.88", "#475064") + G("-.16,-1.12 .1,-1.28 .42,-1.3 .62,-1.14 .2,-1.16", "#7f8ba1")
         + `<g class="fu-otter-klopf">` + S("1.2,-.6,.5 1.02,-1.2,.36 .78,-1.72,.34", s) + G("-.1,-1.66 -.02,-2.04 .36,-2.2 .74,-2.02 .8,-1.68 .42,-1.52", "#8f8c8a") + G("-.02,-2.04 .36,-2.2 .74,-2.02 .5,-1.92 .2,-1.94", "#b9b5ae") + S(".55,-.5,.5 .05,-1,.38 -.08,-1.45,.34", g) + G("-.3,-1.5 -.22,-1.8 .04,-1.86 .2,-1.66 .06,-1.4 -.16,-1.34", t) + G(".66,-1.66 .7,-1.92 .94,-1.94 1.06,-1.7 .9,-1.5", t) + `</g>`
-        + wasserlinie(-2.4, 2.4, .06), 2.8, 0, 1.2), 3.6, 36), 9, 1.1),
+        + wasserlinie(-2.4, 3.1, .06), 2.8, 0, 1.2), 3.6, 36), 9, 1.1),
       css: `.fu-otter-klopf{transform-box:fill-box;transform-origin:100% 100%;animation:fu-otter-klopf 5s ease-in infinite}@keyframes fu-otter-klopf{0%,12%,24%,36%{transform:translate(0,.22px) rotate(-3deg)}6%,18%,30%{transform:translate(0,-.3px) rotate(5deg)}46%,94%{transform:translate(0,-.12px) rotate(3deg)}100%{transform:translate(0,.22px) rotate(-3deg)}}
 .fu-otter-glas{animation:fu-otter-glas 5s ease-out infinite}@keyframes fu-otter-glas{0%,7%,12%,19%,24%,31%,36%,45%,100%{transform:translate(0,0)}3%,15%,27%,39%{transform:translate(0,-.16px)}}
 .fu-otter-auge{transform-box:fill-box;transform-origin:50% 50%;animation:fu-otter-auge 5s linear infinite}@keyframes fu-otter-auge{0%,2%,60%,62%,64%,98%,100%{transform:scale(1,1)}1%,62.5%{transform:scale(1,.12)}}
@@ -123,7 +123,7 @@ export default [
   // Haubentaucher mit Küken auf dem Rücken. Zum Fischen setzt er sie kurz ab, taucht weg, kommt dahinter wieder hoch und holt sie mit dem Fang ab.
   (() => {
     const r = "#6b584a", rd = "#54443a", fl = "#a67a57", w = "#f8f4ea", ws = "#d9d5cf", haube = "#35302f", krause = "#b5632f";
-    const kueken = (x, v) => `<g transform="translate(${x} 0)"><g class="fu-haubentaucher-kueken" style="animation-delay:${v}s">` + G("-.3,.08 -.64,-.06 -.72,-.34 -.45,-.55 .05,-.58 .36,-.4 .4,-.1 .15,.08", "#8d8078") + G("-.3,.08 -.64,-.06 -.7,-.2 -.2,-.08 .4,-.14 .15,.08", "#776b64") + L("M-.55 -.3Q-.2 -.46 .2 -.36M-.5 -.14Q-.1 -.28 .3 -.2", "#d8cfc2", .07)
+    const kueken = (x, v) => `<g transform="translate(${x} 0)"><g class="fu-haubentaucher-kueken" style="animation-delay:${f(v - 11)}s">` + G("-.3,.08 -.64,-.06 -.72,-.34 -.45,-.55 .05,-.58 .36,-.4 .4,-.1 .15,.08", "#8d8078") + G("-.3,.08 -.64,-.06 -.7,-.2 -.2,-.08 .4,-.14 .15,.08", "#776b64") + L("M-.55 -.3Q-.2 -.46 .2 -.36M-.5 -.14Q-.1 -.28 .3 -.2", "#d8cfc2", .07)
       + G("-.02,-.45 0,-.85 .22,-1.08 .52,-1 .6,-.78 .46,-.56 .3,-.4", "#efe8db") + L("M.06 -.86Q.24 -1.06 .5 -.92M.1 -.64Q.26 -.82 .44 -.74", "#54483f", .075) + G(".56,-.86! .9,-.76! .56,-.68!", "#e59b88") + F(kreis(.42, -.84, .05), "#2c2a2e") + `</g></g>`;
     const eltern = G("-2.35,-.5! -1.75,-.78 -.9,-1.06 .1,-1.08 1,-.9 1.6,-.5 1.75,.1! -1.95,.1!", r) + G("-1.6,-.72 -.9,-.98 .1,-1.02 .9,-.82 .3,-.72 -.7,-.72", misch(r, "#fff3e2", .2)) + G("-2.35,-.5! -1.6,-.42 -.4,-.5 .7,-.42 1.7,-.3 1.75,.1! -1.95,.1!", fl) + G("-2.1,-.14! -.5,-.18 .8,-.12 1.72,-.1 1.75,.1! -1.95,.1!", misch(fl, "#3a2f2c", .3)) + L("M-1.3 -.36l.34 .08M-.6 -.4l.34 .08M.1 -.36l.34 .08", "#d3ab84", .09)
       // Hals, Brust
@@ -133,17 +133,16 @@ export default [
       + G("1.3,-3.45 .95,-3.3 .72,-2.9 .78,-2.5 1.1,-2.32 1.45,-2.35 1.72,-2.6 1.85,-2.95", krause) + G("1.1,-3.4 .84,-3.14 .68,-2.8 .76,-2.46 1,-2.3 1.2,-2.3 .98,-2.6 .96,-2.95", haube) + G("1.2,-3.35 1.55,-3.58 1.9,-3.5 2.12,-3.2 2,-2.95 1.7,-2.78 1.42,-2.86 1.22,-3.05", w)
       + G("2.08,-3.28 1.9,-3.6 1.6,-3.78 1.62,-4.25! 1.28,-3.85 1.02,-4.2! .9,-3.9 1,-3.5 1.2,-3.22 1.55,-3.36", haube) + G("1.96,-3.36! 3.15,-3.02! 1.98,-3!", "#df9282") + G("1.98,-3.14! 3.15,-3.02! 1.98,-3!", "#b96c61") + L("M1.78 -3.2L2.02 -3.18", haube, .07) + F(kreis(1.7, -3.2, .12), "#c8102e") + F(kreis(1.72, -3.2, .055), "#2c2a2e");
     return { n: "haubentaucher", ort: "wasser", platz: "wasser-*", zeit: "fs",
-      bild: aufWasser(treib(spiegel(2.2) + ring(1.9, 1.9, "", "fu-haubentaucher-ring") + ring(-3.1, 2.2, "animation-delay:-11.5s", "fu-haubentaucher-ring")
+      bild: aufWasser(treib(spiegel(2.2) + ring(1.9, 1.9, "", "fu-haubentaucher-ring") + ring(-3.1, 2.2, "animation-delay:-7.5s", "fu-haubentaucher-ring")
         + ueberWasser("haubentaucher", `<g class="fu-haubentaucher-weg"><g class="fu-haubentaucher-tauch">${eltern}</g></g>`) + `<g class="fu-haubentaucher-weg">` + `<g class="fu-haubentaucher-saum">` + wasserlinie(-2, 1.9, .06) + `</g></g>`
         + kueken(-.95, 0) + kueken(-.05, .2) + F(welle(-1.85, .55, .04, .3), "#fff", `class="fu-haubentaucher-platz"`), 3, 34), 9, 1.15),
-      css: `.fu-haubentaucher-weg{animation:fu-haubentaucher-weg 15s ease-in-out infinite}@keyframes fu-haubentaucher-weg{0%,13%{transform:translate(0,0)}17%{transform:translate(1px,0)}18%{transform:translate(1px,0)}32%,42%{transform:translate(-4.2px,0)}60%,100%{transform:translate(0,0)}}
-.fu-haubentaucher-tauch{transform-box:view-box;transform-origin:0px 0px;animation:fu-haubentaucher-tauch 15s ease-in-out infinite}@keyframes fu-haubentaucher-tauch{0%,11%{transform:translate(0,0) rotate(0deg)}13%{transform:translate(0,-.35px) rotate(8deg);animation-timing-function:ease-in}18%{transform:translate(0,4.4px) rotate(80deg)}22%,32.5%{transform:translate(0,5.4px) rotate(-14deg);animation-timing-function:ease-out}36%{transform:translate(0,-.15px) rotate(-3deg)}38%,100%{transform:translate(0,0) rotate(0deg)}}
-.fu-haubentaucher-saum{animation:fu-haubentaucher-saum 15s linear infinite}@keyframes fu-haubentaucher-saum{0%,15%{opacity:1}17%,34%{opacity:0}37%,100%{opacity:1}}
-.fu-haubentaucher-platz{animation:fu-haubentaucher-platz 15s linear infinite}@keyframes fu-haubentaucher-platz{0%,14%{opacity:0}16%,55%{opacity:.9}57%,100%{opacity:0}}
-.fu-haubentaucher-fisch{animation:fu-haubentaucher-fisch 15s linear infinite}@keyframes fu-haubentaucher-fisch{0%,24%{opacity:0}25%,55%{opacity:1}56%,100%{opacity:0}}
-.fu-haubentaucher-kueken{animation:fu-haubentaucher-kueken 15s ease-in-out infinite}@keyframes fu-haubentaucher-kueken{0%,11%{transform:translate(0,-.84px)}15%{transform:translate(0,.04px)}20%,28%,36%,44%{transform:translate(0,-.06px)}24%,32%,40%,55%{transform:translate(0,.04px)}58%{transform:translate(0,-1.35px)}61%,100%{transform:translate(0,-.84px)}}
-.fu-haubentaucher-ring{transform-box:fill-box;transform-origin:50% 50%;animation:fu-haubentaucher-ring 15s ease-out infinite}@keyframes fu-haubentaucher-ring{0%,15%{transform:scale(.2);opacity:0}16%{opacity:.95}28%,100%{transform:scale(1.5);opacity:0}}`,
-      kalender: { zeit: 10.5 } };                                                    // im Kalender: die Küken wieder an Bord
+      css: `.fu-haubentaucher-weg{animation:fu-haubentaucher-weg 15s ease-in-out -11s infinite}@keyframes fu-haubentaucher-weg{0%,13%{transform:translate(0,0)}17%{transform:translate(1px,0)}18%{transform:translate(1px,0)}32%,42%{transform:translate(-4.2px,0)}60%,100%{transform:translate(0,0)}}
+.fu-haubentaucher-tauch{transform-box:view-box;transform-origin:0px 0px;animation:fu-haubentaucher-tauch 15s ease-in-out -11s infinite}@keyframes fu-haubentaucher-tauch{0%,11%{transform:translate(0,0) rotate(0deg)}13%{transform:translate(0,-.35px) rotate(8deg);animation-timing-function:ease-in}18%{transform:translate(0,4.4px) rotate(80deg)}22%,32.5%{transform:translate(0,5.4px) rotate(-14deg);animation-timing-function:ease-out}36%{transform:translate(0,-.15px) rotate(-3deg)}38%,100%{transform:translate(0,0) rotate(0deg)}}
+.fu-haubentaucher-saum{animation:fu-haubentaucher-saum 15s linear -11s infinite}@keyframes fu-haubentaucher-saum{0%,15%{opacity:1}17%,34%{opacity:0}37%,100%{opacity:1}}
+.fu-haubentaucher-platz{animation:fu-haubentaucher-platz 15s linear -11s infinite}@keyframes fu-haubentaucher-platz{0%,14%{opacity:0}16%,55%{opacity:.9}57%,100%{opacity:0}}
+.fu-haubentaucher-fisch{animation:fu-haubentaucher-fisch 15s linear -11s infinite}@keyframes fu-haubentaucher-fisch{0%,24%{opacity:0}25%,55%{opacity:1}56%,100%{opacity:0}}
+.fu-haubentaucher-kueken{animation:fu-haubentaucher-kueken 15s ease-in-out -11s infinite}@keyframes fu-haubentaucher-kueken{0%,11%{transform:translate(0,-.84px)}15%{transform:translate(0,.04px)}20%,28%,36%,44%{transform:translate(0,-.06px)}24%,32%,40%,55%{transform:translate(0,.04px)}58%{transform:translate(0,-1.35px)}61%,100%{transform:translate(0,-.84px)}}
+.fu-haubentaucher-ring{transform-box:fill-box;transform-origin:50% 50%;animation:fu-haubentaucher-ring 15s ease-out -11s infinite}@keyframes fu-haubentaucher-ring{0%,15%{transform:scale(.2);opacity:0}16%{opacity:.95}28%,100%{transform:scale(1.5);opacity:0}}` };
   })(),
   // Ein Seehund hat sich verirrt: taucht mit dem Stadtplan auf, schaut nach links, nach rechts, in den Plan – und ist wieder weg
   (() => {
@@ -168,19 +167,21 @@ export default [
   })(),
   // Delfine (ganz selten): Der große bringt die Zeitung, der kleine will auch
   (() => {
-    const DELFIN = G("-2.9,.5 -3.3,.52 -3.95,.3! -3.75,.85 -3.35,1.05 -3.4,1.6! -2.95,1.25 -2.7,.8", "#55697c") + G(".65,-.85! .2,-1.45 -.5,-1.85! -.4,-1.3 -.5,-.85!", "#55697c")
+    const DELFIN = dreh("fu-delfin-fluke", -2.75, .6, G("-2.6,.4 -3.3,.48 -4.05,.2! -3.8,.85 -3.35,1.05 -3.45,1.72! -2.95,1.3 -2.5,.8", "#55697c")) + G(".65,-.85! .2,-1.45 -.5,-1.85! -.4,-1.3 -.5,-.85!", "#55697c")
       + G("3.6,.58 2.95,.22 2.72,-.3 2,-.78 .5,-1.1 -1,-.94 -2.2,-.32 -3.05,.5! -2.8,.85! -2,.46 -1,.5 .2,.86 1.4,.98 2.4,.88 3,.82 3.56,.78", "#9fb0bd") + G("3.55,.56 2.95,.22 2.72,-.3 2,-.78 .5,-1.1 -1,-.94 -2.2,-.32 -3.05,.5! -2.1,-.06 -1,-.42 .3,-.42 1.5,-.18 2.3,.02", "#647a8e") + G("-1.6,-.62 -.9,-.86 .5,-1.02 1.95,-.7 1,-.74 0,-.78 -.9,-.68", "#8296a8")
       + G("3.56,.78 3,.82 2.4,.88 1.4,.98 .2,.86 -1,.5 -1.8,.44 -.6,.3 .6,.46 1.8,.58 2.7,.52", "#eceff0") + G("1.5,.42! 1.15,1.05 .55,1.55! .6,1 .85,.42!", "#55697c") + L("M3.45 .68Q2.85 .68 2.4 .42", "#4b5c6c", .07) + auge(2.14, .1, .1);
     const ZEITUNG = `<g transform="translate(3.35 .7) rotate(-62)">` + F("M-1.05 -.27H.95Q1.1 0 .95 .27H-1.05Z", "#f8f4ea") + F("M-1.05 .06H1.02Q1.02 .2 .95 .27H-1.05Z", "#d5cfc3") + E(-1.05, 0, .11, .27, "#c3bcb0") + L("M-.75 -.12H-.3M.42 -.12H.8M-.75 .03H-.35", "#9a958d", .06) + F("M-.16 -.28H.22V.28H-.16Z", "#c8102e") + `</g>` + G("3.6,.58 3.3,.36 2.95,.24 2.9,.5 3.3,.66 3.56,.7", "#647a8e");
     const KRONE = F("M-1.15 .08Q-1.35 -.5 -1.75 -.72Q-1.15 -.66 -.78 -.3Q-.72 -.95 -1 -1.5Q-.42 -1 -.3 -.38Q-.12 -1.1 .08 -2Q.28 -1.1 .34 -.38Q.55 -.95 1.05 -1.35Q.82 -.8 .8 -.28Q1.2 -.6 1.7 -.62Q1.3 -.4 1.15 .08Q0 .3 -1.15 .08Z" + kreis(-1.5, -1.5, .13) + kreis(-.45, -1.9, .1) + kreis(.62, -2.1, .14) + kreis(1.55, -1.15, .11), "#fff", `opacity=".92"`);
-    const D = 7, PLATSCH = [[-3.3, 0, 1.15], [3.5, -4.9, 1.15], [-4.9, -6.3, .8], [1.1, -4.2, .8]];
+    const D = 7.5, PLATSCH = [[-3.3, -6.9, 1.15], [3.3, -5.3, 1.15], [-5.3, -5.8, .8], [.7, -4.3, .8]];
     return { n: "delfin", ort: "wasser", platz: "wasser-*", stufe: 3, zeit: "fs",
-      bild: aufWasser(PLATSCH.map(([x, v, g]) => ring(x, 1.9 * g, `animation-delay:${v}s`, "fu-delfin-ring")).join("")
-        + ueberWasser("delfin", `<g class="fu-delfin-klein"><g transform="scale(.66)">${DELFIN}</g></g><g class="fu-delfin-gross">${DELFIN}${ZEITUNG}</g>` + PLATSCH.map(([x, v, g]) => `<g transform="translate(${x} 0) scale(${g})"><g class="fu-delfin-platsch" style="animation-delay:${v}s">${KRONE}</g></g>`).join("")), 10),
-      css: `.fu-delfin-gross{animation:fu-delfin-gross ${D}s linear infinite}@keyframes fu-delfin-gross{${bogen(-3.3, 3.5, 3.6, 1.2, 20, 52, 5.4)}}.fu-delfin-klein{animation:fu-delfin-klein ${D}s linear infinite}@keyframes fu-delfin-klein{${bogen(-4.9, 1.1, 2.3, 1, 31, 60, 4.6)}}
+      bild: aufWasser(PLATSCH.map(([x, v, g]) => ring(x, 1.9 * g, `animation-delay:${v}s`, "fu-delfin-ring")).join("") + F(welle(-2.8, 2.9, .5, .62) + welle(-1.5, 2.2, 1.15, .36), "#1f4666", `class="fu-delfin-schatten"`)
+        + ueberWasser("delfin", `<g class="fu-delfin-klein" style="--v:1.05s"><g transform="scale(.66)">${DELFIN}</g></g><g class="fu-delfin-gross">${DELFIN}${ZEITUNG}</g>` + PLATSCH.map(([x, v, g]) => `<g transform="translate(${x} 0) scale(${g})"><g class="fu-delfin-platsch" style="animation-delay:${v}s">${KRONE}</g></g>`).join("")), 10),
+      css: `.fu-delfin-gross{animation:fu-delfin-gross ${D}s linear infinite}@keyframes fu-delfin-gross{${bogen(-3.3, 3.5, 3.6, 1.2, 28, 58, 5.4)}}.fu-delfin-klein{animation:fu-delfin-klein ${D}s linear infinite}@keyframes fu-delfin-klein{${bogen(-5.3, .9, 2.4, 1, 42, 69, 4.6)}}
+.fu-delfin-fluke{animation:fu-delfin-fluke ${D}s ease-in-out var(--v,0s) infinite}@keyframes fu-delfin-fluke{0%,27%{transform:rotate(-20deg)}34%{transform:rotate(16deg)}42%{transform:rotate(-8deg)}50%{transform:rotate(10deg)}58%,100%{transform:rotate(-20deg)}}
+.fu-delfin-schatten{animation:fu-delfin-schatten ${D}s linear infinite}@keyframes fu-delfin-schatten{0%,28%{transform:translate(-2.6px,0) scale(.5,1);opacity:0}35%{opacity:.15}55%{opacity:.15}62%,100%{transform:translate(1.6px,0) scale(.9,1);opacity:0}}
 .fu-delfin-ring{transform-box:fill-box;transform-origin:50% 50%;animation:fu-delfin-ring ${D}s ease-out infinite}@keyframes fu-delfin-ring{0%,21%{transform:scale(.2);opacity:0}23%{opacity:.95}42%,100%{transform:scale(1.5);opacity:0}}
 .fu-delfin-platsch{animation:fu-delfin-platsch ${D}s ease-out infinite}@keyframes fu-delfin-platsch{0%,20%{transform:scale(.5,.1);opacity:0}21%{opacity:1}25%{transform:scale(1,1);opacity:1;animation-timing-function:ease-in}31%,100%{transform:scale(1.25,.15);opacity:0}}`,
-      kalender: { zeit: 2.75 } };                                                   // im Kalender: beide in der Luft
+      kalender: { zeit: 3.45 } };                                                   // im Kalender: beide in der Luft
   })(),
   // Möwe auf der Eisscholle (im Winter): Sie starrt ins Loch. Der Fisch schaut derweil aus dem anderen.
   (() => {
@@ -198,9 +199,9 @@ export default [
           + F("M-3.85 -.62L-2.9 -1.02L-1.5 -1.12L-.2 -1.3L1.5 -1.16L2.9 -1.06L3.85 -.55L2.7 -.18L.9 0L-1.1 -.04L-2.9 -.2Z", oben) + F("M-3.85 -.62L-2.9 -1.02L-1.5 -1.12L-1.9 -.96L-2.8 -.86L-3.2 -.62ZM1.1 -.2L2.5 -.34L3.3 -.64L3.85 -.55L2.7 -.18L.9 0Z", "#dfe8ef") + L("M-.5 -.05L-.35 -.3L-.62 -.5M1.9 -1.1L2.1 -.95L1.95 -.84", "#bccfdb", .07)
           // verwehter Schnee am Rand
           + G("1.9,-1.02! 2.3,-1.26 2.75,-1.3 3.15,-1.1 3.55,-.72 2.9,-.82", "#fdfcf9") + G("1.9,-1.02! 2.4,-1.06 2.9,-1.02 3.55,-.72 2.9,-.82", "#cfdbe5")
-          + loch(-2.35, -.6, .6) + loch(1.75, -.54, .66)
+          + loch(-2.35, -.6, .6) + loch(2.08, -.52, .66)
           + `<clipPath id="fu-eisscholle-loch"><path d="M-4 -6H-.5V-.58H-1.83A.52 .12 0 0 1 -2.87 -.58H-4Z"/></clipPath><g clip-path="url(#fu-eisscholle-loch)"><g class="fu-eisscholle-fisch"><g transform="translate(-2.36 -.5) scale(.9)">${FISCH}</g></g></g>` + `<g class="fu-eisscholle-flosse">` + G("-1.98,-.74 -1.7,-.84 -1.44,-.68 -1.5,-.46 -1.8,-.52", "#56758a") + L("M-1.86 -.68L-1.58 -.6", "#8fabbb", .05) + `</g>`
-          + `<g transform="translate(.3 -.5)">` + E(.05, 0, 1, .12, "#8fa9bb", `opacity=".5"`) + `<g clip-path="url(#fu-eisscholle-fuss)">${tier}</g><g class="fu-eisscholle-moewe"><g clip-path="url(#fu-eisscholle-leib)">${tier}</g></g></g>` + wasserlinie(-3.6, 3.6, .24), "--w:1deg;--d:3.8s") + `</g>`,
+          + `<g transform="translate(.66 -.5)">` + E(.05, 0, 1, .12, "#8fa9bb", `opacity=".5"`) + `<g clip-path="url(#fu-eisscholle-fuss)">${tier}</g><g class="fu-eisscholle-moewe"><g clip-path="url(#fu-eisscholle-leib)">${tier}</g></g></g>` + wasserlinie(-3.6, 3.6, .24), "--w:1deg;--d:3.8s") + `</g>`,
         { von: 520, bis: 760, d: 110, v: -50, y: 8 }),
       css: `.fu-eisscholle-moewe{transform-box:view-box;transform-origin:.05px -.5px;animation:fu-eisscholle-moewe 8s ease-in-out infinite}@keyframes fu-eisscholle-moewe{0%,6%{transform:rotate(0deg)}13%,34%{transform:rotate(20deg)}38%{transform:rotate(27deg)}42%,58%{transform:rotate(20deg)}66%,100%{transform:rotate(0deg)}}
 .fu-eisscholle-fisch{animation:fu-eisscholle-fisch 8s ease-in-out infinite}@keyframes fu-eisscholle-fisch{0%,16%,62%,100%{transform:translate(0,1.5px)}22%,40%{transform:translate(0,-.16px)}26%,36%,46%,52%{transform:translate(0,0)}}

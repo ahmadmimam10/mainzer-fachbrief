@@ -14,7 +14,7 @@ const bahn = (P, offen) => { const n = P.length, q = P.map((p, i) => { const a =
   for (let i = 0; i < (offen ? n - 1 : n); i++) { const a = P[i], j = (i + 1) % n, b = P[j], l = Math.hypot(b.x - a.x, b.y - a.y) * .36;
     d += a.e && b.e ? `L${f(b.x)} ${f(b.y)}` : `C${f(a.x + q[i][0] * l)} ${f(a.y + q[i][1] * l)} ${f(b.x - q[j][0] * l)} ${f(b.y - q[j][1] * l)} ${f(b.x)} ${f(b.y)}`; }
   return pfad(d); };
-const K = t => t.split("|").map(x => bahn(punkte(x))).join("");
+export const K = t => t.split("|").map(x => bahn(punkte(x))).join("");
 // Schlauch entlang einer Mittellinie "x,y,breite …" (Geweih, Zipfel, Hals); Breite 0 = Spitze
 const schlauch = t => t.split("|").map(z => { const P = punkte(z), n = P.length, l = [], r = []; P.forEach((p, i) => { const a = P[Math.max(0, i - 1)], b = P[Math.min(n - 1, i + 1)], d = Math.hypot(b.x - a.x, b.y - a.y) || 1, nx = -(b.y - a.y) / d * p.w / 2, ny = (b.x - a.x) / d * p.w / 2;
     if (!p.w) { l.push({ x: p.x, y: p.y, e: true }); return; } l.push({ x: p.x + nx, y: p.y + ny }); r.unshift({ x: p.x - nx, y: p.y - ny }); }); return bahn([...l, ...r]); }).join("");
@@ -173,7 +173,9 @@ const SCHLITTEN = (() => {
     // Laterne am Bug
     + `<g class="f-schlitten-laterne"><circle cx="48" cy="12.9" r="2.6" fill="url(#f-schlitten-schein)"/></g>` + S("M49.7 11.4Q48.7 10.3 48 11.3", GOLD_S, .28) + P("M47.3 11.9L48 11.2L48.7 11.9V14H47.3Z", "#fbe3a0") + P("M47.1 11.9L48 11L48.9 11.9ZM47.1 13.9H48.9V14.35H47.1Z", "#5b4a3a")
     + `</g></g>`.replace(/^/, `<defs><radialGradient id="f-schlitten-schein"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient></defs>`); })();
-const SCHLITTEN_CSS = `.f-schlitten-vo,.f-schlitten-vu,.f-schlitten-ho,.f-schlitten-hu,.f-schlitten-leib{transform-box:view-box;animation: f-schlitten-vo 1.05s ease-in-out var(--v,0s) infinite}
+// Die doppelte Klasse braucht es, weil die Datei eines später geladenen Himmelsmotivs die Grundregel .f-h>svg noch einmal mitbringt und die Fahrt sonst anhält.
+const SCHLITTEN_CSS = `.f-schlitten.f-schlitten>svg{animation: i-ein 1s ease 1.6s both,f-fahrt 18s linear 1.6s infinite}
+.f-schlitten-vo,.f-schlitten-vu,.f-schlitten-ho,.f-schlitten-hu,.f-schlitten-leib{transform-box:view-box;animation: f-schlitten-vo 1.05s ease-in-out var(--v,0s) infinite}
 .f-schlitten-vu{animation-name: f-schlitten-vu}.f-schlitten-ho{animation-name: f-schlitten-ho}.f-schlitten-hu{animation-name: f-schlitten-hu}.f-schlitten-leib{transform-origin:0 0;animation-name: f-schlitten-leib}
 .f-schlitten-zug{animation: f-schlitten-zug 5.2s ease-in-out infinite alternate}
 .f-schlitten-wiege{transform-box:fill-box;transform-origin:45% 100%;animation: f-schlitten-wiege 2.1s ease-in-out infinite alternate}
@@ -331,23 +333,38 @@ const SCHEIBEN = [SCHEIBE(P(ZEILE(-2.15, [-.5]) + ZEILE(-.4, [-1.5, 1.4]) + ZEIL
 // Papierchen: gewölbte Scheibe und gewölbter Streifen, in der Kachel je einmal, eingefärbt über fill
 const RUND = `<path d="${kreis(0, 0, 2.5)}"/>` + P("M-2.5 0A2.5 2.5 0 0 0 2.5 0Q0 1.5 -2.5 0Z", DUNKEL, `opacity=".16"`) + P("M-2.2 -1.2A2.5 2.5 0 0 1 1.2 -2.2Q-.9 -1.9 -2.2 -1.2Z", "#fffaf0", `opacity=".35"`);
 const STREIF = `<path d="M-3.2 -1.3Q0 -2.6 3.2 -1.3V1.5Q0 .2 -3.2 1.5Z"/>` + P("M.7 -1.92Q2.1 -1.75 3.2 -1.3V1.5Q2.1 1.05 .7 .88Z", DUNKEL, `opacity=".16"`);
-// streuen: n Orte in Schwaden (Mitte x/y, Halbmesser), zur Kachelmitte hin dünner, mit Mindestabstand
-const streuen = (w, h, n, seed, schwaden, abstand, frei = []) => { const z = zufall(seed), O = [], um = (a, b, g) => { const d = Math.abs(a - b); return Math.min(d, g - d); };
-  for (let i = 0; i < 9000 && O.length < n; i++) { const x = 9 + z() * (w - 18), y = 9 + z() * (h - 18), dicht = Math.max(.07, ...schwaden.map(([a, b, r]) => Math.exp(-((um(x, a, w) / r) ** 2 + (um(y, b, h) / r / 1.25) ** 2)))) * (Math.abs(x - w / 2) < w * .17 ? .4 : 1);
-    if (z() < dicht && O.every(([a, b]) => Math.hypot(um(x, a, w), um(y, b, h)) > abstand) && frei.every(([a, b, r]) => Math.hypot(x - a, y - b) > r)) O.push([x, y, z]); } return O; };
-const KONFETTI_VORN = (() => { const w = 620, h = 820, L = [[104, 236, 1.7, 14, 0], [512, 90, 1.5, -18, 1], [176, 634, 1.55, -9, 2]], O = streuen(w, h, 84, 61, [[80, 120, 95], [500, 250, 105], [120, 470, 90], [520, 690, 100], [300, 770, 60]], 17, L.map(([x, y]) => [x - 4, y + 36, 42]));
-  return kachelbild(w, h, `<defs><g id="a">${RUND}</g><g id="b">${STREIF}</g>${SCHEIBEN.map((t, i) => `<g id="l${i}">${t}</g>`).join("")}</defs>` + O.map(([x, y, z], i) => i % 6 === 2 ? `<use href="#l${[0, 2, 0, 1, 0, 2, 0][(i - 2) / 6 % 7]}" transform="translate(${Math.round(x)} ${Math.round(y)}) rotate(${Math.round(z() * 56 - 28)}) scale(1.5 ${f(1.2 + z() * .3)})"/>`
-    : `<use href="#${z() < .58 ? "a" : "b"}" fill="${[KB, KR, KG, KB, KR, KB, KG][i % 7]}" transform="translate(${Math.round(x)} ${Math.round(y)}) rotate(${Math.round(z() * 180)}) scale(${f(1.35 + z() * .4)} ${f(.7 + z() * .85)})"/>`).join("") + L.map(([x, y, g, d, i]) => `<g transform="translate(${x} ${y}) rotate(${d}) scale(${g})">${LOCKEN[i]()}</g>`).join("")); })();
+// Damit sich auf breiten Bildschirmen nichts sichtbar wiederholt, ist eine Kachel vier Felder breit (4 × b), jedes mit denselben Papierchen, aber gespiegelt oder gedreht
+// und in der Höhe versetzt (was unten hinausragt, kommt oben wieder herein): So steht kein Papierchen neben seinem Doppelgänger. [Spiegelung x, y, Lage x in b, y in h];
+// die Mitte der Kachel ist die linke Kante des dritten Felds.
+const KFELD = [[-1, 1, 1, .4], [-1, -1, 2, 1.15], [1, 1, 2, 0], [1, -1, 3, 1.65]];
+const kopien = (b, h, [x, y]) => KFELD.map(([sx, sy, dx, dy]) => [sx * x + dx * b, sy * y + dy * h]), vierfach = (b, h) => KFELD.flatMap(([sx, sy, dx, dy]) => (dy ? [dy, dy - 1] : [0]).map(q => `<use href="#f" transform="translate(${dx * b} ${f(q * h)})scale(${sx} ${sy})"/>`)).join("");
+// streuen: n Orte je Feld in Schwaden (Mitte x/y, Halbmesser), an der linken Kante (hinter dem Logo) dünner, mit Mindestabstand auch zu den Nachbarfeldern; frei = Plätze der
+// Luftschlangen in der ganzen Kachel
+const streuen = (b, h, n, seed, schwaden, abstand, frei = []) => { const z = zufall(seed), O = [], da = [], w = 4 * b, um = (a, c, g) => { const d = Math.abs(a - c) % g; return Math.min(d, g - d); };
+  const fern = (K, L, g) => K.every(([p, q]) => L.every(([a, c, r = g]) => Math.hypot(um(p, a, w), um(q, c, h)) > r));
+  for (let i = 0; i < 20000 && O.length < n; i++) { const x = 9 + z() * (b - 18), y = 9 + z() * (h - 18), dicht = Math.max(.07, ...schwaden.map(([a, c, r]) => Math.exp(-(((x - a) / r) ** 2 + (um(y, c, h) / r / 1.25) ** 2)))) * (x < 105 ? .4 : 1);
+    if (z() >= dicht) continue; const K = kopien(b, h, [x, y]);
+    if (fern(K, da, abstand) && fern(K, frei)) { O.push([x, y, z]); da.push(...K); } } return O; };
+const KONFETTI_VORN = (() => { const b = 470, h = 960;
+  // Luftschlangen: [x, y, Größe, Drehung, Art, gespiegelt], jede einzeln gesetzt, hinter dem Logo keine
+  const L = [[96, 180, 1.55, 12, 0], [330, 690, 1.5, -14, 1, 1], [508, 330, 1.7, 16, 2], [655, 40, 1.45, -10, 0, 1], [706, 800, 1.6, -18, 1], [1196, 560, 1.6, 14, 0], [1262, 130, 1.5, -16, 2, 1], [1420, 860, 1.5, 10, 1, 1], [1560, 420, 1.65, -8, 0, 1], [1772, 660, 1.5, 18, 2], [1800, 60, 1.55, -12, 1]];
+  const O = streuen(b, h, 72, 61, [[190, 120, 100], [380, 300, 110], [150, 470, 95], [400, 640, 105], [230, 840, 90]], 17, L.map(([x, y]) => [x, y + 30, 40]));
+  const farbig = [KB, KR, KG].map(() => ""), scheiben = []; O.forEach(([x, y, z], i) => { const wo = `transform="translate(${Math.round(x)} ${Math.round(y)})rotate(`;
+    if (i % 6 === 2) scheiben.push(`<use href="#l${[0, 2, 0, 1, 0, 2, 0][(i - 2) / 6 % 7]}" ${wo}${Math.round(z() * 56 - 28)})scale(1.5 ${f(1.2 + z() * .3)})"/>`);
+    else { const art = z() < .58 ? "a" : "b"; farbig[[0, 1, 2, 0, 1, 0, 2][i % 7]] += `<use href="#${art}" ${wo}${Math.round(z() * 180)})scale(${f(1.35 + z() * .4)} ${f(.7 + z() * .85)})"/>`; } });
+  return kachelbild(4 * b, h, `<defs><g id="a">${RUND}</g><g id="b">${STREIF}</g>${SCHEIBEN.map((t, i) => `<g id="l${i}">${t}</g>`).join("")}${LOCKEN.map((t, i) => `<g id="s${i}">${t()}</g>`).join("")}<g id="f">${farbig.map((t, i) => `<g fill="${[KB, KR, KG][i]}">${t}</g>`).join("")}${scheiben.join("")}</g></defs>${vierfach(b, h)}`
+    + L.map(([x, y, g, d, i, s]) => `<use href="#s${i}" transform="translate(${x} ${y})rotate(${d})scale(${s ? -g : g} ${g})"/>`).join("")); })();
 // hintere Lage: nur farbige Papierchen, je Farbe ein Pfad
-const KONFETTI_HINTEN = (() => { const w = 470, h = 610, F = [[KB, ""], [KR, ""], [KG, ""]]; streuen(w, h, 56, 17, [[70, 90, 75], [400, 220, 80], [95, 400, 75], [385, 520, 70]], 12).forEach(([x, y, z], i) => { const a = z() * Math.PI, g = 2.1 + z() * .8, k = g * (.4 + z() * .6), c = Math.cos(a) * g, s = Math.sin(a) * g;
+const KONFETTI_HINTEN = (() => { const b = 410, h = 880, F = [[KB, ""], [KR, ""], [KG, ""]]; streuen(b, h, 68, 17, [[150, 90, 80], [330, 260, 85], [120, 430, 80], [320, 600, 80], [170, 780, 75]], 12).forEach(([x, y, z], i) => { const a = z() * Math.PI, g = 2.1 + z() * .8, k = g * (.4 + z() * .6), c = Math.cos(a) * g, s = Math.sin(a) * g;
     F[[0, 1, 2, 0, 1][i % 5]][1] += i % 3 ? `M${f(x - c)} ${f(y - s)}a${f(g)} ${f(k)} ${Math.round(a * 57.3)} 1 0 ${f(2 * c)} ${f(2 * s)}a${f(g)} ${f(k)} ${Math.round(a * 57.3)} 1 0 ${f(-2 * c)} ${f(-2 * s)}Z` : `M${f(x - c)} ${f(y - s)}l${f(2 * c)} ${f(2 * s)}l${f(-s * .9)} ${f(c * .9)}l${f(-2 * c)} ${f(-2 * s)}Z`; });
-  return kachelbild(w, h, F.map(([c, d]) => P(d, misch(c, "#eef1f1", .18))).join("")); })();
+  return kachelbild(4 * b, h, `<defs><g id="f">${F.map(([c, d]) => P(d, misch(c, "#eef1f1", .18))).join("")}</g></defs>${vierfach(b, h)}`); })();
 // Die acht einzelnen: [links in %, Höhe ohne Bewegung in vh, Dauer, Vorlauf, Abdrift in vw, Größe, Bild, wendet]
 const EINZELN = [[6, 30, 13, -4, 3, 2.1, LOCKEN[1]()], [17, 62, 11, -8.5, 2, 2.1, SCHEIBEN[1], 1], [28, 14, 12, -1.5, -3, 2.3, `<g fill="${KB}">${STREIF}</g>`, 1], [37, 78, 10.5, -6, -2, 2, `<g fill="${KG}">${RUND}</g>`, 1], [66, 22, 12, -3.4, 3, 1.9, `<g fill="${KR}">${STREIF}</g>`, 1], [75, 52, 14, -9.6, -3, 2, LOCKEN[0]()], [84, 12, 11, -2.2, 2, 2.1, SCHEIBEN[2], 1], [93, 70, 13.5, -7, -3, 1.9, LOCKEN[2]()]]
   .map(([x, y, d, v, w, g, bild, wendet], i) => `<i class="f-konfetti-fall" style="left:${x}%;--y:${y}vh;--w:${w}vw;--d:${d}s;--v:${v}s"><svg class="f-konfetti-pendel" viewBox="-5 -5 10 10" width="${f(10 * g)}" height="${f(10 * g)}" style="animation-duration:${f(1.7 + i % 4 * .37)}s">${wendet ? `<g transform="rotate(${[0, -14, 30, 0, 64, 0, 18, 0][i]})"><g class="f-konfetti-wende" style="animation-duration:${f(1.3 + i % 3 * .45)}s">${bild}</g></g>` : bild}</svg></i>`).join("");
-const KONFETTI_CSS = `.intro.intro[data-fest~="konfetti"] .n3{display:block;background-image:${KONFETTI_VORN};--kx:620px;--ky:820px;--kr:0;--kd:12.5s;opacity:1}
-.intro.intro[data-fest~="konfetti"] .n4{display:block;background-image:${KONFETTI_HINTEN};--kx:470px;--ky:610px;--kr:0;--kd:15s;opacity:.85}
-.intro.intro[data-fest~="konfetti"] .n3,.intro.intro[data-fest~="konfetti"] .n4{left:-24px;right:-24px;background-position:50% 0}
+const KONFETTI_CSS = `.intro.intro[data-fest~="konfetti"] .n3{display:block;background-image:${KONFETTI_VORN};--kx:1880px;--ky:960px;--kd:14.6s;opacity:1}
+.intro.intro[data-fest~="konfetti"] .n4{display:block;background-image:${KONFETTI_HINTEN};--kx:1640px;--ky:880px;--kd:21.6s;opacity:.85}
+.intro.intro[data-fest~="konfetti"] .n3,.intro.intro[data-fest~="konfetti"] .n4{--kr:0;inset:calc(var(--ky) * -1) -24px 0;background-position:50% 0;animation: i-fall var(--kd) linear infinite}
+.intro.intro[data-fest~="konfetti"] .n3::before,.intro.intro[data-fest~="konfetti"] .n4::before{content:none}
 .intro[data-fest~="konfetti"] .f-konfetti{display:block}
 .f-konfetti{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;opacity:calc(1 - var(--ip,0) * 2.6);animation:i-ein 1.4s ease 1s both}
 .f-konfetti-fall{position:absolute;top:var(--y);animation: f-konfetti-fall var(--d) linear var(--v) infinite}
@@ -357,13 +374,26 @@ const KONFETTI_CSS = `.intro.intro[data-fest~="konfetti"] .n3{display:block;back
 @keyframes f-konfetti-pendel{from{transform:translate(-8px,-2px) rotate(-15deg)}to{transform:translate(8px,2px) rotate(15deg)}}
 @keyframes f-konfetti-wende{from{transform:scale(1,1)}to{transform:scale(1,-.9)}}`;
 
+// ---- Wenn Feste zusammenfallen ---- Jede Regel landet in der Datei des Motivs, das sie in data-fest nennt (intro-feste.mjs, regelnFuer).
+// Weihnachten: Der Schlitten fliegt oben durch, der Stern steht gespiegelt links unter seiner Bahn, über der Christuskirche; die Papierflieger zum Ferienbeginn
+// bleiben dann am Boden. Muttertag und Himmelfahrt: Der Ballon macht den Herzen Platz. 11. 11.: Zieht der Laternenumzug, fällt nur die vordere Lage Konfetti und
+// jedes zweite einzelne Stück. Johannisnacht und Sommerferien: Auf breiten Bildschirmen segelt das Boot links am Riesenrad vorbei.
+const ZUSAMMEN_CSS = `
+.intro[data-fest~="schlitten"] .f-stern{--fx:-26vw!important;left:-34%;top:-21%;transform:scaleX(-1)}
+@media (min-aspect-ratio:1/1){.intro[data-fest~="schlitten"] .f-stern{left:-92%;top:-2%}}
+.intro[data-fest~="schlitten"] .f-papierflieger{display:none}
+.intro[data-fest~="herzen"] .f-heissluftballon{left:114%;top:-72%}
+@media (min-aspect-ratio:1/1){.intro[data-fest~="herzen"] .f-heissluftballon{left:min(200%,calc(50% + 50vw - 84px));top:-29%}}
+.intro.intro[data-fest~="konfetti"][data-fest~="laternen"] .n4,.intro[data-fest~="konfetti"][data-fest~="laternen"] .f-konfetti-fall:nth-child(2n){display:none}
+@media (min-width:700px){.intro[data-fest~="riesenrad"] .f-segelboot{translate:-36px 0}}`;
+
 export default {
   feuerwerk: { wo: "himmel", css: FEUERWERK_CSS, teile: [
     himmel("feuerwerk", -36, -42, .5, "-30vw", WEIDE, "-24 -24 48 56"),
     himmel("feuerwerk f2", 88, -64, .46, "30vw", PAEONIE, "-24 -24 48 56"),
     himmel("feuerwerk f3", 27, -72, .34, "0vw", DOPPELRAD, "-24 -24 48 56")] },
   stern: { wo: "himmel", css: STERN_CSS, teile: [himmel("stern", 84, -60, .36, "26vw", STERN, "0 0 52 26")] },
-  schlitten: { wo: "himmel", css: SCHLITTEN_CSS, teile: [`<div class="f f-h f-schlitten" style="--t:-58%;--tb:-25%;--g:.62;--fx:0vw"><svg viewBox="0 0 70 24">${SCHLITTEN}</svg></div>`] },
+  schlitten: { wo: "himmel", css: SCHLITTEN_CSS + ZUSAMMEN_CSS, teile: [`<div class="f f-h f-schlitten" style="--t:-58%;--tb:-29%;--g:.62;--fx:0vw"><svg viewBox="0 0 70 24">${SCHLITTEN}</svg></div>`] },
   fledermaeuse: { wo: "himmel", css: FLEDER_CSS, teile: FLEDERN },
   nikolaus: { wo: "stadt", css: MUETZE_CSS, teile: [`<g class="f f-nikolaus">${MUETZE}</g>`] },
   "wimpel-fastnacht": kette("wimpel-fastnacht", { farben: ["#c84452", "#fbf7ee", "#4f76ae", "#ebbf57"], motiv: { 1: ELF, 9: ELF }, schwer: Object.fromEntries([0, 2, 4, 6, 8, 10, 12, 14].map(i => [i, SCHELLE])) }),

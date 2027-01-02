@@ -127,7 +127,8 @@ export function regelnFuer(n, html) {
   const passt = s => { const fest = [...s.matchAll(/data-fest~="([^"]+)"/g)].map(t => t[1]), kl = [...s.replace(/\[[^\]]*\]/g, "").matchAll(/\.([\w-]+)/g)].map(t => t[1]); return fest.length ? fest.includes(n) : kl.some(k => klassen.has(k)) && kl.filter(k => /^f(\d|-|$)/.test(k)).every(k => klassen.has(k)); };
   const wahl = r => { const j = r.indexOf("{"), sel = r.slice(0, j).split(/,(?![^(]*\))/).filter(passt); return sel.length ? sel.map(s => s.trim()).join(",") + r.slice(j) : ""; };
   const regeln = alle.map(r => r.startsWith("@media") ? (innen => innen && r.slice(0, r.indexOf("{") + 1) + innen + "}")(regelnVon(r.slice(r.indexOf("{") + 1, -1)).map(wahl).join("")) : r.startsWith("@") ? "" : wahl(r)).filter(Boolean);
-  const benutzt = regeln.join("") + html, kf = alle.filter(r => { const t = /^@keyframes\s+([\w-]+)/.exec(r); return t && new RegExp("animation(-name)?:[^;}\"]*(^|[^\\w-])" + t[1] + "(?![\\w-])").test(benutzt); });
+  // Keyframes: jedes Wort, das in einer animation-Angabe steht
+  const worte = new Set([...(regeln.join("") + html).matchAll(/animation(?:-name)?:([^;}"]*)/g)].flatMap(t => t[1].match(/[\w-]+/g) || [])), kf = alle.filter(r => worte.has((/^@keyframes\s+([\w-]+)/.exec(r) || [])[1]));
   return regeln.concat(kf).join("\n");
 }
 /** Motiv → Inhalt seiner Datei */

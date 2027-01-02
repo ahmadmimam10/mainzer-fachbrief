@@ -4,8 +4,8 @@
 //   raucher  zwei Kollegen: Sie ziehen abwechselnd an der Zigarette, die Glut leuchtet auf, sie blasen den Rauch aus
 //   kaffee   drei Kolleginnen in der Kaffeepause: Sie nippen reihum, erzählen mit der freien Hand, nicken und lachen
 // (gezielt mit ?boni=raucher bzw. ?boni=kaffee, ?boni=aus = leerer Balkon). Weitere Szenen kommen als Fundstück des Tages:
-//   putzer   Fensterputzer-Gondel, die langsam an Turm B herabfährt
-//   flieger  ein Papierflieger segelt aus dem 20. OG
+//   putzer   Fensterputzer in seiner Gondel: putzt an Turm B Geschoss um Geschoss herunter
+//   flieger  ein Papierflieger aus einem Amtsschreiben, geworfen aus dem 20. OG
 // Immer dabei: Bürolichter, die nach und nach an- und ausgehen, rote Flugwarnleuchten; im Advent ein Lichterbaum aus Fenstern.
 
 import { maler, re, poly, mix, streu } from "./szene/pinsel.mjs";
@@ -217,19 +217,74 @@ const BALKON = `<g class="bt-balkon">`
   + `<path fill="#a9a7ae" d="${[.02, 1.67, 3.32, 4.9].map(a => rechteck(BL + a, BODEN - 1, .09, 1)).join("")}"/><path fill="#8d8c95" d="${rechteck(BL - .04, BODEN - 1.08, 5.04, .13)}"/><path fill="#e6e0d8" d="${rechteck(BL - .04, BODEN - 1.08, 5.04, .05)}"/>`
   + `<g class="bt-raucher">${M1.rauch}${M2.rauch}</g><g class="bt-kaffee">${F1.rauch}${F2.rauch}${F3.rauch}</g></g>`;
 
-// ---- Fensterputzer an Turm B: Seile (wachsen mit) und Gondel mit Person, die wischt ----
-const GY = BT.oben + 2.6, S1 = bx + 1.2, S2 = bx + 8.2, FAHRT = 24;
-const PUTZER = `<g class="bt-putzer"><path class="bt-seil" fill="none" stroke="#85818a" stroke-width=".09" d="M${S1} ${f(BT.oben)}V${f(GY + .14)}M${S2} ${f(BT.oben)}V${f(GY + .14)}"/>`
-  + `<g class="bt-gondel"><path fill="#77757d" d="${[S1 - .45, S2 + .36, (S1 + S2) / 2 - .04].map(x => rechteck(x, GY - .42, .09, .6)).join("")}${rechteck(S1 - .45, GY - .46, S2 - S1 + .9, .09)}"/>`
-  // Eimer am Geländer, der Putzer mit Abzieher (steht hinter der Brüstung der Gondel)
-  + `<path fill="#9fb9cf" d="M${f(bx + 2.9)} ${f(GY - .34)}h.5l-.06 .5h-.38Z"/><path fill="#c9dae6" d="${rechteck(bx + 2.87, GY - .38, .56, .09)}"/>`
-  + am(f(bx + 4.5), f(GY + .66), .33, figur({ mantel: "#4f78a3", hose: "#46506a", haut: "#e8c9a8", haar: "#6b4a34", kopf: "helm", hut: "#ecc257", schatten: false, armV: [1.25, -4.3], klV: "bt-wisch",
-    inHand: `<path fill="#6b6870" d="${pfad("M1.3-4.55L1.44-4.42L1.86-5.06L1.72-5.14Z")}"/><path fill="#8d8c95" d="${pfad("M1.36-5.36L1.44-5.48L2.3-4.94L2.22-4.8Z")}"/>` }))
-  + `<path fill="#d9a055" d="${rechteck(S1 - .5, GY + .12, S2 - S1 + 1, .62)}"/><path fill="#efc482" d="${rechteck(S1 - .5, GY + .12, S2 - S1 + 1, .12)}${rechteck(S1 - .5, GY + .12, .14, .62)}"/><path fill="#b98243" d="${rechteck(S1 - .5, GY + .64, S2 - S1 + 1, .1)}${[1, 2, 3, 4].map(i => rechteck(S1 - .5 + i * (S2 - S1 + 1) / 5, GY + .24, .05, .4)).join("")}"/></g></g>`;
+// ---- Fensterputzer an Turm B: eine Gondel an zwei Auslegern auf dem Dach. Er zieht den Abzieher rückwärts gehend über zwei Fenster, danach
+//      geht es ein Geschoss tiefer; darüber bleiben die Scheiben blank. Im Büro daneben hat jemand von innen ein Gesicht auf die beschlagene
+//      Scheibe gemalt – da kommt er nicht dran.
+const PG = .52, PT = 7, PV = 1, GESCHOSSE = [18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 7, 6, 5], PD = PT * GESCHOSSE.length;       // Größe, Sekunden je Geschoss, Vorlauf, Weg (das 8. OG hat keine Fenster)
+const pzTeil = (x, n, a, b) => rechteck(x + a, zelle(BT, n, 0).y + .13, b - a, BT.gh - .13), [PX1, PX2] = [BT.sx[2], BT.sx[3] + BT.cw], PY = zelle(BT, GESCHOSSE[0], 0).y, PB = PY + .13 + (BT.gh - .13) / 2 + 4.05 * PG;      // geputzte Breite, Fensterband, Boden der Gondel
+const SPROSSEN = [2, 3].flatMap(c => [.36, .68].map(a => BT.sx[c] + BT.cw * a)).concat(BT.sx[3] - .08), PWEG = PX2 - PX1, PFX = PX1 - 2.35 * PG;
+const PUTZER = (() => {
+  const F = (c, d, o) => `<path fill="${c}"${o ? ` opacity="${o}"` : ""} d="${d}"/>`, q = (...l) => l.map(([x, y, w, h]) => rechteck(x, PB + y, w, h)).join(""), linie = (c, w, d) => `<path fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" d="${d}"/>`;
+  const l = 726.1, r = 731.7, s1 = l + .5, s2 = r - .5, dach = BT.oben - .08, [hell, grund, dunkel, tief] = ["#dccaa4", "#bba47b", "#96825e", "#6c5f4a"], stahl = "#5f5d66";
+  const rahmen = y => linie("#8d9aa6", .07, SPROSSEN.map(x => `M${f(x)} ${f(y)}V${f(y + BT.gh)}`).join(""));
+  const glanz = (x, y) => `M${f(x)} ${f(y + BT.gh)}l.5 -1h.22l-.5 1Z`;
+  // blank geputzte Fenster über der Gondel: eine helle Fläche, die nur durch die Scheiben scheint und nach jedem Geschoss ein Stück weiter reicht
+  const blank = `<clipPath id="bt-pz-fenster"><path d="${Array.from({ length: 17 }, (_, i) => i + 5).filter(n => n !== BT.technik).flatMap(n => [2, 3].map(c => pzTeil(BT.sx[c], n, 0, BT.cw))).join("")}"/></clipPath><g class="k-ohne" clip-path="url(#bt-pz-fenster)"><g class="bt-blank">` + F("#7d868c", rechteck(PX1, PY, PWEG, 34), ".34") + F("#e6f3fa", rechteck(PX1, PY - 34, PWEG, 34)) + F("#fdfeff", Array.from({ length: 14 }, (_, i) => glanz(PX1 + .3 + (i * 1.27) % 2.4, PY - (i + 1) * BT.fh)).join("")) + linie("#a9b9c6", .07, SPROSSEN.map(x => `M${f(x)} ${f(PY - 34)}V${f(PY)}`).join("")) + "</g></g>";
+  // das Büro daneben: beschlagene Scheibe, ein Gesicht, die Hand mit dem Finger
+  const bx4 = BT.sx[4], g = [bx4 + .62, PY + .66], buero = F("#f0cf8a", pzTeil(bx4, GESCHOSSE[0], 0, BT.cw + .1)) + F("#fbf3df", pzTeil(bx4, GESCHOSSE[0], 0, BT.cw + .1), ".62") + F("#a5714f", `M${f(g[0] + .62)} ${f(g[1] - .1)}a.18 .21 0 1 0 .36 0a.18 .21 0 1 0 -.36 0Z`) + F("#5d4334", `M${f(g[0] + .6)} ${f(g[1] - .12)}q.02 -.26 .22 -.26q.2 0 .2 .3q-.02 .12 -.08 .16q.02 -.18 -.08 -.24q-.14 .06 -.26 .04Z`) + F("#55708f", `M${f(g[0] + .36)} ${f(PY + BT.gh)}L${f(g[0] + .52)} ${f(g[1] + .2)}Q${f(g[0] + .8)} ${f(g[1] + .1)} ${f(g[0] + 1.04)} ${f(g[1] + .26)}V${f(PY + BT.gh)}Z`) + linie("#a5714f", .09, `M${f(g[0] + .5)} ${f(g[1] + .3)}L${f(g[0] + .36)} ${f(g[1] + .08)}`)
+    + linie("#7c5a3c", .065, `M${f(g[0] - .32)} ${f(g[1])}a.32 .33 0 1 0 .64 0a.32 .33 0 1 0 -.64 0M${f(g[0] - .11)} ${f(g[1] - .1)}v.02M${f(g[0] + .11)} ${f(g[1] - .1)}v.02M${f(g[0] - .17)} ${f(g[1] + .08)}q.17 .17 .34 0`);
+  // zwei Ausleger auf der Dachkante, daran die Seile
+  const ausleger = (x, k) => F(stahl, `M${f(x + k * .62)} ${f(dach)}L${f(x + k * .52)} ${f(dach - 1.16)}H${f(x + k * .4)}L${f(x + k * .42)} ${f(dach)}Z`) + linie(stahl, .13, `M${f(x + k * .46)} ${f(dach - 1.1)}L${f(x)} ${f(dach - .96)}M${f(x + k * .5)} ${f(dach - .5)}L${f(x + k * .14)} ${f(dach - .98)}`) + F(dunkel, rechteck(x + k * .55 - .3, dach - .3, .6, .36)) + F(hell, rechteck(x + k * .55 - .3, dach - .3, .6, .09)) + F("#3f3d45", `M${f(x - .14)} ${f(dach - .92)}a.14 .14 0 1 0 .28 0a.14 .14 0 1 0 -.28 0Z`);
+  const abzieher = F("#4a4852", pfad("M1.5 -4.3L2.16 -4.2V-3.9L1.52 -4Z")) + F("#3a3840", pfad("M2.1 -5.06H2.32V-3.04H2.1Z")) + F("#cfd5da", pfad("M2.28 -5.02H2.44V-3.08H2.28Z"));
+  const latz = ["#455672", "#35435b"], mann = figur({ mantel: "#c2484b", hose: latz[0], haut: "#e0b48d", haar: "#5a4234", kopf: "helm", hut: "#e8c063", schatten: false, armV: [1.72, -4.15], armH: [-.95, -2.14], klV: "bt-wisch", inHand: abzieher,
+    vorn: F(latz[0], pfad("M-.66 -1.9L-.62 -2.66L-.36 -2.86Q.1 -2.74 .5 -2.9L.64 -2.66L.7 -1.92Q0 -1.78 -.66 -1.9Z")) + F(latz[1], pfad("M-.66 -1.9L-.62 -2.66L-.36 -2.86L-.2 -2.82Q-.3 -2.3 -.2 -1.84Z")) + linie(latz[0], .15, pfad("M-.3 -2.8L-.34 -3.86M.42 -2.84L.34 -3.82")) });
+  // die Scheibe, an der er gerade arbeitet: matt, und rechts vom Abzieher schon blank; davor läuft der Schaum
+  const scheibe = `<clipPath id="bt-pz-scheibe"><path d="${[2, 3].map(c => pzTeil(BT.sx[c], GESCHOSSE[0], 0, BT.cw)).join("")}"/></clipPath><g class="bt-matt"><g clip-path="url(#bt-pz-scheibe)">` + F("#8b959c", rechteck(PX1, PY, PWEG, BT.gh)) + F("#a3abb0", `M${f(PX1)} ${f(PY + .5)}q.5 -.4 1 -.1t1 -.1t1.4 .1V${f(PY + .86)}q-.6 -.2 -1.2 .04t-1.1 -.04t-1.1 .1Z`)
+    + `<g class="bt-bahn">` + F("#e6f3fa", rechteck(PX1, PY, PWEG + .1, BT.gh)) + F("#fdfeff", [.5, 1.75, 2.3].map(a => glanz(PX1 + a, PY)).join("")) + F("#fdfeff", [[-.1, .2, .17], [-.26, .36, .14], [-.1, .5, .18], [-.3, .66, .17], [-.12, .8, .19], [-.34, .95, .2], [-.06, 1.02, .2], [-.6, 1.05, .14]].map(([a, b, k]) => `M${f(PX1 + a - k)} ${f(PY + b)}a${k} ${k} 0 1 0 ${2 * k} 0a${k} ${k} 0 1 0 ${-2 * k} 0Z`).join("")) + "</g>" + rahmen(PY) + "</g></g>";
+  const korb = F(stahl, q([s1 - .07, -1.95, .14, 1.95], [s2 - .07, -1.95, .14, 1.95])) + F("#4a4852", q([s1 - .2, -1.62, .4, .46], [s2 - .2, -1.62, .4, .46])) + F("#85838c", q([s1 - .2, -1.62, .4, .1], [s2 - .2, -1.62, .4, .1])) + F(tief, q([l + .08, -1, r - l - .16, 1]));
+  const vorn = F(dunkel, q([l + .2, .04, r - l - .4, .14])) + F(tief, q([l + .2, .11, r - l - .4, .07])) + F(grund, q([l, -.64, r - l, .7])) + F(hell, q([l, -.64, r - l, .11])) + F(dunkel, q([l, -.06, r - l, .12], ...[1, 2, 3].map(i => [l + i * (r - l) / 4, -.5, .05, .44]))) + F(grund, q(...[0, 1, 2, 3, 4].map(i => [l + i * (r - l - .1) / 4, -1, .1, .4]))) + F(hell, q([l - .06, -1.08, r - l + .12, .12])) + F(dunkel, q([l - .06, -.97, r - l + .12, .05]));
+  const eimer = F("#6f8ba6", `M${f(r - .84)} ${f(PB - 1)}h.56l-.08 .6h-.4Z`) + F("#8fa8bf", `M${f(r - .84)} ${f(PB - 1)}h.2l-.02 .6h-.1Z`) + F("#fdfeff", [[-.74, -1.02, .12], [-.56, -1.08, .14], [-.38, -1.02, .12]].map(([a, b, k]) => `M${f(r + a - k)} ${f(PB + b)}a${k} ${k} 0 1 0 ${2 * k} 0a${k} ${k} 0 1 0 ${-2 * k} 0Z`).join(""));
+  return `<g class="bt-putzer">${blank}${buero}<g class="k-ohne">${ausleger(s1, -1)}${ausleger(s2, 1)}</g><clipPath id="bt-pz-seil"><path d="${rechteck(l - 2, dach - .92, r - l + 4, 50)}"/></clipPath><g clip-path="url(#bt-pz-seil)"><g class="bt-gondel"><g class="k-ohne">${linie("#6f6c75", .09, `M${f(s1)} ${f(PB - 60)}V${f(PB - 1.9)}M${f(s2)} ${f(PB - 60)}V${f(PB - 1.9)}`)}</g>${scheibe}${korb}<g class="bt-geht">${am(f(PFX), f(PB), PG, mann)}</g>${vorn}${eimer}</g></g></g>`; })();
 
-// ---- Papierflieger aus dem 20. OG ----
-const FENSTER = zelle(A, ETAGE, 5);
-const FLIEGER = `<g transform="translate(${f(FENSTER.x + 1)} ${f(FENSTER.y + .4)}) scale(1.8)"><g class="bt-flieger"><path fill="#fffdf8" stroke="#8c847a" stroke-width=".05" stroke-linejoin="round" d="M-.5 -.12L.78 0L-.5 .3L-.26 .03Z"/><path fill="#d9d2c6" d="M-.5 .3L-.26 .03L-.08 .2Z"/></g></g>`;
+// ---- Papierflieger aus dem 20. OG: ein gefaltetes Amtsschreiben mit Stempel. Der Kollege lehnt noch im Fenster, neben sich den Stapel Nachschub.
+//      Erst Schwung, eine kleine Schleife über Turm B, dann gleitet das Blatt in leichten Wellen nach rechts davon.
+const FENSTER = zelle(A, ETAGE, 5), FT = 13, FV = .9;                               // Fenster, Sekunden je Runde, Vorlauf
+const fl_ = (c, d) => `<path fill="${c}" d="${d}"/>`, li_ = (c, w, d) => `<path fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" d="${d}"/>`;
+const FALTBLATT = (() => { const F = fl_, linie = li_, g = Math.PI / 180, [gier, hoch, v] = [15 * g, 30 * g, Math.tan(15 * g)];
+  // räumlich gebaut und schräg von oben gesehen: x = nach vorn, y = zum Betrachter, z = nach oben; die Flügel stehen leicht V-förmig
+  const roh = (x, y, z) => { const d = x * Math.sin(gier) + y * Math.cos(gier); return [x * Math.cos(gier) - y * Math.sin(gier), d * Math.sin(hoch) - z * Math.cos(hoch)]; }, n = roh(2.5, 0, 0), k = roh(-2.3, 0, 0), a = -Math.atan2(n[1] - k[1], n[0] - k[0]);
+  const P = (x, y, z = Math.abs(y) * v) => { const [X, Y] = roh(x, y, z); return `${f(1.2 * (X * Math.cos(a) - Y * Math.sin(a)))} ${f(1.2 * (X * Math.sin(a) + Y * Math.cos(a)))}`; }, form = (...p) => "M" + p.join("L") + "Z";
+  const N = P(2.5, 0), K = P(-2.3, 0), hinten = y => P(-2.3 - .16 * Math.abs(y), y);                // Nase, Heck, Hinterkante der Flügel
+  const kante = (x, t) => -t * (2.5 - x) / 5.1 * 1.78;                                              // Flügelbreite an der Stelle x (t = Anteil)
+  const zeilen = [[-2, .2, .68], [-1.72, .2, .66], [-1.44, .2, .42], [-.9, .2, .7], [-.62, .2, .66], [-.34, .2, .6]].map(([x, e, b]) => `M${P(x, kante(x, e))}L${P(x, kante(x, b))}`).join("");
+  const kreis = (x, y, r) => form(...Array.from({ length: 14 }, (_, i) => P(x + r * Math.cos(i / 7 * Math.PI), y + r * Math.sin(i / 7 * Math.PI))));
+  return F("#fbfbf8", form(N, K, hinten(-1.78))) + F("#dde4ec", form(N, hinten(-1.3), hinten(-1.78))) + linie("#8f9bab", .11, zeilen) + F("#c8102e", kreis(-1.5, -1.04, .36) + kreis(-1.5, -1.04, .25)).replace("<path ", '<path fill-rule="evenodd" ') + linie("#c8102e", .1, [0, 1, 2].map(i => i * Math.PI / 3).map(w => `M${P(-1.5 + .28 * Math.cos(w), -1.04 + .28 * Math.sin(w))}L${P(-1.5 - .28 * Math.cos(w), -1.04 - .28 * Math.sin(w))}`).join(""))
+    + F("#8c9cb2", form(N, K, P(-2.1, 0, -1.1))) + F("#66768e", form(N, K, P(-2.2, 0, -.56))) + F("#d5dde7", form(N, K, hinten(1.78))) + F("#b7c3d2", form(N, hinten(1.2), hinten(1.78))); })();
+const WERFER = { mantel: "#6f8fb3", hose: "#4b5261", haut: "#e0b48d", haar: "#4a3a2e", brille: true, schatten: false, beine: "", armV: [1.82, -4.3], armH: [1.1, -2.12], vorn: fl_("#a5414c", pfad("M.12 -3.86L.34 -3.88L.5 -2.9L.34 -2.66L.16 -2.9Z")) };
+const FLIEGER = (() => {
+  // der Werfer: lehnt über der Brüstung, der Arm schwingt beim Wurf nach vorn
+  const F = fl_, wx = FENSTER.x + .62, wy = FENSTER.y + A.gh, G = .5, mann = figur({ ...WERFER, klV: "bt-wurf" });
+  const fenster = F("#fddc93", rechteck(FENSTER.x + .07, FENSTER.y + .13, A.cw - .14, A.gh - .13)) + am(f(wx), f(wy + 2.02 * G), G, mann) + F("#efe7dc", rechteck(FENSTER.x - .1, wy - .04, A.cw + .2, .2));
+  const stapel = F("#fdfcf9", rechteck(FENSTER.x - .1, wy - .36, .5, .34)) + F("#c9d1da", rechteck(FENSTER.x + .22, wy - .36, .18, .34) + rechteck(FENSTER.x - .1, wy - .24, .5, .04) + rechteck(FENSTER.x - .1, wy - .13, .5, .04));
+  return fenster + stapel + `<g class="bt-flieger">${FALTBLATT}</g>`; })();
+// Für den Kalender näher heran: Der Werfer schaut seinem Blatt nach, in den Fenstern daneben hebt die Jury ihre Wertungstafeln. Zwei frühere Versuche
+// liegen auf Turm B. Ausgeschnitten wird auf den unsichtbaren Rahmen, alles andere zählt dabei nicht mit.
+const FLIEGER_KAL = (() => { const F = fl_, y = FENSTER.y + A.gh, licht = c => F("#fddc93", rechteck(A.sx[c] + .07, FENSTER.y + .13, A.cw - .14, A.gh - .13)), bank = c => F("#efe7dc", rechteck(A.sx[c] - .1, y - .04, A.cw + .2, .2));
+  const jury = (c, o, zahl, w, dx = -.12) => { const G = .6; return licht(c) + am(f(A.sx[c] + A.cw / 2 + dx), f(y + 2.02 * G), G, `<g transform="translate(.22 -6) rotate(${w})">${F("#b5aea4", rechteck(-.74, -.62, 1.48, 1.3))}${F("#fdfcf9", rechteck(-.74, -.66, 1.44, 1.26))}${li_("#3d3934", .19, zahl)}</g>` + figur({ schatten: false, beine: "", armV: [.84, -5.22], armH: [-.42, -5.22], ...o })) + bank(c); };
+  const G = .74, wurf = am(f(FENSTER.x + .5), f(y), G, `<g transform="rotate(7)"><g transform="translate(0 2.02)">${figur({ ...WERFER, armH: [.98, -2.3], klV: "bt-wurfk" })}</g></g>`), stapel = F("#fdfcf9", rechteck(FENSTER.x - .08, y - .4, .44, .38)) + F("#c9d1da", rechteck(FENSTER.x + .2, y - .4, .16, .38) + rechteck(FENSTER.x - .08, y - .28, .44, .04) + rechteck(FENSTER.x - .08, y - .15, .44, .04));
+  const liegt = (x, y, w, s) => `<g transform="translate(${x} ${y}) rotate(${w}) scale(${s})">${FALTBLATT}</g>`;
+  return `<path fill="none" d="${rechteck(711.8, 14, 13, 7.33)}"/><g class="k-ohne">` + liegt(726.1, 13.9, 14, .3) + liegt(725.1, 20.9, 62, .27)
+    + jury(2, { mantel: "#8a7f78", hose: "#4b5261", haut: "#e8c9a8", haar: "#8f8982", bart: "kurz", brille: true }, "M.14 .36V-.38L-.3 .12H.34", -5) + jury(3, { mantel: "#b0605f", haut: "#f0d3b8", haar: "#6a432c", kopf: "lang" }, "M.24 -.16a.23 .22 0 1 0 -.46 0a.23 .22 0 1 0 .46 0V.06Q.22 .36 -.14 .37", 3) + jury(4, { mantel: "#5f8a7c", haut: "#b9835c", haar: "#2f2728", kopf: "dutt" }, "M-.44 -.24L-.26 -.38V.37M.26 -.38C.02 -.38 -.02 -.18 -.02 0C-.02 .18 .02 .37 .26 .37C.5 .37 .54 .18 .54 0C.54 -.18 .5 -.38 .26 -.38", -3, -.2)
+    + licht(5) + wurf + bank(5) + stapel + `<g class="bt-fliegerk">${FALTBLATT}</g></g>`; })();
+// Flugbahn als Keyframes: Lage, Neigung (die Nase folgt der Bahn) und beim Wurf von klein auf groß, weil das Blatt aus dem Fenster auf uns zu kommt
+const FLUG = (() => { const p = [], [x0, y0] = [FENSTER.x + 1.5, FENSTER.y - .5], [cx, cy, R] = [731.2, 3.7, 3.3];
+  const zug = (a, b, c, d, t0, t1, n, e = u => u) => { for (let i = 0; i < n; i++) { const u = e(i / n), w = 1 - u, k = [w ** 3, 3 * w * w * u, 3 * w * u * u, u ** 3], q = [0, 1].map(j => k[0] * a[j] + k[1] * b[j] + k[2] * c[j] + k[3] * d[j]), r = [0, 1].map(j => 3 * w * w * (b[j] - a[j]) + 6 * w * u * (c[j] - b[j]) + 3 * u * u * (d[j] - c[j])); p.push([t0 + (t1 - t0) * i / n, ...q, Math.atan2(r[1], r[0]) * 180 / Math.PI]); } };
+  zug([x0, y0], [x0 + 2.4, y0 - 4], [cx - 7.6, cy + R + .5], [cx, cy + R], 0, 1.3, 7, u => 1 - (1 - u) ** 1.5);
+  for (let i = 0; i < 16; i++) { const t = i / 16, w = t * 2 * Math.PI + .42 * Math.sin(t * 2 * Math.PI); p.push([1.3 + 1.6 * t, cx + R * Math.sin(w) + 1.6 * t, cy + R * Math.cos(w), -w * 180 / Math.PI]); }
+  const e = [cx + 1.6, cy + R]; zug(e, [e[0] + 4, e[1]], [e[0] + 5, e[1] - 2], [e[0] + 8, e[1] - .6], 2.9, 4.9, 4); zug([e[0] + 8, e[1] - .6], [e[0] + 11, e[1] + .8], [e[0] + 12, e[1] + 3.6], [e[0] + 16, e[1] + 3.6], 4.9, 7.3, 5); zug([e[0] + 16, e[1] + 3.6], [e[0] + 20, e[1] + 3.6], [e[0] + 22, e[1] + 6], [e[0] + 27, e[1] + 9], 7.3, 10, 5);
+  const z = p[p.length - 1]; p.push([10, e[0] + 27, e[1] + 9, z[3] + 2]);
+  const s = (t, mehr, x, y, w, k = "") => `${f(t / FT * 100)}%{${mehr}transform:translate(${f(x)}px,${f(y)}px) rotate(${f(w)}deg)${k}}`, [, sx, sy, sw] = p[0], l = p[p.length - 1];
+  return `0%{opacity:0;transform:translate(${f(sx)}px,${f(sy)}px) rotate(${f(sw)}deg) scale(.3)}` + s(.12, "opacity:1;", p[0][1] * .6 + p[1][1] * .4, p[0][2] * .6 + p[1][2] * .4, sw, " scale(.45)") + p.slice(1).map(([t, x, y, w], i) => s(t, t >= 9.2 && t < 9.9 ? "opacity:1;" : "", x, y, t > 2.89 ? w - 360 : w, ` scale(${f(Math.min(1, .55 + i * .15))})`)).join("") + `${f(10.4 / FT * 100)}%,100%{opacity:0;transform:translate(${f(l[1] + 1.5)}px,${f(l[2] + 1)}px) rotate(${f(l[3] - 360)}deg) scale(1)}`; })();
 
 // ---- Zwei Teile: was ruht, steht als Bild in docs/bilder/szene/tuerme-*.svg (werkzeuge/szene-bauen.mjs); was sich bewegt (Lichter,
 //      Warnleuchten, Menschen auf dem Balkon), liegt als kleine Zeichnung darüber. Die Häuser der Stadt stehen als eigenes Bild davor.
@@ -294,16 +349,22 @@ export const BONI_CSS = `
 @keyframes bt-zopf{from{transform:rotate(-7deg)}to{transform:rotate(8deg)}}
 .bt-dampf{fill:none;stroke:url(#bt-fg);stroke-width:.09;stroke-linecap:round;transform-box:fill-box;transform-origin:50% 100%;animation:bt-faden 2.3s ease-in-out infinite alternate,bt-dampfweg ${PAUSE}s linear var(--v) infinite}
 @keyframes bt-dampfweg{0%,4%{opacity:.9}7%,40%{opacity:0}47%,100%{opacity:.9}}
-.bt-putzer{animation:bt-an .6s ease 3s both}
-.bt-gondel{animation:bt-gondel 80s ease-in-out 3s infinite alternate both}
-.bt-seil{transform-box:fill-box;transform-origin:50% 0;animation:bt-seil 80s ease-in-out 3s infinite alternate both}
-@keyframes bt-gondel{from{transform:translateY(0)}to{transform:translateY(${FAHRT}px)}}
-@keyframes bt-seil{from{transform:scaleY(1)}to{transform:scaleY(${f((FAHRT + GY + .14 - BT.oben) / (GY + .14 - BT.oben))})}}
-.bt-wisch{animation:bt-wisch .9s ease-in-out infinite alternate}
-@keyframes bt-wisch{from{transform:rotate(-30deg)}to{transform:rotate(28deg)}}
-.bt-flieger{animation:bt-flieger 16s linear 4.4s infinite both}
-@keyframes bt-flieger{0%{opacity:0;transform:translate(0,0) rotate(-8deg)}2%{opacity:1}14%{transform:translate(7px,1.2px) rotate(6deg)}28%{transform:translate(14px,3.8px) rotate(-7deg)}
-  42%{transform:translate(21px,7.8px) rotate(9deg)}54%{transform:translate(27px,12.5px) rotate(14deg);opacity:1}60%,100%{transform:translate(30px,15px) rotate(16deg);opacity:0}}
+.bt-gondel{animation:bt-gondel ${PD}s ease-in-out ${PV}s infinite both}
+@keyframes bt-gondel{${GESCHOSSE.map((n, i) => { const p = a => f((i + a) / GESCHOSSE.length * 100), y = k => f((GESCHOSSE[0] - k) * BT.fh), m = GESCHOSSE[i + 1]; return (i ? `${p(-.12)}%,` : "0%,") + (m ? `${p(.6)}%` : "100%") + `{transform:translateY(${y(n)}px)}`; }).join("")}}
+.bt-geht{animation:bt-geht ${PT}s ease-in-out ${PV}s infinite both}
+@keyframes bt-geht{0%,2%{transform:translateX(${f(PWEG)}px)}52%,62%{transform:translateX(0)}88%,100%{transform:translateX(${f(PWEG)}px)}}
+.bt-wisch{animation:bt-wisch ${PT}s ease-in-out ${PV}s infinite both}
+@keyframes bt-wisch{0%,53%{transform:rotate(0deg)}62%,84%{transform:rotate(56deg)}96%,100%{transform:rotate(0deg)}}
+.bt-matt{animation:bt-matt ${PT}s linear ${PV}s infinite both}
+@keyframes bt-matt{0%,55.9%{opacity:1}56%,89%{opacity:0}94%,100%{opacity:1}}
+.bt-bahn{animation:bt-bahn ${PT}s ease-in-out ${PV}s infinite both}
+@keyframes bt-bahn{0%,2%{transform:translateX(${f(PWEG + .1)}px)}52%,88%{transform:translateX(0)}88.1%,100%{transform:translateX(${f(PWEG + .1)}px)}}
+.bt-blank{animation:bt-blank ${PD}s steps(1,end) ${PV}s infinite both}
+@keyframes bt-blank{0%{transform:translateY(0)}${GESCHOSSE.map((n, i) => `${f((i + .56) / GESCHOSSE.length * 100)}%{transform:translateY(${f((GESCHOSSE[0] - n + 1) * BT.fh)}px)}`).join("")}}
+.bt-flieger{animation:bt-flieger ${FT}s linear ${FV}s infinite both}
+@keyframes bt-flieger{${FLUG}}
+.bt-wurf{animation:bt-wurf ${FT}s ease-out ${FV}s infinite both}
+@keyframes bt-wurf{0%{transform:rotate(-58deg)}1.6%,18%{transform:rotate(0deg)}24%,80%{transform:rotate(38deg)}97%{transform:rotate(-64deg)}100%{transform:rotate(-58deg)}}
 `;
 
 // ---- Für den Fundstück-Kalender (über intro-funde.mjs): die Türme als ruhiges Bild (docs/bilder/kalender-tuerme.svg, ohne
@@ -311,15 +372,16 @@ export const BONI_CSS = `
 //      Regeln und Keyframes kommen aus BONI_CSS, damit Kalender und Startbild gleich laufen.
 export const TUERME_RAHMEN = [698, -1, 44, 61.5];                                   // Ausschnitt des Bilds in Einheiten des Stadtbands
 export const TUERME_BILD = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${TUERME_RAHMEN.join(" ")}" width="${TUERME_RAHMEN[2] * 8}" height="${TUERME_RAHMEN[3] * 8}">`
-  + `<style>.bt-licht{fill:#fddc93;fill-opacity:.88}.bt-baum,.bt-raucher,.bt-kaffee,.bt-putzer,.bt-flieger,.bt-schnee,.bt-mehr,.bt-flack{display:none}.bt-warn{fill:#e8463c}.bt-hof{opacity:.22}</style>${tuermeBild("sommer")}${BONI_LEBEN}</svg>\n`;
+  + `<style>.bt-licht{fill:#fddc93;fill-opacity:.88}.bt-baum,.bt-raucher,.bt-kaffee,.bt-putzer,.bt-flieger,.bt-schnee,.bt-mehr,.bt-flack,.bt-warn,.bt-hof{display:none}</style>${tuermeBild("sommer")}${BONI_LEBEN}</svg>\n`;
 // dasselbe ohne die Lichter in Turm B (docs/bilder/kalender-tuerme-b.svg) – für Bilder aus Fenstern, die im Startbild die übrigen Lichter dort ausschalten
 export const TUERME_BILD_B = TUERME_BILD.replace("</style>", ".bt-b .bt-licht{display:none}</style>");
 const regel =(sel, neu = sel) => { const i = BONI_CSS.lastIndexOf(sel + "{"); if (i < 0) throw new Error(`intro-boni.mjs: Regel „${sel}“ fehlt`); return neu + BONI_CSS.slice(i + sel.length, BONI_CSS.indexOf("}", i) + 1); };
 const bewegung = (...namen) => namen.map(n => { const m = new RegExp(`@keyframes ${n}\\{(?:[^{}]*\\{[^{}]*\\})*[^{}]*\\}`).exec(BONI_CSS); if (!m) throw new Error(`intro-boni.mjs: Keyframes „${n}“ fehlen`); return m[0]; }).join("\n");
 export const BONI_BILDER = {
-  putzer: { o: "turm", m: PUTZER, c: [regel(".bt-putzer"), regel(".bt-gondel"), regel(".bt-seil"), ".bt-wisch{transform-box:view-box}" + regel(".bt-wisch"), bewegung("bt-an", "bt-gondel", "bt-seil", "bt-wisch")].join("\n") },
-  // Der Flieger mitten im Flug, eingerahmt zusammen mit dem Fenster, aus dem er kommt (unsichtbares Rechteck)
-  flieger: { o: "turm", m: FLIEGER + `<path fill="none" d="${rechteck(FENSTER.x, FENSTER.y, A.cw, A.gh)}"/>`, c: regel(".bt-flieger") + "\n" + bewegung("bt-flieger") },
+  putzer: { o: "turm", m: PUTZER, c: [regel(".bt-gondel"), regel(".bt-geht"), ".bt-wisch{transform-box:view-box}" + regel(".bt-wisch"), regel(".bt-matt"), regel(".bt-bahn"), regel(".bt-blank"), bewegung("bt-gondel", "bt-geht", "bt-wisch", "bt-matt", "bt-bahn", "bt-blank")].join("\n"), z: 3 },
+  // Der Flieger kurz nach dem Wurf, zusammen mit dem Fenster, aus dem er kommt
+  flieger: { o: "turm", m: FLIEGER_KAL, z: 2.3, c: `.bt-fliegerk{animation:bt-fliegerk 10s linear infinite}@keyframes bt-fliegerk{${[[0, 718.3, 17.5, -30, .34], [3, 718.9, 16.9, -30, .46], [10, 720.3, 15.8, -20, .6], [18, 721.5, 15.35, -6, .64], [27, 722.5, 15.5, 6, .64], [36, 723.5, 15.6, -4, .64], [46, 724.9, 15, -18, .64], [58, 727.4, 13.7, -20, .64], [70, 730.5, 12.8, -12, .64]].map(([p, x, y, w, s]) => `${p}%{opacity:${p ? 1 : 0};transform:translate(${x}px,${y}px) rotate(${w}deg) scale(${s})}`).join("")}71%,100%{opacity:0;transform:translate(718.3px,17.5px) rotate(-30deg) scale(.34)}}
+.bt-wurfk{transform-box:view-box;animation:bt-wurfk 10s ease-out infinite}@keyframes bt-wurfk{0%{transform:rotate(-58deg)}3%,30%{transform:rotate(0deg)}40%,82%{transform:rotate(34deg)}96%{transform:rotate(-64deg)}100%{transform:rotate(-58deg)}}` },
 };
 
 // Läuft im Browser: Auf dem Balkon stehen je Aufruf die Raucher oder die Kaffeerunde (?boni=raucher / ?boni=kaffee,

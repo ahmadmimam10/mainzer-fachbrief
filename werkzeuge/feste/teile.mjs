@@ -19,7 +19,9 @@ export const GRUND_CSS = `/* Besondere Tage und Überraschungen: unsichtbar, bis
 
 .f-h{position:absolute;left:var(--l);top:var(--t);width:calc(var(--L) * var(--g));translate:calc(var(--ie,0) * var(--fx,0vw)) calc(var(--ie,0) * -10vh);opacity:calc(1 - var(--ip,0) * 1.8)}
 @media (min-aspect-ratio:1/1){.f-h{left:var(--lb,var(--l));top:var(--tb,var(--t))}}
-.f-h>svg{width:100%;height:auto;overflow:visible;animation:i-ein 1.2s ease 1.6s both}
+.f-h>svg{width:100%;height:auto;overflow:visible}
+/* ohne Gewicht, damit die eigene Bewegung eines Motivs (Papierflieger, Fledermäuse, Schlitten) immer gilt, auch wenn ein anderes Motiv diese Grundregel später noch einmal mitbringt */
+:where(.f-h)>svg{animation:i-ein 1.2s ease 1.6s both}
 .f-h>svg,.intro[data-fest] .f-h>svg{display:block}
 .f-ufer-el,.f-tannenbaum,.f-maibaum,.f-riesenrad,.f-fahne,.f-schultuete,.f-kuerbisse,.f-laternen,.f-ostern,.f-schneemann,.f-lichterkette,.f-nikolaus{animation:i-ein 1s ease 1.3s both}
 .f-schweb{transform-box:fill-box;transform-origin:50% 0;animation:f-schweb 7s ease-in-out infinite alternate}
