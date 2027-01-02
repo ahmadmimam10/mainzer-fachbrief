@@ -13,12 +13,12 @@ import { existsSync } from "node:fs";
 import { spawn } from "node:child_process";
 import { extname, join, resolve } from "node:path";
 import { tmpdir } from "node:os";
+import { MODULE } from "./funde/module.mjs";
 
 const arg = (n, d) => { const a = process.argv.find(a => a.startsWith(`--${n}=`)); return a ? a.split("=").slice(1).join("=") : d; };
 const hat = n => process.argv.includes(`--${n}`);
 const DOCS = resolve("docs"), ZIEL = resolve(arg("ziel", "docs/_lupe"));
 const ZEITEN = arg("zeiten", "0,.15,.4,1,2.5,6").split(",").map(Number), JE = +arg("je", 5), B = +arg("breite", 1280), H = +arg("hoehe", 800), START = +arg("start", 9);
-const MODULE = ["himmel", "stadt", "tuerme", "ufer-leute", "ufer-szenen", "wasser", "blatt", "neu-ufer", "neu-wasser", "neu-himmel"];
 
 // ---- Welche Stücke?
 const alle = [];

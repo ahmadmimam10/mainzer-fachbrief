@@ -1,0 +1,2 @@
+// Alle Module mit Fundstücken. Die Reihenfolge nicht ändern: Sie bestimmt (außerhalb des eingefrorenen Jahresplans), welches Stück an welchem Tag erscheint.
+export const MODULE = ["himmel-1", "himmel-2", "stadt-1", "stadt-2", "tuerme-1", "tuerme-2", "ufer-leute-1", "ufer-leute-2", "ufer-szenen-1", "ufer-szenen-2", "ufer-szenen-3", "wasser-1", "wasser-2", "blatt", "neu-ufer-1", "neu-ufer-2", "neu-ufer-3", "neu-ufer-4", "neu-wasser-1", "neu-wasser-2", "neu-himmel-1", "neu-himmel-2"];

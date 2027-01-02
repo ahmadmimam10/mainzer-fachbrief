@@ -13,11 +13,11 @@
 import { writeFileSync, renameSync, existsSync, readFileSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { CSS_ALLE, BELEGT, MIT, zufall, f, huegelFern } from "./funde/hilfen.mjs";
-import { FLUGZEUG } from "./funde/himmel.mjs";
+import { FLUGZEUG } from "./funde/teile.mjs";
+import { MODULE } from "./funde/module.mjs";
 import { FEST_BILDER, FEST_CSS } from "./intro-feste.mjs";
 import { BONI_BILDER, TUERME_BILD, TUERME_BILD_B, TUERME_RAHMEN } from "./intro-boni.mjs";
 
-const MODULE = ["himmel", "stadt", "tuerme", "ufer-leute", "ufer-szenen", "wasser", "blatt", "neu-ufer", "neu-wasser", "neu-himmel"];
 const ORTE = ["himmel", "vorn", "ferne", "huegel", "fern", "stadt", "turm", "ufer", "wasser", "buehne", "titel", "unter", "logo", "fest", "boni"];
 const arg = n => (process.argv.find(a => a.startsWith(`--${n}=`)) || "").split("=")[1];
 const nur = arg("nur");

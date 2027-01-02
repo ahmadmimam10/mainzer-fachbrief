@@ -1,0 +1,59 @@
+# Lageplan der neuen Stadt (Band 1280 × 60, Boden y = 60, Bildmitte x = 640)
+
+Links vom Dom kommt das Licht von RECHTS, rechts vom Dom von LINKS. Sichtbar sind auf dem Laptop etwa x 462…818, auf Full-HD x 402…878,
+auf dem Handy x 536…744. Der schwarze Dom des Logos verdeckt etwa x 598…682.
+
+## Vordere Reihe (Lage „stadt“), von links nach rechts
+| x | was | Höhe und feste Punkte | Datei |
+|---|---|---|---|
+| 0–300 | Kastel und Neustadt: Häuserzeilen, kleine Kirche, Bäume in Lücken | 46…54 | rand.mjs |
+| 300–338 | Zollhafen: Hafenkran (bis y 35) und Weinlagergebäude | | links.mjs |
+| 340–422 | **Theodor-Heuss-Brücke**: drei Stahlbögen auf Rotsandstein-Pfeilern, Fahrbahn bei y ≈ 51, alte Kandelaber; läuft links hinter den Zollhafen | | links.mjs |
+| 424–450 | **Staatstheater** (Moller-Bau mit Glaskuppel), Kuppel bis y 43 | | links.mjs |
+| 451–461 | Gründerzeithaus mit Mansarddach, First y 46 | | links.mjs |
+| 462–484 | **St. Peter**: zwei Türme mit doppelten Zwiebelhauben, Spitzen y 24, rosa-rote Fassade | | peter.mjs |
+| 486–530 | **Kurfürstliches Schloss**: Traufe y 46, First y 40 | | schloss.mjs |
+| 530–536 | Lücke (Himmel, ein Baum im Ufer-Bild) | | |
+| 536–564 | **Christuskirche**: Seitenteile mit waagerechter Oberkante **y 48 über x 536–541 und x 559–564**, Kuppelmitte x 550, Laternenspitze y 27,5, Kreuz bis y 24,5 | | christuskirche.mjs |
+| 564–573 | Giebelhaus: Traufe y 52, **Spitze 568,5 / 49** | | haeuser-links.mjs |
+| 573–584 | Haus mit Walmdach: Traufe y 50, **First flach x 575–581,5 auf y 47, Schornstein x 579,25–580,15 bis y 45,6** | | haeuser-links.mjs |
+| 584–690 | niedrige Häuser hinter dem Logo (nur in Lücken zu sehen), First nicht über y 52 | | haeuser-links.mjs |
+| 690–699 | Kirchenschiff von St. Quintin, First y 46 | | quintin.mjs |
+| 699–706 | **Turm von St. Quintin** (leuchtend rot, geschweifte Haube, Laterne): Schallöffnung mit Mitte **y 41,5**, **Spitze mit Wetterhahn 702,5 / 27** | | quintin.mjs |
+| 706–721 | Giebelhaus: Traufe y 47, **Spitze 713,5 / 42** (Fachwerk- oder Renaissancegiebel, gerade Dachkanten) | | haeuser-rechts.mjs |
+| 721–728 | niedriger Zwischenbau mit Flachdach, Oberkante **genau y 52** | | haeuser-rechts.mjs |
+| 728–740 | Haus mit Walmdach: Traufe y 50, **First flach x 730,6–737,4 auf y 47** | | haeuser-rechts.mjs |
+| 740–748 | schmales Giebelhaus, Traufe y 48, Spitze 744 / 44 | | haeuser-rechts.mjs |
+| 748–758 | niedriges Haus mit Bögen, Oberkante y 53 | | haeuser-rechts.mjs |
+| 760–769 | **Holzturm**: weiß mit roten Eckquadern, vier Ecktürmchen, steiles Dach, Traufe y 37, Spitze y 27 | | holzturm.mjs |
+| 771–799 | **Rathaus** (Arne Jacobsen): flacher Bau mit Natursteinraster, Oberkante y 49,5, davor drei Fahnen der Stadt | | holzturm.mjs |
+| 786–822 | **St. Stephan** auf dem Stephansberg, steht HINTER Rathaus und Altstadt: Schiff mit steilem Schieferdach First y 37, achteckiger Turm x 806–815 mit Haube und Laterne, Spitze y 18,5; Fenster in Chagall-Blau | hintere Reihe | stephan.mjs |
+| 800–836 | Altstadtzeile: fünf, sechs schmale Giebelhäuser, Firste y 45…49 | | stephan.mjs |
+| 838–866 | **Zitadelle** mit Bastionsmauer, Kommandantenbau und dem römischen **Drususstein** auf grüner Kuppe, Oberkante bis y 43 | | stephan.mjs |
+| 868–878 | **Eisenturm**: weiß mit roten Quadern, steiles Dach, Spitze y 34 | | rechts.mjs |
+| 879–905 | Altstadthäuser | y 46…52 | rechts.mjs |
+| 905–990 | **Südbrücke**: Eisenbahnbrücke mit Fachwerkbögen und Türmchen, kleiner Zug; läuft rechts aus der Stadt hinaus | | rechts.mjs |
+| 990–1280 | Häuserzeilen, kleine Kirche, Weinberge | 46…54 | rand.mjs |
+
+Dahinter, als eigenes Bild (Lage „tuerme“): die **Bonifaziustürme** x 707–737 (Turm A x 707–720,8, Dach y 8,6; Turm B x 724,2–736,7, Dach y 14,4). Die Häuser davor
+verdecken ihren Fuß. Noch weiter hinten: ferne Stadt (Lage „fern“, blass), naher Hügel („huegel“), ferner Hügel („ferne“).
+Davor: Ufer mit Bäumen und Kaimauer (Lage „ufer“, Kaimauer-Oberkante y 58,4), darunter der Rhein (Lage „wasser“, eigenes Band 1280 × 50, y = 0 ist die Uferlinie).
+
+Fett gesetzte Punkte sind verbindlich: Dort sitzen Fundstücke (Dachkatze, Schornsteinfeger, Storchennest, Krähen, Glocken, Wetterhahn, Dachterrasse …).
+
+## Bauweise
+Jede Datei liegt in `E:/Projekte Claude/Newsletter/mainzer-fachbrief-startbild/werkzeuge/szene/` und gibt das fertige SVG-Innere zurück:
+
+```js
+import { … } from "./pinsel.mjs";            // Formen, Farben, Fenster, Dächer, Schnee – Regeln in REGELN.md
+export default v => `…`;                      // v = "fruehling" | "sommer" | "herbst" | "winter" | "schnee"
+export const hinten = v => `…`;               // nur wenn etwas hinter der vorderen Reihe steht
+export const spiegel = [["#e3b3a2", [[x, y], …]], …];   // 2–8 grobe Flächen (Farbe, Eckpunkte) für die Spiegelung im Rhein
+```
+Jahreszeiten ändern Gebäude kaum: Nur „schnee“ legt Schnee auf Dächer, Gesimse, Mauern (gut gezeichnet, mit weicher Unterkante, nicht einfach weiß gefüllt).
+Kennungen (id) mit dem Dateinamen beginnen lassen. Kein filter, mask, pattern, text, image, style, script.
+
+Ansehen (Ordner `S/werk`, S wie in BRIEF.md):
+- `node zeig.mjs teil schloss --aus=482,18,54,46 --ziel=<png> [--lage=sommer] [--mass=28]` nur diese Datei, groß und in wirklicher Größe
+- `node zeig.mjs szene --aus=462,8,180,64 --ziel=<png> [--lage=schnee] [--mass=8] [--logo]` die ganze Szene aus allen vorhandenen Dateien
+- mehrere Jahreszeiten auf einmal: `--lage=sommer,herbst,schnee`

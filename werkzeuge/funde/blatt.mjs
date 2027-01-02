@@ -9,9 +9,12 @@
 //            links 29,2 / 54,9 und rechts 101,9 / 61. Was auf einer Spitze sitzt, steht mit den Füßen genau dort.
 // Achtung: Kein inneres Element darf genau die Klasse fu-<name des Stücks> tragen – so heißt schon die Hülle des Stücks.
 import { f, dreh, vogel, TINTE, kreis, L, F, E } from "./hilfen.mjs";
+import { wipp } from "./teile.mjs";
 
 const pendel = (x, y, innen, w, d, v = 0) => dreh("fu-pendel", x, y, innen, `--w:${w}deg;--d:${d}s;--v:${v}s`);
+
 const taube = (s, grau) => vogel(grau ? { s, farbe: "#8f9ba8", bauch: "#bcc6cf", schnabel: "#d98f3c" } : { s, farbe: "#fdfdfd", bauch: "#fff", schnabel: "#e8a23c" });
+
 const RAND = `stroke="#8f9aa3" stroke-width=".1" stroke-linejoin="round"`;
 
 // Haussperling von der Seite: Füße bei (0, 0), schaut nach rechts
@@ -28,7 +31,9 @@ const PFOTE = F("M0 1.5Q-1.9 1.5 -1.6 .1Q-1.2 -1 0 -.9Q1.2 -1 1.6 .1Q1.9 1.5 0 1
 
 // Spinnenbeine: vier je Seite, mit Knie; a = welche Beine (zwei Gruppen bewegen sich gegenläufig)
 const BEINE = ["M4.2 7.9L2.9 9.2L2.6 10.6", "M4 7.5L2.1 8.2L1 9.6", "M4 7L1.9 6.6L.6 7.5", "M4.2 6.6L2.6 5.3L1.7 3.8"];
+
 const rechts = d => d.replace(/([ML])([\d.]+)/g, (_, b, x) => b + f(10 - x));
+
 const beine = a => L(BEINE.map((d, i) => (i % 2 === a ? d : rechts(d))).join(""), TINTE, .3);
 
 export default [
@@ -37,7 +42,6 @@ export default [
     bild: `<svg viewBox="-2 -2.2 4 2.2" style="left:-.2em;top:-.01em;width:.4em"><g class="fu-huepf" style="--d:5.2s;--h:-.4px"><g class="fu-pick" style="--d:2.6s;--w:28deg">${SPATZ}</g></g></svg>`,
     css: `.fu-spz-s{animation:fu-spz-s 3.4s ease-in-out infinite}@keyframes fu-spz-s{0%,70%,100%{rotate:0deg}76%{rotate:-14deg}82%{rotate:4deg}88%{rotate:-10deg}94%{rotate:0deg}}
 .fu-spz-k{animation:fu-spz-k 5.2s ease-in-out infinite}@keyframes fu-spz-k{0%,8%,30%,100%{rotate:0deg}13%,25%{rotate:-22deg}}` },
-
   // Die Zeitungsente watschelt auf der Grundlinie durch den Titel (weiß vor den schwarzen Buchstaben – dort ist sie am besten zu sehen)
   { n: "zeitungsente", ort: "titel", platz: "titel", dazu: 0, stufe: 2,
     bild: `<span class="fu-ze"><svg viewBox="-3.2 -4.4 7 4.6" style="left:0;top:.66em;width:.33em"><g class="fu-pendel" style="transform-box:fill-box;transform-origin:50% 100%;--w:5deg;--d:.26s">`
@@ -48,14 +52,12 @@ export default [
       + F("M2.4 -3.5L3.6 -3.15L2.4 -2.85Z", "#e8862c") + L("M2.45 -3.17H3.3", "#b9651c", .07) + `<circle cx="1.98" cy="-3.47" r=".12" fill="${TINTE}"/></g></g></svg></span>`,
     css: `.fu-ze{position:absolute;left:0;top:0;animation:fu-ze 36s linear 3s infinite}.fu-ze>svg{position:absolute;overflow:visible}@keyframes fu-ze{0%{translate:-.4em 0;scale:1 1}49.5%{translate:calc(var(--tw) - 1em) 0;scale:1 1}50%{translate:calc(var(--tw) - 1em) 0;scale:-1 1}99.5%{translate:-.4em 0;scale:-1 1}100%{translate:-.4em 0;scale:1 1}}
 .fu-ze-k{animation:fu-ze-k .52s ease-in-out infinite}@keyframes fu-ze-k{0%,100%{translate:-.06px 0}50%{translate:.2px .06px}}` },
-
   // Der rote Punkt hüpft: holt Schwung, springt, landet weich und federt nach
   { n: "huepfpunkt", ort: "titel", platz: "titel", dazu: 15,
     bild: `<svg viewBox="0 0 1 1" style="width:0"></svg>`,
     css: `.intro .i-titel b{animation:i-punkt .55s cubic-bezier(.3,1.7,.5,1) 2.5s both,fu-punkt 6s linear 4.5s infinite}
 @keyframes fu-punkt{0%,62%{translate:0 0;scale:1 1;animation-timing-function:ease-in-out}66.5%{translate:0 0;scale:1.14 .82;animation-timing-function:cubic-bezier(.2,.7,.4,1)}70%{translate:0 -.3em;scale:.9 1.14;animation-timing-function:cubic-bezier(.2,.5,.5,1)}75%{translate:0 -.5em;scale:1 1;animation-timing-function:cubic-bezier(.5,0,.8,.5)}80.5%{translate:0 0;scale:.94 1.1;animation-timing-function:ease-out}82.5%{translate:0 0;scale:1.16 .8;animation-timing-function:cubic-bezier(.2,.7,.4,1)}87%{translate:0 -.15em;scale:.97 1.04;animation-timing-function:cubic-bezier(.5,0,.8,.5)}91%{translate:0 0;scale:1.07 .92;animation-timing-function:ease-out}95%,100%{translate:0 0;scale:1 1}}`,
     kalender: { zeit: 9 } },
-
   // Ein Marienkäfer krabbelt über die Unterzeile
   { n: "marienkaefer", ort: "unter", platz: "unter", zeit: "fs",
     bild: `<span class="fu-u" style="left:10%;right:10%;bottom:74%;height:0"><span class="fu-mk"><svg viewBox="-3 -3.4 7.2 3.6" style="width:1.05em">`
@@ -66,7 +68,6 @@ export default [
       + E(-.9, -2.2, .5, .24, "#fff", `opacity=".55" transform="rotate(-30 -.9 -2.2)"`) + `</g></svg></span></span>`,
     css: `.fu-mk{position:absolute;bottom:0;left:0;animation:fu-mk 44s linear 3.4s infinite}.fu-mk>svg{display:block;height:auto;overflow:visible}
 @keyframes fu-mk{0%{left:0;scale:1 1}49.5%{left:calc(100% - 1.05em);scale:1 1}50%{left:calc(100% - 1.05em);scale:-1 1}99.5%{left:0;scale:-1 1}100%{left:0;scale:1 1}}` },
-
   // Regen: Eine Schnecke kriecht über die Unterzeile – sie streckt sich und zieht das Haus nach
   { n: "schnecke", ort: "unter", platz: "unter", wetter: "r",
     bild: `<span class="fu-u" style="left:4%;right:4%;bottom:74%;height:0"><span class="fu-sch"><svg viewBox="-3.6 -4.4 7.8 4.6" style="width:1.2em"><g class="fu-sch-k">`
@@ -77,7 +78,6 @@ export default [
 @keyframes fu-sch{0%{left:0;scale:1 1}49.8%{left:calc(100% - 1.2em);scale:1 1}50%{left:calc(100% - 1.2em);scale:-1 1}99.8%{left:0;scale:-1 1}100%{left:0;scale:1 1}}
 .fu-sch-k{transform-box:fill-box;transform-origin:0% 100%;animation:fu-sch-k 3.2s ease-in-out infinite}@keyframes fu-sch-k{0%,100%{scale:1 1}50%{scale:1.07 .97}}
 .fu-sch-h{animation:fu-sch-h 3.2s ease-in-out -.5s infinite}@keyframes fu-sch-h{0%,100%{translate:0 0}50%{translate:.22px -.05px}}` },
-
   // Herbst: Eine Spinne seilt sich vom oberen Rand ab, hält inne und klettert wieder hinauf
   { n: "spinne", ort: "buehne", platz: "rand-o", zeit: "h", stufe: 2,
     bild: `<div class="fu-b" style="top:0;left:78%;width:24px"><svg viewBox="0 0 10 11"><g class="fu-spi"><g class="k-ohne">` + L("M5 -200V2.6", "#8f9aa3", .14) + `</g><g class="fu-pendel" style="transform-box:view-box;transform-origin:5px 2.6px;--w:5deg;--d:1.1s">`
@@ -85,19 +85,16 @@ export default [
       + E(5, 4.7, 1.9, 2.2, "#2f2b28") + F(kreis(5, 3.9, .24) + kreis(5, 4.8, .28) + kreis(4.25, 4.5, .19) + kreis(5.75, 4.5, .19) + kreis(5, 5.6, .2), "#bfa98b", `opacity=".8"`) + E(4.3, 3.9, .45, .8, "#fff", `opacity=".1"`)
       + `<circle cx="5" cy="7.3" r="1.12" fill="${TINTE}"/></g></g></svg></div>`,
     css: `.fu-spi{animation:fu-spi 15s ease-in-out 3s infinite both}@keyframes fu-spi{0%,5%{translate:0 -16px}28%{translate:0 26px}33%{translate:0 23px}52%{translate:0 43px}55%,70%{translate:0 42px}73%{translate:0 44px}95%,100%{translate:0 -16px}}` },
-
   // Montag: Jemand hat die Kaffeetasse auf der Zeitung abgestellt (einmal verrutscht)
   { n: "kaffeering", ort: "buehne", platz: "rand-ul", tage: "1", stufe: 2,
     bild: `<div class="fu-b" style="left:max(12px,6%);bottom:14%;width:clamp(62px,9vw,96px);opacity:calc(.9 - var(--ip,0) * 3)"><svg viewBox="0 0 40 40"><path fill="none" stroke="#9a6a3a" stroke-width="1.4" stroke-linecap="round" opacity=".1" d="M10.5 30.5A15 15 0 0 1 9 15"/><circle cx="20" cy="20" r="15" fill="none" stroke="#9a6a3a" stroke-width="2.6" opacity=".2"/><path fill="none" stroke="#8a5a2c" stroke-width=".8" stroke-linecap="round" opacity=".34" d="M8.6 9.6A15.6 15.6 0 0 1 33.6 12M35.4 22A15.6 15.6 0 0 1 12 33.6"/>`
       + `<path fill="none" stroke="#8a5a2c" stroke-width=".5" stroke-linecap="round" opacity=".22" d="M9.4 26.6A12.6 12.6 0 0 1 12 10.4"/><circle cx="20" cy="20" r="13.2" fill="#9a6a3a" opacity=".05"/><circle cx="36" cy="33" r="1.5" fill="#9a6a3a" opacity=".22"/><circle cx="33" cy="37" r=".8" fill="#9a6a3a" opacity=".2"/><circle cx="37.6" cy="29.4" r=".5" fill="#9a6a3a" opacity=".16"/></svg></div>` },
-
   // Eselsohr oben rechts – die Ecke hebt sich ab und zu ein wenig
   { n: "eselsohr", ort: "buehne", platz: "rand-or",
     bild: `<div class="fu-b" style="top:0;right:0;width:clamp(34px,5vw,54px)"><svg viewBox="0 0 20 22"><defs><linearGradient id="fu-eo-g" x1=".75" y1=".25" x2=".1" y2=".9"><stop offset="0" stop-color="#f4f1ea"/><stop offset=".55" stop-color="#e9e5dc"/><stop offset="1" stop-color="#dcd7cc"/></linearGradient></defs>`
       + `<path fill="#f6f4ef" d="M0 0H20V20Z"/><path class="fu-ohr-s" fill="#000" opacity=".1" d="M0 0L20 20L1 21.6Z"/><g class="fu-ohr"><path fill="url(#fu-eo-g)" stroke="#cfc9bd" stroke-width=".3" stroke-linejoin="round" d="M0 0L20 20L.6 19.4Z"/><path fill="none" stroke="#fff" stroke-width=".35" opacity=".7" d="M.5 .9L19.3 19.7"/></g></svg></div>`,
     css: `.fu-ohr{transform-box:fill-box;transform-origin:50% 50%;animation:fu-ohr 8s ease-in-out infinite}@keyframes fu-ohr{0%,72%,100%{scale:1}80%{scale:.9}86%{scale:.97}91%{scale:.93}}
 .fu-ohr-s{transform-box:fill-box;transform-origin:50% 50%;animation:fu-ohr-s 8s ease-in-out infinite}@keyframes fu-ohr-s{0%,72%,100%{opacity:.1;scale:1}80%{opacity:.16;scale:.96}86%{opacity:.11;scale:.99}91%{opacity:.14;scale:.97}}` },
-
   // Sommer: Eine Fliege landet auf der Zeitung, putzt sich, läuft ein Stück und fliegt weiter
   { n: "fliege", ort: "buehne", platz: "rand-ur", zeit: "s", stufe: 2,
     bild: `<div class="fu-b" style="right:16%;bottom:24%;width:16px"><div class="fu-flg"><svg viewBox="-5 -5 10 10">`
@@ -111,7 +108,6 @@ export default [
 .fu-fl-flug{animation:fu-fl-f 19s steps(1,end) 3s infinite both}@keyframes fu-fl-f{0%,81%{opacity:1}19%{opacity:0}}
 .fu-fl-ruhe{animation:fu-fl-r 19s steps(1,end) 3s infinite both}@keyframes fu-fl-r{0%,81%{opacity:0}19%{opacity:1}}`,
     kalender: { zeit: 9 } },
-
   // Eingangsstempel mit dem Datum von heute – wird aufgedrückt
   { n: "eingangsstempel", ort: "buehne", platz: "rand-ur", stufe: 2,
     bild: `<div class="fu-b fu-stempel" style="right:max(14px,7%);bottom:16%;opacity:calc(.58 - var(--ip,0) * 3)"><b>Eingegangen</b><i>{{TAG}}</i><u>Mainz · Poststelle</u></div>`,
@@ -119,25 +115,21 @@ export default [
 -webkit-mask-image:radial-gradient(ellipse 70% 90% at 28% 36%,#000 30%,rgba(0,0,0,.66) 78%,rgba(0,0,0,.9) 100%);mask-image:radial-gradient(ellipse 70% 90% at 28% 36%,#000 30%,rgba(0,0,0,.66) 78%,rgba(0,0,0,.9) 100%);animation:fu-stempel .42s cubic-bezier(.3,1.5,.5,1) 3.3s both}
 @keyframes fu-stempel{from{opacity:0;scale:1.7}}
 .fu-stempel b,.fu-stempel i,.fu-stempel u{display:block;font-style:normal;text-decoration:none}.fu-stempel i{font:700 15px/1.2 var(--serif);letter-spacing:.04em}.fu-stempel u{font-weight:600;font-size:8.5px}` },
-
   // Eine Katze ist über die Zeitung gelaufen
   { n: "pfoten", ort: "buehne", platz: "rand-ul", stufe: 2,
     bild: `<div class="fu-b" style="left:max(8px,5%);bottom:9%;width:clamp(130px,22vw,220px);opacity:calc(.5 - var(--ip,0) * 3)"><svg viewBox="0 0 80 40">` + [[6, 32, 0], [15, 24, 1], [25, 27, 0], [34, 18, 1], [44, 21, 0], [53, 12, 1], [63, 15, 0], [72, 6, 1]].map(([x, y, s], i) =>
       `<g class="fu-pfote" style="animation-delay:${f(i * .45 - 9)}s" transform="translate(${x} ${y}) rotate(${52 + (s ? 9 : -9)}) scale(.82)">${PFOTE}</g>`).join("") + `</svg></div>`,
     css: `.fu-pfote{opacity:0;animation:fu-pfotenspur 9s linear infinite}@keyframes fu-pfotenspur{0%{opacity:0}1.5%{opacity:1}55%{opacity:1}75%,100%{opacity:0}}` },
-
   // Büroklammer am oberen Rand
   { n: "bueroklammer", ort: "buehne", platz: "rand-ol",
     bild: `<div class="fu-b" style="top:-9px;left:max(18px,9%);width:17px;rotate:7deg"><svg viewBox="0 0 10 26"><defs><linearGradient id="fu-bk-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d8993"/><stop offset=".45" stop-color="#c5ced5"/><stop offset="1" stop-color="#84909a"/></linearGradient></defs>`
       + `<path fill="none" stroke="#000" stroke-width="1.1" stroke-linecap="round" opacity=".1" transform="translate(.7 .8)" d="M7.4 9V20.4a2.8 2.8 0 0 1 -5.6 0V5.6a2.1 2.1 0 0 1 4.2 0V18a.9 .9 0 0 1 -1.8 0V8.4"/><path fill="none" stroke="url(#fu-bk-g)" stroke-width="1.1" stroke-linecap="round" d="M7.4 9V20.4a2.8 2.8 0 0 1 -5.6 0V5.6a2.1 2.1 0 0 1 4.2 0V18a.9 .9 0 0 1 -1.8 0V8.4"/>`
       + `<g opacity=".8"><path class="fu-blink" style="--d:3.6s" fill="none" stroke="#fff" stroke-width=".3" stroke-linecap="round" d="M7.15 10.5V19.5M1.55 6.5V18.5"/></g></svg></div>` },
-
   // Ein rotes Lesebändchen hängt vom oberen Rand und schwingt weich nach
   { n: "lesezeichen", ort: "buehne", platz: "rand-o",
     bild: `<div class="fu-b" style="top:0;right:max(40px,13%);width:13px"><svg viewBox="0 0 8 44"><g class="fu-pendel" style="transform-box:view-box;transform-origin:4px 0px;--w:1.6deg;--d:2.7s"><path fill="#000" opacity=".1" d="M1.8 0H7.8V40.6L4.8 37.2L1.8 40.6Z"/>`
       + `<path fill="#c8102e" d="M1 0H7V23H1Z"/><path fill="#000" opacity=".13" d="M5.2 0H7V23H5.2Z"/><path fill="#fff" opacity=".16" d="M1.7 0H2.6V23H1.7Z"/>`
       + `<g class="fu-pendel" style="transform-box:view-box;transform-origin:4px 21px;--w:1.5deg;--d:2.7s;--v:-.7s"><path fill="#c8102e" d="M1 21.6H7V40L4 36.6L1 40Z"/><path fill="#000" opacity=".13" d="M5.2 21.6H7V40L5.2 37.9Z"/><path fill="#fff" opacity=".16" d="M1.7 21.6H2.6V38.2L1.7 39.2Z"/></g></g></svg></div>` },
-
   // Haftnotiz: Jemand kritzelt ein Gesicht darauf, es zwinkert
   { n: "haftnotiz", ort: "buehne", platz: "rand-ur",
     bild: `<div class="fu-b" style="right:max(10px,5%);bottom:11%;width:clamp(44px,6vw,62px);rotate:5deg"><svg viewBox="0 0 30 31"><defs><linearGradient id="fu-hn-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe57a"/><stop offset="1" stop-color="#f7dc62"/></linearGradient></defs>`
@@ -147,7 +139,6 @@ export default [
 @keyframes fu-nz1{0%{stroke-dashoffset:106}7%,100%{stroke-dashoffset:0}}@keyframes fu-nz2{0%,8%{stroke-dashoffset:106}9.2%,100%{stroke-dashoffset:0}}@keyframes fu-nz3{0%,10%{stroke-dashoffset:106}11.2%,100%{stroke-dashoffset:0}}@keyframes fu-nz4{0%,12%{stroke-dashoffset:106}14.2%,100%{stroke-dashoffset:0}}
 .fu-nz{animation:fu-nz 12s linear 3.2s infinite both}@keyframes fu-nz{0%,94%{opacity:1}99%,100%{opacity:0}}
 .fu-nz-z{transform-box:fill-box;transform-origin:50% 50%;animation:fu-nz-z 12s ease-in-out 3.2s infinite both}@keyframes fu-nz-z{0%,48%,56%,100%{scale:1 1}51%,53%{scale:1 .12}}` },
-
   // Der Domsgickel dreht sich auf dem Domkreuz im Wind – mit Schwung und kleinem Nachpendeln
   { n: "domsgickel", ort: "logo", platz: "logo-dom", wetter: "sbrn",
     bild: L("M64.6 9.4V5.3", "#b88a1e", .5) + `<circle cx="64.6" cy="7.7" r=".8" fill="#e3b23c"/><circle cx="64.35" cy="7.45" r=".28" fill="#f6dc8a"/>`
@@ -159,7 +150,6 @@ export default [
         + F("M66.1 -1.9Q66.1 -3.2 66.8 -2.5Q67.1 -3.5 67.6 -2.5Q68.2 -3 68.1 -1.8Q67 -2.4 66.1 -1.9Z", "#d6243a") + F("M68 -.1Q68.5 .9 67.7 1Q67.3 .4 67.6 -.15Z", "#d6243a")
         + `<circle cx="67.3" cy="-1.25" r=".22" fill="${TINTE}"/>` + L("M65.7 -.4Q66 -1.7 67 -2", "#f6dc8a", .16) + `</g>`),
     css: `.fu-gi{animation:fu-gi 13s ease-in-out infinite}@keyframes fu-gi{0%,18%{scale:1 1}26%{scale:-1 1}29%{scale:-.8 1}32%,52%{scale:-1 1}56%{scale:-.55 1}59%{scale:-.9 1}63%{scale:-.7 1}71%{scale:1 1}74%{scale:.82 1}77%,100%{scale:1 1}}` },
-
   // Tauben am Dom: eine sitzt auf dem Kreuz des linken Turms, eine fliegt vom Domkreuz zum Hochhaus und zurück, eine dritte läuft dort über das Dach
   { n: "domtauben", ort: "logo", platz: "logo-dom", wetter: "sbr",
     bild: dreh("fu-dt-a", 39.2, 33.7, `<g transform="translate(39.2 33.7) scale(2.6)"><g class="fu-pick" style="--d:5.6s;--w:20deg">${taube(1)}</g></g>`)
