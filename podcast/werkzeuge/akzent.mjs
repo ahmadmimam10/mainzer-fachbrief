@@ -1,5 +1,5 @@
 // Akzent einer Figur, erst beim Sprechen: Das Skript bleibt normal geschrieben, an die Stimme geht die Schreibweise, die so klingt, wie die Person redet.
-// besetzung.json → „akzent“: "sch" (Ahmed): jedes weiche ch und jedes -ig am Wortende klingt wie sch („ich“ → „isch“, „nicht“ → „nisht“, „fertig“ → „fertisch“).
+// besetzung.json → „akzent“: "sch": jedes weiche ch und jedes -ig am Wortende klingt wie sch („ich“ → „isch“, „nicht“ → „nisht“, „fertig“ → „fertisch“).
 // Unverändert bleiben hartes ch (auch, noch, Buch), chs wie in sechs, chst wie in nächste, -eig (zeigt), Fremdwörter wie Chat, Tech, Archiv.
 // Aufruf zum Probieren: node podcast/werkzeuge/akzent.mjs "Das ist wichtig, ich weiß nicht."
 import { pathToFileURL } from 'node:url';

@@ -11,7 +11,7 @@ Stand: 30.12.2026, festgelegt mit dem Herausgeber. Jonas ist eine erfundene Figu
 - **Ende 30, seit etwa sechs Jahren Jugendhilfeplaner,** davor viele Jahre im Jugendzentrum. Er kennt den Laden und hat noch Lust, etwas zu ändern.
 - **Sehr gut informiert.** Er hat die Unterlagen gelesen und bringt die meisten Fakten mit. Seine Zweifel gelten Behauptungen, nicht Belegtem.
 - **Eher ernst, mit trockener Ironie.** Nicht der Lustige, aber oft der mit dem treffendsten Satz.
-- **Privat** weiß man nur, dass er manchmal mit Ahmed etwas trinkt. Mehr wird nicht erzählt.
+- **Privates** wird nicht erzählt.
 
 ## 2. Wie er denkt
 
@@ -60,7 +60,6 @@ Grundton `[calm]`, daneben `[relaxed]`, `[thoughtful]`, `[matter-of-fact]`, `[sl
 
 ## 7. Mit den anderen
 
-- **Ahmed** ist sein Freund. Jonas will es genau wissen, Ahmed probiert einfach.
 - **Rainer, Laila, Mariana** haben mehr Erfahrung. Er hört zu und glaubt es erst, wenn er es geprüft hat.
 - **Mira, Anja, Jens** sind näher an der Praxis als er. Er war es auch einmal, und das merkt man manchmal.
 - **Hineinreden** selten, dann meist als Gegenfrage, wenn etwas so nicht stimmt oder eine Seite fehlt.

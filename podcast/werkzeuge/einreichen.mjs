@@ -76,7 +76,7 @@ if (meta.id !== undefined) {
     if (name) NAMEN.push(...new Set([name, vorname, name.split(/\s+/).pop()].filter((n) => n.length > 1)));   // auch den Gast nicht mit Namen anreden
   } else if (meta.gast === EIGEN) fehler.push(`Einen eigenen Gast (${EIGEN}) gibt es nur, wenn der Herausgeber ihn beim Thema in der Verwaltung beschrieben hat – sonst moderiert jemand aus der Besetzung mit: ${WAEHLBAR.join(', ')}.`);
   else if (!meta.gast || !WAEHLBAR.includes(meta.gast)) fehler.push(`folge.json: „gast“ muss eine Figur mit Stimme aus podcast/besetzung.json sein: ${WAEHLBAR.join(', ')}.`);
-  // Figuren mit „nurAufWunsch“ (Ahmed, eine echte Person) wählt die Redaktion nie von sich aus
+  // Figuren mit „nurAufWunsch“ wählt die Redaktion nie von sich aus
   if (FIGUREN[meta.gast]?.nurAufWunsch && (thema || {}).gast !== meta.gast) fehler.push(`${FIGUREN[meta.gast].name} moderiert nur mit, wenn der Herausgeber es beim Thema in der Verwaltung eingetragen hat – sonst jemand anderen wählen (LEITFADEN Abschnitt 2, „Redeprofile“).`);
   const tempoVon = (k) => k === EIGEN ? (POOL[gf.stimme] || {}).tempo || 1 : FIGUREN[k].tempo || 1;
   const soll = Object.fromEntries([GASTGEBER, meta.gast].filter((k) => FIGUREN[k] || (k === EIGEN && eigen)).map((k) => [k, tempoVon(k)]));
@@ -93,7 +93,7 @@ if (meta.themaId) {
 if (meta.themaId) {
   const t = themen.find((x) => x.id === meta.themaId) || {};
   console.log(`Thema aus der Verwaltung: ${t.thema || meta.themaId}${t.gast ? ` · Gast laut Liste: ${t.gast}` : ''}${t.eigenerGast ? ` · eigener Gast: ${gf.name || '?'}${gf.rolle ? ` (${gf.rolle})` : ''}, Stimme ${gf.stimme || '?'}` : ''} · Länge: ${LAENGE}`);
-  if (t.gast && meta.gast !== t.gast) fehler.push(`Für dieses Thema ist in der Verwaltung ${(FIGUREN[t.gast] || {}).name || t.gast} als Gast eingetragen – folge.json: "gast": "${t.gast}".`);
+  if (t.gast && FIGUREN[t.gast] && meta.gast !== t.gast) fehler.push(`Für dieses Thema ist in der Verwaltung ${(FIGUREN[t.gast] || {}).name || t.gast} als Gast eingetragen – folge.json: "gast": "${t.gast}".`);
 }
 
 // ---------- skript.txt ----------

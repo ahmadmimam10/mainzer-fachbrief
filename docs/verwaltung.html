@@ -1230,7 +1230,7 @@ form.pthema:not(.neu){box-shadow:inset 0 0 0 1.5px var(--akz)}
     PFOLGEN = folgen; BESETZUNG = besetzung;
     if (!themen || !Array.isArray(themen.themen)) { kachel("podcast", "?", "Themen gerade nicht abrufbar", "achtung"); $("#p-inhalt").innerHTML = `<div class="karte"><p class="leer">Die Themenliste ist gerade nicht abrufbar.</p></div>`; return; }
     if (themen.grenzen && typeof themen.grenzen === "object") for (const k of Object.keys(PGRENZEN)) { const n = Math.round(Number(themen.grenzen[k])); if (n >= 100 && n <= 20000) PGRENZEN[k] = n; }
-    THEMEN = themen.themen; NEU_DIENST = Array.isArray(themen.aussetzen); AUSSETZEN = NEU_DIENST ? themen.aussetzen.slice().sort() : []; podcastMalen();
+    THEMEN = themen.themen.map(t => t.gast && BESETZUNG && BESETZUNG.figuren && !BESETZUNG.figuren[t.gast] ? { ...t, gast: "" } : t); NEU_DIENST = Array.isArray(themen.aussetzen); AUSSETZEN = NEU_DIENST ? themen.aussetzen.slice().sort() : []; podcastMalen();
   }
 
   /* ---------- Steuerung: Pause, Folgen ausblenden, Bestenliste, Rückmeldungen (Dienst: /admin/lage, /admin/liste, /admin/rueck) ---------- */

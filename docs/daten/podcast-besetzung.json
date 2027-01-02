@@ -16,24 +16,6 @@
    "farbe": 0,
    "bild": "bilder/figuren/jonas.webp?v=8f99121e"
   },
-  "AHMED": {
-   "name": "Ahmed",
-   "rolle": "Macher des Boniblatts",
-   "ort": "Freund von Jonas",
-   "kurz": "Freund von Jonas und Macher des Boniblatts – reflektiert mit ihm nach Feierabend, entspannt, nimmt gern Umwege und Regeln nicht so wichtig",
-   "themen": [
-    "Rückblick",
-    "Grundsatzfragen",
-    "Neue Ideen"
-   ],
-   "vorstellung": "Ahmed ist an den echten Macher des Boniblatts angelehnt, auch seine Stimme ist von der echten geklont. Nach Feierabend sitzt er mit Jonas zusammen und denkt über alles noch mal nach. Er nimmt gern Umwege und will am Ende vor allem wissen: Für was genau machen wir das? Regeln nimmt er manchmal zu locker, sonst lernt man ja nie was Neues kennen. Das nächste Projekt hat er schon im Kopf, bevor das letzte fertig ist. Jonas geht das ziemlich auf die Nerven.",
-   "glaubenssaetze": [
-    "Umwege lohnen sich. Sonst erkennt man nie was Neues.",
-    "No risk, no fun."
-   ],
-   "farbe": 4,
-   "bild": "bilder/figuren/ahmed.webp?v=e967944e"
-  },
   "LAILA": {
    "name": "Laila",
    "rolle": "Jugendhilfeplanung",

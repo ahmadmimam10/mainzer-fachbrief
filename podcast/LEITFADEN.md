@@ -37,7 +37,7 @@
 - **Haltung: prüft und legt sich fest.** Weder Fan noch Gegner. Verständnis für die Kommunen (die Kostensteigerung ist real) – und klar, wo eine „Einsparung“ nur ein gebremster Anstieg ist. Erst kommen alle Seiten auf den Tisch, am Ende sagt er, ob etwas taugt und für wen, statt nur „beides hat etwas für sich“. Rechtslage und offene Fragen bleiben dabei genau.
 - **Nicht eindimensional:** Jonas widerspricht nicht mechanisch. Ist eine Aussage gut begründet, sagt er das („Da finde ich kein Gegenargument“) und geht weiter; manchmal überzeugt ihn die Mitmoderation, manchmal bleibt er ratlos, manchmal packt ihn eine Idee. Er kann auch einmal gar keine Meinung haben oder sich freuen.
 - **Typische Wendungen (Beispiele, kein Pflichttext):** „Ist das wirklich so?“ · „Schauen wir, was da genau steht.“ – in wechselnden Worten („Woher wissen wir das?“, „Wer sagt das eigentlich?“, „Und wenn es umgekehrt wäre?“).
-- **Selbstironie:** ein paarmal pro Folge, beiläufig und mit Sachbezug („Bedarfsermittlung klingt nach Hightech. In der Praxis sind das oft ein paar Excel-Dateien und eine Mail von 2019, die keiner löschen darf.“). Privat weiß man nur, dass er manchmal mit Ahmed etwas trinkt.
+- **Selbstironie:** ein paarmal pro Folge, beiläufig und mit Sachbezug („Bedarfsermittlung klingt nach Hightech. In der Praxis sind das oft ein paar Excel-Dateien und eine Mail von 2019, die keiner löschen darf.“). Privates wird nicht erzählt.
 
 ### Die Mitmoderation (eine Person je Folge)
 
@@ -51,7 +51,7 @@
 | **Elif** | Team Eingliederungshilfe des Jugendamts | Lea – Genuine and Soothing (×1,0) | Paragraf 35a, Inklusion, Schulbegleitung, Teilhabe, inklusive Lösung, Verfahrenslotsen | Stellungnahme von Fachärztinnen, Fachärzten oder Psychotherapeuten einholen, Teilhabe prüfen, Schulbegleitung organisieren, Abgrenzung zur Eingliederungshilfe nach dem Sozialgesetzbuch Neun |
 | **Mariana** | Amtsleitung – leitet das Jugendamt | Corinna Core – Grounding & Honest (×1,0; seit 30.11.2026) | Jugendhilfeausschuss, Haushalt und Stellen, Fachkräftemangel, Organisation, Reformen umsetzen, Steuerung, Zusammenarbeit mit Schule und Gesundheit | Vorlagen für den Jugendhilfeausschuss, Stellen- und Budgetverhandlungen, Prioritäten setzen, wenn Geld und Personal fehlen, Reformen ins Amt übersetzen |
 
-Dazu kommt seit dem 29.12.2026 **Ahmed**: Er hat das Boniblatt gemacht und ist ein Freund von Jonas. Er ist die einzige Figur, die es wirklich gibt, und moderiert **nur mit, wenn er beim Thema eingetragen ist** (siehe „Redeprofile“). Folgen mit ihm sind **Feierabendgespräche**: Die beiden sitzen nach der Arbeit zusammen und reflektieren, was war und was dahintersteckt. Das ist ruhiger, mit mehr Abstand und Umwegen als eine normale Folge; Quellen, Länge und Aufbau bleiben gleich. Ahmed stellt sich als Freund von Jonas und Macher des Boniblatts vor, nicht als Fachkraft, und nennt keinen Arbeitgeber. Einblicke in den Arbeitsalltag eines Bereichs gibt in diesen Folgen Jonas. Stimme: eigener Klon mit eigenen Reglern (×1,0); `abmischen.mjs` hellt nur seine Stücke auf („klang“ in `besetzung.json`), weil der Klon von sich aus gedämpft klingt.
+Im Podcast sprechen **nur erfundene Figuren**, nie eine echte Person – auch nicht der Macher des Boniblatts (Entscheidung vom 2.1.2027).
 
 ### Steckbriefe der Mitmoderierenden (Umfrage mit dem Herausgeber, 29.11.2026)
 
@@ -78,13 +78,11 @@ Jede Figur hat eine eigene Art zu **denken**, zu **reden**, eine **Haltung** und
 
 ### Redeprofile (Wunsch vom 29.12.2026)
 
-Der Steckbrief sagt, wer eine Figur ist. Das **Redeprofil** sagt, wie sie genau redet: Satzlängen, Wege zu argumentieren, Wörter mit Obergrenzen, Verhältnis zu Jonas. Es liegt unter `podcast/figuren/<name>.md`, in `besetzung.json` steht der Pfad unter „redeprofil“. **Hat eine der beiden Personen einer Folge ein Redeprofil, wird es vor dem Schreiben ganz gelesen.** Bisher gibt es zwei, für Jonas (in jeder Folge zu lesen) und für Ahmed; die anderen folgen.
+Der Steckbrief sagt, wer eine Figur ist. Das **Redeprofil** sagt, wie sie genau redet: Satzlängen, Wege zu argumentieren, Wörter mit Obergrenzen, Verhältnis zu Jonas. Es liegt unter `podcast/figuren/<name>.md`, in `besetzung.json` steht der Pfad unter „redeprofil“. **Hat eine der beiden Personen einer Folge ein Redeprofil, wird es vor dem Schreiben ganz gelesen.** Bisher gibt es eins, für Jonas (in jeder Folge zu lesen); die anderen folgen.
 
-- **Nachmessen:** `node podcast/werkzeuge/redeweise.mjs podcast/folgen/<ordner>` zeigt Satzlängen je Figur und ob sie zum Redeprofil passen. Beim ersten Test (29.12.2026) klang Ahmed ohne Messung wie alle anderen: kurze Sätze, Pointe am Schluss.
+- **Nachmessen:** `node podcast/werkzeuge/redeweise.mjs podcast/folgen/<ordner>` zeigt Satzlängen je Figur und ob sie zum Redeprofil passen. Ohne Messung klingen leicht alle gleich: kurze Sätze, Pointe am Schluss.
 - Auch das Redeprofil ist ein Rahmen und kein Käfig. Es gibt Leitlinien vor, keine Bausteine, die jede Folge enthalten muss. Die Obergrenzen sind Grenzen, keine Ziele.
 - **Von Folge zu Folge wechseln:** Der Rückblick hält unter „Schon gesagt“ fest, welche Redewege, Bilder und Erlebnisse benutzt wurden. Die nächste Folge mit derselben Person nimmt überwiegend andere.
-- **Ahmed redet leicht mit Slang, aber nur, wenn das Wort an der Stelle von selbst passt.** Nie einbauen, damit es vorkommt; eine Folge ganz ohne ist in Ordnung. Erst das Gespräch schreiben, dann höchstens einzelne Wörter tauschen. Wortliste, Obergrenzen und Ausnahmen stehen in seinem Redeprofil, Abschnitt 6 „Slang“, `redeweise.mjs` zählt nach. Für alle anderen Figuren gilt die Liste nicht.
-- **Ahmed ist eine echte Person.** Er sagt nichts Wertendes über die Stadt Mainz, sein Amt, einzelne Träger, Parteien, Kolleginnen und Kollegen, und nichts Privates. Locker heißt nicht fahrlässig: Kinderschutz, Datenschutz und Rechte von Familien redet er nie klein. Als Einziger darf er etwas selbst Erlebtes erzählen, höchstens einmal je Folge und nur aus der freigegebenen Liste in seinem Redeprofil. Für alle anderen gilt weiter: keine Ich-Geschichten.
 
 ### Rahmen, kein Käfig – die Figuren sind nicht eindimensional (Rückmeldung vom 29.11.2026)
 
@@ -108,7 +106,6 @@ Jede Figur hat eine Kante: eine Seite, die nicht angenehm sein muss und die sie 
 - **Mira** wird manchmal wie eine rebellische Teenagerin: trotzig gegen Vorgaben „von oben“, mit Augenrollen und einem „Mach ich nicht mit“, bevor sie die Sache zu Ende gedacht hat.
 - **Rainer** ist so gelassen, dass es nerven kann: Er erklärt die Welt und hört dabei nicht zu – besonders, wenn das Gegenüber jünger ist und ein eigenes Anliegen hat. Die andere Seite kommt dann bei ihm nicht an.
 - **Elif** denkt in Gesetzen und übersieht die Zwischenräume: Fälle zwischen zwei Paragrafen, Lebenslagen, die in keine Vorschrift passen. Für sie ist es schwarz oder weiß – das Leben ist am Ende grau.
-- **Ahmed** nimmt Regeln manchmal zu locker, vergisst, wen sie schützen, und hat das nächste Projekt im Kopf, bevor das letzte fertig ist. Jonas darf ihn daran erinnern.
 - **Mariana** urteilt manchmal zu schnell: Ihr Alltag verlangt fünfzig Entscheidungen am Tag, schlagfertig und sofort. So kommt sie auch im Gespräch mal vorschnell zu einem Schluss, übertreibt oder wird ein bisschen frech.
 
 **So gehen die Kanten ins Skript – und so nicht:**
@@ -143,7 +140,6 @@ Jede Figur hat ein paar Überzeugungen, die der Herausgeber selbst geschrieben h
 - **Rainer:** „Am Ende dreht sich alles ums Geld.“ · „Saubere Grundlage und Abrechnungen sind die Grundlage jeder Hilfe.“ · „Was nutzt ein cooles pädagogisches Konzept, wenn es finanziell nicht umsetzbar oder ausweitbar ist? Nichts.“
 - **Elif:** „Keine Rechtsgrundlage, keine Grundlage.“ · „Gute Absichten ohne Rechtsgrundlage sind nicht nachhaltig. Wir sind kein kleiner Hilfsverein: Wir haben einen Auftrag und versuchen, ihn für eine ganze Kommune sicherzustellen.“ · „Man soll für die Verbesserung der Rechtsgrundlage kämpfen, nicht für Umwege drum herum.“
 - **Mariana:** „Ohne Wirkung keine Legitimation.“ · „Willst du mehr? Dann sag mir erst mal, wo es weniger sein soll.“
-- **Ahmed** (29.12.2026): „No risk, no fun.“ · „Umwege lohnen sich. Sonst erkennt man nie was Neues.“
 
 **Fürs Skript:** Das ist der Boden, von dem aus eine Figur argumentiert, wenn es grundsätzlich wird – **Haltung, kein Text zum Einbauen**. Nicht wörtlich zitieren (höchstens ausnahmsweise und dann in eigenen Worten), nicht in jeder Folge darauf zusteuern; es gilt weiter „Rahmen, kein Käfig“. Die Glaubenssätze dürfen aneinandergeraten (Rainers Geld gegen Miras einzelne Familie, Elifs Rechtsgrundlage gegen Jens’ Beziehung) – das sind die sachlichen Meinungsverschiedenheiten, die die Folge tragen. Jonas hat bewusst keinen festen Glaubenssatz: Er prüft die der anderen.
 
@@ -226,7 +222,6 @@ Zwei Leute vom Fach reden miteinander. Sie wissen, was sie sagen, aber sie sind 
    | Anja | eher | widerspricht oder ergänzt mit einem Bild aus dem Kita-Alltag |
    | Jens | manchmal | hat eine Idee oder fragt dazwischen, neugierig, nicht laut |
    | Laila | selten | ergänzt etwas aus der Planungspraxis |
-   | Ahmed | selten | ergänzt trocken oder hat eine Idee, bleibt dabei entspannt |
    | Jonas | selten | hakt ein, wenn eine Aussage so nicht stimmt |
    | Elif | selten | trennt zwei Dinge, die gerade vermischt werden |
    | Rainer | gar nicht | lässt ausreden; redet ihm jemand hinein, erklärt er ruhig weiter |
@@ -238,13 +233,13 @@ Zwei Leute vom Fach reden miteinander. Sie wissen, was sie sagen, aber sie sind 
 9. **Zugeben, Streiten, Einigsein** ist alles erlaubt, nichts davon als fester Ablauf (Abschnitt 2, „Kein Geständnis-Muster“). Ein Streit darf offen bleiben, jemand darf mitmachen, ohne zu sagen, dass er überzeugt ist.
 10. **Ruhiger wird es durch die Pausen,** nicht durch langsameres Sprechen.
 
-So sieht das im Skript aus (abgenommene Szene):
+So sieht das im Skript aus:
 
 ```
 JONAS: [calm] Doch, gezählt ist das schon richtig. Nur macht die eine Kita seit Herbst eine Gruppe nicht auf, weil das Personal fehlt, und dann stehen die Plätze zwar in der Liste, aber // am Ende ist da keiner.
-AHMED -0.1: Ja, aber da ist keiner, der aufschließt.
+ANJA -0.1: Ja, aber da ist keiner, der aufschließt.
 JONAS: [calm] Ja.
-AHMED: [relaxed] Und, ähm, manchmal ruft auch einfach jemand in einer Kita an und fragt, ob ab morgen was frei ist, und die sagen nein, und dann heißt es, in der ganzen Stadt gibt es keinen einzigen Platz. [light chuckle] Nach einem Anruf.
+ANJA: [calm] Und, ähm, manchmal ruft auch einfach jemand in einer Kita an und fragt, ob ab morgen was frei ist, und die sagen nein, und dann heißt es, in der ganzen Stadt gibt es keinen einzigen Platz. [light chuckle] Nach einem Anruf.
 JONAS 0.7: [thoughtful] Hm. Wer am Montag wieder arbeiten muss, telefoniert aber auch nicht erst zwei Wochen herum.
 ```
 
@@ -331,8 +326,7 @@ JONAS 0.7: [thoughtful] Hm. Wer am Montag wieder arbeiten muss, telefoniert aber
 - **Audio-Tags auf Englisch** in eckigen Klammern, am Zeilenanfang oder vor einem Satz. Seit Fassung 4:
   - **Mira:** `[engaged]` `[serious]` `[pragmatic]` `[concerned]` `[warmly]` `[softly]`, sparsam `[dryly]`, selten `[frustrated]` oder `[lightly amused]`.
   - **Jonas (ruhig):** `[calm]` `[relaxed]` `[thoughtful]` `[matter-of-fact]` `[warmly]`, `[slightly amused]` für seine ironischen Übersetzungen, selten `[serious]`.
-  - **Ahmed:** Grundton `[relaxed]`, dazu nur die Gefühle aus der Tabelle in seinem Redeprofil (Abschnitt 7), alle dezent. Dort dürfen auch `[calm] [slightly excited]` und `[calm] [slightly incredulous]` stehen, die Liste „Nicht mehr“ gilt dafür nicht. `einreichen.mjs` lehnt Gefühle ab, die nicht zu ihm passen. Seinen Akzent nie ins Skript schreiben: „ich“ und „nicht“ bleiben normal, `erzeugen.mjs` macht beim Sprechen „isch“ und „nisht“ daraus („akzent“ in `besetzung.json`).
-  - **Beide:** `[pause]`, für Einwürfe `[calm]` oder `[quietly]` (Ahmed nur `[calm]`).
+  - **Beide:** `[pause]`, für Einwürfe `[calm]` oder `[quietly]`.
   - **Nicht mehr** (zu aufgedreht oder zu verspielt): `[excited]` `[enthusiastic]` `[annoyed]` `[incredulous]` `[laughing]` `[laughs]` `[half-laughing]` `[grinning]` `[teasing]` `[mock-offended]` `[under her breath]`.
 - **Kein SSML** (`<break>`) – Eleven v4 ignoriert es.
 - Die Spracherkennung prüft, dass kein Tag vorgelesen wird (bisher nie passiert).
@@ -404,7 +398,7 @@ Dazu `folge.json` (Stimmen-Kennzeichnung aus der letzten Folge, Tempo für Jonas
   "datum": "2026-11-30", "stand": "30.11.2026", "stimmen": "KI-generiert (ElevenLabs Eleven v4)",
   "datei": "folge-02-thema.mp3", "gast": "JENS", "tempo": { "JONAS": 1.0, "JENS": 1.0 }, "themaId": "t3f9a…" }
 ```
-- `gast`: Schlüssel der Mitmoderation aus `podcast/besetzung.json` (MIRA, LAILA, JENS, ANJA, RAINER, ELIF, MARIANA; AHMED nur, wenn er beim Thema eingetragen ist) – der Feldname ist historisch, gemeint ist die zweite Moderatorin oder der zweite Moderator. Im Skript sprechen nur JONAS und diese Person; `einreichen.mjs` prüft das.
+- `gast`: Schlüssel der Mitmoderation aus `podcast/besetzung.json` (MIRA, LAILA, JENS, ANJA, RAINER, ELIF, MARIANA) – der Feldname ist historisch, gemeint ist die zweite Moderatorin oder der zweite Moderator. Im Skript sprechen nur JONAS und diese Person; `einreichen.mjs` prüft das.
 - **Eigener Gast** (Abschnitt 2): `"gast": "GAST"`, dazu `"gastFigur": { "name": "Vorname Nachname", "rolle": "kurz, z. B. Familienrichterin", "stimme": "frau-aelter" }` (`stimme` = Schlüssel aus `gaststimmen` in `podcast/besetzung.json`) und `"tempo": { "JONAS": 1.0, "GAST": 1.0 }`. `einreichen.mjs` prüft, dass das Thema wirklich einen eigenen Gast hat und eine festgelegte Stimme eingehalten ist.
 - `themaId`: die `id` des Themas aus `daten/podcast-themen.json`, wenn die Folge ein Thema aus der Verwaltung behandelt (sonst weglassen). Daran erkennen Verwaltung und Routine, dass das Thema erledigt ist; `einreichen.mjs` verlangt das oberste offene Thema und die Wunschlänge des Themas (sonst 2.900–3.600 Wörter).
 - `fassung` setzt `veroeffentlichen.mjs` selbst hoch, wenn eine schon veröffentlichte Folge neu produziert wird.
@@ -453,7 +447,7 @@ Voraussetzungen: `ELEVENLABS_API_KEY` als Windows-Benutzervariable, ffmpeg (wing
 
 **Einzeln aufgenommen (seit 30.12.2026):** `erzeugen.mjs` nimmt in jedem Teil jede Person für sich auf (`audio/stimme-NN-name.mp3`), `gespraech.mjs` setzt daraus das Gespräch zusammen: gleiche Lautheit, Klang und Tempo je Stimme, Pausen, Hineinreden (acht Fassungen, gewählt wird der passende Einstieg), Ausklingen des Unterbrochenen, leiser Raumton in den Pausen. In einer gemeinsamen Anfrage bestimmt ElevenLabs die Pausen, und Stimmen klangen aufgeregter. Wer nur Pausen im Skript ändert, mischt ohne neue Kosten neu. `--gemeinsam` nimmt wie bis Folge 4 beide zusammen auf.
 
-**Einstellungen** (seit Fassung 3): Eleven v4, Stabilität 0,4 (Jonas 0,5 und Ahmed 0,35, siehe „regler“ in `besetzung.json`), Deutsch; höchstens 1.900 Zeichen je Teil; Tempo je Stimme aus `folge.json`; 0,75 s an Kapiteln; Stille über 1,4 s → 1,0 s; Einwürfe −7 dB; −16 LUFS; Web-MP3 112 kbit/s Stereo. **Musik und Sprache überlappen:** Die Sprache setzt 1,5 s vor dem Ende der Titelmelodie ein, die dabei ausblendet (leichte Überlappung); der Abspann beginnt 3 s vor dem letzten Wort und blendet über 4 s ein (etwas längere Überlappung) – `MUSIK_REGEL` in `abmischen.mjs`.
+**Einstellungen** (seit Fassung 3): Eleven v4, Stabilität 0,4 (Jonas 0,5, siehe „regler“ in `besetzung.json`), Deutsch; höchstens 1.900 Zeichen je Teil; Tempo je Stimme aus `folge.json`; 0,75 s an Kapiteln; Stille über 1,4 s → 1,0 s; Einwürfe −7 dB; −16 LUFS; Web-MP3 112 kbit/s Stereo. **Musik und Sprache überlappen:** Die Sprache setzt 1,5 s vor dem Ende der Titelmelodie ein, die dabei ausblendet (leichte Überlappung); der Abspann beginnt 3 s vor dem letzten Wort und blendet über 4 s ein (etwas längere Überlappung) – `MUSIK_REGEL` in `abmischen.mjs`.
 
 ---
 
@@ -507,7 +501,7 @@ Abo **Creator**, ≈ 130.000 Credits im Monat (Kontingent wird am 24. neu aufgel
 3. Kaltstart kommt aus dem Thema und ist **kein Witz** (kritische Frage, Widerspruch, Zahl mit Haken); Jonas begrüßt (der Boniturm darf vorkommen, muss aber nicht), die Mitmoderation stellt sich selbst kurz vor (kein „Gast“, kein „Stadthaus“); kein Witz und kein Erkennungszeichen in der Begrüßung, kein Necken.
 4. **Schwerpunkt** aus den Anweisungen zum Thema herausgelesen (Abschnitt 4, „Schwerpunkt“: Information, Analyse oder beides) und im Kopf des Skripts vermerkt. Bei Schwerpunkt Analyse: wenige gut belegte Fakten, dafür drei bis vier tiefe Stellen, die zusammen etwa die Hälfte des Hauptteils füllen, und am Ende eine begründete Einschätzung. Sonst: Mischung ≈ zwei Drittel Information, ein Drittel Meinung, Kritik, Ambivalenz – **die Information trägt, die Ambivalenz begleitet** (Abschnitt 4, „Information und Ambivalenz im Gleichgewicht“): Informationskern benannt und mindestens die Hälfte des Hauptteils; verlangt das Thema Beispiele, sind fünf bis sieben konkret erzählt (wer, was, seit wann, mit welchem Ergebnis); nicht jedes Kapitel endet im Dilemma; zu jedem großen Punkt mindestens zwei Positionen mit Quelle; mindestens zwei echte, sachliche Meinungsverschiedenheiten. **Ein- bis zweimal geht es in die Tiefe** (Abschnitt 4): eine Regel bis in die Praxis verfolgt – wer weist was nach, wie schnell, was passiert dazwischen –, Ungeregeltes als offen benannt, eigene Lesart gekennzeichnet.
 5. Höchstens 8–10 leichte Momente, fast alle als trockene Kritik aus der Sache; keine persönlichen Sticheleien; **keine Anrede mit Namen** (Namen nur bei der Selbstvorstellung); Selbstironie über die eigene Arbeit ein paarmal, Seitenhiebe auf die Verwaltung seltener, nie auf Familien oder Kitas; Lachen per Tag höchstens 3–5×.
-6. **Keine Ich-Geschichten und nichts Privates** (Ausnahmen: höchstens ein freigegebenes Erlebnis von Ahmed; bei Jonas ein- bis zweimal „ich hab das ausprobiert“ oder eine Andeutung ans Jugendzentrum; siehe Redeprofile) – Praxis als Beobachtung („Zum Sozialen Dienst kommen manchmal …“). Jonas mit ruhigen Tags (Abschnitt 5).
+6. **Keine Ich-Geschichten und nichts Privates** (Ausnahme: bei Jonas ein- bis zweimal „ich hab das ausprobiert“ oder eine Andeutung ans Jugendzentrum; siehe Redeprofile) – Praxis als Beobachtung („Zum Sozialen Dienst kommen manchmal …“). Jonas mit ruhigen Tags (Abschnitt 5).
 7. Jede Faktenaussage mit `#@`-Quelle; Wortlaut, Daten, Zahlen, Bedingungen an der Primärquelle geprüft; eigene Lesarten gekennzeichnet.
 8. Keine Abkürzungen, keine Zeichen (§ % €), Paragrafennummern nur für die wichtigsten Stellen.
 9. Nichts wörtlich aus früheren Folgen übernommen.
@@ -581,11 +575,10 @@ Abo **Creator**, ≈ 130.000 Credits im Monat (Kontingent wird am 24. neu aufgel
 | 30.11.2026: „Ich will nicht unbedingt immer Recherche und Infos. Manchmal frage ich auch nach Themen, wo ich eher mehr in die Analyse gehen will“ – das soll aus den Anweisungen in der Verwaltung herausgelesen werden | Abschnitt 4 „Schwerpunkt: Information oder Analyse“, Abschnitt 1 (Inhalt, Mischung), Checkliste Punkt 4, Auftrag der Wochenroutine (Punkt 2 h); die Regel „Information trägt“ gilt nur noch für Folgen mit Schwerpunkt Information und für den Normalfall |
 | 30.11.2026: Unter jeder Figur sollen auf der Webseite Glaubenssätze stehen (Wortlaut vom Herausgeber) | `besetzung.json` („glaubenssaetze“), Podcast-Seite „Wer hier spricht“, Abschnitt 2 „Glaubenssätze“ |
 | 19.12.2026: In der Verwaltung soll sich die nächste Folge (oder die nächsten) per Klick aussetzen lassen; je Folge eine ungefähre Länge in Minuten statt immer 20–25; und ein selbst ausgedachter Gast außerhalb der festen Besetzung, beschrieben in einem eigenen Feld (wer das ist, wie er drauf ist) | Verwaltung: Kasten „Die nächsten Montage“, Feld „Länge“, Auswahl „Eigener Gast“; `plan.mjs` für Routine, Prüfung und Reserve; Abschnitt 1 (Länge, Erscheinen), Abschnitt 2 „Eigener Gast“, Abschnitt 3, 7, 8, 9, 10, Checkliste Punkt 1 und 11, Auftrag der Wochenroutine; `gaststimmen` in `besetzung.json` |
-| 29.12.2026: Ahmed kommt als Figur dazu: Macher der Webseite und Freund von Jonas, reflektiert mit ihm nach Feierabend, entspannt, Regeln nicht so wichtig, gern Umwege und Neues; jede Figur soll ein Redeprofil bekommen (wie sie redet und argumentiert), als Leitlinie und nicht als starres Muster, das jede Folge gleich macht | `podcast/figuren/ahmed.md`, `besetzung.json` („redeprofil“, „nurAufWunsch“), Abschnitt 2 „Redeprofile“, Checkliste Punkt 6 und 12, Auftrag der Wochenroutine (Punkt 2 c und e), Podcast-Seite „Wer hier spricht“ |
-| 30.12.2026: Ahmed klang im Text zu einfach und in den Gefühlen zu groß. Er erzählt entspannt, offen und direkt, denkt dabei weiter, macht kleine wahre Witze über sich selbst und nie sarkastische, dazu ein leichter Akzent mit wenigen kleinen Fehlern | `podcast/figuren/ahmed.md` (Abschnitte 4, 6 und 7), Abschnitt 5 „Audio-Tags“, `einreichen.mjs`, `pruefen.mjs` |
-| 30.12.2026: Die Gespräche laufen zu oft darauf hinaus, dass am Ende jemand seinen Fehler zugibt; zu eindimensional, bitte komplexer. Zugeben bleibt erlaubt, nur nicht als festes Muster; zu einem Beispiel gehören mehrere berechtigte Sichtweisen | Abschnitt 2 „Kein Geständnis-Muster“, „Rahmen, kein Käfig“, „Kanten“, Checkliste Punkt 12, `podcast/figuren/ahmed.md` Abschnitt 8 |
+| 29.12.2026: Jede Figur soll ein Redeprofil bekommen (wie sie redet und argumentiert), als Leitlinie und nicht als starres Muster, das jede Folge gleich macht | `podcast/figuren/`, `besetzung.json` („redeprofil“), Abschnitt 2 „Redeprofile“, Checkliste Punkt 12, Auftrag der Wochenroutine (Punkt 2 e) |
+| 30.12.2026: Die Gespräche laufen zu oft darauf hinaus, dass am Ende jemand seinen Fehler zugibt; zu eindimensional, bitte komplexer. Zugeben bleibt erlaubt, nur nicht als festes Muster; zu einem Beispiel gehören mehrere berechtigte Sichtweisen | Abschnitt 2 „Kein Geständnis-Muster“, „Rahmen, kein Käfig“, „Kanten“, Checkliste Punkt 12 |
 | 30.12.2026: Gespräche zu sehr Pingpong; mehr Denken, kurze Pausen, ruhiges Hineinreden, Schmunzeln über die eigene Arbeit und die Verwaltung. Nach mehreren Hörproben („klingt jetzt perfekt“) für alle Folgen festgelegt | Abschnitt 4 „Gespräch“, Abschnitt 7 (Skriptformat), Abschnitt 8 „Einzeln aufgenommen“, `gespraech.mjs`, `einreichen.mjs`, Auftrag der Wochenroutine |
 | 30.12.2026: Hineinreden nur, wenn es Sinn ergibt (widersprechen, ergänzen, begeistert von einer Idee), nicht im Takt und passend zum Charakter; immer dezent | Abschnitt 4 „Gespräch“ Punkt 4, `besetzung.json` („profil.reinreden“), `einreichen.mjs` ohne Richtwert, Auftrag der Wochenroutine |
 | 30.12.2026: Beim Unterbrechen hörte der andere wie abgeschnitten auf. Erst ein Signal, dann ausklingen, dann der eigentliche Satz | Abschnitt 4 „Gespräch“ Punkt 4 („So läuft es ab“), Abschnitt 7 („//“), `gespraech.mjs` |
 | 30.12.2026: Jonas ist zu generisch und braucht einen Charakter. Festgelegt: früher Jugendzentrum, übersetzt Konzepte (auch ironisch), fragt nach dem Konkreten, schaut in jeder Folge von allen Seiten und nimmt die Gegenseite ein, prüft selbst und legt sich danach fest, vertraut niemandem ungeprüft, urteilt manchmal zu schnell | `podcast/figuren/jonas.md`, `besetzung.json`, Abschnitt 2 (Jonas, Tabelle, Kanten), Abschnitt 5 und 6, Checkliste 6, Auftrag der Wochenroutine |
-| 30.12.2026: Ahmed soll leicht in Slang reden, mit einer von ihm ausgewählten Wortliste. Nur wenn es zum Kontext passt, nicht auf Krampf | `podcast/figuren/ahmed.md` (Abschnitt 6 „Slang“, Prüffrage 8), Abschnitt 2 „Redeprofile“, `besetzung.json` („slang“), `redeweise.mjs` |
+| 2.1.2027: Die erste Folge mit dem Macher des Boniblatts als Figur war nicht gut: Folge zurückgezogen, Figur entfernt | Abschnitt 2: nur erfundene Figuren |

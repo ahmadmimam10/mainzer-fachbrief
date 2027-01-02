@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Besetzung von „Zwischen den Zeilen“: Jonas ist Hauptmoderator (im Boniturm – das muss er nicht in jeder Folge sagen), je nach Thema moderiert eine zweite Person mit – als Mitmoderation, nicht als Gast. Ortsangaben gibt es nur bei Jonas (kein „Stadthaus“). Schlüssel = Sprechername im Skript. Beschreibung der Figuren: podcast/LEITFADEN.md, Abschnitt 2; „profil“ fasst sie je Figur zusammen (denkt, redet, haltung, saetze = typische Sätze, sparsam einsetzen). Stimmen bewusst natürlich, mit Charakter – keine Werbe- oder Hörbuchstimmen. veroeffentlichen.mjs schreibt eine öffentliche Fassung nach docs/daten/podcast-besetzung.json (ohne Stimmen-IDs). „vorstellung“ und „satz“ erscheinen öffentlich auf der Podcast-Seite (Abschnitt „Wer hier spricht“); Avatare: docs/bilder/figuren/<schlüssel klein>.webp. Eine Figur ohne „stimme“ kann noch nicht eingesetzt werden. Nach Änderungen: node podcast/werkzeuge/besetzung-oeffentlich.mjs WICHTIG: „profil“ ist der Grundton einer Figur, kein Drehbuch – meistens so, manchmal anders; alle Gefühle sind zulässig, die „saetze“ sind Beispiele und kein Pflichttext (LEITFADEN Abschnitt 2, „Rahmen, kein Käfig“). Die Reihenfolge hier ist die Reihenfolge auf der Podcast-Seite (Jonas und Mira bewusst nicht nebeneinander); „farbe“ (0–4) wählt die Kartenfarbe passend zum Porträt. „kante“ ist die unbequeme Seite einer Figur: selten, höchstens einmal deutlich in einer Folge, nicht in jeder Folge und nie nach Schema (LEITFADEN Abschnitt 2, „Kanten“). „glaubenssaetze“ sind die Überzeugungen einer Figur, vom Herausgeber am 30.11.2026 formuliert; sie stehen öffentlich unter jeder Figur auf der Podcast-Seite. Für das Skript sind sie Haltung, kein Text zum Einbauen (LEITFADEN Abschnitt 2, „Glaubenssätze“). „gaststimmen“ (seit 19.12.2026): Stimmen für einen eigenen Gast, den der Herausgeber in der Verwaltung beschreibt (Thema → „Eigener Gast“). Er spricht im Skript als GAST und ersetzt in dieser Folge die Mitmoderation; die Routine wählt die Stimme passend zur Beschreibung, außer die Verwaltung nennt eine (gastStimme). Name und Beschreibung der Stimmen erscheinen in der Verwaltung (öffentliche Fassung ohne Stimmen-IDs). „gehoert“: vom Herausgeber in einer Hörprobe bestätigt. „redeprofil“ (seit 29.12.2026): Datei mit der genauen Redeweise einer Figur, vor dem Schreiben lesen (LEITFADEN Abschnitt 2, „Redeprofile“); „rhythmus“ sind die Messwerte dazu (redeweise.mjs). „regler“: eigene Stimm-Einstellungen einer Figur, erzeugen.mjs schickt sie mit. „nurAufWunsch“: Die Figur moderiert nur mit, wenn der Herausgeber sie beim Thema eingetragen hat; einreichen.mjs prüft das. Ahmed gibt es wirklich.",
+  "_hinweis": "Besetzung von „Zwischen den Zeilen“: Jonas ist Hauptmoderator (im Boniturm – das muss er nicht in jeder Folge sagen), je nach Thema moderiert eine zweite Person mit – als Mitmoderation, nicht als Gast. Ortsangaben gibt es nur bei Jonas (kein „Stadthaus“). Schlüssel = Sprechername im Skript. Beschreibung der Figuren: podcast/LEITFADEN.md, Abschnitt 2; „profil“ fasst sie je Figur zusammen (denkt, redet, haltung, saetze = typische Sätze, sparsam einsetzen). Stimmen bewusst natürlich, mit Charakter – keine Werbe- oder Hörbuchstimmen. veroeffentlichen.mjs schreibt eine öffentliche Fassung nach docs/daten/podcast-besetzung.json (ohne Stimmen-IDs). „vorstellung“ und „satz“ erscheinen öffentlich auf der Podcast-Seite (Abschnitt „Wer hier spricht“); Avatare: docs/bilder/figuren/<schlüssel klein>.webp. Eine Figur ohne „stimme“ kann noch nicht eingesetzt werden. Nach Änderungen: node podcast/werkzeuge/besetzung-oeffentlich.mjs WICHTIG: „profil“ ist der Grundton einer Figur, kein Drehbuch – meistens so, manchmal anders; alle Gefühle sind zulässig, die „saetze“ sind Beispiele und kein Pflichttext (LEITFADEN Abschnitt 2, „Rahmen, kein Käfig“). Die Reihenfolge hier ist die Reihenfolge auf der Podcast-Seite (Jonas und Mira bewusst nicht nebeneinander); „farbe“ (0–4) wählt die Kartenfarbe passend zum Porträt. „kante“ ist die unbequeme Seite einer Figur: selten, höchstens einmal deutlich in einer Folge, nicht in jeder Folge und nie nach Schema (LEITFADEN Abschnitt 2, „Kanten“). „glaubenssaetze“ sind die Überzeugungen einer Figur, vom Herausgeber am 30.11.2026 formuliert; sie stehen öffentlich unter jeder Figur auf der Podcast-Seite. Für das Skript sind sie Haltung, kein Text zum Einbauen (LEITFADEN Abschnitt 2, „Glaubenssätze“). „gaststimmen“ (seit 19.12.2026): Stimmen für einen eigenen Gast, den der Herausgeber in der Verwaltung beschreibt (Thema → „Eigener Gast“). Er spricht im Skript als GAST und ersetzt in dieser Folge die Mitmoderation; die Routine wählt die Stimme passend zur Beschreibung, außer die Verwaltung nennt eine (gastStimme). Name und Beschreibung der Stimmen erscheinen in der Verwaltung (öffentliche Fassung ohne Stimmen-IDs). „gehoert“: vom Herausgeber in einer Hörprobe bestätigt. „redeprofil“ (seit 29.12.2026): Datei mit der genauen Redeweise einer Figur, vor dem Schreiben lesen (LEITFADEN Abschnitt 2, „Redeprofile“); „rhythmus“ sind die Messwerte dazu (redeweise.mjs). „regler“: eigene Stimm-Einstellungen einer Figur, erzeugen.mjs schickt sie mit. „nurAufWunsch“: Die Figur moderiert nur mit, wenn der Herausgeber sie beim Thema eingetragen hat; einreichen.mjs prüft das.",
   "gastgeber": "JONAS",
   "figuren": {
     "JONAS": {
@@ -52,92 +52,6 @@
         "Vieles in der Planung ist kontraintuitiv."
       ],
       "farbe": 0
-    },
-    "AHMED": {
-      "name": "Ahmed",
-      "rolle": "Macher des Boniblatts",
-      "ort": "Freund von Jonas",
-      "stimme": "s5OVCuROAADWK6zqdwpA",
-      "stimmeName": "Ahmed – German (eigener Klon)",
-      "tempo": 1,
-      "regler": {
-        "stability": 0.35,
-        "similarity": 0.9,
-        "clone_strength": 1
-      },
-      "klang": {
-        "hinweis": "feste Klangfarbe beim Abmischen (Frequenz: Dezibel), nimmt dem Stimmklon die Dämpfung; gleiche Werte wie im Skill ahmeds-stimme, Fassung „mittel“",
-        "kurve": {
-          "60": 0.0,
-          "100": 0.0,
-          "125": -1.75,
-          "200": -3.5,
-          "250": -3.15,
-          "350": 0.0,
-          "630": 0.0,
-          "1000": 0.35,
-          "1300": 2.8,
-          "1600": 5.6,
-          "2100": 5.6,
-          "2700": 5.95,
-          "3300": 7.35,
-          "4200": 8.75,
-          "5200": 8.75,
-          "6500": 8.4,
-          "8000": 7.35,
-          "10000": 7.0,
-          "12500": 6.3,
-          "14500": 4.2,
-          "17000": 0.0
-        }
-      },
-      "akzent": "sch",
-      "tagsNurErlaubte": true,
-      "nurAufWunsch": true,
-      "redeprofil": "podcast/figuren/ahmed.md",
-      "slang": {"hinweis": "nur zum Nachzählen in redeweise.mjs, Obergrenzen und keine Ziele; Regeln im Redeprofil, Abschnitt 6 „Slang“", "woerter": "krass\\p{L}*|boah|(?<=^|[.!?…,]\\s*)alter(?=[,.!])|cool\\p{L}*|geil\\p{L}*|nice|stabil|feier|bock|keine ahnung|kein(?:en)? plan|lost|random|basic|safe|kein(?:en)? stress|am start|zock\\p{L}*|ey|hey|(?<=,\\s*)(?:bruder|mann)(?=[,.!?])", "arabisch": "yalla|khalas|habibi", "nie": "mega\\p{L}*|heftig\\p{L}*|digga|bro|chill\\p{L}*|easy|wallah|inshallah|yaani|maalesh", "woerterJeSlang": 150},
-      "rhythmus": {
-        "satzMitte": [
-          8,
-          15
-        ],
-        "kurz": [
-          0.15,
-          0.4
-        ],
-        "lang": [
-          0.08,
-          0.25
-        ],
-        "bindung": [
-          1.8,
-          4.5
-        ]
-      },
-      "kurz": "Freund von Jonas und Macher des Boniblatts – reflektiert mit ihm nach Feierabend, entspannt, nimmt gern Umwege und Regeln nicht so wichtig",
-      "themen": [
-        "Rückblick",
-        "Grundsatzfragen",
-        "Neue Ideen"
-      ],
-      "profil": {
-        "denkt": "vom Sinn her („Für was genau?“): Was wollte man eigentlich erreichen? Sieht beide Seiten, nimmt gern Umwege und findet dort das Interessante; probiert lieber aus, als lange zu planen",
-        "redet": "entspannt, in Ketten mit „und dann“, „weil“, „deswegen“, danach ein kurzer beiläufiger Satz; Beispiel statt Definition; sagt offen, was er nicht weiß; ab und zu ein lockeres Wort, aber nur, wenn es von selbst passt. Verbindlich und ausführlich: podcast/figuren/ahmed.md",
-        "haltung": "leicht egal, aber mit Spaß; hält Regeln für nicht so wichtig, fängt gern Neues an: No risk, no fun",
-        "saetze": [
-          "Für was genau?",
-          "Probieren wir es einfach."
-        ],
-        "kante": "nimmt Regeln manchmal zu locker, vergisst, wen sie schützen, und hat das nächste Projekt im Kopf, bevor das letzte fertig ist. Jonas darf ihn daran erinnern.",
-        "reinreden": "selten: ergänzt trocken oder hat eine Idee, bleibt dabei entspannt"
-      },
-      "vorstellung": "Ahmed ist an den echten Macher des Boniblatts angelehnt, auch seine Stimme ist von der echten geklont. Nach Feierabend sitzt er mit Jonas zusammen und denkt über alles noch mal nach. Er nimmt gern Umwege und will am Ende vor allem wissen: Für was genau machen wir das? Regeln nimmt er manchmal zu locker, sonst lernt man ja nie was Neues kennen. Das nächste Projekt hat er schon im Kopf, bevor das letzte fertig ist. Jonas geht das ziemlich auf die Nerven.",
-      "satz": "Für was genau?",
-      "glaubenssaetze": [
-        "Umwege lohnen sich. Sonst erkennt man nie was Neues.",
-        "No risk, no fun."
-      ],
-      "farbe": 4
     },
     "LAILA": {
       "name": "Laila",

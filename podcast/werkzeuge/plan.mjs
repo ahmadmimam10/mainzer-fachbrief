@@ -83,7 +83,7 @@ export async function planFuer(montag, opt = {}) {
     thema: t ? { id: t.id, thema: t.thema, anweisungen: t.anweisungen || '' } : null,
     moderation: !t ? { art: 'waehlen' }
       : t.eigenerGast ? { art: 'eigener-gast', beschreibung: t.eigenerGast, stimme: t.gastStimme && pool[t.gastStimme] ? t.gastStimme : '' }
-      : t.gast ? { art: 'fest', gast: t.gast, name: (besetzung.figuren?.[t.gast] || {}).name || t.gast } : { art: 'waehlen' },
+      : t.gast && besetzung.figuren?.[t.gast] ? { art: 'fest', gast: t.gast, name: besetzung.figuren[t.gast].name || t.gast } : { art: 'waehlen', ...(t.gast ? { fehlt: t.gast } : {}) },
     gaststimmen: Object.fromEntries(Object.entries(pool).map(([k, s]) => [k, `${s.name} – ${s.beschreibung}`])),
   };
 }
@@ -105,7 +105,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     } else console.log('Thema: In der Themenliste ist keins offen – selbst wählen (Auftrag, Schritt 2 b), ohne „themaId“.');
     const m = p.moderation;
     if (m.art === 'fest') console.log(`Zweite Stimme: ${m.name} (${m.gast}) – so in der Verwaltung festgelegt; folge.json → "gast": "${m.gast}".`);
-    else if (m.art === 'waehlen') console.log('Zweite Stimme: Mitmoderation passend zum Thema selbst wählen (Auftrag, Schritt 2 c).');
+    else if (m.art === 'waehlen') console.log(`Zweite Stimme: Mitmoderation passend zum Thema selbst wählen (Auftrag, Schritt 2 c).${m.fehlt ? ` In der Liste steht „${m.fehlt}“ – diese Figur gibt es nicht mehr, sie kommt auch im Gespräch nicht vor.` : ''}`);
     else {
       console.log('Zweite Stimme: EIGENER GAST statt der Mitmoderation (Auftrag, Schritt 2 c, und LEITFADEN Abschnitt 2, „Eigener Gast“). Beschreibung des Herausgebers:');
       console.log(`  ${m.beschreibung.replace(/\n/g, '\n  ')}`);

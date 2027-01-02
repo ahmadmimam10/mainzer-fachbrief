@@ -40,7 +40,7 @@ if (!args.includes('--ohne-stt')) {
     if (!r.ok) { console.error(`Teil ${nr2(t.nr)}: Spracherkennung ${r.status} ${(await r.text()).slice(0, 200)}`); continue; }
     const j = await r.json();
     await writeFile(join(AUDIO, `teil-${nr2(t.nr)}.stt.json`), JSON.stringify(j));
-    const akzent = t.zeilen.some((z) => FIGUREN[z.sprecher]?.akzent), wort = (w) => (akzent ? gleich(w) : w);   // „nisht“ ist bei Ahmed Absicht
+    const akzent = t.zeilen.some((z) => FIGUREN[z.sprecher]?.akzent), wort = (w) => (akzent ? gleich(w) : w);   // „nisht“ ist bei einem Akzent Absicht
     const soll = norm(t.zeilen.map((z) => z.text).join(' ')).map(wort);
     const ist = norm(j.words.filter((w) => w.type === 'word').map((w) => w.text).join(' ')).map(wort);
     const d = Array.from({ length: soll.length + 1 }, (_, i) => [i]);
